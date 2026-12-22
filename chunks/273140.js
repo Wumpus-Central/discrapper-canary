@@ -1,4 +1,4 @@
-(n.d(t, { g: () => rK, A: () => rQ }), n(321073));
+(n.d(t, { g: () => rY, A: () => r$ }), n(321073));
 var i = n(477900),
     l = n(582128),
     r = n(503698),
@@ -271,10 +271,10 @@ let e5 = {
         NO_CHARACTER: { availability: e3.u.NO_CHARACTER },
         COMPACT_ASSETS: { compactAssets: !0 },
     },
-    e6 = (0, n(196765).v)(() => ({ isNoCharacter: !1, isCompactAssets: !1 }));
-var e7 = n(858899);
+    e7 = (0, n(196765).v)(() => ({ isNoCharacter: !1, isCompactAssets: !1 }));
+var e6 = n(858899);
 function e4(e, t) {
-    (0, e7.P0)({ text: e, variant: "success" === t ? "success" : "critical" });
+    (0, e6.P0)({ text: e, variant: "success" === t ? "success" : "critical" });
 }
 var e9 = n(76460);
 function te(e, t, n) {
@@ -283,7 +283,7 @@ function te(e, t, n) {
         label: t,
         action: () => {
             let e = (function () {
-                let { isNoCharacter: e, isCompactAssets: t } = e6.getState();
+                let { isNoCharacter: e, isCompactAssets: t } = e7.getState();
                 return { ...(e ? e5.NO_CHARACTER : {}), ...(t ? e5.COMPACT_ASSETS : {}) };
             })();
             return (0, e2.D)("qa_menu", { ...e, ...n });
@@ -699,8 +699,8 @@ var tQ = n(971217),
     t8 = n(789645),
     t3 = n(775602),
     t5 = n(832248),
-    t6 = n(462887),
-    t7 = n(736653),
+    t7 = n(462887),
+    t6 = n(736653),
     t4 = n(439174),
     t9 = n(270060),
     ne = n(105909),
@@ -770,7 +770,7 @@ function ns() {
         t = (0, t5.A)((e) => e.shouldRenderTenureLevelUp),
         n = (function () {
             let e = nn(),
-                t = (0, t6.M)((0, t7.Ay)());
+                t = (0, t7.M)((0, t6.Ay)());
             if (null == e) return null;
             let n = ni[e],
                 i = nl[e],
@@ -1071,8 +1071,8 @@ var nJ = n(628284),
     n8 = n(129230),
     n3 = n(429707),
     n5 = n(274303),
-    n6 = n(994125),
-    n7 = n(347853),
+    n7 = n(994125),
+    n6 = n(347853),
     n4 = n(573879),
     n9 = n(559117),
     ie = n(43105),
@@ -1684,8 +1684,8 @@ function iN(e) {
         N = (function (e) {
             let t = (0, c.bG)([ew.default], () => ew.default.getCurrentUser()),
                 n = (0, c.bG)([nq.A], () => nq.A.hidePersonalInformation),
-                l = (0, c.bG)([n1.A], () => (0, t6.M)(n1.A.theme)),
-                { multiAccountUsers: r } = (0, n6.K)(),
+                l = (0, c.bG)([n1.A], () => (0, t7.M)(n1.A.theme)),
+                { multiAccountUsers: r } = (0, n7.K)(),
                 a = r.map((r) => {
                     let a = new n2.A(r),
                         s = a.id === t?.id,
@@ -1751,7 +1751,7 @@ function iN(e) {
                                 });
                             },
                             action: () => {
-                                if ((e?.(), o)) (0, n7.A)();
+                                if ((e?.(), o)) (0, n6.A)();
                                 else {
                                     var n;
                                     (n = a.id) !== t?.id &&
@@ -1774,7 +1774,7 @@ function iN(e) {
                                 id: "manage-accounts",
                                 label: e$.intl.string(e$.t.WbFpq4),
                                 action: () => {
-                                    (e?.(), (0, n7.A)());
+                                    (e?.(), (0, n6.A)());
                                 },
                             }),
                         ],
@@ -1945,7 +1945,7 @@ function iN(e) {
             icon: eS.UserCircleIcon,
             label: e$.intl.string(e$.t.oMNyYN),
             onClick: () => {
-                (n(), (0, n7.A)());
+                (n(), (0, n6.A)());
             },
             renderSubmenu: (e) => {
                 let { closePopout: t } = e;
@@ -2191,8 +2191,8 @@ var ij = n(201805),
     i8 = n(253400),
     i3 = n(994314),
     i5 = n(485599),
-    i6 = n(116833);
-function i7(e) {
+    i7 = n(116833);
+function i6(e) {
     let t = "progress" === e.variant,
         n = t
             ? {
@@ -2210,7 +2210,7 @@ function i7(e) {
         size: "lg",
         graphic: {
             type: "dynamic",
-            component: i6.DynamicGraphicComponent.BADGE_DIRECTORY_NUX,
+            component: i7.DynamicGraphicComponent.BADGE_DIRECTORY_NUX,
             props: { hasProgress: t, badgeIconUrls: t ? e.badgeIconUrls : void 0 },
         },
         title: n.title,
@@ -2221,7 +2221,7 @@ function i7(e) {
 }
 function i4(e) {
     let { variantProps: t, targetElementRef: n, markAsDismissed: l } = e;
-    return (0, i.jsx)(i7, {
+    return (0, i.jsx)(i6, {
         ...t,
         onPrimaryAction: () => {
             (l(id.i.TAKE_ACTION), (0, eD.trackOwnBadgeDirectoryOpened)("nux"), (0, eH.openBadgeDirectoryModal)());
@@ -2394,7 +2394,7 @@ function l_(e) {
                 position: "top",
                 graphic: {
                     type: "dynamic",
-                    component: i6.DynamicGraphicComponent.GUILD_TAG_COACHMARK_ASSET,
+                    component: i7.DynamicGraphicComponent.GUILD_TAG_COACHMARK_ASSET,
                     props: { guildId: t.id, guildProfile: t.profile },
                 },
                 title: e$.intl.formatToPlainString(e$.t["m/Tc3n"], { guildName: t.name }),
@@ -2427,7 +2427,7 @@ function lb(e) {
                 position: "top",
                 graphic: {
                     type: "dynamic",
-                    component: i6.DynamicGraphicComponent.GUILD_TAG_COACHMARK_ASSET,
+                    component: i7.DynamicGraphicComponent.GUILD_TAG_COACHMARK_ASSET,
                     props: { guildId: t.id, guildProfile: t.profile },
                 },
                 title: e$.intl.formatToPlainString(e$.t.VFqnyU, { guildName: t.name }),
@@ -2941,8 +2941,8 @@ var l1 = n(935399),
     l8 = n(848847),
     l3 = n(218394),
     l5 = n(468550),
-    l6 = n(871926);
-function l7(e) {
+    l7 = n(871926);
+function l6(e) {
     let { targetElementRef: t, suppressed: n = !1 } = e,
         l = (0, l5.sY)((e) => e.showDiskFullPopover),
         r = (0, l5.sY)((e) => null != e.largeLibraryPopover);
@@ -2950,7 +2950,7 @@ function l7(e) {
 }
 function l4(e) {
     let { targetElementRef: t } = e;
-    (0, l6.A)("disk_full_popover", "free_space");
+    (0, l7.A)("disk_full_popover", "free_space");
     let n = (0, l3.j)(),
         [r, a] = l.useState(n);
     return (
@@ -3119,7 +3119,7 @@ function rg(e) {
         size: "lg",
         graphic: {
             type: "dynamic",
-            component: i6.DynamicGraphicComponent.CUSTOM_TYPING_INDICATOR_MARKETING,
+            component: i7.DynamicGraphicComponent.CUSTOM_TYPING_INDICATOR_MARKETING,
             props: {},
             aspectRatio: "16/9",
         },
@@ -3293,9 +3293,10 @@ function rP(e) {
 }
 var rk = n(415443),
     rL = n(28863),
-    rD = n(847444),
-    rw = n(861996);
-function rU(e) {
+    rD = n(275100),
+    rw = n(847444),
+    rU = n(861996);
+function rG(e) {
     let { enabled: t, activeLabCount: n, targetRef: r, children: s } = e,
         { isHovered: o, setIsHovered: u, onMouseEnter: c, onMouseLeave: d, cancelTimers: m } = (0, nG.A)(0, 300),
         [f, p] = l.useState(!1);
@@ -3368,10 +3369,10 @@ function rU(e) {
             [v],
         ),
         S = l.useCallback(() => {
-            (v(), (0, tu.openUserSettings)(to.WebUserSettings.DISCORD_LABS_CATEGORY));
+            ((0, rD.df)(rD.x3.GEAR_CARD), v(), (0, tu.openUserSettings)(to.WebUserSettings.DISCORD_LABS_CATEGORY));
         }, [v]);
     return (0, i.jsxs)("div", {
-        className: rw.Ny,
+        className: rU.Ny,
         onMouseEnter: t ? c : void 0,
         onMouseLeave: t ? d : void 0,
         onFocus: t ? _ : void 0,
@@ -3392,20 +3393,20 @@ function rU(e) {
                           let { position: t } = e;
                           return (0, i.jsxs)("div", {
                               ref: x,
-                              className: a()(rw.Nr, "bottom" === t ? rw.xU : rw.dI),
+                              className: a()(rU.Nr, "bottom" === t ? rU.xU : rU.dI),
                               children: [
                                   (0, i.jsx)(eq.E, {
                                       variant: "body-sm/medium",
                                       children: e$.intl.string(e$.t.cduTBL),
                                   }),
                                   (0, i.jsx)(rL.Anchor, {
-                                      className: rw.nf,
+                                      className: rU.nf,
                                       useDefaultUnderlineStyles: !1,
                                       onClick: S,
                                       children: (0, i.jsx)(eq.E, {
                                           variant: "body-xs/medium",
                                           color: "none",
-                                          children: e$.intl.formatToPlainString(rD.default.QnLmGt, { count: n }),
+                                          children: e$.intl.formatToPlainString(rw.default.QnLmGt, { count: n }),
                                       }),
                                   }),
                               ],
@@ -3417,7 +3418,7 @@ function rU(e) {
         ],
     });
 }
-function rG(e) {
+function rF(e) {
     let t,
         n,
         {
@@ -3453,7 +3454,7 @@ function rG(e) {
         b = x && C && !g && !_,
         T = eh.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rk.A)("1797964138433", !0);
+        let e = (0, rk.A)("1797964498573", !0);
         t =
             null != e
                 ? e$.intl.formatToPlainString(e$.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3462,10 +3463,10 @@ function rG(e) {
     let y = tv.SettingsIcon,
         S = (0, l2.w)();
     y = null != r || x ? l8.SettingsInfoIcon : S.Component;
-    let N = x ? e$.intl.formatToPlainString(rD.default.k4GZOR, { count: E }) : e$.intl.string(e$.t.cduTBL);
+    let N = x ? e$.intl.formatToPlainString(rw.default.k4GZOR, { count: E }) : e$.intl.string(e$.t.cduTBL);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)(rU, {
+            (0, i.jsx)(rG, {
                 enabled: b,
                 activeLabCount: E,
                 targetRef: m,
@@ -3486,7 +3487,7 @@ function rG(e) {
                 (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)(rI, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
-                        (0, i.jsx)(l7, { targetElementRef: m, suppressed: g }),
+                        (0, i.jsx)(l6, { targetElementRef: m, suppressed: g }),
                         (0, i.jsx)(ri, { targetElementRef: m, suppressed: g }),
                         (0, i.jsx)(ln.Ay, {
                             contentTypes: o,
@@ -3518,12 +3519,12 @@ function rG(e) {
         ],
     });
 }
-var rF = n(358285);
-let rB = i8.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
-    rV = 2.5 * tT.A.Millis.SECOND,
-    rH = 2 * tT.A.Millis.MINUTE,
-    rW = 5 * tT.A.Millis.SECOND;
-function rz(e) {
+var rB = n(358285);
+let rV = i8.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
+    rH = 2.5 * tT.A.Millis.SECOND,
+    rW = 2 * tT.A.Millis.MINUTE,
+    rz = 5 * tT.A.Millis.SECOND;
+function rK(e) {
     let t,
         n,
         {
@@ -3589,7 +3590,7 @@ function rz(e) {
                           openedAt: t,
                           onClose: n,
                           setPopoutRef: l,
-                          className: a()(rF.dI, { [rF.UU]: R }),
+                          className: a()(rB.dI, { [rB.UU]: R }),
                       });
                   },
                   position: "top",
@@ -3612,7 +3613,7 @@ function rz(e) {
                           onClick: (t) => {
                               (e.onClick?.(t), f?.(t));
                           },
-                          className: a()(rF.Q9, { [rF.ZQ]: null != v }),
+                          className: a()(rB.Q9, { [rB.ZQ]: null != v }),
                           children: [
                               (0, i.jsx)(h.D, {
                                   ...l,
@@ -3621,27 +3622,27 @@ function rz(e) {
                                   },
                                   "aria-label": e$.intl.string(e$.t["5fWB8U"]),
                                   focusProps: { ringTarget: T },
-                                  className: rF.$n,
+                                  className: rB.$n,
                                   "data-jump-section": _,
                               }),
-                              (0, i.jsx)(rB, {
+                              (0, i.jsx)(rV, {
                                   size: p._3.SIZE_32,
                                   src: d.getAvatarURL(void 0, 28, !1),
                                   avatarDecoration: y,
                                   status: c ? ei.clD.STREAMING : m,
                                   voiceStatus: (0, p.n$)(s, o),
                                   voiceDb: u,
-                                  className: rF.my,
+                                  className: rB.my,
                                   "aria-hidden": !0,
                               }),
-                              (0, i.jsx)("div", { className: rF.oM, children: C(I) }),
+                              (0, i.jsx)("div", { className: rB.oM, children: C(I) }),
                           ],
                       });
                   },
               }),
           });
 }
-class rK extends l.PureComponent {
+class rY extends l.PureComponent {
     speakingWhileMutedTooltipTimeout = new m.Ep();
     lastSpeakingWhileMutedNotificationTime = void 0;
     state = { hovered: !1, shouldShowNametagTooltip: !1, shouldShowSpeakingWhileMutedTooltip: !1, hoveringOnMute: !1 };
@@ -4531,6 +4532,7 @@ class rK extends l.PureComponent {
                     n.e(266590),
                     n.e(947439),
                     n.e(968602),
+                    n.e(365230),
                     n.e(257806),
                     n.e(983058),
                     n.e(745528),
@@ -4543,7 +4545,6 @@ class rK extends l.PureComponent {
                     n.e(379937),
                     n.e(126387),
                     n.e(613306),
-                    n.e(365230),
                     n.e(939081),
                     n.e(874913),
                     n.e(488292),
@@ -4635,7 +4636,7 @@ class rK extends l.PureComponent {
             { hoveringOnMute: l } = this.state,
             r =
                 void 0 === this.lastSpeakingWhileMutedNotificationTime ||
-                performance.now() - this.lastSpeakingWhileMutedNotificationTime > rH;
+                performance.now() - this.lastSpeakingWhileMutedNotificationTime > rW;
         t
             ? !l &&
               e &&
@@ -4644,7 +4645,7 @@ class rK extends l.PureComponent {
               null == i &&
               this.setState({ shouldShowSpeakingWhileMutedTooltip: !0 }, () => {
                   ((this.lastSpeakingWhileMutedNotificationTime = performance.now()),
-                      this.speakingWhileMutedTooltipTimeout.start(rV, () =>
+                      this.speakingWhileMutedTooltipTimeout.start(rH, () =>
                           this.setState({ shouldShowSpeakingWhileMutedTooltip: !1 }),
                       ));
               })
@@ -4673,7 +4674,7 @@ class rK extends l.PureComponent {
                         activities: t,
                         applicationStream: n,
                         voiceChannel: s,
-                        textClassName: rF.XD,
+                        textClassName: rB.XD,
                         hideTooltip: !0,
                     }),
                 ],
@@ -4688,7 +4689,7 @@ class rK extends l.PureComponent {
                   forceHover: e,
                   children: [
                       (0, i.jsx)(A.A, { children: nN.Ay.humanizeStatus(r) }),
-                      (0, i.jsx)(ea.A, { activity: o, emojiClassName: rF.Zg, className: rF.WO }),
+                      (0, i.jsx)(ea.A, { activity: o, emojiClassName: rB.Zg, className: rB.WO }),
                   ],
               })
             : null != r && r !== ei.clD.UNKNOWN && l.hasUniqueUsername()
@@ -4706,9 +4707,9 @@ class rK extends l.PureComponent {
             : (0, i.jsxs)(i.Fragment, {
                   children: [
                       (0, i.jsx)("div", {
-                          className: rF.eW,
+                          className: rB.eW,
                           children: (0, i.jsx)(i5.A, {
-                              className: a()({ [rF.e8]: null != e }),
+                              className: a()({ [rB.e8]: null != e }),
                               children: (0, i.jsx)(ec.A, {
                                   userName: n,
                                   displayNameStyles: e,
@@ -4719,7 +4720,7 @@ class rK extends l.PureComponent {
                           }),
                       }),
                       (0, i.jsx)("div", {
-                          className: rF.XP,
+                          className: rB.XP,
                           children: (0, i.jsx)(i3.A, { children: this.renderStatus() }),
                       }),
                   ],
@@ -4741,7 +4742,7 @@ class rK extends l.PureComponent {
                   badgeDirectoryNuxPopoverVariant: t,
                   additionalDCs: l.avatar,
                   isOrbchievementsEnabled: r,
-                  children: (0, i.jsx)(rz, {
+                  children: (0, i.jsx)(rK, {
                       ...this.props,
                       ref: this.avatarWithPopoutRef,
                       handleMouseLeave: this.handleMouseLeave,
@@ -4759,13 +4760,13 @@ class rK extends l.PureComponent {
                   children: (e) =>
                       (0, i.jsxs)("div", {
                           ref: this.containerRef,
-                          className: a()(rF.kL, { [rF.UG]: null != n, [rF.bc]: !l, [rF.G5]: r }),
+                          className: a()(rB.kL, { [rB.UG]: null != n, [rB.bc]: !l, [rB.G5]: r }),
                           onMouseEnter: this.handleMouseEnter,
                           onMouseLeave: this.handleMouseLeave,
                           children: [
                               (0, i.jsx)(J.A, { nameplate: t, hovered: s, placement: Z.u.ACCOUNT }),
                               this.renderNameZone(e),
-                              (0, i.jsx)(rY, {
+                              (0, i.jsx)(rq, {
                                   ...this.props,
                                   ...this.state,
                                   accountContainerRef: this.containerRef,
@@ -4784,7 +4785,7 @@ class rK extends l.PureComponent {
               });
     }
 }
-function rY(e) {
+function rq(e) {
     let {
             selfDeaf: t,
             selfMute: n,
@@ -4813,17 +4814,17 @@ function rY(e) {
         S = (0, X.K)(x);
     function N() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [];
-        return (0, i.jsx)(rG, {
+        return (0, i.jsx)(rF, {
             webBuildOverride: c,
             onClick: A,
             onContextMenu: C,
             dismissibleContents: [...v.settings, ...e],
-            iconForeground: null != x ? rF.t4 : void 0,
+            iconForeground: null != x ? rB.t4 : void 0,
             nameplate: x,
         });
     }
     return (0, i.jsxs)("div", {
-        className: rF.Uo,
+        className: rB.Uo,
         style: S,
         children: [
             (0, i.jsx)(l0, {
@@ -4836,7 +4837,7 @@ function rY(e) {
                 onMouseLeave: m,
                 onClick: p,
                 onContextMenu: g,
-                iconForeground: null != x ? rF.t4 : void 0,
+                iconForeground: null != x ? rB.t4 : void 0,
                 nameplate: x,
                 shouldShowSpeakingWhileMutedTooltip: u,
                 shouldShowInputDeviceChangedTooltip: !u && "input" === b,
@@ -4849,7 +4850,7 @@ function rY(e) {
                 onClick: f,
                 onContextMenu: h,
                 awaitingRemote: r,
-                iconForeground: null != x ? rF.t4 : void 0,
+                iconForeground: null != x ? rB.t4 : void 0,
                 nameplate: x,
                 shouldShowOutputDeviceChangedTooltip: "output" === b,
                 dismissTooltips: T,
@@ -4860,7 +4861,7 @@ function rY(e) {
         ],
     });
 }
-function rq(e) {
+function rQ(e) {
     let t = (0, c.bG)([i$.A], () => null != i$.A.getChannelId()),
         n = (0, eC.Py)(e),
         i = l.useRef(new m.Ep()),
@@ -4869,7 +4870,7 @@ function rq(e) {
         t &&
             n &&
             (a(!0),
-            i.current.start(rW, () => {
+            i.current.start(rz, () => {
                 a(!1);
             }));
     }, [t, n]);
@@ -4883,7 +4884,7 @@ function rq(e) {
         { shouldShowTooltip: r, dismissTooltip: s }
     );
 }
-function rQ() {
+function r$() {
     let e = (0, c.bG)([ew.default], () => ew.default.getCurrentUser()),
         t = (0, c.bG)([em.default], () => em.default.getId()),
         {
@@ -5030,8 +5031,8 @@ function rQ() {
         eu && X.settings.push(d.M.CUSTOM_TYPING_INDICATOR_DESKTOP_MARKETING_POPOVER),
         ev && X.settings.push(d.M.CLIPS_PROFILE_WIDGET_NUX_POPOUT),
         X.settings.push(d.M.PRIVATE_PROFILE_COACHMARK));
-    let { shouldShowTooltip: eE, dismissTooltip: ex } = rq(lG.oh.AUDIO_INPUT),
-        { shouldShowTooltip: e_, dismissTooltip: eb } = rq(lG.oh.AUDIO_OUTPUT),
+    let { shouldShowTooltip: eE, dismissTooltip: ex } = rQ(lG.oh.AUDIO_INPUT),
+        { shouldShowTooltip: e_, dismissTooltip: eb } = rQ(lG.oh.AUDIO_OUTPUT),
         eT = l.useMemo(() => (eE ? "input" : e_ ? "output" : void 0), [eE, e_]),
         ey = l.useCallback(
             (e) => {
@@ -5047,7 +5048,7 @@ function rQ() {
         );
     return (0, i.jsx)(P.f5, {
         value: B,
-        children: (0, i.jsx)(rK, {
+        children: (0, i.jsx)(rY, {
             currentUser: e,
             username: F,
             activities: n,

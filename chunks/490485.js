@@ -3,53 +3,57 @@ var i = s(855986),
     n = s(780964),
     u = s(843010),
     d = s(766075),
-    l = s(287809);
-let a = null,
+    a = s(287809);
+let l = null,
     o = 0,
     c = 0,
-    h = null;
-function p() {
-    let e = null != a;
-    return ((a = null), e);
+    h = !1,
+    p = null;
+function C() {
+    let t = null != l;
+    return ((l = null), t);
 }
-class C extends i.Ay.Store {
+class m extends i.Ay.Store {
     static displayName = "DiscordLabsFocusStore";
     initialize() {
-        this.waitFor(l.default);
+        this.waitFor(a.default);
     }
     registerView() {
         return (
             (c += 1),
             () => {
-                0 == (c -= 1) && p() && this.emitChange();
+                !((c -= 1) > 0) && ((h = !1), C() && this.emitChange());
             }
         );
     }
-    hasMountedView() {
-        return c > 0;
+    markLoadedThisVisit() {
+        h = !0;
+    }
+    hasLoadedThisVisit() {
+        return h;
     }
     getRequest() {
-        return a;
+        return l;
     }
-    request(e) {
-        ((h = l.default.getCurrentUser()?.id ?? null), (a = { labId: e, id: ++o }), this.emitChange());
+    request(t) {
+        ((p = a.default.getCurrentUser()?.id ?? null), (l = { labId: t, id: ++o }), this.emitChange());
     }
-    consume(e) {
-        a === e && (p(), this.emitChange());
+    consume(t) {
+        l === t && (C(), this.emitChange());
     }
 }
-let O = new C(r.h, {
-    LOGOUT: p,
-    USER_SETTINGS_MODAL_CLOSE: p,
-    CONNECTION_OPEN: () => h !== (l.default.getCurrentUser()?.id ?? null) && p(),
+let O = new m(r.h, {
+    LOGOUT: C,
+    USER_SETTINGS_MODAL_CLOSE: C,
+    CONNECTION_OPEN: () => p !== (a.default.getCurrentUser()?.id ?? null) && C(),
 });
 s.d(
-    t,
+    e,
     {},
     {
-        D: function (e) {
-            (((0, u.f)() && O.hasMountedView()) || (0, d.openUserSettings)(n.WebUserSettings.DISCORD_LABS_CATEGORY),
-                O.request(e));
+        D: function (t) {
+            (((0, u.f)() && O.hasLoadedThisVisit()) || (0, d.openUserSettings)(n.WebUserSettings.DISCORD_LABS_CATEGORY),
+                O.request(t));
         },
         U: O,
     },
