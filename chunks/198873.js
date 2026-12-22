@@ -67,8 +67,8 @@ function $() {
     return t && n && null != e ? (0, r.jsx)(z.A, { streamKey: e, dimensions: null, overlay: !0 }, e) : null;
 }
 var X = n(734057),
-    Q = n(71393),
-    q = n(532624),
+    q = n(71393),
+    Q = n(532624),
     Z = n(373954),
     ee = n(203982),
     et = n(350535),
@@ -77,24 +77,24 @@ var X = n(734057),
     ei = n(834730),
     el = n(257581);
 function es(e) {
-    let { onClick: t, keybind: n, className: i, IconComponent: l, "data-testid": s } = e;
+    let { label: t, onClick: n, keybind: i, className: l, IconComponent: s, "data-testid": o } = e;
     return (0, r.jsxs)("div", {
-        className: E()(el.UD, i),
-        "data-testid": s,
+        className: E()(el.UD, l),
+        "data-testid": o,
         children: [
             (0, r.jsx)(C.D, {
                 className: el.x6,
-                onClick: t,
-                "aria-hidden": !0,
-                children: (0, r.jsx)(l, { size: "md", color: "currentColor", "aria-hidden": !0 }),
+                onClick: n,
+                "aria-label": t,
+                children: (0, r.jsx)(s, { size: "md", color: "currentColor", "aria-hidden": !0 }),
             }),
-            null != n
+            null != i
                 ? (0, r.jsx)(ei.E, {
                       className: el.P,
                       "aria-hidden": !0,
                       variant: "footnote/semibold",
                       color: "interactive-text-default",
-                      children: n,
+                      children: i,
                   })
                 : null,
         ],
@@ -298,13 +298,13 @@ let eT = [],
                         : null,
                 [t, s, w, a, $],
             ),
-            Q = (0, l.bG)([eO.A], () => eO.A.hasRenderDebugMode(y.x7.WidgetAreas)),
-            q = i.useMemo(() => {
+            q = (0, l.bG)([eO.A], () => eO.A.hasRenderDebugMode(y.x7.WidgetAreas)),
+            Q = i.useMemo(() => {
                 if (null != u) return (e) => u({ ...e, widget: t });
             }, [u, t]);
         return O
             ? (0, r.jsx)(eC.A, {
-                  className: E()({ [ek.Yz]: Q, [ek.xu]: Q && !D, [ek.E]: Q && D }, p),
+                  className: E()({ [ek.Yz]: q, [ek.xu]: q && !D, [ek.E]: q && D }, p),
                   id: T,
                   size: G,
                   anchor: U,
@@ -323,7 +323,7 @@ let eT = [],
                   targetWindow: I,
                   forceShowExtras: w,
                   renderExtras: X,
-                  resizeValidation: q,
+                  resizeValidation: Q,
                   children: J,
               })
             : null;
@@ -381,8 +381,8 @@ var eY = n(592598),
     eJ = n(394072),
     e$ = n(667419),
     eX = n(528772),
-    eQ = n(944775),
-    eq = n(177303),
+    eq = n(944775),
+    eQ = n(177303),
     eZ = n(427603),
     e0 = n(980504),
     e1 = n(355870);
@@ -394,7 +394,7 @@ let e2 = i.memo(function () {
     return e && null != i
         ? (0, r.jsx)(eN.A, {
               className: e1.k,
-              children: (0, r.jsx)(eq.A, {
+              children: (0, r.jsx)(eQ.A, {
                   width: e0.ed.width,
                   height: e0.ed.height,
                   guildId: s,
@@ -402,7 +402,7 @@ let e2 = i.memo(function () {
                   keepOpen: t,
                   onClose: function () {
                       let e = (0, eZ.A)();
-                      null != e && (0, eQ.Lk)(e);
+                      null != e && (0, eq.Lk)(e);
                   },
                   analyticsSource: "overlay",
               }),
@@ -536,11 +536,13 @@ let tg = i.memo(function (e) {
                           }),
                           (0, r.jsx)(es, {
                               "data-testid": "overlay-report-button",
+                              label: em.intl.string(em.t.qeHBkK),
                               onClick: () => (0, ez.b)(R.A.OVERLAY, eS.BRT.OVERLAY),
                               IconComponent: S.FlagIcon,
                           }),
                           (0, r.jsx)(es, {
                               "data-testid": "overlay-close-button",
+                              label: em.intl.string(em.t.cpT0Cq),
                               keybind: t,
                               onClick: n,
                               IconComponent: j.XLargeIcon,
@@ -556,6 +558,7 @@ let tg = i.memo(function (e) {
                   className: tu.BE,
                   children: (0, r.jsx)(es, {
                       "data-testid": "overlay-unlock-button",
+                      label: em.intl.string(em.t["9MyuT0"]),
                       onClick: () => s.A.setInputLocked(!1, W.A.getTargetPID()),
                       IconComponent: k.LockUnlockedIcon,
                   }),
@@ -580,7 +583,7 @@ function tA(e) {
         (td || (0, eJ.SE)()) &&
             (function (e) {
                 if ("keydown" !== e.type.toLowerCase() || e.repeat) return !1;
-                let t = q.Ay.getOverlayKeybind();
+                let t = Q.Ay.getOverlayKeybind();
                 return (
                     !!t.enabled &&
                     0 !== t.shortcut.length &&
@@ -608,8 +611,8 @@ let ty = i.memo(function () {
             n = (0, l.bG)([eW.A], () => eW.A.isInputLocked(t), [t]),
             s = (0, l.bG)([W.A], () => W.A.isFocused(t), [t]),
             o = (0, l.bG)(
-                [q.Ay],
-                () => (null != q.Ay.getOverlayKeybind() ? (0, et.dI)(q.Ay.getOverlayKeybind()?.shortcut, !0) : "???"),
+                [Q.Ay],
+                () => (null != Q.Ay.getOverlayKeybind() ? (0, et.dI)(Q.Ay.getOverlayKeybind()?.shortcut, !0) : "???"),
                 [],
             );
         i.useEffect(() => {
@@ -680,9 +683,9 @@ function tx() {
         (n = (0, eI.A)()),
         (a = (0, l.bG)([W.A], () => W.A.getTargetPID(), [])),
         (u = (0, l.bG)(
-            [q.Ay],
+            [Q.Ay],
             () => {
-                let e = q.Ay.getOverlayKeybind();
+                let e = Q.Ay.getOverlayKeybind();
                 return null != e ? e.shortcut : [];
             },
             [],
@@ -767,7 +770,7 @@ function tx() {
             let e = (0, ex.qv)(),
                 t = f.Ay.getVoiceChannelId(),
                 n = X.A.getChannel(t),
-                r = null != n ? Q.A.getGuild(n.guild_id) : null,
+                r = null != n ? q.A.getGuild(n.guild_id) : null,
                 i = null != F.A.getCurrentUserActiveStream(),
                 l = null != t,
                 o = (0, G.A)(H.Ay) && !i && null != e,

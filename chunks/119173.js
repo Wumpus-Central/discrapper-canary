@@ -936,19 +936,20 @@ let to = (0, ts.v)()(
 var tu = n(103767);
 function td(e) {
     let { title: t, count: n, isCollapsed: l, canCollapse: r, onToggle: s, rightAccessory: a } = e,
-        o = l && null != n ? `${t} (${n})` : t,
-        u = r ? (0, i.jsx)(w, { isCollapsed: l, size: "md", className: tu.t4 }) : null;
+        o = l && null != n ? `${t} (${n})` : t;
     return (0, i.jsx)(C.A, {
         className: tu.uW,
         children: (0, i.jsxs)("div", {
             className: tu.bV,
             children: [
-                (0, i.jsxs)(E.D, {
-                    onClick: () => r && s(),
-                    "aria-hidden": !0,
-                    className: r ? tu.Ws : void 0,
-                    children: [o, u],
-                }),
+                r
+                    ? (0, i.jsxs)(E.D, {
+                          onClick: s,
+                          "aria-expanded": !l,
+                          className: tu.Ws,
+                          children: [o, (0, i.jsx)(w, { isCollapsed: l, size: "md", className: tu.t4 })],
+                      })
+                    : (0, i.jsx)("span", { children: o }),
                 a,
             ],
         }),
@@ -1107,7 +1108,7 @@ function tL(e) {
             onContextMenu: a,
             children: (0, i.jsxs)(E.D, {
                 onClick: s,
-                "aria-hidden": !0,
+                "aria-expanded": !r,
                 className: tu.Ws,
                 children: [l, (0, i.jsx)(w, { isCollapsed: r, size: "md", className: tu.t4 })],
             }),
