@@ -8,41 +8,41 @@ var i,
     u = n(115063),
     d = n(146587),
     h = (((i = {}).RESTRICTING = "restricting"), (i.EXPANDING = "expanding"), i);
-let C = r.Qd;
-function _(e) {
+let _ = r.Qd;
+function A(e) {
     switch (e) {
-        case C.ACTIVITY_STATUS_OFF:
+        case _.ACTIVITY_STATUS_OFF:
             return 2;
-        case C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS:
+        case _.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS:
             return 1;
-        case C.ACTIVITY_STATUS_ON:
+        case _.ACTIVITY_STATUS_ON:
             return 0;
         default:
             return -1;
     }
 }
-let A = new Map([
-    [r.KP.FRIENDS_AND_ALL_GUILDS, C.ACTIVITY_STATUS_OFF],
-    [r.KP.FRIENDS_AND_SMALL_GUILDS, C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS],
-    [r.KP.FRIENDS_ONLY, C.ACTIVITY_STATUS_ON],
+let C = new Map([
+    [r.KP.FRIENDS_AND_ALL_GUILDS, _.ACTIVITY_STATUS_OFF],
+    [r.KP.FRIENDS_AND_SMALL_GUILDS, _.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS],
+    [r.KP.FRIENDS_ONLY, _.ACTIVITY_STATUS_ON],
 ]);
 function E(e) {
-    return A.get(e) ?? C.ACTIVITY_STATUS_OFF;
+    return C.get(e) ?? _.ACTIVITY_STATUS_OFF;
 }
 function f(e, t) {
     if (e === t) return null;
-    let n = _(e),
-        i = _(t);
+    let n = A(e),
+        i = A(t);
     if (n < 0 || i < 0) return null;
     let r = i < n ? "restricting" : "expanding",
         l = (0, u.Kk)(),
         s = c.Ay.getFlattenedGuildIds(),
         d =
-            (e === C.ACTIVITY_STATUS_OFF && t === C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS) ||
-            (e === C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS && t === C.ACTIVITY_STATUS_OFF)
+            (e === _.ACTIVITY_STATUS_OFF && t === _.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS) ||
+            (e === _.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS && t === _.ACTIVITY_STATUS_OFF)
                 ? "large_only"
-                : (e === C.ACTIVITY_STATUS_ON && t === C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS) ||
-                    (e === C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS && t === C.ACTIVITY_STATUS_ON)
+                : (e === _.ACTIVITY_STATUS_ON && t === _.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS) ||
+                    (e === _.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS && t === _.ACTIVITY_STATUS_ON)
                   ? "small_only"
                   : "all",
         h = s.filter((e) => {
@@ -78,11 +78,11 @@ n.d(
         AI: h,
         Xc: function (e) {
             switch (e) {
-                case C.ACTIVITY_STATUS_OFF:
+                case _.ACTIVITY_STATUS_OFF:
                     return d.intl.string(d.t.FzgQna).toLowerCase();
-                case C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS:
+                case _.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS:
                     return d.intl.string(d.t["1hvuGH"]).toLowerCase();
-                case C.ACTIVITY_STATUS_ON:
+                case _.ACTIVITY_STATUS_ON:
                     return d.intl.string(d.t.fQc5la).toLowerCase();
                 default:
                     return "";
@@ -111,7 +111,7 @@ n.d(
         gS: function (e, t) {
             let n = E(t),
                 i = l._Z.getSetting();
-            if (i === n || _(E(e)) > _(n) != _(i) > _(n)) return null;
+            if (i === n || A(E(e)) > A(n) != A(i) > A(n)) return null;
             let s = f(i, n);
             if (null == s) return null;
             let a = (function (e) {

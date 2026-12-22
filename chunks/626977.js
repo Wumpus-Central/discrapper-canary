@@ -24,8 +24,8 @@ var A = n(832712),
     C = n(477427),
     E = n(393432),
     x = n(652215),
-    I = n(790782),
-    S = n(355097),
+    S = n(790782),
+    I = n(355097),
     b = n(146587),
     y = n(113528);
 function _(e) {
@@ -47,12 +47,12 @@ function _(e) {
                     var e, l, i;
                     ((e = t.guild_id),
                         (l = t.id),
-                        (i = S.vv.UNREADS_ONLY_MENTIONS),
+                        (i = I.vv.UNREADS_ONLY_MENTIONS),
                         A.A.updateChannelOverrideSettings({
                             guildId: e,
                             channelId: l,
                             settings: { flags: (0, E.mD)(f.Ay.getChannelIdFlags(e, l), i) },
-                            label: C.G_.unreads(i === S.vv.UNREADS_ALL_MESSAGES ? I.e.ALL_MESSAGES : I.e.ONLY_MENTIONS),
+                            label: C.G_.unreads(i === I.vv.UNREADS_ALL_MESSAGES ? S.e.ALL_MESSAGES : S.e.ONLY_MENTIONS),
                             location: { object: x.ZSU.NOTIFICATION_SETTING_UNREAD_NOTICE },
                         }),
                         n());
@@ -70,8 +70,8 @@ var T = n(228098),
     D = n(129230),
     L = n(7909),
     k = n(406704),
-    O = n(215741);
-function P(e) {
+    P = n(215741);
+function O(e) {
     let { channel: t, narrow: n } = e,
         s = (0, k.lK)(t);
     return (
@@ -83,10 +83,10 @@ function P(e) {
             });
         }, [t]),
         (0, l.jsxs)("div", {
-            className: M()(O.JD, { [O.sc]: n }),
+            className: M()(P.JD, { [P.sc]: n }),
             children: [
                 (0, l.jsx)(d.E, {
-                    className: O.E5,
+                    className: P.E5,
                     variant: "body-sm/normal",
                     color: "text-default",
                     children: t.isForumPost() ? b.intl.string(b.t["833FDn"]) : b.intl.string(b.t.rEeodK),
@@ -123,10 +123,10 @@ function U(e) {
             });
         }, [t]),
         (0, l.jsxs)("div", {
-            className: M()(O.JD, { [O.sc]: n }),
+            className: M()(P.JD, { [P.sc]: n }),
             children: [
                 (0, l.jsx)(d.E, {
-                    className: O.E5,
+                    className: P.E5,
                     variant: "body-sm/normal",
                     color: "text-default",
                     children: t.isForumPost() ? b.intl.string(b.t.E7oO8u) : b.intl.string(b.t["V/JF2N"]),
@@ -173,7 +173,7 @@ let w = i.memo(function (e) {
     return t.isMediaThread()
         ? null
         : t.isArchivedLockedThread()
-          ? (0, l.jsx)(P, { channel: t, narrow: n })
+          ? (0, l.jsx)(O, { channel: t, narrow: n })
           : t.isLockedThread()
             ? (0, l.jsx)(U, { channel: t, narrow: n })
             : h

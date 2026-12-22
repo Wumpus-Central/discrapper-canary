@@ -17,8 +17,8 @@ var l = n(477900),
     C = n(775602),
     E = n(315982),
     x = n(480900),
-    I = n(311043),
-    S = n(60465),
+    S = n(311043),
+    I = n(60465),
     b = n(409626),
     y = n(422069),
     _ = n(652215),
@@ -31,7 +31,7 @@ var l = n(477900),
     D = n(617020),
     L = n(116833),
     k = n(146587);
-let O = function (e) {
+let P = function (e) {
     let { guild: t, onAccept: n, onClose: i, ...s } = e;
     return (0, l.jsx)(D.k, {
         ...s,
@@ -47,7 +47,7 @@ let O = function (e) {
         subtitle: k.intl.string(k.t.cLuoAc),
     });
 };
-var P = n(73153),
+var O = n(73153),
     U = n(857071);
 let G = null,
     w = null;
@@ -64,7 +64,7 @@ class H extends r.Ay.Store {
         return w === e;
     }
 }
-let B = new H(P.h);
+let B = new H(O.h);
 var V = n(534514),
     K = n(834730),
     z = n(43990),
@@ -99,8 +99,8 @@ let $ = function (e) {
 var q = n(698405),
     Z = n(557722),
     X = n(976860),
-    Y = n(413599),
-    J = n(560010),
+    J = n(413599),
+    Y = n(560010),
     Q = n(696451),
     ee = n(71393),
     et = n(834942),
@@ -231,7 +231,7 @@ class eu extends i.PureComponent {
             null != e && null != t && T.A.ackUserGuildJoinRequest(e.id, t.joinRequestId);
         }
         return (0, l.jsx)(h.aF, {
-            renderModal: (t) => (0, l.jsx)(O, { ...t, onAccept: i, guild: e }),
+            renderModal: (t) => (0, l.jsx)(P, { ...t, onAccept: i, guild: e }),
             onCloseRequest: i,
         });
     };
@@ -254,8 +254,8 @@ class eu extends i.PureComponent {
                 showMemberVerificationModal: f,
                 missingVerificationRole: C,
                 verificationRole: E,
-                useReducedMotion: I,
-                isStaff: S,
+                useReducedMotion: S,
+                isStaff: I,
                 guildJoinRequest: b,
                 showLinkedLobbyApplicationLoadingIndicator: y,
                 requiredLinkedLobbyApplication: T,
@@ -264,7 +264,7 @@ class eu extends i.PureComponent {
                 guild: M,
             } = this.props,
             { shouldShowLurkerModeUpsellPopout: R, shouldShowLurkerModeSuccessPopout: D } = this.state,
-            L = { theme: d, useReducedMotion: I };
+            L = { theme: d, useReducedMotion: S };
         if (null != N && ((e && !h) || t)) ed(L, N);
         else if (e && !h) {
             if (((L.message = k.intl.string(k.t.Hl0Mqh)), null != p && p >= 1e3)) {
@@ -305,7 +305,7 @@ class eu extends i.PureComponent {
                   null === E.tags.guild_connections &&
                       ((L.buttonText = k.intl.string(k.t["6Ge2LG"])), (L.onButtonClick = () => (0, x.b)(E, M.id))))
                 : y || null == T
-                  ? i && !S
+                  ? i && !I
                       ? ((L.message = k.intl.string(k.t["2dThMM"])),
                         (L.buttonText = k.intl.string(k.t["50gfOv"])),
                         (L.onButtonClick = this.handleVerifyPhone))
@@ -371,7 +371,7 @@ function eh(e) {
         a = (0, r.bG)([ee.A], () => ee.A.getGuild(s)),
         o = (0, r.bG)([et.A], () => et.A.getCheck(s)),
         c = t.type === _.rbe.GUILD_ANNOUNCEMENT && null != a && a.features.has(_.GuildFeatures.NEWS),
-        d = (0, r.bG)([J.A], () => (c ? J.A.getFollowerStatsForChannel(t.id) : null)),
+        d = (0, r.bG)([Y.A], () => (c ? Y.A.getFollowerStatsForChannel(t.id) : null)),
         u = (0, r.bG)([U.A], () => U.A.isLurking(s)),
         h = (0, r.bG)([el.default], () => el.default.getCurrentUser()),
         m = h?.isStaff() ?? !1,
@@ -397,16 +397,16 @@ function eh(e) {
                     null == n ||
                         a ||
                         (s(n),
-                        S.default.returnToGameProfile({
+                        I.default.returnToGameProfile({
                             gameId: n.gameId,
                             source: n.source ?? b.GameProfileSources.AnnouncementChannelReturn,
                             initialScrollOffset: n.initialScrollOffset,
                             initialTab: n.tab,
                         }));
                 }, [n, a]),
-                c = (0, r.bG)([I.A], () => (n?.gameId != null ? I.A.getGame(n.gameId) : null));
+                c = (0, r.bG)([S.A], () => (n?.gameId != null ? S.A.getGame(n.gameId) : null));
             i.useEffect(() => {
-                if (c?.id != null) return () => S.default.clearGameProfilePendingReturn(c.id);
+                if (c?.id != null) return () => I.default.clearGameProfilePendingReturn(c.id);
             }, [c?.id]);
             let d = c?.name;
             if (null == c || null == d) return null;
@@ -420,7 +420,7 @@ function eh(e) {
             isFollowable: c,
             shouldShowLurkerModeSuccessPopout: A,
             showLurkerModeUpsellPopout: u && null != a && ei.MJ(_.xBc.SEND_MESSAGES, t),
-            theme: Y.A.theme,
+            theme: J.A.theme,
             canSendMessages: f,
             channelFollowingUsersSeen: null != d ? d.usersSeenEver : null,
             hasVerificationGate: p,

@@ -10,8 +10,8 @@ var i = n(477900),
     g = n(683071),
     m = n(192308),
     A = n(123292),
-    h = n(834730),
-    E = n(793574),
+    E = n(834730),
+    h = n(793574),
     S = n(688810),
     f = n(701273),
     p = n(669815),
@@ -89,7 +89,7 @@ n.d(
                     let e = T.default.getCurrentUser();
                     return (o()(null != e, "GuildBoostingHeader: currentUser cannot be undefined"), e);
                 }),
-                { analyticsLocations: p } = (0, S.Ay)(E.A.GUILD_BOOSTING_SUBSCRIPTION_HEADER);
+                { analyticsLocations: p } = (0, S.Ay)(h.A.GUILD_BOOSTING_SUBSCRIPTION_HEADER);
             if (0 === (0, _.bx)(n.additionalPlans)) return null;
             let { status: I } = n,
                 P = (0, _.$k)(n),
@@ -167,7 +167,7 @@ n.d(
                         ],
                     }),
                     !a &&
-                        (0, i.jsx)(h.E, {
+                        (0, i.jsx)(E.E, {
                             className: j.yW,
                             variant: "body-sm/normal",
                             children: v.intl.format(u.Fr ? v.t.uxYBEa : v.t.k6haR9, {

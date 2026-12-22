@@ -13,9 +13,9 @@ n.d(
                 u = (0, i.bG)([r.A], () => r.A.getPremiumTypeSubscription()),
                 d = null != u && !u.isPurchasedExternally,
                 h = null != u && u.hasPremiumNitroMonthly,
-                C = !0 === a && o === l.xb.ORBS,
-                _ = !0 === a && o === l.xb.DISCOUNT && d && h;
-            return { isEligibleForIncentive: C || _, referralRewardType: o, useAltReferralCardArt: c };
+                _ = !0 === a && o === l.xb.ORBS,
+                A = !0 === a && o === l.xb.DISCOUNT && d && h;
+            return { isEligibleForIncentive: _ || A, referralRewardType: o, useAltReferralCardArt: c };
         },
     },
 );

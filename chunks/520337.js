@@ -17,8 +17,8 @@ var l,
     C = n(167074),
     E = n(734066),
     x = n(419490),
-    I = n(572164),
-    S = n(111994),
+    S = n(572164),
+    I = n(111994),
     b = n(352527),
     y = n(267102),
     _ = n(969632),
@@ -31,8 +31,8 @@ var l,
     D = n(43105),
     L = n(403581),
     k = n(778705),
-    O = n(826673),
-    P = n(255438),
+    P = n(826673),
+    O = n(255438),
     U = n(106537),
     G = n(146587),
     w = n(49999),
@@ -51,12 +51,12 @@ function H(e) {
             [i],
         ),
         d = a.useCallback(() => {
-            ((0, O.Dr)(T.M.ECLAIR_ANNOUNCEMENT),
+            ((0, P.Dr)(T.M.ECLAIR_ANNOUNCEMENT),
                 i(w.i.TAKE_ACTION),
                 (0, k.A)({ subscriptionTier: M.pe.TIER_0, analyticsLocations: r }));
         }, [i, r]),
         { title: u, body: h } =
-            ((t = (0, P.Xq)(M.ks / 1024, { useKibibytes: !0, useSpace: !1 })),
+            ((t = (0, O.Xq)(M.ks / 1024, { useKibibytes: !0, useSpace: !1 })),
             n === R.SUBSCRIBER
                 ? {
                       title: G.intl.formatToPlainString(U.default.BZm6pe, { maxSize: t }),
@@ -110,8 +110,8 @@ var W = n(406704),
     q = n(951260),
     Z = n(74477),
     X = n(87207),
-    Y = n(629016),
-    J = n(576705),
+    J = n(629016),
+    Y = n(576705),
     Q = n(894768),
     ee = n(203982),
     et = n(723702),
@@ -135,8 +135,8 @@ var W = n(406704),
     eE = n(453771),
     ex = n(408018);
 n(321073);
-var eI = n(350835),
-    eS = n(646514),
+var eS = n(350835),
+    eI = n(646514),
     eb = n(81369),
     ey = n(176781),
     e_ = n(523056),
@@ -149,8 +149,8 @@ var eI = n(350835),
     eD = n(831544),
     eL = n(152367),
     ek = n(55730),
-    eO = n(47167),
-    eP = n(994500),
+    eP = n(47167),
+    eO = n(994500),
     eU = n(652215),
     eG =
         (((i = {}).UPLOAD_A_FILE = "UPLOAD_A_FILE"),
@@ -187,10 +187,10 @@ function eH(e) {
         C = (0, eh.s)({ channel: t }),
         E = (0, c.bG)([eg.A], () => eg.A.isInProgress()),
         x = (0, eA.wX)();
-    function I() {
+    function S() {
         (0, ep.Tv)(t, void 0, "Plus Button");
     }
-    function S() {
+    function I() {
         (eC.default.track(eU.HAw.CHANNEL_ATTACH_MENU_USE_APPS_CLICKED), m("/", (0, ex.x7)("/")));
     }
     function b() {
@@ -357,7 +357,7 @@ function eH(e) {
                                 label: e.display,
                                 iconLeft: e.icon,
                                 leadingAccessory: { type: "icon", icon: e.icon },
-                                action: I,
+                                action: S,
                             },
                             "THREAD",
                         );
@@ -369,7 +369,7 @@ function eH(e) {
                                 label: e.display,
                                 iconLeft: e.icon,
                                 leadingAccessory: { type: "icon", icon: e.icon },
-                                action: S,
+                                action: I,
                             },
                             "SLASH_COMMAND",
                         );
@@ -474,17 +474,17 @@ let eK = a.memo(function (e) {
             canOnlyUseTextCommands: L,
             chatInputType: k,
         } = e,
-        O = (0, q.n)("ChannelAttachButton"),
-        P = (0, c.bG)([g.Ay], () => g.Ay.isAppsButtonEnabled),
+        P = (0, q.n)("ChannelAttachButton"),
+        O = (0, c.bG)([g.Ay], () => g.Ay.isAppsButtonEnabled),
         U = (0, y.Us)(),
         F = a.useRef(null),
         K = a.useRef(null),
         ei = (0, c.bG)([Q.A], () => Q.A.getActivities()),
-        es = (0, I.E)(),
+        es = (0, S.E)(),
         ea = (0, c.yK)([x.Ay], () => x.Ay.getNewClipIds()),
         er = (0, c.yK)(
-            [Y.A],
-            () => (l.type === eU.rbe.DM ? ei.filter((e) => !Y.A.getParty(e.party?.id)?.has(l.getRecipientId())) : ei),
+            [J.A],
+            () => (l.type === eU.rbe.DM ? ei.filter((e) => !J.A.getParty(e.party?.id)?.has(l.getRecipientId())) : ei),
             [ei, l],
         ),
         { onShareClick: eo } = (0, b.A)(l.id),
@@ -493,7 +493,7 @@ let eK = a.memo(function (e) {
         eh = (0, E.sw)() && (es || ec),
         { analyticsLocations: em } = (0, f.Ay)(A.A.CHANNEL_ATTACH_BUTTON),
         eg = l.isPrivate(),
-        ep = (0, c.bG)([J.A], () => eg || (J.A.can(eU.xBc.ATTACH_FILES, l) && J.A.can(eU.xBc.SEND_MESSAGES, l)));
+        ep = (0, c.bG)([Y.A], () => eg || (Y.A.can(eU.xBc.ATTACH_FILES, l) && Y.A.can(eU.xBc.SEND_MESSAGES, l)));
     function eA() {
         ((0, d.mM)(
             async () => {
@@ -545,8 +545,8 @@ let eK = a.memo(function (e) {
                         ...t,
                         analyticsLocations: em,
                         channelId: l.id,
-                        initialMainLink: S.oH.ALL_CLIPS,
-                        picker: { onPick: (e) => eo({ clips: [e] }), action: S.qh.SHARE, allowMultiSelect: !0 },
+                        initialMainLink: I.oH.ALL_CLIPS,
+                        picker: { onPick: (e) => eo({ clips: [e] }), action: I.qh.SHARE, allowMultiSelect: !0 },
                     });
             },
             { modalKey: eB.nm },
@@ -609,7 +609,7 @@ let eK = a.memo(function (e) {
                         icon: ey.ClipsIcon,
                         display: G.intl.string(G.t.o034cv),
                         badgeVal: o,
-                        badgeColor: eS.A.colors.BACKGROUND_BRAND.css,
+                        badgeColor: eI.A.colors.BACKGROUND_BRAND.css,
                     }),
                 n && p.push({ type: "CREATE_THREAD", icon: e_.ThreadPlusIcon, display: G.intl.string(G.t.rBIGBL) }),
                 c && p.push({ type: "POLL", icon: eT.PollsIcon, display: G.intl.string(G.t.Flr51u) }),
@@ -620,35 +620,35 @@ let eK = a.memo(function (e) {
                         : p.push({ type: "APP_LAUNCHER", icon: ej.AppsIcon, display: G.intl.string(G.t.hSQgW9) })),
                 r.forEach((e) => {
                     !(0, ek.A)(e, eU.jUm.EMBEDDED) &&
-                        (e.type === eI.$.PLAYING &&
+                        (e.type === eS.$.PLAYING &&
                             (0, ek.A)(e, eU.jUm.JOIN) &&
                             p.push({
                                 type: "INVITE_TO_GAME",
                                 icon: eN.DpadIcon,
                                 display: G.intl.formatToPlainString(G.t["KHLo+F"], {
-                                    channel: (0, eO.m1)(a, N.default, eP.A, !0),
+                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
                                     game: null != e ? e.name : "",
                                 }),
                                 activity: e,
                             }),
-                        e.type === eI.$.LISTENING &&
+                        e.type === eS.$.LISTENING &&
                             (0, ek.A)(e, eU.jUm.SYNC) &&
                             p.push({
                                 type: "INVITE_TO_LISTEN",
                                 icon: ev.UserPlayIcon,
                                 display: G.intl.formatToPlainString(G.t.I479px, {
-                                    channel: (0, eO.m1)(a, N.default, eP.A, !0),
+                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
                             }),
-                        e.type === eI.$.WATCHING &&
+                        e.type === eS.$.WATCHING &&
                             (0, ek.A)(e, eU.jUm.SYNC) &&
                             p.push({
                                 type: "INVITE_TO_WATCH",
                                 icon: eM.EyeIcon,
                                 display: G.intl.formatToPlainString(G.t["EvCP/g"], {
-                                    channel: (0, eO.m1)(a, N.default, eP.A, !0),
+                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -684,7 +684,7 @@ let eK = a.memo(function (e) {
             appContext: U,
             canSendScheduledMessages: ew,
             canSummarizeThreads: eF,
-            isAppsButtonEnabled: !O || P,
+            isAppsButtonEnabled: !P || O,
             canRecordVoiceMessage: eK && ez,
         }),
         { isCoachmarkVisible: e$, dismissCoachmark: eq } = (function (e) {
@@ -708,8 +708,8 @@ let eK = a.memo(function (e) {
             return { eclairAnnouncementVariant: null != a ? l : null, dismissEclairAnnouncement: r };
         })({ isEligible: ep && !e$, location: "ChannelAttachButton" });
     if (0 === eW.length) return null;
-    let eY = (0, s.jsx)(u.PlusLargeIcon, { size: "refresh_sm", color: "currentColor", colorClass: eV.dW }),
-        eJ = (0, s.jsx)(h.Y, {
+    let eJ = (0, s.jsx)(u.PlusLargeIcon, { size: "refresh_sm", color: "currentColor", colorClass: eV.dW }),
+        eY = (0, s.jsx)(h.Y, {
             targetElementRef: K,
             shouldShow: null != ed,
             animation: h.Y.Animation.NONE,
@@ -748,7 +748,7 @@ let eK = a.memo(function (e) {
                     onDoubleClick: ep ? () => F.current?.activateUploadDialogue() : void 0,
                     "aria-haspopup": "menu",
                     ...e,
-                    children: eY,
+                    children: eJ,
                 }),
         });
     return (0, s.jsxs)(s.Fragment, {
@@ -771,7 +771,7 @@ let eK = a.memo(function (e) {
                     "aria-hidden": !0,
                 }),
             }),
-            (0, s.jsx)("div", { className: eV.Jd, children: eJ }),
+            (0, s.jsx)("div", { className: eV.Jd, children: eY }),
             e$ && (0, s.jsx)(z, { targetElementRef: K, onDismiss: eq }),
             null != eZ && (0, s.jsx)(H, { variant: eZ, targetElementRef: K, onDismiss: eX }),
         ],

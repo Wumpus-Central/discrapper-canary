@@ -1,4 +1,4 @@
-n.d(t, { Y: () => C });
+n.d(t, { Y: () => f });
 var l = n(582128),
     i = n(855986),
     r = n(273626),
@@ -21,15 +21,15 @@ function p(e) {
     return i?.title;
 }
 let h = n(568065).Wb,
-    f = [u.Puh.SUBSCRIPTION, u.Puh.SUBSCRIPTION_GROUP];
-function C() {
+    C = [u.Puh.SUBSCRIPTION, u.Puh.SUBSCRIPTION_GROUP];
+function f() {
     let [e, t] = l.useState(0);
     l.useEffect(() => {
-        ((0, a.d2)({ applicationId: h, skuTypes: f, includePricing: !0 }), r.A.getDetectableGames());
+        ((0, a.d2)({ applicationId: h, skuTypes: C, includePricing: !0 }), r.A.getDetectableGames());
     }, [e]);
     let n = (0, i.bG)([s.A], () => s.A.getCollectionsForApplication(h)),
         c = (0, i.bG)([s.A], () => s.A.getFetchStateForApplication(h)),
-        C = l.useMemo(
+        f = l.useMemo(
             () =>
                 null != n
                     ? (function (e) {
@@ -98,12 +98,12 @@ function C() {
                     : [],
             [n],
         ),
-        g = l.useCallback(() => t((e) => e + 1), []);
+        E = l.useCallback(() => t((e) => e + 1), []);
     return {
-        games: C,
+        games: f,
         isLoading: "loading" === c,
         hasError: "error" === c,
-        isEmpty: "success" === c && 0 === C.length,
-        refetch: g,
+        isEmpty: "success" === c && 0 === f.length,
+        refetch: E,
     };
 }

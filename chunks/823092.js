@@ -21,7 +21,7 @@ n.d(
                 d = i.useCallback((e) => {
                     (c(e?.some((e) => e.showNotice() && !e.canCloseEarly?.()) ?? !1), (n.current = 1.4));
                 }, []),
-                C = i.useCallback(
+                y = i.useCallback(
                     (e) => {
                         if (u) {
                             ((0, s.fO)({ duration: 300, intensity: n.current }),
@@ -33,8 +33,8 @@ n.d(
                     },
                     [u],
                 ),
-                O = i.useMemo(() => ({ navigateWithValidation: C, showNotice: u, handleStoreUpdate: d }), [C, u, d]);
-            return (0, r.jsx)(o.Provider, { value: O, children: t });
+                h = i.useMemo(() => ({ navigateWithValidation: y, showNotice: u, handleStoreUpdate: d }), [y, u, d]);
+            return (0, r.jsx)(o.Provider, { value: h, children: t });
         },
     },
 );

@@ -11,15 +11,15 @@ var r = n(503698),
     m = n(999784),
     p = n(146587),
     h = n(88045),
-    f =
+    C =
         (((l = {})[(l.CONTINUE = 0)] = "CONTINUE"),
         (l[(l.UPGRADE = 1)] = "UPGRADE"),
         (l[(l.PURCHASE = 2)] = "PURCHASE"),
         l);
-function C(e) {
+function f(e) {
     return 2 === e ? "expressive" : 0 === e ? "primary" : "active";
 }
-function g(e) {
+function E(e) {
     let {
             primaryIcon: t,
             primaryCTA: n,
@@ -37,18 +37,18 @@ function g(e) {
             loading: o,
             text: r,
         };
-    return 2 === n ? (0, i.jsx)(s.$, { variant: C(n), ...c }) : (0, i.jsx)(s.$, { ...c, variant: C(n) });
+    return 2 === n ? (0, i.jsx)(s.$, { variant: f(n), ...c }) : (0, i.jsx)(s.$, { ...c, variant: f(n) });
 }
-function E(e) {
+function g(e) {
     let {
             onBack: t,
             backText: n,
             primaryIcon: l,
             primaryCTA: r,
             primaryType: s,
-            primaryText: f,
-            primaryTooltip: C,
-            primaryDisabled: E,
+            primaryText: C,
+            primaryTooltip: f,
+            primaryDisabled: g,
             primarySubmitting: S,
             onPrimary: I,
         } = e,
@@ -65,19 +65,19 @@ function E(e) {
             children: [
                 (0, i.jsx)(m.A, {}),
                 (function () {
-                    if (null == r || null == f) return null;
+                    if (null == r || null == C) return null;
                     let e = {
                         primaryIcon: l,
                         primaryCTA: r,
                         primaryType: s,
-                        primaryText: f,
-                        primaryDisabled: E,
+                        primaryText: C,
+                        primaryDisabled: g,
                         primarySubmitting: S,
                         onPrimary: I,
                     };
-                    return null != C
-                        ? (0, i.jsx)(c.m, { text: C, asContainer: !0, children: (0, i.jsx)(g, { ...e }) })
-                        : (0, i.jsx)(g, { ...e, onPrimary: I });
+                    return null != f
+                        ? (0, i.jsx)(c.m, { text: f, asContainer: !0, children: (0, i.jsx)(E, { ...e }) })
+                        : (0, i.jsx)(E, { ...e, onPrimary: I });
                 })(),
             ],
         });
@@ -85,4 +85,4 @@ function E(e) {
         children: (0, i.jsxs)("div", { className: a()(h.eT, { [h.T$]: null == y }), children: [y, A] }),
     });
 }
-((E.CTAType = f), n.d(t, {}, { Ay: E, CY: C, ti: f }));
+((g.CTAType = C), n.d(t, {}, { Ay: g, CY: f, ti: C }));

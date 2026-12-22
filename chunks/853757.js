@@ -47,8 +47,8 @@ var r = n(477900),
     J = n(964486),
     $ = n(913379),
     X = n(976860),
-    Q = n(287809),
-    q = n(144400),
+    q = n(287809),
+    Q = n(144400),
     Z = n(927813),
     ee = n(777334),
     et = n(41984),
@@ -77,7 +77,7 @@ function eh(e) {
         u = i.useRef(null),
         [d, c] = i.useState(!1),
         [f, g] = i.useState(!1),
-        m = (0, h.bG)([Q.default], () => Q.default.getCurrentUser());
+        m = (0, h.bG)([q.default], () => q.default.getCurrentUser());
     (0, J.Ay)(
         () => (
             (u.current = setTimeout(A, ec)),
@@ -151,7 +151,7 @@ function eh(e) {
         hint: p ? b : void 0,
         confirmText: ea.intl.string(ea.t.a3HlgJ),
         cancelText: null != w ? ea.intl.string(ea.t.qIYnPo) : void 0,
-        icon: (0, r.jsx)(q.A, { width: 40, height: 40, className: eu.Lo }),
+        icon: (0, r.jsx)(Q.A, { width: 40, height: 40, className: eu.Lo }),
         onNotificationClick: v,
         onConfirmClick: y,
         onCancelClick: null != w ? x : void 0,

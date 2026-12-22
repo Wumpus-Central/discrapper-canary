@@ -24,8 +24,8 @@ n.d(
                     buttonSubmitting: C,
                     onButtonClick: E,
                     imageSrc: x,
-                    animationSrc: I,
-                    secondaryButtonText: S,
+                    animationSrc: S,
+                    secondaryButtonText: I,
                     onSecondaryButtonClick: b,
                     children: y,
                     useReducedMotion: _ = !1,
@@ -38,7 +38,7 @@ n.d(
             return (
                 null != x
                     ? (N = (0, l.jsx)("img", { alt: "", src: x, className: g.Sl }))
-                    : null != I && (N = (0, l.jsx)(r.a, { importData: I, shouldAnimate: !_, className: g.lY })),
+                    : null != S && (N = (0, l.jsx)(r.a, { importData: S, shouldAnimate: !_, className: g.lY })),
                 (0, l.jsxs)("div", {
                     className: g.iE,
                     children: [
@@ -67,12 +67,12 @@ n.d(
                         (0, l.jsxs)("div", {
                             className: g.UD,
                             children: [
-                                null != S &&
+                                null != I &&
                                     (0, l.jsx)("div", {
                                         className: g.x6,
                                         children: (0, l.jsx)(d.Q, {
                                             textVariant: "body-sm/semibold",
-                                            text: S,
+                                            text: I,
                                             onClick: b,
                                         }),
                                     }),

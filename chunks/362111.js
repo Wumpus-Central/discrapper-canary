@@ -17,13 +17,13 @@ function A(e) {
             onClose: s,
             onAddPaymentSource: u,
             toastContent: A,
-            initialStep: h = c.pn.PAYMENT_ELEMENT,
-            overwriteSubscriptionPaymentSource: E = !1,
+            initialStep: E = c.pn.PAYMENT_ELEMENT,
+            overwriteSubscriptionPaymentSource: h = !1,
         } = e,
         S = (0, d.p)(),
         f = (0, d.Y)({
             addPaymentMethodStepState: S,
-            initialStep: h,
+            initialStep: E,
             prependSteps: [],
             appendSteps: [],
             onReturn: () => {
@@ -36,7 +36,7 @@ function A(e) {
             header: (0, i.jsx)(r.rQ, { title: g.intl.string(g.t.eQ2bLp) }),
             analyticsLocation: n,
             toastContent: A,
-            overwriteSubscriptionPaymentSource: E,
+            overwriteSubscriptionPaymentSource: h,
         });
     return (0, i.jsx)(a.d, {
         transitionState: t,

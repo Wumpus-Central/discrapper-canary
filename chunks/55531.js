@@ -1,2 +1,2 @@
-let i = Object.fromEntries(s(344693).Jc.map((e) => [e.labId, e.content]));
-s.d(t, {}, { A: i });
+let i = Object.fromEntries(s(344693).Jc.map((t) => [t.labId, t.content]));
+s.d(e, {}, { A: i });

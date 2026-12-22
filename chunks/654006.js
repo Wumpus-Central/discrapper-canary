@@ -28,8 +28,8 @@ var I = n(770178),
     _ = n(834730),
     v = n(291747),
     y = n(866665),
-    x = n(101392),
-    N = n(203982),
+    N = n(101392),
+    x = n(203982),
     T = n(960850),
     C = n(233531);
 function j(e) {
@@ -44,9 +44,9 @@ function j(e) {
                     }, 1e3));
             }
             return (
-                N._.subscribe(h.jej.EMPHASIZE_SLOWMODE_COOLDOWN, e),
+                x._.subscribe(h.jej.EMPHASIZE_SLOWMODE_COOLDOWN, e),
                 () => {
-                    N._.unsubscribe(h.jej.EMPHASIZE_SLOWMODE_COOLDOWN, e);
+                    x._.unsubscribe(h.jej.EMPHASIZE_SLOWMODE_COOLDOWN, e);
                 }
             );
         }, []),
@@ -66,7 +66,7 @@ function j(e) {
 }
 function S(e) {
     let { channel: t, isThreadCreation: n = !1 } = e,
-        l = (0, u.bG)([x.A], () => x.A.getSlowmodeCooldownGuess(t.id, n ? x.R.CreateThread : x.R.SendMessage)),
+        l = (0, u.bG)([N.A], () => N.A.getSlowmodeCooldownGuess(t.id, n ? N.R.CreateThread : N.R.SendMessage)),
         s = (0, T._i)(t),
         { rateLimitPerUser: a } = t;
     return (0, i.jsx)(j, { isEnabled: a > 0, rateLimitPerUser: a, isBypassSlowmode: s, slowmodeCooldownGuess: l });
@@ -335,7 +335,7 @@ class ey extends l.PureComponent {
         });
     }
 }
-function ex() {
+function eN() {
     return (0, i.jsxs)("div", {
         className: e_.r$,
         "aria-hidden": !0,
@@ -346,7 +346,7 @@ function ex() {
         ],
     });
 }
-function eN(e) {
+function ex(e) {
     let {
             activityInviteEducationActivity: t,
             isFocused: n,
@@ -366,8 +366,8 @@ function eN(e) {
         _ = A ? E : null,
         v = l.useMemo(() => (null != _ ? [_.displayName] : s), [_, s]),
         y = _?.customTypingIndicator ?? r,
-        x = y?.config ?? null,
-        { rateLimitPerUser: N } = u,
+        N = y?.config ?? null,
+        { rateLimitPerUser: x } = u,
         T = l.useRef(null),
         C = l.useRef(null),
         [j, w] = l.useState(!1),
@@ -390,10 +390,10 @@ function eN(e) {
                     : e.length > 3
                       ? et.intl.format(et.t.Q8lUnE, {})
                       : "";
-        })(v, x),
+        })(v, N),
         L = 1 === v.length ? v[0] : null,
-        k = null == x && j && v.length > 0 && v.length <= 3 ? et.intl.format(et.t["qD/0qZ"], {}) : P,
-        M = v.length > 0 || N > 0 || h,
+        k = null == N && j && v.length > 0 && v.length <= 3 ? et.intl.format(et.t["qD/0qZ"], {}) : P,
+        M = v.length > 0 || x > 0 || h,
         F = !M && null != t,
         V = null;
     if (M) {
@@ -401,10 +401,10 @@ function eN(e) {
             children: [
                 v.length > 0 &&
                     !1 !== m &&
-                    (null != x && (0, U.zM)(x.emojis)
-                        ? (0, i.jsx)(R.A, { config: x, className: e_.n6 })
+                    (null != N && (0, U.zM)(N.emojis)
+                        ? (0, i.jsx)(R.A, { config: N, className: e_.n6 })
                         : f
-                          ? (0, i.jsx)(ex, {})
+                          ? (0, i.jsx)(eN, {})
                           : (0, i.jsx)(c.n, { className: e_.gO, dotRadius: 3.5, themed: !0 })),
                 (0, i.jsx)("span", { className: e_.Qq, "aria-hidden": !0, children: k }),
             ],
@@ -550,7 +550,7 @@ function ej(e) {
             }, [f, I.id, I.type]),
             l.useMemo(() => (null != a && null != c ? { userId: a, config: c } : null), [a, c])),
         y = (0, eo.L)(I.id),
-        x = {
+        N = {
             ...E,
             baseTextColor: (0, m.r)(d.A.colors.INTERACTIVE_TEXT_DEFAULT).hex(),
             activeTextColor: (0, m.r)(d.A.colors.INTERACTIVE_TEXT_DEFAULT).hex(),
@@ -562,5 +562,5 @@ function ej(e) {
             channel: I,
             isThreadCreation: A,
         };
-    return (0, i.jsx)(eN, { ...x, shouldShowLegacyGameInviteCreationBanner: y });
+    return (0, i.jsx)(ex, { ...N, shouldShowLegacyGameInviteCreationBanner: y });
 }

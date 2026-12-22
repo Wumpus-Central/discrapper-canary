@@ -21,9 +21,9 @@ n.d(
                     isCustomGift: p,
                 } = e,
                 { invoicePreview: h } = t,
-                f = (0, o.t4)((e) => e.getGiftSubscriptionPlanId()),
-                C = [];
-            C =
+                C = (0, o.t4)((e) => e.getGiftSubscriptionPlanId()),
+                f = [];
+            f =
                 t.type === r.u$.PREMIUM_GIFT
                     ? (0, i.fk)(h, { isCustomGift: p, isPrepaidPaymentSource: m, subscriptionPlan: n })
                     : (0, i.IY)(h, {
@@ -31,17 +31,17 @@ n.d(
                           invoiceSummaryType: t.type,
                           subscriptionPlan: n,
                           subscriptionTrial: d,
-                          invoicePlanId: f ?? void 0,
+                          invoicePlanId: C ?? void 0,
                       }).lineItems;
-            let g = (0, a.lp)(h, { manualLineItems: C, includeTaxLineItem: !0 }),
-                E = (0, a.Dn)(h);
+            let E = (0, a.lp)(h, { manualLineItems: f, includeTaxLineItem: !0 }),
+                g = (0, a.Dn)(h);
             return (
-                null != E && g.push(E),
+                null != g && E.push(g),
                 (0, l.jsx)(s.Vm, {
                     label: c.intl.string(u.default.eoXh7B),
-                    lineItems: g,
+                    lineItems: E,
                     currency: h.currency,
-                    defaultExpanded: null != E,
+                    defaultExpanded: null != g,
                 })
             );
         },

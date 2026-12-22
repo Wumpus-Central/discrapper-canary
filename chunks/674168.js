@@ -8,14 +8,14 @@ var i = n(477900),
     u = n(366010),
     d = n(866665),
     h = n(408278),
-    C = n(789645),
-    _ = n(403581),
-    A = n(534514),
+    _ = n(789645),
+    A = n(403581),
+    C = n(534514),
     E = n(834730),
     f = n(43990),
     g = n(465794),
-    p = n(326616),
-    T = n(780964),
+    T = n(326616),
+    p = n(780964),
     m = n(766075),
     S = n(287809),
     N = n(927578),
@@ -23,12 +23,12 @@ var i = n(477900),
     O = n(49999),
     L = n(682901),
     b = n(146587),
-    v = n(316632);
-let U = (0, i.jsx)(o.h, { color: "nitro-pink", offsetBottom: -1.25, className: v.D7, "aria-hidden": !0 });
+    U = n(316632);
+let v = (0, i.jsx)(o.h, { color: "nitro-pink", offsetBottom: -1.25, className: U.D7, "aria-hidden": !0 });
 function x(e) {
     let { markAsDismissed: t } = e,
         { theme: n } = (0, c.wR)(),
-        r = (0, p.A)({ location: "custom_call_sound_cta", fallback: b.intl.string(b.t.pj0XBN) });
+        r = (0, T.A)({ location: "custom_call_sound_cta", fallback: b.intl.string(b.t.pj0XBN) });
     return (0, i.jsx)(g.A, {
         size: "sm",
         variantOverride: (0, u.q)(n) ? "primary" : "overlay-primary",
@@ -49,18 +49,18 @@ let R = r.memo(function (e) {
                 : null == t
                   ? b.intl.string(b.t.f2qjw5)
                   : b.intl.string(b.t.SblICW),
-        p = N.Ay.canUseCustomCallSounds(o);
+        T = N.Ay.canUseCustomCallSounds(o);
     return (0, i.jsxs)("div", {
-        className: s()(v.Sp, { [v.BB]: (0, u.q)(l), [v.Zt]: null != r }),
+        className: s()(U.Sp, { [U.BB]: (0, u.q)(l), [U.Zt]: null != r }),
         children: [
-            U,
+            v,
             null != r
                 ? (0, i.jsx)("div", {
-                      className: v.VN,
+                      className: U.VN,
                       children: (0, i.jsx)(d.m, {
                           text: b.intl.string(b.t.cpT0Cq),
                           children: (0, i.jsx)(h.K, {
-                              icon: C.XSmallIcon,
+                              icon: _.XSmallIcon,
                               "aria-label": b.intl.string(b.t.cpT0Cq),
                               size: "sm",
                               variant: "icon-only",
@@ -70,28 +70,28 @@ let R = r.memo(function (e) {
                   })
                 : null,
             (0, i.jsxs)("div", {
-                className: v.ex,
+                className: U.ex,
                 children: [
-                    (0, i.jsx)(_.NitroWheelIcon, { size: "xs", color: "currentColor", className: v.ax }),
-                    (0, i.jsx)(A.D, {
+                    (0, i.jsx)(A.NitroWheelIcon, { size: "xs", color: "currentColor", className: U.ax }),
+                    (0, i.jsx)(C.D, {
                         variant: "heading-xs/semibold",
                         color: "text-strong",
                         children: b.intl.string(b.t.dTbAxx),
                     }),
                 ],
             }),
-            (0, i.jsx)(E.E, { variant: "body-sm/normal", color: "none", className: v.h_, children: g }),
+            (0, i.jsx)(E.E, { variant: "body-sm/normal", color: "none", className: U.h_, children: g }),
             (0, i.jsx)("div", {
-                className: v.lO,
-                children: p
+                className: U.lO,
+                children: T
                     ? (0, i.jsx)(f.$, {
                           size: "sm",
                           onClick: function () {
-                              ((0, m.openUserSettings)(T.WebUserSettings.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
+                              ((0, m.openUserSettings)(p.WebUserSettings.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
                           },
                           text: b.intl.string(b.t.RzWDqY),
                       })
-                    : (0, i.jsx)("div", { className: v.xF, children: (0, i.jsx)(x, { markAsDismissed: r }) }),
+                    : (0, i.jsx)("div", { className: U.xF, children: (0, i.jsx)(x, { markAsDismissed: r }) }),
             }),
         ],
     });

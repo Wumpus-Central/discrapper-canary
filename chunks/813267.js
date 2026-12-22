@@ -11,10 +11,10 @@ var l = n(477900),
     m = n(150934),
     p = n(939249),
     h = n(682689),
-    f = n(143133),
-    C = n(418200),
-    g = n(773669),
-    E = n(97352),
+    C = n(143133),
+    f = n(418200),
+    E = n(773669),
+    g = n(97352),
     S = n(45938),
     I = n(927578),
     y = n(580630),
@@ -29,7 +29,7 @@ var l = n(477900),
     j = n(129230),
     R = n(652215),
     O = n(574892);
-function M(e) {
+function L(e) {
     let {
             planId: t,
             subscriptionPlan: n,
@@ -41,10 +41,10 @@ function M(e) {
             children: m,
         } = e,
         {
-            setSelectedPlanId: f,
-            isRecurringGift: C,
-            setIsRecurringGift: g,
-            loadId: E,
+            setSelectedPlanId: C,
+            isRecurringGift: f,
+            setIsRecurringGift: E,
+            loadId: g,
         } = (0, h.t4)((e) => ({
             setSelectedPlanId: e.setSelectedPlanId,
             isRecurringGift: e.isRecurringGift,
@@ -62,18 +62,18 @@ function M(e) {
         ),
         v = i.useCallback(
             (e) => {
-                (f(t),
-                    g(e),
-                    e !== C &&
+                (C(t),
+                    E(e),
+                    e !== f &&
                         j.default.track(R.HAw.GIFTED_SUBSCRIPTION_RENEWAL_OPTION_SELECTED, {
                             is_recurring_gift: e,
                             subscription_plan_id: t,
                             gift_subscription_plan_id: e ? (0, A.o_)(t) : null,
-                            load_id: E,
+                            load_id: g,
                             location_stack: S,
                         }));
             },
-            [t, C, E, S, f, g],
+            [t, f, g, S, C, E],
         );
     return o
         ? (0, l.jsxs)("div", {
@@ -84,7 +84,7 @@ function M(e) {
                       className: O.Hg,
                       children: y.map((e) => {
                           let { isRecurring: t, label: n } = e,
-                              i = C === t;
+                              i = f === t;
                           return (0, l.jsxs)(
                               p.D,
                               {
@@ -119,7 +119,7 @@ function M(e) {
               children: m,
           });
 }
-var L = n(35587),
+var M = n(35587),
     k = n(387278),
     w = n(664490),
     D = n(268431);
@@ -175,37 +175,37 @@ function B(e) {
             disabled: B,
             isRecurringGiftEnabled: H,
         } = e,
-        W = (0, c.bG)([g.default], () => g.default.locale),
+        W = (0, c.bG)([E.default], () => E.default.locale),
         {
             discountInfo: V,
             setSelectedPlanId: Y,
             setIsRecurringGift: K,
-            isGift: Z,
+            isGift: q,
         } = (0, h.t4)((e) => ({
             discountInfo: e.premiumDiscountInfo,
             setSelectedPlanId: e.setSelectedPlanId,
             setIsRecurringGift: e.setIsRecurringGift,
             isGift: e.isGift,
         })),
-        { giftRecipient: q } = (0, C.Pv)(),
-        z = Z && (0, S.Ik)(q),
-        { discountOffer: $, discountAmountOff: Q, applicablePlan: J } = V,
-        X = (0, c.bG)([E.A], () => E.A.get(u));
+        { giftRecipient: Z } = (0, f.Pv)(),
+        z = q && (0, S.Ik)(Z),
+        { discountOffer: Q, discountAmountOff: $, applicablePlan: J } = V,
+        X = (0, c.bG)([g.A], () => g.A.get(u));
     o()(null != X, "Missing subscriptionPlan");
     let ee = (0, I.m6)(X.id),
         et = z && ee === x.PremiumTypes.TIER_2,
         en = (0, v.k)({ location: `PremiumSwitchPlanSelectOption${et ? "" : "-DISABLED"}` }),
         el = z && (!et || !en || b),
-        ei = (0, L.Sq)(),
-        er = (0, I.L_)({ planId: u, isGift: Z, priceOptions: N, subscriptionPlan: X }),
-        ea = (0, I.y8)(u, !1, Z, N),
+        ei = (0, M.Sq)(),
+        er = (0, I.L_)({ planId: u, isGift: q, priceOptions: N, subscriptionPlan: X }),
+        ea = (0, I.y8)(u, !1, q, N),
         es = null != er && !R,
         eo = i.useCallback(() => {
             let e = F(s, X, {
                 userLocale: W,
                 isEligibleForBOGOPromotion: ei,
                 shouldShowSavingsPercent: es,
-                isGift: Z,
+                isGift: q,
                 planId: u,
                 savingsPercent: er,
                 priceOptions: N,
@@ -223,10 +223,10 @@ function B(e) {
                         children: e.text,
                     }))
                   : null;
-        }, [W, ei, X, s, es, Z, u, er, N, k]),
+        }, [W, ei, X, s, es, q, u, er, N, k]),
         eu = i.useMemo(
-            () => (0, I.D8)(X.interval, Z, j, X.intervalCount, z, ee),
-            [X.interval, X.intervalCount, Z, j, z, ee],
+            () => (0, I.D8)(X.interval, q, j, X.intervalCount, z, ee),
+            [X.interval, X.intervalCount, q, j, z, ee],
         ),
         ec = H && z && (0, A.dI)(u),
         ed =
@@ -246,14 +246,14 @@ function B(e) {
     let eh = R
             ? T.intl.format(T.t.hXcaLT, {
                   price:
-                      O && null != Q && em
-                          ? (0, y.$g)(ea.amount - Q, ea.currency)
+                      O && null != $ && em
+                          ? (0, y.$g)(ea.amount - $, ea.currency)
                           : k
                             ? (0, y.$g)(0, ea.currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
                             : (0, y.$g)(ea.amount, ea.currency),
               })
             : (0, y.$g)(ea.amount, ea.currency),
-        ef = (0, l.jsxs)(l.Fragment, {
+        eC = (0, l.jsxs)(l.Fragment, {
             children: [
                 (0, l.jsxs)("div", {
                     className: a()(D.XM, { [D.PA]: B }),
@@ -292,7 +292,7 @@ function B(e) {
                                 G &&
                                     (0, l.jsxs)("span", {
                                         className: D.bq,
-                                        children: ["(", T.intl.string((0, f.dU)(T.t.ymSxhy, w.default["6LdapR"])), ")"],
+                                        children: ["(", T.intl.string((0, C.dU)(T.t.ymSxhy, w.default["6LdapR"])), ")"],
                                     }),
                                 !z && eo(),
                             ],
@@ -357,8 +357,8 @@ function B(e) {
                                 price: ea,
                                 isEligibleForDiscount: O,
                                 isEligibleForTrial: k,
-                                discountAmountOff: Q,
-                                discountOffer: $,
+                                discountAmountOff: $,
+                                discountOffer: Q,
                                 isDiscountApplicableToPlan: em,
                                 savingsPercent: er,
                             }),
@@ -367,7 +367,7 @@ function B(e) {
             ],
         });
     return ec
-        ? (0, l.jsx)(M, {
+        ? (0, l.jsx)(L, {
               planId: u,
               subscriptionPlan: X,
               planLabel: eu,
@@ -375,7 +375,7 @@ function B(e) {
               selected: b,
               disabled: B,
               onSelect: ep,
-              children: (0, l.jsx)("div", { className: a()(D.G_, D.S4), children: ef }),
+              children: (0, l.jsx)("div", { className: a()(D.G_, D.S4), children: eC }),
           })
         : (0, l.jsx)(p.D, {
               role: "radio",
@@ -384,6 +384,6 @@ function B(e) {
               focusProps: { offset: { left: -4, right: -4, top: 0, bottom: 0 } },
               onClick: ep,
               className: a()(D.G_, { [D.vW]: z && b, [D.Gb]: z }),
-              children: ef,
+              children: eC,
           });
 }

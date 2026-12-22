@@ -3,9 +3,9 @@ var n = r(582128),
     a = r(196765),
     i = r(121894),
     l = r(562519),
-    u = r(129230),
-    s = r(650750),
-    o = r(652215);
+    s = r(129230),
+    o = r(650750),
+    u = r(652215);
 let c = new l.A("a11y_violations"),
     d = (0, a.v)(() => ({ check: null }));
 r.d(
@@ -23,11 +23,11 @@ r.d(
                                 else {
                                     c.add(e);
                                     let a = { rule_id: t, trace: r.join("\n"), hash: n };
-                                    u.default.track(o.HAw.A11Y_RUNTIME_VIOLATION, a);
+                                    s.default.track(u.HAw.A11Y_RUNTIME_VIOLATION, a);
                                 }
                             }
             }, []);
-            (0, s.dL)(e, t);
+            (0, o.dL)(e, t);
         },
         vX: function () {
             var e = d((e) => e.check?.violations ?? null);

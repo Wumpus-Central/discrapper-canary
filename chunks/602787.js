@@ -50,32 +50,32 @@ n.d(
                     };
                 }),
                 { referralTrialOfferId: h } = m,
-                f = (0, a.V)(h),
-                C = !c && !p && null != t,
-                g = !!(C && null != f && (0, i.d)(f, t) && !c),
-                E = (0, r.O)(),
+                C = (0, a.V)(h),
+                f = !c && !p && null != t,
+                E = !!(f && null != C && (0, i.d)(C, t) && !c),
+                g = (0, r.O)(),
                 S =
                     null != t &&
-                    null != E &&
-                    null != E.discount &&
-                    null != E.discount.planIds &&
-                    E.discount.planIds.some((e) => d.hd[e].skuId === t),
-                I = !!(C && null != E && S),
+                    null != g &&
+                    null != g.discount &&
+                    null != g.discount.planIds &&
+                    g.discount.planIds.some((e) => d.hd[e].skuId === t),
+                I = !!(f && null != g && S),
                 y = l.useMemo(
-                    () => null != E && null != E.discount && null != e && (0, s.Ro)(e, E.discount.id),
-                    [E, e],
+                    () => null != g && null != g.discount && null != e && (0, s.Ro)(e, g.discount.id),
+                    [g, e],
                 );
             return l.useMemo(
                 () => ({
                     isPremium: n,
                     isPremiumGroupPurchase: c,
-                    isEligibleForTrial: g,
+                    isEligibleForTrial: E,
                     isEligibleForDiscount: I,
-                    userTrialOffer: f,
-                    discountOffer: E,
+                    userTrialOffer: C,
+                    discountOffer: g,
                     currentInvoiceHasMatchingDiscountOffer: y,
                 }),
-                [n, c, g, I, f, E, y],
+                [n, c, E, I, C, g, y],
             );
         },
     },

@@ -1,19 +1,19 @@
-var n = _(574381),
-    E = _(266665),
-    O = _(253400),
-    c = _(780964),
-    a = _(766075),
-    s = _(8620);
-_.d(
-    e,
+var E = e(574381),
+    n = e(266665),
+    O = e(253400),
+    c = e(780964),
+    a = e(766075),
+    T = e(8620);
+e.d(
+    t,
     {},
     {
-        h: async function (t) {
-            (n.Av &&
+        h: async function (_) {
+            (E.Av &&
                 O.Ay.canSwitchDistribution() &&
-                (0, E.IJ)({ location: "openPhoenixSettings" }, { autoTrackExposure: !1 }) &&
-                (await (0, s.K)()),
-                await (0, a.openUserSettings)(c.WebUserSettings.PHOENIX_PANEL, t));
+                (0, n.IJ)({ location: "openPhoenixSettings" }, { autoTrackExposure: !1 }) &&
+                (await (0, T.K)()),
+                await (0, a.openUserSettings)(c.WebUserSettings.PHOENIX_PANEL, _));
         },
     },
 );

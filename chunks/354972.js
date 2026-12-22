@@ -10,13 +10,13 @@ var l = n(477900),
     m = n(460905),
     p = n(577383),
     h = n(830314),
-    f = n(418205),
-    C = n(652215),
-    g = n(307731),
-    E = n(146587),
+    C = n(418205),
+    f = n(652215),
+    E = n(307731),
+    g = n(146587),
     S = n(290484);
-let I = { section: C.JJy.VOICE_CHANNEL_EFFECTS_EMOJI_PICKER, openPopoutType: "gift_effect_emoji_picker" },
-    y = g.EmojiIntention.GIFT;
+let I = { section: f.JJy.VOICE_CHANNEL_EFFECTS_EMOJI_PICKER, openPopoutType: "gift_effect_emoji_picker" },
+    y = E.EmojiIntention.GIFT;
 function A(e) {
     return (0, l.jsxs)("div", {
         className: S.ZC,
@@ -24,8 +24,8 @@ function A(e) {
             (0, l.jsxs)("div", {
                 className: S.Ry,
                 children: [
-                    (0, l.jsx)(o.E, { variant: "body-md/semibold", children: E.intl.string(E.t.Hl2Ige) }),
-                    (0, l.jsx)(o.E, { variant: "body-sm/normal", children: E.intl.string(E.t.stGFA3) }),
+                    (0, l.jsx)(o.E, { variant: "body-md/semibold", children: g.intl.string(g.t.Hl2Ige) }),
+                    (0, l.jsx)(o.E, { variant: "body-sm/normal", children: g.intl.string(g.t.stGFA3) }),
                 ],
             }),
             e,
@@ -35,13 +35,13 @@ function A(e) {
 function v(e) {
     let { closePopout: t, onSelectEmoji: n } = e;
     return (0, h.G)("gift_emoji")
-        ? (0, l.jsx)(f.A, {
+        ? (0, l.jsx)(C.A, {
               analyticsOverride: I,
               closePopout: t,
               onSelectEmoji: n,
               pickerIntention: y,
               showAddEmojiButton: !1,
-              headerLead: { title: E.intl.string(E.t.Hl2Ige), subtitle: E.intl.string(E.t.stGFA3) },
+              headerLead: { title: g.intl.string(g.t.Hl2Ige), subtitle: g.intl.string(g.t.stGFA3) },
           })
         : (0, l.jsx)(u.l, {
               children: (0, l.jsx)(p.default, {
@@ -69,7 +69,7 @@ n.d(
                 [r, u] = i.useState(!1),
                 p = i.useRef(null),
                 h = a()(S.Qq, S.Ow);
-            function f(e) {
+            function C(e) {
                 let { emoji: n } = e;
                 null != t && (t(n), u(!1));
             }
@@ -81,7 +81,7 @@ n.d(
                 onRequestClose: () => u(!1),
                 renderPopout: (e) => {
                     let { closePopout: t } = e;
-                    return (0, l.jsx)(v, { closePopout: t, onSelectEmoji: f });
+                    return (0, l.jsx)(v, { closePopout: t, onSelectEmoji: C });
                 },
                 children: () =>
                     (0, l.jsx)(d.D, {
@@ -104,7 +104,7 @@ n.d(
                                               className: h,
                                               variant: "body-sm/semibold",
                                               lineClamp: 1,
-                                              children: E.intl.string(E.t.Hl2Ige),
+                                              children: g.intl.string(g.t.Hl2Ige),
                                           }),
                                       ],
                                   })

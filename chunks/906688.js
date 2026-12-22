@@ -9,25 +9,25 @@ var r = n(646514),
     u = n(459793),
     d = n(927018),
     h = n(700696);
-let C = {
+let _ = {
         trophy: r.A.unsafe_rawColors.PRIMARY_400.css,
         locked: r.A.unsafe_rawColors.PRIMARY_400.css,
         unlocked: r.A.unsafe_rawColors.GREEN_330.css,
     },
-    _ = {
+    A = {
         trophy: r.A.unsafe_rawColors.PRIMARY_400.css,
         locked: r.A.unsafe_rawColors.PRIMARY_400.css,
         unlocked: r.A.unsafe_rawColors.GREEN_330.css,
     };
-function A(e) {
+function C(e) {
     let { achievementId: t, unlocked: n, size: r = s._3.SIZE_40 } = e,
-        A = (0, c.Ay)(),
+        C = (0, c.Ay)(),
         E = (0, d.vM)(t);
     if (null == E) return null;
     let f = (0, s.Kj)(r),
-        { name: g, rarity: p } = E,
-        { color: T } = (0, d.ag)(p),
-        m = (0, l.M)(A) ? C : _,
+        { name: g, rarity: T } = E,
+        { color: p } = (0, d.ag)(T),
+        m = (0, l.M)(C) ? _ : A,
         S = (f.size - f.offset - 2 * f.stroke) * 0.8,
         N = f.size - f.stroke,
         I = { width: 0.4 * S, height: 0.4 * S },
@@ -39,7 +39,7 @@ function A(e) {
         children: [
             (0, i.jsx)("div", {
                 className: h.r5,
-                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? T : m.trophy, width: S, height: S }),
+                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? p : m.trophy, width: S, height: S }),
             }),
             !n &&
                 (0, i.jsx)("div", {
@@ -48,9 +48,9 @@ function A(e) {
                     children: (0, i.jsx)(o.LockIcon, { size: "custom", color: m.locked, ...I }),
                 }),
             n &&
-                p === d.md.LEGENDARY &&
+                T === d.md.LEGENDARY &&
                 (0, i.jsx)("div", { className: h.dq, style: O, children: (0, i.jsx)(u.A, { className: h.ox, ...I }) }),
         ],
     });
 }
-((A.Sizes = s._3), n.d(t, {}, { A: A }));
+((C.Sizes = s._3), n.d(t, {}, { A: C }));

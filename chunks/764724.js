@@ -13,18 +13,18 @@ n.d(
                 { priceOptions: n, trialId: u, metadata: c, discountInvoicePreview: d } = e,
                 { isEligibleForDiscount: m, discountOffer: p } = (0, o.i)(),
                 h = (0, a.YJ)(p),
-                f = !0 === n.loaded,
-                C = null != d,
-                [g, E] = (0, i.YV)({
+                C = !0 === n.loaded,
+                f = null != d,
+                [E, g] = (0, i.YV)({
                     items: null != h ? [{ planId: h, quantity: 1 }] : [],
                     renewal: !1,
-                    preventFetch: C || !m || null == h || !f,
+                    preventFetch: f || !m || null == h || !C,
                     trialId: u,
                     paymentSourceId: n.paymentSourceId,
                     currency: n.currency,
                     metadata: c,
                 }),
-                S = C ? d : g,
+                S = f ? d : E,
                 I = l.useMemo(() => {
                     let e = m ? (S ?? null) : null;
                     return {
@@ -32,9 +32,9 @@ n.d(
                         applicablePlan: h,
                         discountInvoicePreview: e,
                         discountAmountOff: null != h ? (0, a.pg)(e, h) : null,
-                        discountInvoiceError: E,
+                        discountInvoiceError: g,
                     };
-                }, [p, h, S, E, m]);
+                }, [p, h, S, g, m]);
             return (
                 (t = (0, s.t4)((e) => {
                     let { setPremiumDiscountInfo: t } = e;

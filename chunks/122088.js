@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => y, jL: () => N, KA: () => S });
+n.d(t, { Ay: () => C, jL: () => p, KA: () => m });
 var r = n(582128),
     i = n(839214),
     a = n(419954),
@@ -78,26 +78,26 @@ function c(e, t, n) {
     );
 }
 var d = n(91871),
-    C = n.n(d),
-    O = n(84571);
-let T = (0, i.D)(() => ({ enabled: !1 }));
-function N(e) {
-    T.setState({ enabled: e });
+    y = n.n(d),
+    h = n(84571);
+let f = (0, i.D)(() => ({ enabled: !1 }));
+function p(e) {
+    f.setState({ enabled: e });
 }
-function S() {
-    return T.useField("enabled");
+function m() {
+    return f.useField("enabled");
 }
-function y(e, t) {
+function C(e, t) {
     let n = r.useMemo(() => (0, a.hl)(e), [e]),
-        i = E(n, t ?? ""),
-        s = E(n, "");
+        i = g(n, t ?? ""),
+        s = g(n, "");
     return r.useMemo(() => {
         let e = new u(),
             t = new u();
         return (c(n, s, t), { node: c(n, i, e) ?? { ...n, layout: [] }, visibleDirectory: e, accessibleDirectory: t });
     }, [i, s, n]);
 }
-function E(e, t) {
+function g(e, t) {
     let n = (function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                 r = new Set(),
@@ -113,11 +113,11 @@ function E(e, t) {
                                 if (n || (null == r && null == i)) return !1;
                                 if ("" === t) return !0;
                                 let a = t.toLowerCase();
-                                for (let e of i ?? []) if (C()(a, e.toLowerCase())) return !0;
+                                for (let e of i ?? []) if (y()(a, e.toLowerCase())) return !0;
                                 let s = !1;
                                 if (null != r) {
-                                    let e = (0, O.O)(r)?.toLowerCase();
-                                    null != e && (s = C()(a, e));
+                                    let e = (0, h.O)(r)?.toLowerCase();
+                                    null != e && (s = y()(a, e));
                                 }
                                 return s;
                             })(e, t, l) || s,
@@ -126,7 +126,7 @@ function E(e, t) {
                     return (!l && (u || c) && r.add(e.key), u || c);
                 };
             return (i(e), r);
-        })(e, t, S()),
+        })(e, t, m()),
         [i, a] = r.useState(n),
         s = (function (e, t) {
             if (e.size !== t.size) return !0;

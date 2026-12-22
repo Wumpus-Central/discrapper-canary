@@ -23,17 +23,17 @@ n.d(
                 m = n?.total === 0,
                 p = e.handleStepChange,
                 h = e.handlePaymentSourceAdd,
-                f = i.useCallback(() => {
+                C = i.useCallback(() => {
                     if (t) return void p(r.pn.GIFT_CUSTOMIZATION);
                 }, [p, t]),
-                C = i.useCallback(
+                f = i.useCallback(
                     () =>
                         d
                             ? (0, l.jsx)(o.Ed, { shouldShowUnifiedHeader: !0 })
                             : (0, l.jsx)(a.RL, { handlePaymentSourceAdd: h }),
                     [d, h],
                 ),
-                g = i.useMemo(
+                E = i.useMemo(
                     () =>
                         (function (e) {
                             let { isGift: t, isFree: n } = e,
@@ -45,11 +45,11 @@ n.d(
                         })({ isGift: t, isFree: m }),
                     [t, m],
                 ),
-                E = i.useMemo(
-                    () => ({ tenantProvidedReviewButtonProps: g, onBack: f, backButtonEligible: t }),
-                    [f, g, t],
+                g = i.useMemo(
+                    () => ({ tenantProvidedReviewButtonProps: E, onBack: C, backButtonEligible: t }),
+                    [C, E, t],
                 );
-            return (0, l.jsx)(s.Y, { ...e, renderStepBody: C, tenantCheckoutFooterProps: E });
+            return (0, l.jsx)(s.Y, { ...e, renderStepBody: f, tenantCheckoutFooterProps: g });
         },
     },
 );

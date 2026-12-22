@@ -25,7 +25,7 @@ function d(e) {
         }),
     });
 }
-function C(e) {
+function y(e) {
     let { icon: t, sizePx: n, positionClassName: r } = e,
         s = a.useMemo(() => ({ width: `${n}px`, height: `${n}px` }), [n]);
     switch (t.shape) {
@@ -59,8 +59,8 @@ n.d(
                 className: u.VD,
                 "aria-hidden": !0,
                 children: [
-                    null != r && (0, i.jsx)(C, { icon: r, sizePx: 40, positionClassName: u.j2 }),
-                    (0, i.jsx)(C, { icon: n, sizePx: 48, positionClassName: u.hU }),
+                    null != r && (0, i.jsx)(y, { icon: r, sizePx: 40, positionClassName: u.j2 }),
+                    (0, i.jsx)(y, { icon: n, sizePx: 48, positionClassName: u.hU }),
                 ],
             });
         },

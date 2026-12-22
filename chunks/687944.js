@@ -11,8 +11,8 @@ var s = n(534514),
     g = n(688810),
     m = n(778705),
     A = n(832946),
-    h = n(97352),
-    E = n(392943),
+    E = n(97352),
+    h = n(392943),
     S = n(927578),
     f = n(580630),
     p = n(511484),
@@ -27,7 +27,7 @@ let C = { page: I.liQ.USER_SETTINGS, section: I.JJy.SETTINGS_PREMIUM, object: I.
 function v(e) {
     let { premiumSubscription: t, discountInfo: n, invoicePreview: r, isDiscountActive: a } = e,
         o = S.Ay.getPlanIdFromInvoice(t, r),
-        u = h.A.get(o);
+        u = E.A.get(o);
     if (null == u || null == r || null == n || null == n.duration || null == n.percentage) return null;
     let c = r.invoiceItems.find((e) => {
         let { subscriptionPlanId: t } = e;
@@ -129,7 +129,7 @@ n.d(
                     renewalChurnDiscountInfo: g,
                     discountOffer: m,
                 } = e,
-                { unsubscribe: h, showCancelModal: f, switchPlans: p } = O(t, r),
+                { unsubscribe: E, showCancelModal: f, switchPlans: p } = O(t, r),
                 T = S.Ay.getPlanIdFromInvoice(t, n),
                 I = (0, b.ux)(m?.expiresAt?.toISOString());
             return (0, A.m1)(T)
@@ -145,7 +145,7 @@ n.d(
                                   (0, i.jsxs)("div", {
                                       className: y.Gp,
                                       children: [
-                                          (0, i.jsx)(E.A, {
+                                          (0, i.jsx)(h.A, {
                                               color: "currentcolor",
                                               className: y.fJ,
                                               "aria-label": _.intl.string(_.t.lpNrPu),
@@ -199,7 +199,7 @@ n.d(
                                                                           size: "md",
                                                                           text: _.intl.string(_.t["ETE/oC"]),
                                                                           loading: s,
-                                                                          onClick: h,
+                                                                          onClick: E,
                                                                       }),
                                                                   ],
                                                               });

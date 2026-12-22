@@ -1,23 +1,23 @@
-var n = _(266665),
-    E = _(125919);
-let O = new (_(626584).A)("PhoenixInstalledState"),
-    c = !1,
-    a = 0;
-_.d(
+var a = n(266665),
+    i = n(125919);
+let c = new (n(626584).A)("PhoenixInstalledState"),
+    s = !1,
+    r = 0;
+n.d(
     e,
     {},
     {
         K: async function () {
-            let t = (0, E.KJ)();
+            let t = (0, i.KJ)();
             try {
-                c = (await (0, E.Xs)()) === !0;
+                s = (await (0, i.Xs)()) === !0;
             } catch (t) {
-                (O.warn("Phoenix install check failed", t), (c = !1));
+                (c.warn("Phoenix install check failed", t), (s = !1));
             }
-            return ((a = t), c);
+            return ((r = t), s);
         },
         l: function () {
-            return (!(0, n.ki)() || (!!(0, E.Oz)() && a === (0, E.KJ)())) && c;
+            return (!(0, a.ki)() || (!!(0, i.Oz)() && r === (0, i.KJ)())) && s;
         },
     },
 );

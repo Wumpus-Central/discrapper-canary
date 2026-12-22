@@ -9,22 +9,22 @@ var i = n(73153),
     u = n(741961),
     d = n(3137),
     h = n(559908),
-    C = n(652215);
-let _ = (0, l.aN)("poggermode_applause", s.A.getSoundpack()),
-    A = !1,
+    _ = n(652215);
+let A = (0, l.aN)("poggermode_applause", s.A.getSoundpack()),
+    C = !1,
     E = !1,
     f = [],
     g = null;
-function p() {
-    (_.stop(), (A = !1));
-}
 function T() {
+    (A.stop(), (C = !1));
+}
+function p() {
     let e = d.A.isEnabled(),
         t = d.A.comboSoundsEnabled;
     return !!e && !!t && null != c.Ay.getChannelId();
 }
 function m() {
-    if (0 === f.length || !T() || E) return;
+    if (0 === f.length || !p() || E) return;
     E = !0;
     let [e, t] = f[f.length - 1];
     ((0, l.Ak)(e, t), (g = setTimeout(S, 1e3)));
@@ -52,27 +52,27 @@ class N extends r.A {
     }
     setVolume(e) {
         let { state: t } = e;
-        t === C.S7L.RTC_CONNECTED ? (_.volume = 0.1) : (_.volume = 1);
+        t === _.S7L.RTC_CONNECTED ? (A.volume = 0.1) : (A.volume = 1);
     }
     handleTypingStop(e) {
         let { userId: t } = e;
-        a.default.getId() === t && p();
+        a.default.getId() === t && T();
     }
     stopAudio() {
-        p();
+        T();
     }
     startAudio() {
-        if (!T()) return;
+        if (!p()) return;
         let e = c.Ay.getChannelId();
         if (null == e) return;
         let t = a.default.getId(),
             n = u.A.isTyping(e, t),
             i = h.Ay.getUserCombo(t, e),
             r = i?.multiplier ?? 1;
-        n && r >= 7 ? A || (_.loop(), (A = !0)) : p();
+        n && r >= 7 ? C || (A.loop(), (C = !0)) : T();
     }
     playAchievementUnlockSound() {
-        T() &&
+        p() &&
             (function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
                     n = o.A.isConnected();

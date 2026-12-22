@@ -8,27 +8,27 @@ if (221552 == n.j) var c = n(28863);
 if (221552 == n.j) var u = n(939249);
 if (221552 == n.j) var d = n(789645);
 var h = n(558001),
-    C = n(835002),
-    _ = n(146587),
-    A = n(323747);
+    _ = n(835002),
+    A = n(146587),
+    C = n(323747);
 n.d(
     t,
     {},
     {
         e: function (e) {
             let { label: t, labelHook: n, count: l, dismissNotice: E, className: f, noticeType: g } = e,
-                p = null != E;
+                T = null != E;
             r.useEffect(() => {
-                (0, h.N)(g, C.YX.VIEWED);
+                (0, h.N)(g, _.YX.VIEWED);
             }, [g]);
-            let T = r.useCallback(() => {
-                    null != E && (E(), (0, h.N)(g, C.YX.DISMISS));
+            let p = r.useCallback(() => {
+                    null != E && (E(), (0, h.N)(g, _.YX.DISMISS));
                 }, [g, E]),
                 m = r.useCallback(() => {
-                    (n(), (0, h.N)(g, C.YX.LEARN_MORE));
+                    (n(), (0, h.N)(g, _.YX.LEARN_MORE));
                 }, [g, n]);
             return (0, i.jsxs)("div", {
-                className: s()(A.I, f),
+                className: s()(C.I, f),
                 children: [
                     (0, i.jsx)(a.CircleInformationIcon, { size: "md" }),
                     (0, i.jsx)(o.E, {
@@ -36,15 +36,15 @@ n.d(
                         color: "interactive-text-active",
                         children:
                             null != l
-                                ? _.intl.format(t, {
+                                ? A.intl.format(t, {
                                       hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: m, children: e }, t),
                                       count: l,
                                   })
-                                : _.intl.format(t, {
+                                : A.intl.format(t, {
                                       hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: m, children: e }, t),
                                   }),
                     }),
-                    p && (0, i.jsx)(u.D, { className: A.b, onClick: T, children: (0, i.jsx)(d.XSmallIcon, {}) }),
+                    T && (0, i.jsx)(u.D, { className: C.b, onClick: p, children: (0, i.jsx)(d.XSmallIcon, {}) }),
                 ],
             });
         },

@@ -10,33 +10,33 @@ var l = n(477900),
     m = n(67480),
     p = n(418200),
     h = n(652215);
-function f(e) {
+function C(e) {
     let { skuId: t, purchaseButtonText: n, checkoutLegalType: l = c.I0.OrbsGameShop, isGift: i = !1 } = e,
         { checkoutReviewButtonLabel: o } = (0, d.t4)((e) => ({
             checkoutReviewButtonLabel: e.checkoutReviewButtonLabel,
         })),
         u = (0, r.bG)([m.A], () => m.A.get(t), [t]),
         p = u?.productLine,
-        f = u?.applicationId,
-        C = (0, r.bG)([s.A], () => (p === h.EZt.SOCIAL_LAYER_GAME_ITEM ? s.A.getApplication(f) : null), [f, p]),
-        { fetched: g, hasAlreadyLinked: E } = (0, a.RD)(C);
+        C = u?.applicationId,
+        f = (0, r.bG)([s.A], () => (p === h.EZt.SOCIAL_LAYER_GAME_ITEM ? s.A.getApplication(C) : null), [C, p]),
+        { fetched: E, hasAlreadyLinked: g } = (0, a.RD)(f);
     return {
         type: l,
         purchaseButtonText: n ?? o,
-        applicationName: C?.name,
-        applicationId: f,
-        shouldAppendDisclaimer: i || (g && E),
+        applicationName: f?.name,
+        applicationId: C,
+        shouldAppendDisclaimer: i || (E && g),
     };
 }
 n.d(
     t,
     {},
     {
-        Bi: f,
+        Bi: C,
         EB: function (e) {
             let { skuId: t, paymentSourceType: n = null, purchaseButtonText: i, isGift: r } = e,
                 { immediateDelivery: a } = (0, u.U)(),
-                s = f({ skuId: t, purchaseButtonText: i, isGift: r, checkoutLegalType: c.I0.GiftGameShop });
+                s = C({ skuId: t, purchaseButtonText: i, isGift: r, checkoutLegalType: c.I0.GiftGameShop });
             return (0, l.jsx)(c._P, { variant: s, paymentSourceType: n, immediateDelivery: a });
         },
         T3: function (e) {

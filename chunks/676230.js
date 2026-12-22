@@ -50,7 +50,7 @@ async function h(e, t) {
     let { billingAddressState: n, analyticsLocation: l } = e;
     return { paymentSource: await (0, r.A8)(n.info, t, l), responseType: "payment-source" };
 }
-let f = {
+let C = {
     [u.he.CARD]: {
         submitAddressStep: async (e) =>
             e.shouldUsePaymentElement
@@ -144,9 +144,9 @@ n.d(
     t,
     {},
     {
-        F: f,
+        F: C,
         i: function (e) {
-            return e in f;
+            return e in C;
         },
     },
 );

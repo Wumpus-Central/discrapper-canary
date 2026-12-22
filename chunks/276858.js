@@ -10,10 +10,10 @@ var l = n(477900),
     m = n(942340),
     p = n(550238),
     h = n(648335),
-    f = n(211528),
-    C = n(682689),
-    g = n(783327),
-    E = n(856383),
+    C = n(211528),
+    f = n(682689),
+    E = n(783327),
+    g = n(856383),
     S = n(240248),
     I = n(166532),
     y = n(676230),
@@ -39,9 +39,9 @@ function b(e) {
             stripeElementsRef: d,
             paymentElementSelectedType: m,
             paymentMethodOrder: h,
-            addressElementKey: C,
-            analyticsContext: g,
-            paymentElementFooter: E,
+            addressElementKey: f,
+            analyticsContext: E,
+            paymentElementFooter: g,
             layout: S,
         } = e,
         T = (0, r.useElements)();
@@ -77,21 +77,21 @@ function b(e) {
                     [P.JD]: m === A.he.PAYPAL,
                 }),
                 children: [
-                    (0, l.jsx)(f.Wf, {
+                    (0, l.jsx)(C.Wf, {
                         ...u,
                         paymentMethodOrder: h,
                         customPaymentMethodIdsToSourceTypes: a,
                         step: t,
                         layout: S,
-                        analyticsContext: g,
+                        analyticsContext: E,
                     }),
-                    b && E,
+                    b && g,
                 ],
             }),
             (0, l.jsxs)("div", {
                 className: s()(P.K_, N ? P.RK : [P.R, P.vg]),
                 children: [
-                    (0, l.jsx)(f.KS, { ...c, internalKey: C, renderAsStandaloneElement: R, billingAddressInfo: n }),
+                    (0, l.jsx)(C.KS, { ...c, internalKey: f, renderAsStandaloneElement: R, billingAddressInfo: n }),
                     N && (0, p.Ro)(n)
                         ? (0, l.jsx)("div", {
                               className: P.J4,
@@ -129,7 +129,7 @@ n.d(
                     customPaymentMethodIdsToSourceTypes: c,
                     paymentMethodOrder: p,
                 } = (0, m.p)({ onSetupError: t, elementsAppearanceOptions: { compact: a } }),
-                h = (0, g.S)();
+                h = (0, E.S)();
             return o || null != u || null == h
                 ? (0, l.jsx)(N, {})
                 : (0, l.jsx)(r.Elements, {
@@ -155,28 +155,28 @@ n.d(
                 } = e,
                 u = i.useRef(null),
                 d = i.useRef(null),
-                [m, g] = i.useState(!1),
+                [m, E] = i.useState(!1),
                 [y, v] = i.useState(!1),
                 P = o === I.pn.CREDIT_CARD_INFORMATION || o === I.pn.PAYMENT_ELEMENT,
                 [x, _] = i.useState(P ? A.he.CARD : null),
                 [b, N] = i.useState(!1),
                 [R, O] = i.useState(void 0),
-                M = (function (e) {
+                L = (function (e) {
                     let { step: t, paymentElementSelectedType: n } = e;
                     return T.has(t) || (t === I.pn.ADDRESS && null != n);
                 })({ step: t, paymentElementSelectedType: x }),
-                L = i.useCallback(() => {
+                M = i.useCallback(() => {
                     O(Date.now().toString());
                 }, []);
             i.useEffect(() => {
                 t === I.pn.PAYMENT_ELEMENT && (d.current = null);
             }, [t]);
-            let k = (0, C.t4)((e) => e.linkWalletEnabled),
+            let k = (0, f.t4)((e) => e.linkWalletEnabled),
                 w = i.useMemo(() => (k ? j : j.filter((e) => "link" !== e)), [k]),
                 D = i.useMemo(
                     () => ({
                         onChange: (e, t) => {
-                            (s && null != l && l.log("PaymentElements onChange event:", e), g(e.complete), _(t));
+                            (s && null != l && l.log("PaymentElements onChange event:", e), E(e.complete), _(t));
                         },
                         onReady: () => {
                             v(!0);
@@ -195,7 +195,7 @@ n.d(
                                     ...r
                                 } = e,
                                 o = r.isNewAddress,
-                                u = (0, f.ZB)(n);
+                                u = (0, C.ZB)(n);
                             (s &&
                                 null != l &&
                                 l.log("AddressElement onChange event:", {
@@ -219,11 +219,11 @@ n.d(
                                 d = (0, p.Qd)(c),
                                 m = (0, p.Ro)(c),
                                 h = t && !d,
-                                C = p.Zk.has(n.country) && m;
+                                f = p.Zk.has(n.country) && m;
                             (!h ||
-                                C ||
+                                f ||
                                 p.im.has(n.country) ||
-                                E.A.captureMessage(
+                                g.A.captureMessage(
                                     m
                                         ? "(Postal Code) AddressElement validity mismatch: Stripe complete but the postal code our API requires is empty"
                                         : "Unexpected AddressElement validity mismatch: Stripe complete but address was computed invalid",
@@ -289,7 +289,7 @@ n.d(
                 _(null);
             }, []);
             return {
-                shouldRenderPaymentElement: M,
+                shouldRenderPaymentElement: L,
                 stripePaymentElementProps: D,
                 stripeAddressElementProps: U,
                 stripeElementsRef: u,
@@ -301,7 +301,7 @@ n.d(
                 returnToPaymentElementStep: F,
                 onBackFromPaymentElement: B,
                 addressElementKey: R,
-                remountAddressElement: L,
+                remountAddressElement: M,
                 clearAddressElement: G,
             };
         },

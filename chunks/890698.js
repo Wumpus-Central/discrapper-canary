@@ -57,31 +57,31 @@ function S(t) {
         { pending: e } = _;
     return null != e && e.projectId === n && e.publishTurnId === l && ((_ = { pending: null }), !0);
 }
-function E(t) {
+function P(t) {
     let { projectId: n } = t;
     return _.pending?.projectId === n && ((_ = { pending: null }), !0);
 }
-let P = new m(u.h, {
+let I = new m(u.h, {
     CONJURE_PUBLISH_EVAL_PENDING: function (t) {
         let { pending: n } = t;
         return ((_ = { pending: n }), !0);
     },
     CONJURE_PUBLISH_EVAL_SUBMITTED: S,
     CONJURE_PUBLISH_EVAL_DISMISSED: S,
-    CONJURE_PROJECT_DELETE_SUCCESS: E,
-    CONJURE_PUBLISH_EVAL_PROJECT_GONE: E,
+    CONJURE_PROJECT_DELETE_SUCCESS: P,
+    CONJURE_PUBLISH_EVAL_PROJECT_GONE: P,
 });
-var I = l(991238),
-    w = l(722268),
+var w = l(991238),
+    E = l(722268),
     v = l(652215),
     y = l(215380),
     C = l(146587);
 let M = 221552 == l.j ? [] : null;
 function N(t, n) {
     let l = (0, i.bG)(
-            [P, r.default],
+            [I, r.default],
             () => {
-                let n = P.getPending();
+                let n = I.getPending();
                 return n?.projectId !== t || n.userId !== r.default.getCurrentUser()?.id ? null : n;
             },
             [t],
@@ -95,14 +95,14 @@ function T(t) {
     return N(t, 0).active;
 }
 function U(t, n, l, i) {
-    let u = (0, w.yE)(t, n),
+    let u = (0, E.yE)(t, n),
         { active: a, soaked: r } = N(t, u?.openedAt ?? 0),
         s = null != a && u?.shownEvalId === a.publishTurnId,
         o = null != u && r && (s || (!l && !i)) ? a : null,
         d = o?.publishTurnId;
     return (
         e.useEffect(() => {
-            null != t && null != d && (0, w.qr)(t, d);
+            null != t && null != d && (0, E.qr)(t, d);
         }, [t, d]),
         o
     );
@@ -159,7 +159,7 @@ function x(t) {
                         var e;
                         let i,
                             r = d.A.getPublishStatus(t.projectId)?.publishedRevision,
-                            s = await (0, I.yD)(t.projectId, {
+                            s = await (0, w.yD)(t.projectId, {
                                 publish_turn_id: t.publishTurnId,
                                 published_revision: r ?? null,
                                 is_internal_employee_only_guild:

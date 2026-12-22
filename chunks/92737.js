@@ -1,1 +1,1 @@
-c.d(p, {}, { X: "monthly-rewards", x: "section" });
+n.d(e, {}, { X: "monthly-rewards", x: "section" });

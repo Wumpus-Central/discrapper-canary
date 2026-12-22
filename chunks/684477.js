@@ -18,10 +18,10 @@ n.d(
                     layout: n,
                     renderStepBody: p,
                     renderLeftColumn: h,
-                    renderRightColumn: f,
-                    renderBottomContent: C,
-                    primaryCTAButtonProps: g,
-                    onBackClick: E,
+                    renderRightColumn: C,
+                    renderBottomContent: f,
+                    primaryCTAButtonProps: E,
+                    onBackClick: g,
                 } = e,
                 { hasPaymentSources: S } = (0, u.j)(),
                 { isExpressCheckoutEnabled: I } = (0, c.t4)((e) => ({
@@ -35,17 +35,17 @@ n.d(
                             ? p()
                             : (0, l.jsxs)(l.Fragment, {
                                   children: [
-                                      (0, l.jsxs)("div", { className: m.D, children: [h(), f()] }),
-                                      null != C && C(),
+                                      (0, l.jsxs)("div", { className: m.D, children: [h(), C()] }),
+                                      null != f && f(),
                                   ],
                               }),
-                    [n, p, h, f, C],
+                    [n, p, h, C, f],
                 ),
-                P = i.useMemo(() => ({ ...g, onClick: A, text: d.intl.string(d.t.XiOHRX) }), [g, A]);
+                P = i.useMemo(() => ({ ...E, onClick: A, text: d.intl.string(d.t.XiOHRX) }), [E, A]);
             return (0, l.jsxs)(l.Fragment, {
                 children: [
                     (0, l.jsx)(a.dZ, { children: v }),
-                    (0, l.jsx)(a.UX, { children: (0, l.jsx)(o.cy, { onBackClick: E, primaryCTAButtonProps: P }) }),
+                    (0, l.jsx)(a.UX, { children: (0, l.jsx)(o.cy, { onBackClick: g, primaryCTAButtonProps: P }) }),
                 ],
             });
         },

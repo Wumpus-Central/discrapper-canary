@@ -10,10 +10,10 @@ let a = "",
     m = "",
     p = "",
     h = "",
-    f = "",
     C = "",
-    g = "",
+    f = "",
     E = "",
+    g = "",
     S = !1,
     I = null,
     y = null,
@@ -29,10 +29,10 @@ function P() {
         (m = ""),
         (p = ""),
         (h = ""),
-        (f = ""),
         (C = ""),
-        (g = ""),
+        (f = ""),
         (E = ""),
+        (g = ""),
         (S = !1),
         (I = null),
         (y = null),
@@ -83,7 +83,7 @@ class b extends l.Ay.Store {
         return u;
     }
     getBillingAddressInfo() {
-        return { name: m, email: p, country: d, line1: h, line2: f, city: C, postalCode: g, state: E };
+        return { name: m, email: p, country: d, line1: h, line2: C, city: f, postalCode: E, state: g };
     }
     get isBillingAddressInfoValid() {
         return S;
@@ -103,10 +103,10 @@ let N = new b(i.h, {
             (d = t.country),
             (m = t.name),
             (h = t.line1),
-            (f = t.line2),
-            (C = t.city),
-            (g = t.postalCode),
-            (E = t.state),
+            (C = t.line2),
+            (f = t.city),
+            (E = t.postalCode),
+            (g = t.state),
             (p = t.email),
             (S = n));
     },
@@ -120,10 +120,10 @@ let N = new b(i.h, {
             (m = l.name),
             (d = l.country),
             (h = l.line1),
-            (f = l.line2),
-            (C = l.city),
-            (g = l.postalCode),
-            (E = l.state),
+            (C = l.line2),
+            (f = l.city),
+            (E = l.postalCode),
+            (g = l.state),
             (p = l.email),
             (S = d.length > 0));
     },

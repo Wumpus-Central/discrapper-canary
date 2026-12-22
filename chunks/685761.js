@@ -19,12 +19,12 @@ n.d(
                 } = e,
                 d = (0, s.J)(t),
                 h = d?.width ?? n,
-                C = d?.height ?? a;
+                _ = d?.height ?? a;
             return (0, i.jsxs)("svg", {
                 ...(0, l.A)(u),
                 xmlns: "http://www.w3.org/2000/svg",
                 width: h,
-                height: C,
+                height: _,
                 fill: "none",
                 viewBox: "0 0 24 24",
                 children: [

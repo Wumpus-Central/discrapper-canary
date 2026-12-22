@@ -11,7 +11,7 @@ function m(e) {
     let { surface: t, applicationId: n, skuId: m } = e,
         p = (0, o.m)(n),
         h = (0, s.x)({ surface: t, skuId: m }),
-        f = l.useMemo(() => {
+        C = l.useMemo(() => {
             if (null == p) return null;
             for (let e of h) {
                 let t = p[e.promotionId];
@@ -19,66 +19,66 @@ function m(e) {
             }
             return null;
         }, [p, h]),
-        C = (0, u.n)({ surface: t, skuId: m }),
-        g = (0, a.j)(f, "pdp.label"),
-        E = (0, a.j)(f, "pdp.tooltip"),
-        S = (0, a.j)(f, "checkout.label"),
-        I = (0, a.j)(f, "checkout.tooltip");
+        f = (0, u.n)({ surface: t, skuId: m }),
+        E = (0, a.j)(C, "pdp.label"),
+        g = (0, a.j)(C, "pdp.tooltip"),
+        S = (0, a.j)(C, "checkout.label"),
+        I = (0, a.j)(C, "checkout.tooltip");
     return (
         (0, a.P)(n, t),
         l.useMemo(() => {
-            if (null == f) return null;
-            let e = (0, r.RD)(f.endsAt);
+            if (null == C) return null;
+            let e = (0, r.RD)(C.endsAt);
             switch (t) {
                 case "gift_customization": {
-                    if (null == C) return null;
-                    let t = (0, r.Ew)(S, C.amount);
+                    if (null == f) return null;
+                    let t = (0, r.Ew)(S, f.amount);
                     if ((0, i.uJ)(t)) return null;
                     return {
-                        id: f.id,
-                        Icon: (0, r.LZ)(f.checkout?.icon ?? null),
+                        id: C.id,
+                        Icon: (0, r.LZ)(C.checkout?.icon ?? null),
                         text: t,
-                        tooltip: (0, r.Ew)(I, C.amount),
+                        tooltip: (0, r.Ew)(I, f.amount),
                         endsAt: e,
-                        flavor: f.flavor,
-                        rewardRequirements: f.rewardRequirements,
+                        flavor: C.flavor,
+                        rewardRequirements: C.rewardRequirements,
                     };
                 }
                 case "pdp":
                 case "card": {
-                    let t = f.pdp,
-                        n = (0, r.Ew)(g, C?.amount ?? null);
+                    let t = C.pdp,
+                        n = (0, r.Ew)(E, f?.amount ?? null);
                     if ((0, i.uJ)(n)) return null;
                     return {
-                        id: f.id,
+                        id: C.id,
                         Icon: (0, r.LZ)(t?.icon ?? null),
                         text: n,
-                        tooltip: (0, r.Ew)(E, C?.amount ?? null),
+                        tooltip: (0, r.Ew)(g, f?.amount ?? null),
                         endsAt: e,
-                        flavor: f.flavor,
-                        rewardRequirements: f.rewardRequirements,
-                        rewardStatus: f.rewardStatus,
+                        flavor: C.flavor,
+                        rewardRequirements: C.rewardRequirements,
+                        rewardStatus: C.rewardStatus,
                     };
                 }
                 case "sku_purchase_badge":
                 case "sku_gift_badge": {
-                    if (null == C) return null;
-                    let n = "sku_gift_badge" === t ? S : g,
-                        l = "sku_gift_badge" === t ? I : E,
-                        a = (0, r.Ew)(n, C.amount);
+                    if (null == f) return null;
+                    let n = "sku_gift_badge" === t ? S : E,
+                        l = "sku_gift_badge" === t ? I : g,
+                        a = (0, r.Ew)(n, f.amount);
                     if ((0, i.uJ)(a)) return null;
                     return {
-                        id: f.id,
+                        id: C.id,
                         Icon: (0, r.LZ)("TAG"),
                         text: d.intl.string(c.default.hriMCc),
-                        tooltip: (0, r.Ew)(l, C.amount),
+                        tooltip: (0, r.Ew)(l, f.amount),
                         endsAt: e,
-                        flavor: f.flavor,
-                        rewardRequirements: f.rewardRequirements,
+                        flavor: C.flavor,
+                        rewardRequirements: C.rewardRequirements,
                     };
                 }
             }
-        }, [t, f, C, g, E, S, I])
+        }, [t, C, f, E, g, S, I])
     );
 }
 n.d(

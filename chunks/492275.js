@@ -15,13 +15,13 @@ n.d(
     {
         A: function (e) {
             let { giftsToNextTier: t, nextTierName: n, nextTierIcon: i, analyticsLocations: p, className: h } = e,
-                { analyticsLocations: f } = (0, o.Ay)();
+                { analyticsLocations: C } = (0, o.Ay)();
             return (
                 (0, u.A)(
                     {
                         name: a.ImpressionNames.GIFTING_BADGE_PROGRESS_BANNER,
                         type: a.ImpressionTypes.VIEW,
-                        properties: { gifts_to_next_tier: t, next_tier: n, location_stack: p ?? f },
+                        properties: { gifts_to_next_tier: t, next_tier: n, location_stack: p ?? C },
                     },
                     { trackOnInitialLoad: !0 },
                 ),

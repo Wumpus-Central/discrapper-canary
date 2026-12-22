@@ -21,24 +21,24 @@ n.d(
                     headerBadgePreset: m,
                     headerBadgeText: p,
                     headerBadgeIcon: h,
-                    headerBadgeVariant: f,
+                    headerBadgeVariant: C,
                 } = e,
-                C = o.intl.string(o.t.q9EGps);
-            n === r.pn.ADD_PAYMENT_STEPS && (C = o.intl.string(o.t.CpOiEO));
-            let g = { headerBadgeText: p, headerBadgeIcon: h, headerBadgeVariant: f };
+                f = o.intl.string(o.t.q9EGps);
+            n === r.pn.ADD_PAYMENT_STEPS && (f = o.intl.string(o.t.CpOiEO));
+            let E = { headerBadgeText: p, headerBadgeIcon: h, headerBadgeVariant: C };
             "beta" === m
-                ? ((g.headerBadgeText = o.intl.string(o.t.oW0eUd)), (g.headerBadgeVariant = "secondary"))
+                ? ((E.headerBadgeText = o.intl.string(o.t.oW0eUd)), (E.headerBadgeVariant = "secondary"))
                 : "trial" === m
-                  ? ((g.headerBadgeText = o.intl.string(s.default["mWL08+"])), (g.headerBadgeIcon = i.TagIcon))
-                  : "promo" === m && (g.headerBadgeText = o.intl.string(s.default.Fjpyfj));
-            let E = null != n && u.includes(n) ? { countryCode: c(l), relocationCountryCode: c(d) } : void 0;
+                  ? ((E.headerBadgeText = o.intl.string(s.default["mWL08+"])), (E.headerBadgeIcon = i.TagIcon))
+                  : "promo" === m && (E.headerBadgeText = o.intl.string(s.default.Fjpyfj));
+            let g = null != n && u.includes(n) ? { countryCode: c(l), relocationCountryCode: c(d) } : void 0;
             return null == t
-                ? { title: C, gradientColor: void 0, ...E, ...g }
+                ? { title: f, gradientColor: void 0, ...g, ...E }
                 : t === a.pe.TIER_0 || t === a.pe.TIER_1
-                  ? { title: C, gradientColor: "nitro-green", ...E, ...g }
+                  ? { title: f, gradientColor: "nitro-green", ...g, ...E }
                   : t === a.pe.TIER_2
-                    ? { title: C, gradientColor: "nitro-pink", ...E, ...g }
-                    : { title: C, ...E, ...g };
+                    ? { title: f, gradientColor: "nitro-pink", ...g, ...E }
+                    : { title: f, ...g, ...E };
         },
     },
 );

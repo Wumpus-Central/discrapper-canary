@@ -11,27 +11,27 @@ var l = n(477900),
     m = n(708791),
     p = n(997101),
     h = n(120700),
-    f = n(677959),
-    C = n(682689),
-    g = n(652215),
-    E = n(330446),
+    C = n(677959),
+    f = n(682689),
+    E = n(652215),
+    g = n(330446),
     S = n(146587),
     I = n(170691);
 let y = new Set([h.C.ORB_CHECKOUT]);
 function A(e) {
     let { onGiftCardRedeemed: t } = e,
-        n = (0, C.t4)((e) => e.unifiedCheckoutFlow);
-    return null != n && y.has(n) ? null : (0, l.jsx)(f.Z4, { className: I.K, onComplete: t });
+        n = (0, f.t4)((e) => e.unifiedCheckoutFlow);
+    return null != n && y.has(n) ? null : (0, l.jsx)(C.Z4, { className: I.K, onComplete: t });
 }
 function v(e) {
     let { onPaymentSourceAdd: t } = e,
-        n = (0, C.t4)((e) => e.unifiedCheckoutFlow),
+        n = (0, f.t4)((e) => e.unifiedCheckoutFlow),
         {
             isGift: i,
             isRecurringGiftCheckout: r,
             checkoutPaymentSources: a,
             checkoutStoreCountry: s,
-        } = (0, C.t4)((e) => ({
+        } = (0, f.t4)((e) => ({
             isGift: e.isGift,
             isRecurringGiftCheckout: e.getIsRecurringGiftCheckout(),
             checkoutPaymentSources: e.get("checkoutPaymentSources"),
@@ -39,11 +39,11 @@ function v(e) {
         })),
         o = (n === h.C.COLLECTIBLES_CHECKOUT && !i) || (n === h.C.PREMIUM_CHECKOUT && i && !r),
         u = s === p.d.BR,
-        c = a.some((e) => e.type === g.hes.PIX);
+        c = a.some((e) => e.type === E.hes.PIX);
     return o && u && !c && null != t
-        ? (0, l.jsx)(f.y, {
+        ? (0, l.jsx)(C.y, {
               className: I.K,
-              text: S.intl.string(E.default.JPRQ9L),
+              text: S.intl.string(g.default.JPRQ9L),
               onClick: () => t({ linkWalletEnabled: !1 }),
           })
         : null;
@@ -62,15 +62,15 @@ function R(e) {
             label: c,
             additionalPaymentSourceDropdownProps: p,
             disabled: h,
-            location: f,
-            onPaymentSourceAdd: g,
+            location: C,
+            onPaymentSourceAdd: E,
             subscriptionPaymentSourceId: I,
             hideCurrencySelect: y,
             hideGiftCardToggle: T,
             hidePaymentSourceDropdown: R,
             pricingOptionToggle: O,
-            resolveInternalState: M,
-            renderCustomPaymentSourceSelectorContent: L,
+            resolveInternalState: L,
+            renderCustomPaymentSourceSelectorContent: M,
         } = e,
         { setPaymentSourceId: k, paymentSourceId: w } = (function (e) {
             let { setPaymentSourceId: t, paymentSourceId: n } = (function () {
@@ -80,7 +80,7 @@ function R(e) {
                             orderRecord: n,
                             isOrderSyncing: l,
                             orderSyncError: i,
-                        } = (0, C.t4)((e) => ({
+                        } = (0, f.t4)((e) => ({
                             paymentSourceId: e.paymentSourceId,
                             setPaymentSourceId: e.setPaymentSourceId,
                             orderRecord: e.orderRecord,
@@ -123,15 +123,15 @@ function R(e) {
                     pendingGiftCardWalletSelection: s,
                     setPendingGiftCardWalletSelection: c,
                 } = e,
-                { isCheckoutDataLoading: m, hasCheckoutContextLoaded: p } = (0, C.t4)((e) => ({
+                { isCheckoutDataLoading: m, hasCheckoutContextLoaded: p } = (0, f.t4)((e) => ({
                     isCheckoutDataLoading: e.get("isCheckoutDataLoading"),
                     hasCheckoutContextLoaded: e.get("hasCheckoutContextLoaded"),
                 })),
                 {
                     dropdownPaymentSources: h,
-                    giftCardsEnabled: f,
-                    dropdownPaymentSourceId: g,
-                    handleDropdownPaymentSourceChange: E,
+                    giftCardsEnabled: C,
+                    dropdownPaymentSourceId: E,
+                    handleDropdownPaymentSourceChange: g,
                     giftCardCheckboxProps: S,
                     walletCoversSubtotal: I,
                     walletCoversTotal: y,
@@ -163,16 +163,16 @@ function R(e) {
                         setPendingGiftCardWalletSelection: p,
                     } = e,
                     h = (0, r.bG)([u.A], () => null != t && u.A.getIsFetching(t.id), [t]),
-                    f = i.useRef(!1);
+                    C = i.useRef(!1);
                 i.useEffect(() => {
                     if (!m) {
-                        f.current = !1;
+                        C.current = !1;
                         return;
                     }
                     if (n) return void p(!1);
                     if (null == t) return;
                     if (h) {
-                        f.current = !0;
+                        C.current = !0;
                         return;
                     }
                     if (!a) return;
@@ -182,7 +182,7 @@ function R(e) {
                         (d(!0), p(!1));
                         return;
                     }
-                    f.current && p(!1);
+                    C.current && p(!1);
                 }, [m, n, t, h, a, s, o, c, l, d, p]);
             })({
                 giftCardWallet: v,
@@ -202,20 +202,20 @@ function R(e) {
                 }, [h]),
                 j = (0, r.bG)([d.A], () => d.A.hidePersonalInformation ?? !1);
             return {
-                giftCardsEnabled: f,
+                giftCardsEnabled: C,
                 giftCardCheckboxProps: S,
                 walletCoversSubtotal: I,
                 walletCoversTotal: y,
                 basePaymentSourceDropdownProps: i.useMemo(
                     () => ({
-                        selectedPaymentSourceId: g,
+                        selectedPaymentSourceId: E,
                         paymentSources: h,
                         defaultPaymentSourceId: N,
                         hidePersonalInformation: j,
-                        onChange: E,
+                        onChange: g,
                         dropdownLoading: m,
                     }),
-                    [g, h, N, j, E, m],
+                    [E, h, N, j, g, m],
                 ),
                 isSubscriptionPaidByWallet: A,
                 hidePersonalInformation: j,
@@ -224,18 +224,18 @@ function R(e) {
         })({
             paymentSourceId: w,
             setPaymentSourceId: k,
-            location: f,
+            location: C,
             subscriptionPaymentSourceId: I,
             pendingGiftCardWalletSelection: D,
             setPendingGiftCardWalletSelection: U,
         }),
         {
-            priceOptions: Z,
-            setCurrency: q,
+            priceOptions: q,
+            setCurrency: Z,
             expressCheckoutVisibilityState: z,
-            isOrderLocked: $,
-            refetchInvoicePreviews: Q,
-        } = (0, C.t4)((e) => ({
+            isOrderLocked: Q,
+            refetchInvoicePreviews: $,
+        } = (0, f.t4)((e) => ({
             priceOptions: e.checkoutPriceOptions,
             setCurrency: e.setCheckoutCurrency,
             expressCheckoutVisibilityState: e.getExpressCheckoutVisibilityState(),
@@ -250,36 +250,36 @@ function R(e) {
         } = z,
         { dropdownCurrencies: en, displayCurrency: el } = (0, P.Jn)(),
         ei = i.useCallback(() => {
-            (U(!0), Q());
-        }, [Q]),
-        er = i.useMemo(() => $ || ee || (h ?? !1), [$, ee, h]),
+            (U(!0), $());
+        }, [$]),
+        er = i.useMemo(() => Q || ee || (h ?? !1), [Q, ee, h]),
         { giftCardCheckboxProps: ea, disabled: es } = i.useMemo(
             () =>
-                null != M
-                    ? M({ giftCardCheckboxProps: F, disabled: er }, { isSubscriptionPaidByWallet: V })
+                null != L
+                    ? L({ giftCardCheckboxProps: F, disabled: er }, { isSubscriptionPaidByWallet: V })
                     : { giftCardCheckboxProps: F, disabled: er },
-            [er, M, F, V],
+            [er, L, F, V],
         ),
         eo = null != ea && !0 === ea.locked,
         eu = i.useMemo(() => {
-            if (null != L)
-                return L({
+            if (null != M)
+                return M({
                     isSubscriptionPaidByWallet: V,
                     selectedSource: W.paymentSources.find((e) => e.id === W.selectedPaymentSourceId),
                     hidePersonalInformation: Y,
                 });
-        }, [L, V, W, Y]),
+        }, [M, V, W, Y]),
         ec = i.useMemo(() => {
             if (!y)
                 return {
                     label: S.intl.string(S.t["/AAR02"]),
-                    selectedCurrency: Z.currency ?? el,
+                    selectedCurrency: q.currency ?? el,
                     currencies: en,
-                    onChange: q,
+                    onChange: Z,
                     disabled: es,
                 };
-        }, [y, Z.currency, el, en, q, es]),
-        ed = i.useMemo(() => ({ ...W, ...p, onPaymentSourceAdd: g }), [W, g, p]),
+        }, [y, q.currency, el, en, Z, es]),
+        ed = i.useMemo(() => ({ ...W, ...p, onPaymentSourceAdd: E }), [W, E, p]),
         em = null != ea && ea.checked,
         ep = K || B || eo,
         eh = i.useMemo(() => {
@@ -288,22 +288,22 @@ function R(e) {
                 t = ea.disabled || es;
             return (0, l.jsx)("div", { className: e, children: (0, l.jsx)(x.o, { ...ea, disabled: t }) });
         }, [G, ea, T, ep, es]),
-        ef = G && em,
-        eC = ef && K && H,
-        eg = !(ef && !K && ep) && !0 !== R,
-        eE = null != eu,
-        eS = eC && ed.paymentSources.length > 0,
+        eC = G && em,
+        ef = eC && K && H,
+        eE = !(eC && !K && ep) && !0 !== R,
+        eg = null != eu,
+        eS = ef && ed.paymentSources.length > 0,
         eI = i.useMemo(() => {
             if (null != eu) return eu;
-            let e = J ? S.intl.string(E.default.BLu9EI) : void 0,
+            let e = J ? S.intl.string(g.default.BLu9EI) : void 0,
                 t = J || et;
             return (0, l.jsx)(s.Ay, {
                 ...ed,
                 disabled: es || eS,
-                addPaymentSourceVariant: eC || t ? "secondary" : "primary",
+                addPaymentSourceVariant: ef || t ? "secondary" : "primary",
                 addPaymentSourceText: e,
             });
-        }, [eu, es, eS, eC, ed, J, et]),
+        }, [eu, es, eS, ef, ed, J, et]),
         [ey, eA] = i.useState(!1);
     return (0, l.jsxs)(l.Fragment, {
         children: [
@@ -320,16 +320,16 @@ function R(e) {
                                 setIsSubmitting: eA,
                             }),
                             fallbackComponent: null,
-                            showDividerBelow: eg,
+                            showDividerBelow: eE,
                         }),
                     ep && eh,
-                    eg && eI,
+                    eE && eI,
                     !ep && eh,
-                    !eE && !ef && void 0 !== ec && (0, l.jsx)(b.q, { ...ec }),
+                    !eg && !eC && void 0 !== ec && (0, l.jsx)(b.q, { ...ec }),
                 ],
             }),
             G ? (0, l.jsx)(A, { onGiftCardRedeemed: ei }) : null,
-            (0, l.jsx)(v, { onPaymentSourceAdd: g }),
+            (0, l.jsx)(v, { onPaymentSourceAdd: E }),
             (0, l.jsx)(_.B, {}),
         ],
     });
@@ -339,7 +339,7 @@ function O(e) {
         { disableSourceChangeTooltipText: r, hasLockedPaymentSource: a } = i.useMemo(
             () =>
                 null != t
-                    ? { hasLockedPaymentSource: !0, disableSourceChangeTooltipText: S.intl.string(E.default.UdSuwf) }
+                    ? { hasLockedPaymentSource: !0, disableSourceChangeTooltipText: S.intl.string(g.default.UdSuwf) }
                     : { hasLockedPaymentSource: !1, disableSourceChangeTooltipText: void 0 },
             [t],
         ),

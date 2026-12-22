@@ -11,10 +11,10 @@ var l = n(477900),
     m = n(854354),
     p = n(886767),
     h = n(69882),
-    f = n(101502),
-    C = n(503698),
-    g = n.n(C),
-    E = n(834730),
+    C = n(101502),
+    f = n(503698),
+    E = n.n(f),
+    g = n(834730),
     S = n(725836),
     I = n(381247),
     y = n(26279),
@@ -37,14 +37,14 @@ function _(e) {
           })
         : (0, l.jsxs)(l.Fragment, {
               children: [
-                  (0, l.jsx)("div", { className: g()(P.yF, P.s3) }),
+                  (0, l.jsx)("div", { className: E()(P.yF, P.s3) }),
                   r.length > 0 &&
                       (0, l.jsx)(I.h, {
                           label: v.intl.string(A.default.eoXh7B),
                           defaultExpanded: null != i,
                           collapsedContent:
                               null != i
-                                  ? (0, l.jsx)(E.E, {
+                                  ? (0, l.jsx)(g.E, {
                                         variant: "body-md/medium",
                                         color: "text-feedback-positive",
                                         children: i,
@@ -99,8 +99,8 @@ let O = (e) => {
         description: h,
     });
 };
-var M = n(744615),
-    L = n(241989),
+var L = n(744615),
+    M = n(241989),
     k = n(818296),
     w = n(977445),
     D = n(525877),
@@ -113,11 +113,11 @@ var M = n(744615),
     V = n(288106),
     Y = n(604913),
     K = n(223311),
-    Z = n(65238),
-    q = n(436912),
+    q = n(65238),
+    Z = n(436912),
     z = n(306396),
-    $ = n(664749),
-    Q = n(518865),
+    Q = n(664749),
+    $ = n(518865),
     J = n(536572),
     X = n(652215),
     ee = n(651365),
@@ -144,14 +144,14 @@ function em(e) {
                     setCompletesCollectAndClaimPromotion: o,
                 } = (0, W.z)(),
                 u = (0, K.A)(X.FYj),
-                c = (0, Z.d3)(u)?.collectionId,
-                d = (0, s.bG)([q.A], () => (null != c ? q.A.getSequencedOffersForCollection(c) : null));
+                c = (0, q.d3)(u)?.collectionId,
+                d = (0, s.bG)([Z.A], () => (null != c ? Z.A.getSequencedOffersForCollection(c) : null));
             (0, i.useEffect)(() => {
-                let e = (0, $.AD)(u, t);
+                let e = (0, Q.AD)(u, t);
                 switch (e?.type) {
                     case Y.hE.COLLECT_AND_CLAIM: {
                         if (null == n) break;
-                        let t = (0, $.L0)(n, u),
+                        let t = (0, Q.L0)(n, u),
                             i = t?.progress;
                         if (null == i) break;
                         let s = Math.min(i.current + (0, z.oO)(n, e.collectionId), i.target);
@@ -170,7 +170,7 @@ function em(e) {
                     }
                     case Y.hE.TARGETED_OFFER: {
                         let { reward: t } = e;
-                        (l(t.collected?.overrideTitle), r(void 0), a((0, Q.lG)(t.flavor)), o(!1));
+                        (l(t.collected?.overrideTitle), r(void 0), a((0, $.lG)(t.flavor)), o(!1));
                         return;
                     }
                     case Y.hE.COLLECTION_SALE: {
@@ -204,10 +204,10 @@ function em(e) {
 }
 var ep = n(418200),
     eh = n(284009),
-    ef = n.n(eh),
-    eC = n(31823),
-    eg = n(427675),
-    eE = n(566980),
+    eC = n.n(eh),
+    ef = n(31823),
+    eE = n(427675),
+    eg = n(566980),
     eS = n(319820),
     eI = n(52635);
 function ey(e) {
@@ -235,9 +235,9 @@ function eP(e) {
             giftRecipient: a,
             ...s
         } = e,
-        o = (0, l.jsx)(L.WH, { sku: t, product: n }),
+        o = (0, l.jsx)(M.WH, { sku: t, product: n }),
         u = ey(t);
-    return (0, l.jsx)(L.f7, {
+    return (0, l.jsx)(M.f7, {
         description: r,
         price: i,
         graphic: o,
@@ -345,10 +345,10 @@ function eO(e) {
                 paymentSourceType: null != t ? t.type : null,
             };
         }),
-        { isGift: c, giftRecipient: C } = (0, ep.Pv)(),
+        { isGift: c, giftRecipient: f } = (0, ep.Pv)(),
         {
-            sku: g,
-            application: E,
+            sku: E,
+            application: g,
             eligiblePaymentGateways: S,
             disabled: I,
         } = (function () {
@@ -356,19 +356,19 @@ function eO(e) {
                     selectedSkuId: e.selectedSkuId,
                     purchaseState: e.purchaseState,
                 })),
-                { application: n } = (0, eC.V)(),
-                l = (0, eg.gU)();
-            ef()(null != e, "Expected selectedSkuId");
+                { application: n } = (0, ef.V)(),
+                l = (0, eE.gU)();
+            eC()(null != e, "Expected selectedSkuId");
             let i = l[e],
                 r = i?.eligiblePaymentGateways;
             return (
-                ef()(null != i, "SKU must exist and be fetched."),
-                ef()(null != n, "Application must exist."),
+                eC()(null != i, "SKU must exist and be fetched."),
+                eC()(null != n, "Application must exist."),
                 {
                     sku: i,
                     application: n,
                     eligiblePaymentGateways: r,
-                    disabled: t === eE.h.PURCHASING || t === eE.h.COMPLETED,
+                    disabled: t === eg.h.PURCHASING || t === eg.h.COMPLETED,
                 }
             );
         })(),
@@ -379,11 +379,11 @@ function eO(e) {
                     return e === d.C.SLAYER_STOREFRONT_CHECKOUT
                         ? (0, l.jsx)(eI.EB, { paymentSourceType: i, skuId: n, isGift: r })
                         : (0, l.jsx)(eI.T3, { paymentSourceType: i });
-                })(r, { skuId: g.id, paymentSourceType: s, isGift: c }),
-            [r, g.id, s, c],
+                })(r, { skuId: E.id, paymentSourceType: s, isGift: c }),
+            [r, E.id, s, c],
         ),
         x = i.useMemo(() => ({ paymentGatewayRestrictions: S, shouldUseUnifiedCheckoutUI: !0 }), [S]),
-        T = (0, f.U)(),
+        T = (0, C.U)(),
         b =
             null != T && T.showPricingOptionToggle
                 ? (0, l.jsx)(O, { pricingOptions: T.pricingOptions, disabled: I })
@@ -399,9 +399,9 @@ function eO(e) {
             hidePaymentSourceDropdown: null != T && !T.showPaymentSourceDropdown,
             hideCurrencySelect: null != T && !T.showCurrencySelect,
         }),
-        { product: R } = (0, eS.AO)({ sku: g }),
+        { product: R } = (0, eS.AO)({ sku: E }),
         {
-            invoiceSummaryContent: L,
+            invoiceSummaryContent: M,
             priceText: w,
             invoiceTotalDueValue: D,
         } = ((t = (0, N.t4)((e) => e.get("checkoutOrderSummary"))),
@@ -441,18 +441,18 @@ function eO(e) {
                     );
                 }
                 return { unifiedInvoiceSummaryProps: null, priceText: "", discount: null };
-            })({ sku: g, invoicePreview: a });
+            })({ sku: E, invoicePreview: a });
             return {
-                invoiceSummaryContent: null != e ? (0, l.jsx)(M.Vm, { ...e }) : null,
+                invoiceSummaryContent: null != e ? (0, l.jsx)(L.Vm, { ...e }) : null,
                 priceText: n,
                 invoiceTotalDueValue: null != a ? (0, G.$g)(a.getAmountDue(), a.currency) : void 0,
             };
-        }, [t, g, a])),
+        }, [t, E, a])),
         U = i.useMemo(() => {
             var e, t;
             return (
                 (e = r),
-                (t = { priceText: w, sku: g, application: E, giftRecipient: C }),
+                (t = { priceText: w, sku: E, application: g, giftRecipient: f }),
                 e === d.C.SLAYER_STOREFRONT_CHECKOUT
                     ? (0, l.jsx)(ex, { ...t })
                     : e === d.C.GUILD_PRODUCT_CHECKOUT
@@ -461,7 +461,7 @@ function eO(e) {
                         ? (0, l.jsx)(eT, { ...t })
                         : (0, l.jsx)(eP, { ...t })
             );
-        }, [r, g, E, C, w]),
+        }, [r, E, g, f, w]),
         F = (0, k.g)(R ?? null),
         H = i.useMemo(
             () =>
@@ -478,7 +478,7 @@ function eO(e) {
                         })(r, n?.orbsReward ?? null, eo.default.locale);
                         if (null != e) return (0, l.jsx)(es.Q, { ...e });
                         let t = (function (e, t, n) {
-                            let l = (0, $.AD)(e, n);
+                            let l = (0, Q.AD)(e, n);
                             switch (l?.type) {
                                 case Y.hE.TARGETED_OFFER:
                                     var i;
@@ -492,7 +492,7 @@ function eO(e) {
                                             : {
                                                   Icon: (0, ea.s)(r?.icon),
                                                   text: (0, et.U)(a),
-                                                  gradientColor: (0, Q.aJ)(i.flavor),
+                                                  gradientColor: (0, $.aJ)(i.flavor),
                                               }
                                     );
                                 case Y.hE.COLLECTION_SALE:
@@ -537,8 +537,8 @@ function eO(e) {
                         });
                     }
                     return null;
-                })(r, { invoicePreview: a, isGift: c, promotion: F, productLine: g.productLine }),
-            [r, a, c, F, g.productLine],
+                })(r, { invoicePreview: a, isGift: c, promotion: F, productLine: E.productLine }),
+            [r, a, c, F, E.productLine],
         ),
         W = i.useMemo(() => (null != H ? { headerBadgeText: v.intl.string(A.default.Fjpyfj) } : {}), [H]);
     return (0, l.jsxs)(l.Fragment, {
@@ -548,12 +548,12 @@ function eO(e) {
             (0, l.jsx)(h.T_, {
                 headerBadgeConfig: W,
                 purchaseItemContent: U,
-                invoiceSummaryContent: L,
+                invoiceSummaryContent: M,
                 paymentMethodContent: j,
                 legalContent: P,
                 promotionalNoticeContent: H,
-                upperInlineNoticeContent: (0, l.jsx)(eR, { application: E }),
-                footerInlineNoticeContent: (0, l.jsx)(eN, { productLine: g.productLine, application: E, isGift: c }),
+                upperInlineNoticeContent: (0, l.jsx)(eR, { application: g }),
+                footerInlineNoticeContent: (0, l.jsx)(eN, { productLine: E.productLine, application: g, isGift: c }),
                 invoiceTotalDueLabel: v.intl.string(A.default.Zxav97),
                 invoiceTotalDueValue: D,
             }),

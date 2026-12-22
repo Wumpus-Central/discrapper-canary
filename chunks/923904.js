@@ -532,7 +532,7 @@ function k(e) {
         e2 = a.useCallback((e) => {
             H((t) => ({ ...t, soundboardVolume: (0, c.pX)(e) }));
         }, []),
-        e8 = a.useMemo(
+        e6 = a.useMemo(
             () =>
                 function () {
                     let [e, t] = a.useState(er.current);
@@ -555,9 +555,9 @@ function k(e) {
                 },
             [er, ef],
         ),
-        e6 = a.useMemo(
+        e8 = a.useMemo(
             () => ({
-                useCurrentTime: e8,
+                useCurrentTime: e6,
                 duration: es,
                 isPlaying: ec,
                 isLoaded: ed,
@@ -614,7 +614,7 @@ function k(e) {
             }),
             [
                 T,
-                e8,
+                e6,
                 es,
                 ec,
                 ed,
@@ -668,7 +668,7 @@ function k(e) {
                 eI,
             ],
         );
-    return (0, n.jsx)(C.Provider, { value: e6, children: R });
+    return (0, n.jsx)(C.Provider, { value: e8, children: R });
 }
 function N() {
     let e = a.useContext(C);

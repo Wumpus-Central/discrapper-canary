@@ -11,8 +11,8 @@ var i = n(477900),
     g = n(28863),
     m = n(289873),
     A = n(834730),
-    h = n(331322),
-    E = n(683071),
+    E = n(331322),
+    h = n(683071),
     S = n(391048),
     f = n(158032),
     p = n(362111),
@@ -253,7 +253,7 @@ function k(e) {
                     : (0, i.jsx)(b.f, {
                           currencies: a,
                           children: F
-                              ? (0, i.jsx)(h.B, {
+                              ? (0, i.jsx)(E.B, {
                                     direction: "horizontal",
                                     align: "center",
                                     gap: 0,
@@ -274,12 +274,12 @@ function k(e) {
         });
     return F
         ? null
-        : (0, i.jsxs)(h.B, {
+        : (0, i.jsxs)(E.B, {
               direction: "vertical",
               align: "start",
               gap: 8,
               children: [
-                  (0, i.jsx)(E.w, { type: "critical", message: M.intl.string(M.t["5mlOCW"]), role: "alert" }),
+                  (0, i.jsx)(h.w, { type: "critical", message: M.intl.string(M.t["5mlOCW"]), role: "alert" }),
                   (0, i.jsx)(d.$, {
                       variant: "secondary",
                       onClick: () => (0, _.$o)(),

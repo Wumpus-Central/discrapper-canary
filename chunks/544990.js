@@ -1,4 +1,4 @@
-n.d(t, { A: () => I });
+n.d(t, { A: () => S });
 var l = n(477900),
     i = n(582128),
     s = n(855986),
@@ -17,9 +17,9 @@ var l = n(477900),
     C = n(786051),
     E = n(559868),
     x = n(146587);
-function I(e) {
-    var t, I;
-    let S,
+function S(e) {
+    var t, S;
+    let I,
         b,
         y,
         _,
@@ -29,9 +29,9 @@ function I(e) {
         v,
         { channel: M, children: R } = e,
         D = (0, s.bG)([A.A], () => A.A.isBlocked(M.getRecipientId()));
-    ((I = t = M.id),
-        (S = (0, s.bG)([m.A], () => m.A.getLastMessage(I))),
-        (b = S?.changelogId),
+    ((S = t = M.id),
+        (I = (0, s.bG)([m.A], () => m.A.getLastMessage(S))),
+        (b = I?.changelogId),
         (y = (0, s.bG)([c.default], () => c.default.locale)),
         (_ = (0, s.bG)([h.A], () => h.A.getChangelog(b ?? "", y), [b, y])),
         (T = (0, g.A)(t)),
@@ -71,15 +71,15 @@ function I(e) {
         }, [T, _]));
     let L = (0, g.A)(M.id),
         k = M.isSystemDM(),
-        O = D && !k && !M.isMultiUserDM(),
-        P = {};
+        P = D && !k && !M.isMultiUserDM(),
+        O = {};
     if (k) {
         let e = L ? x.intl.string(x.t["+KSnWX"]) : x.intl.string(x.t.hvVgAZ);
-        ((P.message = x.intl.string(x.t.Bt2N7D)),
-            (P.subtitle = x.intl.string(x.t["n/Vzkw"])),
-            (P.buttonText = e),
-            (P.buttonIcon = L ? a.WindowLaunchIcon : void 0),
-            (P.onButtonClick = function () {
+        ((O.message = x.intl.string(x.t.Bt2N7D)),
+            (O.subtitle = x.intl.string(x.t["n/Vzkw"])),
+            (O.buttonText = e),
+            (O.buttonIcon = L ? a.WindowLaunchIcon : void 0),
+            (O.onButtonClick = function () {
                 if (L) {
                     (open(E.Do),
                         u.default.track(p.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "chat_blocker", target: E.Do }));
@@ -87,13 +87,13 @@ function I(e) {
                 }
                 open(f.A.getArticleURL(p.MVz.SYSTEM_DMS));
             }),
-            (P.imageSrc = n(388668)));
+            (O.imageSrc = n(388668)));
     } else
-        O &&
-            ((P.message = x.intl.string(x.t["9T6N5/"])),
-            (P.buttonText = x.intl.string(x.t.XyHpKH)),
-            (P.onButtonClick = function () {
+        P &&
+            ((O.message = x.intl.string(x.t["9T6N5/"])),
+            (O.buttonText = x.intl.string(x.t.XyHpKH)),
+            (O.onButtonClick = function () {
                 r.A.unblockUser(M.getRecipientId());
             }));
-    return (0, l.jsx)(C.A, { ...P, children: R });
+    return (0, l.jsx)(C.A, { ...O, children: R });
 }

@@ -10,33 +10,33 @@ var l = n(477900),
     m = n(7807),
     p = n(807348),
     h = n(700046),
-    f = n(146587),
-    C = n(649028);
-let g = [54, 8, 8, 8];
+    C = n(146587),
+    f = n(649028);
+let E = [54, 8, 8, 8];
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { onSelect: t, sound: n } = e,
-                [r, E] = i.useState(!1),
+                [r, g] = i.useState(!1),
                 S = i.useRef(null),
-                I = a()(C.Qq, C.Ow);
+                I = a()(f.Qq, f.Ow);
             function y(e) {
-                (E(!1), t?.(e));
+                (g(!1), t?.(e));
             }
             function A(e) {
                 return (0, l.jsxs)("div", {
-                    className: C.Ry,
+                    className: f.Ry,
                     children: [
                         (0, l.jsxs)("div", {
-                            className: C.__invalid_customGiftHeaderText,
+                            className: f.__invalid_customGiftHeaderText,
                             children: [
-                                (0, l.jsx)(o.E, { variant: "body-md/semibold", children: f.intl.string(f.t.aThJz8) }),
-                                (0, l.jsx)(o.E, { variant: "body-sm/normal", children: f.intl.string(f.t.stGFA3) }),
+                                (0, l.jsx)(o.E, { variant: "body-md/semibold", children: C.intl.string(C.t.aThJz8) }),
+                                (0, l.jsx)(o.E, { variant: "body-sm/normal", children: C.intl.string(C.t.stGFA3) }),
                             ],
                         }),
-                        (0, l.jsx)("div", { className: C.$H, children: e }),
+                        (0, l.jsx)("div", { className: f.$H, children: e }),
                     ],
                 });
             }
@@ -45,7 +45,7 @@ n.d(
                 shouldShow: r,
                 position: "bottom",
                 align: "left",
-                onRequestClose: () => E(!1),
+                onRequestClose: () => g(!1),
                 renderPopout: (e) => {
                     let { closePopout: t } = e;
                     return (0, l.jsx)(c.l, {
@@ -58,7 +58,7 @@ n.d(
                             onSelect: y,
                             analyticsSource: "gift soundboard",
                             soundButtonOverlay: p.If.ADD,
-                            listPadding: g,
+                            listPadding: E,
                             renderHeader: A,
                             defaultSoundsOnly: !0,
                         }),
@@ -66,18 +66,18 @@ n.d(
                 },
                 children: () =>
                     (0, l.jsx)(d.D, {
-                        className: a()(C.kL, C.Ow),
-                        onClick: () => E(!0),
+                        className: a()(f.kL, f.Ow),
+                        onClick: () => g(!0),
                         innerRef: S,
                         children:
                             null == n
                                 ? (0, l.jsxs)("div", {
-                                      className: C.hQ,
+                                      className: f.hQ,
                                       children: [
                                           (0, l.jsx)(m.SoundboardIcon, {
                                               size: "custom",
                                               color: s.A.colors.ICON_STRONG,
-                                              className: C.tc,
+                                              className: f.tc,
                                               width: 14,
                                               height: 14,
                                           }),
@@ -85,12 +85,12 @@ n.d(
                                               className: I,
                                               variant: "body-sm/semibold",
                                               lineClamp: 1,
-                                              children: f.intl.string(f.t.aThJz8),
+                                              children: C.intl.string(C.t.aThJz8),
                                           }),
                                       ],
                                   })
                                 : (0, l.jsxs)("div", {
-                                      className: C.hQ,
+                                      className: f.hQ,
                                       children: [
                                           (0, l.jsx)(o.E, {
                                               className: I,

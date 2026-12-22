@@ -17,23 +17,23 @@ var l = n(582128),
 function C(e) {
     let { user: t, onAcceptSuccess: i, onRejectSuccess: C, onError: E } = e,
         x = (0, f.A)(),
-        [I, S] = l.useState(!1),
+        [S, I] = l.useState(!1),
         [b, y] = l.useState(!1),
         [_, T] = l.useState(!1),
         [j, N] = l.useState(!1),
         [v, M] = l.useState(!1),
-        R = I || b || _,
+        R = S || b || _,
         D = l.useCallback(
             async (e) => {
                 if (!R) {
-                    S(!0);
+                    I(!0);
                     try {
                         (await (0, h.RK)(e), N(!0), i?.());
                     } catch (t) {
                         let e = new a.LG(t);
                         E?.(e);
                     } finally {
-                        S(!1);
+                        I(!1);
                     }
                 }
             },
@@ -72,7 +72,7 @@ function C(e) {
             },
             [R, C, E],
         ),
-        O = l.useCallback(
+        P = l.useCallback(
             async (e) => {
                 if (!R) {
                     if (null != t && null == o.A.getMutualGuilds(t.id)) {
@@ -120,7 +120,7 @@ function C(e) {
             },
             [D, R, t],
         ),
-        P = l.useCallback(
+        O = l.useCallback(
             (e, t, l) => {
                 function i(n, i) {
                     (i && d.WY.updateSetting(n),
@@ -157,11 +157,11 @@ function C(e) {
             [D],
         );
     return {
-        acceptMessageRequest: x ? O : D,
+        acceptMessageRequest: x ? P : D,
         rejectMessageRequest: L,
         rejectAll: k,
-        markAsNotSpam: P,
-        isAcceptLoading: I,
+        markAsNotSpam: O,
+        isAcceptLoading: S,
         isRejectLoading: b,
         isUserProfileLoading: _,
         isOptimisticAccepted: j,

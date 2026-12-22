@@ -1,15 +1,15 @@
-var l = n(582128),
-    r = n(855986),
-    i = n(121681),
-    o = n(492494);
-let a = [];
-n.d(
+var l = a(582128),
+    n = a(855986),
+    r = a(121681),
+    i = a(492494);
+let s = [];
+a.d(
     t,
     {},
     {
         A: function (e) {
-            let t = (0, r.bG)([i.Ay], () => i.Ay.getGuildEmoji(e), [e]);
-            return l.useMemo(() => (null == t ? a : t.filter((t) => (0, o.Eg)(t, e))), [t, e]);
+            let t = (0, n.bG)([r.Ay], () => r.Ay.getGuildEmoji(e), [e]);
+            return l.useMemo(() => (null == t ? s : t.filter((t) => (0, i.Eg)(t, e))), [t, e]);
         },
     },
 );

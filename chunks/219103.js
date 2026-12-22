@@ -11,27 +11,27 @@ var i = n(503698),
     m = n(580630),
     p = n(993408),
     h = n(818348),
-    f = n(146587),
-    C = n(339385),
-    g = n(967957);
-function E(e) {
+    C = n(146587),
+    f = n(339385),
+    E = n(967957);
+function g(e) {
     let { config: t } = e,
         n = t.size ?? "md";
     switch (t.source) {
         case p.D0.NITRO: {
-            let e = (0, l.jsx)(a.NitroWheelIcon, { size: n, color: "currentColor", className: g.Kk });
+            let e = (0, l.jsx)(a.NitroWheelIcon, { size: n, color: "currentColor", className: E.Kk });
             if ("tooltip" === t.displayMode)
                 return (0, l.jsx)(s.m, {
-                    text: f.intl.string(f.t.MPFyJ5),
-                    "aria-label": f.intl.string(f.t.X3Ekj8),
+                    text: C.intl.string(C.t.MPFyJ5),
+                    "aria-label": C.intl.string(C.t.X3Ekj8),
                     children: e,
                 });
             return e;
         }
         case p.D0.THIRDPARTY: {
-            let e = (0, l.jsx)(o.TagIcon, { size: n, color: "currentColor", className: g.Kk });
+            let e = (0, l.jsx)(o.TagIcon, { size: n, color: "currentColor", className: E.Kk });
             if ("tooltip" === t.displayMode)
-                return (0, l.jsx)(s.m, { text: f.intl.string(C.default.DePOcS), children: e });
+                return (0, l.jsx)(s.m, { text: C.intl.string(f.default.DePOcS), children: e });
             return e;
         }
         default:
@@ -53,14 +53,14 @@ function S(e) {
                 ? (0, l.jsxs)(l.Fragment, {
                       children: [
                           (0, l.jsx)(u.A, {
-                              children: f.intl.format(f.t.niC6DK, {
+                              children: C.intl.format(C.t.niC6DK, {
                                   price: d,
                                   discountPercentage: s.discountPercentage,
                               }),
                           }),
                           (0, l.jsx)("span", { "aria-hidden": !0, children: d }),
                           (0, l.jsx)("span", {
-                              className: g.id,
+                              className: E.id,
                               "aria-hidden": !0,
                               children: ` (-${s.discountPercentage}%)`,
                           }),
@@ -68,14 +68,14 @@ function S(e) {
                   })
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
-                          (0, l.jsx)(u.A, { children: f.intl.format(f.t["6C36MF"], { price: d }) }),
+                          (0, l.jsx)(u.A, { children: C.intl.format(C.t["6C36MF"], { price: d }) }),
                           (0, l.jsx)("span", { "aria-hidden": !0, className: a, children: d }),
                       ],
                   });
     return (0, l.jsxs)("div", {
-        className: r()(g.kL, a),
+        className: r()(E.kL, a),
         children: [
-            null != i ? (0, l.jsx)(E, { config: i }) : null,
+            null != i ? (0, l.jsx)(g, { config: i }) : null,
             (0, l.jsx)(c.E, { variant: o, color: "currentColor", lineClamp: 1, children: h }),
         ],
     });
@@ -87,14 +87,14 @@ function I(e) {
                 ? (0, l.jsxs)(l.Fragment, {
                       children: [
                           (0, l.jsx)(u.A, {
-                              children: f.intl.format(f.t.ckguyq, {
+                              children: C.intl.format(C.t.ckguyq, {
                                   orbAmount: t,
                                   discountPercentage: i.discountPercentage,
                               }),
                           }),
                           (0, l.jsx)("span", { "aria-hidden": !0, children: t }),
                           (0, l.jsx)("span", {
-                              className: g.id,
+                              className: E.id,
                               "aria-hidden": !0,
                               children: ` (-${i.discountPercentage}%)`,
                           }),
@@ -102,14 +102,14 @@ function I(e) {
                   })
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
-                          (0, l.jsx)(u.A, { children: f.intl.format(f.t["a/Y8PK"], { orbAmount: t }) }),
+                          (0, l.jsx)(u.A, { children: C.intl.format(C.t["a/Y8PK"], { orbAmount: t }) }),
                           (0, l.jsx)("span", { "aria-hidden": !0, children: t }),
                       ],
                   });
     return (0, l.jsxs)("div", {
-        className: r()(g.kL, n),
+        className: r()(E.kL, n),
         children: [
-            (0, l.jsx)(d.OrbsIcon, { color: "currentColor", size: "sm", className: g.Kk }),
+            (0, l.jsx)(d.OrbsIcon, { color: "currentColor", size: "sm", className: E.Kk }),
             (0, l.jsx)(c.E, { variant: a, color: "currentColor", lineClamp: 1, children: s }),
         ],
     });

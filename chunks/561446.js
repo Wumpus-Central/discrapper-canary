@@ -23,8 +23,8 @@ n.d(
             let { channelId: t, showProfile: n = !1, showTrailingDivider: E = !1 } = e,
                 x = h.default.cast(t),
                 {
-                    joinRequest: I,
-                    isModmin: S,
+                    joinRequest: S,
+                    isModmin: I,
                     guildId: b,
                     maxMembers: y,
                 } = (0, i.cf)([m.A, d.A, u.A], () => {
@@ -43,8 +43,8 @@ n.d(
                     approveRequest: j,
                     rejectRequest: N,
                     submitting: v,
-                } = (0, p.W)(I?.guildId, I?.userId, I?.joinRequestId);
-            return null != I && I.applicationStatus === g.B5.SUBMITTED && S
+                } = (0, p.W)(S?.guildId, S?.userId, S?.joinRequestId);
+            return null != S && S.applicationStatus === g.B5.SUBMITTED && I
                 ? (0, l.jsxs)("div", {
                       className: C.U,
                       children: [
@@ -70,8 +70,8 @@ n.d(
                           n &&
                               (0, l.jsx)(a.$, {
                                   onClick: function () {
-                                      null != I &&
-                                          (0, o.openUserProfileModal)({ userId: I.userId, guildId: I.guildId });
+                                      null != S &&
+                                          (0, o.openUserProfileModal)({ userId: S.userId, guildId: S.guildId });
                                   },
                                   variant: "secondary",
                                   size: "sm",

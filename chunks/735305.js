@@ -10,10 +10,10 @@ var l = n(284009),
     m = n(129230),
     p = n(723702),
     h = n(418200),
-    f = n(166532),
-    C = n(566980),
-    g = n(671334),
-    E = n(652215),
+    C = n(166532),
+    f = n(566980),
+    E = n(671334),
+    g = n(652215),
     S = n(682901);
 n.d(
     t,
@@ -49,11 +49,11 @@ n.d(
                 })),
                 { purchaseErrorBlockRef: R } = (0, u.Gm)(),
                 { paymentAuthenticationState: O } = (0, s.o)(),
-                { isPremiumGroupPurchase: M, isEligibleForTrial: L } = (0, d.i)(),
+                { isPremiumGroupPurchase: L, isEligibleForTrial: M } = (0, d.i)(),
                 { step: k } = (0, o.Ay)(),
                 { isGift: w } = (0, h.Pv)(),
                 D = {
-                    ...(0, g.p)(),
+                    ...(0, E.p)(),
                     paymentSources: A,
                     paymentSourceId: _,
                     setPaymentSourceId: T,
@@ -66,30 +66,30 @@ n.d(
                 U =
                     I ??
                     function () {
-                        l(Object.values(A).length < 1 && null == n ? f.pn.PLAN_SELECT : f.pn.REVIEW, {
-                            trackedFromStep: f.pn.PAYMENT_ELEMENT,
+                        l(Object.values(A).length < 1 && null == n ? C.pn.PLAN_SELECT : C.pn.REVIEW, {
+                            trackedFromStep: C.pn.PAYMENT_ELEMENT,
                         });
                     };
             i()(null != k, "Step should be set here");
             let G = (0, r.A)(() => Date.now(), [k]),
-                F = f.pn.PAYMENT_ELEMENT;
-            return (0, g.Y)({
+                F = C.pn.PAYMENT_ELEMENT;
+            return (0, E.Y)({
                 addPaymentMethodStepState: D,
                 initialStep: F,
-                prependSteps: [f.pn.PROMOTION_INFO],
-                appendSteps: [f.pn.REVIEW, f.pn.CONFIRM],
+                prependSteps: [C.pn.PROMOTION_INFO],
+                appendSteps: [C.pn.REVIEW, C.pn.CONFIRM],
                 useCheckoutStep: !0,
                 analyticsData: t,
-                onReturn: M ? void 0 : U,
+                onReturn: L ? void 0 : U,
                 onComplete: (e) => {
-                    f.l_.has(e)
-                        ? (P(C.h.COMPLETED), l(f.pn.CONFIRM, { trackedFromStep: e }))
-                        : l(f.pn.REVIEW, { trackedFromStep: e });
+                    C.l_.has(e)
+                        ? (P(f.h.COMPLETED), l(C.pn.CONFIRM, { trackedFromStep: e }))
+                        : l(C.pn.REVIEW, { trackedFromStep: e });
                 },
                 onStepChange: (e) => {
                     let { currentStep: n, toStep: l } = e,
                         i = Date.now();
-                    m.default.track(E.HAw.PAYMENT_FLOW_STEP, {
+                    m.default.track(g.HAw.PAYMENT_FLOW_STEP, {
                         ...t,
                         from_step: n,
                         to_step: l,
@@ -97,7 +97,7 @@ n.d(
                         flow_duration_ms: i - x.startTime,
                     });
                 },
-                isEligibleForTrial: L,
+                isEligibleForTrial: M,
                 allowDesktopRedirectPurchase:
                     (0, p.xl)() && null != v && [S.pe.TIER_0, S.pe.TIER_2].includes(v) && !w && null == j,
                 continueSessionToInitialStep: y,

@@ -1,4 +1,4 @@
-n.d(t, { iH: () => I, $K: () => y, Mx: () => S, ri: () => E, kj: () => g, KF: () => C });
+n.d(t, { iH: () => I, $K: () => y, Mx: () => S, ri: () => g, kj: () => E, KF: () => f });
 var l = n(477900);
 n(582128);
 var i = n(503698),
@@ -84,17 +84,17 @@ function h(e) {
         ],
     });
 }
-var f = n(877852);
-function C(e) {
+var C = n(877852);
+function f(e) {
     let { application: t, asset: n, className: i, ...r } = e;
     return (0, l.jsx)(s.A, { application: t, size: s.V.MEDIUM, asset: n, className: i, ...r });
 }
-function g(e) {
+function E(e) {
     let { children: t, className: n, id: i, ...s } = e;
-    return (0, l.jsx)(a.D, { className: r()(f.wx, n), variant: "heading-xl/semibold", id: i, ...s, children: t });
+    return (0, l.jsx)(a.D, { className: r()(C.wx, n), variant: "heading-xl/semibold", id: i, ...s, children: t });
 }
-function E() {
-    return (0, l.jsx)("hr", { className: f.yF });
+function g() {
+    return (0, l.jsx)("hr", { className: C.yF });
 }
 function S(e) {
     let { className: t, title: n, description: i, ...r } = e;
@@ -110,12 +110,12 @@ function S(e) {
 function I(e) {
     let { applicationId: t, storeListingBenefits: n, skuBenefits: i, className: a, ...s } = e;
     return (0, l.jsx)("div", {
-        className: r()(f.iq, a),
+        className: r()(C.iq, a),
         ...s,
-        children: (0, l.jsx)(m, { applicationId: t, storeListingBenefits: n, skuBenefits: i, className: f.gX }),
+        children: (0, l.jsx)(m, { applicationId: t, storeListingBenefits: n, skuBenefits: i, className: C.gX }),
     });
 }
 function y(e) {
     let { children: t, className: n, ...i } = e;
-    return (0, l.jsx)("div", { className: r()(f.kL, n), ...i, children: t });
+    return (0, l.jsx)("div", { className: r()(C.kL, n), ...i, children: t });
 }

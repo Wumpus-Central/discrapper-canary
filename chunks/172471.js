@@ -11,8 +11,8 @@ var i = n(419954),
     g = n(766075),
     m = n(941933),
     A = n(146587),
-    h = n(536854),
-    E = n(72290);
+    E = n(536854),
+    h = n(72290);
 function S() {
     let e = (0, a.bG)([d.default], () => d.default.locale),
         [t, i] = r.useState(e),
@@ -30,18 +30,18 @@ function S() {
                         value: e.value,
                         label: e.name,
                         leading: (0, l.jsx)("div", {
-                            className: h.Jt,
+                            className: E.Jt,
                             "aria-hidden": !0,
-                            children: (0, l.jsx)("img", { alt: "", src: t, className: h.Eb }),
+                            children: (0, l.jsx)("img", { alt: "", src: t, className: E.Eb }),
                         }),
-                        trailing: (0, l.jsx)("span", { className: h.hI, children: A.intl.string(e.localizedName) }),
+                        trailing: (0, l.jsx)("span", { className: E.hI, children: A.intl.string(e.localizedName) }),
                     };
                 }),
             [],
         ),
         f = r.useCallback((e) => {
             (i(e),
-                E.nextTick(() => {
+                h.nextTick(() => {
                     (c.Ay.updateLocale(e),
                         (0, o.Oo)(m.y) && (0, g.openUserSettings)(s.WebUserSettings.LANGUAGE_AND_TIME_PANEL));
                 }));

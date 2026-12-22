@@ -13,14 +13,14 @@ var i,
         (i[(i.ERROR = 3)] = "ERROR"),
         i);
 let h = [],
-    C = new Set(),
-    _ = 0,
-    A = [],
+    _ = new Set(),
+    A = 0,
+    C = [],
     E = 0,
     f = null,
     g = null,
-    p = {},
     T = {},
+    p = {},
     m = null,
     S = new s.A(5e3, 3e5),
     N = 0;
@@ -36,13 +36,13 @@ function O(e, t) {
     );
 }
 function L(e) {
-    let t = Object.keys(T).filter((t) => null == p[t] && e(t));
-    return 0 !== t.length && ((T = t.reduce(O, T)), !0);
+    let t = Object.keys(p).filter((t) => null == T[t] && e(t));
+    return 0 !== t.length && ((p = t.reduce(O, p)), !0);
 }
 function b() {
-    return L((e) => I(e) === T[e]);
+    return L((e) => I(e) === p[e]);
 }
-function v() {
+function U() {
     let e = Object.fromEntries(
             Object.entries(c.default.getCurrentUser()?.labs ?? {}).map((e) => {
                 let [t, n] = e;
@@ -52,7 +52,7 @@ function v() {
         t = null == m || !l()(e, m);
     return ((m = e), t);
 }
-class U extends a.Ay.Store {
+class v extends a.Ay.Store {
     isCurrentLabsRequest(e) {
         return e === f;
     }
@@ -63,13 +63,13 @@ class U extends a.Ay.Store {
         return h;
     }
     canEnableLab(e) {
-        return !C.has(e);
+        return !_.has(e);
     }
     getFetchState() {
-        return _;
+        return A;
     }
     getAvailableLabIds() {
-        return A;
+        return C;
     }
     getAvailableFetchState() {
         return E;
@@ -78,26 +78,26 @@ class U extends a.Ay.Store {
         return 0 === E || (3 === E && Date.now() >= N);
     }
     isLabEnabled(e) {
-        return T[e] ?? I(e);
+        return p[e] ?? I(e);
     }
     isLabUpdating(e) {
-        return null != p[e];
+        return null != T[e];
     }
 }
-let x = new U(o.h, {
+let x = new v(o.h, {
     DISCORD_LABS_FETCH_START: function (e) {
         let { requestId: t } = e;
-        ((f = t), (_ = 1));
+        ((f = t), (A = 1));
     },
     DISCORD_LABS_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n, lockedLabIds: i } = e;
         if (t !== f) return !1;
-        ((h = n.filter(u.ZK)), (C = new Set(i.filter(u.ZK))), (_ = 2));
+        ((h = n.filter(u.ZK)), (_ = new Set(i.filter(u.ZK))), (A = 2));
     },
     DISCORD_LABS_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
         if (t !== f) return !1;
-        _ = 3;
+        A = 3;
     },
     DISCORD_LABS_AVAILABLE_FETCH_START: function (e) {
         let { requestId: t } = e;
@@ -106,7 +106,7 @@ let x = new U(o.h, {
     DISCORD_LABS_AVAILABLE_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n } = e;
         if (t !== g) return !1;
-        ((A = n.filter(u.ZK)), (E = 2), S.succeed());
+        ((C = n.filter(u.ZK)), (E = 2), S.succeed());
     },
     DISCORD_LABS_AVAILABLE_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
@@ -115,38 +115,38 @@ let x = new U(o.h, {
     },
     DISCORD_LABS_SET_ENABLED_START: function (e) {
         let { requestId: t, labId: n, enabled: i } = e;
-        ((T = { ...T, [n]: i }), (p = { ...p, [n]: t }));
+        ((p = { ...p, [n]: i }), (T = { ...T, [n]: t }));
     },
     DISCORD_LABS_SET_ENABLED_SUCCESS: function (e) {
         let { requestId: t, labId: n } = e;
-        if (p[n] !== t) return !1;
-        ((p = O(p, n)), b());
+        if (T[n] !== t) return !1;
+        ((T = O(T, n)), b());
     },
     DISCORD_LABS_SET_ENABLED_FAILURE: function (e) {
         let { requestId: t, labId: n } = e;
-        if (p[n] !== t) return !1;
-        ((p = O(p, n)), (T = O(T, n)));
+        if (T[n] !== t) return !1;
+        ((T = O(T, n)), (p = O(p, n)));
     },
     CURRENT_USER_UPDATE: function () {
-        let e = v(),
+        let e = U(),
             t = b();
         return e || t;
     },
     CONNECTION_OPEN: function () {
-        let e = v(),
+        let e = U(),
             t = L(() => !0);
         return e || t;
     },
     LOGOUT: function () {
         ((h = []),
-            (C = new Set()),
-            (_ = 0),
-            (A = []),
+            (_ = new Set()),
+            (A = 0),
+            (C = []),
             (E = 0),
             (f = null),
             (g = null),
-            (p = {}),
             (T = {}),
+            (p = {}),
             (m = null),
             S.succeed(),
             (N = 0));

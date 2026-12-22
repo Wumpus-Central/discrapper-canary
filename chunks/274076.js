@@ -20,13 +20,13 @@ n.d(
                     giftRecipient: n,
                     selectedGiftStyle: i,
                     emojiConfetti: h,
-                    soundEffect: f,
-                    setEmojiConfetti: C,
-                    setSoundEffect: g,
+                    soundEffect: C,
+                    setEmojiConfetti: f,
+                    setSoundEffect: E,
                 } = (0, s.Pv)(),
-                E = (0, u.lo)(n, t),
-                S = E === u.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD,
-                I = E !== u.tB.DEFAULT;
+                g = (0, u.lo)(n, t),
+                S = g === u.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD,
+                I = g !== u.tB.DEFAULT;
             return (0, l.jsxs)("div", {
                 children: [
                     I &&
@@ -53,12 +53,12 @@ n.d(
                             className: r()(p.b7, p.Ow),
                             children: [
                                 (0, l.jsx)(o.A, {
-                                    sound: f,
+                                    sound: C,
                                     onSelect: function (e) {
-                                        null != g && g(null == e ? void 0 : e);
+                                        null != E && E(null == e ? void 0 : e);
                                     },
                                 }),
-                                (0, l.jsx)(m.A, { setEmojiConfetti: C, emojiConfetti: null == h ? void 0 : h }),
+                                (0, l.jsx)(m.A, { setEmojiConfetti: f, emojiConfetti: null == h ? void 0 : h }),
                             ],
                         }),
                     (0, l.jsx)("div", { className: p.__invalid_selectPlanDivider }),

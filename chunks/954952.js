@@ -4,12 +4,12 @@ var i = n(477900),
     s = n(345394);
 function a(e) {
     let { alt: t, ariaLabel: n, ariaHidden: a, role: o, width: c, height: u, className: d, style: h } = e,
-        C = r.useMemo(
+        _ = r.useMemo(
             () => (0, l.H)({ width: c, height: u, intrinsicWidth: 288, intrinsicHeight: 192, style: h }),
             [c, u, h],
         );
     return (0, i.jsx)("img", {
-        style: C,
+        style: _,
         src: s.A,
         className: (0, l.Z)(d),
         alt: t,

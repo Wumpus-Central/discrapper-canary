@@ -1,23 +1,23 @@
 var a = n(477900),
-    s = n(582128),
-    i = n(866665),
+    i = n(582128),
+    s = n(866665),
     r = n(43990),
     l = n(721157),
-    d = n(555393),
-    c = n(146587);
+    c = n(555393),
+    d = n(146587);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let t = (0, d.N)(),
+            let t = (0, c.N)(),
                 n =
                     (t?.reason ?? null) === l.ON.TRIAL_USER_NOT_ELIGIBLE
-                        ? c.intl.string(c.t["2S/5mX"])
-                        : c.intl.string(c.t.GcPSts),
-                o = s.useRef(null);
+                        ? d.intl.string(d.t["2S/5mX"])
+                        : d.intl.string(d.t.GcPSts),
+                o = i.useRef(null);
             return t?.state === l.zE.BLOCK_CLAIM
-                ? (0, a.jsx)(i.m, {
+                ? (0, a.jsx)(s.m, {
                       text: n,
                       asContainer: !0,
                       anchorRef: o,
@@ -26,7 +26,7 @@ n.d(
                           fullWidth: e.fullWidth,
                           variant: "overlay-primary",
                           size: e.size,
-                          text: c.intl.string(c.t.rJbFM3),
+                          text: d.intl.string(d.t.rJbFM3),
                           disabled: !0,
                       }),
                   })
