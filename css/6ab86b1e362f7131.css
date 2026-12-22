@@ -399,6 +399,75 @@
     top: 0
 }
 
+.rating_1OHcPD {
+    flex-direction: column
+}
+
+.column_1OHcPD,
+.rating_1OHcPD,
+.row_1OHcPD {
+    display: flex;
+    gap: var(--space-8)
+}
+
+.column_1OHcPD {
+    flex-direction: column
+}
+
+.endpoints_1OHcPD {
+    display: flex;
+    gap: var(--space-16);
+    justify-content: space-between
+}
+
+.option_1OHcPD {
+    align-items: center;
+    background-color: var(--background-mod-subtle);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    color: var(--text-default);
+    cursor: pointer;
+    display: flex;
+    transition: background-color .1s ease-out, border-color .1s ease-out
+}
+
+.option_1OHcPD[data-hovered] {
+    background-color: var(--background-mod-normal)
+}
+
+.option_1OHcPD[data-pressed] {
+    background-color: var(--background-mod-strong)
+}
+
+.option_1OHcPD[data-selected] {
+    border-color: var(--icon-brand)
+}
+
+.ratingOption_1OHcPD {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: var(--space-12) var(--space-8)
+}
+
+.choiceOption_1OHcPD {
+    padding: var(--space-12)
+}
+
+.enable-forced-colors .option_1OHcPD {
+    background-color: ButtonFace;
+    border-color: ButtonText;
+    color: ButtonText;
+    forced-color-adjust: none
+}
+
+.enable-forced-colors .option_1OHcPD[data-selected] {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText
+}
+
 .page_LykhGT {
     display: flex;
     flex-direction: column;
@@ -990,4 +1059,4 @@
     width: var(--space-8)
 }
 
-/*# sourceMappingURL=e4d46784b65ad997.css.map*/
+/*# sourceMappingURL=6ab86b1e362f7131.css.map*/
