@@ -1,8 +1,8 @@
 n.d(t, { default: () => Q });
 var i = n(477900),
     r = n(582128),
-    s = n(404598),
-    a = n(683438),
+    a = n(404598),
+    s = n(683438),
     l = n(834730),
     o = n(252452),
     c = n(139286),
@@ -17,8 +17,8 @@ var i = n(477900),
     S = n(697228),
     x = n(503698),
     N = n.n(x),
-    f = n(165862),
-    v = n(477782),
+    v = n(165862),
+    f = n(477782),
     j = n(28863),
     I = n(954040),
     _ = n(975807),
@@ -40,13 +40,13 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "700171",
-        r = "613e96306b3afe4ccf3edb6ef950f4b1027fc60c".substring(0, 7),
-        s = R.A?.app.getVersion(),
-        a = R.A?.app.getBuildNumber(),
+        n = "700182",
+        r = "8a492baabc766c1df51c8a126d2c645df3ed211a".substring(0, 7),
+        a = R.A?.app.getVersion(),
+        s = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797901716338", !1) : null,
+        d = null != c ? (0, L.A)("1797903121299", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
             let e = b()?.os?.toString();
@@ -61,7 +61,7 @@ function M() {
         })(),
         A = [t, n, `(${r})`];
     return (
-        null != s && (A.push(`Host ${s}`), null != o && A.push(o.toLowerCase()), null != a && A.push(`(${a})`)),
+        null != a && (A.push(`Host ${a}`), null != o && A.push(o.toLowerCase()), null != s && A.push(`(${s})`)),
         A.push(`Build Override: ${null != c ? c.id : "N/A"}${u}`),
         null != h && A.push(h),
         (0, i.jsxs)(i.Fragment, {
@@ -93,19 +93,19 @@ function M() {
                                                 (0, i.jsxs)("span", { className: U.Pc, children: ["(", r, ")"] }),
                                             ],
                                         }),
-                                        null != s &&
+                                        null != a &&
                                             (0, i.jsxs)(l.E, {
                                                 tag: "span",
                                                 variant: "footnote/normal",
                                                 color: "text-muted",
                                                 children: [
-                                                    s,
+                                                    a,
                                                     null != o &&
                                                         (0, i.jsxs)("span", {
                                                             className: U.GI,
                                                             children: [" ", o.toLowerCase()],
                                                         }),
-                                                    null != a && (0, i.jsxs)("span", { children: [" (", a, ")"] }),
+                                                    null != s && (0, i.jsxs)("span", { children: [" (", s, ")"] }),
                                                 ],
                                             }),
                                     ],
@@ -132,21 +132,21 @@ var F = n(652215),
     z = n(370658);
 function H(e) {
     let { onClose: t } = e;
-    return (0, i.jsx)(f.W, {
+    return (0, i.jsx)(v.W, {
         "data-menu-migrated-auto": !0,
         navId: "settings-footer-more-menu",
         onClose: t,
         onSelect: () => {},
         "aria-label": B.intl.string(B.t["6Ic4Ev"]),
-        children: (0, i.jsxs)(v.rX, {
+        children: (0, i.jsxs)(f.rX, {
             children: [
-                (0, i.jsx)(v.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
-                (0, i.jsx)(v.Dr, {
+                (0, i.jsx)(f.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
+                (0, i.jsx)(f.Dr, {
                     id: "acknowledgements",
                     label: B.intl.string(B.t["0nUKy3"]),
                     action: () => (0, _.A)(F.X7G.ACKNOWLEDGEMENTS),
                 }),
-                (0, i.jsx)(v.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
+                (0, i.jsx)(f.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
             ],
         }),
     });
@@ -218,10 +218,10 @@ let q = new Set([
         p.WebUserSettings.FAMILY_CENTER_PANEL,
         p.WebUserSettings.POGGERMODE_PANEL,
     ]),
-    K = new Map([[p.WebUserSettings.SESSIONS_PANEL, s.ImpressionNames.USER_SETTINGS_SESSIONS]]);
+    K = new Map([[p.WebUserSettings.SESSIONS_PANEL, a.ImpressionNames.USER_SETTINGS_SESSIONS]]);
 function Q(e) {
     let { target: t, ...n } = e,
-        a = m.A.useField("query"),
+        s = m.A.useField("query"),
         l = r.useCallback(() => {
             (m.A.setState({ query: "" }), h.A.terminate());
         }, []),
@@ -249,7 +249,7 @@ function Q(e) {
                   let t = K.get(e);
                   (null != t &&
                       (0, c.x)({
-                          type: s.ImpressionTypes.PANE,
+                          type: a.ImpressionTypes.PANE,
                           name: t,
                           properties: { source: X.A.getField("source") },
                       }),
@@ -257,7 +257,7 @@ function Q(e) {
               },
               target: t,
               defaultTarget: p.WebUserSettings.ACCOUNT_PANEL,
-              searchQuery: a,
+              searchQuery: s,
               clearSearchQuery: l,
               ...n,
           });
@@ -270,7 +270,7 @@ function Z() {
         n = r.useCallback(() => {
             h.A.isSessionActive() || h.A.initialize();
         }, []),
-        s = r.useCallback(() => {
+        a = r.useCallback(() => {
             0 === m.A.getField("query").trim().length && h.A.terminate();
         }, []),
         l = r.useCallback(() => {
@@ -285,7 +285,7 @@ function Z() {
         ),
         (0, i.jsx)("div", {
             className: $.P,
-            children: (0, i.jsx)(a.I, { size: "md", query: e, onFocus: n, onBlur: s, onChange: t, onClear: l }),
+            children: (0, i.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: a, onChange: t, onClear: l }),
         })
     );
 }

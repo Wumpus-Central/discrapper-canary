@@ -602,16 +602,23 @@
     border-top: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    margin-bottom: calc(var(--space-4)*-1);
     padding: var(--space-8);
     padding-inline-start: var(--space-16);
     position: relative
 }
 
+.popoutInner_gBge6h .footer_gBge6h {
+    margin-bottom: calc(var(--space-4)*-1)
+}
+
+.modalCard_gBge6h:has(>.footer_gBge6h),
+.popoutInner_gBge6h:has(.footer_gBge6h) {
+    isolation: isolate
+}
+
 .popoutInner_gBge6h:has(.footer_gBge6h) {
     border-end-end-radius: var(--radius-sm);
-    border-end-start-radius: var(--radius-sm);
-    isolation: isolate
+    border-end-start-radius: var(--radius-sm)
 }
 
 .footerGlow_gBge6h {
@@ -621,6 +628,10 @@
     position: absolute;
     top: calc(var(--space-80)*-1);
     z-index: -1
+}
+
+.modalCard_gBge6h .footerGlow_gBge6h {
+    overflow: clip
 }
 
 .footerRow_gBge6h {
@@ -962,4 +973,4 @@
     min-width: 0
 }
 
-/*# sourceMappingURL=f32368fe1505e211.css.map*/
+/*# sourceMappingURL=2fcd295218c408c2.css.map*/

@@ -41,7 +41,7 @@ function d(l, e, t) {
         h = j?.getAvatarURL(e, 32);
     return (
         u.useEffect(() => {
-            t && null != h && (0, n.N)(h);
+            t && "string" == typeof h && (0, n.N)(h);
         }, [t, h]),
         u.useMemo(
             () => ({ creator: j, project: d, remixProject: p, editProject: A, isSettled: null != l && f && b }),
