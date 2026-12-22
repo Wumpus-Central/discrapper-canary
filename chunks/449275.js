@@ -163,6 +163,7 @@ async function u(e) {
                         n.e(846247).then(n.bind(n, 836442)),
                         n.e(272352).then(n.bind(n, 232035)),
                         n.e(278005).then(n.bind(n, 847444)),
+                        n.e(254253).then(n.bind(n, 82492)),
                     ]);
                 })(),
                     await (0, i.loadAllMessagesInLocale)(e));
