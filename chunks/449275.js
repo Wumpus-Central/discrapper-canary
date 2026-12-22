@@ -162,6 +162,7 @@ async function u(e) {
                         Promise.resolve().then(n.bind(n, 517273)),
                         n.e(846247).then(n.bind(n, 836442)),
                         n.e(272352).then(n.bind(n, 232035)),
+                        n.e(278005).then(n.bind(n, 847444)),
                     ]);
                 })(),
                     await (0, i.loadAllMessagesInLocale)(e));

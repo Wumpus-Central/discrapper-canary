@@ -19,41 +19,45 @@ function m(e) {
             iconForeground: m,
             innerClassName: f,
             className: p,
-            redGlow: h,
-            onMouseEnter: g,
+            redGlow: g,
+            onMouseEnter: h,
             onMouseLeave: A,
-            "aria-label": C,
-            "aria-checked": E,
-            role: x,
-            plated: v,
-            ref: _,
+            onFocus: C,
+            onBlur: v,
+            "aria-label": E,
+            "aria-checked": x,
+            role: _,
+            plated: b,
+            ref: T,
         } = e,
-        T =
+        y =
             "function" == typeof u
                 ? (0, i.jsx)(u, { width: 20, height: 20, size: "custom", colorClass: m ?? "", color: "currentColor" })
                 : u;
     return (0, i.jsxs)(s.$n, {
         "data-migration-pending": !0,
-        "aria-label": C,
-        buttonRef: _,
+        "aria-label": E,
+        buttonRef: T,
         look: s.$n.Looks.BLANK,
         size: s.$n.Sizes.NONE,
         disabled: o,
         innerClassName: f,
         wrapperClassName: r()(d.x6, p),
-        className: r()(d.x6, p, { [d.Xr]: h, [d.r9]: o, [d.Sn]: !o, [d.ZQ]: v, [d.OH]: h && v }),
+        className: r()(d.x6, p, { [d.Xr]: g, [d.r9]: o, [d.Sn]: !o, [d.ZQ]: b, [d.OH]: g && b }),
         onClick: (e) => {
             null != l && l(e);
         },
         onMouseDown: a,
-        onMouseEnter: g,
+        onMouseEnter: h,
         onMouseLeave: A,
+        onFocus: C,
+        onBlur: v,
         onContextMenu: n,
-        role: x,
-        "aria-checked": E,
+        role: _,
+        "aria-checked": x,
         focusProps: { offset: { left: -1, top: -1, right: 1, bottom: 1 } },
         children: [
-            null != t ? (0, i.jsx)(c.Ay, { width: 20, height: 20, mask: c.Ay.Masks.PANEL_BUTTON, children: T }) : T,
+            null != t ? (0, i.jsx)(c.Ay, { width: 20, height: 20, mask: c.Ay.Masks.PANEL_BUTTON, children: y }) : y,
             t,
         ],
     });
@@ -95,14 +99,14 @@ n.d(
                     onContextMenu: c,
                     onFocus: f,
                     onBlur: p,
-                    "aria-label": h,
-                    ...g
+                    "aria-label": g,
+                    ...h
                 } = e;
                 return (0, i.jsx)(u.ST, {
                     "data-migration-pending": !0,
                     tooltipClassName: d.RF,
                     tooltipContentClassName: d.In,
-                    "aria-label": h,
+                    "aria-label": g,
                     forceOpen: n,
                     shouldShow: l,
                     color: u.oM.GREEN,
@@ -116,7 +120,7 @@ n.d(
                             onContextMenu: r,
                             onFocus: u,
                             onBlur: d,
-                            "aria-label": h,
+                            "aria-label": g,
                         } = e;
                         return (0, i.jsx)(m, {
                             onClick: (e) => {
@@ -137,8 +141,8 @@ n.d(
                             onBlur: () => {
                                 (d?.(), p?.());
                             },
-                            "aria-label": h,
-                            ...g,
+                            "aria-label": g,
+                            ...h,
                         });
                     },
                 });
