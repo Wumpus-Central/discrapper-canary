@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700119, Version Hash: 40fc7507a63a8c4988b0437ed714d1cec5733920`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700133, Version Hash: d47c30cfdbaf0aebc6c098246d47d8dff2fa512c`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700119";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700133";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -13474,6 +13474,7 @@ let Ex =
                             n.e(419690),
                             n.e(583827),
                             n.e(553683),
+                            n.e(922297),
                             n.e(85053),
                             n.e(322274),
                             n.e(708364),
@@ -13487,11 +13488,11 @@ let Ex =
                             n.e(975076),
                             n.e(71719),
                             n.e(893767),
-                            n.e(922297),
                             n.e(213848),
                             n.e(588307),
                             n.e(462500),
                             n.e(676376),
+                            n.e(754456),
                             n.e(787478),
                             n.e(781998),
                             n.e(639855),
@@ -13517,7 +13518,6 @@ let Ex =
                             n.e(174337),
                             n.e(347871),
                             n.e(287973),
-                            n.e(754456),
                             n.e(314863),
                             n.e(366154),
                             n.e(623386),
@@ -19165,7 +19165,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700119" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700133" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -31208,6 +31208,7 @@ let Ot = (0, rn.Fe)({
                 n.e(125964),
                 n.e(583827),
                 n.e(553683),
+                n.e(922297),
                 n.e(85053),
                 n.e(322274),
                 n.e(708364),
@@ -31221,11 +31222,11 @@ let Ot = (0, rn.Fe)({
                 n.e(71719),
                 n.e(501888),
                 n.e(893767),
-                n.e(922297),
                 n.e(213848),
                 n.e(588307),
                 n.e(462500),
                 n.e(676376),
+                n.e(754456),
                 n.e(271203),
                 n.e(787478),
                 n.e(781998),
@@ -31252,7 +31253,6 @@ let Ot = (0, rn.Fe)({
                 n.e(174337),
                 n.e(347871),
                 n.e(287973),
-                n.e(754456),
                 n.e(314863),
                 n.e(366154),
                 n.e(623386),

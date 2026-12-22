@@ -876,8 +876,8 @@ function e8(e) {
         }),
     });
 }
-var e3 = n(710135);
-function e5(e) {
+var e5 = n(710135);
+function e3(e) {
     let { application: t, guild: n, integration: i, ...s } = e,
         a = (0, w.iD)(n.id, t.id);
     function r() {
@@ -913,7 +913,7 @@ function e6(e) {
         ),
         A = (0, o.bG)([p.A], () => p.A.can(ex.xBc.MANAGE_WEBHOOKS, t), [t]),
         b = s.useCallback(() => {
-            c() && (0, N.qf)((e) => (0, l.jsx)(e5, { guild: t, application: d, integration: u, ...e }));
+            c() && (0, N.qf)((e) => (0, l.jsx)(e3, { guild: t, application: d, integration: u, ...e }));
         }, [d, c, t, u]),
         f = s.useMemo(() => {
             let e = [
@@ -936,7 +936,7 @@ function e6(e) {
                 eg(d, u)
                     ? (0, l.jsx)(eR, { guild: t, applicationIntegration: n })
                     : (0, l.jsx)(E.Z, {
-                          className: e3.aM,
+                          className: e5.aM,
                           editable: !0,
                           children: (0, l.jsx)(I.E, {
                               color: "text-muted",
@@ -954,12 +954,12 @@ function e6(e) {
                 details: f,
                 isHeader: !0,
             }),
-            d?.description != null ? (0, l.jsx)(eo.A, { userBio: d.description, className: e3.ux }) : null,
+            d?.description != null ? (0, l.jsx)(eo.A, { userBio: d.description, className: e5.ux }) : null,
             h ? (0, l.jsx)(ea, { application: d, canNavigate: c, guildId: t.id, hasCommandsScope: eh(u) }) : null,
-            (0, l.jsx)(T.c, { className: e3.zN }),
+            (0, l.jsx)(T.c, { className: e5.zN }),
             null != d.bot
                 ? (0, l.jsxs)("div", {
-                      className: e3.uW,
+                      className: e5.uW,
                       children: [
                           (0, l.jsx)(W, {
                               icon: (0, l.jsx)(y.RobotIcon, { size: "xs", color: "currentColor" }),
@@ -970,7 +970,7 @@ function e6(e) {
                   })
                 : null,
             (0, l.jsxs)("div", {
-                className: e3.uW,
+                className: e5.uW,
                 children: [
                     (0, l.jsx)(W, {
                         icon: (0, l.jsx)(S.WebhookIcon, { size: "md", color: "currentColor" }),
@@ -985,7 +985,7 @@ function e6(e) {
                               canNavigate: c,
                           })
                         : (0, l.jsx)(E.Z, {
-                              className: e3.aM,
+                              className: e5.aM,
                               editable: !0,
                               children: (0, l.jsx)(I.E, {
                                   color: "text-muted",
@@ -995,9 +995,9 @@ function e6(e) {
                           }),
                 ],
             }),
-            (0, l.jsx)(T.c, { className: e3.zN }),
+            (0, l.jsx)(T.c, { className: e5.zN }),
             (0, l.jsxs)(g.A, {
-                className: e3.uW,
+                className: e5.uW,
                 justify: g.A.Justify.BETWEEN,
                 align: g.A.Align.CENTER,
                 children: [
@@ -1022,10 +1022,10 @@ function e6(e) {
         ],
     });
 }
-var e7 = n(573648);
+var e4 = n(573648);
 (n(323874), n(14289), n(35956));
-var e4 = n(536637),
-    e9 = n.n(e4),
+var e7 = n(536637),
+    e9 = n.n(e7),
     te = n(788373),
     tt =
         (((i = {})[(i.ONE_DAY = 1)] = "ONE_DAY"),
@@ -1096,7 +1096,7 @@ function th(e) {
             syncLabel: L,
             subscribersText: M,
         } = s.useMemo(() => {
-            let e = e7.A.get(i.type)?.getPlatformUserUrl?.({ id: i.account.id, name: i.account.name }) ?? "";
+            let e = e4.A.get(i.type)?.getPlatformUserUrl?.({ id: i.account.id, name: i.account.name }) ?? "";
             switch (i.type) {
                 case tn.s.YOUTUBE:
                     return {
@@ -1125,7 +1125,7 @@ function th(e) {
         { roleLink: G, syncDescriptionText: W } = s.useMemo(() => {
             let e;
             e = null != _ ? (0, l.jsx)(tr.Anchor, { onClick: y, children: _.name }) : X.intl.string(X.t.PoWNfe);
-            let t = e7.A.get(i.type);
+            let t = e4.A.get(i.type);
             return {
                 roleLink: e,
                 syncDescriptionText:
@@ -1456,7 +1456,7 @@ function tA(e) {
             errors: d,
             canNavigate: m,
         } = e,
-        g = e7.A.get(a),
+        g = e4.A.get(a),
         h = s.useCallback(
             async (e) => {
                 m() && (await R.A.enableIntegration(i.id, e.type, e.id), u.A.startEditingIntegration(e.id));
@@ -1715,7 +1715,9 @@ function tP(e) {
         c = s.useCallback(
             () =>
                 (0, N.mM)(async () => {
-                    let { default: e } = await Promise.all([n.e(243486), n.e(673380)]).then(n.bind(n, 106895));
+                    let { default: e } = await Promise.all([n.e(243486), n.e(922297), n.e(754456), n.e(48057)]).then(
+                        n.bind(n, 513440),
+                    );
                     return (n) => (0, l.jsx)(e, { ...n, channel: t, application: i });
                 }),
             [i, t],
@@ -1739,21 +1741,56 @@ function tW(e) {
                           (0, l.jsx)(c.D, { variant: "heading-sm/semibold", children: i?.name }),
                       ],
                   }),
-                  n.map((e) =>
-                      (0, l.jsx)(
+                  n.map((e) => {
+                      let t, n;
+                      return (0, l.jsx)(
                           tP,
                           {
                               channel: e,
                               application: i,
-                              name: (0, eM.m1)(e, eP.default, e_.A),
+                              name:
+                                  ((t = (0, eM.m1)(e, eP.default, e_.A)),
+                                  null == (n = e.linkedLobby?.lobby_name)
+                                      ? t
+                                      : (0, l.jsx)(I.E, {
+                                            tag: "span",
+                                            variant: "heading-sm/medium",
+                                            color: "text-subtle",
+                                            children: X.intl.format(X.t.enMskr, {
+                                                channelName: t,
+                                                chatName: n,
+                                                channelHook: (e, t) =>
+                                                    (0, l.jsx)(
+                                                        I.E,
+                                                        {
+                                                            tag: "span",
+                                                            variant: "heading-sm/semibold",
+                                                            color: "text-strong",
+                                                            children: e,
+                                                        },
+                                                        t,
+                                                    ),
+                                                chatHook: (e, t) =>
+                                                    (0, l.jsx)(
+                                                        I.E,
+                                                        {
+                                                            tag: "span",
+                                                            variant: "heading-sm/medium",
+                                                            color: "text-strong",
+                                                            children: e,
+                                                        },
+                                                        t,
+                                                    ),
+                                            }),
+                                        })),
                               icon: (0, tv.gU)(e) ?? void 0,
                               iconWrapperClassName: tG.N3,
                               hasNextSection: !0,
                               trailing: (0, l.jsx)(tN.PencilIcon, { size: "xs" }),
                           },
                           e.id,
-                      ),
-                  ),
+                      );
+                  }),
               ],
           });
 }
@@ -1814,10 +1851,10 @@ var tH = n(881636),
     t1 = n(91871),
     t2 = n.n(t1),
     t8 = n(381616),
-    t3 = n(488995),
-    t5 = n(215380),
+    t5 = n(488995),
+    t3 = n(215380),
     t6 = n(638594);
-function t7(e) {
+function t4(e) {
     let { query: t, setQuery: n } = e,
         i = s.useCallback(
             (e) => {
@@ -1838,7 +1875,7 @@ function t7(e) {
         }),
     });
 }
-function t4(e) {
+function t7(e) {
     var t, n, i, a, r;
     let d,
         u,
@@ -2056,7 +2093,7 @@ function t4(e) {
                         children: X.intl.format(X.t.snvKU3, {
                             handleGoToAppDirectory: function () {
                                 ((0, tZ.transitionToGlobalDiscovery)({
-                                    tab: t3.GlobalDiscoveryTab.APPS,
+                                    tab: t5.GlobalDiscoveryTab.APPS,
                                     newSessionState: {
                                         entrypoint: { name: tJ.sW.GUILD_INTEGRATION_SETTINGS },
                                         guildId: n,
@@ -2071,7 +2108,7 @@ function t4(e) {
         })),
         (eO = eh > 0 ? x : A));
     let ew = ek.length > 0 || 0 === eS.length,
-        eL = eh > 4 ? (0, l.jsx)(t7, { query: Q, setQuery: Z }) : null,
+        eL = eh > 4 ? (0, l.jsx)(t4, { query: Q, setQuery: Z }) : null,
         eR = f.A.getArticleURL(ex.MVz.INTEGRATIONS),
         eM = null != P ? X.t.YV0vh6 : X.t.FnZEJs,
         e_ = [];
@@ -2136,7 +2173,7 @@ function t4(e) {
         ),
         em &&
             e_.push(
-                ((k = e7.A.get(ex.fg2.TWITCH)),
+                ((k = e4.A.get(ex.fg2.TWITCH)),
                 es > 0
                     ? ((y = (0, l.jsx)(tH.ChevronLargeRightIcon, { size: "xs" })),
                       (j = X.intl.formatToPlainString(X.t.FFpnT8, { count: er })),
@@ -2162,7 +2199,7 @@ function t4(e) {
             ),
         eg &&
             e_.push(
-                ((M = e7.A.get(ex.fg2.YOUTUBE)),
+                ((M = e4.A.get(ex.fg2.YOUTUBE)),
                 ea > 0
                     ? ((R = (0, l.jsx)(tH.ChevronLargeRightIcon, { size: "xs" })),
                       (w = X.intl.formatToPlainString(X.t.b2g5vC, { count: eo })),
@@ -2241,7 +2278,7 @@ function t4(e) {
                                                       (0, l.jsx)(c.D, {
                                                           variant: "heading-sm/semibold",
                                                           className: t6.bV,
-                                                          children: X.intl.string(t5.default.EPSYTs),
+                                                          children: X.intl.string(t3.default.EPSYTs),
                                                       }),
                                                       eS,
                                                   ],
@@ -2534,7 +2571,7 @@ let nl = s.memo(function (e) {
             V = (0, l.jsx)(tU, { guild: i });
             break;
         default:
-            V = (0, l.jsx)(t4, {
+            V = (0, l.jsx)(t7, {
                 guild: i,
                 channel: a,
                 applicationIntegrations: W,

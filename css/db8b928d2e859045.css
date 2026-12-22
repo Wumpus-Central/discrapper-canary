@@ -1,0 +1,31 @@
+.content_BW_5Lg {
+    background-color: var(--background-surface-higher);
+    border-radius: var(--radius-md);
+    flex-direction: column;
+    padding: var(--space-16)
+}
+
+.content_BW_5Lg,
+.link_BW_5Lg {
+    display: flex;
+    gap: var(--space-16)
+}
+
+.link_BW_5Lg {
+    align-items: center;
+    flex-direction: row
+}
+
+.metadata_BW_5Lg {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.body_BW_5Lg {
+    margin-top: var(--space-24)
+}
+
+/*# sourceMappingURL=db8b928d2e859045.css.map*/

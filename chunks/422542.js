@@ -282,7 +282,9 @@ function eo(e) {
         onRevokeInvite: function () {
             c && null != r
                 ? (0, f.mM)(async () => {
-                      let { default: e } = await Promise.all([n.e(243486), n.e(673380)]).then(n.bind(n, 106895));
+                      let { default: e } = await Promise.all([n.e(243486), n.e(922297), n.e(754456), n.e(48057)]).then(
+                          n.bind(n, 513440),
+                      );
                       return (t) => (0, i.jsx)(e, { ...t, channel: l, application: r });
                   })
                 : T.A.show({ title: H.intl.string(H.t.JmUENg), body: H.intl.string(H.t.SrvsML) });
