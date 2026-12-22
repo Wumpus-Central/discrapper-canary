@@ -24,8 +24,8 @@ var i = n(477900),
     y = n(109802),
     v = n(231723),
     M = n(765178),
-    D = n(192308);
-if (221552 == n.j) var R = n(888366);
+    R = n(192308);
+if (221552 == n.j) var D = n(888366);
 if (221552 == n.j) var O = n(241541);
 var x = n(387755),
     L = n(308528),
@@ -377,8 +377,8 @@ async function ev(e, t) {
         }
 }
 var eM = n(279208),
-    eD = n(267102),
-    eR = n(976860),
+    eR = n(267102),
+    eD = n(976860),
     eO = n(404885),
     ex = n(812020),
     eL = n(95701),
@@ -558,7 +558,7 @@ function tl(e) {
         r = (0, o.bG)([eF.Ay], () => eF.Ay.lastMessageId(t.id) ?? t.id);
     return (0, i.jsx)(g.D, {
         onClick: () => {
-            ((0, eR.uh)(eo.ME, t.id), n());
+            ((0, eD.uh)(eo.ME, t.id), n());
         },
         children: (0, i.jsxs)("div", {
             className: e8.us,
@@ -613,7 +613,7 @@ function ts(e) {
 }
 class ta extends l.PureComponent {
     state = { separator: !1, copied: !1, newChannelName: "", previewIcon: void 0, collapsedSections: new Set() };
-    static contextType = eD.Ay;
+    static contextType = eR.Ay;
     copyTimeout;
     nitroUpsellBannerRef = l.createRef();
     scrollerRef = l.createRef();
@@ -961,6 +961,7 @@ class ta extends l.PureComponent {
                     role: void 0,
                     innerRole: "grid",
                     innerId: e3,
+                    innerAriaLabel: en.intl.string(en.t.sRobK0),
                     innerAriaMultiselectable: !0,
                 };
     }
@@ -1074,6 +1075,7 @@ class ta extends l.PureComponent {
             role: void 0,
             innerRole: "grid",
             innerId: e3,
+            innerAriaLabel: en.intl.string(en.t.sRobK0),
             innerAriaMultiselectable: !0,
         };
     }
@@ -1474,19 +1476,19 @@ class ta extends l.PureComponent {
         if (null != e) {
             let t = tf(Array.from(new Set([...e.recipients, ...l])));
             t.size > 0
-                ? (0, D.qf)(
+                ? (0, R.qf)(
                       (n) => (0, i.jsx)(tr, { ...n, onConfirm: () => this.pushToExistingDM(e, l), channelIds: t }),
                       {},
-                      (0, D.TI)(this.context.appContext),
+                      (0, R.TI)(this.context.appContext),
                   )
                 : this.pushToExistingDM(e, l);
         } else {
             let e = tf(l);
             l.length > 1 && e.size > 0
-                ? (0, D.qf)(
+                ? (0, R.qf)(
                       (t) => (0, i.jsx)(tr, { ...t, onConfirm: () => this.createNewDM(l), channelIds: e }),
                       {},
-                      (0, D.TI)(this.context.appContext),
+                      (0, R.TI)(this.context.appContext),
                   )
                 : this.createNewDM(l);
         }
@@ -1593,15 +1595,15 @@ function tu(e) {
 function td(e) {
     let { channel: t, subscribeToGlobalHotkey: n, entryPointType: r } = e,
         s = `channel-invite-modal-${t?.id}`,
-        a = (0, D.Ry)(s),
+        a = (0, R.Ry)(s),
         o = l.useCallback(
             () =>
-                (0, D.mM)(() => Promise.resolve((e) => (0, i.jsx)(tu, { ...e, channel: t, entryPointType: r })), {
+                (0, R.mM)(() => Promise.resolve((e) => (0, i.jsx)(tu, { ...e, channel: t, entryPointType: r })), {
                     modalKey: s,
                 }),
             [t, r, s],
         ),
-        u = l.useCallback(() => (a ? (0, D.Oo)(s) : o()), [a, s, o]);
+        u = l.useCallback(() => (a ? (0, R.Oo)(s) : o()), [a, s, o]);
     return (
         l.useEffect(
             () => (
@@ -1621,7 +1623,7 @@ function td(e) {
 function tc(e) {
     let { channel: t, onComplete: n } = e,
         l = t?.id != null ? `channel-invite-modal-${t.id}` : "channel-invite-modal-new";
-    (0, D.mM)(() => Promise.resolve((e) => (0, i.jsx)(tu, { ...e, channel: t, onComplete: n })), { modalKey: l });
+    (0, R.mM)(() => Promise.resolve((e) => (0, i.jsx)(tu, { ...e, channel: t, onComplete: n })), { modalKey: l });
 }
 function th(e) {
     let {
@@ -1634,7 +1636,7 @@ function th(e) {
             subscribeToGlobalHotkey: d = !1,
         } = e,
         c = l.useRef(null),
-        h = s ?? (null == t ? R.ChatPlusIcon : O.GroupPlusIcon),
+        h = s ?? (null == t ? D.ChatPlusIcon : O.GroupPlusIcon),
         { showModal: g } = td({ channel: t, subscribeToGlobalHotkey: d }),
         f = (0, o.bG)([eT.default], () => eT.default.getUser(t?.getRecipientId()));
     return f?.bot || f?.isProvisional
