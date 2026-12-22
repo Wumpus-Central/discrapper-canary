@@ -17,8 +17,8 @@ var i = n(477900),
     S = n(697228),
     x = n(503698),
     N = n.n(x),
-    v = n(165862),
-    f = n(477782),
+    f = n(165862),
+    v = n(477782),
     j = n(28863),
     I = n(954040),
     _ = n(975807),
@@ -40,13 +40,13 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "700391",
-        r = "2f54721c92347a56dcd9ab79f4d16bbab9e2e727".substring(0, 7),
+        n = "700410",
+        r = "01c672536b8cd67533fc2b4f32e1ce909fc70f84".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797964498573", !1) : null,
+        d = null != c ? (0, L.A)("1797965902216", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
             let e = b()?.os?.toString();
@@ -132,21 +132,21 @@ var F = n(652215),
     z = n(370658);
 function H(e) {
     let { onClose: t } = e;
-    return (0, i.jsx)(v.W, {
+    return (0, i.jsx)(f.W, {
         "data-menu-migrated-auto": !0,
         navId: "settings-footer-more-menu",
         onClose: t,
         onSelect: () => {},
         "aria-label": B.intl.string(B.t["6Ic4Ev"]),
-        children: (0, i.jsxs)(f.rX, {
+        children: (0, i.jsxs)(v.rX, {
             children: [
-                (0, i.jsx)(f.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
-                (0, i.jsx)(f.Dr, {
+                (0, i.jsx)(v.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
+                (0, i.jsx)(v.Dr, {
                     id: "acknowledgements",
                     label: B.intl.string(B.t["0nUKy3"]),
                     action: () => (0, _.A)(F.X7G.ACKNOWLEDGEMENTS),
                 }),
-                (0, i.jsx)(f.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
+                (0, i.jsx)(v.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
             ],
         }),
     });

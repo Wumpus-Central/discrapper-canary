@@ -16,72 +16,77 @@ var l = n(477900),
     f = n(939249),
     C = n(933832),
     E = n(147925),
-    x = n(936820);
+    x = n(146587),
+    S = n(936820);
 function I(e) {
-    let { className: t, iconUrl: n, icon: s, header: r, completed: o, onClick: c } = e,
-        [u, h] = i.useState(!1),
-        m = (0, A.A)(o);
-    return (
-        i.useEffect(() => {
-            null != m && o !== m && (h(!0), setTimeout(() => h(!1), 1e3));
-        }, [o, m]),
-        (0, l.jsxs)(f.D, {
-            className: a()(t, x.Nr, { [x.so]: o }),
-            onClick: c,
-            children: [
-                s ?? (0, l.jsx)("img", { className: x.Kk, src: n, alt: "" }),
-                (0, l.jsx)(d.E, {
-                    color: "text-strong",
-                    className: a()(x.t$, x.MY),
-                    variant: "body-sm/normal",
-                    children: r,
-                }),
-                o
-                    ? (0, l.jsx)(C.CheckmarkLargeIcon, {
-                          size: "md",
-                          color: "currentColor",
-                          className: a()(x.AI, { [x.i0]: u }),
-                      })
-                    : (0, l.jsx)(E.A, { className: x.UE, direction: E.A.Directions.RIGHT }),
-            ],
-        })
-    );
+    let { className: t, iconUrl: n, icon: s, header: r, isChecklistStep: o = !1, completed: c, onClick: u } = e,
+        [h, m] = i.useState(!1),
+        g = (0, A.A)(c);
+    i.useEffect(() => {
+        null != g && c !== g && (m(!0), setTimeout(() => m(!1), 1e3));
+    }, [c, g]);
+    let p = o
+        ? x.intl.formatToPlainString(x.t.FXFkPg, {
+              title: r,
+              status: c ? x.intl.string(x.t.g62IJl) : x.intl.string(x.t.DaELnU),
+          })
+        : void 0;
+    return (0, l.jsxs)(f.D, {
+        "aria-label": p,
+        className: a()(t, S.Nr, { [S.so]: c }),
+        onClick: u,
+        children: [
+            s ?? (0, l.jsx)("img", { className: S.Kk, src: n, alt: "" }),
+            (0, l.jsx)(d.E, {
+                color: "text-strong",
+                className: a()(S.t$, S.MY),
+                variant: "body-sm/normal",
+                children: r,
+            }),
+            c
+                ? (0, l.jsx)(C.CheckmarkLargeIcon, {
+                      size: "md",
+                      color: "currentColor",
+                      className: a()(S.AI, { [S.i0]: h }),
+                  })
+                : (0, l.jsx)(E.A, { className: S.UE, direction: E.A.Directions.RIGHT }),
+        ],
+    });
 }
 n(321073);
-var S = n(51906),
-    b = n(554146),
-    y = n(192308),
-    _ = n(383669),
-    T = n(793574),
-    j = n(149468),
-    N = n(143133),
-    v = n(435558),
-    M = n.n(v),
-    R = n(855687),
-    D = n(143413),
-    L = n(734057),
-    k = n(808728),
+var b = n(51906),
+    y = n(554146),
+    _ = n(192308),
+    T = n(383669),
+    j = n(793574),
+    N = n(149468),
+    v = n(143133),
+    M = n(435558),
+    R = n.n(M),
+    D = n(855687),
+    L = n(143413),
+    k = n(734057),
+    P = n(808728),
     O = n(498642),
-    P = n(186111),
-    U = n(596344),
-    G = n(576705),
-    w = n(661191),
-    F = n(652215),
-    H = n(727419),
-    B = n(794967),
-    V = n(595818),
-    K = n(363487),
-    z = n(828162),
-    W = n(378570),
-    $ = n(309010),
-    q = n(287809),
-    Z = n(203982),
-    X = n(403362),
+    U = n(186111),
+    G = n(596344),
+    w = n(576705),
+    F = n(661191),
+    H = n(652215),
+    B = n(727419),
+    V = n(794967),
+    K = n(595818),
+    z = n(363487),
+    W = n(828162),
+    $ = n(378570),
+    q = n(309010),
+    Z = n(287809),
+    X = n(203982),
+    J = n(403362),
     Y = n(723702),
-    J = n(936649),
-    Q = n(146587),
+    Q = n(936649),
     ee = n(664490);
-let et = new S.Zy();
+let et = new b.Zy();
 function en(e) {
     let t,
         s,
@@ -90,8 +95,8 @@ function en(e) {
         C = (0, o.bG)([m.A], () => (null != f ? m.A.getGuild(f.getGuildId()) : null), [f]),
         E = (0, o.bG)([h.default], () => C?.ownerId === h.default.getId(), [C]),
         {
-            steps: S,
-            shouldAnimate: v,
+            steps: b,
+            shouldAnimate: M,
             isOldGuild: en,
         } = (function (e, t) {
             var s;
@@ -106,26 +111,26 @@ function en(e) {
                 f,
                 C,
                 E = (function (e) {
-                    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : F.NOr;
-                    return null != e && w.default.extractTimestamp(e) < Date.now() - t;
+                    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : H.NOr;
+                    return null != e && F.default.extractTimestamp(e) < Date.now() - t;
                 })(t?.id),
                 {
-                    canInvite: x,
+                    canInvite: S,
                     canManageGuild: I,
-                    canMessage: S,
+                    canMessage: b,
                 } = (0, o.cf)(
-                    [G.A],
+                    [w.A],
                     () => ({
-                        canInvite: (0, R.K)(G.A, t, e),
-                        canManageGuild: null != t && G.A.can(F.xBc.MANAGE_GUILD, t),
-                        canMessage: null != e && G.A.can(F.xBc.SEND_MESSAGES, e),
-                        canCreateChannel: null != t && G.A.can(F.xBc.MANAGE_CHANNELS, t),
+                        canInvite: (0, D.K)(w.A, t, e),
+                        canManageGuild: null != t && w.A.can(H.xBc.MANAGE_GUILD, t),
+                        canMessage: null != e && w.A.can(H.xBc.SEND_MESSAGES, e),
+                        canCreateChannel: null != t && w.A.can(H.xBc.MANAGE_CHANNELS, t),
                     }),
                     [t, e],
                 ),
-                v = (0, o.bG)(
-                    [q.default],
-                    () => q.default.getCurrentUser()?.desktop === !0 || q.default.getCurrentUser()?.mobile === !0,
+                M = (0, o.bG)(
+                    [Z.default],
+                    () => Z.default.getCurrentUser()?.desktop === !0 || Z.default.getCurrentUser()?.mobile === !0,
                 ),
                 {
                     guildPopulated: en,
@@ -133,51 +138,51 @@ function en(e) {
                     guildPersonalized: ei,
                 } = {
                     guildPopulated:
-                        ((a = (0, o.bG)([L.A], () => L.A.getChannel(t?.systemChannelId))),
-                        (r = (0, o.yK)([U.A], () => (null != a ? U.A.getMessages(a.id).toArray() : []))),
+                        ((a = (0, o.bG)([k.A], () => k.A.getChannel(t?.systemChannelId))),
+                        (r = (0, o.yK)([G.A], () => (null != a ? G.A.getMessages(a.id).toArray() : []))),
                         (0, o.bG)(
                             [O.A],
                             () => {
                                 let e = O.A.getMemberCount(t?.id) ?? 0,
-                                    n = r.some((e) => e.type === F.lAJ.USER_JOIN);
+                                    n = r.some((e) => e.type === H.lAJ.USER_JOIN);
                                 return e > 1 || n;
                             },
                             [t, r],
                         )),
                     guildMessaged:
-                        ((c = (0, o.bG)([L.A], () =>
-                            null != t ? L.A.getMutableBasicGuildChannelsForGuild(t.id) : null,
+                        ((c = (0, o.bG)([k.A], () =>
+                            null != t ? k.A.getMutableBasicGuildChannelsForGuild(t.id) : null,
                         )),
-                        (s = i.useMemo(() => (null == c ? [] : M().values(c)), [c])),
+                        (s = i.useMemo(() => (null == c ? [] : R().values(c)), [c])),
                         (d = (0, o.bG)([h.default], () => h.default.getId())),
-                        (0, o.bG)([U.A], () =>
-                            M().some(s, (e) => {
-                                let t = U.A.getMessages(e.id).toArray();
-                                return M().some(t, (e) => e.author.id === d && !(0, D.A)(e));
+                        (0, o.bG)([G.A], () =>
+                            R().some(s, (e) => {
+                                let t = G.A.getMessages(e.id).toArray();
+                                return R().some(t, (e) => e.author.id === d && !(0, L.A)(e));
                             }),
                         )),
                     guildPersonalized:
-                        ((u = (0, o.bG)([P.A], () => P.A.hasLayers())),
+                        ((u = (0, o.bG)([U.A], () => U.A.hasLayers())),
                         (g = (0, o.bG)([m.A], () => m.A.getGuild(t?.id))),
                         g?.icon != null && !u),
                     guildChannelCreated: (0, o.bG)(
-                        [k.A],
+                        [P.A],
                         () => {
-                            let e = k.A.getChannels(t?.id),
+                            let e = P.A.getChannels(t?.id),
                                 n = e.VOCAL;
                             function l(e) {
                                 return (
                                     null != t &&
-                                    w.default.extractTimestamp(e.channel.id) - w.default.extractTimestamp(t.id) > 500
+                                    F.default.extractTimestamp(e.channel.id) - F.default.extractTimestamp(t.id) > 500
                                 );
                             }
-                            return e[k.I].some(l) || n.some(l);
+                            return e[P.I].some(l) || n.some(l);
                         },
                         [t],
                     ),
                 },
                 es = (t?.premiumSubscriberCount ?? 0) > 0,
-                ea = !0 === (0, K.A)(t?.id),
+                ea = !0 === (0, z.A)(t?.id),
                 {
                     handleInvite: er,
                     handleMessage: eo,
@@ -186,12 +191,12 @@ function en(e) {
                     handleAddApplication: eu,
                     handleBoost: eh,
                 } = ((p = i.useCallback(() => {
-                    (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                        setup_type: J.XT.CHANNEL_WELCOME,
-                        action: J.AG.INVITE,
+                    (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                        setup_type: Q.XT.CHANNEL_WELCOME,
+                        action: Q.AG.INVITE,
                     }),
                         null != t &&
-                            (0, y.mM)(async () => {
+                            (0, _.mM)(async () => {
                                 let { default: e } = await Promise.all([
                                     n.e(683621),
                                     n.e(711162),
@@ -211,38 +216,38 @@ function en(e) {
                                     (0, l.jsx)(e, {
                                         ...n,
                                         guild: t,
-                                        source: F.PE1.CHANNEL_WELCOME,
-                                        analyticsLocation: { section: F.JJy.CHANNEL_WELCOME_CTA },
+                                        source: H.PE1.CHANNEL_WELCOME,
+                                        analyticsLocation: { section: H.JJy.CHANNEL_WELCOME_CTA },
                                     });
                             }));
                 }, [t])),
                 (A = i.useCallback(() => {
-                    (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                        setup_type: J.XT.CHANNEL_WELCOME,
-                        action: J.AG.SEND_MESSAGE,
+                    (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                        setup_type: Q.XT.CHANNEL_WELCOME,
+                        action: Q.AG.SEND_MESSAGE,
                     }),
                         null != e &&
-                            ($.Ay.getChannelId(t?.id) === e.id
-                                ? Z._.dispatch(F.jej.TEXTAREA_FOCUS, { highlight: !0, channelId: e.id })
-                                : (0, W.iN)(e.id)));
+                            (q.Ay.getChannelId(t?.id) === e.id
+                                ? X._.dispatch(H.jej.TEXTAREA_FOCUS, { highlight: !0, channelId: e.id })
+                                : (0, $.iN)(e.id)));
                 }, [t?.id, e])),
                 (f = i.useCallback(() => {
-                    (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                        setup_type: J.XT.CHANNEL_WELCOME,
-                        action: J.AG.PERSONALIZE_SERVER,
+                    (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                        setup_type: Q.XT.CHANNEL_WELCOME,
+                        action: Q.AG.PERSONALIZE_SERVER,
                     }),
-                        null != t && H.A.open(t.id, (0, V.x)(), { section: F.JJy.CHANNEL_WELCOME_CTA }));
+                        null != t && B.A.open(t.id, (0, K.x)(), { section: H.JJy.CHANNEL_WELCOME_CTA }));
                 }, [t])),
                 (C = i.useCallback(() => {
-                    (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                        setup_type: J.XT.CHANNEL_WELCOME,
-                        action: J.AG.DOWNLOAD,
+                    (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                        setup_type: Q.XT.CHANNEL_WELCOME,
+                        action: Q.AG.DOWNLOAD,
                     }),
-                        (0, y.mM)(async () => {
+                        (0, _.mM)(async () => {
                             let { default: e } = await Promise.all([n.e(133780), n.e(944602), n.e(825280)]).then(
                                 n.bind(n, 987482),
                             );
-                            return (t) => (0, l.jsx)(e, { source: F.JJy.CHANNEL_WELCOME_CTA, ...t });
+                            return (t) => (0, l.jsx)(e, { source: H.JJy.CHANNEL_WELCOME_CTA, ...t });
                         }));
                 }, [])),
                 {
@@ -252,11 +257,11 @@ function en(e) {
                     handleDownload: C,
                     handleAddApplication: i.useCallback(() => {
                         null != t &&
-                            (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                                setup_type: J.XT.CHANNEL_WELCOME,
-                                action: J.AG.ADD_APP,
+                            (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                                setup_type: Q.XT.CHANNEL_WELCOME,
+                                action: Q.AG.ADD_APP,
                             }),
-                            (0, y.mM)(async () => {
+                            (0, _.mM)(async () => {
                                 let { default: e } = await Promise.all([n.e(851503), n.e(300857), n.e(39846)]).then(
                                     n.bind(n, 633605),
                                 );
@@ -264,16 +269,16 @@ function en(e) {
                                     (0, l.jsx)(e, {
                                         guildId: t.id ?? "",
                                         ...n,
-                                        analyticsType: b.M.APP_DIRECTORY_SERVER_SETUP_UPSELL_MODAL,
+                                        analyticsType: y.M.APP_DIRECTORY_SERVER_SETUP_UPSELL_MODAL,
                                     });
                             }));
                     }, [t]),
                     handleBoost: i.useCallback(() => {
-                        (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                            setup_type: J.XT.CHANNEL_WELCOME,
-                            action: J.AG.BOOST,
+                        (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                            setup_type: Q.XT.CHANNEL_WELCOME,
+                            action: Q.AG.BOOST,
                         }),
-                            null != t && (0, z.A)(t.id, T.A.GUILD_POWERUPS_CHANNEL_WELCOME_CTA));
+                            null != t && (0, W.A)(t.id, j.A.GUILD_POWERUPS_CHANNEL_WELCOME_CTA));
                     }, [t]),
                 }),
                 [em, eg] = i.useState({ guildId: "", applicationIds: [] }),
@@ -284,7 +289,7 @@ function en(e) {
                 let e = !0;
                 return (
                     et
-                        .one(ep, () => (0, B.c)(ep))
+                        .one(ep, () => (0, V.c)(ep))
                         .then((t) => {
                             e && eg({ guildId: ep, applicationIds: t.map((e) => e.id) });
                         })
@@ -294,14 +299,14 @@ function en(e) {
                     }
                 );
             }, [ep, I]);
-            let ef = !(v || en || el || ei || es),
+            let ef = !(M || en || el || ei || es),
                 eC = [];
             if (!E) {
-                (x &&
+                (S &&
                     eC.push({
                         key: "invite",
                         iconUrl: "/assets/ea08bfae3e0ab96d.svg",
-                        title: Q.intl.string(Q.t.q9n0Ta),
+                        title: x.intl.string(x.t.q9n0Ta),
                         completed: en,
                         onClick: er,
                     }),
@@ -309,15 +314,15 @@ function en(e) {
                         eC.push({
                             key: "customize",
                             iconUrl: "/assets/428a003b3c729aa6.svg",
-                            title: Q.intl.string(Q.t.c5kxPh),
+                            title: x.intl.string(x.t.c5kxPh),
                             completed: ei,
                             onClick: ec,
                         }),
-                    S &&
+                    b &&
                         eC.push({
                             key: "message",
                             iconUrl: "/assets/2ed198e767bd5423.svg",
-                            title: Q.intl.string(Q.t["SoP7+l"]),
+                            title: x.intl.string(x.t["SoP7+l"]),
                             completed: el,
                             onClick: eo,
                         }),
@@ -325,24 +330,24 @@ function en(e) {
                         eC.push({
                             key: "download",
                             iconUrl: "/assets/eea7561d0cfcff41.svg",
-                            title: Q.intl.string(Q.t.pGVNI9),
-                            completed: v,
+                            title: x.intl.string(x.t.pGVNI9),
+                            completed: M,
                             onClick: ed,
                         }));
                 let e = I
-                        ? { key: "addapp", iconUrl: _, title: Q.intl.string(Q.t.IhHDEO), completed: eA, onClick: eu }
+                        ? { key: "addapp", iconUrl: T, title: x.intl.string(x.t.IhHDEO), completed: eA, onClick: eu }
                         : null,
                     t = ea
                         ? {
                               key: "boost",
                               iconUrl:
                                   "https://cdn.discordapp.com/assets/content/bc3217e772906510d881b75ebefea754b9c3ba903ddf6f994e46e5c5a85770a3.svg",
-                              title: Q.intl.string((0, N.dU)(Q.t["6Qbqxw"], ee.default.ueg72Y)),
+                              title: x.intl.string((0, v.dU)(x.t["6Qbqxw"], ee.default.ueg72Y)),
                               completed: es,
                               onClick: eh,
                           }
                         : null;
-                eC.push(...[e, t].filter(X.Vq));
+                eC.push(...[e, t].filter(J.Vq));
             }
             return { steps: eC, shouldAnimate: ef, isOldGuild: E };
         })(f, C),
@@ -370,7 +375,7 @@ function en(e) {
                 ]).start();
             }, [s, t, A]),
             {
-                titleAnimatedStyle: v
+                titleAnimatedStyle: M
                     ? {
                           transform: [
                               { translateY: t.interpolate({ inputRange: [0, 1], outputRange: ["-20px", "0px"] }) },
@@ -381,13 +386,14 @@ function en(e) {
                 opacities: A,
             });
     if (null == C) return null;
-    let es = S.map((e, t) =>
+    let es = b.map((e, t) =>
             (0, l.jsx)(
                 r.A.div,
                 {
-                    className: x.cW,
-                    style: v ? { opacity: ei[t] } : {},
+                    className: S.cW,
+                    style: M ? { opacity: ei[t] } : {},
                     children: (0, l.jsx)(I, {
+                        isChecklistStep: !0,
                         iconUrl: e.iconUrl,
                         header: e.title,
                         completed: e.completed,
@@ -397,29 +403,29 @@ function en(e) {
                 e.key,
             ),
         ),
-        ea = E ? Q.intl.string(Q.t["1ach9C"]) : Q.intl.string(Q.t["ezm+/j"]);
-    en && (ea = Q.intl.string(Q.t["gwyU/J"]));
-    let er = `${g.A.getArticleURL(F.MVz.GUILD_GETTING_STARTED)}?utm_source=discord&utm_medium=blog&utm_campaign=2020-06_help-new-user&utm_content=--t%3Apm`;
+        ea = E ? x.intl.string(x.t["1ach9C"]) : x.intl.string(x.t["ezm+/j"]);
+    en && (ea = x.intl.string(x.t["gwyU/J"]));
+    let er = `${g.A.getArticleURL(H.MVz.GUILD_GETTING_STARTED)}?utm_source=discord&utm_medium=blog&utm_campaign=2020-06_help-new-user&utm_content=--t%3Apm`;
     return (0, l.jsx)(p.Ay, {
         channelId: f.id,
         children: (0, l.jsx)("div", {
-            className: x.kL,
+            className: S.kL,
             children: (0, l.jsxs)("div", {
-                className: x.vW,
+                className: S.vW,
                 children: [
                     (0, l.jsxs)(r.A.div, {
                         style: el,
                         children: [
                             (0, l.jsx)(c.D, {
-                                className: x.ud,
+                                className: S.ud,
                                 variant: "heading-xxl/medium",
-                                children: Q.intl.format(Q.t.rkHVKf, { guildName: C.name }),
+                                children: x.intl.format(x.t.rkHVKf, { guildName: C.name }),
                             }),
                             (0, l.jsxs)(d.E, {
                                 color: "text-default",
-                                className: a()({ [x.VA]: !0, [x.lg]: 0 === es.length }),
+                                className: a()({ [S.VA]: !0, [S.lg]: 0 === es.length }),
                                 variant: "body-sm/normal",
-                                children: [ea, " ", es.length > 0 ? Q.intl.format(Q.t.UOtD32, { guideURL: er }) : null],
+                                children: [ea, " ", es.length > 0 ? x.intl.format(x.t.UOtD32, { guideURL: er }) : null],
                             }),
                         ],
                     }),
