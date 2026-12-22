@@ -1,13 +1,13 @@
 let i;
 n(142703);
 var r,
-    a = n(613412),
+    a = n(404598),
     s = n(247775),
     l = n(620632),
     o = n(506774),
     d = n(73153),
-    c = n(627784),
-    u = n(934337),
+    u = n(627784),
+    c = n(934337),
     _ = n(626584),
     E = n(250953),
     f = n(976860),
@@ -53,7 +53,7 @@ n.d(
                     source: r,
                     giftCodeSKUId: s,
                     invite: o,
-                    isMultiAccount: u,
+                    isMultiAccount: c,
                 } = e;
                 return (
                     d.h.dispatch({ type: "LOGIN", isPasswordAttempt: !0 }),
@@ -64,9 +64,9 @@ n.d(
                         oldFormErrors: !0,
                         trackedActionData: {
                             event: a.NetworkActionNames.USER_LOGIN,
-                            properties: { invite_code: o?.code, is_multi_account: u },
+                            properties: { invite_code: o?.code, is_multi_account: c },
                         },
-                        ...(u ? { headers: { authorization: "" } } : {}),
+                        ...(c ? { headers: { authorization: "" } } : {}),
                         rejectWithError: (0, l.fT)(),
                     }).then(
                         (e) => {
@@ -80,7 +80,7 @@ n.d(
                                     backup: s,
                                     user_id: l,
                                     required_actions: o,
-                                    totp: c,
+                                    totp: u,
                                     login_instance_id: _,
                                 },
                             } = e;
@@ -91,19 +91,19 @@ n.d(
                                           ticket: r,
                                           sms: n,
                                           webauthn: i,
-                                          totp: c,
+                                          totp: u,
                                           backup: s,
                                           loginInstanceId: _,
                                       })
-                                    : u
+                                    : c
                                       ? this.switchAccountToken(a)
                                       : d.h.dispatch({ type: "LOGIN_SUCCESS", token: a }));
                         },
                         (e) => {
-                            let i = new c.Wl(e);
+                            let i = new u.Wl(e);
                             if (null != e.body && e.body?.suspended_user_token != null)
                                 throw (
-                                    u && L({ isSwitchingAccount: !0 }),
+                                    c && L({ isSwitchingAccount: !0 }),
                                     d.h.dispatch({
                                         type: "LOGIN_SUSPENDED_USER",
                                         suspendedUserToken: e.body?.suspended_user_token,
@@ -223,7 +223,7 @@ n.d(
                                     type: "LOGIN_SUSPENDED_USER",
                                     suspendedUserToken: e.body.suspended_user_token,
                                 });
-                            e = new c.LG(e);
+                            e = new u.LG(e);
                         }
                         throw e;
                     });
@@ -254,7 +254,7 @@ n.d(
                     if (!t) throw Error("No token in response");
                     return (await this.loginToken(t, !1), t);
                 } catch (e) {
-                    throw (d.h.dispatch({ type: "LOGIN_FAILURE", error: new c.Wl(e) }), e);
+                    throw (d.h.dispatch({ type: "LOGIN_FAILURE", error: new u.Wl(e) }), e);
                 }
             },
             loginReset(e) {
@@ -371,7 +371,7 @@ n.d(
                         totp: d,
                     };
                 } catch (t) {
-                    let e = new c.Wl(t);
+                    let e = new u.Wl(t);
                     throw (d.h.dispatch({ type: "LOGIN_FAILURE", error: e }), e);
                 }
             },
@@ -399,7 +399,7 @@ n.d(
                     });
                     return (d.h.dispatch({ type: "FORGOT_PASSWORD_SENT" }), t.body.method);
                 } catch (n) {
-                    let t = new c.Wl(n);
+                    let t = new u.Wl(n);
                     if (t.code === N.t02.PHONE_VERIFICATION_REQUIRED)
                         return (
                             d.h.dispatch({
@@ -445,7 +445,7 @@ n.d(
                                   e?.body?.promotional_email_opt_in != null)
                               ) {
                                   let t = e.body.promotional_email_opt_in;
-                                  (0, u.tq)({
+                                  (0, c.tq)({
                                       required: t.required,
                                       checked: t.pre_checked,
                                       preChecked: t.pre_checked,

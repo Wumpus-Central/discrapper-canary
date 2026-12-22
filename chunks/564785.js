@@ -6,7 +6,7 @@ var i = t(477900),
     r = t(284009),
     o = t.n(r);
 if (588245 != t.j) var u = t(561028);
-var c = t(613412);
+var c = t(404598);
 if (588245 != t.j) var d = t(837381);
 var A = t(612324),
     m = t(607399),
@@ -306,16 +306,16 @@ function eV(e) {
     function e2() {
         O(!0);
     }
-    function e1() {
+    function e8() {
         O(!1);
     }
-    function e8() {
+    function e1() {
         er(!0);
     }
-    function e6() {
+    function e4() {
         er(!1);
     }
-    function e4(e) {
+    function e6(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
         (null != e && (e.preventDefault(), e.stopPropagation()), M.default.closePrivateChannel(n.id, s, t));
     }
@@ -479,7 +479,7 @@ function eV(e) {
             (s = ea.intl.format(ea.t.IK1Qvs, { name: e$ }))),
             (0, T.mM)(async () => {
                 let { default: e } = await Promise.all([t.e(446215), t.e(137803)]).then(t.bind(t, 925785));
-                return (n) => (0, i.jsx)(e, { title: l, body: s, onSubmit: e4, ...n });
+                return (n) => (0, i.jsx)(e, { title: l, body: s, onSubmit: e6, ...n });
             }));
     }
     let nt = (0, i.jsx)(eg.A, {
@@ -570,10 +570,10 @@ function eV(e) {
                 focusProps: { ...ew, focusTarget: eA, ringTarget: eC },
                 ref: eC,
                 onMouseEnter: e2,
-                onMouseLeave: e1,
+                onMouseLeave: e8,
                 onMouseDown: e3,
-                onFocus: e8,
-                onBlur: e6,
+                onFocus: e1,
+                onBlur: e4,
                 onContextMenu: ne,
                 "aria-setsize": I,
                 "aria-posinset": C,
@@ -706,7 +706,7 @@ function eV(e) {
                                               "aria-label": eD
                                                   ? ea.intl.string(ea.t["26C4oi"])
                                                   : ea.intl.string(ea.t.jsvgc3),
-                                              onClick: eD ? nn : e4,
+                                              onClick: eD ? nn : e6,
                                               onMouseDown: e9,
                                               nameplate: x,
                                               visibleElementRef: eq,

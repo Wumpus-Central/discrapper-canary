@@ -1,7 +1,7 @@
 n.d(t, { A: () => D });
 var i = n(477900),
     l = n(582128),
-    r = n(613412),
+    r = n(404598),
     a = n(855986),
     s = n(620632),
     o = n(192308),
@@ -11,16 +11,16 @@ var i = n(477900),
     m = n(475743),
     f = n(775121),
     p = n(139286),
-    h = n(80556),
-    g = n(557722),
+    g = n(80556),
+    h = n(557722),
     A = n(413599),
     C = n(870570),
-    E = n(446868),
-    x = n(503698),
-    v = n.n(x),
+    v = n(446868),
+    E = n(503698),
+    x = n.n(E),
     _ = n(607399),
-    T = n(43990),
-    b = n(331322),
+    b = n(43990),
+    T = n(331322),
     y = n(534514),
     I = n(834730),
     S = n(241003),
@@ -37,34 +37,34 @@ class P extends l.PureComponent {
             children: e.map((e) =>
                 e === j.Fz7.CAPTCHA
                     ? (0, i.jsx)(S.A, { onVerify: l, theme: n }, t)
-                    : (0, i.jsx)(T.$, { onClick: () => this.handleClick(e), text: E.A.getButtonTitle(e) }, e),
+                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: v.A.getButtonTitle(e) }, e),
             ),
         });
     }
     render() {
-        return (0, i.jsxs)(b.B, {
+        return (0, i.jsxs)(T.B, {
             gap: 16,
             className: O.Ot,
             align: "center",
             direction: "vertical",
             justify: "center",
             children: [
-                (0, i.jsxs)(b.B, {
+                (0, i.jsxs)(T.B, {
                     gap: 16,
                     fullWidth: !1,
-                    className: v()(O.kL, { [O.Fr]: _.Fr }),
+                    className: x()(O.kL, { [O.Fr]: _.Fr }),
                     align: "center",
                     direction: "vertical",
                     justify: "center",
                     children: [
-                        (0, i.jsxs)(b.B, {
+                        (0, i.jsxs)(T.B, {
                             align: "center",
                             direction: "vertical",
                             justify: "center",
                             gap: 16,
                             children: [
                                 (0, i.jsx)("div", { className: O.Sl }),
-                                (0, i.jsxs)(b.B, {
+                                (0, i.jsxs)(T.B, {
                                     className: O.FS,
                                     gap: 4,
                                     align: "center",
@@ -83,7 +83,7 @@ class P extends l.PureComponent {
                                 }),
                             ],
                         }),
-                        (0, i.jsx)(b.B, {
+                        (0, i.jsx)(T.B, {
                             gap: 16,
                             direction: "vertical",
                             justify: "center",
@@ -92,7 +92,7 @@ class P extends l.PureComponent {
                         }),
                     ],
                 }),
-                (0, i.jsxs)(b.B, {
+                (0, i.jsxs)(T.B, {
                     gap: 8,
                     align: "center",
                     direction: "vertical",
@@ -103,7 +103,7 @@ class P extends l.PureComponent {
                             className: O.qr,
                             children: R.intl.string(R.t.qqYun3),
                         }),
-                        (0, i.jsxs)(b.B, {
+                        (0, i.jsxs)(T.B, {
                             gap: 8,
                             align: "center",
                             direction: "horizontal",
@@ -114,7 +114,7 @@ class P extends l.PureComponent {
                                     className: O.qr,
                                     children: R.intl.format(R.t.WL51ZR, { supportURL: N.A.getSubmitRequestURL() }),
                                 }),
-                                (0, i.jsx)("div", { className: v()(O.qr, O.mf), children: "\u2022" }),
+                                (0, i.jsx)("div", { className: x()(O.qr, O.mf), children: "\u2022" }),
                                 (0, i.jsx)(I.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
@@ -136,10 +136,10 @@ var k = n(87404),
     L = n(53516);
 function D() {
     let { action: e, theme: t } = (0, a.cf)([C.A, A.A], () => ({ action: C.A.getAction(), theme: A.A.theme })),
-        x = E.A.getVerificationTypes(e),
-        [v, _] = l.useState(0),
-        T = (0, m.Ay)(x);
-    function b() {
+        E = v.A.getVerificationTypes(e),
+        [x, _] = l.useState(0),
+        b = (0, m.Ay)(E);
+    function T() {
         ((0, d.Cw)(),
             (0, o.mM)(
                 async () => {
@@ -148,7 +148,7 @@ function D() {
                     );
                     return (t) => (0, i.jsx)(e, { ...t });
                 },
-                { modalKey: k.H1, Layer: h.Ay },
+                { modalKey: k.H1, Layer: g.Ay },
             ));
     }
     return (
@@ -156,10 +156,10 @@ function D() {
             {
                 type: r.ImpressionTypes.MODAL,
                 name: r.ImpressionNames.USER_ACTION_REQUIRED,
-                properties: { verification_type: x[0], verification_types: x },
+                properties: { verification_type: E[0], verification_types: E },
             },
             {},
-            [x.toString()],
+            [E.toString()],
         ),
         l.useEffect(
             () => (
@@ -171,8 +171,8 @@ function D() {
             [],
         ),
         l.useEffect(() => {
-            T?.[0] === j.Fz7.PHONE &&
-                x?.[0] === j.Fz7.EMAIL &&
+            b?.[0] === j.Fz7.PHONE &&
+                E?.[0] === j.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
@@ -184,12 +184,12 @@ function D() {
                                 confirmText: R.intl.string(R.t["3oK4qw"]),
                             });
                     },
-                    { modalKey: k.Pr, Layer: h.Ay, onCloseCallback: b },
+                    { modalKey: k.Pr, Layer: g.Ay, onCloseCallback: T },
                 );
-        }, [x, T]),
+        }, [E, b]),
         (0, i.jsx)(P, {
-            types: x,
-            captchaKey: v,
+            types: E,
+            captchaKey: x,
             onCaptchaVerify: function (e) {
                 s.Bo.post({
                     url: j.Rsh.CAPTCHA,
@@ -203,7 +203,7 @@ function D() {
             theme: t,
             onClick: (e) => {
                 e === j.Fz7.EMAIL_OR_PHONE || e === j.Fz7.EMAIL || e === j.Fz7.REVERIFY_EMAIL
-                    ? b()
+                    ? T()
                     : (0, o.mM)(
                           async () => {
                               let { default: e } = await Promise.all([
@@ -216,9 +216,9 @@ function D() {
                                   n.e(84704),
                               ]).then(n.bind(n, 615715));
                               return (t) =>
-                                  (0, i.jsx)(e, { layerContext: h.OH, reason: g.d.USER_ACTION_REQUIRED, ...t });
+                                  (0, i.jsx)(e, { layerContext: g.OH, reason: h.d.USER_ACTION_REQUIRED, ...t });
                           },
-                          { modalKey: L.V, Layer: h.Ay },
+                          { modalKey: L.V, Layer: g.Ay },
                       );
             },
             onLogout: function () {
@@ -237,7 +237,7 @@ function D() {
                                 ...t,
                             });
                     },
-                    { Layer: h.Ay },
+                    { Layer: g.Ay },
                 );
             },
         })

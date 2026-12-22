@@ -1,7 +1,7 @@
 (n.r(t), n.d(t, { default: () => tD }));
 var l = n(477900),
     s = n(582128),
-    i = n(613412),
+    i = n(404598),
     r = n(855986),
     o = n(688810),
     a = n(139286),
@@ -794,8 +794,8 @@ function e8(e) {
     });
 }
 var e3 = n(862482),
-    e2 = n(721923),
-    e7 = n(975571),
+    e7 = n(721923),
+    e2 = n(975571),
     te = n(380572);
 function tt(e) {
     let { count: t, type: n } = e,
@@ -858,7 +858,7 @@ function tl(e) {
                             className: tn.C2,
                             variant: "body-sm/medium",
                             children: k.intl.format(L.default.fXE30d, {
-                                helpDeskArticle: e7.A.getArticleURL(eu.MVz.GUILD_BOOSTING_FAQ),
+                                helpDeskArticle: e2.A.getArticleURL(eu.MVz.GUILD_BOOSTING_FAQ),
                             }),
                         }),
                     ],
@@ -871,7 +871,7 @@ function tl(e) {
                         (0, l.jsx)(tt, { count: o, type: P.yG.TOTAL }),
                     ],
                 }),
-                (0, l.jsx)(e2.A, {
+                (0, l.jsx)(e7.A, {
                     className: tn.S6,
                     guild: n,
                     analyticsLocation: {
@@ -971,7 +971,7 @@ function tx(e) {
                               className: th.$J,
                           }),
                       }),
-                  (0, l.jsx)(e2.A, {
+                  (0, l.jsx)(e7.A, {
                       guild: n,
                       className: th.Qs,
                       analyticsLocation: {

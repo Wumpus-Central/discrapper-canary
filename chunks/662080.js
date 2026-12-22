@@ -2,11 +2,11 @@ var i = n(477900),
     r = n(582128),
     a = n(503698),
     s = n.n(a),
-    l = n(613412),
+    l = n(404598),
     o = n(935399),
     d = n(855986),
-    c = n(113325),
-    u = n(315629),
+    u = n(113325),
+    c = n(315629),
     _ = n(38021),
     E = n(366010),
     f = n(834730),
@@ -37,14 +37,14 @@ var i = n(477900),
     F = n(682901),
     B = n(146587),
     V = n(454992);
-let H = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -9, className: V.D7, "aria-hidden": !0 }),
-    j = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -2.125, className: V.D7, "aria-hidden": !0 }),
+let H = (0, i.jsx)(c.h, { color: "nitro-pink", offsetBottom: -9, className: V.D7, "aria-hidden": !0 }),
+    j = (0, i.jsx)(c.h, { color: "nitro-pink", offsetBottom: -2.125, className: V.D7, "aria-hidden": !0 }),
     W = r.memo(function (e) {
         let { analyticsLocations: t, voiceGuildId: n } = e,
             { theme: a } = (0, _.wR)(),
             l = (0, S.A)({ location: "soundboard_quick_access_cta", fallback: B.intl.string(B.t.pj0XBN) }),
             { analyticsLocations: d } = (0, m.Ay)(p.A.PREMIUM_UPSELL),
-            c = r.useCallback(() => {
+            u = r.useCallback(() => {
                 (0, w.p)(t);
             }, [t]);
         (0, o.Ay)(() => {
@@ -55,9 +55,9 @@ let H = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -9, className: V.D7
                 voice_guild_id: n,
             });
         });
-        let u = r.useMemo(
-                () => B.intl.format(B.t["tw/SSq"], { nitroTierName: (0, b.Dd)(F.PremiumTypes.TIER_2), onClick: c }),
-                [c],
+        let c = r.useMemo(
+                () => B.intl.format(B.t["tw/SSq"], { nitroTierName: (0, b.Dd)(F.PremiumTypes.TIER_2), onClick: u }),
+                [u],
             ),
             A = (0, i.jsx)(T.A, {
                 size: "sm",
@@ -73,7 +73,7 @@ let H = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -9, className: V.D7
             className: s()(V.Sp, (0, E.q)(a) && V.BB),
             children: [
                 (0, E.q)(a) ? j : H,
-                (0, i.jsx)(f.E, { variant: "body-sm/medium", color: "text-default", children: u }),
+                (0, i.jsx)(f.E, { variant: "body-sm/medium", color: "text-default", children: c }),
                 (0, E.q)(a) ? (0, i.jsx)("div", { className: V.xF, children: A }) : A,
             ],
         });
@@ -94,7 +94,7 @@ n.d(
                 {
                     channel: a,
                     guildId: o,
-                    analyticsSource: u,
+                    analyticsSource: c,
                     openFullPicker: _,
                     showEchoes: E = !1,
                     onNitroSoundsTakeoverViewClick: T,
@@ -116,7 +116,7 @@ n.d(
                     type: l.ImpressionTypes.POPOUT,
                     name: l.ImpressionNames.SOUNDBOARD_POPOUT,
                     properties: {
-                        source: u,
+                        source: c,
                         guild_id: o,
                         media_session_id: k,
                         favorite_sounds_count: F,
@@ -129,7 +129,7 @@ n.d(
                 }, []),
                 (0, i.jsx)(m.f5, {
                     value: S,
-                    children: (0, i.jsxs)(c.lG, {
+                    children: (0, i.jsxs)(u.lG, {
                         children: [
                             (0, i.jsxs)("div", {
                                 className: s()(V.kL, $ && V.Dx),

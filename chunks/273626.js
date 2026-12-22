@@ -1,13 +1,13 @@
 n.d(t, { A: () => eA, x: () => ef });
 var i = n(488428),
-    r = n(613412),
+    r = n(404598),
     a = n(179771),
     s = n(665260),
     l = n(620632),
     o = n(933681),
     d = n(73153),
-    c = n(211449),
-    u = n(627363),
+    u = n(211449),
+    c = n(627363),
     _ = n(587895),
     E = n(306044),
     f = n(626584),
@@ -64,8 +64,8 @@ async function Y(e) {
                     sectionName: l,
                     source: o,
                     onExecutedCallback: d,
-                    referrerId: c,
-                    customId: u,
+                    referrerId: u,
+                    customId: c,
                     inviterUserId: _,
                     onConfirmActivityLaunchChecksAlertOpen: E,
                 } = e,
@@ -87,8 +87,8 @@ async function Y(e) {
                     analyticsLocations: r,
                     source: o,
                     onExecutedCallback: d,
-                    referrerId: c,
-                    customId: u,
+                    referrerId: u,
+                    customId: c,
                     inviterUserId: _,
                     onConfirmActivityLaunchChecksAlertOpen: E,
                     launchApplication: t,
@@ -104,7 +104,7 @@ var K = n(969151),
 async function q(e) {
     if (!_.A.isHydrated(e))
         try {
-            await (0, u.TA)(e);
+            await (0, c.TA)(e);
         } catch {}
     return _.A.getApplication(e);
 }
@@ -121,8 +121,8 @@ var Q = n(878014),
     el = n(59636),
     eo = n(912851),
     ed = n(917550),
-    ec = n(146587);
-let eu = new f.A("GamesActionCreators");
+    eu = n(146587);
+let ec = new f.A("GamesActionCreators");
 function e_(e) {
     let {
         applicationId: t,
@@ -143,7 +143,7 @@ function e_(e) {
                 (null == e || e.closed || void 0 === e.closed) && (window.location.href = i);
             } else window.location.href = i;
         } catch (e) {
-            (eu.warn("Failed to open join URL", { applicationId: t, error: e.message }),
+            (ec.warn("Failed to open join URL", { applicationId: t, error: e.message }),
                 d.h.dispatch({ type: "ACTIVITY_JOIN_FAILED", applicationId: t }));
         }
         return Promise.resolve();
@@ -157,12 +157,12 @@ function e_(e) {
                 if (r.startsWith("http")) {
                     let e = window.open(r, "_blank");
                     (null == e || e.closed || void 0 === e.closed) &&
-                        (eu.warn("Deep link popup was blocked by browser, trying location.href", { applicationId: t }),
+                        (ec.warn("Deep link popup was blocked by browser, trying location.href", { applicationId: t }),
                         (window.location.href = r));
                 } else window.location.href = r;
                 return Promise.resolve();
             } catch (e) {
-                eu.warn("Failed to open deep link, falling back to desktop launch", {
+                ec.warn("Failed to open deep link, falling back to desktop launch", {
                     applicationId: t,
                     error: e.message,
                 });
@@ -171,7 +171,7 @@ function e_(e) {
     }
     (async function () {
         return s
-            ? (0, c.A)({
+            ? (0, u.A)({
                   applicationId: t,
                   activityChannelId: r ?? void 0,
                   source: l,
@@ -182,7 +182,7 @@ function e_(e) {
     })()
         .then(async (e) => {
             if (e) return null;
-            null == _.A.getApplication(t) && (await (0, u.TA)(t));
+            null == _.A.getApplication(t) && (await (0, c.TA)(t));
             let i = _.A.getApplication(t)?.parentId;
             return (
                 null != i &&
@@ -275,7 +275,7 @@ function eE(e) {
                   d.h.dispatch({ type: "GAME_LAUNCH_SUCCESS", applicationId: t, pids: e });
               })
               .catch((e) => {
-                  (eo.A.show(g.kqX.LAUNCH_GAME_FAILURE, ec.intl.string(ec.t.YZEBdj)),
+                  (eo.A.show(g.kqX.LAUNCH_GAME_FAILURE, eu.intl.string(eu.t.YZEBdj)),
                       d.h.dispatch({ type: "GAME_LAUNCH_FAIL", applicationId: t, error: s }));
               }))
         : (d.h.dispatch({ type: "GAME_LAUNCH_FAIL", applicationId: t, error: s }), Promise.reject(s));
@@ -322,7 +322,7 @@ let eA = {
                     null == t
                         ? i(Error("Game utils module not loaded"))
                         : t.identifyGame(e, (t, r) => {
-                              (eu.log("Identified game: ", {
+                              (ec.log("Identified game: ", {
                                   status: t,
                                   name: r.name,
                                   iconHash: r.iconHash,
@@ -396,7 +396,7 @@ let eA = {
                               patterns: [],
                               etag: I.A.blocklistEtag,
                           })
-                        : (eu.error("Failed to fetch games blocklist"),
+                        : (ec.error("Failed to fetch games blocklist"),
                           d.h.dispatch({ type: "GAMES_BLOCKLIST_FETCH_FAIL" }));
                 },
             ));
@@ -447,13 +447,13 @@ let eA = {
                               referrerId: l,
                               source: o,
                               inviterUserId: d,
-                              analyticsLocations: c = [],
+                              analyticsLocations: u = [],
                           } = e,
-                          u = F.A.getChannel(i),
-                          _ = u?.getGuildId(),
+                          c = F.A.getChannel(i),
+                          _ = c?.getGuildId(),
                           E = {
                               isStart: !0,
-                              analyticsLocations: c,
+                              analyticsLocations: u,
                               source: o,
                               inviterUserId: d,
                               channelId: i,
@@ -473,13 +473,13 @@ let eA = {
                       try {
                           let e = await et.A.launchFrame({
                               applicationId: n,
-                              surface: null != u && null != _ ? { type: x.U.MAIN, channelId: u.id, guildId: _ } : es.sd,
+                              surface: null != c && null != _ ? { type: x.U.MAIN, channelId: c.id, guildId: _ } : es.sd,
                               analyticsContext: E,
                               launch: f,
                           });
-                          if (null != u) {
+                          if (null != c) {
                               let t = (0, J.Gg)({ applicationId: n, id: e });
-                              null != Z.A.getParticipant(u.id, t) && (0, $.A)(u.id, t);
+                              null != Z.A.getParticipant(c.id, t) && (0, $.A)(c.id, t);
                           }
                           return !0;
                       } catch {
@@ -508,7 +508,7 @@ let eA = {
                                     };
                                 if (null != r)
                                     return k.Ay.getEmbeddedActivitiesForChannel(r).some((e) => e.applicationId === i)
-                                        ? (0, c.A)({ applicationId: i, activityChannelId: r, ...l })
+                                        ? (0, u.A)({ applicationId: i, activityChannelId: r, ...l })
                                         : Y({
                                               targetApplicationId: i,
                                               channelId: r,
@@ -557,7 +557,7 @@ let eA = {
             intent: s = ed.W.PLAY,
             embedded: l = !1,
             source: o,
-            locationObject: u,
+            locationObject: c,
             analyticsLocations: _,
             remotePartyId: E,
         } = e;
@@ -579,7 +579,7 @@ let eA = {
             if (!(e.embedded ?? (0, z.A)(l, g.jUm.EMBEDDED)) || !(0, ei.VS)(await q(i))) return null;
             let o = k.Ay.getEmbeddedActivityForUserId(t, i, !0);
             return null != o
-                ? (0, c.A)({
+                ? (0, u.A)({
                       applicationId: i,
                       activityChannelId: (0, K.H)(o.location),
                       source: e.source,
@@ -600,18 +600,18 @@ let eA = {
         d.h.dispatch({ type: "ACTIVITY_JOIN_LOADING", applicationId: i, remotePartyId: E });
         try {
             let e = (0, M.tn)(),
-                { secret: d, joinUrl: c } = await G.A.getJoinSecret(t, n, i, r, a);
+                { secret: d, joinUrl: u } = await G.A.getJoinSecret(t, n, i, r, a);
             return (
                 null == E &&
                     e_({
                         applicationId: i,
                         secret: d,
-                        joinUrl: c,
+                        joinUrl: u,
                         channelId: r,
                         intent: s,
                         embedded: l,
                         source: o,
-                        locationObject: u,
+                        locationObject: c,
                         analyticsLocations: _,
                         preferDeepLink: e,
                     }),

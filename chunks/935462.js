@@ -5,8 +5,8 @@ var i,
     l = n(503698),
     o = n.n(l),
     d = n(534798),
-    c = n(613412),
-    u = n(615300),
+    u = n(404598),
+    c = n(615300),
     _ = n(789645),
     E = n(844222),
     f = n(717421),
@@ -41,11 +41,11 @@ n.d(
                             return h.Ch;
                     }
                 })(r),
-                c = r ?? "thin",
-                u = !1 === s || "none" === c ? void 0 : "auto" === c ? R.QX : R.h3;
+                u = r ?? "thin",
+                c = !1 === s || "none" === u ? void 0 : "auto" === u ? R.QX : R.h3;
             return (0, a.jsx)(d, {
                 "data-migration-pending": !0,
-                className: o()(R.Qs, u, t),
+                className: o()(R.Qs, c, t),
                 scrollbarGutter: s,
                 ref: i,
                 ...l,
@@ -73,7 +73,7 @@ n.d(
                 } = e,
                 y = t === N.ip.ENTERING || t === N.ip.ENTERED;
             s.useContext(T.A)(
-                { type: c.ImpressionTypes.PAGE, name: c.ImpressionNames.MODAL_ROOT_LEGACY, properties: { variant: S } },
+                { type: u.ImpressionTypes.PAGE, name: u.ImpressionNames.MODAL_ROOT_LEGACY, properties: { variant: S } },
                 { omitFromImpressionStack: !0 },
             );
             let { reducedMotion: b } = s.useContext(E.C),
@@ -81,7 +81,7 @@ n.d(
                     {
                         opacity: +!!y,
                         transform: y || b.enabled || "subtle" === m ? "scale(1)" : "scale(0.7)",
-                        config: { duration: 200, easing: u.A.Easing.out(u.A.Easing.quad), clamp: !0 },
+                        config: { duration: 200, easing: c.A.Easing.out(c.A.Easing.quad), clamp: !0 },
                         onRest: I,
                     },
                     "animate-always",
@@ -98,7 +98,7 @@ n.d(
                     className: R.Gg,
                     role: r,
                     returnRef: p,
-                    impressionType: c.ImpressionTypes.MODAL,
+                    impressionType: u.ImpressionTypes.MODAL,
                     "aria-labelledby": P ? void 0 : G.headerId,
                     ...O,
                     children: (0, a.jsx)(d.animated.div, {

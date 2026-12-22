@@ -1,12 +1,12 @@
 var i = n(284009),
     r = n.n(i),
-    a = n(613412),
+    a = n(404598),
     s = n(620632),
     l = n(73153),
     o = n(643501),
     d = n(652896),
-    c = n(346846),
-    u = n(293432),
+    u = n(346846),
+    c = n(293432),
     _ = n(384200),
     E = n(929921),
     f = n(616356),
@@ -64,9 +64,9 @@ n.d(
             let { guildId: n, channelId: i } = e;
             if (null != n && y(n, i)) return;
             L(e, t);
-            let r = u.A.getWindowOpen(O.MLl.CHANNEL_CALL_POPOUT),
+            let r = c.A.getWindowOpen(O.MLl.CHANNEL_CALL_POPOUT),
                 a = p.Ay.getVoiceChannelId();
-            (r && a === i) || (0, c.A)(e);
+            (r && a === i) || (0, u.A)(e);
         },
         TZ: function (e, t) {
             let n = (0, d._z)(e);

@@ -4,7 +4,7 @@ var i,
     r = t(582128),
     l = t(284009),
     a = t.n(l),
-    c = t(613412),
+    c = t(404598),
     d = t(334279),
     o = t(164636),
     u = t(778712),
@@ -703,21 +703,21 @@ function e1(e) {
     ];
 }
 var e6 = t(664749),
-    e2 = t(844477),
-    e8 = t(953546),
+    e8 = t(844477),
+    e2 = t(953546),
     e5 = t(252125);
 function e3(e) {
     let { productRecord: n, selectedProduct: t, selectedBundleSlide: i } = e,
         r = (0, V.g)(t),
         l = n.type === S.R.BUNDLE ? (n.items[i] ?? n.items[0]) : void 0,
         a = null != l && (0, L.JQ)({ skuId: l.skuId, type: l.type, items: [l] }),
-        c = (0, e8.$6)({
+        c = (0, e2.$6)({
             productRecord: n,
             selectedProduct: t,
             prioritizedCurrency: (0, e6.fP)(r) ? J.Hi.FIAT : void 0,
             isDrilledBundleItemDynamic: a,
         });
-    return (0, s.jsx)("div", { className: e5.N, children: c.map((e) => (0, s.jsx)(e2.A, { badge: e }, e.type)) });
+    return (0, s.jsx)("div", { className: e5.N, children: c.map((e) => (0, s.jsx)(e8.A, { badge: e }, e.type)) });
 }
 var e4 = t(462887),
     e9 = t(866665),
@@ -1325,8 +1325,8 @@ var nJ = t(529756),
     n0 = t(972213),
     n1 = t(60831),
     n6 = t(301198),
-    n2 = t(60465),
-    n8 = t(976860),
+    n8 = t(60465),
+    n2 = t(976860),
     n5 = t(38145),
     n3 = t(365491),
     n4 = t(668953),
@@ -1436,13 +1436,13 @@ function tr(e) {
                             cta_name: i,
                         }),
                         (0, n5.M)(),
-                        (0, n2.p)(),
+                        (0, n8.p)(),
                         !0 !== t.isOrbsExclusive)
                     )
-                        return void (0, n8.pX)(eg.BVt.COLLECTIBLES_SHOP_COLLECTION_DETAIL(t.skuId));
+                        return void (0, n2.pX)(eg.BVt.COLLECTIBLES_SHOP_COLLECTION_DETAIL(t.skuId));
                     n();
                     let s = eg.BVt.COLLECTIBLES_SHOP_WITH_TAB(J.G2.ORBS);
-                    (0, n8.pX)(`${s}&${J.P1}=${t.skuId}`);
+                    (0, n2.pX)(`${s}&${J.P1}=${t.skuId}`);
                 },
                 [e, n],
             );
