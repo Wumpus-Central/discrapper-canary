@@ -1,4 +1,4 @@
-n.d(t, { default: () => ed });
+n.d(t, { default: () => ec });
 var i,
     s = n(477900),
     r = n(582128),
@@ -13,8 +13,8 @@ var i,
     g = n(919395),
     h = n(84540),
     f = n(287809),
-    I = n(129230),
-    x = n(927578),
+    x = n(129230),
+    I = n(927578),
     C = n(969935),
     A = n(993408),
     j = n(519707),
@@ -43,9 +43,9 @@ let w = function (e) {
             pendingDisplayNameStyles: g,
             pendingThemeColors: h,
             pendingAccentColor: f,
-            pendingPrimaryGuildId: I,
+            pendingPrimaryGuildId: x,
         } = (0, l.cf)([N.A], () => N.A.getPendingChanges(i?.id)),
-        C = x.Ay.canUsePremiumProfileCustomization(t),
+        C = I.Ay.canUsePremiumProfileCustomization(t),
         A = (0, b.A)() && null != o ? P.Ay.parse(void 0, o).content : o;
     return (0, s.jsxs)("div", {
         className: U.i1,
@@ -65,7 +65,7 @@ let w = function (e) {
                 pendingAccentColor: f,
                 pendingProfileFrame: m,
                 pendingDisplayNameStyles: g,
-                pendingPrimaryGuildId: I,
+                pendingPrimaryGuildId: x,
                 canUsePremiumCustomization: C,
                 disabledInputs: !0,
                 hideCustomStatus: !0,
@@ -90,85 +90,84 @@ var M = n(503698),
     L = n(143133),
     O = n(203632),
     J = n(181774),
-    B = n(483968),
-    K = n(942426);
+    K = n(483968),
+    B = n(942426);
 n(321073);
 var W = n(164636),
     V = n(590180),
-    $ = n(4227),
-    X = n(407528),
+    Z = n(4227),
+    $ = n(407528),
+    X = n(758836),
     Q = (((i = {}).PURCHASE = "purchase"), (i.PREMIUM_PURCHASE = "premium_purchase"), (i.PREVIEW = "preview"), i);
-let Y = { skuId: "None" },
-    Z = { skuId: "Shop" },
-    q = function () {
-        let e = (0, W.bG)([$.A], () => $.A.purchases),
-            [t, n] = (0, W.yK)([V.A], () => [V.A.categories, V.A.products]),
-            i = (0, r.useMemo)(() => {
-                let i = (0, A.wo)(e, t).reduce(
-                    (t, i) => {
-                        let s = e.get(i.skuId);
-                        return (
-                            (null != s ? (0, A.gA)(s) : (0, A.G0)(n.get(i.skuId)))
-                                ? t.premium_purchase.push(i)
-                                : null != s
-                                  ? t.purchase.push(i)
-                                  : t.preview.push(i),
-                            t
-                        );
-                    },
-                    { purchase: [], premium_purchase: [], preview: [] },
-                );
-                return [
-                    {
-                        section: "purchase",
-                        items: [Y, Z, ...i.purchase],
-                        height: 12,
-                        header: R.intl.string(R.t["9x1v/p"]),
-                    },
-                    {
-                        section: "premium_purchase",
-                        items: i.premium_purchase,
-                        height: 12,
-                        header: R.intl.string(R.t.TiLCgw),
-                    },
-                    { section: "preview", items: i.preview, height: 12, header: R.intl.string(R.t["1vbbee"]) },
-                ].filter((e) => {
-                    let { items: t } = e;
-                    return t.length > 0;
-                });
-            }, [t, n, e]);
-        return (0, X.A)(i, "preview");
-    };
-var ee = n(664490),
-    et = n(986782),
-    en = n(423393);
-function ei() {
+let Y = function () {
+    let e = (0, W.bG)([Z.A], () => Z.A.purchases),
+        [t, n] = (0, W.yK)([V.A], () => [V.A.categories, V.A.products]),
+        i = (0, r.useMemo)(() => {
+            let i = (0, A.wo)(e, t).reduce(
+                (t, i) => {
+                    let s = e.get(i.skuId);
+                    return (
+                        (null != s ? (0, A.gA)(s) : (0, A.G0)(n.get(i.skuId)))
+                            ? t.premium_purchase.push(i)
+                            : null != s
+                              ? t.purchase.push(i)
+                              : t.preview.push(i),
+                        t
+                    );
+                },
+                { purchase: [], premium_purchase: [], preview: [] },
+            );
+            return [
+                {
+                    section: "purchase",
+                    items: [X.dP, X.ZK, ...i.purchase],
+                    height: 12,
+                    header: R.intl.string(R.t["9x1v/p"]),
+                },
+                {
+                    section: "premium_purchase",
+                    items: i.premium_purchase,
+                    height: 12,
+                    header: R.intl.string(R.t.TiLCgw),
+                },
+                { section: "preview", items: i.preview, height: 12, header: R.intl.string(R.t["1vbbee"]) },
+            ].filter((e) => {
+                let { items: t } = e;
+                return t.length > 0;
+            });
+        }, [t, n, e]);
+    return (0, $.A)(i, "preview");
+};
+var q = n(664490),
+    ee = n(986782),
+    et = n(423393);
+function en() {
     return 80;
 }
-function es(e) {
+function ei(e) {
     let { children: t, className: n, isSelected: i, ...r } = e;
     return (0, s.jsx)(D.D, {
         "aria-pressed": i,
-        className: T()(et.BP, n, { [et.wH]: i }),
+        className: T()(ee.BP, n, { [ee.wH]: i }),
         ...r,
         onClick: r.onSelect,
         children: t,
     });
 }
-function er(e) {
+function es(e) {
     let { skuId: t, innerRef: n, section: i, isSelected: l, canUsePremiumCollectibles: a, ...u } = e,
-        o = (0, K.A)(t),
+        o = (0, B.A)(t),
         c = r.useRef(null),
         { accessibilityLabel: d, thumbnailPreviewSrc: p, title: m } = o ?? {},
         g = r.useMemo(() => (0, J.Rc)(p), [p]);
-    return (0, s.jsxs)(es, {
+    return (0, s.jsxs)(ei, {
         innerRef: n ?? c,
         isSelected: l,
         ...u,
         children: [
-            (0, s.jsx)("img", { src: en.A, alt: d, className: et.rQ }),
-            (0, s.jsx)("img", { className: et.Wv, src: g, alt: m }),
-            (0, s.jsx)(B.A, {
+            (0, s.jsx)("img", { src: et.A, alt: d, className: ee.rQ }),
+            (0, s.jsx)("img", { className: ee.Wv, src: g, alt: m }),
+            (0, s.jsx)(K.A, {
                 skuId: t,
                 canUsePremiumCollectibles: a,
                 isPurchaseSection: i === Q.PURCHASE,
@@ -177,20 +176,20 @@ function er(e) {
         ],
     });
 }
-let el = function (e) {
+let er = function (e) {
     let { user: t, guild: n, pendingProfileEffect: i, selectedProfileEffectRef: r, onSelect: l, onOpenShop: a } = e,
-        u = q(),
+        u = Y(),
         c = null != i,
-        d = x.Ay.canUseCollectibles(t);
+        d = I.Ay.canUseCollectibles(t);
     return (0, s.jsx)("section", {
-        className: et.uW,
+        className: ee.uW,
         children: (0, s.jsx)(F.f, {
             fade: !0,
             itemGutter: 12,
             sectionGutter: 16,
             paddingVertical: 0,
             paddingHorizontal: 12,
-            className: et.p_,
+            className: ee.p_,
             columns: 3,
             sections: u.map((e) => {
                 let { items: t } = e;
@@ -199,30 +198,30 @@ let el = function (e) {
             renderItem: (e, t, o, p) => {
                 let { section: m, items: g } = u[e],
                     h = g[t];
-                if (h === Y)
+                if (h === X.dP)
                     return (0, s.jsxs)(
-                        es,
+                        ei,
                         {
                             style: { ...o },
                             isSelected: !c,
                             onSelect: () => l(null),
                             children: [
-                                (0, s.jsx)(z.DenyIcon, { size: "md", color: "currentColor", className: et.vo }),
+                                (0, s.jsx)(z.DenyIcon, { size: "md", color: "currentColor", className: ee.vo }),
                                 (0, s.jsx)(G.E, {
                                     variant: "body-xs/normal",
                                     color: "text-strong",
                                     children:
                                         null != n
-                                            ? R.intl.string((0, L.dU)(R.t.CHf9iJ, ee.default["6uzqbL"]))
+                                            ? R.intl.string((0, L.dU)(R.t.CHf9iJ, q.default["6uzqbL"]))
                                             : R.intl.string(R.t.PoWNfe),
                                 }),
                             ],
                         },
                         p,
                     );
-                if (h === Z)
+                if (h === X.ZK)
                     return (0, s.jsxs)(
-                        es,
+                        ei,
                         {
                             style: o,
                             onSelect: () => a(),
@@ -232,7 +231,7 @@ let el = function (e) {
                                     width: 23,
                                     height: 23,
                                     color: "currentColor",
-                                    className: et.sV,
+                                    className: ee.sV,
                                 }),
                                 (0, s.jsx)(G.E, {
                                     variant: "body-xs/normal",
@@ -246,7 +245,7 @@ let el = function (e) {
                 if ((0, O.C3)(h)) {
                     let e = i?.skuId === h.skuId;
                     return (0, s.jsx)(
-                        er,
+                        es,
                         {
                             style: { ...o },
                             section: m,
@@ -270,14 +269,14 @@ let el = function (e) {
             },
             getSectionHeight: () => 16,
             getItemKey: (e, t) => u[e].items[t].skuId,
-            getItemHeight: ei,
+            getItemHeight: en,
             removeEdgeItemGutters: !0,
         }),
     });
 };
-var ea = n(652215),
-    eu = n(529005);
-function eo(e) {
+var el = n(652215),
+    ea = n(529005);
+function eu(e) {
     let {
             user: t,
             product: n,
@@ -293,7 +292,7 @@ function eo(e) {
     return (0, s.jsx)(s.Fragment, {
         children: (0, s.jsxs)(a.jl, {
             "data-migration-pending": !0,
-            className: eu.Hx,
+            className: ea.Hx,
             children: [
                 (null != i && (d || !g)) || null === p
                     ? (0, s.jsx)(u.$, { variant: "primary", text: R.intl.string(R.t.Jh8fJz), onClick: r, disabled: c })
@@ -305,7 +304,7 @@ function eo(e) {
                         })
                       : (0, s.jsx)(E.A, {
                             showGradient: !d,
-                            text: x.Ay.isPremium(t)
+                            text: I.Ay.isPremium(t)
                                 ? R.intl.string(R.t.KXLX7l)
                                 : d
                                   ? R.intl.string(R.t.mr4K7D)
@@ -318,7 +317,7 @@ function eo(e) {
         }),
     });
 }
-function ec(e) {
+function eo(e) {
     let {
             user: t,
             guild: n,
@@ -329,7 +328,7 @@ function ec(e) {
             retainedSelection: p,
             onSelectionChange: m,
             analyticsLocations: f,
-            modalHeadingId: I,
+            modalHeadingId: x,
             onClose: y,
         } = e,
         { pendingProfileEffect: E } = (0, g.nZ)(n?.id),
@@ -356,7 +355,7 @@ function ec(e) {
         ),
         { product: U, purchase: M } = (0, v.A)(_?.skuId),
         T = r.useRef(null),
-        D = x.Ay.canUseCollectibles(t),
+        D = I.Ay.canUseCollectibles(t),
         z = void 0 === E ? N?.skuId === c?.skuId : N?.skuId === E?.skuId,
         G = r.useCallback(
             (e) => {
@@ -380,17 +379,17 @@ function ec(e) {
             (0, s.jsxs)(a.rQ, {
                 "data-migration-pending": !0,
                 separator: !1,
-                className: eu.Hc,
+                className: ea.Hc,
                 children: [
-                    (0, s.jsx)(o.D, { id: I, variant: "heading-lg/semibold", children: R.intl.string(R.t["/6nv6N"]) }),
-                    (0, s.jsx)(a.s_, { "data-migration-pending": !0, className: eu.iT, onClick: y }),
+                    (0, s.jsx)(o.D, { id: x, variant: "heading-lg/semibold", children: R.intl.string(R.t["/6nv6N"]) }),
+                    (0, s.jsx)(a.s_, { "data-migration-pending": !0, className: ea.iT, onClick: y }),
                 ],
             }),
             (0, s.jsxs)(a.$m, {
                 "data-migration-pending": !0,
-                className: eu.jE,
+                className: ea.jE,
                 children: [
-                    (0, s.jsx)(el, {
+                    (0, s.jsx)(er, {
                         user: t,
                         guild: n,
                         pendingProfileEffect: N,
@@ -401,7 +400,7 @@ function ec(e) {
                     (0, s.jsx)(w, { user: t, profileEffect: _, guild: n }),
                 ],
             }),
-            (0, s.jsx)(eo, {
+            (0, s.jsx)(eu, {
                 user: t,
                 onApply: function () {
                     ((0, h.p)({ guildId: n?.id, profileEffect: N ?? null }), y());
@@ -417,9 +416,9 @@ function ec(e) {
         ],
     });
 }
-function ed(e) {
+function ec(e) {
     let { transitionState: t, analyticsLocations: n, initialSelectedEffect: i, guild: u, onClose: o, returnRef: m } = e,
-        [h, x] = r.useState(void 0),
+        [h, I] = r.useState(void 0),
         { categories: C, purchases: A, isFetchingCategories: j, isFetchingPurchases: v } = (0, y.Ay)(),
         E = j || (v && 0 === A.size),
         P = r.useId(),
@@ -428,13 +427,13 @@ function ed(e) {
         N = (0, g.N2)({ user: k, guildId: u?.id });
     return (
         r.useEffect(() => {
-            I.default.track(ea.HAw.OPEN_MODAL, { type: ea.JJy.PROFILE_EFFECT_CUSTOMIZATION, location_stack: S });
+            x.default.track(el.HAw.OPEN_MODAL, { type: el.JJy.PROFILE_EFFECT_CUSTOMIZATION, location_stack: S });
         }, [S]),
         (0, s.jsx)(p.f5, {
             value: S,
             children: (0, s.jsx)(a.EO, {
                 transitionState: t,
-                className: eu.yl,
+                className: ea.yl,
                 size: E ? a.rI.DYNAMIC : a.rI.MEDIUM,
                 parentComponent: "ProfileEffectModal",
                 returnRef: m,
@@ -442,8 +441,8 @@ function ed(e) {
                 "aria-labelledby": E ? void 0 : P,
                 "data-migration-pending": !0,
                 children: E
-                    ? (0, s.jsx)(c.y, { className: eu.u1, type: c.y.Type.SPINNING_CIRCLE })
-                    : (0, s.jsx)(ec, {
+                    ? (0, s.jsx)(c.y, { className: ea.u1, type: c.y.Type.SPINNING_CIRCLE })
+                    : (0, s.jsx)(eo, {
                           user: k,
                           guild: u,
                           categories: C,
@@ -451,7 +450,7 @@ function ed(e) {
                           initialSelectedProfileEffect: i,
                           currentSavedEffect: N,
                           retainedSelection: h,
-                          onSelectionChange: x,
+                          onSelectionChange: I,
                           onClose: o,
                           analyticsLocations: S,
                           modalHeadingId: P,
