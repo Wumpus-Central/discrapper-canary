@@ -1,8 +1,8 @@
-(n.r(t), n.d(t, { default: () => ei }));
+(n.r(t), n.d(t, { default: () => eo }));
 var l = n(477900),
     r = n(582128),
-    a = n(855986),
-    s = n(976860),
+    s = n(855986),
+    a = n(976860),
     i = n(696451),
     d = n(71393),
     c = n(576705),
@@ -15,8 +15,8 @@ var l = n(477900),
     p = n(111159),
     g = n(834730),
     j = n(805251),
-    v = n(534514),
-    A = n(65593),
+    A = n(534514),
+    v = n(65593),
     y = n(281635),
     N = n(661470),
     E = n(233470),
@@ -27,10 +27,10 @@ var l = n(477900),
     D = n(313537),
     I = n(615890),
     R = n(186209),
-    L = n(644220),
+    w = n(644220),
     k = n(230580),
-    G = n(671326),
-    w = n(655819),
+    L = n(671326),
+    G = n(655819),
     O = n(858899),
     T = n(173936),
     S = n(95477),
@@ -38,17 +38,22 @@ var l = n(477900),
     U = n(73153),
     F = n(596556),
     J = n(664619),
-    Z = n(722701),
-    M = n(962998),
-    z = n(868193),
+    M = n(722701),
+    Z = n(962998),
+    z = n(865430),
+    B = n(868193),
     K = n(738604),
     W = n(639519),
-    B = n(381991),
-    Q = n(693472),
-    Y = n(552567);
-function V(e) {
+    Q = n(381991),
+    Y = n(693472),
+    V = n(373540),
+    X = n(552567);
+function q(e) {
+    (0, z.z)({ showPublishBlocked: V.A, showError: (e) => (0, O.P0)({ text: e, variant: "critical" }) }, e);
+}
+function $(e) {
     let { guildId: t, disabled: n = !1 } = e,
-        [a, s] = r.useState(""),
+        [s, a] = r.useState(""),
         [i, d] = r.useState(null),
         [c, o] = r.useState(!1),
         u = r.useRef(!1),
@@ -64,13 +69,13 @@ function V(e) {
         [],
     );
     let x = r.useCallback((e) => {
-            (s(e), d(null));
+            (a(e), d(null));
         }, []),
         f = r.useCallback(
             async (e) => {
                 if ((e.preventDefault(), n || u.current)) return;
-                let l = (0, Q.ee)(a);
-                if (!l.ok) return void d((0, Q.ke)(l.reason));
+                let l = (0, Y.ee)(s);
+                if (!l.ok) return void d((0, Y.ke)(l.reason));
                 ((u.current = !0), o(!0), d(null));
                 try {
                     let { projectId: e, openedOnApproval: n } = await (async function (e) {
@@ -79,8 +84,8 @@ function V(e) {
                                 guildId: n,
                                 externalAppName: l,
                                 projectName: r,
-                                onApprovalRequired: a,
-                                onLinked: s,
+                                onApprovalRequired: s,
+                                onLinked: a,
                                 onLateFailure: i,
                             } = e;
                         try {
@@ -93,7 +98,7 @@ function V(e) {
                             var c;
                             let e, r;
                             function o() {
-                                d.opened || null == Z.A.getPublishApprovalUrl(t) || ((d.opened = !0), a?.(t));
+                                d.opened || null == M.A.getPublishApprovalUrl(t) || ((d.opened = !0), s?.(t));
                             }
                             ((0, F.ensureConnection)(t),
                                 await ((c = t),
@@ -118,15 +123,15 @@ function V(e) {
                                             }
                                             F.Ay.addChangeListener(l);
                                         })),
-                                Z.A.addChangeListener(o));
+                                M.A.addChangeListener(o));
                             try {
-                                e = await (0, M.TV)(t, "vibeyard_link", { externalAppName: l }, { adds: !0 });
+                                e = await (0, Z.TV)(t, "vibeyard_link", { externalAppName: l }, { adds: !0 });
                             } finally {
-                                Z.A.removeChangeListener(o);
+                                M.A.removeChangeListener(o);
                             }
-                            if (!0 !== e.ok) throw Error((0, z.A)(e));
+                            if (!0 !== e.ok) throw new z.M((0, B.A)(e));
                             return (
-                                s?.(),
+                                a?.(),
                                 U.h.dispatch({
                                     type: "CONJURE_PROJECT_APP_CHANNEL_PENDING",
                                     projectId: t,
@@ -155,11 +160,11 @@ function V(e) {
                                 try {
                                     await (0, E.xx)(t);
                                 } catch {}
-                                throw Error(e);
+                                throw n instanceof Error ? n : Error(e);
                             }
                             return (
                                 U.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_FAILED", projectId: t, message: e }),
-                                i?.(e),
+                                i?.(n),
                                 { projectId: t, openedOnApproval: !0 }
                             );
                         }
@@ -168,47 +173,46 @@ function V(e) {
                         externalAppName: l.normalizedInput,
                         projectName: l.suggestedProjectName,
                         onApprovalRequired: (e) => {
-                            m.current && (0, B.A)(e, "create");
+                            m.current && (0, Q.A)(e, "create");
                         },
                         onLinked: () => (0, O.P0)({ text: _.intl.string(C.default.HskzlW) }),
-                        onLateFailure: (e) => (0, O.P0)({ text: e, variant: "critical" }),
+                        onLateFailure: q,
                     });
-                    m.current && (s(""), n || (0, B.A)(e, "create"));
-                } catch (t) {
-                    let e = t instanceof Error ? t.message : _.intl.string(C.default.gMWZeG);
-                    m.current ? d(e) : (0, O.P0)({ text: e, variant: "critical" });
+                    m.current && (a(""), n || (0, Q.A)(e, "create"));
+                } catch (e) {
+                    m.current ? d(e instanceof Error ? e.message : _.intl.string(C.default.gMWZeG)) : q(e);
                 } finally {
                     ((u.current = !1), m.current && o(!1));
                 }
             },
-            [n, t, a],
+            [n, t, s],
         );
     return (0, l.jsxs)("div", {
-        className: Y.iE,
+        className: X.iE,
         children: [
             (0, l.jsxs)("div", {
-                className: Y.x,
+                className: X.x,
                 "aria-hidden": !0,
                 children: [
-                    (0, l.jsx)("span", { className: Y._D }),
+                    (0, l.jsx)("span", { className: X._D }),
                     (0, l.jsx)(g.E, {
                         tag: "span",
                         variant: "body-xs/semibold",
                         color: "text-muted",
                         children: _.intl.string(C.default.UMRne6),
                     }),
-                    (0, l.jsx)("span", { className: Y._D }),
+                    (0, l.jsx)("span", { className: X._D }),
                 ],
             }),
             (0, l.jsxs)("section", {
-                className: Y.uW,
+                className: X.uW,
                 "aria-labelledby": h,
                 children: [
                     (0, l.jsxs)("div", {
-                        className: Y.Zz,
+                        className: X.Zz,
                         children: [
                             (0, l.jsx)(T.LinkIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
-                            (0, l.jsx)(v.D, {
+                            (0, l.jsx)(A.D, {
                                 id: h,
                                 variant: "body-sm/medium",
                                 color: "text-muted",
@@ -217,32 +221,32 @@ function V(e) {
                         ],
                     }),
                     (0, l.jsxs)("form", {
-                        className: Y.Zd,
+                        className: X.Zd,
                         onSubmit: f,
                         noValidate: !0,
                         children: [
                             (0, l.jsx)("div", {
-                                className: Y.fQ,
+                                className: X.fQ,
                                 children: (0, l.jsx)(S.k, {
                                     "aria-label": _.intl.string(C.default.Ri5Lql),
                                     placeholder: _.intl.string(C.default["ssf0/8"]),
-                                    value: a,
+                                    value: s,
                                     onChange: x,
                                     error: i ?? void 0,
-                                    maxLength: Q.BX,
+                                    maxLength: Y.BX,
                                     disabled: n || c,
                                     fullWidth: !0,
                                 }),
                             }),
                             (0, l.jsx)("div", {
-                                className: Y.H1,
+                                className: X.H1,
                                 children: (0, l.jsx)(H.$, {
                                     type: "submit",
                                     variant: "secondary",
                                     size: "md",
                                     text: _.intl.string(C.default.jIDeOT),
                                     loading: c,
-                                    disabled: n || c || "" === a.trim(),
+                                    disabled: n || c || "" === s.trim(),
                                 }),
                             }),
                         ],
@@ -252,24 +256,24 @@ function V(e) {
         ],
     });
 }
-var X = n(443322),
-    q = n(11260),
-    $ = n(942393),
-    ee = n(322303),
-    et = n(698638),
-    en = n(606128),
-    el = n(584723);
-let er = {
+var ee = n(443322),
+    et = n(11260),
+    en = n(942393),
+    el = n(322303),
+    er = n(698638),
+    es = n(606128),
+    ea = n(584723);
+let ei = {
     type: "custom",
     start: m.A.colors.TOAST_CRITICAL_BACKGROUND,
     end: m.A.colors.BACKGROUND_FEEDBACK_MOD_CRITICAL,
 };
-function ea(e) {
+function ed(e) {
     let t,
         { guildId: n } = e,
-        s = (0, a.bG)([d.A], () => d.A.getGuild(n), [n]),
-        i = s?.name,
-        c = null != s && (0, b.Kt)(s),
+        a = (0, s.bG)([d.A], () => d.A.getGuild(n), [n]),
+        i = a?.name,
+        c = null != a && (0, b.Kt)(a),
         {
             participating: o,
             shared: m,
@@ -278,11 +282,11 @@ function ea(e) {
         {
             participating: t,
             shared: (0, I.U)(() => (0, D.cR)(n).filter((e) => !P.Ay.isRailProject(e)), [n]),
-            fetchState: (0, a.bG)([P.Ay], () => P.Ay.getGuildProjectsFetchState(n), [n]),
+            fetchState: (0, s.bG)([P.Ay], () => P.Ay.getGuildProjectsFetchState(n), [n]),
         }),
         T = o.length > 0 || m.length > 0,
         S = (0, y.A)(),
-        H = r.useMemo(() => (c ? [] : (0, X.H)().slice(0, 10)), [c]),
+        H = r.useMemo(() => (c ? [] : (0, ee.H)().slice(0, 10)), [c]),
         U = r.useMemo(
             () =>
                 c
@@ -297,45 +301,45 @@ function ea(e) {
                     : void 0,
             [c],
         ),
-        { canCreate: F, busy: J, promptBoxProps: Z, importInput: M, addDroppedFiles: z, copyPrompt: K } = (0, q.A)(n),
-        W = r.useRef(null),
-        { ref: B, columns: Q } = (0, ee.A)(),
-        Y = (0, $.A)(K, W),
-        ea = T || "success" !== O || !c;
+        { canCreate: F, busy: J, promptBoxProps: M, importInput: Z, addDroppedFiles: z, copyPrompt: B } = (0, et.A)(n),
+        K = r.useRef(null),
+        { ref: W, columns: Q } = (0, el.A)(),
+        Y = (0, en.A)(B, K),
+        V = T || "success" !== O || !c;
     return (0, l.jsx)("div", {
-        className: u()(el.MY, en.TU),
+        className: u()(ea.MY, es.TU),
         children: (0, l.jsxs)("main", {
-            ref: B,
-            className: el.iW,
+            ref: W,
+            className: ea.iW,
             children: [
                 J || !F
                     ? null
-                    : (0, l.jsx)(A.A, {
+                    : (0, l.jsx)(v.A, {
                           title: _.intl.string(C.default.gy7byi),
                           description: _.intl.string(C.default["dkv/WO"]),
-                          icons: et.ir,
+                          icons: er.ir,
                           onDrop: z,
                       }),
                 (0, l.jsx)(h.Ip, {
-                    ref: W,
-                    className: el.XG,
+                    ref: K,
+                    className: ea.XG,
                     children: (0, l.jsxs)("div", {
-                        className: el.Qs,
+                        className: ea.Qs,
                         children: [
-                            (0, l.jsx)(x.h, { color: c ? er : "blue", className: el.D7, "aria-hidden": !0 }),
+                            (0, l.jsx)(x.h, { color: c ? ei : "blue", className: ea.D7, "aria-hidden": !0 }),
                             (0, l.jsx)("div", {
-                                className: el.fi,
+                                className: ea.fi,
                                 children: (0, l.jsxs)(f.F, {
                                     component: (0, l.jsx)("div", {
-                                        className: el.wx,
+                                        className: ea.wx,
                                         children: c
                                             ? (0, l.jsxs)(l.Fragment, {
                                                   children: [
                                                       (0, l.jsxs)("div", {
-                                                          className: el.pp,
+                                                          className: ea.pp,
                                                           children: [
                                                               (0, l.jsx)("span", {
-                                                                  className: el.TK,
+                                                                  className: ea.TK,
                                                                   "aria-hidden": !0,
                                                                   children: (0, l.jsx)(p.ClydeIcon, {
                                                                       size: "sm",
@@ -343,7 +347,7 @@ function ea(e) {
                                                                   }),
                                                               }),
                                                               (0, l.jsxs)("div", {
-                                                                  className: el.sD,
+                                                                  className: ea.sD,
                                                                   children: [
                                                                       (0, l.jsx)(g.E, {
                                                                           tag: "span",
@@ -379,7 +383,7 @@ function ea(e) {
                                                               }),
                                                           ],
                                                       }),
-                                                      (0, l.jsx)(v.D, {
+                                                      (0, l.jsx)(A.D, {
                                                           variant: "nitro-md",
                                                           color: "text-default",
                                                           children: _.intl.string(C.default["YTSE/0"]),
@@ -387,14 +391,14 @@ function ea(e) {
                                                       (0, l.jsx)(g.E, {
                                                           variant: "body-md/normal",
                                                           color: "text-muted",
-                                                          className: el.eV,
+                                                          className: ea.eV,
                                                           children: _.intl.string(C.default["92yI82"]),
                                                       }),
                                                   ],
                                               })
                                             : (0, l.jsxs)(l.Fragment, {
                                                   children: [
-                                                      (0, l.jsxs)(v.D, {
+                                                      (0, l.jsxs)(A.D, {
                                                           variant: "nitro-md",
                                                           color: "text-muted",
                                                           children: [
@@ -404,7 +408,7 @@ function ea(e) {
                                                                   variant: "nitro-md",
                                                                   color: "text-default",
                                                                   lineClamp: 2,
-                                                                  className: el.L5,
+                                                                  className: ea.L5,
                                                                   children: i,
                                                               }),
                                                           ],
@@ -412,7 +416,7 @@ function ea(e) {
                                                       (0, l.jsx)(g.E, {
                                                           variant: "body-md/normal",
                                                           color: "text-strong",
-                                                          className: el.h_,
+                                                          className: ea.h_,
                                                           children: _.intl.string(C.default.pSeyOn),
                                                       }),
                                                   ],
@@ -421,20 +425,20 @@ function ea(e) {
                                     children: [
                                         F
                                             ? (0, l.jsxs)("div", {
-                                                  className: el.DA,
+                                                  className: ea.DA,
                                                   children: [
                                                       (0, l.jsx)(
                                                           k.A,
-                                                          { ...Z, variant: "serverHome", examplePrompts: U },
+                                                          { ...M, variant: "serverHome", examplePrompts: U },
                                                           c ? "work" : "default",
                                                       ),
-                                                      M,
+                                                      Z,
                                                       c
-                                                          ? (0, l.jsx)(V, { guildId: n, disabled: J })
+                                                          ? (0, l.jsx)($, { guildId: n, disabled: J })
                                                           : (0, l.jsx)(g.E, {
                                                                 variant: "footnote/normal",
                                                                 color: "text-muted",
-                                                                className: el.C5,
+                                                                className: ea.C5,
                                                                 children: _.intl.string(C.default.hebdhA),
                                                             }),
                                                   ],
@@ -442,26 +446,26 @@ function ea(e) {
                                             : null,
                                         null != S
                                             ? (0, l.jsx)("div", {
-                                                  className: el.sc,
-                                                  children: (0, l.jsx)(w.A, {
+                                                  className: ea.sc,
+                                                  children: (0, l.jsx)(G.A, {
                                                       title: _.intl.string(C.default.CQoo1j),
                                                       action: (0, l.jsx)(N.D, { noteId: S.id }),
                                                       children: (0, l.jsx)(N.x, { note: S }, S.id),
                                                   }),
                                               })
                                             : null,
-                                        ea
+                                        V
                                             ? (0, l.jsxs)("div", {
-                                                  className: el.Au,
+                                                  className: ea.Au,
                                                   children: [
                                                       T
                                                           ? (0, l.jsx)(
-                                                                G.A,
+                                                                L.A,
                                                                 { guildId: n, participating: o, shared: m, columns: Q },
                                                                 n,
                                                             )
                                                           : "success" !== O
-                                                            ? (0, l.jsx)(L.A, {
+                                                            ? (0, l.jsx)(w.A, {
                                                                   failed: "error" === O,
                                                                   onRetry: () => (0, E.EY)(n),
                                                               })
@@ -472,11 +476,11 @@ function ea(e) {
                                                                 children: [
                                                                     T || "success" !== O
                                                                         ? (0, l.jsx)("div", {
-                                                                              className: el.yF,
+                                                                              className: ea.yF,
                                                                               "aria-hidden": !0,
                                                                           })
                                                                         : null,
-                                                                    (0, l.jsx)(w.A, {
+                                                                    (0, l.jsx)(G.A, {
                                                                         projectHeader: !0,
                                                                         title: _.intl.string(C.default.sJEboV),
                                                                         children: (0, l.jsx)(R.A, {
@@ -501,15 +505,15 @@ function ea(e) {
         }),
     });
 }
-var es = n(652215);
-function ei(e) {
+var ec = n(652215);
+function eo(e) {
     let { guildId: t, projectId: n } = e,
-        o = (0, a.yK)([i.Ay], () => i.Ay.getSelfMember(t)?.roles ?? [], [t]),
-        u = (0, a.bG)(
+        o = (0, s.yK)([i.Ay], () => i.Ay.getSelfMember(t)?.roles ?? [], [t]),
+        u = (0, s.bG)(
             [d.A, c.A],
             () => {
                 let e = d.A.getGuild(t);
-                return null != e && c.A.can(es.xBc.MANAGE_GUILD, e);
+                return null != e && c.A.can(ec.xBc.MANAGE_GUILD, e);
             },
             [t],
         ),
@@ -522,8 +526,8 @@ function ei(e) {
             (0, E.dm)(t, null);
         }, [t, m]),
         r.useEffect(() => {
-            null != m && (0, s.bG)({ pathname: (0, D.z$)(m), state: { conjureEntryPoint: "deep_link" } });
+            null != m && (0, a.bG)({ pathname: (0, D.z$)(m), state: { conjureEntryPoint: "deep_link" } });
         }, [m]),
-        (0, l.jsx)(ea, { guildId: t })
+        (0, l.jsx)(ed, { guildId: t })
     );
 }

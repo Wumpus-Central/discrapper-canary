@@ -8,6 +8,7 @@ var i,
         (i.NO_PREVIEW = "no-preview"),
         (i.MISSING_MANAGE_SERVER = "missing-manage-server"),
         (i.MISSING_MANAGE_CHANNELS = "missing-manage-channels"),
+        (i.PUBLISH_FAILED = "publish-failed"),
         i);
 n.d(
     t,
@@ -55,6 +56,12 @@ n.d(
                         body: t?.body ?? "",
                         action: r.intl.string(l.default.dVtQRH),
                         cancel: r.intl.string(r.t["ETE/oC"]),
+                    };
+                case "publish-failed":
+                    return {
+                        title: r.intl.string(l.default["9fmb/7"]),
+                        body: t?.body ?? r.intl.string(l.default.gMWZeG),
+                        action: r.intl.string(r.t.BddRzS),
                     };
             }
         },

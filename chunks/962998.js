@@ -12,41 +12,42 @@ var i = n(51906),
     h = n(664619),
     g = n(722701),
     f = n(811587),
-    y = n(28883);
-let b = new Map();
-function E(e, t) {
-    (clearTimeout(b.get(e)),
-        b.delete(e),
+    y = n(28883),
+    b = n(865430);
+let E = new Map();
+function m(e, t) {
+    (clearTimeout(E.get(e)),
+        E.delete(e),
         t?.status === "pending" &&
-            b.set(
+            E.set(
                 e,
-                setTimeout(() => m(e), 18e4),
+                setTimeout(() => A(e), 18e4),
             ),
         l.h.dispatch({ type: "CONJURE_PROJECT_SAFETY_RECHECK", projectId: e, recheck: t }));
 }
-function m(e) {
-    g.A.getSafetyRecheck(e)?.status === "pending" && E(e, { status: "unavailable" });
+function A(e) {
+    g.A.getSafetyRecheck(e)?.status === "pending" && m(e, { status: "unavailable" });
 }
-let A = new Map();
-function P(e, t) {
-    (l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), T(e, t));
-    let n = A.get(e);
-    null != n && (A.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+let P = new Map();
+function v(e, t) {
+    (l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), U(e, t));
+    let n = P.get(e);
+    null != n && (P.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
-let v = new Map();
-function R(e, t) {
-    let n = v.get(e);
-    null != n && (v.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+let R = new Map();
+function S(e, t) {
+    let n = R.get(e);
+    null != n && (R.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
-let C = new Set(f.n),
-    S = new Set(["activity", "automod", "widget", "bot"]);
-function w(e) {
-    return null != e && S.has(e) ? e : null;
+let w = new Set(f.n),
+    C = new Set(["activity", "automod", "widget", "bot"]);
+function O(e) {
+    return null != e && C.has(e) ? e : null;
 }
-let O = new Map();
-function T(e, t) {
-    let n = O.get(e);
-    null != n && (O.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+let T = new Map();
+function U(e, t) {
+    let n = T.get(e);
+    null != n && (T.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 n.d(
     t,
@@ -56,23 +57,23 @@ n.d(
             return new Promise((t, n) => {
                 let i = (0, s.KY)(e);
                 if (null == i) return void n(Error("Not connected"));
-                R(e, "Superseded by a newer draft request");
+                S(e, "Superseded by a newer draft request");
                 let l = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
                     r = setTimeout(() => {
-                        R(e, "Draft timed out");
+                        S(e, "Draft timed out");
                     }, 45e3);
-                v.set(e, { resolve: t, reject: n, timeout: r, nonce: l });
+                R.set(e, { resolve: t, reject: n, timeout: r, nonce: l });
                 try {
                     i.sendDraftPatchNotes(l);
                 } catch (t) {
-                    (v.delete(e), clearTimeout(r), n(t instanceof Error ? t : Error("draft send failed")));
+                    (R.delete(e), clearTimeout(r), n(t instanceof Error ? t : Error("draft send failed")));
                 }
             });
         },
         $N: function (e) {
-            g.A.getSafetyRecheck(e)?.status === "cleared" && E(e, null);
+            g.A.getSafetyRecheck(e)?.status === "cleared" && m(e, null);
         },
-        BC: R,
+        BC: S,
         BG: function (e, t, n) {
             l.h.dispatch({ type: "CONJURE_PROJECT_PATCH_NOTES_SENT", projectId: e, sent: t });
             try {
@@ -84,10 +85,10 @@ n.d(
             }
         },
         JP: function (e) {
-            return A.has(e);
+            return P.has(e);
         },
-        Mz: P,
-        Nc: m,
+        Mz: v,
+        Nc: A,
         TV: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                 { adds: i } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
@@ -95,17 +96,17 @@ n.d(
             return new Promise((a, o) => {
                 let u = (0, s.KY)(e);
                 if (null == u) return void o(Error("Not connected"));
-                if (A.has(e)) return void o(Error("Your app is already being added or updated"));
+                if (P.has(e)) return void o(Error("Your app is already being added or updated"));
                 let p = setTimeout(() => {
-                    P(e, "Adding or updating your app timed out");
+                    v(e, "Adding or updating your app timed out");
                 }, 9e5);
-                (A.set(e, { resolve: a, reject: o, timeout: p }),
+                (P.set(e, { resolve: a, reject: o, timeout: p }),
                     (r = !0),
                     l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_START", projectId: e, adds: i }));
                 try {
                     u.sendPublish(t, n);
                 } catch (t) {
-                    (A.delete(e), clearTimeout(p), o(t instanceof Error ? t : Error("publish send failed")));
+                    (P.delete(e), clearTimeout(p), o(t instanceof Error ? t : Error("publish send failed")));
                 }
             })
                 .catch((t) => {
@@ -152,13 +153,13 @@ n.d(
                                 return null;
                         }
                     })(e);
-                null != i && E(n, i);
+                null != i && m(n, i);
             },
             publish_options(e, t) {
                 let { projectId: n } = t,
-                    i = O.get(n);
+                    i = T.get(n);
                 if (null == i || i.nonce !== e.nonce) return;
-                (O.delete(n), clearTimeout(i.timeout));
+                (T.delete(n), clearTimeout(i.timeout));
                 let l = e.options;
                 !0 !== e.ok ||
                 null == l ||
@@ -184,7 +185,7 @@ n.d(
                     let { id: t } = e;
                     return t === l.selected_destination_id;
                 })
-                    ? i.reject(Error(e.error ?? "Could not load where to add your app. Try again."))
+                    ? i.reject(new b.M(e.error ?? "Could not load where to add your app. Try again."))
                     : i.resolve(l);
             },
             async publish_approval_required(e, t) {
@@ -208,7 +209,7 @@ n.d(
             },
             publish_progress(e, t) {
                 let { projectId: n } = t;
-                if (!C.has(e.stage)) return;
+                if (!w.has(e.stage)) return;
                 let i = Number.isFinite(e.stage_elapsed_ms) ? Math.max(0, e.stage_elapsed_ms) : 0;
                 ("approval" !== e.stage &&
                     l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null }),
@@ -227,7 +228,7 @@ n.d(
                         turnId: e.turn_id,
                         patch: {
                             publishCta: {
-                                surface: w(e.publish_cta.surface),
+                                surface: O(e.publish_cta.surface),
                                 reason: "new_ui" === e.publish_cta.reason ? "new_ui" : "first_publish",
                             },
                         },
@@ -242,7 +243,7 @@ n.d(
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
                     projectId: n,
                     publishState: e.publish_state,
-                    surface: w(e.surface),
+                    surface: O(e.surface),
                     previewAppChannels: Array.isArray(e.preview_app_channels)
                         ? e.preview_app_channels.filter((e) => "string" == typeof e)
                         : [],
@@ -302,8 +303,8 @@ n.d(
             publish_result(e, t) {
                 let { projectId: n } = t;
                 l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null });
-                let i = A.get(n);
-                (A.delete(n),
+                let i = P.get(n);
+                (P.delete(n),
                     null != i && (clearTimeout(i.timeout), i.resolve(e)),
                     !0 !== e.ok
                         ? (0, h.Is)(n, e.error ?? "publish_result not ok", !1)
@@ -322,8 +323,8 @@ n.d(
             },
             patch_notes_draft(e, t) {
                 let { projectId: n } = t,
-                    i = v.get(n);
-                null != i && i.nonce === e.nonce && (v.delete(n), clearTimeout(i.timeout), i.resolve(e));
+                    i = R.get(n);
+                null != i && i.nonce === e.nonce && (R.delete(n), clearTimeout(i.timeout), i.resolve(e));
             },
         },
         xQ: function (e) {
@@ -335,21 +336,21 @@ n.d(
                         destinations: [{ id: "conjuring", label: "Conjure" }],
                         selected_destination_id: "conjuring",
                     });
-                T(e, "Replaced by a newer request");
+                U(e, "Replaced by a newer request");
                 let l = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    r = setTimeout(() => T(e, "Could not load where to add your app. Try again."), 15e3);
-                O.set(e, { resolve: t, reject: n, timeout: r, nonce: l });
+                    r = setTimeout(() => U(e, "Could not load where to add your app. Try again."), 15e3);
+                T.set(e, { resolve: t, reject: n, timeout: r, nonce: l });
                 try {
                     i.sendPublishOptions(l);
                 } catch {
-                    T(e, "Could not load where to add your app. Try again.");
+                    U(e, "Could not load where to add your app. Try again.");
                 }
             });
         },
         zu: function (e) {
             if (g.A.getSafetyRecheck(e)?.status === "pending") return;
             let t = (0, s.b4)(e, "safety recheck", (e) => e.sendSafetyRecheck());
-            E(e, t ? { status: "pending" } : { status: "unavailable" });
+            m(e, t ? { status: "pending" } : { status: "unavailable" });
         },
     },
 );
