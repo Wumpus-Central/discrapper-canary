@@ -26,8 +26,8 @@ var i = n(477900),
     P = n(975571);
 n(321073);
 var y = n(481613),
-    T = n.n(y),
-    b = n(939249),
+    b = n.n(y),
+    T = n(939249),
     O = n(140735),
     R = n(77729),
     D = n(521502),
@@ -40,16 +40,16 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "700279",
-        r = "86a47c234d8c83fd2713dcc326991185f63c2a48".substring(0, 7),
+        n = "700280",
+        r = "bd9ce61411d34a3cd0b16203b82333aad25edcc3".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797931926416", !1) : null,
+        d = null != c ? (0, L.A)("1797932074366", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
-            let e = T()?.os?.toString();
+            let e = b()?.os?.toString();
             if (null == e || null == R.A) return null;
             let t = R.A.os.release,
                 [n, i, r] = G.Ay.parsedOSRelease;
@@ -72,7 +72,7 @@ function M() {
                     "aria-label": !1,
                     dataMeticulousIgnore: "true",
                     children: (d) =>
-                        (0, i.jsxs)(b.D, {
+                        (0, i.jsxs)(T.D, {
                             ...d,
                             "aria-describedby": e,
                             className: N()(U.vk, U.oE),
