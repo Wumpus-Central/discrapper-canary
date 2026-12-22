@@ -178,7 +178,7 @@ async function u(e) {
                         i = n(873382).v[e];
                     if (null == i) return void t.setLocaleData(l);
                     let r = await i(),
-                        { registerLocale: a } = n(7467);
+                        { registerLocale: a } = n(740818);
                     (a(e, r), t.setLocaleData(r));
                 }
             })(e),
