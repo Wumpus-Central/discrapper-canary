@@ -9,7 +9,6 @@ e.exports = {
     sL: "intObserver_RL7BaR",
     kQ: "illustrationWrapper_RL7BaR",
     bm: "illustration_RL7BaR",
-    Sq: "animatedAsset_RL7BaR",
     Qs: "content_RL7BaR",
     P_: "textContent_RL7BaR",
     DD: "title_RL7BaR",

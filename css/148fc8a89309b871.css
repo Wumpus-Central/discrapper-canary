@@ -1,0 +1,90 @@
+.container_gvfMl6 {
+    aspect-ratio: 3/4;
+    height: 100%;
+    margin: 0 auto;
+    position: relative
+}
+
+.gameImage_gvfMl6 {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative
+}
+
+.imageDecoration_gvfMl6 {
+    box-sizing: border-box;
+    height: 100%;
+    inset-inline-start: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.gameImageOverlay_gvfMl6 {
+    z-index: 1
+}
+
+.gameImageBorder_gvfMl6 {
+    border-radius: var(--radius-sm);
+    z-index: 2
+}
+
+.gameImage1_gvfMl6 {
+    transform: rotate(-2.5deg) scale(.9) translate(-1%, 2%);
+    transform-origin: bottom right;
+    z-index: 1
+}
+
+.gameImage1_gvfMl6,
+.gameImage2_gvfMl6 {
+    height: 80%;
+    inset: 0;
+    position: absolute
+}
+
+.gameImage2_gvfMl6 {
+    transform: rotate(1.25deg) scale(.9) translate(-1%, 2%);
+    transform-origin: bottom right;
+    z-index: 2
+}
+
+.gameImage3_gvfMl6 {
+    inset: 0;
+    transform: rotate(5deg) scale(.9) translateX(-4%);
+    transform-origin: bottom right;
+    z-index: 4
+}
+
+.gameImage3_gvfMl6,
+.image_gvfMl6 {
+    height: 100%;
+    width: 100%
+}
+
+.image_gvfMl6 {
+    -o-object-fit: cover;
+    object-fit: cover;
+    z-index: 3
+}
+
+.theme-dark .gameImage_gvfMl6 {
+    background: rgba(36, 36, 41, .5)
+}
+
+.theme-dark .gameImageOverlay_gvfMl6 {
+    background: linear-gradient(156deg, hsla(0, 0%, 100%, .2), hsla(0, 0%, 100%, 0) 35.29%)
+}
+
+.theme-dark .gameImageBorder_gvfMl6 {
+    border: 1.5px solid hsla(0, 0%, 100%, .1)
+}
+
+.theme-light .gameImageOverlay_gvfMl6 {
+    background: linear-gradient(156deg, hsla(0, 0%, 100%, .9), hsla(0, 0%, 100%, 0) 35.29%)
+}
+
+.theme-light .gameImageBorder_gvfMl6 {
+    border: 1.5px solid rgba(0, 0, 0, .1)
+}
+
+/*# sourceMappingURL=148fc8a89309b871.css.map*/

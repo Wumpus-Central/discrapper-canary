@@ -538,33 +538,32 @@ var tx = n(457827),
     tk = n(907878),
     tF = n(196736);
 let tB = (0, eM.mj)({
-    name: "2026-08-gsh-subs-activity-bar",
-    kind: "user",
-    defaultConfig: { enabled: !1 },
-    variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
-});
-(n(363487), n(940456), n(831617));
-var tV = n(475669);
-let tH = new Set([
-    "363409643973771264",
-    "1158877933042143272",
-    "1199745463918788740",
-    "358422126602223616",
-    "1458530944955973852",
-    "1402418491272986635",
-    "1272751502439612486",
-    "1197827812623650866",
-    "1361763069696675961",
-    "1402418594532298837",
-    "1402418344912752671",
-    "1129504121708355634",
-    "1124358970618953818",
-    "1441987315235946546",
-]);
-var tj = n(428012);
+        name: "2026-08-gsh-subs-activity-bar",
+        kind: "user",
+        defaultConfig: { enabled: !1 },
+        variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
+    }),
+    tV = new Set([
+        "363409643973771264",
+        "1158877933042143272",
+        "1199745463918788740",
+        "358422126602223616",
+        "1458530944955973852",
+        "1402418491272986635",
+        "1272751502439612486",
+        "1197827812623650866",
+        "1361763069696675961",
+        "1402418594532298837",
+        "1402418344912752671",
+        "1129504121708355634",
+        "1124358970618953818",
+        "1441987315235946546",
+    ]);
+var tH = n(475669),
+    tj = n(428012);
 function tW(e) {
     let { title: t, body: n, ctaText: i, runningGameId: a, targetElementRef: s, onClick: l, onClose: o } = e,
-        d = (0, E.bG)([tV.A], () => null != a && tV.A.getGlobalCatalogGame(a)?.can_market === !0, [a]);
+        d = (0, E.bG)([tH.A], () => null != a && tH.A.getGlobalCatalogGame(a)?.can_market === !0, [a]);
     return (0, r.jsx)(h.A, {
         size: "lg",
         title: t,
@@ -649,7 +648,7 @@ let t4 = a.memo(function (e) {
         P = (0, tF.H)({ location: "activity-panel" }),
         M = (0, E.bG)([tr.Ay], () => null != tr.Ay.getVoiceChannelId()),
         U = (0, E.bG)([tJ.A], () => tJ.A.hasConsented(F.YAq.PERSONALIZATION)),
-        w = P && U && null != (t = _?.id) && tH.has(t),
+        w = P && U && null != (t = _?.id) && tV.has(t),
         G = a.useCallback(() => {
             (d()(null != I, "Received null activity"),
                 x.default.track(F.HAw.ACTIVITY_PANEL_BUTTON_CLICKED, {

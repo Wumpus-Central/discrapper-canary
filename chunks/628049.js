@@ -19,23 +19,14 @@ let l =
             ? "1458530944955973852"
             : "staging" === window.GLOBAL_ENV.PROJECT_ENV
               ? "1458563423670501376"
-              : "2";
-class u {
-    static FEATURED_PRODUCT_ID =
-        "production" === window.GLOBAL_ENV.PROJECT_ENV ? "1497100850261131334" : "1497097140001046528";
-    static FEATURED_GAME_ID =
-        "production" === window.GLOBAL_ENV.PROJECT_ENV ? "1440133627899023452" : "1497095960202051584";
-    static FEATURED_GAME_NAME = "Windrose";
-    static SECOND_GAME_NAME = "Factorio";
-    static THIRD_GAME_NAME = "V Rising";
-}
-let c = {
+              : "2",
+    u = {
         [r.X.SHOCKBYTE]:
             window.GLOBAL_ENV.RELEASE_CHANNEL === a.B.STAGING
                 ? "https://purple-prod.shockbyte.dev/support"
                 : "https://discord.shockbyte.com/support",
     },
-    _ = { [r.X.SHOCKBYTE]: "https://shockbyte.com/legal/acceptable-use-policy" };
+    c = { [r.X.SHOCKBYTE]: "https://shockbyte.com/legal/acceptable-use-policy" };
 n.d(
     t,
     {},
@@ -43,15 +34,14 @@ n.d(
         FG: o,
         HS: s,
         LC: d,
-        Yh: u,
         ZN: {
             steps: {
                 "select-game": { onBack: { type: "close" }, onNext: { type: "go-to-step", step: "server-settings" } },
                 "server-settings": { onBack: { type: "go-to-step", step: "select-game" }, onNext: { type: "save" } },
             },
         },
-        eh: _,
+        eh: c,
         q4: l,
-        qb: c,
+        qb: u,
     },
 );

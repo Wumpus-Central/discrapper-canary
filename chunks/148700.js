@@ -1,14 +1,4 @@
-n.d(t, {
-    K8: () => q,
-    YX: () => J,
-    Gw: () => $,
-    jz: () => z,
-    mn: () => X,
-    HW: () => F,
-    bo: () => K,
-    UB: () => Y,
-    lw: () => W,
-});
+n.d(t, { Gw: () => F, mn: () => k, HW: () => V, bo: () => B, UB: () => w, lw: () => H });
 var i = n(477900),
     l = n(582128),
     s = n(503698),
@@ -21,65 +11,60 @@ var i = n(477900),
     h = n(828334),
     m = n(775602),
     g = n(793574),
-    A = n(688810),
-    p = n(948134),
-    C = n(892740),
-    f = n(611293),
-    E = n(987144),
-    _ = n(976860),
-    I = n(71393),
-    x = n(379229),
-    S = n(990208),
-    N = n(864310),
-    b = n(363487),
-    G = n(828162),
-    y = n(652242),
-    T = n(54759),
-    j = n(768179),
-    L = n(817943);
-function v(e) {
+    p = n(688810),
+    A = n(987144),
+    C = n(976860),
+    f = n(71393),
+    E = n(990208),
+    _ = n(864310),
+    I = n(363487),
+    x = n(828162),
+    S = n(652242),
+    N = n(54759),
+    b = n(768179),
+    y = n(817943);
+function G(e) {
     let { powerup: t, eventTargetRef: n, className: l } = e,
         s = { eventTargetRef: n, fit: "contain", className: l };
     switch (t.skuId) {
         case a.ec:
-            return (0, i.jsx)(T.t, { ...s });
+            return (0, i.jsx)(N.t, { ...s });
         case a.RV:
-            return (0, i.jsx)(j.J, { ...s });
+            return (0, i.jsx)(b.J, { ...s });
         case a.YG:
-            return (0, i.jsx)(L.z, { ...s });
+            return (0, i.jsx)(y.z, { ...s });
         default:
             return null;
     }
 }
-var R = n(742534),
-    U = n(867060),
-    D = n(568065),
-    M = n(652215),
-    O = n(746080),
-    P = n(49999),
-    V = n(628049),
-    H = n(990506),
-    w = n(146587),
-    B = n(428012),
-    k = n(120336);
-function F(e) {
+var T = n(742534),
+    j = n(867060),
+    v = n(568065),
+    L = n(652215),
+    U = n(746080),
+    R = n(49999),
+    D = n(990506),
+    M = n(146587),
+    O = n(428012),
+    P = n(120336);
+function V(e) {
     let { guildId: t, powerup: n, channelRowRef: l, markAsDismissed: s } = e;
-    return (0, i.jsx)(Z, {
-        asset: (0, i.jsx)(y.b, { className: r()(k.Sl, k.SV) }),
-        title: w.intl.formatToPlainString(H.default["Zg/m9K"], { perkName: n.title }),
-        body: w.intl.formatToPlainString(H.default["1EGXSK"], { perkName: n.title }),
+    return (0, i.jsx)(Y, {
+        asset: (0, i.jsx)(S.b, { className: r()(P.Sl, P.SV) }),
+        title: M.intl.formatToPlainString(D.default["Zg/m9K"], { perkName: n.title }),
+        body: M.intl.formatToPlainString(D.default["1EGXSK"], { perkName: n.title }),
         actions: [
             {
-                text: w.intl.string(w.t.RzWDqY),
+                text: M.intl.string(M.t.RzWDqY),
                 variant: "primary",
-                onClick: () => (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_LEVEL_UP, n.skuId),
+                onClick: () => (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_LEVEL_UP, n.skuId),
             },
         ],
         targetElementRef: l,
         markAsDismissed: s,
     });
 }
-function Y(e) {
+function w(e) {
     let { guildId: t, markAsDismissed: n, channelRowRef: l, ...s } = e;
     return (0, i.jsx)(c.H, {
         targetElementRef: l,
@@ -91,49 +76,49 @@ function Y(e) {
         scrollBehavior: "close",
         assetUrl:
             "https://cdn.discordapp.com/assets/content/ec10ea6e7609350fe848bf7497aba0ab1748521370f7e1f5fd257df714ff9c4c.gif",
-        title: w.intl.string(H.default.QpQBPQ),
-        body: w.intl.string(H.default["6hn0xF"]),
+        title: M.intl.string(D.default.QpQBPQ),
+        body: M.intl.string(D.default["6hn0xF"]),
         action: {
-            text: w.intl.string(w.t.RzWDqY),
+            text: M.intl.string(M.t.RzWDqY),
             variant: "primary",
             onClick: () => {
-                (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERKS);
+                (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERKS);
             },
         },
-        onRequestClose: () => n?.(P.i.USER_DISMISS),
+        onRequestClose: () => n?.(R.i.USER_DISMISS),
     });
 }
-function W(e) {
+function H(e) {
     let { guildId: t, powerups: n, channelRowRef: l, markAsDismissed: s } = e,
-        a = (0, o.bG)([I.A], () => I.A.getGuild(t)?.name),
-        { onActivate: d, isLoading: c, error: u } = (0, R.A)(t, n[0]),
-        h = (0, S.A)(n[0], !0);
-    if (((0, U.A)(u), 0 === n.length)) return;
+        a = (0, o.bG)([f.A], () => f.A.getGuild(t)?.name),
+        { onActivate: d, isLoading: c, error: u } = (0, T.A)(t, n[0]),
+        h = (0, E.A)(n[0], !0);
+    if (((0, j.A)(u), 0 === n.length)) return;
     let m =
             n.length >= 3
-                ? w.intl.formatToPlainString(H.default["6Sv+3M"], {
+                ? M.intl.formatToPlainString(D.default["6Sv+3M"], {
                       perk: n[0].title,
                       perk2: n[1].title,
                       perk3: n[2].title,
                   })
                 : 2 === n.length
-                  ? w.intl.formatToPlainString(H.default.wcQOqC, { perks: `${n[0].title} & ${n[1].title}` })
-                  : w.intl.formatToPlainString(H.default.ZF8NT6, { perk: n[0].title }),
-        A = 1 === n.length;
-    return (0, i.jsx)(Z, {
+                  ? M.intl.formatToPlainString(D.default.wcQOqC, { perks: `${n[0].title} & ${n[1].title}` })
+                  : M.intl.formatToPlainString(D.default.ZF8NT6, { perk: n[0].title }),
+        p = 1 === n.length;
+    return (0, i.jsx)(Y, {
         size: 1 === n.length ? "video" : "lg",
         asset:
             n.length > 1
-                ? (0, i.jsx)(y.b, { className: r()(k.Sl, k.SV) })
-                : (0, i.jsx)("img", { alt: "", src: h, className: k.Sl }),
-        title: w.intl.formatToPlainString(H.default.LmpChE, { guildName: a }),
+                ? (0, i.jsx)(S.b, { className: r()(P.Sl, P.SV) })
+                : (0, i.jsx)("img", { alt: "", src: h, className: P.Sl }),
+        title: M.intl.formatToPlainString(D.default.LmpChE, { guildName: a }),
         body: m,
         actions: [
             {
-                text: A ? w.intl.string(H.default.gSxlHf) : w.intl.string(w.t.RzWDqY),
+                text: p ? M.intl.string(D.default.gSxlHf) : M.intl.string(M.t.RzWDqY),
                 variant: "primary",
                 onClick: (e) => {
-                    (e.stopPropagation(), A ? d() : (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_PURCHASEABLE_PERKS));
+                    (e.stopPropagation(), p ? d() : (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_PURCHASEABLE_PERKS));
                 },
                 loading: c,
             },
@@ -142,88 +127,88 @@ function W(e) {
         markAsDismissed: s,
     });
 }
-function K(e) {
+function B(e) {
     let { guildId: t, powerups: n, channelRowRef: l, markAsDismissed: s } = e,
         r = n.find((e) => e.skuId === a.d0),
         o =
-            (0, S.A)(r, !0) ??
+            (0, E.A)(r, !0) ??
             "https://cdn.discordapp.com/assets/content/a43712d53d007cf7433bb7934419b46aa86e2edaa3fabe5486e92f1d8cf23a83.png",
         d = n.find((e) => e.skuId === a.FB);
     if (null != r)
-        return (0, i.jsx)(Z, {
+        return (0, i.jsx)(Y, {
             targetElementRef: l,
             title: r.title,
             body: "string" == typeof r.description ? r.description : "",
             size: "video",
-            asset: (0, i.jsx)("img", { alt: "", src: o, className: k.Sl }),
+            asset: (0, i.jsx)("img", { alt: "", src: o, className: P.Sl }),
             actions: [
                 {
-                    text: w.intl.string(w.t.RzWDqY),
+                    text: M.intl.string(M.t.RzWDqY),
                     variant: "primary",
                     onClick: () => {
-                        (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, r.skuId);
+                        (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, r.skuId);
                     },
                 },
             ],
             markAsDismissed: s,
         });
     if (null != d)
-        return (0, i.jsx)(Z, {
+        return (0, i.jsx)(Y, {
             targetElementRef: l,
-            title: w.intl.string(H.default.Ygpx4Q),
-            body: w.intl.string(H.default.mmNkUA),
+            title: M.intl.string(D.default.Ygpx4Q),
+            body: M.intl.string(D.default.mmNkUA),
             size: "video",
             asset: "https://cdn.discordapp.com/assets/content/6ffaa21345f63322cf7ff8725e4e087b8c32968b8b7ba55822f0c369d7f0c03b.gif",
             actions: [
                 {
-                    text: w.intl.string(w.t.RzWDqY),
+                    text: M.intl.string(M.t.RzWDqY),
                     variant: "primary",
                     onClick: () => {
-                        (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, d.skuId);
+                        (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, d.skuId);
                     },
                 },
             ],
             markAsDismissed: s,
         });
-    let c = n.find((e) => D.m_.has(e.skuId));
+    let c = n.find((e) => v.m_.has(e.skuId));
     if (null != c)
-        return (0, i.jsx)(Z, {
+        return (0, i.jsx)(Y, {
             targetElementRef: l,
-            title: w.intl.string(H.default["kA2c+n"]),
-            body: w.intl.string(H.default.TUilLj),
+            title: M.intl.string(D.default["kA2c+n"]),
+            body: M.intl.string(D.default.TUilLj),
             asset: (0, i.jsx)("img", {
                 alt: "",
                 src: "https://cdn.discordapp.com/assets/content/196e929b196180fe33dc1fca35f40478270ff03434e24f72ca3cc64ee94222b4.png",
-                className: k.Sl,
+                className: P.Sl,
             }),
             actions: [
                 {
-                    text: w.intl.string(w.t.RzWDqY),
+                    text: M.intl.string(M.t.RzWDqY),
                     variant: "primary",
                     onClick: () => {
-                        (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, c.skuId);
+                        (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, c.skuId);
                     },
                 },
             ],
             markAsDismissed: s,
         });
-    let u = n.find((e) => D.aH.has(e.skuId));
+    let u = n.find((e) => v.aH.has(e.skuId));
     if (null != u)
-        return (0, i.jsx)(Z, {
+        return (0, i.jsx)(Y, {
             targetElementRef: l,
-            title: w.intl.string(H.default["kA2c+n"]),
-            body: w.intl.string(H.default.TUilLj),
+            title: M.intl.string(D.default["kA2c+n"]),
+            body: M.intl.string(D.default.TUilLj),
             asset: (0, i.jsx)("img", {
                 alt: "",
                 src: "https://cdn.discordapp.com/assets/content/477c3ad9764f37e0991cbcd8a222b8270988e9dd81e5bb3a88f47944fd5e1c4d.gif",
-                className: k.Sl,
+                className: P.Sl,
             }),
             actions: [
                 {
-                    text: w.intl.string(w.t.RzWDqY),
+                    text: M.intl.string(M.t.RzWDqY),
                     variant: "primary",
                     onClick: () => {
-                        (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, u.skuId);
+                        (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, u.skuId);
                     },
                 },
             ],
@@ -231,22 +216,22 @@ function K(e) {
         });
     let h = n.find((e) => e.skuId === a.zY);
     return null != h
-        ? (0, i.jsx)(Z, {
+        ? (0, i.jsx)(Y, {
               targetElementRef: l,
-              title: w.intl.string(H.default.rp0Ff1),
-              body: w.intl.string(H.default["3L/DZq"]),
+              title: M.intl.string(D.default.rp0Ff1),
+              body: M.intl.string(D.default["3L/DZq"]),
               size: "video",
               asset: (0, i.jsx)("img", {
                   alt: "",
                   src: "https://cdn.discordapp.com/assets/content/838731e8db0e1b209bb8b20d5acefb9effe09952f60a13067ab7ad92887b39ad.png",
-                  className: k.Sl,
+                  className: P.Sl,
               }),
               actions: [
                   {
-                      text: w.intl.string(w.t.RzWDqY),
+                      text: M.intl.string(M.t.RzWDqY),
                       variant: "primary",
                       onClick: () => {
-                          (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, h.skuId);
+                          (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, h.skuId);
                       },
                   },
               ],
@@ -254,164 +239,66 @@ function K(e) {
           })
         : null;
 }
-function z(e) {
-    let { guildId: t, type: n, markAsDismissed: l, channelRowRef: s } = e,
-        { available: r } = (0, N.A)(t),
-        { gameName: a, gameName2: d } = (0, p.A)(),
-        c = (0, o.bG)([m.Ay], () => m.Ay.useReducedMotion);
-    return (0, i.jsx)(Z, {
-        size: "video",
-        targetElementRef: s,
-        asset: (0, i.jsx)(h.E, {
-            withReducedMotion: "halt",
-            fit: "contain",
-            className: k.Sl,
-            stateMachine: c ? "SM_Main_Int" : "SM_Auto",
-        }),
-        title: w.intl.string(n === x.o.GAME_SERVER_HOSTING_AVAILABLE ? B.default.wXLChx : B.default["8z8RpY"]),
-        body:
-            n === x.o.GAME_SERVER_HOSTING_AVAILABLE
-                ? w.intl.formatToPlainString(B.default["7KXp9J"], { gameName: a, gameName2: d })
-                : w.intl.format(B.default["IQ1E+d"], { boostCount: r }),
-        actions: [
-            {
-                text: w.intl.string(w.t.RzWDqY),
-                variant: "primary",
-                onClick: () => (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_GAME_SERVER_HOSTING_AVAILABLE),
-            },
-        ],
-        markAsDismissed: l,
-    });
-}
-function X(e) {
+function k(e) {
     let { guildId: t, markAsDismissed: n, channelRowRef: l } = e,
         s = (0, o.bG)([m.Ay], () => m.Ay.useReducedMotion);
-    return (0, i.jsx)(Z, {
+    return (0, i.jsx)(Y, {
         size: "video",
         targetElementRef: l,
         asset: (0, i.jsx)(h.E, {
             withReducedMotion: "halt",
             fit: "contain",
-            className: k.Sl,
+            className: P.Sl,
             stateMachine: s ? "SM_Main_Int" : "SM_Auto",
         }),
-        title: w.intl.string(B.default["eX64+z"]),
-        body: w.intl.string(B.default.NpgfEB),
+        title: M.intl.string(O.default["eX64+z"]),
+        body: M.intl.string(O.default.NpgfEB),
         actions: [
             {
-                text: w.intl.string(w.t.RzWDqY),
+                text: M.intl.string(M.t.RzWDqY),
                 variant: "primary",
                 onClick: () => {
-                    (n(P.i.TAKE_ACTION), (0, _.pX)(M.BVt.CHANNEL(t, O.VV.GAME_SERVERS)));
+                    (n(R.i.TAKE_ACTION), (0, C.pX)(L.BVt.CHANNEL(t, U.VV.GAME_SERVERS)));
                 },
             },
         ],
         markAsDismissed: n,
     });
 }
-function q(e) {
-    let { guildId: t, markAsDismissed: n, channelRowRef: l } = e,
-        { gameName: s, gameName2: r } = (0, p.A)(),
-        a = (0, o.bG)([m.Ay], () => m.Ay.useReducedMotion);
-    return (0, i.jsx)(Z, {
-        size: "video",
-        targetElementRef: l,
-        position: "bottom",
-        align: "center",
-        alignmentStrategy: "edge",
-        caretConfig: { align: "center" },
-        asset: (0, i.jsx)(h.E, {
-            withReducedMotion: "halt",
-            fit: "contain",
-            className: k.Sl,
-            stateMachine: a ? "SM_Main_Int" : "SM_Auto",
-        }),
-        title: w.intl.string(B.default.t3LNW1),
-        body: w.intl.formatToPlainString(B.default.V9qFAU, { gameName: s, gameName2: r }),
-        actions: [
-            {
-                text: w.intl.string(B.default.k0Y0BE),
-                variant: "primary",
-                onClick: () => {
-                    (n(P.i.TAKE_ACTION),
-                        (0, f.K4)({
-                            guildId: t,
-                            location: { section: M.JJy.GUILD_HEADER, object: M.ZSU.BUTTON_CTA },
-                            scrollToPowerupCards: !0,
-                        }));
-                },
-            },
-        ],
-        markAsDismissed: n,
-    });
-}
-function J(e) {
-    let { guildId: t, markAsDismissed: n, channelRowRef: l, ...s } = e,
-        r = (0, b.A)(t);
-    return (0, i.jsx)(Z, {
-        targetElementRef: l,
-        ...s,
-        asset: (0, i.jsx)(C.default, { gameId: V.Yh.FEATURED_GAME_ID }),
-        aspectRatio: "6/4",
-        title: w.intl.string(B.default["wy+j5s"]),
-        body: w.intl.formatToPlainString(B.default["7OETrT"], {
-            gameName: V.Yh.FEATURED_GAME_NAME,
-            gameName2: V.Yh.SECOND_GAME_NAME,
-            gameName3: V.Yh.THIRD_GAME_NAME,
-        }),
-        actions: [
-            {
-                text: w.intl.string(B.default.k0Y0BE),
-                variant: "primary",
-                onClick: () => {
-                    (n(P.i.TAKE_ACTION),
-                        r
-                            ? (0, G.A)(t, g.A.GUILD_POWERUPS_COACHMARK_GAME_SERVER_NEW_GAMES, "0")
-                            : (0, f.K4)({
-                                  guildId: t,
-                                  location: { section: M.JJy.GUILD_HEADER, object: M.ZSU.BUTTON_CTA },
-                                  scrollToPowerupCards: !0,
-                              }));
-                },
-            },
-        ],
-        markAsDismissed: n,
-    });
-}
-function $(e) {
+function F(e) {
     let { guildId: t, powerup: n, channelRowRef: s, markAsDismissed: r, ...a } = e,
-        { available: o } = (0, N.A)(t),
+        { available: o } = (0, _.A)(t),
         d = n.cost - o,
-        c = (0, S.A)(n, !0),
-        { analyticsLocations: u } = (0, A.Ay)(g.A.GUILD_POWERUPS_COACHMARK_BOOST_TO_UNLOCK),
-        h = (0, b.A)(t),
+        c = (0, E.A)(n, !0),
+        { analyticsLocations: u } = (0, p.Ay)(g.A.GUILD_POWERUPS_COACHMARK_BOOST_TO_UNLOCK),
+        h = (0, I.A)(t),
         m = l.useRef(null);
-    return (0, i.jsx)(Z, {
+    return (0, i.jsx)(Y, {
         asset:
-            n.type === D.o9.LEVEL
-                ? (0, i.jsx)(v, { powerup: n, eventTargetRef: m, className: k.Lj })
-                : (0, i.jsx)("img", { alt: "", src: c, className: k.Sl }),
-        title: w.intl.string(H.default.n37JhA),
-        body: w.intl.formatToPlainString(h || n.type === D.o9.LEVEL ? H.default.Yr1ogl : H.default["7MZ2tu"], {
+            n.type === v.o9.LEVEL
+                ? (0, i.jsx)(G, { powerup: n, eventTargetRef: m, className: P.Lj })
+                : (0, i.jsx)("img", { alt: "", src: c, className: P.Sl }),
+        title: M.intl.string(D.default.n37JhA),
+        body: M.intl.formatToPlainString(h || n.type === v.o9.LEVEL ? D.default.Yr1ogl : D.default["7MZ2tu"], {
             boostCount: d,
             perkName: n.title,
         }),
         actions: [
             {
-                text: w.intl.string(w.t.oPAx73),
+                text: M.intl.string(M.t.oPAx73),
                 variant: "primary",
                 onClick: async () => {
-                    let e = I.A.getGuild(t);
+                    let e = f.A.getGuild(t);
                     if (null == e) return;
-                    let i = { page: M.liQ.GUILD_CHANNEL, section: M.JJy.GUILD_HEADER };
-                    (await (0, E.g)({
+                    let i = { page: L.liQ.GUILD_CHANNEL, section: L.JJy.GUILD_HEADER };
+                    (await (0, A.g)({
                         guild: e,
                         numberOfBoostsToAdd: d,
                         analyticsLocation: i,
                         analyticsLocations: u,
-                        intent: n.type === D.o9.PERK ? D.Pn.PERK : void 0,
+                        intent: n.type === v.o9.PERK ? v.Pn.PERK : void 0,
                     }),
-                        r(P.i.TAKE_ACTION));
+                        r(R.i.TAKE_ACTION));
                 },
             },
         ],
@@ -420,7 +307,7 @@ function $(e) {
         ...a,
     });
 }
-function Z(e) {
+function Y(e) {
     let {
         caretConfig: t = { align: "start" },
         position: n = "right",
@@ -448,6 +335,6 @@ function Z(e) {
         alignmentStrategy: s,
         align: l,
         scrollBehavior: "close",
-        onRequestClose: () => r?.(P.i.USER_DISMISS),
+        onRequestClose: () => r?.(R.i.USER_DISMISS),
     });
 }

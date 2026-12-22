@@ -508,8 +508,8 @@ var ep = t(551826),
     e1 = t(217356),
     e7 = t(208284),
     e2 = t(729829),
-    e3 = t(25528),
-    e6 = t(655724),
+    e6 = t(25528),
+    e3 = t(655724),
     e5 = t(832163),
     e8 = t(533562),
     e9 = t(329554),
@@ -626,6 +626,7 @@ let ii = (0, eZ.Fe)({
             t.e(752278),
             t.e(678157),
             t.e(755936),
+            t.e(147662),
             t.e(990067),
             t.e(385154),
             t.e(130795),
@@ -756,7 +757,7 @@ function is(e) {
         y = (0, eY.m)(a, S),
         { enabled: x } = e7.A.useConfig({ guildId: s.guild_id, location: "VoiceUserPopout" }),
         N = (0, e2.u)(a.id, s),
-        _ = (0, e3.Ay)(a.id),
+        _ = (0, e6.Ay)(a.id),
         E = x && null != N && 0 === _.length,
         C = null != h && null != u && !f,
         b = C || y.length > 0 || p.length > 0 || E;
@@ -811,7 +812,7 @@ function is(e) {
                     e.application_id,
                 );
             }),
-            E && (0, n.jsx)(e6.B, { userId: a.id, channel: s, onAction: d }),
+            E && (0, n.jsx)(e3.B, { userId: a.id, channel: s, onAction: d }),
         ],
     });
     return (0, n.jsxs)("div", {

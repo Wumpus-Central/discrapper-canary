@@ -37,7 +37,7 @@ t.d(
                         }
                         case u.o9.PERK: {
                             let { default: s } = await Promise.all([
-                                t.e(63146),
+                                t.e(750179),
                                 t.e(224529),
                                 t.e(19385),
                                 t.e(403655),
