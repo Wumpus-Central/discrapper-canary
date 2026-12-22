@@ -3,7 +3,7 @@
     Ay: () => ey,
     ensureConnection: () => ed,
     fu: () => e_,
-    P6: () => eg,
+    P6: () => eE,
     y5: () => eS,
     dv: () => eu,
     Wx: () => ec,
@@ -25,8 +25,8 @@ var r = n(158390),
     _ = n(207438),
     h = n(772461),
     f = n(788493),
-    g = n(821759),
-    E = n(223347),
+    E = n(821759),
+    g = n(223347),
     T = n(378749),
     S = n(392739),
     C = n(463660),
@@ -91,7 +91,7 @@ class I {
 var P = n(736553),
     D = n(382541);
 n(205816);
-let k = {
+let J = {
     app_build_request: !0,
     app_profile_updated: !0,
     assistant_delta: !0,
@@ -143,7 +143,7 @@ let k = {
     turn_result: !0,
     usage: !0,
 };
-var J = n(649121),
+var k = n(649121),
     M = n(975189),
     H = n(77729),
     L = n(209489),
@@ -203,8 +203,8 @@ let V = {
         ..._.eI,
         ...h.x9,
         ...f.U,
-        ...g.jn,
-        ...E.p,
+        ...E.jn,
+        ...g.p,
         ...C.VY,
         ...O.qy,
         ...U.Wh,
@@ -292,7 +292,7 @@ function en(e) {
     if (null == t) {
         var n;
         let l = new P.u();
-        ((eE ??= setInterval(eR, 6e4)),
+        ((eg ??= setInterval(eR, 6e4)),
             (t = {
                 lastUsedAt: Date.now(),
                 ws: l,
@@ -478,6 +478,8 @@ function en(e) {
                                                         projectId: r,
                                                         turnId: e.turn_id,
                                                         summary: e.summary,
+                                                        discardSetupRequest:
+                                                            "cancelled" === e.result || "error" === e.result,
                                                         awaitsRelease: n && "cancelled" !== e.result,
                                                     }),
                                                     q.delete(r) &&
@@ -489,7 +491,7 @@ function en(e) {
                                                 return;
                                             }
                                             let l = Q[e.kind];
-                                            null != l ? l(e, t) : Object.hasOwn(k, e.kind) && (0, u.OA)(r, e);
+                                            null != l ? l(e, t) : Object.hasOwn(J, e.kind) && (0, u.OA)(r, e);
                                         })(r, l, n.turnReleaseSupported);
                                         let e = r.turn_id;
                                         if (
@@ -622,13 +624,13 @@ function eu(e, t, n) {
             ...(null != h ? { linkEmbeds: h } : {}),
             ...(null != o ? { inReplyTo: o } : {}),
         },
-        g = j.get(e);
-    if (null != g && ("connecting" === B.get(e) || g.reconnectPending)) return (g.pendingSends.push(f), !0);
+        E = j.get(e);
+    if (null != E && ("connecting" === B.get(e) || E.reconnectPending)) return (E.pendingSends.push(f), !0);
     z(e, f);
     try {
-        if (null == g) throw Error("Not connected");
+        if (null == E) throw Error("Not connected");
         return (
-            g.ws.sendUserMessage(
+            E.ws.sendUserMessage(
                 f.content,
                 f.nonce,
                 f.attachments?.map((e) => e.id),
@@ -676,14 +678,14 @@ function eh(e, t) {
         : (n.pendingModelSettings = t);
 }
 let ef = new Map();
-function eg(e) {
+function eE(e) {
     let t = (0, d.b)(e);
     if (null == t) return !1;
     if (ef.get(e) === t) return !0;
     let n = j.get(e);
     return null != n && "open" === B.get(e) && (ef.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
-let eE = null,
+let eg = null,
     eT = new Map();
 function eS(e) {
     (eT.set(e, (eT.get(e) ?? 0) + 1), ed(e));
@@ -726,7 +728,7 @@ function eR() {
         eT.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, O.JP)(t) || d.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && ea(t);
-    0 === j.size && null != eE && (clearInterval(eE), (eE = null));
+    0 === j.size && null != eg && (clearInterval(eg), (eg = null));
 }
 function eA(e) {
     ea(e);
@@ -776,9 +778,9 @@ let eU = new eO(s.h, {
             if (!l) return !1;
         },
         LOGOUT: function () {
-            if (((0, J.j_)(), 0 === j.size)) return !1;
+            if (((0, k.j_)(), 0 === j.size)) return !1;
             for (let e of Array.from(j.keys())) ea(e);
-            (K.clear(), (0, J.j_)());
+            (K.clear(), (0, k.j_)());
         },
     }),
     ey = eU;

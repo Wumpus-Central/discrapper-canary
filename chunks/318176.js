@@ -1,4 +1,4 @@
-n.d(e, { Gr: () => S, h8: () => v, zj: () => P, mV: () => E });
+n.d(e, { Gr: () => v, h8: () => L, zj: () => I, mV: () => E });
 var i = n(485845),
     r = n(179771);
 n(270544);
@@ -12,42 +12,43 @@ var a = n(384739),
     h = n(856383),
     f = n(998218),
     g = n(361504),
-    p = n(316601),
-    w = n(215380),
-    y = n(146587);
-let A = new Set();
+    p = n(519325),
+    w = n(316601),
+    y = n(215380),
+    A = n(146587);
+let T = new Set();
 function E(t) {
-    return A.has(t);
+    return T.has(t);
 }
-function P(t) {
+function I(t) {
     return null != t && null == t.fetchError;
 }
-async function T(t) {
+async function P(t) {
     let e = new o.R({ applicationId: t });
     if (s.A.hasPendingChanges())
         return !!(s.A.getPendingWidgets() ?? []).some((t) => t.getUniqueKey() === e.getUniqueKey()) || (0, u.Y5)(e);
     {
         let t;
-        if (!(null != (t = d.default.getCurrentUser()?.id) && P(c.A.getUserProfile(t))))
+        if (!(null != (t = d.default.getCurrentUser()?.id) && I(c.A.getUserProfile(t))))
             throw Error("The profile has not loaded");
         let n = (0, u.BF)().filter((t) => t.getUniqueKey() !== e.getUniqueKey());
         return !(0, u.eH)(n) && (await l.A.savePendingWidgets([e, ...n]), !0);
     }
 }
-function I(t) {
-    t({ text: y.intl.formatToPlainString(y.t.PnKwcR, { maxWidgets: 10 }), variant: "critical" });
+function S() {
+    p.A.showToast({ text: A.intl.formatToPlainString(A.t.PnKwcR, { maxWidgets: 10 }), variant: "critical" });
 }
-async function S(t, e) {
-    let n = !1;
+async function v(t) {
+    let e = !1;
     try {
-        n = await T(t);
+        e = await P(t);
     } catch {
-        return (e({ text: y.intl.string(w.default.to9Sp4), variant: "critical" }), !1);
+        return (p.A.showToast({ text: A.intl.string(y.default.to9Sp4), variant: "critical" }), !1);
     }
-    return (n || I(e), n);
+    return (e || S(), e);
 }
-function v(t, e) {
-    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : p.A.getProject(t)?.id;
+function L(t, e) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : w.A.getProject(t)?.id;
     return null == n
         ? null
         : {
@@ -62,12 +63,11 @@ function v(t, e) {
                   return (
                       null != o &&
                           (async function (t, e, n, i) {
-                              if (!A.has(e)) {
-                                  A.add(e);
+                              if (!T.has(e)) {
+                                  T.add(e);
                                   try {
                                       await (async function (t, e, n, i) {
-                                          let { onTurnedOn: r, showToast: o } = i,
-                                              c = !1;
+                                          let r = !1;
                                           try {
                                               (await (async function (t, e) {
                                                   let n,
@@ -81,21 +81,24 @@ function v(t, e) {
                                                       );
                                                   if (!i.ok) throw Error(`widget consent failed (${i.status})`);
                                               })(t, n),
-                                                  (c = await T(e)));
+                                                  (r = await P(e)));
                                           } catch {
-                                              o({ text: y.intl.string(w.default.to9Sp4), variant: "critical" });
+                                              p.A.showToast({
+                                                  text: A.intl.string(y.default.to9Sp4),
+                                                  variant: "critical",
+                                              });
                                               return;
                                           }
-                                          if (!c) return void I(o);
+                                          if (!r) return void S();
                                           try {
-                                              r?.();
+                                              i?.();
                                           } catch (t) {
                                               h.A.captureException(t);
                                           }
                                           await (0, a.i)(e);
                                       })(t, e, n, i);
                                   } finally {
-                                      A.delete(e);
+                                      T.delete(e);
                                   }
                               }
                           })(n, t, o, e),

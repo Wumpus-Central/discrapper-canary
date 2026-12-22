@@ -52,6 +52,9 @@ n.d(
         B5: o,
         BL: r,
         Ji: a,
+        MI: function (e) {
+            return null == e.turn_id ? e.id : `turn:${e.turn_id}`;
+        },
         ST: d,
         Si: function (e, t) {
             let n = l(e, t);

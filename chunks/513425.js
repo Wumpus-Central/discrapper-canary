@@ -142,7 +142,7 @@ class w extends i.Ay.Store {
     hasPendingSettingsRequest(e) {
         let t = this.getMessages(e),
             n = t[t.length - 1];
-        return null != n && "assistant" === n.role && null != n.settingsRequest;
+        return null != n && "assistant" === n.role && null != n.settingsRequest && !n.setupRequestCanceled;
     }
     isThinking(e) {
         return P(e);
@@ -384,6 +384,18 @@ let Y = new w(r.h, {
         ]),
             M(t));
     },
+    CONJURE_CHAT_SETUP_REQUEST_CANCELED: function (e) {
+        let { projectId: t, id: n } = e,
+            i = E.get(t);
+        if (null == i) return !1;
+        let r = i.findLastIndex(
+            (e) =>
+                (0, d.MI)(e) === n &&
+                (null != e.secretRequest || null != e.settingsRequest || e.projectEvent?.type === "remixed"),
+        );
+        if (-1 === r || i[r].setupRequestCanceled) return !1;
+        E.set(t, (0, d._D)(i, r, { ...i[r], setupRequestCanceled: !0 }));
+    },
     CONJURE_CHAT_MESSAGE_REACTION: function (e) {
         let { projectId: t, id: n, reaction: i } = e,
             r = E.get(t);
@@ -468,13 +480,15 @@ let Y = new w(r.h, {
         );
     },
     CONJURE_CHAT_TURN_FINISHED: function (e) {
-        let { projectId: t, summary: n, turnId: i, awaitsRelease: r } = e,
-            a = E.get(t);
-        (null != a &&
-            a.some((e) => null != e.disposition) &&
+        let { projectId: t, summary: n, turnId: i, awaitsRelease: r, discardSetupRequest: a } = e,
+            s = E.get(t);
+        (null != s &&
+            (a || s.some((e) => null != e.disposition)) &&
             E.set(
                 t,
-                a.map((e) => {
+                s.map((e) => {
+                    if (a && null != i && (0, d.s3)(e, i))
+                        return { ...e, secretRequest: void 0, settingsRequest: void 0, awaitingUser: void 0 };
                     if (null == e.disposition) return e;
                     let { disposition: t, ...n } = e;
                     return "queued" === t ? n : { ...n, handledMidTurn: !0 };
@@ -635,7 +649,14 @@ let Y = new w(r.h, {
         let { projectId: t, patch: n, turnId: i } = e;
         (v(t, i, (e) => {
             let t = { ...e, ...n };
-            return ("todos" in n && (t.provisionalTodo = void 0), t);
+            return (
+                (null != n.secretRequest || null != n.settingsRequest) &&
+                    ((t.secretRequest = n.secretRequest),
+                    (t.settingsRequest = n.settingsRequest),
+                    (t.setupRequestCanceled = void 0)),
+                "todos" in n && (t.provisionalTodo = void 0),
+                t
+            );
         }),
             M(t));
     },
