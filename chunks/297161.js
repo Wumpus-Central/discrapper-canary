@@ -6,13 +6,13 @@ var i = n(477900),
     l = n(908804),
     o = n(108089);
 let d = r.createContext(null);
-function c() {
+function u() {
     let e = r.useContext(d);
     if (null == e) throw Error("useLayoutRendererContext must be used within a LayoutRenderer");
     return e;
 }
-var u = n(503698),
-    _ = n.n(u),
+var c = n(503698),
+    _ = n.n(c),
     E = n(834730),
     f = n(779300),
     A = n(835792);
@@ -55,8 +55,8 @@ function g(e) {
             imagePosition: o = "right",
             hideLabel: d = !1,
         } = e,
-        { resolveFieldValue: u, numberFormat: A, renderText: I } = c(),
-        g = (0, f.Hx)(t, u, A, a, d);
+        { resolveFieldValue: c, numberFormat: A, renderText: I } = u(),
+        g = (0, f.Hx)(t, c, A, a, d);
     if ("hidden" === g.status) return null;
     if ("skeleton" === g.status) return (0, i.jsx)(p, { variant: n, className: s });
     let T = null != g.icon ? (0, i.jsx)(h, { media: g.icon, variant: n }) : null;
@@ -72,7 +72,7 @@ function g(e) {
 var T = n(640056);
 function S(e) {
     let { variant: t = "default", textColor: n } = e,
-        { surfaceConfig: r } = c(),
+        { surfaceConfig: r } = u(),
         a = "badge" === t;
     return (0, i.jsx)("div", {
         className: T.z,
@@ -125,7 +125,7 @@ function y(e) {
 var L = n(170118);
 function b(e) {
     let { small: t = !1 } = e,
-        { surfaceConfig: n, resolveFieldValue: r } = c(),
+        { surfaceConfig: n, resolveFieldValue: r } = u(),
         a = r(n.components.contained_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsx)(y, {
         small: t,
@@ -150,7 +150,7 @@ function D(e) {
 var v = n(506619),
     P = n(15555);
 function M(e) {
-    let { surfaceConfig: t, resolveFieldValue: n } = c(),
+    let { surfaceConfig: t, resolveFieldValue: n } = u(),
         r = n(t.components.hero_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsx)(y, {
         ...e,
@@ -167,7 +167,7 @@ var U = n(123292),
     w = n(402233);
 function G(e) {
     let { image: t } = e,
-        { header: n, surfaceConfig: r, onClick: a } = c();
+        { header: n, surfaceConfig: r, onClick: a } = u();
     return (0, i.jsxs)("div", {
         className: w.zr,
         children: [
@@ -200,7 +200,7 @@ function G(e) {
 }
 var x = n(425367);
 function k() {
-    let { surfaceConfig: e, resolveFieldValue: t } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t } = u(),
         n = t(e.components.contained_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsx)(G, {
         image: (0, i.jsx)("div", {
@@ -214,7 +214,7 @@ function k() {
 }
 var F = n(853512);
 function B() {
-    let { surfaceConfig: e, resolveFieldValue: t } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t } = u(),
         n = t(e.components.hero_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsx)(G, {
         image:
@@ -228,7 +228,7 @@ function B() {
 }
 var V = n(193396);
 function H(e) {
-    let { resolveFieldValue: t } = c(),
+    let { resolveFieldValue: t } = u(),
         n = t(e.componentConfig?.fields.image, [O.o.MEDIA]),
         r = t(e.componentConfig?.fields.name, [O.o.STRING]),
         a = (0, f.Mn)(e.componentConfig, "description", t, !1);
@@ -260,7 +260,7 @@ function H(e) {
     });
 }
 function j() {
-    let { surfaceConfig: e } = c();
+    let { surfaceConfig: e } = u();
     return (0, i.jsxs)("div", {
         className: V.zr,
         children: [
@@ -275,19 +275,19 @@ var W = n(465453),
     Y = n(163944);
 function K(e) {
     let { layout: t, fields: n, slots: a } = e,
-        { resolveFieldValue: s, numberFormat: o, renderText: d, renderItemLink: u, widgetName: A } = c(),
+        { resolveFieldValue: s, numberFormat: o, renderText: d, renderItemLink: c, widgetName: A } = u(),
         h = t === l.U.WIDGET_BOTTOM_CONJURE_SINGLE_LINE_LIST,
         I = t === l.U.WIDGET_BOTTOM_CONJURE_GRID,
         m = s(n.url, [O.o.STRING])?.value,
-        g = null != u && (0, W.CY)(m);
+        g = null != c && (0, W.CY)(m);
     function T(e) {
         let t = n[e],
             r = (I || h) && a.has(e);
         if (null == t && !r) return null;
         let l = "label" === e,
-            c = _()(Y.Xp, { [Y.w2]: "left_label" === e, [Y.ZM]: "right_label" === e, [Y.L7]: I });
+            u = _()(Y.Xp, { [Y.w2]: "left_label" === e, [Y.ZM]: "right_label" === e, [Y.L7]: I });
         return (0, i.jsx)("div", {
-            className: c,
+            className: u,
             dir: "auto",
             "aria-hidden": null == t,
             children: (0, i.jsx)(E.E, {
@@ -341,10 +341,10 @@ function K(e) {
                     : null,
             ],
         });
-    return g ? u({ href: m, className: P, children: U }) : (0, i.jsx)("div", { className: P, children: U });
+    return g ? c({ href: m, className: P, children: U }) : (0, i.jsx)("div", { className: P, children: U });
 }
 function $() {
-    let { surfaceConfig: e } = c(),
+    let { surfaceConfig: e } = u(),
         { layout: t, components: n } = e,
         r = n.grid?.fields.items_per_row?.value,
         a = (0, W.i1)(n),
@@ -360,14 +360,14 @@ function $() {
 }
 var z = n(141255);
 function X() {
-    let { surfaceConfig: e, resolveFieldValue: t } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t } = u(),
         n = r.useId(),
         a = t(e.components.objective?.fields.image, [O.o.MEDIA]),
         s = t(e.components.objective?.fields.name, [O.o.STRING]),
         l = (0, f.Mn)(e.components.objective, "description", t, !1),
         o = t(e.components.progress?.fields.current, [O.o.NUMBER]),
         d = t(e.components.progress?.fields.max, [O.o.NUMBER]),
-        u = (0, f.eq)(o, d);
+        c = (0, f.eq)(o, d);
     return (0, i.jsxs)("div", {
         className: z.zr,
         children: [
@@ -384,7 +384,7 @@ function X() {
                         "aria-valuenow": o?.value ?? 0,
                         "aria-valuemax": d?.value ?? 1,
                         "aria-valuetext": null != d && null != o ? `${o.value} of ${d.value}` : void 0,
-                        children: (0, i.jsx)("div", { className: z.qB, style: { "--custom-progress": `${u}%` } }),
+                        children: (0, i.jsx)("div", { className: z.qB, style: { "--custom-progress": `${c}%` } }),
                     }),
                     (0, i.jsxs)("div", {
                         className: z.P_,
@@ -431,7 +431,7 @@ function X() {
 var q = n(620376);
 function Q(e) {
     let { component: t, required: n = !1 } = e,
-        { resolveFieldValue: r, numberFormat: a, durationFormat: s, renderText: l } = c(),
+        { resolveFieldValue: r, numberFormat: a, durationFormat: s, renderText: l } = u(),
         o = (0, f.CZ)(
             t,
             r,
@@ -484,7 +484,7 @@ function Q(e) {
 }
 var J = n(374205);
 function Z() {
-    let { surfaceConfig: e } = c();
+    let { surfaceConfig: e } = u();
     return (0, i.jsxs)("div", {
         className: J.w,
         children: [
@@ -499,7 +499,7 @@ function Z() {
 }
 var ee = n(534514);
 function et() {
-    let { surfaceConfig: e, resolveFieldValue: t, numberFormat: n, renderText: r, widgetName: a } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t, numberFormat: n, renderText: r, widgetName: a } = u(),
         s = e.components.hero?.fields,
         l = s?.thumbnail_size?.value ?? "lg",
         o = s?.thumbnail_position?.value ?? "right";
@@ -510,16 +510,16 @@ function et() {
         let s = "number" == typeof a.value ? n.format(a.value) : a.value;
         return null != r ? r(s) : s;
     }
-    let u = s?.thumbnail,
-        _ = null != u ? t(u, [O.o.MEDIA]) : null,
+    let c = s?.thumbnail,
+        _ = null != c ? t(c, [O.o.MEDIA]) : null,
         f = d(s?.title),
         A = d(s?.caption);
     return (0, i.jsxs)("div", {
         className: Y.ZK,
         "data-size": l,
-        "data-position": o,
+        "data-position": "banner" === l ? void 0 : o,
         children: [
-            null != u &&
+            null != c &&
                 (null == _
                     ? (0, i.jsx)("div", { className: Y.xn, "aria-hidden": "true" })
                     : (0, i.jsx)("img", {
@@ -557,7 +557,7 @@ function et() {
 }
 var en = n(892203);
 function ei() {
-    let { surfaceConfig: e } = c();
+    let { surfaceConfig: e } = u();
     return (0, i.jsxs)("div", {
         className: en.Q,
         children: [
@@ -591,7 +591,7 @@ function ei() {
 }
 var er = n(828575);
 function ea() {
-    let { surfaceConfig: e, resolveFieldValue: t, header: n } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t, header: n } = u(),
         r = t(e.components.contained_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsxs)("div", {
         className: er.zr,
@@ -606,7 +606,7 @@ function ea() {
 }
 var es = n(775176);
 function el() {
-    let { surfaceConfig: e, resolveFieldValue: t, header: n } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t, header: n } = u(),
         r = t(e.components.hero_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsxs)("div", {
         className: es.zr,
@@ -655,8 +655,8 @@ function ed(e) {
             surfaceConfig: n,
             resolutionContext: s,
             locale: l,
-            header: c,
-            onClick: u,
+            header: u,
+            onClick: c,
             renderText: _,
             renderItemLink: E,
             widgetName: f,
@@ -674,8 +674,8 @@ function ed(e) {
                   locale: l,
                   numberFormat: h,
                   durationFormat: I,
-                  header: c,
-                  onClick: u,
+                  header: u,
+                  onClick: c,
                   renderText: _,
                   renderItemLink: E,
                   widgetName: f,
