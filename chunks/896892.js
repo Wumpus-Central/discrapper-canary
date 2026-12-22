@@ -13802,9 +13802,15 @@ function mp(e) {
                           : r
                             ? ev.intl.string(ev.t.NmsheT)
                             : ev.intl.string(ev.t.LieBta),
-                      children: (0, p.jsx)(tB, { checked: o, disabled: !0, onChange: c, className: tF.R0 }),
+                      children: (0, p.jsx)(tB, {
+                          label: ev.intl.string(ev.t.lbBfEQ),
+                          checked: o,
+                          disabled: !0,
+                          onChange: c,
+                          className: tF.R0,
+                      }),
                   })
-                : (0, p.jsx)(tB, { checked: o, onChange: c, className: tF.R0 }),
+                : (0, p.jsx)(tB, { label: ev.intl.string(ev.t.lbBfEQ), checked: o, onChange: c, className: tF.R0 }),
         ],
     });
 }
@@ -13847,7 +13853,7 @@ function mI(e) {
                           }),
                       ],
                   }),
-                  (0, p.jsx)(tB, { checked: s, onChange: a, disabled: !i }),
+                  (0, p.jsx)(tB, { label: ev.intl.string(ev.t.VWu9RV), checked: s, onChange: a, disabled: !i }),
               ],
           })
         : null;
@@ -13933,7 +13939,7 @@ function mv(e) {
             }),
             (0, p.jsx)(eA.m, {
                 text: ev.intl.string(ev.t.NQ4nCp),
-                children: (0, p.jsx)(tB, { checked: !0, disabled: !0, onChange: uk.tE, className: tF.R0 }),
+                children: (0, p.jsx)(tB, { label: t, checked: !0, disabled: !0, onChange: uk.tE, className: tF.R0 }),
             }),
         ],
     });
