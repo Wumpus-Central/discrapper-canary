@@ -2,21 +2,21 @@ n.d(t, { findCommandOptionAutocompleteType: () => tI, findMatchingAutocompleteTy
 var l = n(284009),
     i = n.n(l),
     r = n(155718),
-    s = n(168186),
-    o = n(408018),
-    u = n(189551),
-    a = n(597184),
-    c = n(477900),
-    d = n(582128),
-    m = n(192308),
-    p = n(123292),
-    y = n(721768),
-    h = n(12115),
-    g = n(264322),
-    A = n(842209),
-    I = n(210978),
-    M = n(861382),
-    E = n(392054),
+    s = n(392054),
+    o = n(168186),
+    u = n(408018),
+    a = n(189551),
+    c = n(597184),
+    d = n(477900),
+    m = n(582128),
+    p = n(192308),
+    y = n(123292),
+    h = n(721768),
+    g = n(12115),
+    A = n(264322),
+    I = n(842209),
+    M = n(210978),
+    E = n(861382),
     N = n(664929),
     f = n(927659),
     S = n(853145),
@@ -34,7 +34,7 @@ function _(e) {
             headerTrailingContent: s,
         } = e,
         o = l.length > 0 ? D.intl.formatToPlainString(t, { prefix: i(l) }) : n;
-    return (0, c.jsx)(f.Ay.Title, { className: r, title: o, children: s }, `autocomplete-title-${o}`);
+    return (0, d.jsx)(f.Ay.Title, { className: r, title: o, children: s }, `autocomplete-title-${o}`);
 }
 function L(e) {
     let {
@@ -47,7 +47,7 @@ function L(e) {
         titleWithoutQuery: o,
         Component: u,
         getProps: a,
-        getQuery: m,
+        getQuery: c,
         key: p,
         indexOffset: y = 0,
         headerClassName: h,
@@ -58,10 +58,10 @@ function L(e) {
     let I = l?.map((e, t) => {
         let l = t + y,
             s = a(e, l);
-        return (0, d.createElement)(u, { onClick: r, onHover: i, selected: n === l, index: l, ...s, key: s.key });
+        return (0, m.createElement)(u, { onClick: r, onHover: i, selected: n === l, index: l, ...s, key: s.key });
     });
-    return (0, c.jsxs)(
-        d.Fragment,
+    return (0, d.jsxs)(
+        m.Fragment,
         {
             children: [
                 null != s && null != o
@@ -69,7 +69,7 @@ function L(e) {
                           titleWithQuery: s,
                           titleWithoutQuery: o,
                           query: t,
-                          getQuery: m,
+                          getQuery: c,
                           headerClassName: h,
                           headerTrailingContent: g,
                       })
@@ -86,39 +86,39 @@ var k = n(827669),
     R = n(65633);
 let Y = { results: { entries: [] } };
 function v() {
-    (0, m.mM)(async () => {
+    (0, p.mM)(async () => {
         let { default: e } = await n.e(676429).then(n.bind(n, 717020));
-        return (t) => (0, c.jsx)(e, { ...t });
+        return (t) => (0, d.jsx)(e, { ...t });
     });
 }
 let B = {
     sentinel: "/",
-    stores: [M.A, g.Ay, C.A, S.A],
+    stores: [E.A, A.Ay, C.A, S.A],
     matches: (e, t, n, l, i) =>
-        i.commands !== a.Ze.DISABLED && null == M.A.getActiveCommand(e.id) && (l || i.commands !== a.Ze.OLD_BUILT_INS),
+        i.commands !== c.Ze.DISABLED && null == E.A.getActiveCommand(e.id) && (l || i.commands !== c.Ze.OLD_BUILT_INS),
     queryResults(e, t, n, l, i) {
-        if (0 === n.length && l.commands !== a.Ze.OLD_BUILT_INS) return Y;
-        if (l.commands === a.Ze.OLD_BUILT_INS) {
-            let l = (0, h.Ez)([r.kc.CHAT], !1, !1),
+        if (0 === n.length && l.commands !== c.Ze.OLD_BUILT_INS) return Y;
+        if (l.commands === c.Ze.OLD_BUILT_INS) {
+            let l = (0, g.Ez)([r.kc.CHAT], !1, !1),
                 i = RegExp(`^${T.A.escape(n)}`, "i"),
-                o = (0, s.PV)(l, i, { channel: e, guild: t }, 20),
-                u = h.gZ[x.Ik.BUILT_IN];
-            return 0 === o.length ? Y : { results: { entries: o.map((e) => ({ command: e, section: u })) } };
+                s = (0, o.PV)(l, i, { channel: e, guild: t }, 20),
+                u = g.gZ[x.Ik.BUILT_IN];
+            return 0 === s.length ? Y : { results: { entries: s.map((e) => ({ command: e, section: u })) } };
         }
-        let o = l.commands === a.Ze.NEW_TEXT_ONLY,
+        let s = l.commands === c.Ze.NEW_TEXT_ONLY,
             u = (0, N.Yn)(e, n),
-            { commands: c, sections: d } = A.eW(
+            { commands: a, sections: d } = I.eW(
                 { channel: e, type: "channel" },
                 {
                     commandTypes: [r.kc.CHAT],
                     text: u.text,
-                    builtIns: o ? I.n.ONLY_TEXT : I.n.ALLOW,
-                    applicationCommands: !o,
+                    builtIns: s ? M.n.ONLY_TEXT : M.n.ALLOW,
+                    applicationCommands: !s,
                 },
-                { limit: 20, placeholderCount: 3, scoreMethod: I.M.COMMAND_OR_APPLICATION, allowFetch: i },
+                { limit: 20, placeholderCount: 3, scoreMethod: M.M.COMMAND_OR_APPLICATION, allowFetch: i },
             );
-        if (null == c) return Y;
-        let m = c;
+        if (null == a) return Y;
+        let m = a;
         if (u.hasSpaceTerminator) {
             let e = u.text.trim(),
                 t = e + " ";
@@ -145,7 +145,7 @@ let B = {
                 onClick: o,
             } = e,
             u = (0, N.Yn)(l, i),
-            d = r.commands === a.Ze.OLD_BUILT_INS;
+            a = r.commands === c.Ze.OLD_BUILT_INS;
         return L({
             query: u.text,
             selectedIndex: n,
@@ -155,14 +155,14 @@ let B = {
             titleWithQuery: D.t.HFRoZR,
             titleWithoutQuery: D.intl.string(D.t["0hKkS+"]),
             getQuery: (e) => `/${e}`,
-            Component: d ? f.Ay.Command : f.Ay.NewCommand,
+            Component: a ? f.Ay.Command : f.Ay.NewCommand,
             getProps: (e) => {
                 let { command: t, section: n } = e;
                 return { key: t.id, command: t, channel: l, guildId: l.guild_id, showImage: !0, section: n };
             },
             key: "commands",
-            headerClassName: d ? R.Y : null,
-            headerTrailingContent: d && (0, c.jsx)(p.Q, { size: "xs", onClick: v, text: D.intl.string(D.t["8a0P0y"]) }),
+            headerClassName: a ? R.Y : null,
+            headerTrailingContent: a && (0, d.jsx)(y.Q, { size: "xs", onClick: v, text: D.intl.string(D.t["8a0P0y"]) }),
         });
     },
     onSelect(e) {
@@ -172,60 +172,60 @@ let B = {
                 queryText: l,
                 options: i,
                 channel: r,
-                location: s,
-                tabOrEnter: o,
+                location: o,
+                tabOrEnter: u,
             } = e,
-            { command: u, section: c } = t[n];
-        if (u.inputType === E.y$.PLACEHOLDER) return null;
-        if (i.commands === a.Ze.OLD_BUILT_INS) {
-            var d;
-            i.insertText(((d = u), `/${d.displayName}`));
+            { command: a, section: d } = t[n];
+        if (a.inputType === s.y$.PLACEHOLDER) return null;
+        if (i.commands === c.Ze.OLD_BUILT_INS) {
+            var m;
+            i.insertText(((m = a), `/${m.displayName}`));
         } else {
-            let e = s;
-            (null == e && (e = o ? E.Oh.QUERY : E.Oh.DISCOVERY),
-                y.Gf({ channelId: r.id, command: u, section: c ?? null, location: e, queryLength: l?.length }));
+            let e = o;
+            (null == e && (e = u ? s.Oh.QUERY : s.Oh.DISCOVERY),
+                h.Gf({ channelId: r.id, command: a, section: d ?? null, location: e, queryLength: l?.length }));
         }
-        return { type: a.kc.COMMAND };
+        return { type: c.kc.COMMAND };
     },
 };
 var q = n(435558),
     b = n.n(q),
     j = n(537652),
-    H = n(166862),
-    U = n(545152),
+    U = n(166862),
+    H = n(545152),
     W = n(53799),
     G = n(74448);
 let P = { results: { choices: [] } },
     Q = { results: { choices: [], isLoading: !0 } },
     V = Array.from({ length: 5 }, () => ({ name: "", displayName: "", value: "" })),
     w = { results: { choices: [], isError: !0 } },
-    $ = b().debounce(U.A, 500, { leading: !0, trailing: !0 }),
+    $ = b().debounce(H.A, 500, { leading: !0, trailing: !0 }),
     F = {
-        stores: [M.A, H.A],
+        stores: [E.A, U.A],
         showEmpty: !0,
         matches(e, t, n, l, i) {
-            let s = M.A.getActiveOption(e.id);
+            let s = E.A.getActiveOption(e.id);
             return (
-                i.commands !== a.Ze.DISABLED &&
+                i.commands !== c.Ze.DISABLED &&
                 null != s &&
                 (s.type === r.n4.BOOLEAN || !!s?.autocomplete || (s?.choices != null && s.choices.length > 0))
             );
         },
         queryResults(e, t, n, l, i) {
-            let s = M.A.getActiveOption(e.id);
+            let s = E.A.getActiveOption(e.id);
             if (null == s) return P;
             if (s.autocomplete) {
                 if (
                     (i &&
                         $({
-                            command: M.A.getActiveCommand(e.id),
+                            command: E.A.getActiveCommand(e.id),
                             optionValues: l.getCommandOptionValues(),
                             context: { channel: e, guild: t, autocomplete: { name: s.name, query: n } },
                         }),
-                    H.A.getLastErrored(e.id))
+                    U.A.getLastErrored(e.id))
                 )
                     return w;
-                let r = H.A.getAutocompleteChoices(e.id, s.name, n);
+                let r = U.A.getAutocompleteChoices(e.id, s.name, n);
                 return null == r ? Q : { results: { choices: r } };
             }
             return {
@@ -244,7 +244,7 @@ let P = { results: { choices: [] } },
                 onClick: o,
             } = e;
             return l
-                ? (0, c.jsx)(j.A, { message: D.intl.string(D.t.rTAbPn), className: G.k })
+                ? (0, d.jsx)(j.A, { message: D.intl.string(D.t.rTAbPn), className: G.k })
                 : 0 !== t.length || n
                   ? L({
                         query: r,
@@ -259,7 +259,7 @@ let P = { results: { choices: [] } },
                         getQuery: (e) => e,
                         key: "choice",
                     })
-                  : (0, c.jsx)(j.A, { message: D.intl.string(D.t["41014u"]), className: G.k });
+                  : (0, d.jsx)(j.A, { message: D.intl.string(D.t["41014u"]), className: G.k });
         },
         onSelect(e) {
             let {
@@ -268,19 +268,19 @@ let P = { results: { choices: [] } },
                     options: l,
                 } = e,
                 i = t[n];
-            return (l.insertText(i.displayName), { type: a.kc.CHOICE });
+            return (l.insertText(i.displayName), { type: c.kc.CHOICE });
         },
     };
 n(321073);
 let Z = { results: { commandOptions: [] } },
     K = {
-        stores: [M.A],
-        focusMode: a.e.AUTO_WHEN_FILTERED,
-        matches: (e, t, n, l, i) => !(l || null == M.A.getActiveCommand(e.id) || null != M.A.getActiveOption(e.id)),
+        stores: [E.A],
+        focusMode: c.e.AUTO_WHEN_FILTERED,
+        matches: (e, t, n, l, i) => !(l || null == E.A.getActiveCommand(e.id) || null != E.A.getActiveOption(e.id)),
         queryResults(e, t, n, l, i) {
-            let r = M.A.getActiveCommand(e.id);
+            let r = E.A.getActiveCommand(e.id);
             if (r?.options == null) return Z;
-            let s = M.A.getOptionStates(e.id),
+            let s = E.A.getOptionStates(e.id),
                 o = r.options.filter((e) => e.displayName.startsWith(n) && !s[e.name]?.hasValue);
             return 0 === o.length ? Z : { results: { commandOptions: o } };
         },
@@ -339,7 +339,7 @@ let Z = { results: { commandOptions: [] } },
                               indexOffset: s.length,
                           })
                         : null;
-            return (0, c.jsxs)(c.Fragment, { children: [u, a] });
+            return (0, d.jsxs)(d.Fragment, { children: [u, a] });
         },
         onSelect(e) {
             var t;
@@ -349,7 +349,7 @@ let Z = { results: { commandOptions: [] } },
                     options: i,
                 } = e,
                 r = n[l];
-            return (i.insertText(((t = r), `${t.displayName}:`)), { type: a.kc.COMMAND_OPTION });
+            return (i.insertText(((t = r), `${t.displayName}:`)), { type: c.kc.COMMAND_OPTION });
         },
     };
 var J = n(651188),
@@ -376,12 +376,12 @@ let el = {
         } = e;
         if (0 === t.length) return null;
         let s = t.map((e, t) =>
-                (0, c.jsx)(f.Ay.Game, { onClick: r, onHover: i, selected: n === t, index: t, game: e }, e.id),
+                (0, d.jsx)(f.Ay.Game, { onClick: r, onHover: i, selected: n === t, index: t, game: e }, e.id),
             ),
             o = D.t["/U2VW+"],
             u = D.intl.string(D.t.URyqtP);
-        return (0, c.jsxs)(
-            d.Fragment,
+        return (0, d.jsxs)(
+            m.Fragment,
             { children: [_({ titleWithQuery: o, titleWithoutQuery: u, query: l, getQuery: ei }), s] },
             "mentions",
         );
@@ -396,7 +396,7 @@ let el = {
         return (
             (0, z.$g)(ee.K.CHAT_MENTION, J.m.DEFAULT).select(i.id),
             l.replaceInlineInput("gameMentionInput", ei(i.name), (0, k.KW)(i.id)),
-            { type: a.kc.GAME_MENTION, metadata: { gameId: i.id } }
+            { type: c.kc.GAME_MENTION, metadata: { gameId: i.id } }
         );
     },
 };
@@ -427,7 +427,7 @@ var er = n(478437),
     eT = n(652215),
     eO = n(616052);
 function eD(e, t) {
-    return (0, c.jsx)(O.A, { sticker: e, isInteracting: t, size: 40 });
+    return (0, d.jsx)(O.A, { sticker: e, isInteracting: t, size: 40 });
 }
 let e_ = {
     sentinel: ":",
@@ -475,7 +475,7 @@ let e_ = {
             } = e,
             u = t.length > 0,
             a = n.length > 0;
-        return (0, c.jsxs)(c.Fragment, {
+        return (0, d.jsxs)(d.Fragment, {
             children: [
                 L({
                     query: r,
@@ -495,7 +495,7 @@ let e_ = {
                     getQuery: (e) => `:${e}`,
                     key: "emoji",
                 }),
-                u && a && (0, c.jsx)(f.Ay.Divider, { className: eO.y }),
+                u && a && (0, d.jsx)(f.Ay.Divider, { className: eO.y }),
                 L({
                     query: r,
                     selectedIndex: i,
@@ -519,7 +519,7 @@ let e_ = {
                     indexOffset: t.length,
                     headerClassName: u ? eO._ : void 0,
                 }),
-                (u || a) && l.length > 0 && (0, c.jsx)(f.Ay.Divider, { className: eO.y }),
+                (u || a) && l.length > 0 && (0, d.jsx)(f.Ay.Divider, { className: eO.y }),
                 L({
                     query: r,
                     selectedIndex: i,
@@ -559,7 +559,7 @@ let e_ = {
                     u.managed || null == u.id ? `:${u.name}:` : `<${e}:${u.originalName ?? u.name}:${u.id}>`),
                 ),
                 {
-                    type: a.kc.EMOJI,
+                    type: c.kc.EMOJI,
                     metadata: {
                         emojiId: n.id,
                         numEmojiResults: t.length,
@@ -577,7 +577,7 @@ let e_ = {
                 r.insertText("", void 0, { addSpace: !1 }),
                 r.sendSticker(e.sticker, ef.D6.AUTOCOMPLETE),
                 {
-                    type: a.kc.STICKER,
+                    type: c.kc.STICKER,
                     metadata: { numEmojiResults: t.length, numStickerResults: l.length, stickerId: e.sticker.id },
                 }
             );
@@ -593,7 +593,7 @@ let e_ = {
                     sound_id: e.sound.soundId,
                     source: "autocomplete",
                 }),
-                { type: a.kc.SOUNDMOJI, metadata: { numEmojiResults: t.length, numStickerResults: l.length } }
+                { type: c.kc.SOUNDMOJI, metadata: { numEmojiResults: t.length, numStickerResults: l.length } }
             );
         }
         return { type: null };
@@ -650,14 +650,14 @@ let eq = new eB(ek.h, {
         300,
         { trailing: !0 },
     ),
-    eH = {
+    eU = {
         search(e, t) {
             let n = eq.getResults(e, t);
             (null == n || n.loading) &&
                 (null == n && ek.h.dispatch({ type: "INTEGRATION_QUERY", integration: e, query: t }), ej(e, t));
         },
     };
-var eU = n(149468),
+var eH = n(149468),
     eW = n(273185),
     eG = n(503698),
     eP = n.n(eG),
@@ -668,18 +668,18 @@ var eU = n(149468),
     eF = n(300492);
 function eZ(e) {
     let { children: t } = e,
-        n = d.useRef(null),
-        l = d.useId(),
+        n = m.useRef(null),
+        l = m.useId(),
         i = (0, eY.bG)([e$.Ay], () => e$.Ay.useReducedMotion),
-        [r, s] = d.useState(!1),
-        [o, u] = d.useState(!1),
-        a = d.useCallback(() => {
+        [r, s] = m.useState(!1),
+        [o, u] = m.useState(!1),
+        a = m.useCallback(() => {
             let e = n.current;
             if (null == e) return;
             let t = e.scrollWidth - e.clientWidth;
             (s(e.scrollLeft > 1), u(e.scrollLeft < t - 1));
         }, []);
-    (d.useEffect(() => {
+    (m.useEffect(() => {
         let e = n.current;
         if (null == e) return;
         a();
@@ -687,7 +687,7 @@ function eZ(e) {
         for (let n of (t.observe(e), e.children)) t.observe(n);
         return () => t.disconnect();
     }, [a, t]),
-        d.useEffect(() => {
+        m.useEffect(() => {
             let e = n.current;
             if (null != e)
                 return (e.addEventListener("wheel", t, { passive: !1 }), () => e.removeEventListener("wheel", t));
@@ -698,19 +698,19 @@ function eZ(e) {
                     (t.preventDefault(), (e.scrollLeft += t.deltaY));
             }
         }, []));
-    let m = d.useCallback(
+    let c = m.useCallback(
         (e) => {
             let t = n.current;
             null != t && t.scrollBy({ left: e * t.clientWidth * 0.8, behavior: i ? "auto" : "smooth" });
         },
         [i],
     );
-    return (0, c.jsxs)("div", {
+    return (0, d.jsxs)("div", {
         className: eF.gs,
         children: [
-            (0, c.jsx)("div", {
+            (0, d.jsx)("div", {
                 className: eP()(eF.k9, eF.QZ, { [eF.sB]: !r }),
-                children: (0, c.jsx)(eQ.K, {
+                children: (0, d.jsx)(eQ.K, {
                     icon: eV.ChevronSmallLeftIcon,
                     size: "sm",
                     variant: "overlay-secondary",
@@ -719,13 +719,13 @@ function eZ(e) {
                     "aria-hidden": !r,
                     disabled: !r,
                     tabIndex: -1,
-                    onClick: () => m(-1),
+                    onClick: () => c(-1),
                 }),
             }),
-            (0, c.jsx)("div", { id: l, ref: n, className: eF.os, onScroll: a, children: t }),
-            (0, c.jsx)("div", {
+            (0, d.jsx)("div", { id: l, ref: n, className: eF.os, onScroll: a, children: t }),
+            (0, d.jsx)("div", {
                 className: eP()(eF.k9, eF.fd, { [eF.sB]: !o }),
-                children: (0, c.jsx)(eQ.K, {
+                children: (0, d.jsx)(eQ.K, {
                     icon: ew.ChevronSmallRightIcon,
                     size: "sm",
                     variant: "overlay-secondary",
@@ -734,7 +734,7 @@ function eZ(e) {
                     "aria-hidden": !o,
                     disabled: !o,
                     tabIndex: -1,
-                    onClick: () => m(1),
+                    onClick: () => c(1),
                 }),
             }),
         ],
@@ -744,24 +744,24 @@ let eK = { results: { command: null, integrations: [], isLoading: !1 } };
 function eJ(e, t, n) {
     let l;
     return (
-        n.commands === a.Ze.OLD_BUILT_INS
+        n.commands === c.Ze.OLD_BUILT_INS
             ? ((l = t.split(" ")[0].substring(1)), (t = t.substring((l.length ?? 0) + 1)))
-            : (l = M.A.getActiveCommand(e.id)?.untranslatedName),
+            : (l = E.A.getActiveCommand(e.id)?.untranslatedName),
         { command: l, query: t.trim() }
     );
 }
 let eX = {
-    stores: [M.A, eq],
+    stores: [E.A, eq],
     matches: (e, t, n, l, i) =>
-        i.commands !== a.Ze.DISABLED &&
-        (i.commands === a.Ze.OLD_BUILT_INS
+        i.commands !== c.Ze.DISABLED &&
+        (i.commands === c.Ze.OLD_BUILT_INS
             ? n.startsWith("/gif")
-            : M.A.getActiveCommand(e.id)?.integrationType === eT.p_j.GIF && M.A.getOptionStates(e.id).query.hasValue),
+            : E.A.getActiveCommand(e.id)?.integrationType === eT.p_j.GIF && E.A.getOptionStates(e.id).query.hasValue),
     queryResults(e, t, n, l, i) {
         let { command: r, query: s } = eJ(e, n, l);
         if (null == r) return eK;
         let o = b().findKey(eT.Z86, (e) => e.command === r);
-        i && null != o && s.length > 0 && eH.search(o, s);
+        i && null != o && s.length > 0 && eU.search(o, s);
         let u = eq.getResults(o, s);
         return null == u ? eK : { results: { command: r, integrations: u.results, isLoading: u.loading } };
     },
@@ -775,9 +775,9 @@ let eX = {
                 onHover: o,
                 onClick: u,
             } = e,
-            { command: m, query: p } = eJ(i, r, s);
-        if (null == m || 0 === p.length) return null;
-        if (n) return (0, c.jsx)(eL.y, { className: eF.u1, type: eL.y.Type.SPINNING_CIRCLE });
+            { command: a, query: p } = eJ(i, r, s);
+        if (null == a || 0 === p.length) return null;
+        if (n) return (0, d.jsx)(eL.y, { className: eF.u1, type: eL.y.Type.SPINNING_CIRCLE });
         if (null != t) {
             let e = !1,
                 n = t.map((t, n) => {
@@ -786,7 +786,7 @@ let eX = {
                         let r, s;
                         return (
                             (e = !0),
-                            (0, c.jsx)(
+                            (0, d.jsx)(
                                 f.Ay.GIFIntegration,
                                 {
                                     className: eF.ho,
@@ -807,16 +807,16 @@ let eX = {
                         );
                     }
                 }),
-                r = s.commands === a.Ze.OLD_BUILT_INS ? m : (M.A.getActiveCommand(i.id)?.integrationTitle ?? m),
+                r = s.commands === c.Ze.OLD_BUILT_INS ? a : (E.A.getActiveCommand(i.id)?.integrationTitle ?? a),
                 y =
                     p.length > 0 && null != r
                         ? D.intl.format(D.t["3njXz/"], { query: p, command: r })
                         : null != r
                           ? r
-                          : m;
-            return (0, c.jsxs)(
-                d.Fragment,
-                { children: [(0, c.jsx)(f.Ay.Title, { title: y }), e ? (0, c.jsx)(eZ, { children: n }) : n] },
+                          : a;
+            return (0, d.jsxs)(
+                m.Fragment,
+                { children: [(0, d.jsx)(f.Ay.Title, { title: y }), e ? (0, d.jsx)(eZ, { children: n }) : n] },
                 "gifs",
             );
         }
@@ -827,36 +827,36 @@ let eX = {
             index: l,
             type: i,
             options: r,
-            channel: s,
-            guild: o,
+            channel: o,
+            guild: u,
         } = e;
         if (null == t) return { type: null };
-        let u = n[l];
+        let a = n[l];
         if (
-            (i === a.lg.INSERT ? r.replaceText(u.meta.url) : r.sendMessage(u.meta.url),
-            eU.Ay.trackWithMetadata(eT.HAw.SEARCH_RESULT_SELECTED, {
+            (i === c.lg.INSERT ? r.replaceText(a.meta.url) : r.sendMessage(a.meta.url),
+            eH.Ay.trackWithMetadata(eT.HAw.SEARCH_RESULT_SELECTED, {
                 search_type: eT.I4_.GIF,
                 index_num: l,
                 source_object: `/${t}`,
             }),
-            r.commands !== a.Ze.OLD_BUILT_INS)
+            r.commands !== c.Ze.OLD_BUILT_INS)
         ) {
-            let e = M.A.getActiveCommand(s.id);
-            e?.inputType === E.y$.BUILT_IN_INTEGRATION &&
+            let e = E.A.getActiveCommand(o.id);
+            e?.inputType === s.y$.BUILT_IN_INTEGRATION &&
                 (ek.h.dispatch({
                     type: "APPLICATION_COMMAND_USED",
-                    context: { channel: s, guild: o },
+                    context: { channel: o, guild: u },
                     command: e,
-                    commandOrigin: E.iw.CHAT,
+                    commandOrigin: s.iw.CHAT,
                 }),
-                eU.Ay.trackWithMetadata(eT.HAw.APPLICATION_COMMAND_USED, {
+                eH.Ay.trackWithMetadata(eT.HAw.APPLICATION_COMMAND_USED, {
                     command_id: e.id,
                     application_id: e.applicationId,
                     command_type: e.type,
-                    source: M.A.getSource(s.id),
+                    source: E.A.getSource(o.id),
                 }));
         }
-        return { type: a.kc.GIF };
+        return { type: c.kc.GIF };
     },
 };
 var ez = n(562153);
@@ -873,9 +873,9 @@ function e1(e) {
 let e2 = {
     ...B,
     sentinel: void 0,
-    focusMode: a.e.MANUAL,
+    focusMode: c.e.MANUAL,
     matches(e, t, n, l, i) {
-        if (i.commands === a.Ze.DISABLED || i.commands === a.Ze.OLD_BUILT_INS || n.length < 2 || !en._3.getSetting())
+        if (i.commands === c.Ze.DISABLED || i.commands === c.Ze.OLD_BUILT_INS || n.length < 2 || !en._3.getSetting())
             return !1;
         let r = e1(n);
         return null != r && r.cleanedQuery.length > 0;
@@ -885,10 +885,10 @@ let e2 = {
         let s = e1(n);
         if (null == s) return Y;
         let o = (0, N.Yn)(e, s.cleanedQuery),
-            { commands: u, sections: a } = A.eW(
+            { commands: u, sections: a } = I.eW(
                 { channel: e, type: "channel" },
                 { commandTypes: [r.kc.CHAT], text: o.text },
-                { limit: 20, placeholderCount: 3, scoreMethod: I.M.COMMAND_OR_APPLICATION, allowFetch: i },
+                { limit: 20, placeholderCount: 3, scoreMethod: M.M.COMMAND_OR_APPLICATION, allowFetch: i },
             );
         if (null == u) return Y;
         let c = u.filter((e) => e.section.botId === s.user.id);
@@ -926,7 +926,7 @@ let e2 = {
             onClick: u,
             titleWithQuery: D.t.HFRoZR,
             titleWithoutQuery: D.intl.string(D.t["0hKkS+"]),
-            Component: s.commands === a.Ze.OLD_BUILT_INS ? f.Ay.Command : f.Ay.NewCommand,
+            Component: s.commands === c.Ze.OLD_BUILT_INS ? f.Ay.Command : f.Ay.NewCommand,
             getProps: (e) => {
                 let { command: t, section: n } = e;
                 return { key: t.id, command: t, channel: i, guildId: i.guild_id, showImage: !0, section: n };
@@ -940,22 +940,22 @@ let e2 = {
         });
     },
     onSelect(e) {
-        let { results: t, index: n, type: l, options: i, channel: r, guild: s } = e,
-            o = B.onSelect({
+        let { results: t, index: n, type: l, options: i, channel: r, guild: o } = e,
+            u = B.onSelect({
                 results: t,
                 index: n,
                 type: l,
                 options: i,
                 channel: r,
-                guild: s,
-                location: E.Oh.SUGGESTION,
+                guild: o,
+                location: s.Oh.SUGGESTION,
             });
-        return null == o ? null : { ...o, type: a.kc.COMMAND_SUGGESTION };
+        return null == u ? null : { ...u, type: c.kc.COMMAND_SUGGESTION };
     },
 };
 function e4(e) {
     let { onClick: t, onHover: n, selected: l, index: i, text: r, description: s } = e;
-    return (0, c.jsx)(f.Ay.Generic, {
+    return (0, d.jsx)(f.Ay.Generic, {
         onClick: t,
         onHover: n,
         selected: l,
@@ -971,14 +971,14 @@ let e5 = {
     sentinel: "@",
     stores: [e8.Ay],
     matches: (e, t, n, l, i) =>
-        i.mentions.user !== a.Vf.DENY || i.mentions.role !== a.eP.DENY || i.mentions.global !== a.VN.DENY,
+        i.mentions.user !== c.Vf.DENY || i.mentions.role !== c.eP.DENY || i.mentions.global !== c.VN.DENY,
     queryResults(e, t, n, l, i) {
-        let r = l.mentions.global === a.VN.ALLOW_EVERYONE || l.mentions.global === a.VN.ALLOW_EVERYONE_OR_HERE,
-            s = l.mentions.global === a.VN.ALLOW_EVERYONE_OR_HERE,
-            o = l.mentions.user !== a.Vf.DENY,
-            u = l.mentions.role !== a.eP.DENY,
-            c = l.mentions.user === a.Vf.ALLOW_GUILD,
-            d = l.mentions.role === a.eP.ALLOW_ALL,
+        let r = l.mentions.global === c.VN.ALLOW_EVERYONE || l.mentions.global === c.VN.ALLOW_EVERYONE_OR_HERE,
+            s = l.mentions.global === c.VN.ALLOW_EVERYONE_OR_HERE,
+            o = l.mentions.user !== c.Vf.DENY,
+            u = l.mentions.role !== c.eP.DENY,
+            a = l.mentions.user === c.Vf.ALLOW_GUILD,
+            d = l.mentions.role === c.eP.ALLOW_ALL,
             {
                 users: m,
                 globals: p,
@@ -991,7 +991,7 @@ let e5 = {
                 canMentionUsers: o,
                 canMentionRoles: u,
                 canMentionOtherGlobals: l.mentions.otherGlobals,
-                includeAllGuildUsers: c,
+                includeAllGuildUsers: a,
                 includeNonMentionableRoles: d,
                 request: i,
             });
@@ -1005,14 +1005,14 @@ let e5 = {
                 query: s,
                 options: o,
                 onHover: u,
-                onClick: m,
+                onClick: a,
             } = e,
             p = t.map((e, t) =>
-                (0, c.jsx)(
+                (0, d.jsx)(
                     f.Ay.User,
                     {
                         guildId: r.guild_id,
-                        onClick: m,
+                        onClick: a,
                         onHover: u,
                         selected: i === t,
                         index: t,
@@ -1025,34 +1025,35 @@ let e5 = {
                 ),
             ),
             y = n.map((e, n) => {
-                let l = {
-                    onClick: m,
-                    onHover: u,
-                    selected: i === n + t.length,
-                    index: t.length + n,
-                    text: e.text,
-                    description: o.hideMentionDescription ? null : e.description,
-                };
+                let l = o.hideMentionDescription || (o.forCommandOption && e.notifiesChannel),
+                    r = {
+                        onClick: a,
+                        onHover: u,
+                        selected: i === n + t.length,
+                        index: t.length + n,
+                        text: e.text,
+                        description: l ? null : e.description,
+                    };
                 return "gameMentionInput" === e.inlineAutocompleteType
-                    ? (0, d.createElement)(e4, { ...l, key: e.text })
-                    : (0, d.createElement)(f.Ay.Generic, { ...l, key: e.text, "aria-label": e.text });
+                    ? (0, m.createElement)(e4, { ...r, key: e.text })
+                    : (0, m.createElement)(f.Ay.Generic, { ...r, key: e.text, "aria-label": e.text });
             }),
             h = l.map((e, l) =>
-                (0, c.jsx)(
+                (0, d.jsx)(
                     f.Ay.Role,
                     {
-                        onClick: m,
+                        onClick: a,
                         onHover: u,
                         selected: i === l + t.length + n.length,
                         index: t.length + n.length + l,
                         role: e,
-                        hideDescription: o.hideMentionDescription,
+                        hideDescription: o.hideMentionDescription || o.forCommandOption,
                         guildId: r.guild_id,
                     },
                     e.id,
                 ),
             ),
-            g = o.mentions.user === a.Vf.DENY,
+            g = o.mentions.user === c.Vf.DENY,
             A = t.length > 0 || n.length > 0 || l.length > 0,
             I = { titleWithQuery: D.t.rPNimn, titleWithoutQuery: D.intl.string(D.t["9Oq93m"]) };
         return (
@@ -1060,11 +1061,11 @@ let e5 = {
                 ? (I = { titleWithQuery: D.t.pg0anB, titleWithoutQuery: D.intl.string(D.t["+1H47t"]) })
                 : (g || (0 === t.length && l.length > 0)) &&
                   (I = { titleWithQuery: D.t.MLiD1e, titleWithoutQuery: D.intl.string(D.t["LPJmL/"]) }),
-            (0, c.jsx)(
-                d.Fragment,
+            (0, d.jsx)(
+                m.Fragment,
                 {
                     children: A
-                        ? (0, c.jsxs)(c.Fragment, {
+                        ? (0, d.jsxs)(d.Fragment, {
                               children: [
                                   _({
                                       ...I,
@@ -1074,9 +1075,9 @@ let e5 = {
                                       },
                                   }),
                                   p,
-                                  n.length > 0 && t.length > 0 ? (0, c.jsx)(f.Ay.Divider, {}) : null,
+                                  n.length > 0 && t.length > 0 ? (0, d.jsx)(f.Ay.Divider, {}) : null,
                                   y,
-                                  l.length > 0 && (t.length > 0 || n.length > 0) ? (0, c.jsx)(f.Ay.Divider, {}) : null,
+                                  l.length > 0 && (t.length > 0 || n.length > 0) ? (0, d.jsx)(f.Ay.Divider, {}) : null,
                                   h,
                               ],
                           })
@@ -1089,15 +1090,15 @@ let e5 = {
     onSelect(e) {
         var t, n, l, i, r, s;
         let {
-                results: { users: o, globals: u, roles: c },
+                results: { users: o, globals: u, roles: a },
                 index: d,
                 options: m,
                 channel: p,
             } = e,
             y = o[d],
             h = u[d - o.length],
-            g = c[d - o.length - u.length],
-            A = a.kc.MENTION;
+            g = a[d - o.length - u.length],
+            A = c.kc.MENTION;
         if (null != y) {
             m.insertText(
                 ((t = y.user),
@@ -1112,10 +1113,10 @@ let e5 = {
             if (null != h.inlineAutocompleteType)
                 switch ((m.insertAutocompleteInput(h.inlineAutocompleteType), h.inlineAutocompleteType)) {
                     case "gameMentionInput":
-                        A = a.kc.GAME_MENTION;
+                        A = c.kc.GAME_MENTION;
                         break;
                     case "timestampMentionInput":
-                        A = a.kc.TIMESTAMP;
+                        A = c.kc.TIMESTAMP;
                 }
             else m.insertText(h.text);
         else {
@@ -1136,17 +1137,17 @@ let e5 = {
 var e3 = n(307731);
 let e7 = { results: { command: null, stickers: [] } };
 function e9(e, t) {
-    return (0, c.jsx)(O.A, { sticker: e, isInteracting: t, size: 40 });
+    return (0, d.jsx)(O.A, { sticker: e, isInteracting: t, size: 40 });
 }
 let te = {
     stores: [eN.A],
     matches: (e, t, n, l, i) =>
-        i.commands !== a.Ze.DISABLED &&
-        i.commands !== a.Ze.OLD_BUILT_INS &&
-        M.A.getActiveCommand(e.id)?.integrationType === eT.p_j.STICKER &&
-        M.A.getOptionStates(e.id).query.hasValue,
+        i.commands !== c.Ze.DISABLED &&
+        i.commands !== c.Ze.OLD_BUILT_INS &&
+        E.A.getActiveCommand(e.id)?.integrationType === eT.p_j.STICKER &&
+        E.A.getOptionStates(e.id).query.hasValue,
     queryResults(e, t, n, l) {
-        let i = M.A.getActiveCommand(e.id)?.untranslatedName;
+        let i = E.A.getActiveCommand(e.id)?.untranslatedName;
         if (null == i) return e7;
         let r = [];
         return (
@@ -1168,7 +1169,7 @@ let te = {
             onHover: i,
             onClick: r,
         } = e;
-        return (0, c.jsx)(c.Fragment, {
+        return (0, d.jsx)(d.Fragment, {
             children: L({
                 query: l,
                 selectedIndex: n,
@@ -1198,40 +1199,40 @@ let te = {
                 results: { command: n, stickers: l },
                 index: i,
                 options: r,
-                channel: s,
-                guild: o,
-                queryText: u,
+                channel: o,
+                guild: u,
+                queryText: a,
             } = e;
         if (null == n || i >= l.length) return { type: null };
-        let c = M.A.getActiveCommand(s.id);
-        c?.inputType === E.y$.BUILT_IN_INTEGRATION &&
+        let d = E.A.getActiveCommand(o.id);
+        d?.inputType === s.y$.BUILT_IN_INTEGRATION &&
             (ek.h.dispatch({
                 type: "APPLICATION_COMMAND_USED",
-                context: { channel: s, guild: o },
-                command: c,
-                commandOrigin: E.iw.CHAT,
+                context: { channel: o, guild: u },
+                command: d,
+                commandOrigin: s.iw.CHAT,
             }),
-            eU.Ay.trackWithMetadata(eT.HAw.APPLICATION_COMMAND_USED, {
-                command_id: c.id,
-                application_id: c.applicationId,
-                command_type: c.type,
-                source: M.A.getSource(s.id),
+            eH.Ay.trackWithMetadata(eT.HAw.APPLICATION_COMMAND_USED, {
+                command_id: d.id,
+                application_id: d.applicationId,
+                command_type: d.type,
+                source: E.A.getSource(o.id),
             }));
-        let d = l[i];
+        let m = l[i];
         return (
-            r.sendSticker(d.sticker, ef.D6.BUILT_IN_INTEGRATION),
-            d.sticker.type === ef.NL.GUILD && (t = d.sticker.guild_id),
-            eU.Ay.trackWithMetadata(eT.HAw.SEARCH_RESULT_SELECTED, {
-                load_id: d.sticker.id,
+            r.sendSticker(m.sticker, ef.D6.BUILT_IN_INTEGRATION),
+            m.sticker.type === ef.NL.GUILD && (t = m.sticker.guild_id),
+            eH.Ay.trackWithMetadata(eT.HAw.SEARCH_RESULT_SELECTED, {
+                load_id: m.sticker.id,
                 search_type: eT.I4_.STICKER,
                 source_object: `/${n}`,
                 total_results: l.length,
                 index_num: i,
                 expression_guild_id: t,
-                sticker_id: d.sticker.id,
-                query: u,
+                sticker_id: m.sticker.id,
+                query: a,
             }),
-            { type: a.kc.STICKER, metadata: { numStickerResults: l.length, stickerId: d.sticker.id } }
+            { type: c.kc.STICKER, metadata: { numStickerResults: l.length, stickerId: m.sticker.id } }
         );
     },
 };
@@ -1365,23 +1366,23 @@ var tc = n(30488),
     td = n(765925),
     tm = n(430014);
 let tp = [
-        a.DB.CHOICES,
-        a.DB.GAME,
-        a.DB.GIFS,
-        a.DB.STICKERS,
-        a.DB.COMMAND_OPTIONS,
-        a.DB.EMOJIS_AND_STICKERS,
-        a.DB.REACTIONS,
-        a.DB.CHANNELS,
-        a.DB.MENTIONS,
-        a.DB.COMMANDS,
-        a.DB.LEGACY_COMMANDS,
-        a.DB.TIMESTAMPS,
+        c.DB.CHOICES,
+        c.DB.GAME,
+        c.DB.GIFS,
+        c.DB.STICKERS,
+        c.DB.COMMAND_OPTIONS,
+        c.DB.EMOJIS_AND_STICKERS,
+        c.DB.REACTIONS,
+        c.DB.CHANNELS,
+        c.DB.MENTIONS,
+        c.DB.COMMANDS,
+        c.DB.LEGACY_COMMANDS,
+        c.DB.TIMESTAMPS,
     ],
     ty = {
-        [a.DB.CHANNELS]: {
+        [c.DB.CHANNELS]: {
             sentinel: "#",
-            matches: (e, t, n, l, i) => i.mentions.channel !== a.xS.DENY && !e.isPrivate(),
+            matches: (e, t, n, l, i) => i.mentions.channel !== c.xS.DENY && !e.isPrivate(),
             queryResults(e, t, n, l, i) {
                 let r,
                     s,
@@ -1459,19 +1460,19 @@ let tp = [
                         })(r),
                         ((t = r), em.aQ.has(t.id) ? `<id:${t.id}>` : `<#${t.id}>`),
                     ),
-                    { type: a.kc.CHANNEL }
+                    { type: c.kc.CHANNEL }
                 );
             },
         },
-        [a.DB.COMMANDS]: B,
-        [a.DB.COMMAND_OPTIONS]: K,
-        [a.DB.CHOICES]: F,
-        [a.DB.EMOJIS_AND_STICKERS]: e_,
-        [a.DB.STICKERS]: te,
-        [a.DB.GIFS]: eX,
-        [a.DB.LEGACY_COMMANDS]: e2,
-        [a.DB.MENTIONS]: e5,
-        [a.DB.REACTIONS]: {
+        [c.DB.COMMANDS]: B,
+        [c.DB.COMMAND_OPTIONS]: K,
+        [c.DB.CHOICES]: F,
+        [c.DB.EMOJIS_AND_STICKERS]: e_,
+        [c.DB.STICKERS]: te,
+        [c.DB.GIFS]: eX,
+        [c.DB.LEGACY_COMMANDS]: e2,
+        [c.DB.MENTIONS]: e5,
+        [c.DB.REACTIONS]: {
             sentinel: "+:",
             matches: (e, t, n, l, i) =>
                 l &&
@@ -1521,11 +1522,11 @@ let tp = [
                         options: i,
                     } = e,
                     r = n[l];
-                return (i.sendMessage(((t = r), `+:${t.name}:`)), { type: a.kc.REACTION });
+                return (i.sendMessage(((t = r), `+:${t.name}:`)), { type: c.kc.REACTION });
             },
         },
-        [a.DB.GAME]: el,
-        [a.DB.TIMESTAMPS]: {
+        [c.DB.GAME]: el,
+        [c.DB.TIMESTAMPS]: {
             autocompleteInputElementType: "timestampMentionInput",
             matches: (e, t, n, l, i) => n.length > 1,
             queryResults(e, t, n) {
@@ -1560,7 +1561,7 @@ let tp = [
                     o = t.map((e, t) => {
                         let { mention: n, description: i, editor: o, text: u } = e;
                         if (null != o || null != u)
-                            return (0, c.jsx)(
+                            return (0, d.jsx)(
                                 f.Ay.Generic,
                                 {
                                     text: u ?? D.intl.string(td.default["Z1+mZU"]),
@@ -1571,11 +1572,11 @@ let tp = [
                                 },
                                 null != u ? "timestamp-text" : "timestamp-editor",
                             );
-                        if (void 0 === n) return (0, c.jsx)(f.Ay.Divider, {}, `divider-${t}`);
+                        if (void 0 === n) return (0, d.jsx)(f.Ay.Divider, {}, `divider-${t}`);
                         let a = (0, tl.WA)(n);
                         return null == a
                             ? null
-                            : (0, c.jsx)(
+                            : (0, d.jsx)(
                                   f.Ay.Timestamp,
                                   { onClick: s, onHover: r, selected: l === t, index: t, timestamp: a, description: i },
                                   `timestamp-${t}`,
@@ -1583,16 +1584,16 @@ let tp = [
                     }),
                     u = D.t.I4nJDb,
                     a = D.intl.string(D.t.pUP8UM);
-                return (0, c.jsxs)(
-                    d.Fragment,
+                return (0, d.jsxs)(
+                    m.Fragment,
                     {
                         children: [
                             _({ titleWithQuery: u, titleWithoutQuery: a, query: i, getQuery: (e) => `${e}` }),
                             null != n &&
-                                (0, c.jsx)("div", {
+                                (0, d.jsx)("div", {
                                     className: tm.lm,
                                     role: "none",
-                                    children: (0, c.jsx)(tt.E, {
+                                    children: (0, d.jsx)(tt.E, {
                                         variant: "body-sm/normal",
                                         color: "text-muted",
                                         role: "status",
@@ -1612,13 +1613,13 @@ let tp = [
                         options: l,
                     } = e,
                     i = t[n]?.text;
-                if (null != i) return (l.replaceInlineInput("timestampMentionInput", i), { type: a.kc.TIMESTAMP });
+                if (null != i) return (l.replaceInlineInput("timestampMentionInput", i), { type: c.kc.TIMESTAMP });
                 let r = t[n]?.editor;
                 if (null != r) {
                     let e = l.getSlateEditor?.();
                     if (null == e) return null;
                     let t = tn.VW.getSelectedParentOfType(e, ["timestampMentionInput"]);
-                    return null == t ? null : ((0, tc.A)(e, t[1], r), { type: a.kc.TIMESTAMP });
+                    return null == t ? null : ((0, tc.A)(e, t[1], r), { type: c.kc.TIMESTAMP });
                 }
                 let { mention: s } = t[n] ?? {};
                 if (null == s) return null;
@@ -1626,80 +1627,81 @@ let tp = [
                     u = (0, tl.WA)(s)?.formatted;
                 return null == u
                     ? null
-                    : (l.replaceInlineInput("timestampMentionInput", u, o), { type: a.kc.TIMESTAMP });
+                    : (l.replaceInlineInput("timestampMentionInput", u, o), { type: c.kc.TIMESTAMP });
             },
         },
     };
 function th(e) {
     let {
-            activeCommandOption: t,
-            canMentionUsers: n = !0,
-            canMentionRoles: l = !0,
-            canMentionChannels: i = !0,
-            canMentionEveryone: u,
-            canMentionOtherGlobals: c = !0,
-            useNewSlashCommands: d,
-            canOnlyUseTextCommands: m,
-            canSendStickers: p,
-            canSendSoundmoji: y,
-            hideMentionDescription: h,
-            hidePersonalInformation: g,
-            type: A,
-            emojiIntention: I,
-            editorRef: M,
-            onSendMessage: E,
-            onSendSticker: N,
-            setValue: f,
+            activeCommand: t,
+            activeCommandOption: n,
+            canMentionUsers: l = !0,
+            canMentionRoles: i = !0,
+            canMentionChannels: a = !0,
+            canMentionEveryone: d,
+            canMentionOtherGlobals: m = !0,
+            useNewSlashCommands: p,
+            canOnlyUseTextCommands: y,
+            canSendStickers: h,
+            canSendSoundmoji: g,
+            hideMentionDescription: A,
+            hidePersonalInformation: I,
+            type: M,
+            emojiIntention: E,
+            editorRef: N,
+            onSendMessage: f,
+            onSendSticker: S,
+            setValue: C,
         } = e,
-        S = {
-            mentions: { channel: a.xS.DENY, global: a.VN.DENY, role: a.eP.DENY, user: a.Vf.DENY, otherGlobals: !1 },
-            commands: a.Ze.DISABLED,
-            allowStickers: !0 === p,
-            allowSoundmoji: !0 === y,
-            forNonStringCommandOption: null != t && t.type !== r.n4.STRING,
-            hideMentionDescription: !0 === h,
-            hidePersonalInformation: !0 === g,
-            chatInputType: A,
-            emojiIntention: I,
-            sendMessage: E,
-            sendSticker: N,
+        T = {
+            mentions: { channel: c.xS.DENY, global: c.VN.DENY, role: c.eP.DENY, user: c.Vf.DENY, otherGlobals: !1 },
+            commands: c.Ze.DISABLED,
+            allowStickers: !0 === h,
+            allowSoundmoji: !0 === g,
+            forCommandOption: null != n && t?.inputType !== s.y$.BUILT_IN_TEXT,
+            forNonStringCommandOption: null != n && n.type !== r.n4.STRING,
+            hideMentionDescription: !0 === A,
+            hidePersonalInformation: !0 === I,
+            chatInputType: M,
+            emojiIntention: E,
+            sendMessage: f,
+            sendSticker: S,
             insertText: function (e, t) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-                M.current?.insertAutocomplete(e, t ?? e, n);
+                N.current?.insertAutocomplete(e, t ?? e, n);
             },
             replaceText: (e, t) => {
-                f(e, t ?? (0, o.x7)(e));
+                C(e, t ?? (0, u.x7)(e));
             },
             insertAutocompleteInput: (e) => {
-                M.current?.insertInlineAutocompleteElement(e);
+                N.current?.insertInlineAutocompleteElement(e);
             },
             replaceInlineInput: (e, t, n) => {
-                M.current?.replaceInlineAutocompleteInput(e, t, n ?? t);
+                N.current?.replaceInlineAutocompleteInput(e, t, n ?? t);
             },
-            getSlateEditor: () => M.current?.getSlateEditor() ?? null,
-            getCommandOptionValues: () => M.current?.getCommandOptionValues(),
+            getSlateEditor: () => N.current?.getSlateEditor() ?? null,
+            getCommandOptionValues: () => N.current?.getCommandOptionValues(),
         };
-    if (null != t) {
-        let e = (0, s.XM)(t);
-        (e.canMentionChannels && (S.mentions.channel = a.xS.ALLOW_SELECTABLE),
+    if (null != n) {
+        let e = (0, o.XM)(n);
+        (e.canMentionChannels && (T.mentions.channel = c.xS.ALLOW_SELECTABLE),
             e.canMentionEveryone &&
-                (S.mentions.global = e.canMentionHere ? a.VN.ALLOW_EVERYONE_OR_HERE : a.VN.ALLOW_EVERYONE),
+                (T.mentions.global = e.canMentionHere ? c.VN.ALLOW_EVERYONE_OR_HERE : c.VN.ALLOW_EVERYONE),
             e.canMentionRoles &&
-                (S.mentions.role = e.canMentionNonMentionableRoles ? a.eP.ALLOW_ALL : a.eP.ALLOW_MENTIONABLE),
-            e.canMentionUsers && (S.mentions.user = e.canMentionAnyGuildUser ? a.Vf.ALLOW_GUILD : a.Vf.ALLOW_CHANNEL),
-            e.canMentionOtherGlobals && (S.mentions.otherGlobals = !0),
-            (S.hideMentionDescription = !0));
+                (T.mentions.role = e.canMentionNonMentionableRoles ? c.eP.ALLOW_ALL : c.eP.ALLOW_MENTIONABLE),
+            e.canMentionUsers && (T.mentions.user = e.canMentionAnyGuildUser ? c.Vf.ALLOW_GUILD : c.Vf.ALLOW_CHANNEL),
+            e.canMentionOtherGlobals && (T.mentions.otherGlobals = !0));
     } else
-        (i && (S.mentions.channel = a.xS.ALLOW_SELECTABLE),
-            l && (S.mentions.role = a.eP.ALLOW_MENTIONABLE),
-            n && (S.mentions.user = a.Vf.ALLOW_CHANNEL),
-            u && (S.mentions.global = a.VN.ALLOW_EVERYONE_OR_HERE),
-            c && (S.mentions.otherGlobals = !0));
+        (a && (T.mentions.channel = c.xS.ALLOW_SELECTABLE),
+            i && (T.mentions.role = c.eP.ALLOW_MENTIONABLE),
+            l && (T.mentions.user = c.Vf.ALLOW_CHANNEL),
+            d && (T.mentions.global = c.VN.ALLOW_EVERYONE_OR_HERE),
+            m && (T.mentions.otherGlobals = !0));
     return (
-        A.commands?.enabled &&
-            (d ? (S.commands = m ? a.Ze.NEW_TEXT_ONLY : a.Ze.NEW) : (S.commands = a.Ze.OLD_BUILT_INS)),
-        null != t && null != t.channelTypes && (S.allowedChannelTypes = t.channelTypes),
-        S
+        M.commands?.enabled &&
+            (p ? (T.commands = y ? c.Ze.NEW_TEXT_ONLY : c.Ze.NEW) : (T.commands = c.Ze.OLD_BUILT_INS)),
+        null != n && null != n.channelTypes && (T.allowedChannelTypes = n.channelTypes),
+        T
     );
 }
 function tg(e) {
@@ -1719,7 +1721,7 @@ function tA(e) {
             currentWord: r,
             currentWordIsAtStart: s,
             textValue: o,
-            optionText: c,
+            optionText: u,
             parentAutocompleteInputType: d,
             parentAutocompleteInputValue: m,
         } = e,
@@ -1735,30 +1737,30 @@ function tA(e) {
             continue;
         }
         if (null == y.autocompleteInputElementType) {
-            if (e === a.DB.GIFS || e === a.DB.CHOICES) {
-                if (l.commands === a.Ze.OLD_BUILT_INS) {
+            if (e === c.DB.GIFS || e === c.DB.CHOICES) {
+                if (l.commands === c.Ze.OLD_BUILT_INS) {
                     if (tg({ type: e, channel: t, guild: n, query: o, isAtStart: !1, options: l })) {
                         p = { type: e, typeInfo: y, query: o };
                         break;
                     }
-                } else if (tg({ type: e, channel: t, guild: n, query: c, isAtStart: !1, options: l }))
-                    return { type: e, typeInfo: y, query: c };
-            } else if (e === a.DB.STICKERS) {
-                if (tg({ type: e, channel: t, guild: n, query: c, isAtStart: !1, options: l }))
-                    return { type: e, typeInfo: y, query: c };
-            } else if (e === a.DB.COMMANDS && l.commands !== a.Ze.OLD_BUILT_INS) {
+                } else if (tg({ type: e, channel: t, guild: n, query: u, isAtStart: !1, options: l }))
+                    return { type: e, typeInfo: y, query: u };
+            } else if (e === c.DB.STICKERS) {
+                if (tg({ type: e, channel: t, guild: n, query: u, isAtStart: !1, options: l }))
+                    return { type: e, typeInfo: y, query: u };
+            } else if (e === c.DB.COMMANDS && l.commands !== c.Ze.OLD_BUILT_INS) {
                 if (tg({ type: e, channel: t, guild: n, query: o, isAtStart: !0, options: l })) {
                     p = { type: e, typeInfo: y, query: o.substring(y.sentinel?.length ?? 0) };
                     break;
                 }
-            } else if (e === a.DB.LEGACY_COMMANDS) {
+            } else if (e === c.DB.LEGACY_COMMANDS) {
                 if (tg({ type: e, channel: t, guild: n, query: o, isAtStart: s, options: l })) {
                     p = { type: e, typeInfo: y, query: o };
                     break;
                 }
-            } else if (e === a.DB.EMOJIS_AND_STICKERS) {
+            } else if (e === c.DB.EMOJIS_AND_STICKERS) {
                 if (
-                    (null != r && r.length > 0 && (0, u.K)(e3.Vl.AutocompleteTyped),
+                    (null != r && r.length > 0 && (0, a.K)(e3.Vl.AutocompleteTyped),
                     null != r && tg({ type: e, channel: t, guild: n, query: r, isAtStart: s, options: l }))
                 ) {
                     p = { type: e, typeInfo: y, query: r.substring(y.sentinel?.length ?? 0) };
@@ -1775,19 +1777,19 @@ function tA(e) {
 function tI(e, t) {
     let n;
     if (null == t || null == e) return null;
-    if (null != e.choices || e.autocomplete) n = a.DB.CHOICES;
+    if (null != e.choices || e.autocomplete) n = c.DB.CHOICES;
     else
         switch (e.type) {
             case r.n4.BOOLEAN:
-                n = a.DB.CHOICES;
+                n = c.DB.CHOICES;
                 break;
             case r.n4.CHANNEL:
-                n = a.DB.CHANNELS;
+                n = c.DB.CHANNELS;
                 break;
             case r.n4.ROLE:
             case r.n4.USER:
             case r.n4.MENTIONABLE:
-                n = a.DB.MENTIONS;
+                n = c.DB.MENTIONS;
                 break;
             default:
                 return null;

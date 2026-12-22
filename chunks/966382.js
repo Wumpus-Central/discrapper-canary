@@ -6,8 +6,18 @@ n.d(
     {},
     {
         A: {
-            MENTION_EVERYONE: () => ({ test: "everyone", text: "@everyone", description: a.intl.string(a.t.lHC4zy) }),
-            MENTION_HERE: () => ({ test: "here", text: "@here", description: a.intl.string(a.t.OE6mOz) }),
+            MENTION_EVERYONE: () => ({
+                test: "everyone",
+                text: "@everyone",
+                notifiesChannel: !0,
+                description: a.intl.string(a.t.lHC4zy),
+            }),
+            MENTION_HERE: () => ({
+                test: "here",
+                text: "@here",
+                notifiesChannel: !0,
+                description: a.intl.string(a.t.OE6mOz),
+            }),
             MENTION_GAME: () =>
                 i.BQ.getSetting()
                     ? {
