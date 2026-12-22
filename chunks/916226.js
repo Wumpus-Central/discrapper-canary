@@ -256,7 +256,7 @@ function Z(e) {
         [v, _] = r.useState(!1),
         j = (0, d.Vl)(a, N);
     return (0, s.jsx)("div", {
-        className: p ?? void 0,
+        className: i()(V.kL, p),
         children: (0, s.jsx)(o.D, {
             label: u,
             errorMessage: h,
