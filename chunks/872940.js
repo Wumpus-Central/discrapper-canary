@@ -1,9 +1,10 @@
 n.r(t);
 let { createLoader: h } = n(759737),
-    i = h(
+    d = h(
         {
             bg: () => n.e(144026).then(n.t.bind(n, 87265, 19)),
             cs: () => n.e(733241).then(n.t.bind(n, 392736, 19)),
+            da: () => n.e(989930).then(n.t.bind(n, 767409, 19)),
             de: () => n.e(415134).then(n.t.bind(n, 623981, 19)),
             el: () => n.e(10252).then(n.t.bind(n, 417415, 19)),
             "en-GB": () => n.e(640292).then(n.t.bind(n, 650831, 19)),
@@ -35,6 +36,6 @@ let { createLoader: h } = n(759737),
         },
         "en-US",
     ),
-    { makeMessagesProxy: d } = n(759737),
-    b = d(i);
-n.d(t, {}, { default: b, messagesLoader: i });
+    { makeMessagesProxy: i } = n(759737),
+    b = i(d);
+n.d(t, {}, { default: b, messagesLoader: d });
