@@ -18,8 +18,8 @@ var r = n(855986),
     l = n(391973),
     o = n(684013),
     d = n(77729),
-    c = n(719129),
-    u = n(996308),
+    u = n(719129),
+    c = n(996308),
     _ = n(626584),
     E = n(343446),
     f = n(787763);
@@ -87,7 +87,7 @@ let B = !1,
                 (cancelIdleCallback(this.requestIdleCallback), (this.requestIdleCallback = null)),
             F())
                 ? (this.actionsToFlush.size > 0 &&
-                      (u.tN({
+                      (c.tN({
                           type: w.kGV.DISPATCH,
                           pid: null,
                           token: null,
@@ -350,11 +350,11 @@ async function ei(e) {
             if (k.size > 0) {
                 Z = "reconcile.getOverlayURL";
                 let t = await el();
-                ((Z = "reconcile.createHostProcess"), e.createHostProcess(t, ec, ed));
+                ((Z = "reconcile.createHostProcess"), e.createHostProcess(t, eu, ed));
             } else ((Z = "reconcile.destroyHostProcess"), e.destroyHostProcess(), es((0, M.getPID)()));
         else if (B) {
             let t = await el();
-            e.createHostProcess(t, ec, ed);
+            e.createHostProcess(t, eu, ed);
         } else (e.destroyHostProcess(), es((0, M.getPID)()));
     } catch (t) {
         (X.error("reconcileHostProcess", t), (0, p.pj)(t, g.Ue.Hook), es((0, M.getPID)()));
@@ -448,7 +448,7 @@ async function er(e) {
                                 ((Z = "attach.transitionOverlayPIDStatus"),
                                     en(e, "ATTACHING"),
                                     (Z = "attach.attachToProcess"));
-                                let r = await c.GH(e);
+                                let r = await u.GH(e);
                                 null == r
                                     ? ((Z = "attach.transitionOverlayPIDStatus (CONNECTING)"),
                                       en(e, "CONNECTING", "ATTACHING"),
@@ -481,7 +481,7 @@ async function er(e) {
                                             );
                                         (e !== M.DEV_PID &&
                                             ((Z = "detach.cancelAttachToProcess"),
-                                            await c.c1(e),
+                                            await u.c1(e),
                                             await (0, a.yy)(16),
                                             (Z = "detach.disconnectProcess"),
                                             await t.disconnectProcess(e)),
@@ -537,7 +537,7 @@ let eo = et("setOverlayEnabled", async (e) => {
 function ed(e) {
     o.A.setFocusedPID(0 === e ? null : e, null);
 }
-function ec(e, t, n) {
+function eu(e, t, n) {
     let i = f.Ay.getGameForPID(e),
         r = null != i ? b.A.findGame(i) : null;
     (J(e, {
@@ -552,11 +552,11 @@ function ec(e, t, n) {
             : (o.A.updateOverlayState(e, g.AR.OVERLAY_CRASHED, "onConnectComplete"),
               en(e, "CONNECT_FAILED", "CONNECTING")));
 }
-function eu() {
+function ec() {
     let e = L.default.getToken(),
         t = L.default.getId();
     null != e &&
-        u.tN({
+        c.tN({
             type: w.kGV.DISPATCH,
             pid: null,
             token: null,
@@ -595,8 +595,8 @@ function eE(e) {
                 ]).then((t) => {
                     let [n, i] = t,
                         { pid: r, token: a } = e;
-                    (u.tN({ type: w.kGV.STORAGE_SYNC, pid: r, token: a, states: i }),
-                        u.tN({ type: w.kGV.DISPATCH, pid: r, token: a, payloads: [n] }),
+                    (c.tN({ type: w.kGV.STORAGE_SYNC, pid: r, token: a, states: i }),
+                        c.tN({ type: w.kGV.DISPATCH, pid: r, token: a, payloads: [n] }),
                         en(r, "READY"),
                         (0, M.is)(r),
                         o.A.overlayReady(r));
@@ -649,8 +649,8 @@ class ep extends r.Ay.Store {
             __OVERLAY__ ||
             (this.waitFor(L.default, E.A, b.A, D.A, S.default, O.A, R.A, C.A, f.Ay),
             this.syncWith([E.A], eI),
-            u.Le(eE, e_),
-            L.default.addChangeListener(eu),
+            c.Le(eE, e_),
+            L.default.addChangeListener(ec),
             s.h.addInterceptor(K.queueDispatch));
     }
     isFocusedPidInputLocked() {
@@ -764,7 +764,7 @@ let em = new ep(
                       let { port: t } = e;
                       W = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(8))));
                       let n = new URLSearchParams();
-                      (n.append("build_id", "eb94c990dfacc2ac6fcc7c8830753184e69c4752"),
+                      (n.append("build_id", "f34cad14fdc2e73e5614888d8521e45eef06be5c"),
                           n.append("rpc", String(t)),
                           n.append("rpc_auth_token", W),
                           (i = `${location.protocol}//${location.host}/overlay?${n.toString()}`));

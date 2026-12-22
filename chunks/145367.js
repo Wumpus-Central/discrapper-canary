@@ -6,13 +6,13 @@ var i = n(77729),
     l = n(779559),
     o = n(486925),
     d = n(419490);
-let c = (0, n(945810).mj)({
+let u = (0, n(945810).mj)({
     kind: "user",
     name: "2026-11-clips-live-ranking",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var u = n(395378),
+var c = n(395378),
     _ = n(415132),
     E = n(45926);
 function f(e) {
@@ -28,17 +28,17 @@ class A {
     }
     eligibility(e) {
         return Object.fromEntries(
-            (0, u.sb)([], this.config, 3, this.gameAxisScoreThreshold).map((t) => [t.axis, f(e) && t.eligible(e)]),
+            (0, c.sb)([], this.config, 3, this.gameAxisScoreThreshold).map((t) => [t.axis, f(e) && t.eligible(e)]),
         );
     }
     update(e) {
         let t = [...this.ranking.allClipsRanked.filter((t) => t.clip.id !== e.clip.id), e]
                 .filter(f)
                 .sort((e, t) => t.score - e.score),
-            n = (0, u.sb)(t, this.config, 3, this.gameAxisScoreThreshold).map((e) => {
+            n = (0, c.sb)(t, this.config, 3, this.gameAxisScoreThreshold).map((e) => {
                 let t = [];
                 for (let n of e.ranked)
-                    if (e.eligible(n) && !t.some((e) => (0, u.Tk)(n.clip, e.clip)) && (t.push(n), 3 === t.length))
+                    if (e.eligible(n) && !t.some((e) => (0, c.Tk)(n.clip, e.clip)) && (t.push(n), 3 === t.length))
                         break;
                 return { ...e, ranked: t };
             }),
@@ -49,14 +49,14 @@ class A {
                 }),
             ),
             r = t.filter((e) => i.has(e.clip.id)).map((e) => ({ ...e, selectedVia: void 0 })),
-            a = (0, u._3)(r, this.config, 3, this.gameAxisScoreThreshold),
+            a = (0, c._3)(r, this.config, 3, this.gameAxisScoreThreshold),
             s = [];
         for (let i of n) {
             let n = new Set(this.axes.find((e) => e.axis === i.axis)?.ranked.map((e) => e.clip.id)),
                 r = new Set(i.ranked.map((e) => e.clip.id)),
                 a = (e, n) => {
                     let r = t.find((t) => t.clip.id === e) ?? this.ranking.allClipsRanked.find((t) => t.clip.id === e),
-                        a = i.ranked.filter((e) => (0, u.Tk)(r.clip, e.clip)).map((e) => e.clip.id);
+                        a = i.ranked.filter((e) => (0, c.Tk)(r.clip, e.clip)).map((e) => e.clip.id);
                     return {
                         clipId: e,
                         axis: i.axis,
@@ -68,7 +68,7 @@ class A {
             for (let e of n) r.has(e) || s.push(a(e, "evict"));
             for (let e of r) n.has(e) || s.push({ clipId: e, axis: i.axis, action: "admit" });
             if (!r.has(e.clip.id)) {
-                let t = i.ranked.filter((t) => (0, u.Tk)(e.clip, t.clip)).map((e) => e.clip.id);
+                let t = i.ranked.filter((t) => (0, c.Tk)(e.clip, t.clip)).map((e) => e.clip.id);
                 s.push({
                     clipId: e.clip.id,
                     axis: i.axis,
@@ -91,7 +91,7 @@ class A {
     }
     rank() {
         let e = this.ranking.allClipsRanked.map((e) => ({ ...e, selectedVia: void 0 })),
-            t = (0, u._3)(e, this.config, 3, this.gameAxisScoreThreshold);
+            t = (0, c._3)(e, this.config, 3, this.gameAxisScoreThreshold);
         return { allClipsRanked: e, selected: t };
     }
     get lastGoodRanking() {
@@ -112,12 +112,12 @@ class h {
             (this.options = i),
             (this.reportingConfig = {
                 config: { ...(0, E.A)(), ...i.config },
-                gameAxisScoreThreshold: (0, u.Q4)(n, [])?.gameAxisScoreThreshold,
+                gameAxisScoreThreshold: (0, c.Q4)(n, [])?.gameAxisScoreThreshold,
             }),
             (this.keepList = new A(this.reportingConfig.config, this.reportingConfig.gameAxisScoreThreshold)));
     }
     score(e) {
-        return (0, u.Ly)([e], this.signals, this.localUserId, this.gameId, {
+        return (0, c.Ly)([e], this.signals, this.localUserId, this.gameId, {
             ...this.options,
             config: this.reportingConfig.config,
             requestedCount: 0,
@@ -156,7 +156,7 @@ class m {
             clip: { ...e, thumbnail: "" },
             requestedWindow: null == t ? null : { ...t },
             returnedWindow: {
-                ...(0, u.tA)(e),
+                ...(0, c.tA)(e),
                 rawStartMs: e.decision.timestamp - e.length,
                 rawEndMs: e.decision.timestamp,
                 length: e.length,
@@ -269,7 +269,7 @@ class m {
                               ],
                     )
                     .sort((e, t) => t.score - e.score),
-                n = (0, u.sb)(t, i, 3, r);
+                n = (0, c.sb)(t, i, 3, r);
             for (let t of this.candidates.values()) {
                 let i = Object.fromEntries(
                     n.map((n) => {
@@ -392,7 +392,7 @@ class R {
         return this.candidateClipsById.get(e);
     }
     useLiveRanking() {
-        return ((this.liveEnabled ??= c.getConfig({ location: "ClipsSession#liveRanking" }).enabled), this.liveEnabled);
+        return ((this.liveEnabled ??= u.getConfig({ location: "ClipsSession#liveRanking" }).enabled), this.liveEnabled);
     }
     get activeTestReport() {
         return d.Ay.isAutoStashEnabled() ? this.testReport : void 0;
@@ -455,12 +455,12 @@ class R {
             (this.recordLiveStorage("before-score", t.id),
                 (this.liveRanking ??= new h(n, s.default.getId(), this.gameId ?? void 0)));
             let o = this.liveRanking.score(t),
-                c = this.liveRanking.keepList.eligibility(o);
-            (null != l && this.activeTestReport?.scored(o, l, c),
+                u = this.liveRanking.keepList.eligibility(o);
+            (null != l && this.activeTestReport?.scored(o, l, u),
                 f(o) || this.recordLiveError(Error("Non-finite live clip scores"), t.id),
                 (a = "buffer"));
-            let u = this.liveRanking.keepList.update(o);
-            (this.activeTestReport?.updated(u, t.id), this.recordLiveStorage("buffer-update", t.id));
+            let c = this.liveRanking.keepList.update(o);
+            (this.activeTestReport?.updated(c, t.id), this.recordLiveStorage("buffer-update", t.id));
         } catch (e) {
             this.recordLiveError(e, t.id, a);
         }
@@ -514,10 +514,10 @@ class R {
                 this.testReport ??= new m();
                 let { config: a, gameAxisScoreThreshold: l } = this.liveRanking?.reportingConfig ?? {
                     config: (0, E.A)(),
-                    gameAxisScoreThreshold: (0, u.Q4)(this.gameId ?? void 0, [])?.gameAxisScoreThreshold,
+                    gameAxisScoreThreshold: (0, c.Q4)(this.gameId ?? void 0, [])?.gameAxisScoreThreshold,
                 };
                 try {
-                    for (let t of (r = (0, u.Ly)(
+                    for (let t of (r = (0, c.Ly)(
                         [
                             ...new Map(
                                 [
@@ -533,7 +533,7 @@ class R {
                         s.default.getId(),
                         this.gameId ?? void 0,
                     )).allClipsRanked) {
-                        let e = Object.fromEntries((0, u.sb)([t], a, 3, l).map((e) => [e.axis, f(t) && e.eligible(t)]));
+                        let e = Object.fromEntries((0, c.sb)([t], a, 3, l).map((e) => [e.axis, f(t) && e.eligible(t)]));
                         this.testReport.offline(t, e);
                     }
                 } catch (e) {
@@ -547,7 +547,7 @@ class R {
                         let { clip: t } = e;
                         return t.id;
                     }),
-                    c =
+                    u =
                         null != d &&
                         (o.length !== d.length ||
                             o.some((e) => !d.includes(e)) ||
@@ -561,7 +561,7 @@ class R {
                                         Math.abs(t.gameEventsScore - n.gameEventsScore) > 1e-9)
                                 );
                             }));
-                (c && C.GU.warn("decider: live ranking mismatch", this.liveLogSummary("comparison", o.length)),
+                (u && C.GU.warn("decider: live ranking mismatch", this.liveLogSummary("comparison", o.length)),
                     this.testReport.selections(n.selected, r?.selected, n.allClipsRanked, a, l),
                     (t = {
                         liveSelectedIds: o,
@@ -569,7 +569,7 @@ class R {
                         picksMatch: null == d ? null : o.length === d.length && o.every((e) => d.includes(e)),
                         rankingConfig: a,
                         gameAxisScoreThreshold: l ?? null,
-                        warning: c ? "[Clips] decider: live ranking mismatch" : void 0,
+                        warning: u ? "[Clips] decider: live ranking mismatch" : void 0,
                     }));
             }
         } else {
@@ -579,7 +579,7 @@ class R {
                 } catch (e) {
                     C.GU.error("decider: auto-stash failed", this.liveLogError(e, "stash"));
                 }
-            n = (0, u.Ly)(i, e, s.default.getId(), this.gameId ?? void 0);
+            n = (0, c.Ly)(i, e, s.default.getId(), this.gameId ?? void 0);
         }
         C.GU.info("ranked clips:", r ? this.liveLogSummary("selection", n.selected.length) : n);
         let o = null;
@@ -588,14 +588,14 @@ class R {
         } catch (e) {
             C.GU.error("decider: auto-montage creation failed", e);
         }
-        let c = n.selected;
-        if (null != o && c.length > 2) {
+        let u = n.selected;
+        if (null != o && u.length > 2) {
             let e = o,
                 t = new Map(
-                    c.map((t) => [
+                    u.map((t) => [
                         t,
                         (function (e, t) {
-                            let { startMs: n, endMs: i } = (0, u.tA)(e.clip),
+                            let { startMs: n, endMs: i } = (0, c.tA)(e.clip),
                                 r = 0;
                             for (let a of t.resolved) {
                                 if (a.clip.id !== e.clip.id) continue;
@@ -607,10 +607,10 @@ class R {
                         })(t, e),
                     ]),
                 ),
-                n = c.reduce((e, n) => ((t.get(n) ?? 0) > (t.get(e) ?? 0) ? n : e)),
+                n = u.reduce((e, n) => ((t.get(n) ?? 0) > (t.get(e) ?? 0) ? n : e)),
                 i = t.get(n) ?? 0,
-                r = i > 0 ? n : c.reduce((e, t) => (t.score < e.score ? t : e));
-            ((c = c.filter((e) => e !== r)),
+                r = i > 0 ? n : u.reduce((e, t) => (t.score < e.score ? t : e));
+            ((u = u.filter((e) => e !== r)),
                 C.GU.info(
                     i > 0
                         ? `decider: auto-montage replaces the selected clip it already covers most (id=${r.clip.id}, score=${r.score}, overlapMs=${i})`
@@ -618,13 +618,13 @@ class R {
                 ));
         }
         let A = new Set(
-            c.map((e) => {
+            u.map((e) => {
                 let { clip: t } = e;
                 return t.id;
             }),
         );
         await Promise.all(
-            c.map(async (e) => {
+            u.map(async (e) => {
                 let { clip: t, score: n, audioEvents: i } = e;
                 try {
                     let e = await (0, _.K7)(t, n, this, i);
@@ -658,7 +658,7 @@ class R {
                 s = {
                     schemaVersion: this.testReport.schemaVersion,
                     selectionScope: "ranker picks before montage replacement",
-                    promotionSelectedIds: c.map((e) => {
+                    promotionSelectedIds: u.map((e) => {
                         let { clip: t } = e;
                         return t.id;
                     }),
@@ -691,7 +691,7 @@ class R {
                         configLookupFailed: !1,
                         gameId: this.gameId,
                         applicationIds: [...new Set(i.map((e) => e.applicationId).filter((e) => null != e))],
-                        supportedGame: (0, u.GC)(this.gameId ?? void 0),
+                        supportedGame: (0, c.GC)(this.gameId ?? void 0),
                         sessionId: this.id,
                         sessionStartedAtMs: this.startedAt,
                         sessionEndedAtMs: this.sessionEndedAtMs,
@@ -701,7 +701,7 @@ class R {
                         comparisonComplete: this.candidateClipsSavedCount === this.testReport.candidates.size,
                         reportedCandidateCount: this.testReport.candidates.size,
                         reportStartedAtMs: this.testReport.startedAtMs,
-                        appBuild: "eb94c990dfacc2ac6fcc7c8830753184e69c4752",
+                        appBuild: "f34cad14fdc2e73e5614888d8521e45eef06be5c",
                         releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL ?? null,
                     },
                 },
@@ -712,15 +712,15 @@ class R {
                 await this.stashDeciderData(o, e, s);
             } catch (t) {
                 ((a = !0),
-                    this.recordLiveError(t, void 0, "stash", c.length),
-                    C.GU.error("decider: auto-stash failed", this.liveLogError(t, "stash", c.length)));
+                    this.recordLiveError(t, void 0, "stash", u.length),
+                    C.GU.error("decider: auto-stash failed", this.liveLogError(t, "stash", u.length)));
                 try {
                     await this.stashDeciderData([], e, { ...s, unstashedClipCandidates: o });
                 } catch (e) {
-                    (this.recordLiveError(e, void 0, "stash", c.length),
+                    (this.recordLiveError(e, void 0, "stash", u.length),
                         C.GU.error(
                             "decider: could not persist stash error report",
-                            this.liveLogError(e, "stash", c.length),
+                            this.liveLogError(e, "stash", u.length),
                         ));
                 }
             }

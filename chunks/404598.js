@@ -1,4 +1,4 @@
-let i, r, a, s, l, o, d, c, u;
+let i, r, a, s, l, o, d, u, c;
 (n.r(t),
     n.d(t, {
         AnalyticsActionHandlers: () => X,
@@ -49,7 +49,7 @@ function O(e, t, n) {
         l = [],
         o = [],
         d = a;
-    function c() {
+    function u() {
         s.push({ events: l, body: `${r}${o.join(",")}]}`, bytes: d });
     }
     for (let t of e) {
@@ -60,9 +60,9 @@ function O(e, t, n) {
             continue;
         }
         let r = +(0 !== l.length);
-        (d + r + i > 1572864 && (c(), (l = []), (o = []), (d = a)), (d += +(0 !== l.length) + i), l.push(t), o.push(e));
+        (d + r + i > 1572864 && (u(), (l = []), (o = []), (d = a)), (d += +(0 !== l.length) + i), l.push(t), o.push(e));
     }
-    return (l.length > 0 && c(), s);
+    return (l.length > 0 && u(), s);
 }
 function R(e) {
     if (!/[^\x20-\x7e]/.test(e)) return e.length;
@@ -130,8 +130,8 @@ let ee = (e) => {
         TRACKING_URL: l,
         drainTimeoutOverride: o,
         waitFor: d,
-        scheduleWhenIdle: c = $,
-        getLaunchSignature: u = () => null,
+        scheduleWhenIdle: u = $,
+        getLaunchSignature: c = () => null,
         submitEvents: _,
         sendUnloadRequest: E,
     } = e;
@@ -140,7 +140,7 @@ let ee = (e) => {
     }
     function A(e) {
         let { shouldFlushOnNextTick: t = !1 } = e;
-        null == Q && f() && (Q = t ? setTimeout(h, 0) : c(h, { timeout: v }));
+        null == Q && f() && (Q = t ? setTimeout(h, 0) : u(h, { timeout: v }));
     }
     function h() {
         if (((Q = null), !f())) return Promise.resolve();
@@ -233,7 +233,7 @@ let ee = (e) => {
                 event_queue_batch_avg_size: k > 0 ? V / k : 0,
                 science_request_id: Y,
                 science_response: W,
-                launch_signature: u(),
+                launch_signature: c(),
             },
         };
         return (
@@ -332,12 +332,12 @@ let ee = (e) => {
                             },
                             resolve: o,
                         },
-                        c = (function (e) {
+                        u = (function (e) {
                             if (null != r) return r;
                             let t = e.fingerprint ?? a();
                             return null != t ? (0, g.d)(t) : null;
                         })(d);
-                    if ((null != c && (d.properties.client_uuid = z.generate(c)), q.push(d), q.length > 1e4)) {
+                    if ((null != u && (d.properties.client_uuid = z.generate(u)), q.push(d), q.length > 1e4)) {
                         let e = q.length - 1e4;
                         ((M = K(M, e)), (q = q.slice(-1e4)));
                     }
@@ -375,8 +375,8 @@ var ea = n(70298),
     el = n(175259),
     eo = n(506774),
     ed = n(362474),
-    ec = n(71931);
-let eu = "deviceProperties",
+    eu = n(71931);
+let ec = "deviceProperties",
     e_ = "devicePropertiesVersion",
     eE = "referralProperties";
 function ef() {}
@@ -419,7 +419,7 @@ if (null != eA) {
             app_arch: s,
             system_locale: o,
             has_client_mods: (0, ea.b)(),
-            client_launch_id: ec.C,
+            client_launch_id: eu.C,
         }),
         er().name?.toLocaleLowerCase() === "electron" &&
             ((a.browser_user_agent = er().ua || ""), (a.browser_version = er().version || "")),
@@ -543,7 +543,7 @@ function eS() {
 if (null == a)
     try {
         a = (function () {
-            let e = eo.w.get(eu);
+            let e = eo.w.get(ec);
             if (null == e || 1 !== eo.w.get(e_)) {
                 let t;
                 (((t = {}).os = eh()),
@@ -553,7 +553,7 @@ if (null == a)
                     (t.system_locale = (0, el.c)()),
                     (t.has_client_mods = (0, ea.b)()),
                     (e = t),
-                    eo.w.set(eu, e),
+                    eo.w.set(ec, e),
                     eo.w.set(e_, 1));
             }
             let t = eo.w.get(eE);
@@ -606,8 +606,8 @@ eN(
     (o = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == l.release_channel || "" === l.release_channel) &&
         (l.release_channel = o.split("-")[0]),
-    isNaN((d = parseInt("700228", 10))) || (l.client_build_number = d),
-    null == (c = eA?.app.getBuildNumber()) || isNaN(c) || (l.native_build_number = c),
+    isNaN((d = parseInt("700238", 10))) || (l.client_build_number = d),
+    null == (u = eA?.app.getBuildNumber()) || isNaN(u) || (l.native_build_number = u),
     (l.client_event_source = (function () {
         try {
             if (__OVERLAY__) return "OVERLAY";
@@ -615,8 +615,8 @@ eN(
         return null;
     })()),
     (l.has_client_mods = (0, ea.b)()),
-    (l.client_launch_id = ec.C),
-    null != (u = ef()?.installSource) && (l.install_source = u),
+    (l.client_launch_id = eu.C),
+    null != (c = ef()?.installSource) && (l.install_source = c),
     l),
 );
 let eR = {},
