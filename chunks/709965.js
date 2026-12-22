@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700272, Version Hash: 987b2bf187927d3975c3d451ee76ce52df654275`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700279, Version Hash: 86a47c234d8c83fd2713dcc326991185f63c2a48`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700272";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700279";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -19152,7 +19152,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700272" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700279" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -30577,6 +30577,7 @@ let Oe = (0, rn.Fe)({
                 n.e(553203),
                 n.e(530995),
                 n.e(343233),
+                n.e(622962),
                 n.e(408268),
                 n.e(466913),
                 n.e(501888),
@@ -30592,13 +30593,12 @@ let Oe = (0, rn.Fe)({
                 n.e(291553),
                 n.e(677602),
                 n.e(29360),
-                n.e(622962),
                 n.e(586546),
                 n.e(394209),
                 n.e(62433),
                 n.e(78888),
-            ]).then(n.bind(n, 370292)),
-        webpackId: 370292,
+            ]).then(n.bind(n, 699659)),
+        webpackId: 699659,
         name: "ChannelSettings",
     }),
     On = (0, rn.Fe)({
@@ -33347,6 +33347,7 @@ let yo = (0, rn.Fe)({
                 n.e(607843),
                 n.e(588251),
                 n.e(528966),
+                n.e(622962),
                 n.e(360536),
                 n.e(704374),
                 n.e(964602),
@@ -33383,7 +33384,6 @@ let yo = (0, rn.Fe)({
                 n.e(530314),
                 n.e(838203),
                 n.e(677602),
-                n.e(622962),
                 n.e(453346),
                 n.e(586546),
                 n.e(792461),
@@ -34914,6 +34914,7 @@ let yo = (0, rn.Fe)({
                 n.e(607843),
                 n.e(588251),
                 n.e(528966),
+                n.e(622962),
                 n.e(360536),
                 n.e(704374),
                 n.e(964602),
@@ -34950,7 +34951,6 @@ let yo = (0, rn.Fe)({
                 n.e(530314),
                 n.e(838203),
                 n.e(677602),
-                n.e(622962),
                 n.e(453346),
                 n.e(586546),
                 n.e(792461),

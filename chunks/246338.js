@@ -50,12 +50,6 @@ n.d(
         N: function (e, t) {
             return f(e, t);
         },
-        Ot: function (e, t) {
-            return (
-                null != e &&
-                (e.guild_id === t || e.preview_guild_id === t || (null == e.guild_id && null == e.preview_guild_id))
-            );
-        },
         Ux: function (e, t) {
             return null == e || "guild" !== e.install_scope
                 ? null

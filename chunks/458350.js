@@ -1,42 +1,43 @@
 n.d(e, { A: () => m });
-var i,
-    l = n(477900),
+var l,
+    i = n(477900),
     r = n(582128),
-    a = n(890497),
-    s = n(486020),
-    u =
-        (((i = {})[(i.REQUIRES_BOT = 1)] = "REQUIRES_BOT"),
-        (i[(i.SURFACE_NOT_SUPPORTED = 2)] = "SURFACE_NOT_SUPPORTED"),
-        i),
-    o = n(146587);
+    a = n(991690),
+    s = n(890497),
+    u = n(486020),
+    o =
+        (((l = {})[(l.REQUIRES_BOT = 1)] = "REQUIRES_BOT"),
+        (l[(l.SURFACE_NOT_SUPPORTED = 2)] = "SURFACE_NOT_SUPPORTED"),
+        l),
+    d = n(146587),
+    p = n(970953);
 n(321073);
-var d = n(991690),
-    p = n(627363),
-    c = n(855986),
+var c = n(627363),
+    E = n(855986),
     A = n(927813),
-    E = n(403362),
-    g = n(587895),
-    h = n(652215);
-let T = (0, c.UT)(g.A, {
-    getQueryId: h.fic.GUILD_EMBEDDED_APPLICATIONS,
+    g = n(403362),
+    f = n(587895),
+    U = n(652215);
+let _ = (0, E.UT)(f.A, {
+    getQueryId: U.fic.GUILD_EMBEDDED_APPLICATIONS,
     failureStaleAfter: A.A.Seconds.MINUTE,
     get: (t, e) => {
-        let n = g.A.getGuildEmbeddedApplications(e ?? void 0, t);
+        let n = f.A.getGuildEmbeddedApplications(e ?? void 0, t);
         return null == n
             ? null
             : n
                   .map((t) => {
                       let { applicationId: e, status: n } = t,
-                          i = g.A.getApplication(e);
-                      return null != i ? { application: i, status: n } : null;
+                          l = f.A.getApplication(e);
+                      return null != l ? { application: l, status: n } : null;
                   })
-                  .filter(E.Vq);
+                  .filter(g.Vq);
     },
     load: async (t, e, n) => {
-        null != e && (await p.Ay.getEmbeddedApplicationsForGuild(e, t, n));
+        null != e && (await c.Ay.getEmbeddedApplicationsForGuild(e, t, n));
     },
 });
-function f(t, e) {
+function h(t, e) {
     return t.status.supported !== e.status.supported
         ? t.status.supported
             ? -1
@@ -44,76 +45,88 @@ function f(t, e) {
         : t.application.name.localeCompare(e.application.name);
 }
 function m(t) {
-    let { guildId: e, channelId: n, selectedApplicationId: i, onChange: c, disabled: A, helperText: E } = t,
+    let {
+            surface: e = a.U.APP_CHANNEL,
+            label: n = d.intl.string(d.t.oYTLIL),
+            description: l,
+            guildId: E,
+            channelId: A,
+            selectedApplicationId: g,
+            onChange: f,
+            disabled: U,
+            helperText: m,
+        } = t,
+        R = e === a.U.VOICE_CHANNEL,
         {
-            options: g,
-            isLoading: h,
-            hasNoApplications: m,
-        } = (function (t, e, n) {
-            let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
-                { data: l, isLoading: a } = (function (t, e, n) {
-                    let i = T(t, e, n),
-                        { data: l, error: a, isLoading: s, refetch: u } = i,
+            options: T,
+            isLoading: I,
+            hasNoApplications: N,
+        } = (function (t, e, n, l) {
+            let i = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
+                { data: a, isLoading: s } = (function (t, e, n) {
+                    let l = _(t, e, n),
+                        { data: i, error: a, isLoading: s, refetch: u } = l,
                         o = r.useRef(!1);
                     return (
                         r.useEffect(() => {
-                            null != l ? (o.current = !0) : o.current && !s && null == a && ((o.current = !1), u());
-                        }, [l, s, a, u]),
-                        i
+                            null != i ? (o.current = !0) : o.current && !s && null == a && ((o.current = !1), u());
+                        }, [i, s, a, u]),
+                        l
                     );
-                })(d.U.APP_CHANNEL, i ? void 0 : t, e),
-                { data: s, isLoading: u } = (0, p.YY)(n, !0);
+                })(l, i ? void 0 : t, e),
+                { data: u, isLoading: o } = (0, c.YY)(n, !0);
             return {
                 options: r.useMemo(() => {
-                    let t = [...(l ?? [])];
+                    let t = [...(a ?? [])];
                     return (
-                        null == s ||
+                        null == u ||
                             t.some((t) => {
                                 let { application: e } = t;
-                                return e.id === s.id;
+                                return e.id === u.id;
                             }) ||
-                            t.push({ application: s, status: { supported: !0 } }),
-                        t.sort(f)
+                            t.push({ application: u, status: { supported: !0 } }),
+                        t.sort(h)
                     );
-                }, [l, s]),
-                selectedApplication: s,
-                isLoading: a || u,
-                hasNoApplications: null != l && 0 === l.length,
+                }, [a, u]),
+                selectedApplication: u,
+                isLoading: s || o,
+                hasNoApplications: a?.length === 0,
             };
-        })(e, n, i, A),
-        R = r.useMemo(
-            () =>
-                g.map((t) => {
-                    let { application: e, status: n } = t,
-                        i = s.Ay.getApplicationIconURL({ ...e, size: 24 });
-                    return {
-                        id: e.id,
-                        label: e.name,
-                        value: e.id,
-                        description: (function (t) {
-                            if (!t.supported)
-                                switch (t.reason) {
-                                    case u.REQUIRES_BOT:
-                                        return o.intl.string(o.t.V4y5nG);
-                                    case u.SURFACE_NOT_SUPPORTED:
-                                        return o.intl.string(o.t["iUWcU/"]);
-                                    default:
-                                        return o.intl.string(o.t.GZa4J0);
-                                }
-                        })(n),
-                        disabled: !n.supported,
-                        leading: null != i ? { type: "image", src: i } : void 0,
-                    };
-                }),
-            [g],
-        );
-    return (0, l.jsx)(a.Z, {
+        })(E, A, g, e, U),
+        S = !R && N,
+        C = r.useMemo(() => {
+            let t = T.map((t) => {
+                let { application: n, status: l } = t,
+                    i = u.Ay.getApplicationIconURL({ ...n, size: 24 });
+                return {
+                    id: n.id,
+                    label: n.name,
+                    value: n.id,
+                    description: (function (t, e) {
+                        if (!t.supported)
+                            switch (t.reason) {
+                                case o.REQUIRES_BOT:
+                                    return d.intl.string(d.t.V4y5nG);
+                                case o.SURFACE_NOT_SUPPORTED:
+                                    return d.intl.string(e === a.U.VOICE_CHANNEL ? p.default["13FYwI"] : d.t["iUWcU/"]);
+                                default:
+                                    return d.intl.string(d.t.GZa4J0);
+                            }
+                    })(l, e),
+                    disabled: !l.supported,
+                    leading: null != i ? { type: "image", src: i } : void 0,
+                };
+            });
+            return R ? [...t, { id: "none", label: d.intl.string(p.default.KEB4Rm), value: "" }] : t;
+        }, [T, R, e]);
+    return (0, i.jsx)(s.Z, {
         selectionMode: "single",
-        label: o.intl.string(o.t.oYTLIL),
-        options: R,
-        placeholder: m ? o.intl.string(o.t.MlQm3T) : o.intl.string(o.t.F2FMFR),
-        value: i,
-        onSelectionChange: c,
+        label: n,
+        description: l,
+        options: C,
+        placeholder: S ? d.intl.string(d.t.MlQm3T) : d.intl.string(d.t.F2FMFR),
+        value: g ?? (R ? "" : null),
+        onSelectionChange: (t) => f("" === t ? null : t),
         matchSorterOptions: {
             keys: ["label"],
             sorter: (t) =>
@@ -122,9 +135,9 @@ function m(t) {
                     return n !== !e.item.disabled ? (n ? -1 : 1) : e.rank - t.rank;
                 }),
         },
-        loading: h,
-        disabled: A || m,
-        helperText: E,
+        loading: I,
+        disabled: U || S,
+        helperText: m,
         fullWidth: !0,
     });
 }
