@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700480, Version Hash: 7f7cd8323803835e2dd19e8fec9bcc8177941a95`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700481, Version Hash: aae0b96fc2c70340d1fc3a7e4740b6c89df2a62e`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700480";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700481";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -13100,7 +13100,7 @@ let Ex =
                             n.e(291532),
                             n.e(3069),
                             n.e(164716),
-                            n.e(170282),
+                            n.e(192243),
                             n.e(18420),
                             n.e(655327),
                             n.e(335532),
@@ -13560,7 +13560,7 @@ let Ex =
                             n.e(694529),
                             n.e(303807),
                             n.e(995210),
-                            n.e(306249),
+                            n.e(178246),
                             n.e(317699),
                             n.e(204309),
                             n.e(845322),
@@ -19167,7 +19167,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700480" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700481" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -30859,7 +30859,7 @@ let Oe = (0, rn.Fe)({
                 n.e(291532),
                 n.e(3069),
                 n.e(164716),
-                n.e(170282),
+                n.e(192243),
                 n.e(18420),
                 n.e(655327),
                 n.e(335532),
@@ -31309,7 +31309,7 @@ let Oe = (0, rn.Fe)({
                 n.e(694529),
                 n.e(303807),
                 n.e(995210),
-                n.e(306249),
+                n.e(178246),
                 n.e(677602),
                 n.e(29360),
                 n.e(952831),
