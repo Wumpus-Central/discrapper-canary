@@ -1,5 +1,5 @@
-let i, r, a, s, l, o, d, c;
-var u = n(855986),
+let i, r, a, s, l, o, d, u;
+var c = n(855986),
     _ = n(894139),
     E = n(73153),
     f = n(617617),
@@ -118,10 +118,10 @@ function w(e) {
         (o = null != d ? F(d) : void 0));
 }
 function G() {
-    c?.timeout != null && (clearTimeout(c.timeout), (c.timeout = void 0));
+    u?.timeout != null && (clearTimeout(u.timeout), (u.timeout = void 0));
 }
 function x() {
-    (G(), (c = void 0));
+    (G(), (u = void 0));
 }
 function k(e) {
     let t = N.versions?.dataVersion ?? 0;
@@ -144,7 +144,7 @@ function B(e, t) {
     let n = _.ej.clone(e.partialSettings);
     return (_.ej.mergePartial(n, t.partialSettings), n);
 }
-class V extends u.Ay.PersistedStore {
+class V extends c.Ay.PersistedStore {
     static displayName = "NotifSettingsProtoStore";
     static persistKey = "NotifSettingsProtoStore-Cache";
     static migrations = [
@@ -180,7 +180,7 @@ class V extends u.Ay.PersistedStore {
                 null != s && (N = s);
                 let l = (0, A.ii)(_.ej, e.protoToSave ?? null);
                 null != l &&
-                    (c = {
+                    (u = {
                         partialSettings: l,
                         offlineEditDataVersion: e.offlineEditDataVersion ?? 0,
                         versionSource: "effective" === e.offlineEditVersionSource ? "effective" : "proto",
@@ -195,9 +195,9 @@ class V extends u.Ay.PersistedStore {
                 effectiveSourceFingerprint: r,
                 effectiveSettingsAssignment: R ? void 0 : a,
             },
-            t = d ?? c;
+            t = d ?? u;
         if (null != t) {
-            let n = null != d && null != c ? B(d, c) : t.partialSettings;
+            let n = null != d && null != u ? B(d, u) : t.partialSettings;
             ((e.protoToSave = (0, A.ob)(_.ej, n)),
                 (e.offlineEditDataVersion = t.offlineEditDataVersion),
                 (e.offlineEditVersionSource = t.versionSource));
@@ -208,7 +208,7 @@ class V extends u.Ay.PersistedStore {
         return C;
     }
     get pendingEdit() {
-        return c;
+        return u;
     }
     get applyingEdit() {
         return d;
@@ -247,11 +247,11 @@ class V extends u.Ay.PersistedStore {
         if (U()) return Object.values(i.preferences).find((t) => t.setting_id === e);
     }
     getOptimisticSetting(e) {
-        return c?.partialSettings.values[e] ?? d?.partialSettings.values[e];
+        return u?.partialSettings.values[e] ?? d?.partialSettings.values[e];
     }
     getOrCreatePendingEdit(e) {
         return (
-            c ?? {
+            u ?? {
                 partialSettings: _.ej.create(),
                 offlineEditDataVersion: e ?? N.versions?.dataVersion ?? 0,
                 versionSource: null != e ? "effective" : "proto",
@@ -265,7 +265,7 @@ class V extends u.Ay.PersistedStore {
         return N.versions?.dataVersion ?? 0;
     }
     getSetting(e) {
-        return c?.partialSettings?.values[e] ?? d?.partialSettings?.values[e] ?? N.values[e];
+        return u?.partialSettings?.values[e] ?? d?.partialSettings?.values[e] ?? N.values[e];
     }
 }
 new V(E.h, {
@@ -274,12 +274,12 @@ new V(E.h, {
         ((s = void 0),
             (y = !1),
             null != t.declarativeSettings && (N = t.declarativeSettings),
-            null != c && c.offlineEditDataVersion !== k(c) && x(),
+            null != u && u.offlineEditDataVersion !== k(u) && x(),
             null != d && d.offlineEditDataVersion !== k(d) && (d = void 0),
             (C = !0));
     },
     CONNECTION_CLOSED: function () {
-        if (c?.timeout == null) return !1;
+        if (u?.timeout == null) return !1;
         G();
     },
     NOTIFICATION_SETTINGS_UPDATE: function (e) {
@@ -307,8 +307,8 @@ new V(E.h, {
         let { edit: t, isApplying: n } = e;
         if (!0 === n)
             if (null != d) return !1;
-            else ((o = F(t)), (d = t), (c = void 0));
-        else c = t;
+            else ((o = F(t)), (d = t), (u = void 0));
+        else u = t;
     },
     DECLARATIVE_NOTIFICATION_SETTINGS_EDIT_SKIPPED: function (e) {
         let { edit: t } = e;
@@ -318,7 +318,7 @@ new V(E.h, {
     DECLARATIVE_NOTIFICATION_SETTINGS_EDIT_APPLY_FAILED: function (e) {
         let { edit: t, shouldAbandonEdit: n } = e;
         if (t !== d) return !1;
-        (n ? x() : (c = null == c ? t : { ...c, partialSettings: B(t, c) }), (d = void 0));
+        (n ? x() : (u = null == u ? t : { ...u, partialSettings: B(t, u) }), (d = void 0));
     },
     LOGOUT: function () {
         ((N = _.ej.create()),

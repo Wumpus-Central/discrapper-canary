@@ -6,8 +6,8 @@ var i,
     l = n(652896),
     o = n(616356),
     d = n(734057),
-    c = n(949744),
-    u = n(696451),
+    u = n(949744),
+    c = n(696451),
     _ = n(994500),
     E = n(287809),
     f = n(977997),
@@ -35,9 +35,9 @@ var g = n(71393),
 function C(e) {
     let { speaker: t, role: n, user: i, userNick: r, connectedOn: a, voiceState: l, type: o } = e,
         d = l.selfMute ? "\x01" : "\0",
-        c = l.selfVideo ? "\0" : "\x01",
-        u = `${n?.position ?? 999}`.padStart(3, "0");
-    return `${t ? "\0" : "\x01"}${"STREAM" === o ? "\0" : "\x01"}${d}${c}${u}${a}${(0, s.A)(r, i)}`;
+        u = l.selfVideo ? "\0" : "\x01",
+        c = `${n?.position ?? 999}`.padStart(3, "0");
+    return `${t ? "\0" : "\x01"}${"STREAM" === o ? "\0" : "\x01"}${d}${u}${c}${a}${(0, s.A)(r, i)}`;
 }
 function O(e) {
     let { user: t, voiceState: n } = e,
@@ -75,9 +75,9 @@ class L {
         if (null == r) return i;
         let a = E.default.getUser(e);
         if (null == a)
-            return (null != this.guildId && p.A.isPublic(this.channelId) && c.A.requestMember(this.guildId, e), i);
+            return (null != this.guildId && p.A.isPublic(this.channelId) && u.A.requestMember(this.guildId, e), i);
         let s = null != t ? t[0] : null,
-            d = null != this.guildId ? u.Ay.getMember(this.guildId, e) : null,
+            d = null != this.guildId ? c.Ay.getMember(this.guildId, e) : null,
             S = d?.nick ?? h.Ay.getName(this.guildId, this.channelId, a),
             N = {
                 user: a,
@@ -86,7 +86,7 @@ class L {
                 comparator: (0, A.hz)(r, S),
                 voiceState: r,
                 role: (function (e, t) {
-                    let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [g.A, u.Ay];
+                    let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [g.A, c.Ay];
                     if (null == e || null == t) return null;
                     let r = n.getGuild(e);
                     if (null == r) return null;

@@ -12,9 +12,9 @@ n.d(
                 [t, n] = i.useState(!1),
                 o = (0, r.bG)([a.Ay], () => a.Ay.useReducedMotion),
                 d = (0, r.bG)([l.A], () => l.A.isFocused()),
-                c = s.kt.useSetting();
+                u = s.kt.useSetting();
             return {
-                shouldAnimate: d && (t || (!o && !e && c)),
+                shouldAnimate: d && (t || (!o && !e && u)),
                 onMouseEnter: i.useCallback(() => n(!0), []),
                 onMouseLeave: i.useCallback(() => n(!1), []),
             };

@@ -5,8 +5,8 @@ var r = n(506774),
     l = n(626584),
     o = n(299091),
     d = n(21599),
-    c = n(555456),
-    u = n(652215);
+    u = n(555456),
+    c = n(652215);
 let _ = "MessageInviteFailedLookups",
     E = new l.A("resolveMessageInvite"),
     f = null,
@@ -22,7 +22,7 @@ function g() {
     let t = e.length < 100 ? 0 : e[0] + 36e5;
     i = setTimeout(
         () => {
-            if (((i = void 0), Date.now() < (0, c.z)())) return void g();
+            if (((i = void 0), Date.now() < (0, u.z)())) return void g();
             let e = 100 - S().length - A.size;
             for (let t of m) {
                 if (e <= 0) break;
@@ -30,7 +30,7 @@ function g() {
             }
             g();
         },
-        Math.min(0x7fffffff, Math.max(0, Math.max((0, c.z)(), t) - Date.now())),
+        Math.min(0x7fffffff, Math.max(0, Math.max((0, u.z)(), t) - Date.now())),
     );
 }
 function T(e) {
@@ -73,7 +73,7 @@ function O() {
     if (0 === p.size) return;
     let e = S().length,
         t = 100 - e - A.size,
-        n = Date.now() < (0, c.z)(),
+        n = Date.now() < (0, u.z)(),
         i = new Set();
     for (let r of p) {
         let a = (0, d.m0)(r.inviteKey);
@@ -94,14 +94,14 @@ function L(e) {
     if (R(e)) return !0;
     let t = (0, d.m0)(e),
         n = S().length;
-    return !I.has(t) && n < 100 && Date.now() >= (0, c.z)();
+    return !I.has(t) && n < 100 && Date.now() >= (0, u.z)();
 }
 function b(e, t, n) {
     if (n?.aborted) return "blocked";
     let i = A.get(e);
     if (!i?.controller.signal.aborted && null != o.A.getInvite(t)) return "cached";
     let r = S().length;
-    return I.has(e) || r >= 100 || Date.now() < (0, c.z)()
+    return I.has(e) || r >= 100 || Date.now() < (0, u.z)()
         ? "blocked"
         : null != i
           ? N(t, n)
@@ -169,7 +169,7 @@ n.d(
                                             let t = C(e);
                                             if (null == t) return !1;
                                             if (null != o.A.getInvite(e)) return !0;
-                                            if (Date.now() < (0, c.z)()) return !1;
+                                            if (Date.now() < (0, u.z)()) return !1;
                                             let {
                                                 invite: i,
                                                 status: s,
@@ -189,7 +189,7 @@ n.d(
                                                     t.length > 0 && i < t[t.length - 1] && f.sort((e, t) => e - t),
                                                     r.w.set(_, f));
                                                 let a = o.A.getInvite(e)?.state;
-                                                (404 === s || a === u.elq.BANNED) && I.set(n, Date.now());
+                                                (404 === s || a === c.elq.BANNED) && I.set(n, Date.now());
                                             }
                                             return !0;
                                         },

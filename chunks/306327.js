@@ -1151,7 +1151,7 @@ let e6 = {
         blackWhiteClamp: { channel: "hct.t", min: 0, max: 100 },
     },
 };
-function e8(
+function e4(
     e,
     { method: t = C.gamut_mapping, space: r, deltaEMethod: n = "", jnd: i = 2, blackWhiteClamp: o = {} } = {},
 ) {
@@ -1166,7 +1166,7 @@ function e8(
             let n = e7(e, r),
                 i = n.coords[0];
             if (i >= 1) {
-                let r = e7(e4, t);
+                let r = e7(e8, t);
                 return ((r.alpha = e.alpha), e7(r, t));
             }
             if (i <= 0) {
@@ -1218,7 +1218,7 @@ function e8(
                         break;
                     }
             }
-            let c = e8(e7(e, r), { method: "clip", space: r });
+            let c = e4(e7(e, r), { method: "clip", space: r });
             if (a(e, c) > i) {
                 var u;
                 let n;
@@ -1243,7 +1243,7 @@ function e8(
                     y = j(h, f);
                 for (; y - g > m;) {
                     let e = es(h);
-                    (a(h, (e = e8(e, { space: r, method: "clip" }))) - i < m ? (g = j(h, f)) : (y = j(h, f)),
+                    (a(h, (e = e4(e, { space: r, method: "clip" }))) - i < m ? (g = j(h, f)) : (y = j(h, f)),
                         B(h, f, (g + y) / 2));
                 }
                 s = e7(h, r);
@@ -1259,14 +1259,14 @@ function e8(
     }
     return (r !== e.space && (s = e7(s, e.space)), (e.coords = s.coords), e);
 }
-e8.returns = "color";
-let e4 = { space: ei, coords: [1, 0, 0] },
+e4.returns = "color";
+let e8 = { space: ei, coords: [1, 0, 0] },
     e9 = { space: ei, coords: [0, 0, 0] };
 function e7(e, t, { inGamut: r } = {}) {
     e = O(e);
     let n = (t = I.get(t)).from(e),
         i = { space: t, coords: n, alpha: e.alpha };
-    return (r && (i = e8(i, !0 === r ? void 0 : r)), i);
+    return (r && (i = e4(i, !0 === r ? void 0 : r)), i);
 }
 function te(e, { precision: t = C.precision, format: r = "default", inGamut: n = !0, ...i } = {}) {
     let a;
@@ -1274,7 +1274,7 @@ function te(e, { precision: t = C.precision, format: r = "default", inGamut: n =
     let o = r;
     r = e.space.getFormat(r) ?? e.space.getFormat("default") ?? I.DEFAULT_FORMAT;
     let l = e.coords.slice();
-    if (((n ||= r.toGamut) && !eo(e) && (l = e8(es(e), !0 === n ? void 0 : n).coords), "custom" === r.type))
+    if (((n ||= r.toGamut) && !eo(e) && (l = e4(es(e), !0 === n ? void 0 : n).coords), "custom" === r.type))
         if (((i.precision = t), r.serialize)) a = r.serialize(l, e.alpha, i);
         else throw TypeError(`format ${o} can only be used to parse colors, not for serialization`);
     else {
@@ -1790,8 +1790,8 @@ function tA(e, t, r = {}) {
         (i = i ? I.get(i) : n),
         (e = e7(e, n)),
         (t = e7(t, n)),
-        (e = e8(e)),
-        (t = e8(t)),
+        (e = e4(e)),
+        (t = e4(t)),
         n.coords.h && "angle" === n.coords.h.type)
     ) {
         let i = (r.hue = r.hue || "shorter"),
@@ -2106,7 +2106,7 @@ function t6(e, t, r) {
     let n = t / (Math.sin(r) - e * Math.cos(r));
     return n < 0 ? 1 / 0 : n;
 }
-function t8(e) {
+function t4(e) {
     let t = Math.pow(e + 16, 3) / 1560896,
         r = t > tY ? t : e / tq,
         n = r * (284517 * tX - 94839 * tZ),
@@ -2133,7 +2133,7 @@ function t8(e) {
         b1i: ((c - 769860) * e) / (d + 126452),
     };
 }
-function t4(e, t) {
+function t8(e, t) {
     let r = (t / 360) * Math.PI * 2;
     return Math.min(
         t6(e.r0s, e.r0i, r),
@@ -2158,7 +2158,7 @@ var t9 = new I({
         let t,
             [r, n, i] = [u(e[0]), u(e[1]), u(e[2])];
         return (
-            r > 99.9999999 ? ((t = 0), (r = 100)) : r < 1e-8 ? ((t = 0), (r = 0)) : (t = (n / t4(t8(r), i)) * 100),
+            r > 99.9999999 ? ((t = 0), (r = 100)) : r < 1e-8 ? ((t = 0), (r = 0)) : (t = (n / t8(t4(r), i)) * 100),
             [i, t, r]
         );
     },
@@ -2166,7 +2166,7 @@ var t9 = new I({
         let t,
             [r, n, i] = [u(e[0]), u(e[1]), u(e[2])];
         return (
-            i > 99.9999999 ? ((i = 100), (t = 0)) : i < 1e-8 ? ((i = 0), (t = 0)) : (t = (t4(t8(i), r) / 100) * n),
+            i > 99.9999999 ? ((i = 100), (t = 0)) : i < 1e-8 ? ((i = 0), (t = 0)) : (t = (t8(t4(i), r) / 100) * n),
             [i, t, r]
         );
     },
@@ -2202,7 +2202,7 @@ var rt = new I({
         let t,
             [r, n, i] = [u(e[0]), u(e[1]), u(e[2])];
         return (
-            r > 99.9999999 ? ((t = 0), (r = 100)) : r < 1e-8 ? ((t = 0), (r = 0)) : (t = (n / re(t8(r))) * 100),
+            r > 99.9999999 ? ((t = 0), (r = 100)) : r < 1e-8 ? ((t = 0), (r = 0)) : (t = (n / re(t4(r))) * 100),
             [i, t, r]
         );
     },
@@ -2210,7 +2210,7 @@ var rt = new I({
         let t,
             [r, n, i] = [u(e[0]), u(e[1]), u(e[2])];
         return (
-            i > 99.9999999 ? ((i = 100), (t = 0)) : i < 1e-8 ? ((i = 0), (t = 0)) : (t = (re(t8(i)) / 100) * n),
+            i > 99.9999999 ? ((i = 100), (t = 0)) : i < 1e-8 ? ((i = 0), (t = 0)) : (t = (re(t4(i)) / 100) * n),
             [i, t, r]
         );
     },
@@ -2523,7 +2523,7 @@ for (let e of (rm.defineFunctions({
         );
     },
     inGamut: eo,
-    toGamut: e8,
+    toGamut: e4,
     distance: el,
     toString: te,
 }),

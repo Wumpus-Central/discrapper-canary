@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(576705),
     o = n(403362),
     d = n(818348);
-let c = [];
-function u(e) {
+let u = [];
+function c(e) {
     let t = (0, r.bG)([l.A], () => l.A.can(d.xB.MANAGE_THREADS, e));
     return i.useMemo(() => {
         let n = [...(e?.availableTags ?? [])];
@@ -17,7 +17,7 @@ n.d(
     t,
     {},
     {
-        OT: u,
+        OT: c,
         kt: function (e) {
             let t,
                 n =
@@ -31,12 +31,12 @@ n.d(
                         [t],
                     ));
             return i.useMemo(() => {
-                let t = e?.appliedTags?.map((e) => n[e])?.filter(o.Vq) ?? c;
+                let t = e?.appliedTags?.map((e) => n[e])?.filter(o.Vq) ?? u;
                 return e?.isModeratorReportChannel() ? (0, a.Yj)(t) : t;
             }, [n, e]);
         },
         zt: function (e, t) {
-            let n = u((0, r.bG)([s.A], () => s.A.getChannel(e?.parent_id), [e]));
+            let n = c((0, r.bG)([s.A], () => s.A.getChannel(e?.parent_id), [e]));
             return i.useMemo(() => {
                 let i = t.filter((e) => n.includes(e));
                 return e?.isModeratorReportChannel() ? (0, a.Yj)(i) : i;

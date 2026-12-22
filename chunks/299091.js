@@ -6,14 +6,14 @@ var i = n(855986),
 let l = new Map(),
     o = new Set(),
     d = new Map(),
-    c = {},
-    u = new Map();
+    u = {},
+    c = new Map();
 function _(e, t) {
     ((e = e ?? ""), o.delete(e));
     let n = (0, a.y$)(e),
         i = l.get(e),
         r = null != i ? { state: s.elq.RESOLVING, ...i } : { state: s.elq.RESOLVING, code: n.baseCode };
-    (t(r), (l = new Map(l)).set(e, r), r.guild?.id != null && (c = { ...c, [r.guild.id]: e }));
+    (t(r), (l = new Map(l)).set(e, r), r.guild?.id != null && (u = { ...u, [r.guild.id]: e }));
 }
 function E(e) {
     return "cancelled" in e && e.cancelled
@@ -44,10 +44,10 @@ class A extends i.Ay.Store {
         return l;
     }
     getInviteKeyForGuildId(e) {
-        return c[e];
+        return u[e];
     }
     getFriendMemberIds(e) {
-        return u.get(e);
+        return c.get(e);
     }
 }
 let h = new A(r.h, {
@@ -163,11 +163,11 @@ let h = new A(r.h, {
         });
     },
     INVITE_FRIEND_MEMBERS_FETCH_SUCCESS: function (e) {
-        (u = new Map(u)).set(e.code, e.friendMemberIds);
+        (c = new Map(c)).set(e.code, e.friendMemberIds);
     },
     INVITE_FRIEND_MEMBERS_FETCH_FAILURE: function (e) {
-        if (!u.has(e.code)) return !1;
-        (u = new Map(u)).delete(e.code);
+        if (!c.has(e.code)) return !1;
+        (c = new Map(c)).delete(e.code);
     },
 });
 n.d(t, {}, { A: h });

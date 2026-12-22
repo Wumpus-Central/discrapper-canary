@@ -5,8 +5,8 @@ var i = n(115560),
     l = n(787763),
     o = n(985253),
     d = n(616356),
-    c = n(46653),
-    u = n(734057),
+    u = n(46653),
+    c = n(734057),
     _ = n(495867),
     E = n(994500),
     f = n(894768),
@@ -28,12 +28,12 @@ function g() {
             }
         })(),
         a = e?.id ?? i?.id,
-        c = e?.sourceName ?? i?.name,
+        u = e?.sourceName ?? i?.name,
         h = _.A.getChannelId(),
-        p = null == c && null != h;
+        p = null == u && null != h;
     if (p) {
-        let e = null != h ? u.A.getChannel(h) : null;
-        c = null != e ? (0, s.m1)(e, A.default, E.A) : "";
+        let e = null != h ? c.A.getChannel(h) : null;
+        u = null != e ? (0, s.m1)(e, A.default, E.A) : "";
     }
     let g = (0, o.A)(a),
         T = f.A.getUnfilteredActivities(!0).filter(function (e) {
@@ -44,7 +44,7 @@ function g() {
                 return (null != e.state && "" !== e.state) || (null != e.details && "" !== e.details);
             }) ?? T[0];
     return {
-        sourceName: c ?? m.intl.string(m.t.qtSJxb),
+        sourceName: u ?? m.intl.string(m.t.qtSJxb),
         sourceApplicationId: a,
         activity: (function (e) {
             if (null != e)
@@ -68,19 +68,19 @@ n.d(
                 n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
                 r = arguments.length > 3 ? arguments[3] : void 0,
                 s = arguments.length > 4 ? arguments[4] : void 0,
-                { sourceName: l, sourceApplicationId: o, activity: d, isVoiceOnly: u } = g(),
+                { sourceName: l, sourceApplicationId: o, activity: d, isVoiceOnly: c } = g(),
                 E = _.A.getChannelId(),
                 f = _.A.getGuildId();
             n = n.flatMap((e) => {
                 let t = (0, h.A)(e.signal);
                 return null != t ? [{ ...e, signal: t }] : [];
             });
-            let A = new Set([c.default.getId()]);
+            let A = new Set([u.default.getId()]);
             n.forEach((e) => {
                 let { signal: t } = e;
                 "userId" in t && null != t.userId && A.add(t.userId);
             });
-            let I = u && t === p.nQ.CLIP ? p.nQ.VOICE_CLIP : t,
+            let I = c && t === p.nQ.CLIP ? p.nQ.VOICE_CLIP : t,
                 m = Date.now(),
                 T = a.A.ntpClock?.getSyncInfo(),
                 S = T?.synced === !0 ? m + T.offsetMs : void 0;

@@ -5,8 +5,8 @@ var i = n(855986),
 let l = a.jQ.PRESET_VIDEO,
     o = a.on.RESOLUTION_720,
     d = a.kn.FPS_30,
-    c = !0,
-    u = !0;
+    u = !0,
+    c = !0;
 class _ extends i.Ay.PersistedStore {
     static displayName = "ApplicationStreamingSettingsStore";
     static persistKey = "ApplicationStreamingSettingStore";
@@ -15,11 +15,11 @@ class _ extends i.Ay.PersistedStore {
             ((l = e.preset ?? a.jQ.PRESET_VIDEO),
             (o = e.resolution),
             (d = e.fps),
-            (c = e.soundshareEnabled ?? !0),
-            (u = e.streamDrawingEnabled ?? !0));
+            (u = e.soundshareEnabled ?? !0),
+            (c = e.streamDrawingEnabled ?? !0));
     }
     getState() {
-        return { preset: l, resolution: o, fps: d, soundshareEnabled: c, streamDrawingEnabled: u };
+        return { preset: l, resolution: o, fps: d, soundshareEnabled: u, streamDrawingEnabled: c };
     }
 }
 let E = new _(r.h, {
@@ -41,8 +41,8 @@ let E = new _(r.h, {
             null != t && t !== l && ((l = t), (s = !0)),
             null != n && n !== o && ((o = n), (s = !0)),
             null != i && i !== d && ((d = i), (s = !0)),
-            null != r && r !== c && ((c = r), (s = !0)),
-            null != a && a !== u && ((u = a), (s = !0)),
+            null != r && r !== u && ((u = r), (s = !0)),
+            null != a && a !== c && ((c = a), (s = !0)),
             s
         );
     },

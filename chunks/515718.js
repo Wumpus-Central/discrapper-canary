@@ -15,11 +15,11 @@ function d(e) {
     }
     return { width: t, height: n };
 }
-let c = [[0, 0, 0]];
-function u(e, t, n) {
+let u = [[0, 0, 0]];
+function c(e, t, n) {
     let i = document.createElement("canvas"),
         r = i.getContext("2d");
-    if (null == r) return c;
+    if (null == r) return u;
     let a = (i.width = 0 === e.width ? 128 : e.width),
         s = (i.height = 0 === e.height ? 128 : e.height);
     r.drawImage(e, 0, 0, a, s);
@@ -33,7 +33,7 @@ function u(e, t, n) {
             return i;
         })(r.getImageData(0, 0, a, s).data, a * s, n),
         d = o()(l, t);
-    return "boolean" == typeof d ? c : d.palette();
+    return "boolean" == typeof d ? u : d.palette();
 }
 let _ = s().memoize(
     (e) =>
@@ -44,7 +44,7 @@ let _ = s().memoize(
                     (n(e), (i.onerror = i.onload = null), (i = null));
                 }),
                 (i.onload = () => {
-                    (t(u(i, 5, 10)), (i.onerror = i.onload = null), (i = null));
+                    (t(c(i, 5, 10)), (i.onerror = i.onload = null), (i = null));
                 }),
                 (i.src = e));
         }),
@@ -72,7 +72,7 @@ n.d(
         S4: function (e) {
             return "number" == typeof e ? null : _(e);
         },
-        Sf: u,
+        Sf: c,
         U8: function (e) {
             let { width: t, height: n, maxWidth: i, maxHeight: r } = e,
                 a = 1;

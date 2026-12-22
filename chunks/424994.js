@@ -15,10 +15,10 @@ var i,
         (a[(a.COPIED_LEADERBOARD_ROW = 9)] = "COPIED_LEADERBOARD_ROW"),
         (a[(a.APPLICATION_WIDGET_PREVIEW_VIEW_MORE = 10)] = "APPLICATION_WIDGET_PREVIEW_VIEW_MORE"),
         a),
-    c =
+    u =
         (((s = {})[(s.SPOTIFY = 1)] = "SPOTIFY"),
         (s[(s.CRUNCHYROLL = 2)] = "CRUNCHYROLL"),
         (s[(s.XBOX = 3)] = "XBOX"),
         (s[(s.PLAYSTATION = 4)] = "PLAYSTATION"),
         s);
-n.d(t, {}, { PA: d, UG: o, X1: l, a4: c, s8: "https://www.igdb.com/about" });
+n.d(t, {}, { PA: d, UG: o, X1: l, a4: u, s8: "https://www.igdb.com/about" });

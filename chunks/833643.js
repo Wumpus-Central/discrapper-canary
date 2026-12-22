@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(485389),
     o = n(243586),
     d = n(582242),
-    c = n(311620),
-    u = n(683071),
+    u = n(311620),
+    c = n(683071),
     _ = n(834730);
 function E() {
     let e = r.useSyncExternalStore(o.oW, o._9),
@@ -17,9 +17,9 @@ function E() {
         return () => clearTimeout(e);
     }, []),
     e.length > 0)
-        ? (0, i.jsx)(c.A, {})
+        ? (0, i.jsx)(u.A, {})
         : t
-          ? (0, i.jsx)(u.w, {
+          ? (0, i.jsx)(c.w, {
                 type: "critical",
                 role: "alert",
                 message:
@@ -46,7 +46,7 @@ function A(e) {
                         "model",
                         `Cap could not load this view: ${e instanceof Error ? e.message : "Feature unavailable"}. Reload to retry.`,
                     ) && f.error("Unable to load a Cap view", e),
-                    { default: () => (0, i.jsx)(c.A, {}) }
+                    { default: () => (0, i.jsx)(u.A, {}) }
                 );
             }
         },

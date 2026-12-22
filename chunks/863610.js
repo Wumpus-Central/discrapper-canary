@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(534798),
     o = n(717421),
     d = n(866323),
-    c = n(611635),
-    u = n(704038);
+    u = n(611635),
+    c = n(704038);
 let _ = {
         config: { friction: 50, tension: 900, mass: 1 },
         unique: !0,
@@ -22,11 +22,11 @@ function f(e) {
 }
 let A = r.memo(function (e) {
         let { dotRadius: t, dotPosition: n, fill: a = "currentColor", spacing: s = 2.5 } = e,
-            { focused: d } = (0, c.x)(),
-            u = r.useRef(!0);
+            { focused: d } = (0, u.x)(),
+            c = r.useRef(!0);
         r.useEffect(
             () => () => {
-                u.current = !1;
+                c.current = !1;
             },
             [],
         );
@@ -35,7 +35,7 @@ let A = r.memo(function (e) {
                     ...E,
                     to: async (e) => {
                         let t = 2.8;
-                        for (; u.current;)
+                        for (; c.current;)
                             d
                                 ? ((t += 4), await e({ dotCycle: t, immediate: !1 }))
                                 : 2.8 !== t
@@ -75,13 +75,13 @@ let A = r.memo(function (e) {
     }),
     h = r.memo(function (e) {
         let { dotRadius: t, x: n, y: r, hide: a = !1, themed: o = !1, className: E, ref: f } = e,
-            { focused: h } = (0, c.x)();
+            { focused: h } = (0, u.x)();
         return (0, d.p)(
             a,
             { ..._, key: (e) => (e ? "true" : "false") },
             h ? "animate-always" : "animate-never",
         )((e, a, d) => {
-            let { dotPosition: c } = e,
+            let { dotPosition: u } = e,
                 { key: _ } = d;
             return a
                 ? null
@@ -93,10 +93,10 @@ let A = r.memo(function (e) {
                           y: r,
                           width: 2 * t * 3 + (t / 2) * 2,
                           height: 2 * t,
-                          className: s()(E, u.r, o ? u.S : null),
+                          className: s()(E, c.r, o ? c.S : null),
                           children: (0, i.jsx)(l.animated.g, {
-                              style: { opacity: c.to((e) => Math.min(1, Math.max(e, 0))) },
-                              children: (0, i.jsx)(A, { dotRadius: t, dotPosition: c }),
+                              style: { opacity: u.to((e) => Math.min(1, Math.max(e, 0))) },
+                              children: (0, i.jsx)(A, { dotRadius: t, dotPosition: u }),
                           }),
                       },
                       _,

@@ -5,8 +5,8 @@ var i = n(264572),
     l = n(626584),
     o = n(253400),
     d = n(861621),
-    c = n(313731),
-    u = n(546983),
+    u = n(313731),
+    c = n(546983),
     _ = n(613057),
     E = n(652215);
 let f = o.Ay.requireModule("discord_rpc").RPCIPC,
@@ -62,7 +62,7 @@ function g(e, t) {
         r.buffer.slice(r.byteOffset, r.byteOffset + r.byteLength)
     );
 }
-class T extends c.A {
+class T extends u.A {
     messageBuffer = i.hp.alloc(0);
     currentHeader = null;
     MAX_BUFFER_SIZE = 5242880;
@@ -218,7 +218,7 @@ class S extends r.EventEmitter {
                 let i = t.clientId;
                 (A.info(`Socket Opened: ${t.id} ${i ?? "unknown"} (active: ${this.activeConnections})`),
                     e.on("error", (e) => A.error(`Socket Error: ${e.message}`)),
-                    (0, u.j7)(t, null, i)
+                    (0, c.j7)(t, null, i)
                         .then(() => {
                             t.abortController.signal.aborted ||
                                 (e.on("request", (e) => {

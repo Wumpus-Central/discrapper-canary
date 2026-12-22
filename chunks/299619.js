@@ -9,8 +9,8 @@ let l = (e) => {
             autoPlay: l,
             playOnHover: o,
             onPlayError: d,
-            responsive: c,
-            mediaLayoutType: u,
+            responsive: u,
+            mediaLayoutType: c,
             useReducedMotion: _,
             ...E
         } = e,
@@ -62,9 +62,9 @@ let l = (e) => {
         onFocus: h,
         onBlur: I,
         style:
-            u === a.d.MOSAIC
+            c === a.d.MOSAIC
                 ? { width: "100%", height: "100%", maxHeight: "inherit", objectFit: "contain" }
-                : c
+                : u
                   ? { maxWidth: E.width, maxHeight: E.height, width: "100%", height: "100%" }
                   : {},
         tabIndex: p,

@@ -3,12 +3,12 @@ var s = n(435558),
     l = n(158390),
     o = n(855986),
     d = n(73153),
-    c = n(773669),
-    u = n(927813),
+    u = n(773669),
+    c = n(927813),
     _ = n(993408),
     E = n(510801);
-let f = 10 * u.A.Millis.SECOND,
-    A = 10 * u.A.Millis.MINUTE,
+let f = 10 * c.A.Millis.SECOND,
+    A = 10 * c.A.Millis.MINUTE,
     h = new Map(),
     I = new Map(),
     p = new Map(),
@@ -48,7 +48,7 @@ function v() {
 class P extends o.Ay.Store {
     static displayName = "CollectiblesCategoryStore";
     initialize() {
-        this.syncWith([c.default], v);
+        this.syncWith([u.default], v);
     }
     get isFetchingCategories() {
         return y;

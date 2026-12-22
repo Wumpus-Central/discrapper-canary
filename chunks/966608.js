@@ -6,8 +6,8 @@ var i = n(889137),
     l = n(620632),
     o = n(765178),
     d = n(73153),
-    c = n(155718),
-    u = n(755364),
+    u = n(155718),
+    c = n(755364),
     _ = n(870801),
     E = n(149468),
     f = n(723176),
@@ -132,12 +132,12 @@ var er = n(963852),
     el = n(591563),
     eo = n(3137),
     ed = n(969632),
-    ec = n(45787),
-    eu = n(308528);
+    eu = n(45787),
+    ec = n(308528);
 function e_(e) {
     if ("131" !== e) return null;
     let t = z.A.getChannel(e);
-    return null == t ? null : eu.default.ensurePrivateChannel(t.recipients);
+    return null == t ? null : ec.default.ensurePrivateChannel(t.recipients);
 }
 var eE = n(561844),
     ef = n(710969);
@@ -193,9 +193,9 @@ function ez(e) {
         l = eC.default.getId(),
         o = eR.A.getInvite(t),
         d = (0, x.y$)(t),
-        c = null != o && (0, k.oK)(o),
-        u = o?.target_application?.id;
-    null != u && c && (0, I.KL)(u, eB.J.ACTIVITY_INVITE, l);
+        u = null != o && (0, k.oK)(o),
+        c = o?.target_application?.id;
+    null != c && u && (0, I.KL)(c, eB.J.ACTIVITY_INVITE, l);
     let _ = z.A.getChannel(n);
     if (null != _) {
         let e = null;
@@ -457,8 +457,8 @@ let eX = {
                 isPreload: l,
                 returnMessageId: o,
                 skipLocalFetch: d,
-                jumpType: c,
-                avoidInitialScroll: u,
+                jumpType: u,
+                avoidInitialScroll: c,
                 onJumpComplete: _,
                 nitroPrefetchKey: E,
             } = e;
@@ -467,10 +467,10 @@ let eX = {
                 eq.fetchMessages({
                     channelId: t,
                     limit: 30,
-                    jump: { messageId: n, flash: i, offset: r, returnMessageId: o, jumpType: c, onJumpComplete: _ },
+                    jump: { messageId: n, flash: i, offset: r, returnMessageId: o, jumpType: u, onJumpComplete: _ },
                     isPreload: l,
                     skipLocalFetch: d,
-                    avoidInitialScroll: u,
+                    avoidInitialScroll: c,
                     nitroPrefetchKey: E,
                 })
             );
@@ -499,7 +499,7 @@ let eX = {
                     limit: a,
                     jump: s,
                     focus: o,
-                    isPreload: c,
+                    isPreload: u,
                     skipLocalFetch: _,
                     truncate: E,
                     forICYMI: f,
@@ -529,8 +529,8 @@ let eX = {
             (eS.A.fetchMessages.recordStart(), V.A.recordChannelFetchStart(n, I ?? T, i, r, a));
             let S = s ?? void 0;
             null == S && null != o && (S = { ...o });
-            let N = u.A.getOrCreate(n).loadStart(S);
-            (u.A.commit(N), d.h.dispatch({ type: "LOAD_MESSAGES" }));
+            let N = c.A.getOrCreate(n).loadStart(S);
+            (c.A.commit(N), d.h.dispatch({ type: "LOAD_MESSAGES" }));
             let C = S?.messageId;
             null != p && (C = void 0);
             let R = new e$();
@@ -539,7 +539,7 @@ let eX = {
                 null != p && (t = { prefetchKey: p }),
                 l.Bo.get({
                     url: D.Rsh.MESSAGES(n),
-                    query: { before: i, after: r, limit: a, around: C, preload: c, feature: h },
+                    query: { before: i, after: r, limit: a, around: C, preload: u, feature: h },
                     headers: t,
                     retries: 2,
                     oldFormErrors: !0,
@@ -551,8 +551,8 @@ let eX = {
                             let t = e.body,
                                 l = null != i,
                                 o = null != r,
-                                c = null == i && null == r,
-                                u = null != C || (t.length === a && (l || c)),
+                                u = null == i && null == r,
+                                c = null != C || (t.length === a && (l || u)),
                                 _ = null != C || (o && t.length === a);
                             if (null != C) {
                                 let e = Math.floor(a / 2),
@@ -567,7 +567,7 @@ let eX = {
                                         .filter((e, t, n) => n.indexOf(e) === t)
                                         .sort(ex.default.compare)
                                         .indexOf(C);
-                                if ((r < i - 1 && (u = !1), t.length - r < e && (_ = !1), _ && t.length > 0)) {
+                                if ((r < i - 1 && (c = !1), t.length - r < e && (_ = !1), _ && t.length > 0)) {
                                     let e = eD.Ay.lastMessageId(n);
                                     t[0].id === e && (_ = !1);
                                 }
@@ -582,7 +582,7 @@ let eX = {
                                     isAfter: o,
                                     before: i,
                                     after: r,
-                                    hasMoreBefore: u,
+                                    hasMoreBefore: c,
                                     hasMoreAfter: _,
                                     limit: a,
                                     jump: s,
@@ -606,28 +606,28 @@ let eX = {
         },
         async fetchLocalMessages(e, t, n, i, r, a) {
             let s = z.A.getBasicChannel(e),
-                l = u.A.getOrCreate(e),
+                l = c.A.getOrCreate(e),
                 o = f.A.database();
             if (null == o || null == s || null != n || null != i) return void eS.A.addLocalMessages(e, -1);
             if (l.ready && !l.cached) return void eS.A.addLocalMessages(e, -2);
-            let c = await (0, A.kk)(() => h.Ay.load(o, e, r));
-            if (null == c) return void eS.A.addLocalMessages(e, -3);
+            let u = await (0, A.kk)(() => h.Ay.load(o, e, r));
+            if (null == u) return void eS.A.addLocalMessages(e, -3);
             if (
                 (eW.log(
-                    `fetched ${c.messages.length} messages from local database (channel_id: ${e}, remote_fetch_completed: ${a.completed})`,
+                    `fetched ${u.messages.length} messages from local database (channel_id: ${e}, remote_fetch_completed: ${a.completed})`,
                 ),
-                eS.A.addLocalMessages(e, c.messages.length),
-                !a.completed && c.messages.length > 0)
+                eS.A.addLocalMessages(e, u.messages.length),
+                !a.completed && u.messages.length > 0)
             ) {
-                let a = c.messages.length >= r && c.connectionId === O.A.lastTimeConnectedChanged();
-                (V.A.recordChannelFetchedLocal(e, t, n, i, r, c.messages),
+                let a = u.messages.length >= r && u.connectionId === O.A.lastTimeConnectedChanged();
+                (V.A.recordChannelFetchedLocal(e, t, n, i, r, u.messages),
                     d.h.dispatch({
                         type: "LOCAL_MESSAGES_LOADED",
                         guildId: s.guild_id,
                         channelId: e,
-                        users: c.users,
-                        members: c.members,
-                        messages: c.messages,
+                        users: u.users,
+                        members: u.members,
+                        messages: u.messages,
                         stale: !a,
                     }));
             }
@@ -636,11 +636,11 @@ let eX = {
             let n = z.A.getBasicChannel(e),
                 i = f.A.database();
             if (null == i || null == n) return;
-            let r = u.A.getOrCreate(e);
+            let r = c.A.getOrCreate(e);
             if (r.hasMoreAfter) return;
             let a = await (0, A.kk)(() => h.Ay.load(i, e, t));
             if (null == a) return;
-            r = u.A.getOrCreate(e);
+            r = c.A.getOrCreate(e);
             let s = r.last()?.id,
                 l = null == s ? a.messages : a.messages.filter((e) => ex.default.compare(e.id, s) > 0);
             (eW.log(`Fetched ${a.messages.length} messages from the cache after foregrounding. ${l.length} are new`),
@@ -856,7 +856,7 @@ ${a}`),
                     )
                 );
             let o = t.content,
-                { invalidEmojis: c, validNonShortcutEmojis: u, tts: f = !1 } = t,
+                { invalidEmojis: u, validNonShortcutEmojis: c, tts: f = !1 } = t,
                 {
                     activityAction: A,
                     location: h,
@@ -882,7 +882,7 @@ ${a}`),
                 Z = eO.A.getGuild(J?.guild_id);
             (0, W.Zv)(Z, J, "_sendMessage") && (X = (0, s.UI)(X, D.pr7.IS_GUILD_OFFICIAL));
             let ee = !1,
-                ec = n.messageReference?.type === D.SH7.FORWARD;
+                eu = n.messageReference?.type === D.SH7.FORWARD;
             if (
                 "" === o &&
                 null == A &&
@@ -890,20 +890,20 @@ ${a}`),
                 null == L &&
                 null == P &&
                 null == x &&
-                !ec &&
+                !eu &&
                 (null == k || 0 === k.length) &&
                 null == Y &&
                 (null == t.components || 0 === t.components.length)
             )
                 if (null == F || !(F.length > 0)) return Promise.resolve();
                 else ee = !0;
-            let eu = null != R ? D.lAJ.REPLY : D.lAJ.DEFAULT,
+            let ec = null != R ? D.lAJ.REPLY : D.lAJ.DEFAULT,
                 eT = n.nonce ?? (0, ea.m)(),
                 eS = (0, er.Ay)({
                     channelId: e,
                     content: o,
                     tts: f,
-                    type: eu,
+                    type: ec,
                     messageReference: R,
                     allowedMentions: y,
                     flags: 0 !== X ? X : void 0,
@@ -918,11 +918,11 @@ ${a}`),
                     ((0, el.iq)(e, eS.id),
                     null != O && (eS.sticker_items = O.map((e) => em.A.getStickerById(e)).filter((e) => null != e)),
                     eq.receiveMessage(e, eS, !0, n)),
-                !eK && null != c && c.length > 0)
+                !eK && null != u && u.length > 0)
             ) {
                 eK = !0;
                 let t = eP.default.getCurrentUser(),
-                    { errorMessage: n, errorMessageName: i } = eq.validateMessage(c, t, e);
+                    { errorMessage: n, errorMessageName: i } = eq.validateMessage(u, t, e);
                 eq.sendBotMessage(e, n, i);
             }
             let eN = {
@@ -1054,7 +1054,7 @@ ${a}`),
                 }
             return new Promise((t, s) => {
                 let l = Date.now(),
-                    c = _.Ay.length,
+                    u = _.Ay.length,
                     f = Math.floor(1e4 * Math.random());
                 (eY.info(`Queueing message to be sent LogId:${f}`),
                     _.Ay.enqueue(
@@ -1089,7 +1089,7 @@ ${a}`),
                                         (0, en.hs)(t);
                                     })({
                                         attachments: f.body.attachments ?? [],
-                                        validNonShortcutEmojis: u,
+                                        validNonShortcutEmojis: c,
                                         hasGifMetadata: null != n.gifMetadata,
                                         hasClipUpload:
                                             F?.some((e) => {
@@ -1100,7 +1100,7 @@ ${a}`),
                                     }),
                                     ei.donateSentMessage(o, e),
                                     eq.receiveMessage(e, f.body, !0, {
-                                        sendAnalytics: { duration: A, queueSize: c },
+                                        sendAnalytics: { duration: A, queueSize: u },
                                         poll: L,
                                     }));
                                 let l = ex.default.cast(e),
@@ -1121,7 +1121,7 @@ ${a}`),
                                         slowmodeType: ev.R.SendMessage,
                                         channelId: e,
                                     }),
-                                    d.h.dispatch({ type: "EMOJI_TRACK_USAGE", emojiUsed: u }),
+                                    d.h.dispatch({ type: "EMOJI_TRACK_USAGE", emojiUsed: c }),
                                     d.h.dispatch({ type: "STICKER_TRACK_USAGE", stickerIds: O }),
                                     d.h.dispatch({
                                         type: "LOCAL_MESSAGE_CREATE",
@@ -1138,9 +1138,9 @@ ${a}`),
                                             } = e,
                                             o = eC.default.getId();
                                         (0, S.Ay)(t).forEach((e) => {
-                                            let { type: t, code: d, url: c } = e;
+                                            let { type: t, code: d, url: u } = e;
                                             if ((0, g.Yf)(t)) {
-                                                let e = (0, g.kK)(t, d, c);
+                                                let e = (0, g.kK)(t, d, u);
                                                 if (null == e) return;
                                                 let { applicationId: n } = e;
                                                 switch (e.type) {
@@ -1372,7 +1372,7 @@ ${a}`),
                                               ? d.h.dispatch({ type: "POGGERMODE_TEMPORARILY_DISABLED" })
                                               : f.body.code === D.t02.EXPLICIT_CONTENT
                                                 ? (t = eH.ty.EXPLICIT_CONTENT)
-                                                : null != L || ec || null != x || eq.sendClydeError(e, f.body.code);
+                                                : null != L || eu || null != x || eq.sendClydeError(e, f.body.code);
                                 (r
                                     ? null != ey.A.getMessage(e, eT) && eq.deleteMessage(e, eT, !0)
                                     : (null != i &&
@@ -1422,7 +1422,7 @@ ${a}`),
         },
         startEditMessageRecord(e, t, n) {
             if ((0, s.Lt)(t.flags, D.pr7.IS_COMPONENTS_V2)) {
-                let i = t.components.filter((e) => e.type === c.I5.TEXT_DISPLAY);
+                let i = t.components.filter((e) => e.type === u.I5.TEXT_DISPLAY);
                 if (i.length > 0) {
                     let r = i.map((e) => e.content).join("\n");
                     d.h.dispatch({ type: "MESSAGE_START_EDIT", channelId: e, messageId: t.id, content: r, source: n });
@@ -1448,15 +1448,15 @@ ${a}`),
                     if (i.state === eA.a.LOADED && !n.mentions.includes(i.message.author.id))
                         return { parse: Object.values(D.uw8), replied_user: !1 };
                 })(e, t),
-                c = null != (i = ey.A.getMessage(e, t)) && i.hasFlag(D.pr7.CROSSPOSTED),
-                u = ey.A.getMessage(e, t),
+                u = null != (i = ey.A.getMessage(e, t)) && i.hasFlag(D.pr7.CROSSPOSTED),
+                c = ey.A.getMessage(e, t),
                 E = !1;
-            null != u &&
+            null != c &&
                 (E =
-                    u.hasFlag(D.pr7.IS_COMPONENTS_V2) && null != s
-                        ? (0, B.kC)(u.components) !== (0, B.kC)(s)
-                        : u.content !== r);
-            let f = { channelId: e, messageId: t, content: r, isCrossposted: c, allowed_mentions: l, components: s };
+                    c.hasFlag(D.pr7.IS_COMPONENTS_V2) && null != s
+                        ? (0, B.kC)(c.components) !== (0, B.kC)(s)
+                        : c.content !== r);
+            let f = { channelId: e, messageId: t, content: r, isCrossposted: u, allowed_mentions: l, components: s };
             _.Ay.enqueue({ type: _.AZ.EDIT, message: f }, (n) => {
                 let i = !n.hasErr && M.yf.has(n.body.code);
                 if (i) {
@@ -1527,7 +1527,7 @@ ${a}`),
                     message_name: e.loggingName,
                     message_author: e.author.username,
                 }),
-                (0, ec.np)(e.channel_id, e.id),
+                (0, eu.np)(e.channel_id, e.id),
                 this.deleteMessage(e.channel_id, e.id, !0));
         },
         revealMessage(e, t) {

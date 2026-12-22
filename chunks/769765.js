@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(46653),
     o = n(734057),
     d = n(808728),
-    c = n(71393),
-    u = n(652215);
+    u = n(71393),
+    c = n(652215);
 let _ = null,
     E = {},
     f = null;
@@ -26,7 +26,7 @@ function p(e) {
         (n[null != t.parent_id ? t.parent_id : "null"] ?? n.null).push({ channel: t, index: -1 });
     }
     return (
-        t[u.rbe.GUILD_CATEGORY].forEach((e) => {
+        t[c.rbe.GUILD_CATEGORY].forEach((e) => {
             let { channel: t } = e;
             (n._categories.push({ channel: t, index: -1 }), (n[t.id] = []));
         }),
@@ -63,12 +63,12 @@ function N(e, t) {
     return null != n && ((E[n] = void 0), n === _ && p(n), !0);
 }
 function C() {
-    p(u.YYv);
+    p(c.YYv);
 }
 class O extends i.Ay.Store {
     static displayName = "GuildCategoryStore";
     initialize() {
-        (this.waitFor(d.A, c.A, l.default, o.A, s.A), this.syncWith([s.A], C));
+        (this.waitFor(d.A, u.A, l.default, o.A, s.A), this.syncWith([s.A], C));
     }
     getCategories(e) {
         return null != e ? (E[e] ?? p(e)) : h;

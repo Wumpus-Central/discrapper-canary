@@ -7,13 +7,13 @@ let s = ["post", "carousel", "server_row", "game_card"],
 function d(e) {
     return (0, i.isPlainObject)(e);
 }
-function c(e, t) {
+function u(e, t) {
     if (0 === t.length || l.test(t)) return !1;
     let n = `${t}:`,
         i = e.slice(n.length);
     return e.startsWith(n) && i.length > 0 && !l.test(i);
 }
-function u(e) {
+function c(e) {
     if (!d(e.value)) return !1;
     switch (e.type) {
         case a.Y.JOIN_GUILD:
@@ -70,7 +70,7 @@ n.d(
                     !d(e) ||
                     "string" != typeof e.id ||
                     "string" != typeof e.type ||
-                    !c(e.id, e.type) ||
+                    !u(e.id, e.type) ||
                     !d(e.layout) ||
                     !Array.isArray(e.actions)
                 )
@@ -79,7 +79,7 @@ n.d(
                 if (!e.actions.every((e) => d(e) && Object.values(a.Y).includes(e.type))) return f("unknown_action");
                 if (void 0 !== e.client_eligibility && "notifications_permission" !== e.client_eligibility)
                     return f("unknown_eligibility");
-                if (!e.actions.every(u)) return f("invalid_card");
+                if (!e.actions.every(c)) return f("invalid_card");
                 return {
                     ok: !0,
                     card: {
@@ -128,7 +128,7 @@ n.d(
                 return f("invalid_card");
             }
         },
-        lH: c,
+        lH: u,
         oF: function (e) {
             return (
                 ("server" === e.type && "server_row" === e.layout.type) ||

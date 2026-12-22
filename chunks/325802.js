@@ -2,15 +2,15 @@ var r = n(477900);
 n(582128);
 var i = n(866665),
     l = n(805251),
-    a = n(278416),
-    s = n(146587),
+    s = n(278416),
+    a = n(146587),
     u = n(629486);
 function o(e) {
     let { promotion: t, children: n } = e;
     return (0, r.jsx)(i.m, {
         position: "top",
         asContainer: !0,
-        text: s.intl.formatToPlainString(s.t.cNtuKF, { offerName: t.displayName }),
+        text: a.intl.formatToPlainString(a.t.cNtuKF, { offerName: t.displayName }),
         children: n,
     });
 }
@@ -25,9 +25,9 @@ n.d(
                 children: (0, r.jsx)("span", {
                     className: u.h,
                     children: (0, r.jsx)(l.E, {
-                        type: { text: s.intl.string(s.t["nb5PC/"]) },
+                        type: { text: a.intl.string(a.t["nb5PC/"]) },
                         variant: "expressive",
-                        icon: a.TagIcon,
+                        icon: s.TagIcon,
                     }),
                 }),
             });
@@ -37,9 +37,9 @@ n.d(
             return (0, r.jsx)(o, {
                 promotion: t,
                 children: (0, r.jsx)(l.E, {
-                    type: { text: s.intl.string(s.t["nb5PC/"]) },
+                    type: { text: a.intl.string(a.t["nb5PC/"]) },
                     variant: "inverted",
-                    icon: a.TagIcon,
+                    icon: s.TagIcon,
                 }),
             });
         },

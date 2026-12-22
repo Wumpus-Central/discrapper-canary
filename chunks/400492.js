@@ -6,7 +6,7 @@ var r = n(626584),
     o = n(257645);
 i = n(946261).WebAudioSound;
 let d = new r.A("SoundUtils");
-function c(e, t) {
+function u(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 1,
         r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : o.a.DEFAULT,
         a = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
@@ -22,9 +22,9 @@ n.d(
                 i = arguments.length > 3 ? arguments[3] : void 0,
                 r = arguments.length > 4 ? arguments[4] : void 0;
             if (l.A.disableSounds) return;
-            let u = (0, s.A)(i ?? a.A.getSoundpack());
-            null == u && d.log(`Unable to find sound for pack name: ${i}`);
-            let _ = c(u[e] ?? e, e, t, r?.outputChannel ?? o.a.DEFAULT, r?.trackNotificationFailure ?? !1);
+            let c = (0, s.A)(i ?? a.A.getSoundpack());
+            null == c && d.log(`Unable to find sound for pack name: ${i}`);
+            let _ = u(c[e] ?? e, e, t, r?.outputChannel ?? o.a.DEFAULT, r?.trackNotificationFailure ?? !1);
             return (
                 null != n
                     ? _.playWithListener().then((e) => {
@@ -34,11 +34,11 @@ n.d(
                 _
             );
         },
-        Qh: c,
+        Qh: u,
         aN: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 1,
                 i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : o.a.DEFAULT;
-            return c((0, s.A)(t)[e] ?? e, e, n, i);
+            return u((0, s.A)(t)[e] ?? e, e, n, i);
         },
     },
 );

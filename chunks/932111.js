@@ -5,7 +5,7 @@ let s = "<file:(\\d{16}-[a-z0-9]{6})>",
     l = RegExp(s, "g"),
     o = new RegExp(s),
     d = i.createContext(null);
-function c(e) {
+function u(e) {
     return o.test(e);
 }
 n.d(
@@ -14,12 +14,12 @@ n.d(
     {
         $c: l,
         DW: function (e, t) {
-            if (null == e || !c(t)) return e;
+            if (null == e || !u(t)) return e;
             let n = new Set([...new Set(Array.from(t.matchAll(l), (e) => e[1]))]);
             return e.filter((e) => null == e.id || !n.has(e.id));
         },
         Fu: d,
-        aW: c,
+        aW: u,
         dG: function (e, t) {
             let n = t.toLowerCase();
             return "" === n

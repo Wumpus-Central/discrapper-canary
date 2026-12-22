@@ -12,9 +12,9 @@ n.d(
             let n = (0, i.bG)([s.A], () => s.A.getChannel(t)),
                 a = (0, i.bG)([r.default], () => r.default.getId() === e.id),
                 d = (0, i.bG)([l.A], () => l.A.isFriend(e.id)),
-                c = n?.type,
-                u = null != c && o.kvI.CALLABLE.has(c);
-            return d && !a && !e.bot && !e.system && !e.isProvisional && u;
+                u = n?.type,
+                c = null != u && o.kvI.CALLABLE.has(u);
+            return d && !a && !e.bot && !e.system && !e.isProvisional && c;
         },
         p: function (e) {
             if (!o.kvI.CALLABLE.has(e.type)) return !1;

@@ -5,8 +5,8 @@ var i = n(91871),
     l = n(536637),
     o = n.n(l),
     d = n(855986),
-    c = n(73153),
-    u = n(587895),
+    u = n(73153),
+    c = n(587895),
     _ = n(787763),
     E = n(651743),
     f = n(773669),
@@ -93,7 +93,7 @@ function W() {
             .map((i) =>
                 (function (e, t, n, i, r) {
                     if (!r && t.has(e.id)) return null;
-                    let a = u.A.getApplication(e.id);
+                    let a = c.A.getApplication(e.id);
                     if (null == a) return null;
                     let s = j(a, n);
                     return (t.add(e.id), (0, R.XZ)(e) || T.A.isInstalled(e.id, e.branchId))
@@ -126,7 +126,7 @@ function W() {
             ...i
                 .map((i) =>
                     (function (e, t, n, i) {
-                        let r = null != e ? u.A.getApplication(e) : null;
+                        let r = null != e ? c.A.getApplication(e) : null;
                         if (null == r || null == e || t.has(e)) return null;
                         let a = j(r, n);
                         return (
@@ -174,7 +174,7 @@ function W() {
 class Y extends d.Ay.Store {
     static displayName = "ApplicationViewStore";
     initialize() {
-        (this.syncWith([u.A, h.A, E.A, _.Ay, T.A, S.A, I.A, m.A, p.A, A.A], W, 200),
+        (this.syncWith([c.A, h.A, E.A, _.Ay, T.A, S.A, I.A, m.A, p.A, A.A], W, 200),
             this.syncWith([g.A, f.default], () => !0));
     }
     get applicationFilterQuery() {
@@ -202,7 +202,7 @@ class Y extends d.Ay.Store {
         return w;
     }
 }
-let K = new Y(c.h, {
+let K = new Y(u.h, {
     LIBRARY_APPLICATION_FILTER_UPDATE: function (e) {
         let { query: t } = e;
         U = t;

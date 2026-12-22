@@ -6,8 +6,8 @@ var i = n(778858),
     l = n(345942),
     o = n(498642),
     d = n(71393),
-    c = n(129230),
-    u = n(652215);
+    u = n(129230),
+    c = n(652215);
 n.d(
     t,
     {},
@@ -22,8 +22,8 @@ n.d(
                 categoryId: s,
                 isTagSearch: l,
             } = e;
-            c.default.track(u.HAw.SEARCH_RESULT_VIEWED, {
-                search_type: l ? u.I4_.GUILD_DISCOVERY_TAG : u.I4_.GUILD_DISCOVERY,
+            u.default.track(c.HAw.SEARCH_RESULT_VIEWED, {
+                search_type: l ? c.I4_.GUILD_DISCOVERY_TAG : c.I4_.GUILD_DISCOVERY,
                 load_id: t,
                 search_id: n,
                 total_results: void 0 !== r ? r.length : null,
@@ -35,7 +35,7 @@ n.d(
         },
         PU: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null;
-            c.default.track(u.HAw.GUILD_DISCOVERY_EXITED, {
+            u.default.track(c.HAw.GUILD_DISCOVERY_EXITED, {
                 load_id: e,
                 guild_ids_viewed: t,
                 recommendations_source: n,
@@ -45,7 +45,7 @@ n.d(
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                 o = arguments.length > 3 ? arguments[3] : void 0,
                 {
-                    channelId: c,
+                    channelId: u,
                     onSuccess: _,
                     joinSource: E,
                     loadId: f,
@@ -57,21 +57,21 @@ n.d(
                 m = { sourceLocationStack: o, state: { analyticsSource: t } };
             if (null != p && null != p.joinedAt)
                 A &&
-                    (null == c
+                    (null == u
                         ? (0, l.u)(e, { ...m, openChannel: h })
-                        : (0, r.A)(u.BVt.CHANNEL(e, c, n.messageId), { ...m, navigationReplace: !0, openChannel: !0 }));
+                        : (0, r.A)(c.BVt.CHANNEL(e, u, n.messageId), { ...m, navigationReplace: !0, openChannel: !0 }));
             else if (null != p && a.A.isLurking(e))
                 A &&
                     (await i.A.transitionToGuildSync(
                         e,
                         {
                             ...m,
-                            welcomeModalChannelId: c,
-                            navigationReplace: null != c,
-                            openChannel: h || null != c,
+                            welcomeModalChannelId: u,
+                            navigationReplace: null != u,
+                            openChannel: h || null != u,
                             search: I.location.search,
                         },
-                        c,
+                        u,
                         n.messageId,
                     ));
             else {
@@ -82,12 +82,12 @@ n.d(
                             e,
                             {
                                 ...m,
-                                welcomeModalChannelId: c,
-                                navigationReplace: null != c,
-                                openChannel: h || null != c,
+                                welcomeModalChannelId: u,
+                                navigationReplace: null != u,
+                                openChannel: h || null != u,
                                 search: I.location.search,
                             },
-                            c,
+                            u,
                             n.messageId,
                         )));
             }
@@ -95,11 +95,11 @@ n.d(
         },
         br: function (e) {
             let { withCounts: t, offset: n } = e;
-            c.default.track(u.HAw.GUILD_DISCOVERY_SEARCH_START, { with_counts: t, offset: n });
+            u.default.track(c.HAw.GUILD_DISCOVERY_SEARCH_START, { with_counts: t, offset: n });
         },
         cf: function (e) {
             let t = a.A.getLoadId(e);
-            c.default.track(u.HAw.GUILD_DISCOVERY_GUILD_JOIN_CLICKED, {
+            u.default.track(c.HAw.GUILD_DISCOVERY_GUILD_JOIN_CLICKED, {
                 guild_id: e,
                 load_id: t,
                 guild_size: o.A.getMemberCount(e),
@@ -107,15 +107,15 @@ n.d(
         },
         fd: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-            c.default.track(u.HAw.SEARCH_STARTED, {
-                search_type: u.I4_.GUILD_DISCOVERY,
+            u.default.track(c.HAw.SEARCH_STARTED, {
+                search_type: c.I4_.GUILD_DISCOVERY,
                 load_id: e,
                 location: n.location,
                 category_id: t,
             });
         },
         gp: function (e) {
-            c.default.track(u.HAw.SEARCH_CLOSED, { load_id: e });
+            u.default.track(c.HAw.SEARCH_CLOSED, { load_id: e });
         },
         jE: function (e) {
             return {
@@ -140,7 +140,7 @@ n.d(
         },
         jb: function (e) {
             let { categoryId: t, error: n, willRequestRetry: i, isRequestRetry: r } = e;
-            c.default.track(u.HAw.GUILD_DISCOVERY_SEARCH_FAILED, {
+            u.default.track(c.HAw.GUILD_DISCOVERY_SEARCH_FAILED, {
                 category_id: t,
                 request_status: n.status,
                 request_error_code: n.code,
@@ -150,7 +150,7 @@ n.d(
         },
         uf: function (e) {
             let { categoryId: t } = e;
-            c.default.track(u.HAw.GUILD_DISCOVERY_GET_FEATURED_GUILDS_FAILED, { category_id: t });
+            u.default.track(c.HAw.GUILD_DISCOVERY_GET_FEATURED_GUILDS_FAILED, { category_id: t });
         },
     },
 );

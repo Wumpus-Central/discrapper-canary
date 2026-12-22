@@ -5,11 +5,11 @@ var i = n(284009),
     l = n(365971);
 let o = null,
     d = new Map(),
-    c = new Set();
-function u(e) {
+    u = new Set();
+function c(e) {
     let t = d.get(e);
     return null == t
-        ? (c.has(e) || console.warn("Window state not initialized", e),
+        ? (u.has(e) || console.warn("Window state not initialized", e),
           { isElementFullscreen: !1, focused: !1, windowSize: { width: 0, height: 0 }, visible: !1 })
         : t;
 }
@@ -17,14 +17,14 @@ class _ extends a.Ay.Store {
     static displayName = "WindowStore";
     isFocused() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : (0, l.Xg)();
-        return u(e).focused;
+        return c(e).focused;
     }
     isAppFocused() {
         return null != this.getFocusedWindowId();
     }
     isVisible() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : (0, l.Xg)();
-        return u(e).visible;
+        return c(e).visible;
     }
     getFocusedWindowId() {
         let e = null;
@@ -40,11 +40,11 @@ class _ extends a.Ay.Store {
     }
     isElementFullScreen() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : (0, l.Xg)();
-        return u(e).isElementFullscreen;
+        return c(e).isElementFullscreen;
     }
     windowSize() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : (0, l.Xg)();
-        return u(e).windowSize;
+        return c(e).windowSize;
     }
 }
 let E = new _(s.h, {
@@ -58,31 +58,31 @@ let E = new _(s.h, {
         );
     },
     WINDOW_FULLSCREEN_CHANGE: function (e) {
-        let t = u(e.windowId);
+        let t = c(e.windowId);
         return (
             t.isElementFullscreen !== e.isElementFullscreen &&
             (d.set(e.windowId, { ...t, isElementFullscreen: e.isElementFullscreen }), !0)
         );
     },
     WINDOW_FOCUS: function (e) {
-        let t = u(e.windowId);
+        let t = c(e.windowId);
         return (
             t.focused !== e.focused &&
             (e.focused && (o = e.windowId), d.set(e.windowId, { ...t, focused: e.focused }), !0)
         );
     },
     WINDOW_RESIZED: function (e) {
-        let t = u(e.windowId);
+        let t = c(e.windowId);
         return (
             (t.windowSize.width !== e.width || t.windowSize.height !== e.height) &&
             (d.set(e.windowId, { ...t, windowSize: { width: e.width, height: e.height } }), !0)
         );
     },
     WINDOW_UNLOAD: function (e) {
-        return (c.add(e.windowId), d.delete(e.windowId), o === e.windowId && (o = null), !0);
+        return (u.add(e.windowId), d.delete(e.windowId), o === e.windowId && (o = null), !0);
     },
     WINDOW_VISIBILITY_CHANGE: function (e) {
-        let t = u(e.windowId);
+        let t = c(e.windowId);
         return t.visible !== e.visible && (d.set(e.windowId, { ...t, visible: e.visible }), !0);
     },
 });

@@ -7,10 +7,10 @@ var i = n(439372),
     o = n(501503),
     d = n(461207);
 n(575279);
-let c = new (s())({ max: 10 });
-function u() {
+let u = new (s())({ max: 10 });
+function c() {
     let e = !1;
-    for (let t of c.keys()) null == d.A.getConversation(t) && null == d.A.getRecordRequestId(t) && (c.del(t), (e = !0));
+    for (let t of u.keys()) null == d.A.getConversation(t) && null == d.A.getRecordRequestId(t) && (u.del(t), (e = !0));
     return e;
 }
 class _ extends o.A {
@@ -19,23 +19,23 @@ class _ extends o.A {
         this.waitFor(d.A);
     }
     hasConversation(e) {
-        return c.has(e);
+        return u.has(e);
     }
     getRetainedConversationIds() {
-        return c.keys();
+        return u.keys();
     }
 }
 let E = new _(l.h, {
     CONVERSATION_PREVIEW_OPEN: function (e) {
         let { conversationId: t } = e;
-        if (!0 === c.get(t)) return !1;
-        c.set(t, !0);
+        if (!0 === u.get(t)) return !1;
+        u.set(t, !0);
     },
-    CONVERSATION_FETCH_FAILURE: u,
-    CHANNEL_DELETE: u,
-    GUILD_DELETE: u,
+    CONVERSATION_FETCH_FAILURE: c,
+    CHANNEL_DELETE: c,
+    GUILD_DELETE: c,
     LOGOUT: function () {
-        c.reset();
+        u.reset();
     },
 });
 var f = n(120570);

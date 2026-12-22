@@ -30,25 +30,25 @@ function d(e, t, n) {
     let i = e.length,
         a = t(i, 1) >>> 0,
         d = s(),
-        c = 0;
-    for (; c < i; c++) {
-        let t = e.charCodeAt(c);
+        u = 0;
+    for (; u < i; u++) {
+        let t = e.charCodeAt(u);
         if (t > 127) break;
-        d[a + c] = t;
+        d[a + u] = t;
     }
-    if (c !== i) {
-        (0 !== c && (e = e.slice(c)), (a = n(a, i, (i = c + 3 * e.length), 1) >>> 0));
-        let t = o(e, s().subarray(a + c, a + i));
-        ((c += t.written), (a = n(a, i, c, 1) >>> 0));
+    if (u !== i) {
+        (0 !== u && (e = e.slice(u)), (a = n(a, i, (i = u + 3 * e.length), 1) >>> 0));
+        let t = o(e, s().subarray(a + u, a + i));
+        ((u += t.written), (a = n(a, i, u, 1) >>> 0));
     }
-    return ((r = c), a);
+    return ((r = u), a);
 }
-let c = null;
-function u() {
+let u = null;
+function c() {
     return (
-        (null === c || !0 === c.buffer.detached || (void 0 === c.buffer.detached && c.buffer !== i.memory.buffer)) &&
-            (c = new DataView(i.memory.buffer)),
-        c
+        (null === u || !0 === u.buffer.detached || (void 0 === u.buffer.detached && u.buffer !== i.memory.buffer)) &&
+            (u = new DataView(i.memory.buffer)),
+        u
     );
 }
 let _ = new ("u" < typeof TextDecoder ? (0, e.require)("util").TextDecoder : TextDecoder)("utf-8", {
@@ -316,7 +316,7 @@ n.d(
         Oy: function (e, t) {
             let n = d(String(t), i.__wbindgen_malloc, i.__wbindgen_realloc),
                 a = r;
-            (u().setInt32(e + 4, a, !0), u().setInt32(e + 0, n, !0));
+            (c().setInt32(e + 4, a, !0), c().setInt32(e + 0, n, !0));
         },
         PJ: function (e, t) {
             e.headers = t;
@@ -386,7 +386,7 @@ n.d(
         Tp: function (e, t) {
             let n = d(t.url, i.__wbindgen_malloc, i.__wbindgen_realloc),
                 a = r;
-            (u().setInt32(e + 4, a, !0), u().setInt32(e + 0, n, !0));
+            (c().setInt32(e + 4, a, !0), c().setInt32(e + 0, n, !0));
         },
         U8: function (e, t) {
             return e == t;
@@ -578,10 +578,10 @@ n.d(
                 try {
                     let l = d(e, i.__wbindgen_malloc, i.__wbindgen_realloc),
                         o = r,
-                        c = i.apexlaunchlatch_command(l, o);
-                    var a = c[0],
-                        s = c[1];
-                    if (c[3]) throw ((a = 0), (s = 0), m(c[2]));
+                        u = i.apexlaunchlatch_command(l, o);
+                    var a = u[0],
+                        s = u[1];
+                    if (u[3]) throw ((a = 0), (s = 0), m(u[2]));
                     return ((t = a), (n = s), E(a, s));
                 } finally {
                     i.__wbindgen_free(t, n, 1);
@@ -680,7 +680,7 @@ n.d(
             let n = "string" == typeof t ? t : void 0;
             var a = h(n) ? 0 : d(n, i.__wbindgen_malloc, i.__wbindgen_realloc),
                 s = r;
-            (u().setInt32(e + 4, s, !0), u().setInt32(e + 0, a, !0));
+            (c().setInt32(e + 4, s, !0), c().setInt32(e + 0, a, !0));
         },
         qv: function (e) {
             return "object" == typeof e && null !== e;
@@ -730,7 +730,7 @@ ${t.stack}`
                     i.__wbindgen_realloc,
                 ),
                 a = r;
-            (u().setInt32(e + 4, a, !0), u().setInt32(e + 0, n, !0));
+            (c().setInt32(e + 4, a, !0), c().setInt32(e + 0, n, !0));
         },
         s5: function () {
             return A(function (e, t) {
@@ -745,7 +745,7 @@ ${t.stack}`
         },
         sW: function (e, t) {
             let n = "number" == typeof t ? t : void 0;
-            (u().setFloat64(e + 8, h(n) ? 0 : n, !0), u().setInt32(e + 0, !h(n), !0));
+            (c().setFloat64(e + 8, h(n) ? 0 : n, !0), c().setInt32(e + 0, !h(n), !0));
         },
         ss: function (e, t) {
             e.status = t;

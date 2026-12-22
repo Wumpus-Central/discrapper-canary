@@ -14,18 +14,18 @@ function d(e, t) {
     }
     return n.size > 0 ? Array.from(n) : void 0;
 }
-function c(e) {
+function u(e) {
     let { quest: t } = e;
     return null != t.config.taskConfigV2.tasks[r.n.PLAY_ON_DESKTOP];
 }
-function u(e) {
+function c(e) {
     return null != e.config.taskConfigV2.tasks[r.n.ACHIEVEMENT_IN_PLATFORM];
 }
 function _(e) {
     return null != e.config.taskConfigV2.tasks[r.n.PLAY_ACTIVITY];
 }
 function E(e) {
-    return null != e && c({ quest: e });
+    return null != e && u({ quest: e });
 }
 function f(e) {
     return (t) => e.some((e) => null != t.config.taskConfigV2.tasks[e]);
@@ -66,9 +66,9 @@ function R(e, t) {
 function y(e) {
     let { quest: t, taskType: n, includeTaskTypes: s = r.o.ALL } = e,
         d = t.config.taskConfigV2,
-        c = n ?? Object.values(d.tasks).filter((e) => s.has(e.type))[0]?.type,
-        u = d.tasks[c] ?? d.tasks[r.n.STREAM_ON_DESKTOP];
-    if (null == u)
+        u = n ?? Object.values(d.tasks).filter((e) => s.has(e.type))[0]?.type,
+        c = d.tasks[u] ?? d.tasks[r.n.STREAM_ON_DESKTOP];
+    if (null == c)
         return (
             (0, o.RF)(Error(`Quest ${t.id} has no task matching the include filters`), {
                 tags: { source: "_getTaskDetailsForType" },
@@ -76,7 +76,7 @@ function y(e) {
             }),
             null
         );
-    let _ = u.target,
+    let _ = c.target,
         E = (function (e, t) {
             let n = t.target;
             if (e.userStatus?.completedAt != null) return n;
@@ -101,7 +101,7 @@ function y(e) {
                 })(e, t),
             );
             return Math.max((0, i.floor)(r, 2), 0);
-        })(t, u),
+        })(t, c),
         f = Object.values(d.tasks).find(O),
         A = f?.applications?.map((e) => e.id);
     return {
@@ -109,7 +109,7 @@ function y(e) {
         targetSeconds: _,
         targetMinutes: Math.ceil(_ / a.A.Seconds.MINUTE),
         percentComplete: R(_, E),
-        taskType: c,
+        taskType: u,
         applications: A,
     };
 }
@@ -134,7 +134,7 @@ n.d(
             return t?.[0];
         },
         GL: g,
-        Hi: u,
+        Hi: c,
         I6: function (e) {
             return null != e.config.taskConfigV2.tasks[r.n.ACHIEVEMENT_IN_GAME];
         },
@@ -186,7 +186,7 @@ n.d(
             let a =
                 ((n = e),
                 (i = t),
-                u(n)
+                c(n)
                     ? y({ quest: n, taskType: r.n.ACHIEVEMENT_IN_PLATFORM })
                     : A(n)
                       ? {
@@ -264,12 +264,12 @@ n.d(
             return b(e.targetSeconds - e.progressSeconds);
         },
         no: function (e) {
-            return !S(e) && c({ quest: e });
+            return !S(e) && u({ quest: e });
         },
         pU: function (e) {
             return d(e, [r.n.PLAY_ON_DESKTOP]);
         },
-        t: c,
+        t: u,
         uD: h,
         vS: function (e) {
             let t = d(e, [r.n.PLAY_ACTIVITY]);

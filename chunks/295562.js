@@ -2,8 +2,8 @@
     n.d(t, {
         CaptchaCancelError: () => _,
         CaptchaError: () => d,
-        emitCaptchaDistributionMetric: () => u,
-        extractCaptchaPropsFromResponse: () => c,
+        emitCaptchaDistributionMetric: () => c,
+        extractCaptchaPropsFromResponse: () => u,
     }));
 var i,
     r = n(196765),
@@ -13,7 +13,7 @@ var i,
 let o = (0, r.v)((e) => ({ captchaServeVolume: {} }));
 n(320028);
 var d = (((i = {}).CANCEL = "cancel"), (i.ERROR = "error"), (i.EXPIRED = "expired"), i);
-function c(e) {
+function u(e) {
     return {
         captchaService: e.captcha_service,
         sitekey: e.captcha_sitekey,
@@ -26,7 +26,7 @@ function c(e) {
         },
     };
 }
-function u(e) {
+function c(e) {
     (0 === Object.keys(o.getState().captchaServeVolume).length &&
         setTimeout(
             () =>

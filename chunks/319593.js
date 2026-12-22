@@ -12,9 +12,9 @@ n.d(
                     onDismiss: l,
                     onSelectIndex: o,
                     onPick: d,
-                    onAltEnter: c,
+                    onAltEnter: u,
                 } = t,
-                u = a;
+                c = a;
             switch (e.key.toLowerCase()) {
                 case "escape":
                     (e.preventDefault(), e.stopPropagation(), n.length > 0 ? s("") : l());
@@ -25,29 +25,29 @@ n.d(
                     return;
                 case "enter": {
                     if (-1 === a) return;
-                    if ((e.preventDefault(), e.altKey)) return void c?.(e);
+                    if ((e.preventDefault(), e.altKey)) return void u?.(e);
                     let t = r[a];
                     null != t && d(t, e);
                     return;
                 }
                 case "arrowup":
-                    u = (0, i.Vv)(i.vB.UP, a, r);
+                    c = (0, i.Vv)(i.vB.UP, a, r);
                     break;
                 case "arrowdown":
-                    u = (0, i.Vv)(i.vB.DOWN, a, r);
+                    c = (0, i.Vv)(i.vB.DOWN, a, r);
                     break;
                 case "n":
                     if (!e.ctrlKey) return;
-                    u = (0, i.Vv)(i.vB.DOWN, a, r);
+                    c = (0, i.Vv)(i.vB.DOWN, a, r);
                     break;
                 case "p":
                     if (!e.ctrlKey) return;
-                    u = (0, i.Vv)(i.vB.UP, a, r);
+                    c = (0, i.Vv)(i.vB.UP, a, r);
                     break;
                 default:
                     return;
             }
-            (e.preventDefault(), o(u));
+            (e.preventDefault(), o(c));
         },
     },
 );

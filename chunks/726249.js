@@ -5,16 +5,16 @@ var i = n(582128),
 let l = { base: n(723702).isPlatformEmbedded ? void 0 : "Discord" },
     o = 0,
     d = { count: 3, onlyWhenBlurred: !1, interval: 1e3 },
-    c = (0, a.h)(() => ({ titles: [l], notificationCount: void 0, flashQueue: [] }));
-function u(e) {
-    c.setState((t) => ({ flashQueue: t.flashQueue.filter((t) => t.id !== e) }));
+    u = (0, a.h)(() => ({ titles: [l], notificationCount: void 0, flashQueue: [] }));
+function c(e) {
+    u.setState((t) => ({ flashQueue: t.flashQueue.filter((t) => t.id !== e) }));
 }
 function _(e) {
     i.useEffect(
         () => (
-            (0, s.r)(() => c.setState((t) => ({ titles: [e, ...t.titles] }))),
+            (0, s.r)(() => u.setState((t) => ({ titles: [e, ...t.titles] }))),
             () => {
-                (0, s.r)(() => c.setState((t) => ({ titles: t.titles.filter((t) => t !== e) })));
+                (0, s.r)(() => u.setState((t) => ({ titles: t.titles.filter((t) => t !== e) })));
             }
         ),
         [...Object.values(e)],
@@ -33,7 +33,7 @@ n.d(
                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
             i.useEffect(() => {
                 function e() {
-                    c.setState({ flashQueue: [] });
+                    u.setState({ flashQueue: [] });
                 }
                 return (
                     document.addEventListener("focusin", e, { capture: !0 }),
@@ -41,7 +41,7 @@ n.d(
                 );
             }, []);
             let t = (function () {
-                let [e, t] = c((e) => {
+                let [e, t] = u((e) => {
                         let { flashQueue: t } = e,
                             n = (function (e) {
                                 let t, n, i;
@@ -69,12 +69,12 @@ n.d(
                             return;
                         }
                         if (document.hasFocus() && t.onlyWhenBlurred) {
-                            (u(t.id), a(!1));
+                            (c(t.id), a(!1));
                             return;
                         }
                         let e = setInterval(() => {
                             if (s.current >= t.count) {
-                                (u(t.id), a(!1));
+                                (c(t.id), a(!1));
                                 return;
                             }
                             a((e) => !e || ((s.current += 1), !1));
@@ -93,12 +93,12 @@ n.d(
             let t = { ...d, ...e, id: o++ };
             return (
                 (t.count = Math.max(t.count, t.messages.length)),
-                c.setState((e) => ({ flashQueue: [...e.flashQueue, t] })),
-                () => u(t.id)
+                u.setState((e) => ({ flashQueue: [...e.flashQueue, t] })),
+                () => c(t.id)
             );
         },
         sF: function (e) {
-            (0, s.r)(() => c.setState({ notificationCount: e }));
+            (0, s.r)(() => u.setState({ notificationCount: e }));
         },
     },
 );

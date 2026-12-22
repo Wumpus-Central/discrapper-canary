@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(194261),
     o = n(512474),
     d = n(445567),
-    c = n(451394),
-    u = n(163328),
+    u = n(451394),
+    c = n(163328),
     _ = n(276293),
     E = n(11779),
     f = n(446057),
@@ -70,7 +70,7 @@ n.d(
                     });
                     break;
                 case "stage":
-                    r = (0, i.jsx)(c.StageIcon, {
+                    r = (0, i.jsx)(u.StageIcon, {
                         size: "lg",
                         color: "currentColor",
                         className: P.Kk,
@@ -86,7 +86,7 @@ n.d(
                     });
                     break;
                 case "thread":
-                    r = (0, i.jsx)(u.ThreadIcon, {
+                    r = (0, i.jsx)(c.ThreadIcon, {
                         size: "md",
                         color: "currentColor",
                         className: P.Kk,

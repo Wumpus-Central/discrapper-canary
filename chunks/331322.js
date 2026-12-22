@@ -18,8 +18,8 @@ n.d(
                 as: n = "div",
                 gap: r = 8,
                 direction: s = "vertical",
-                align: c = "stretch",
-                justify: u = "start",
+                align: u = "stretch",
+                justify: c = "start",
                 wrap: _ = !1,
                 padding: E = 0,
                 fullWidth: f = !0,
@@ -31,8 +31,8 @@ n.d(
             } = e;
             return (0, i.jsx)(n, {
                 ref: p,
-                "data-align": c,
-                "data-justify": u,
+                "data-align": u,
+                "data-justify": c,
                 "data-direction": s,
                 "data-wrap": _,
                 "data-full-width": f,

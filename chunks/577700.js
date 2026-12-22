@@ -15,8 +15,8 @@ n.d(
         E: async function (e, t) {
             let n,
                 d = performance.now(),
-                c = 0,
-                u = [];
+                u = 0,
+                c = [];
             switch (e.type) {
                 case "channel":
                     n = o.Rsh.APPLICATION_COMMAND_INDEX_CHANNEL(e.channelId);
@@ -31,8 +31,8 @@ n.d(
                     n = o.Rsh.APPLICATION_COMMAND_INDEX_APPLICATION(e.applicationId);
             }
             async function _(t) {
-                return c >= 3
-                    ? (u.push(1002),
+                return u >= 3
+                    ? (c.push(1002),
                       f({ error: !0 }),
                       r.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_FETCH_FAILURE", target: e }))
                     : (await new Promise((e) => setTimeout(e, t)), E());
@@ -40,14 +40,14 @@ n.d(
             let E = () =>
                 i.Bo.get({
                     url: n,
-                    retries: 3 - c - 1,
+                    retries: 3 - u - 1,
                     signal: t.signal,
-                    onRequestCreated: () => c++,
+                    onRequestCreated: () => u++,
                     rejectWithError: !1,
                 }).then(
                     (t) =>
                         202 === t.status
-                            ? (u.push(202), _(5e3))
+                            ? (c.push(202), _(5e3))
                             : (f({ error: !1 }),
                               r.h.dispatch({
                                   type: "APPLICATION_COMMAND_INDEX_FETCH_SUCCESS",
@@ -56,12 +56,12 @@ n.d(
                               })),
                     (n) => {
                         if (t.signal.aborted) {
-                            (u.push(1001), f({ error: !0 }));
+                            (c.push(1001), f({ error: !0 }));
                             return;
                         }
                         return 429 === n.status
-                            ? (u.push(429), _(n.body.retry_after * s.A.Millis.SECOND))
-                            : (u.push(n.status ?? 1e3),
+                            ? (c.push(429), _(n.body.retry_after * s.A.Millis.SECOND))
+                            : (c.push(n.status ?? 1e3),
                               f({ error: !0 }),
                               r.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_FETCH_FAILURE", target: e }));
                     },
@@ -74,7 +74,7 @@ n.d(
                     error: r,
                     aborted: t.signal.aborted,
                     include_applications: !0,
-                    retries: Math.max(c - 1, 0),
+                    retries: Math.max(u - 1, 0),
                     kind: null,
                     command_type: null,
                     url: n,
@@ -93,7 +93,7 @@ n.d(
                                 (0, l.xb)(e);
                         }
                     })(e),
-                    failure_statuses: u,
+                    failure_statuses: c,
                 });
             }
             await E();

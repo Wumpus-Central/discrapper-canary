@@ -5,8 +5,8 @@ var r = n(855986),
     l = n(773669);
 let o = new Map(),
     d = new Set(),
-    c = new Set(),
     u = new Set(),
+    c = new Set(),
     _ = new Map(),
     E = new Map(),
     f = new Map();
@@ -24,7 +24,7 @@ function A(e) {
             t);
     (_.set(e.id, i),
         d.delete(e.id),
-        u.delete(e.id),
+        c.delete(e.id),
         e.bundled_sku_ids?.forEach((t) => {
             o.set(t, e.id);
         }),
@@ -43,8 +43,8 @@ function I(e) {
 function p() {
     ((o = new Map()),
         (d = new Set()),
-        (c = new Set()),
         (u = new Set()),
+        (c = new Set()),
         (_ = new Map()),
         (E = new Map()),
         (f = new Map()));
@@ -69,7 +69,7 @@ class g extends r.il {
         return d.has(e);
     }
     isFetchingGoogleSkuIds(e) {
-        return c.has(e);
+        return u.has(e);
     }
     getFetchingSkuIds() {
         return [...d.keys()];
@@ -82,17 +82,17 @@ class g extends r.il {
         if (null != t) return this.get(t);
     }
     didFetchingSkuFail(e) {
-        return u.has(e);
+        return c.has(e);
     }
 }
 let T = new g(a.h, {
     STORE_LISTINGS_FETCH_START: function (e) {
         let { skuId: t, withGoogleSkuIds: n } = e;
-        (d.add(t), !0 === n && c.add(t));
+        (d.add(t), !0 === n && u.add(t));
     },
     STORE_LISTINGS_FETCH_FAIL: function (e) {
         let { skuId: t, withGoogleSkuIds: n } = e;
-        (d.delete(t), u.add(t), !0 === n && c.delete(t));
+        (d.delete(t), c.add(t), !0 === n && u.delete(t));
     },
     STORE_LISTINGS_FETCH_SUCCESS: function (e) {
         let { storeListings: t } = e;
@@ -100,7 +100,7 @@ let T = new g(a.h, {
     },
     STORE_LISTING_FETCH_SUCCESS: function (e) {
         let { storeListing: t, withGoogleSkuIds: n } = e;
-        (h(t), !0 === n && c.delete(t.sku.id));
+        (h(t), !0 === n && u.delete(t.sku.id));
     },
     GIFT_CODE_RESOLVE_SUCCESS: function (e) {
         let { giftCode: t } = e;
@@ -117,7 +117,7 @@ let T = new g(a.h, {
     },
     SKU_FETCH_FAIL: function (e) {
         let { skuId: t } = e;
-        (d.delete(t), u.add(t));
+        (d.delete(t), c.add(t));
     },
     SKUS_FETCH_SUCCESS: function (e) {
         let { guildId: t, skus: n } = e;

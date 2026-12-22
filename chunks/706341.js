@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(334738),
     o = n(849171),
     d = n(976860),
-    c = n(217366),
-    u = n(661191),
+    u = n(217366),
+    c = n(661191),
     _ = n(932883),
     E = n(398269),
     f = n(849077),
@@ -24,8 +24,8 @@ let h = (0, i.throttle)(async function (e) {
                       n = [];
                   for (let i of e) {
                       if (t[i]?.loadState === f.Ve.LOADED) continue;
-                      let e = c.Ay.lastMessageId(i),
-                          r = null != e && u.default.age(e) > f.V$;
+                      let e = u.Ay.lastMessageId(i),
+                          r = null != e && c.default.age(e) > f.V$;
                       if (n.length >= 5 || r) break;
                       let a = s.A.fetchMessages({ channelId: i, limit: 50, feature: f.j5 });
                       !1 !== a && null != a && n.push(a);
@@ -91,8 +91,8 @@ n.d(
                     isUnread: i,
                     isSidebar: a,
                     viewId: o,
-                    track: c = !0,
-                    autoTriggeredOnInboxOpen: u = !1,
+                    track: u = !0,
+                    autoTriggeredOnInboxOpen: c = !1,
                 } = e;
                 (r.h.dispatch({
                     type: "NOTIFICATIONS_INBOX_ITEM_CLICK",
@@ -100,7 +100,7 @@ n.d(
                     channelId: n.id,
                     isUnread: i,
                 }),
-                    c && (0, _.Ml)({ interactionType: _.X8.CLICK, message: t, viewId: o }),
+                    u && (0, _.Ml)({ interactionType: _.X8.CLICK, message: t, viewId: o }),
                     i &&
                         l.I_(
                             t.channel_id,
@@ -116,7 +116,7 @@ n.d(
                     s.A.trackJump(n.id, t.id, f.XU));
                 let E = a ? A.gNP : n.guild_id,
                     h = A.BVt.CHANNEL(E, n.id, t.id);
-                u && a ? (0, d.bG)(h) : (0, d.pX)(h);
+                c && a ? (0, d.bG)(h) : (0, d.pX)(h);
             },
         },
     },

@@ -10,26 +10,26 @@ n.d(
     {},
     {
         r: function (e) {
-            let { children: t, className: n, style: a, variant: c = "body-sm/medium" } = e,
-                u = r.useRef(null),
+            let { children: t, className: n, style: a, variant: u = "body-sm/medium" } = e,
+                c = r.useRef(null),
                 _ = r.useRef(null),
                 [E, f] = r.useState(null),
                 A = r.useCallback(() => {
-                    let e = u.current,
+                    let e = c.current,
                         t = _.current;
                     if (null == e || null == t) return;
                     let n = t.scrollWidth - e.clientWidth;
                     f(n > 0 ? n : null);
                 }, []);
             return (
-                (0, l.g)(u, A, [t]),
+                (0, l.g)(c, A, [t]),
                 (0, i.jsx)("div", {
-                    ref: u,
+                    ref: c,
                     className: s()(d.kL, n),
                     "data-marquee-overflow": null != E,
                     style: a,
                     children: (0, i.jsx)(o.E, {
-                        variant: c,
+                        variant: u,
                         color: "none",
                         tag: "span",
                         ref: _,

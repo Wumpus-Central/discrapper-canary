@@ -8,7 +8,7 @@ let s = {},
 function d(e) {
     return "packetsSent" in e;
 }
-function c(e, t, n, i, r) {
+function u(e, t, n, i, r) {
     let a = i.find((e) => "video" === e.type);
     if (
         (null == n &&
@@ -31,9 +31,9 @@ function c(e, t, n, i, r) {
     let s = d(a) ? (a.packetsSent ?? 0) : (a.packetsReceived ?? 0),
         l = (d(a), a.packetsLost ?? 0),
         o = d(a) ? (a.frameRateEncode ?? 0) : (a.frameRateDecode ?? 0),
-        c = a.resolution?.height ?? 0,
-        u = d(a) ? (a.videoEntropy ?? 0) : 0;
-    ((n.numDatapoints += 1), (n.frameRateAggregated += o), (n.resolutionAggregated += c), (n.entropyAggregated += u));
+        u = a.resolution?.height ?? 0,
+        c = d(a) ? (a.videoEntropy ?? 0) : 0;
+    ((n.numDatapoints += 1), (n.frameRateAggregated += o), (n.resolutionAggregated += u), (n.entropyAggregated += c));
     let _ = r?.find((e) => "video" === e.type);
     if (null != _ && t >= n.minVersion) {
         n.numDatapoints -= 1;
@@ -56,12 +56,12 @@ function c(e, t, n, i, r) {
         n
     );
 }
-function u(e, t, n, i) {
+function c(e, t, n, i) {
     null == e[t] && (e[t] = {});
     let r = a.default.getId();
-    for (let a of ((e[t][r] = c(n.version, i?.version ?? 0, e[t][r], n.stats.rtp.outbound, i?.stats.rtp.outbound)),
+    for (let a of ((e[t][r] = u(n.version, i?.version ?? 0, e[t][r], n.stats.rtp.outbound, i?.stats.rtp.outbound)),
     Object.keys(n.stats.rtp.inbound)))
-        e[t][a] = c(n.version, i?.version ?? 0, e[t][a], n.stats.rtp.inbound[a], i?.stats.rtp.inbound[a]);
+        e[t][a] = u(n.version, i?.version ?? 0, e[t][a], n.stats.rtp.inbound[a], i?.stats.rtp.inbound[a]);
 }
 function _(e, t) {
     (l[e]?.[t] != null && delete l[e][t], o[e]?.[t] != null && delete o[e][t]);
@@ -104,8 +104,8 @@ let A = new f(r.h, {
                 i in s || (s[i] = []),
                 s[i].push(e),
                 s[i].length > 30 && (t = s[i].shift()),
-                u(o, i, e, E(i, 15) ?? void 0),
-                u(l, i, e, t));
+                c(o, i, e, E(i, 15) ?? void 0),
+                c(l, i, e, t));
         }
     },
     MEDIA_ENGINE_CONNECTION_STATS_HISTORY_RESET: function (e) {

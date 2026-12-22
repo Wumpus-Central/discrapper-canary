@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(617617),
     o = n(24898),
     d = n(309010),
-    c = n(287809),
-    u = n(965162);
+    u = n(287809),
+    c = n(965162);
 let _ = !1,
     E = null,
     f = !1,
@@ -16,11 +16,11 @@ let _ = !1,
     I = !1,
     p = !1;
 function m(e) {
-    let t = c.default.getCurrentUser();
+    let t = u.default.getCurrentUser();
     if (null == t) return !1;
     let n = e;
     return (
-        null == n && (n = (0, u.Hk)(l.A.settings.voiceAndVideo?.videoBackgroundFilterDesktop, t.id)),
+        null == n && (n = (0, c.Hk)(l.A.settings.voiceAndVideo?.videoBackgroundFilterDesktop, t.id)),
         null != d.Ay.getVoiceChannelId() && o.Ay.isVideoEnabled() && null != n
     );
 }
@@ -30,7 +30,7 @@ function g() {
 class T extends i.Ay.Store {
     static displayName = "VideoBackgroundStore";
     initialize() {
-        (this.waitFor(o.Ay, d.Ay, s.Ay, l.A, c.default), this.syncWith([d.Ay, o.Ay], g));
+        (this.waitFor(o.Ay, d.Ay, s.Ay, l.A, u.default), this.syncWith([d.Ay, o.Ay], g));
     }
     get videoFilterAssets() {
         return h;

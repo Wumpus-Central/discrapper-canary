@@ -6,8 +6,8 @@ var r = n(192308),
     l = n(665303),
     o = n(753502),
     d = n(734057),
-    c = n(987877),
-    u = n(143145);
+    u = n(987877),
+    c = n(143145);
 function _(e) {
     let { node: t, output: n, state: _, options: E } = e,
         f = d.A.getChannel(t.channelId),
@@ -15,7 +15,7 @@ function _(e) {
             ? void 0
             : (e) => {
                   (E.shouldStopPropagation && e?.stopPropagation(),
-                      (0, c.o)(t.guildId, t.channelId, t.messageId, t.conversationId),
+                      (0, u.o)(t.guildId, t.channelId, t.messageId, t.conversationId),
                       E.shouldCloseDefaultModals && (0, r.s7)());
               },
         h = (0, l.A)({ channelId: t.channelId, originalLink: t.originalLink, messageId: t.messageId }),
@@ -34,7 +34,7 @@ function _(e) {
             children: [
                 null != t.inContent ? n(t.inContent, _) : null,
                 null != t.inContent ? (0, i.jsx)(s.A, {}) : null,
-                (0, u.tj)(t, n, _),
+                (0, c.tj)(t, n, _),
             ],
         },
         _.key,

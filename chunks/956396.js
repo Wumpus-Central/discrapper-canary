@@ -13,17 +13,17 @@ function o(e) {
     return { packs: t, packsById: n, packIdByEmojiId: i };
 }
 let d = { packs: [], packsById: {}, packIdByEmojiId: {}, fetchState: "NOT_FETCHED" },
-    c = d,
-    u = [],
+    u = d,
+    c = [],
     _ = !1,
-    E = u,
+    E = c,
     f = new Set();
 function A() {
     return s.G.getConfig({ location: "emoji_pack_store" }, { autoTrackExposure: !1 }).enabled;
 }
 function h() {
-    let e = _ ? c.packs.flatMap((e) => (e.available ? e.emojis.filter((e) => e.available) : [])) : u;
-    f = new Set((E = e.length > 0 ? e : u).map((e) => e.id));
+    let e = _ ? u.packs.flatMap((e) => (e.available ? e.emojis.filter((e) => e.available) : [])) : c;
+    f = new Set((E = e.length > 0 ? e : c).map((e) => e.id));
 }
 function I() {
     let e = A();
@@ -33,19 +33,19 @@ class p extends i.Ay.PersistedStore {
     static displayName = "EmojiPackStore";
     static persistKey = "EmojiPackStore";
     initialize(e) {
-        ((c = { ...o(Array.isArray(e?.packs) ? e.packs : []), fetchState: "NOT_FETCHED" }),
+        ((u = { ...o(Array.isArray(e?.packs) ? e.packs : []), fetchState: "NOT_FETCHED" }),
             (_ = A()),
             h(),
             this.syncWith([a.A], I));
     }
     getState() {
-        return { packs: c.packs };
+        return { packs: u.packs };
     }
     getFetchState() {
-        return c.fetchState;
+        return u.fetchState;
     }
     getPacks() {
-        return c.packs;
+        return u.packs;
     }
     getIndexablePackEmojis() {
         return E;
@@ -54,11 +54,11 @@ class p extends i.Ay.PersistedStore {
         return f.has(e.id);
     }
     getPack(e) {
-        return c.packsById[e];
+        return u.packsById[e];
     }
     getPackForEmoji(e) {
-        let t = c.packIdByEmojiId[e];
-        return null != t ? c.packsById[t] : void 0;
+        let t = u.packIdByEmojiId[e];
+        return null != t ? u.packsById[t] : void 0;
     }
     getEmoji(e) {
         return this.getPackForEmoji(e)?.emojis.find((t) => t.id === e);
@@ -66,15 +66,15 @@ class p extends i.Ay.PersistedStore {
 }
 let m = new p(r.h, {
     LOGOUT: function () {
-        ((c = d), h());
+        ((u = d), h());
     },
     EMOJI_PACKS_FETCH_START: function () {
-        if ("FETCHING" === c.fetchState) return !1;
-        c = { ...c, fetchState: "FETCHING" };
+        if ("FETCHING" === u.fetchState) return !1;
+        u = { ...u, fetchState: "FETCHING" };
     },
     EMOJI_PACKS_FETCH_SUCCESS: function (e) {
         let { packs: t } = e;
-        ((c = {
+        ((u = {
             ...o(
                 t.map((e) => ({
                     id: e.id,
@@ -106,6 +106,6 @@ let m = new p(r.h, {
             h());
     },
     EMOJI_PACKS_FETCH_FAIL: function () {
-        c = { ...c, fetchState: "FAILED" };
+        u = { ...u, fetchState: "FAILED" };
     },
 });

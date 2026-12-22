@@ -12,16 +12,16 @@ var l = t(477900),
     x = t(365199),
     f = t(834730),
     h = t(192308),
-    p = t(954040),
-    j = t(165862),
+    j = t(954040),
+    p = t(165862),
     I = t(477782),
     v = t(241326),
     C = t(442433),
     b = t(775602),
     A = t(915089),
     E = t(46653),
-    y = t(183555),
-    N = t(735321),
+    N = t(183555),
+    y = t(735321),
     k = t(384377),
     T = t(518477),
     D = t(146587),
@@ -58,10 +58,10 @@ function w(e) {
 }
 function R(e) {
     let { children: n, widget: i, targetRef: r, additionalMenuItems: a } = e,
-        { trackUserProfileEditAction: s } = (0, y.NJ)();
+        { trackUserProfileEditAction: s } = (0, N.NJ)();
     function o(e) {
         if (e.shiftKey) {
-            ((0, N.qA)(i),
+            ((0, y.qA)(i),
                 s({ action: "WIDGET_REMOVED", ...i.getProfileEditAnalyticsOptions() }),
                 (0, k.XA)(T.jM.WIDGET_REMOVED));
             return;
@@ -245,14 +245,14 @@ function R(e) {
             { stackingBehavior: "stack" },
         );
     }
-    return (0, l.jsx)(p.Y, {
+    return (0, l.jsx)(j.Y, {
         targetElementRef: r,
         align: "top",
         position: "right",
         disablePointerEvents: !1,
         renderPopout: (e) => {
             let { closePopout: n } = e;
-            return (0, l.jsx)(j.W, {
+            return (0, l.jsx)(p.W, {
                 "data-menu-migrated": !0,
                 navId: "user-profile-widget-context-menu",
                 onClose: () => {
@@ -285,7 +285,7 @@ t.d(
     {
         A: function (e) {
             let { widget: n, className: t, buttonRef: i, additionalMenuItems: r } = e,
-                s = (0, N.L)(n),
+                s = (0, y.L)(n),
                 o = (0, A.GV)();
             return (0, l.jsx)(R, {
                 targetRef: i,

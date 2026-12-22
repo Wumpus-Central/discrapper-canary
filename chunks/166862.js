@@ -5,13 +5,13 @@ var i = n(855986),
     l = n(723702),
     o = n(861382),
     d = n(652215);
-let c = new Map(),
-    u = new Map(),
+let u = new Map(),
+    c = new Map(),
     _ = new Map();
 function E(e) {
     return (
-        u.has(e) ||
-            u.set(e, {
+        c.has(e) ||
+            c.set(e, {
                 commandId: o.A.getActiveCommand(e)?.id,
                 optionName: o.A.getActiveOptionName(e),
                 optionNameToAutocompleteQueries: new Map(),
@@ -23,11 +23,11 @@ function E(e) {
                 lastErrored: !1,
                 lastResponseNonce: void 0,
             }),
-        u.get(e)
+        c.get(e)
     );
 }
 function f() {
-    return (c.clear(), u.clear(), !0);
+    return (u.clear(), c.clear(), !0);
 }
 let A = (0, l.xl)();
 function h(e) {
@@ -36,7 +36,7 @@ function h(e) {
 }
 function I(e, t) {
     let n = o.A.getActiveOptionName(e),
-        i = u.get(e);
+        i = c.get(e);
     return (
         null != i &&
         (t !== i.commandId || n !== i.optionName) &&
@@ -97,8 +97,8 @@ let m = new p(r.h, {
         if (null != l) return ((s.lastErrored = !1), s.optionNameToLastResults.set(r, l), !0);
         let o = s.optionNameToNonce.get(r);
         if (
-            (null != o && c.delete(o),
-            c.set(t, { channelId: n, query: i, name: r }),
+            (null != o && u.delete(o),
+            u.set(t, { channelId: n, query: i, name: r }),
             _.set(t, new Date()),
             s.optionNameToNonce.set(r, t),
             s.optionNameToFailedQuery.delete(r),
@@ -108,14 +108,14 @@ let m = new p(r.h, {
     },
     APPLICATION_COMMAND_AUTOCOMPLETE_RESPONSE: function (e) {
         let { choices: t, nonce: n } = e,
-            i = c.get(n);
+            i = u.get(n);
         if (null == i) return !1;
-        c.delete(n);
+        u.delete(n);
         let r = E(i.channelId);
         null == r.optionNameToAutocompleteQueries.get(i.name) &&
             r.optionNameToAutocompleteQueries.set(i.name, new Map());
         let l = A && o.A.getActiveOption(i.channelId)?.type === a.n4.INTEGER,
-            u =
+            c =
                 t?.map((e) => {
                     let { value: t, name_localized: n, name: i } = e;
                     return { displayName: n ?? i, name: i, value: (t = l ? Number(t) : t) };
@@ -126,12 +126,12 @@ let m = new p(r.h, {
             (0, s.zV)(d.HAw.APPLICATION_COMMAND_OPTION_STRING_AUTOCOMPLETE_PERFORMANCE, {
                 duration_ms: h,
                 error: !1,
-                num_options: u.length,
+                num_options: c.length,
             }),
             _.delete(n),
-            r.optionNameToAutocompleteQueries.get(i.name)?.set(i.query, u),
+            r.optionNameToAutocompleteQueries.get(i.name)?.set(i.query, c),
             r.optionNameToLastQuery.get(i.name) === i.query &&
-                ((r.lastErrored = !1), r.optionNameToLastResults.set(i.name, u)),
+                ((r.lastErrored = !1), r.optionNameToLastResults.set(i.name, c)),
             (r.lastResponseNonce = n),
             !0
         );
@@ -139,9 +139,9 @@ let m = new p(r.h, {
     INTERACTION_FAILURE: function (e) {
         let { nonce: t } = e;
         if (null == t) return !1;
-        let n = c.get(t);
+        let n = u.get(t);
         if (null == n) return !1;
-        c.delete(t);
+        u.delete(t);
         let i = _.get(t),
             r = null != i ? new Date().getTime() - i.getTime() : 0;
         ((0, s.zV)(d.HAw.APPLICATION_COMMAND_OPTION_STRING_AUTOCOMPLETE_PERFORMANCE, { duration_ms: r, error: !0 }),

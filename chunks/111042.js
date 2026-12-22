@@ -5,8 +5,8 @@ var i,
     l = n(73153),
     o = (((i = {})[(i.FETCHING = 0)] = "FETCHING"), (i[(i.FETCHED = 1)] = "FETCHED"), (i[(i.ERROR = 2)] = "ERROR"), i);
 let d = [],
-    c = {},
     u = {},
+    c = {},
     _ = {};
 function E(e) {
     let { surface: t, activeState: n } = e;
@@ -20,17 +20,17 @@ class f extends s.Ay.Store {
     }
     getFetchState(e) {
         let { surface: t, activeState: n } = e;
-        return u[E({ surface: t, activeState: n })];
+        return c[E({ surface: t, activeState: n })];
     }
     getCollections(e) {
         let { surface: t, activeState: n } = e;
-        return c[E({ surface: t, activeState: n })] ?? d;
+        return u[E({ surface: t, activeState: n })] ?? d;
     }
 }
 let A = new f(l.h, {
     APPLICATION_DIRECTORY_FETCH_COLLECTIONS: function (e) {
         let { surface: t, activeState: n } = e;
-        u = { ...u, [E({ surface: t, activeState: n })]: 0 };
+        c = { ...c, [E({ surface: t, activeState: n })]: 0 };
     },
     APPLICATION_DIRECTORY_FETCH_COLLECTIONS_SUCCESS: function (e) {
         var t;
@@ -46,13 +46,13 @@ let A = new f(l.h, {
                     );
                 })),
                 a().sortBy(t, ["position", "id"]));
-        ((c = { ...c, [s]: l }), (u = { ...u, [s]: 1 }));
+        ((u = { ...u, [s]: l }), (c = { ...c, [s]: 1 }));
         let o = Date.now();
         _ = { ..._, [s]: o };
     },
     APPLICATION_DIRECTORY_FETCH_COLLECTIONS_FAILURE: function (e) {
         let { surface: t, activeState: n } = e;
-        u = { ...u, [E({ surface: t, activeState: n })]: 2 };
+        c = { ...c, [E({ surface: t, activeState: n })]: 2 };
     },
 });
 n.d(t, {}, { A: A, e: o });

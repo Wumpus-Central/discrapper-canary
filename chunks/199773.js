@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(392121),
     o = n(256787),
     d = n(652215);
-let c = new a.A("DCF"),
-    u = !1,
+let u = new a.A("DCF"),
+    c = !1,
     _ = {
         numberOfDCsShownToday: 0,
         dailyCapPeriodStart: null,
@@ -68,13 +68,13 @@ class f extends i.Ay.PersistedStore {
         (n.setHours(0, 0, 0, 0),
             null != _.dailyCapPeriodStart &&
                 _.dailyCapPeriodStart < n.getTime() &&
-                ((_.numberOfDCsShownToday = 0), (_.dailyCapPeriodStart = null), (u = !1)));
+                ((_.numberOfDCsShownToday = 0), (_.dailyCapPeriodStart = null), (c = !1)));
         let i = _.numberOfDCsShownToday >= 3;
         return (
             i &&
-                !u &&
-                ((u = !0),
-                c.info("Daily cap in effect, suppressing fatigable content until tomorrow", {
+                !c &&
+                ((c = !0),
+                u.info("Daily cap in effect, suppressing fatigable content until tomorrow", {
                     shown_dcs: _.numberOfDCsShownToday,
                 })),
             i
@@ -83,7 +83,7 @@ class f extends i.Ay.PersistedStore {
 }
 let A = new f(r.h, {
     LOGOUT: function () {
-        ((u = !1),
+        ((c = !1),
             (_ = {
                 ..._,
                 dismissibleContentSeenDuringSession: new Set(),
@@ -122,7 +122,7 @@ let A = new f(r.h, {
                 }
                 ((_.numberOfDCsShownToday += 1),
                     3 === _.numberOfDCsShownToday &&
-                        c.info("Daily cap reached", { dismissible_content: t, shown_dcs: _.numberOfDCsShownToday }),
+                        u.info("Daily cap reached", { dismissible_content: t, shown_dcs: _.numberOfDCsShownToday }),
                     _.numberOfDCsShownToday > 3 &&
                         s.default.track(d.HAw.DCF_CAP_EXCEEDED, {
                             cap_type: "daily_cap",
@@ -147,7 +147,7 @@ let A = new f(r.h, {
         _.lastDismissed = null != t ? { content: t, guildId: n } : null;
     },
     DCF_RESET: function () {
-        ((u = !1),
+        ((c = !1),
             (_.dailyCapPeriodStart = null),
             (_.numberOfDCsShownToday = 0),
             (_.dismissibleContentSeenDuringSession = new Set()),

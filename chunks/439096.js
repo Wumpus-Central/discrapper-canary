@@ -6,8 +6,8 @@ var r = n(837381),
     l = n(942875),
     o = n(807348),
     d = n(21234),
-    c = n(395251),
-    u = n(782618),
+    u = n(395251),
+    c = n(782618),
     _ = n(454992);
 n.d(
     t,
@@ -35,7 +35,7 @@ n.d(
                             className: _.G2,
                             children: f.map((e) =>
                                 (0, i.jsx)(
-                                    u.A,
+                                    c.A,
                                     {
                                         channel: t,
                                         interactive: n,
@@ -44,7 +44,7 @@ n.d(
                                         inNitroLockedSection: h,
                                         openUpsellForSound: () => {
                                             (A?.(), !(0, l.LS)(e))
-                                                ? (0, c.p)(E)
+                                                ? (0, u.p)(E)
                                                 : (0, d.af)({
                                                       source: d.ET.QUICK_ACCESS,
                                                       subtype: d.TH.QUICK_ACCESS_LOCKED_SOUND,

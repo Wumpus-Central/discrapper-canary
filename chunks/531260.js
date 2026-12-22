@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(536637),
     o = n.n(l),
     d = n(447732),
-    c = n(931093),
-    u = n(855986),
+    u = n(931093),
+    c = n(855986),
     _ = n(339048),
     E = n(964486),
     f = n(287809),
@@ -24,9 +24,9 @@ function T(e) {
             currentUser: r,
             premiumSubscription: s,
             fetchedAllEntitlements: l,
-            excludeReverseTrialFromCountdown: c,
+            excludeReverseTrialFromCountdown: u,
         } = e,
-        u = {
+        c = {
             isFractionalPremiumActive: !1,
             fractionalState: g.xc.NONE,
             startsAt: o()(0),
@@ -36,8 +36,8 @@ function T(e) {
             unactivatedUnits: [],
             fetched: l,
         };
-    if (t) return { ...u, fetched: !1 };
-    if (null == r || (0 === n.length && 0 === i.length)) return u;
+    if (t) return { ...c, fetched: !1 };
+    if (null == r || (0 === n.length && 0 === i.length)) return c;
     let _ = n
         .filter((e) => null != e.endsAt && null != e.startsAt)
         .sort((e, t) =>
@@ -53,7 +53,7 @@ function T(e) {
     let E = _[0] ?? null,
         f = g.xc.NONE;
     null != E && (f = null != s && s.status === m.Dmq.PAUSED ? g.xc.FP_SUB_PAUSED : g.xc.FP_ONLY);
-    let A = c && E?.sourceType === d.G.REVERSE_TRIAL;
+    let A = u && E?.sourceType === d.G.REVERSE_TRIAL;
     return {
         isFractionalPremiumActive: null != E,
         fractionalState: f,
@@ -83,11 +83,11 @@ n.d(
                 } = arguments.length > 0 && void 0 !== arguments[0]
                     ? arguments[0]
                     : { forceFetch: !1, excludeReverseTrial: !1, excludeReverseTrialFromCountdown: !1 },
-                r = (0, u.bG)([f.default], () => f.default.getCurrentUser()),
-                a = (0, u.yK)([h.A], () => h.A.getFractionalPremium({ excludeReverseTrial: t })),
-                l = (0, u.bG)([h.A], () => h.A.fetchedAllEntitlements),
-                o = (0, u.yK)([h.A], () => h.A.getUnactivatedFractionalPremiumUnits()),
-                d = (0, u.bG)([A.A], () => A.A.getPremiumTypeSubscription()),
+                r = (0, c.bG)([f.default], () => f.default.getCurrentUser()),
+                a = (0, c.yK)([h.A], () => h.A.getFractionalPremium({ excludeReverseTrial: t })),
+                l = (0, c.bG)([h.A], () => h.A.fetchedAllEntitlements),
+                o = (0, c.yK)([h.A], () => h.A.getUnactivatedFractionalPremiumUnits()),
+                d = (0, c.bG)([A.A], () => A.A.getPremiumTypeSubscription()),
                 [I, p] = i.useState(
                     T({
                         isFetching:
@@ -102,7 +102,7 @@ n.d(
                 );
             return (
                 (0, E.Ay)(() => {
-                    (S(e, r) && (0, _.qw)({ entitlementType: c.z.FRACTIONAL_REDEMPTION }), N(r) && (0, _.LM)(g.tv));
+                    (S(e, r) && (0, _.qw)({ entitlementType: u.z.FRACTIONAL_REDEMPTION }), N(r) && (0, _.LM)(g.tv));
                 }),
                 i.useEffect(() => {
                     let e = T({

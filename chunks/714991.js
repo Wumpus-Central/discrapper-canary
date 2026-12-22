@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(664343),
     o = n(306471),
     d = n(101277),
-    c = n(478016),
-    u = n(565787),
+    u = n(478016),
+    c = n(565787),
     _ = n(152578),
     E = n(816166),
     f = n(403362),
@@ -21,8 +21,8 @@ class p extends r.PureComponent {
                 badgeStrokeColor: a,
                 tooltipColor: o = l.ST.Colors.BRAND,
                 tooltipPosition: d,
-                tooltipDelay: c,
-                size: u = 16,
+                tooltipDelay: u,
+                size: c = 16,
                 badgeColor: E,
                 iconClassName: A,
                 flowerStarClassName: p,
@@ -50,14 +50,14 @@ class p extends r.PureComponent {
         return (0, i.jsx)(l.ST, {
             color: o,
             position: d,
-            delay: c,
+            delay: u,
             text: m,
             children: (l) =>
                 5 === e || 4 === e
                     ? (0, i.jsx)("div", {
                           ...l,
                           className: s()(n, r),
-                          style: { width: u, height: u },
+                          style: { width: c, height: c },
                           children: (0, i.jsx)(t, { className: s()(I.Kk, A), color: "currentColor" }),
                       })
                     : (0, i.jsx)(_.A, {
@@ -66,7 +66,7 @@ class p extends r.PureComponent {
                           flowerStarClassName: p,
                           color: E,
                           stroke: a,
-                          size: u,
+                          size: c,
                           children: (0, i.jsx)(t, { size: "xxs", className: s()(I.Kk, A), color: "currentColor" }),
                       }),
         });
@@ -81,11 +81,11 @@ class p extends r.PureComponent {
               : t.has(A.GuildFeatures.HUB)
                 ? this.renderBadge(5, d.HubIcon, I.e4)
                 : t.has(A.GuildFeatures.VERIFIED) && t.has(A.GuildFeatures.PARTNERED)
-                  ? this.renderBadge(3, c.CheckmarkSmallIcon, I.zr)
+                  ? this.renderBadge(3, u.CheckmarkSmallIcon, I.zr)
                   : t.has(A.GuildFeatures.VERIFIED)
-                    ? this.renderBadge(2, c.CheckmarkSmallIcon, I.zr)
+                    ? this.renderBadge(2, u.CheckmarkSmallIcon, I.zr)
                     : t.has(A.GuildFeatures.PARTNERED)
-                      ? this.renderBadge(0, (0, u.k)(E.A), I._I)
+                      ? this.renderBadge(0, (0, c.k)(E.A), I._I)
                       : null;
     }
 }

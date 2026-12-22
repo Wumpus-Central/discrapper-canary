@@ -5,8 +5,8 @@ var i = n(7584),
     l = n(129230),
     o = n(652215),
     d = n(406535),
-    c = n(146587);
-function u(e) {
+    u = n(146587);
+function c(e) {
     return null == e.id ? i.Ay.convertSurrogateToName(e.name) : `:${e.name}:`;
 }
 n.d(
@@ -16,7 +16,7 @@ n.d(
         IN: function (e, t, n) {
             return (n === r.v6.BURST && !0 === t) || (n === r.v6.NORMAL && !0 === e);
         },
-        b3: u,
+        b3: c,
         i6: function (e, t) {
             if (null != t.id) {
                 let n = null != e.id ? `${e.id}` : e.id;
@@ -37,8 +37,8 @@ n.d(
         mb: function (e, t, n, i) {
             let r;
             return (
-                (r = i ? (e ? c.t.i9DXqM : c.t["Z/l+qu"]) : e ? c.t.CLuzw5 : c.t.PirBBE),
-                c.intl.formatToPlainString(r, { reactions: t, emojiName: u(n)?.replace(/[:_]/g, " ")?.trim() ?? "" })
+                (r = i ? (e ? u.t.i9DXqM : u.t["Z/l+qu"]) : e ? u.t.CLuzw5 : u.t.PirBBE),
+                u.intl.formatToPlainString(r, { reactions: t, emojiName: c(n)?.replace(/[:_]/g, " ")?.trim() ?? "" })
             );
         },
         n4: function (e, t) {

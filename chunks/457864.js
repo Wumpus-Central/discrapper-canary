@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(435558),
     o = n(761929),
     d = n(775602),
-    c = n(333007),
-    u = n(615300),
+    u = n(333007),
+    c = n(615300),
     _ = n(621466),
     E = n(652215);
 class f extends r.PureComponent {
@@ -31,9 +31,9 @@ class f extends r.PureComponent {
     };
     constructor(e) {
         super(e);
-        let t = new u.A.Value(e.initialX),
-            n = new u.A.Value(e.initialY);
-        this.state = { dragging: !1, position: new u.A.ValueXY({ x: t, y: n }) };
+        let t = new c.A.Value(e.initialX),
+            n = new c.A.Value(e.initialY);
+        this.state = { dragging: !1, position: new c.A.ValueXY({ x: t, y: n }) };
     }
     componentDidMount() {
         let { initialX: e, initialY: t } = this.props;
@@ -48,7 +48,7 @@ class f extends r.PureComponent {
             r = !(arguments.length > 4) || void 0 === arguments[4] || arguments[4];
         r && this.grabDimensions();
         let a = this.translate(e, t);
-        u.A.spring(this.state.position, { toValue: { x: a.x, y: a.y }, ...n }).start(i);
+        c.A.spring(this.state.position, { toValue: { x: a.x, y: a.y }, ...n }).start(i);
     }
     setPosition(e, t) {
         let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2];
@@ -81,7 +81,7 @@ class f extends r.PureComponent {
             { className: n, children: r } = this.props,
             a = [0, 1],
             s = ["0px", "1px"],
-            l = u.A.accelerate({
+            l = c.A.accelerate({
                 pointerEvents: e ? "none" : "auto",
                 cursor: e ? "grabbing" : null != this.props.selector ? "auto" : "grab",
                 transform: [
@@ -90,7 +90,7 @@ class f extends r.PureComponent {
                 ],
                 ...this.props.style,
             });
-        return (0, i.jsx)(u.A.div, {
+        return (0, i.jsx)(c.A.div, {
             ref: this._ref,
             className: n,
             onMouseDown: this.handleMouseDown,
@@ -157,14 +157,14 @@ class f extends r.PureComponent {
                     null,
                     !1,
                 ),
-                (0, c.flushSync)(() => {
+                (0, u.flushSync)(() => {
                     (this.setState({ dragging: s }), a || t?.(e.clientX, e.clientY), n?.(e.clientX, e.clientY));
                 })));
     };
     handleMouseUp = (e) => {
         (this._removeListeners(),
             this.state.dragging &&
-                (0, c.flushSync)(() => {
+                (0, u.flushSync)(() => {
                     this.setState({ dragging: !1 });
                     let { onDragEnd: t } = this.props,
                         n = "pointercancel" === e.type ? this._lastPointer : { x: e.clientX, y: e.clientY };
@@ -194,8 +194,8 @@ function S(e) {
             onResize: a,
             onResizeEnd: l,
             resizeConfig: d,
-            position: c,
-            hasToolbarAbove: u,
+            position: u,
+            hasToolbarAbove: c,
         } = e,
         _ = (0, o.A)({
             minDimension: d.minWidth,
@@ -203,7 +203,7 @@ function S(e) {
             resizableDomNodeRef: t,
             onElementResize: a,
             onElementResizeEnd: l,
-            orientation: g[c],
+            orientation: g[u],
             usePointerEvents: !0,
         }),
         f = r.useCallback(
@@ -219,7 +219,7 @@ function S(e) {
         );
     return (0, i.jsx)("div", {
         onPointerDown: f,
-        className: s()(I.Di, m[c], { [I.nq]: u && (c === E.CUs.BOTTOM_LEFT || c === E.CUs.BOTTOM_RIGHT) }),
+        className: s()(I.Di, m[u], { [I.nq]: c && (u === E.CUs.BOTTOM_LEFT || u === E.CUs.BOTTOM_RIGHT) }),
     });
 }
 class N extends r.PureComponent {
@@ -285,20 +285,20 @@ class N extends r.PureComponent {
                 dockedRect: o,
                 getDockedRectPositionY: d,
             } = this.props,
-            c = Math.round(n),
-            u = Math.round(l - r - this._boundHeight),
+            u = Math.round(n),
+            c = Math.round(l - r - this._boundHeight),
             _ = Math.round(i),
             f = Math.round(s - a - this._boundWidth);
         if (null != o) return { y: d?.(o.y) ?? o.y ?? 0, x: o?.x ?? 0 };
         switch (e) {
             case E.CUs.TOP_LEFT:
-                return { y: c, x: _ };
-            case E.CUs.BOTTOM_LEFT:
                 return { y: u, x: _ };
+            case E.CUs.BOTTOM_LEFT:
+                return { y: c, x: _ };
             case E.CUs.TOP_RIGHT:
-                return { y: c, x: f };
-            default:
                 return { y: u, x: f };
+            default:
+                return { y: c, x: f };
         }
     }
     setPosition(e) {
@@ -464,15 +464,15 @@ class N extends r.PureComponent {
                 hidden: a,
                 roundCorners: l,
                 className: o,
-                position: c,
-                resizeConfig: u,
+                position: u,
+                resizeConfig: c,
             } = this.props,
             _ = this.getWidth(),
             E = {};
         return (
             null != r
                 ? (E = { transform: `translate3d(${r.x}, ${r.y}, 0)`, width: r.width, height: r.height })
-                : null != u &&
+                : null != c &&
                   (E = {
                       width: _,
                       transition:
@@ -486,7 +486,7 @@ class N extends r.PureComponent {
                     position: "relative",
                     aspectRatio: this.props.aspectRatio,
                     height: this.props.fixedHeight,
-                    maxWidth: u?.maxWidth,
+                    maxWidth: c?.maxWidth,
                 }),
             !0 === this.props.isMediaPip &&
                 (E = {
@@ -511,14 +511,14 @@ class N extends r.PureComponent {
                 onDragEnd: this.handleDragEnd,
                 children: [
                     (0, i.jsx)("div", { ref: this.handleSetInnerDivRef, style: E, children: this.props.children }),
-                    null != u
+                    null != c
                         ? (0, i.jsx)(S, {
                               onResizeStart: this.handleResizeStart,
                               onResize: this.handleResize,
                               onResizeEnd: this.handleResizeEnd,
                               resizableNode: this._innerDivRef,
-                              resizeConfig: u,
-                              position: c,
+                              resizeConfig: c,
+                              position: u,
                               hasToolbarAbove: (n ?? 0) > 0,
                           })
                         : null,
@@ -535,8 +535,8 @@ let C = r.memo(function (e) {
             maxX: l,
             maxY: o,
             onWindowMove: d,
-            onWindowResize: c,
-            onWindowHeightChange: u,
+            onWindowResize: u,
+            onWindowHeightChange: c,
             dockedRect: _,
             pictureInPictureComponents: f,
             appContext: h,
@@ -566,9 +566,9 @@ let C = r.memo(function (e) {
         }, []),
         b = r.useCallback(
             (e, t) => {
-                u?.(t);
+                c?.(t);
             },
-            [u],
+            [c],
         ),
         D = r.useMemo(() => n.some((e) => e.component === E.o1q.ACTIVITY), [n]),
         v = r.useMemo(() => n.some((e) => e.component === E.o1q.FRAME), [n]);
@@ -583,7 +583,7 @@ let C = r.memo(function (e) {
                       id: t.id,
                       hidden: t.hidden,
                       onMove: d,
-                      onResize: c,
+                      onResize: u,
                       onHeightChange: b,
                       onDragStart: y,
                       onDragEnd: L,

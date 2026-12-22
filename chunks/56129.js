@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(847374),
     o = n(939249),
     d = n(365199),
-    c = n(827343),
-    u = n(688810),
+    u = n(827343),
+    c = n(688810),
     _ = n(429913),
     E = n(525788),
     f = n(384059),
@@ -56,8 +56,8 @@ n.d(
                     onMouseMove: s,
                     onMouseLeave: l,
                     onJumpToChannel: d,
-                    idle: c,
-                    users: u,
+                    idle: u,
+                    users: c,
                     embeddedActivity: E,
                 } = e,
                 f = (0, _.A)([n])[0],
@@ -72,7 +72,7 @@ n.d(
                     (0, i.jsx)("div", {
                         className: k.K1,
                         children: (0, i.jsx)(S.X, {
-                            idle: c,
+                            idle: u,
                             title: f?.name ?? h ?? "",
                             onJumpToChannel: d,
                             preventIdleComponent: T.A,
@@ -83,7 +83,7 @@ n.d(
                         children: [
                             (0, i.jsx)(v.Ay, {
                                 renderIcon: !1,
-                                users: u,
+                                users: c,
                                 size: 24,
                                 max: 3,
                                 className: x.__invalid_userSummaryContainer,
@@ -118,9 +118,9 @@ n.d(
                 V = (0, _.A)([n])[0],
                 H = (0, A.Ay)(t),
                 j = (0, m.A)(t),
-                { parentAnalyticsLocation: W } = (0, u.Ay)();
+                { parentAnalyticsLocation: W } = (0, c.Ay)();
             function Y(e) {
-                ((0, f.XJ)(W, f.OP.CAMERA, e), c.default.setVideoEnabled(e));
+                ((0, f.XJ)(W, f.OP.CAMERA, e), u.default.setVideoEnabled(e));
             }
             return (0, i.jsxs)("div", {
                 className: k._v,
@@ -214,8 +214,8 @@ n.d(
                     showControls: s,
                     applicationId: l,
                     channel: o,
-                    onJumpToChannel: c,
-                    onToggleHeight: u,
+                    onJumpToChannel: u,
+                    onToggleHeight: c,
                     isExpanded: E,
                     hideExpandedButton: f,
                     embeddedActivity: h,
@@ -237,13 +237,13 @@ n.d(
                                     (0, i.jsx)(S.X, {
                                         idle: !s,
                                         title: I?.name ?? p ?? "",
-                                        onJumpToChannel: c,
+                                        onJumpToChannel: u,
                                         preventIdleComponent: T.A,
                                     }),
                                     (0, i.jsxs)("div", {
                                         className: x.QS,
                                         children: [
-                                            f ? null : (0, i.jsx)(F, { isExpanded: E, onClick: u }),
+                                            f ? null : (0, i.jsx)(F, { isExpanded: E, onClick: c }),
                                             (0, i.jsx)(C.A, {
                                                 applicationId: l,
                                                 location: h.location,

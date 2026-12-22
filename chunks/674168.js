@@ -9,8 +9,8 @@ var i = n(477900),
     d = n(866665),
     h = n(408278),
     C = n(789645),
-    A = n(403581),
-    _ = n(534514),
+    _ = n(403581),
+    A = n(534514),
     E = n(834730),
     f = n(43990),
     g = n(465794),
@@ -72,8 +72,8 @@ let R = r.memo(function (e) {
             (0, i.jsxs)("div", {
                 className: v.ex,
                 children: [
-                    (0, i.jsx)(A.NitroWheelIcon, { size: "xs", color: "currentColor", className: v.ax }),
-                    (0, i.jsx)(_.D, {
+                    (0, i.jsx)(_.NitroWheelIcon, { size: "xs", color: "currentColor", className: v.ax }),
+                    (0, i.jsx)(A.D, {
                         variant: "heading-xs/semibold",
                         color: "text-strong",
                         children: b.intl.string(b.t.dTbAxx),

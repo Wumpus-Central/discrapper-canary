@@ -1,4 +1,4 @@
-n.d(t, { A: () => u });
+n.d(t, { A: () => c });
 var i = n(115560),
     r = n(439372),
     a = n(815706),
@@ -11,7 +11,7 @@ let l = (0, n(945810).mj)({
 });
 var o = n(652215);
 let d = new Map();
-class c extends r.A {
+class u extends r.A {
     actions = {
         OVERLAY_TRACK_STATE_CHANGED: this.handleTrackStateChanged,
         RUNNING_GAMES_CHANGE: this.handleRunningGamesChange,
@@ -36,4 +36,4 @@ class c extends r.A {
         for (let t of e.removed) d.delete(t.pid);
     }
 }
-let u = new c();
+let c = new u();

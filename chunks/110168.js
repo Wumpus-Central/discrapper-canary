@@ -1,13 +1,13 @@
-var i = e(858899),
-    l = e(231483),
-    a = e(646514);
-e.d(
-    n,
+var i = n(858899),
+    a = n(231483),
+    l = n(646514);
+n.d(
+    e,
     {},
     {
         r: function (t) {
-            let { text: n } = t;
-            (0, i.P0)({ text: n, icon: l.ShieldIcon, iconColor: a.A.colors.ICON_BRAND });
+            let { text: e } = t;
+            (0, i.P0)({ text: e, icon: a.ShieldIcon, iconColor: l.A.colors.ICON_BRAND });
         },
     },
 );

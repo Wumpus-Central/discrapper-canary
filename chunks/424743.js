@@ -5,7 +5,7 @@ var i,
     l = n(757319),
     o = n(652215),
     d = (((i = {}).CTAS = "ctas"), (i.CONTENT_TYPE = "content_type"), i),
-    c =
+    u =
         (((r = {}).VERIFIED_ADULT = "verified_adult"),
         (r.VERIFIED_TEEN = "verified_teen"),
         (r.ERROR = "error"),
@@ -33,7 +33,7 @@ n.d(
             let i = n.embeds[0].fields.find((e) => "content_type" === e.rawName);
             return i?.rawValue === "tns_set_unconfirmed" || i?.rawValue === "tns_set_unconfirmed_fraud";
         },
-        Wv: c,
+        Wv: u,
         YU: function (e, t) {
             let n = s.A.getMessage(e, t);
             if (

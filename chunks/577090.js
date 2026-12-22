@@ -40,8 +40,8 @@ var i,
     l,
     o,
     d,
-    c,
-    u = n(435558),
+    u,
+    c = n(435558),
     _ = n(323889),
     E = n(412703),
     f = n(902173),
@@ -191,10 +191,10 @@ var $ =
         o),
     z = (((d = {}).VIDEO = "task_video"), (d.PLAY = "task_play"), d),
     X =
-        (((c = {}).VIRTUAL_CURRENCY = "reward_virtual_currency"),
-        (c.COLLECTIBLE = "reward_collectible"),
-        (c.IN_GAME = "reward_in_game"),
-        c);
+        (((u = {}).VIRTUAL_CURRENCY = "reward_virtual_currency"),
+        (u.COLLECTIBLE = "reward_collectible"),
+        (u.IN_GAME = "reward_in_game"),
+        u);
 function q(e) {
     return Object.values(z).includes(e)
         ? { group: "task", filter: e }
@@ -204,7 +204,7 @@ function q(e) {
 }
 let Q = ["reward", "task"],
     J = Object.entries(
-        (0, u.groupBy)(
+        (0, c.groupBy)(
             [
                 { group: "task", filter: "task_play" },
                 { group: "task", filter: "task_video" },

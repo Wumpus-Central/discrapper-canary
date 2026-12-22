@@ -5,27 +5,27 @@ var i = n(855986),
 let l = null,
     o = null,
     d = new Set(),
-    c = {},
     u = {},
+    c = {},
     _ = new Set(),
     E = Object.freeze({});
 class f extends i.Ay.DeviceSettingsStore {
     static displayName = "GameConsoleStore";
     static persistKey = "GameConsoleStore";
     initialize(e) {
-        (null != e && (u = e.lastSelectedDeviceByPlatform), this.waitFor(a.A, s.A));
+        (null != e && (c = e.lastSelectedDeviceByPlatform), this.waitFor(a.A, s.A));
     }
     getUserAgnosticState() {
-        return { lastSelectedDeviceByPlatform: u };
+        return { lastSelectedDeviceByPlatform: c };
     }
     getDevicesForPlatform(e) {
-        return c[e] ?? E;
+        return u[e] ?? E;
     }
     getLastSelectedDeviceByPlatform(e) {
-        return u[e];
+        return c[e];
     }
     getDevice(e, t) {
-        return c[e]?.[t];
+        return u[e]?.[t];
     }
     getFetchingDevices(e) {
         return _.has(e);
@@ -59,10 +59,10 @@ let A = new f(r.h, {
     GAME_CONSOLE_FETCH_DEVICES_SUCCESS: function (e) {
         let { platform: t, devices: n } = e;
         _.delete(t);
-        let i = (c[t] = {}),
+        let i = (u[t] = {}),
             r = {};
-        for (let e of n) ((i[e.id] = e), u[t] === e.id && (r[t] = e.id));
-        u = r;
+        for (let e of n) ((i[e.id] = e), c[t] === e.id && (r[t] = e.id));
+        c = r;
     },
     GAME_CONSOLE_FETCH_DEVICES_FAIL: function (e) {
         let { platform: t } = e;
@@ -70,7 +70,7 @@ let A = new f(r.h, {
     },
     GAME_CONSOLE_SELECT_DEVICE: function (e) {
         let { platform: t, deviceId: n } = e;
-        u[t] = n;
+        c[t] = n;
     },
 });
 n.d(t, {}, { default: A });

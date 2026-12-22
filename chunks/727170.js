@@ -5,10 +5,10 @@ var i = n(582128),
     l = n(590180),
     o = n(993408),
     d = n(652215),
-    c = n(682901);
-let u = {
-    [r.R.AVATAR_DECORATION]: c.Ae.AVATAR_DECORATION,
-    [r.R.PROFILE_EFFECT]: c.Ae.PROFILE_EFFECT,
+    u = n(682901);
+let c = {
+    [r.R.AVATAR_DECORATION]: u.Ae.AVATAR_DECORATION,
+    [r.R.PROFILE_EFFECT]: u.Ae.PROFILE_EFFECT,
     [r.R.PROFILE_FRAME]: void 0,
     [r.R.NAMEPLATE]: void 0,
     [r.R.NONE]: void 0,
@@ -27,8 +27,8 @@ n.d(
                     let { type: i, skuId: r } = n,
                         a = t.get(r);
                     s.default.track(d.HAw.PREMIUM_FEATURE_TRY_OUT, {
-                        feature_name: u[i],
-                        feature_tier: (0, o.G0)(a) ? c.tz.FREE : c.tz.PREMIUM_STANDARD,
+                        feature_name: c[i],
+                        feature_tier: (0, o.G0)(a) ? u.tz.FREE : u.tz.PREMIUM_STANDARD,
                         feature_selection: a?.name,
                         location_stack: e,
                     });

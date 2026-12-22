@@ -6,8 +6,8 @@ var i,
     l = n(284009),
     o = n.n(l),
     d = n(777915),
-    c = n(61090),
-    u = n(158390),
+    u = n(61090),
+    c = n(158390),
     _ = n(731738),
     E = n(70298),
     f = n(855986),
@@ -1058,8 +1058,8 @@ y.P.isDiscordGatewayPlaintextSet() && (el = es);
 let eo = el;
 n(423034);
 var ed = n(287809),
-    ec = n(652215);
-function eu(e) {
+    eu = n(652215);
+function ec(e) {
     try {
         var t;
         let n =
@@ -1592,7 +1592,7 @@ class eH {
         if ((ef.A.flush(r, i), "READY" === r)) {
             let e,
                 n,
-                u = (function (e) {
+                c = (function (e) {
                     let t = Date.now(),
                         {
                             guilds: n,
@@ -1603,8 +1603,8 @@ class eH {
                             user_guild_settings: l,
                             user_settings: o,
                             user_settings_proto: d,
-                            experiments: c,
-                            guild_experiments: u,
+                            experiments: u,
+                            guild_experiments: c,
                             relationships: _,
                             users: E,
                             ...f
@@ -1637,7 +1637,7 @@ class eH {
                             read_states_size: JSON.stringify(a).length,
                             private_channels_size: JSON.stringify(s).length,
                             user_settings_size: JSON.stringify(o ?? "").length + (d ?? "").length,
-                            experiments_size: JSON.stringify(c ?? []).length + JSON.stringify(u ?? []).length,
+                            experiments_size: JSON.stringify(u ?? []).length + JSON.stringify(c ?? []).length,
                             user_guild_settings_size: JSON.stringify(l).length,
                             relationships_size: JSON.stringify(_).length,
                             remaining_data_size: JSON.stringify(f ?? {}).length,
@@ -1683,8 +1683,8 @@ class eH {
                     } catch (e) {}
                     return n;
                 })(i)),
-                null != a && c.A.addDetail("payload_size(kb)", Math.round(a.uncompressed_byte_size / 1024)),
-                c.A.addDetail("server_time(ms)", e.identify_total_server_duration_ms ?? 0),
+                null != a && u.A.addDetail("payload_size(kb)", Math.round(a.uncompressed_byte_size / 1024)),
+                u.A.addDetail("server_time(ms)", e.identify_total_server_duration_ms ?? 0),
                 (n = {
                     ...a,
                     ...e,
@@ -1699,13 +1699,13 @@ class eH {
                                 null != t &&
                                     null != t.forEach &&
                                     t.forEach((e) => {
-                                        (i++, e.type === ec.rbe.GUILD_CATEGORY && n++);
+                                        (i++, e.type === eu.rbe.GUILD_CATEGORY && n++);
                                     });
                             }),
                             { num_guilds: t.length, num_guild_channels: i, num_guild_category_channels: n }
                         );
                     })(i),
-                    ...u,
+                    ...c,
                     duration_ms_since_identify_start: d - t.identifyStartTime,
                     duration_ms_since_connection_start: d - t.connectionStartTime,
                     duration_ms_since_emit_start: Date.now() - d,
@@ -1718,14 +1718,14 @@ class eH {
                     used_cache_at_startup: t.analytics.usedCacheAtStartup ?? !1,
                 }),
                 m.A.attachReadyPayloadProperties(n),
-                T.default.track(ec.HAw.READY_PAYLOAD_RECEIVED, n, { logEventProperties: !0 }));
+                T.default.track(eu.HAw.READY_PAYLOAD_RECEIVED, n, { logEventProperties: !0 }));
         } else
             "RESUMED" === r
                 ? (this.getDispatchHandler(r)?.dispatch(i, r, s, l),
                   (n = this.resumeAnalytics),
                   (!ed.default.getCurrentUser()?.isStaff() && 0.5 > Math.random()) ||
                       T.default.track(
-                          ec.HAw.CONNECTION_RESUMED,
+                          eu.HAw.CONNECTION_RESUMED,
                           {
                               connect_time_ms: n.connectTime,
                               resume_time_ms: Math.floor(performance.now() - n.startTime),
@@ -1802,10 +1802,10 @@ class e$ extends ej.EventEmitter {
                 videoStreamParameters: o = null,
                 flags: d = 0,
             } = e,
-            c = { guild_id: t, channel_id: n, self_mute: i, self_deaf: r, self_video: a, flags: d };
-        (null != n && eW.A.shouldIncludePreferredRegion() && ((c.preferred_region = s), (c.preferred_regions = l)),
-            null != o && (c.tracks = o?.map((e) => ({ type: e.type, rid: e.rid, quality: e.quality }))),
-            this.send(eK.VOICE_STATE_UPDATE, c));
+            u = { guild_id: t, channel_id: n, self_mute: i, self_deaf: r, self_video: a, flags: d };
+        (null != n && eW.A.shouldIncludePreferredRegion() && ((u.preferred_region = s), (u.preferred_regions = l)),
+            null != o && (u.tracks = o?.map((e) => ({ type: e.type, rid: e.rid, quality: e.quality }))),
+            this.send(eK.VOICE_STATE_UPDATE, u));
     }
     voiceServerPing() {
         this.send(eK.VOICE_SERVER_PING, null);
@@ -1895,7 +1895,7 @@ var ez = n(33282),
     e2 = n(144367),
     e3 = n(428420),
     e6 = n(505816);
-class e8 extends e6.G {
+class e4 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.QosToken", [
             { no: 1, name: "client_provided", kind: "message", T: () => e7 },
@@ -1939,8 +1939,8 @@ class e8 extends e6.G {
         return (!1 !== i && (!0 == i ? e1.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e5 = new e8();
-class e4 extends e6.G {
+let e5 = new e4();
+class e8 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.ClientProvidedQosData", [
             { no: 1, name: "is_active", kind: "scalar", T: 8 },
@@ -1976,7 +1976,7 @@ class e4 extends e6.G {
         return (!1 !== i && (!0 == i ? e1.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e4();
+let e7 = new e8();
 class e9 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.DerivedQosData", [
@@ -2097,8 +2097,8 @@ function to(e) {
     tl = e;
 }
 function td() {}
-let tc = 30 * N.A.Millis.SECOND,
-    tu = 3 * N.A.Millis.MINUTE,
+let tu = 30 * N.A.Millis.SECOND,
+    tc = 3 * N.A.Millis.MINUTE,
     t_ = +N.A.Millis.MINUTE;
 function tE(e) {
     return null == e ? 0 : "string" == typeof e ? e.length : e.byteLength;
@@ -2107,7 +2107,7 @@ let tf = window.GLOBAL_ENV.GATEWAY_ENDPOINT;
 class tA extends e$ {
     gatewayBackoff;
     handleIdentify;
-    dispatchExceptionBackoff = new u.A(1e3, t_);
+    dispatchExceptionBackoff = new c.A(1e3, t_);
     dispatchSuccessTimer = 0;
     connectionState_;
     webSocket;
@@ -2150,7 +2150,7 @@ class tA extends e$ {
     constructor() {
         (super(),
             (this.dispatcher = new eH(this)),
-            (this.gatewayBackoff = new u.A(1e3, 6e4)),
+            (this.gatewayBackoff = new c.A(1e3, 6e4)),
             (this.connectionState_ = R.A.CLOSED),
             (this.webSocket = null),
             (this.seq = 0),
@@ -2214,7 +2214,7 @@ class tA extends e$ {
             l = this._getGatewayUrl(),
             o = window.GLOBAL_ENV.API_VERSION;
         ((this.receivedHelloThisAttempt = !1),
-            c.A.mark("\uD83C\uDF10", "Socket._connect"),
+            u.A.mark("\uD83C\uDF10", "Socket._connect"),
             ta.info(`[CONNECT] ${l}, encoding: ${s}, version: ${o}, compression: ${a ?? "none"}`),
             null !== this.webSocket &&
                 (ta.error("_connect called with already existing websocket"), this._cleanup((e) => e.close(4e3))),
@@ -2224,7 +2224,7 @@ class tA extends e$ {
                 let e = Date.now() - this.connectionStartTime;
                 (this._handleClose(!1, 0, `The connection timed out after ${e} ms - did not receive OP_HELLO in time.`),
                     this.setResumeUrl(null));
-            }, tc)));
+            }, tu)));
         let d = new URL(l);
         (d.searchParams.append("encoding", s),
             d.searchParams.append("v", o.toString()),
@@ -2235,8 +2235,8 @@ class tA extends e$ {
                     { gatewayURL: i, newCallback: r, onOpen: a, onMessage: s, onError: l, onClose: o } = e;
                 ta.enableNativeLogger(!0);
                 let d = window._ws,
-                    c = !1,
                     u = !1,
+                    c = !1,
                     _ = null;
                 if (((window._ws = null), null != d)) {
                     t = d.ws;
@@ -2265,19 +2265,19 @@ class tA extends e$ {
                                 ...t,
                                 messages: t.messages?.length,
                             }),
-                            (c = d.state.open),
-                            (u = d.state.identify),
+                            (u = d.state.open),
+                            (c = d.state.identify),
                             (_ = d.state.messages));
                     }
                 }
                 if (
                     (null == t && ((t = (0, eX.A)(i)).binaryType = "arraybuffer"),
                     r(t),
-                    (t.onopen = () => a(u, n)),
+                    (t.onopen = () => a(c, n)),
                     (t.onmessage = s),
                     (t.onclose = o),
                     (t.onerror = l),
-                    c && a(u, n),
+                    u && a(c, n),
                     null != _)
                 )
                     for (let e of _) t.onmessage?.(e);
@@ -2287,7 +2287,7 @@ class tA extends e$ {
                     ((this.webSocket = e), this.compressionHandler.bindWebSocket(e));
                 },
                 onOpen: (e, t) => {
-                    c.A.mark(`\u{1F310}`, `GatewaySocket.onOpen ${e}`);
+                    u.A.mark(`\u{1F310}`, `GatewaySocket.onOpen ${e}`);
                     let n = Date.now() - this.connectionStartTime;
                     (ta.info(`[CONNECTED] ${d.toString()} in ${n} ms`),
                         (this.isFastConnect = e),
@@ -2302,7 +2302,7 @@ class tA extends e$ {
                         let n = Date.now(),
                             { op: i, s: r, t: a, d: s } = ts.unpack(e);
                         if (
-                            (i !== eK.DISPATCH && c.A.mark(`\u{1F310}`, `GatewaySocket.onMessage ${i} ${eK[i]}`),
+                            (i !== eK.DISPATCH && u.A.mark(`\u{1F310}`, `GatewaySocket.onMessage ${i} ${eK[i]}`),
                             g.default.isLoggingGatewayEvents)
                         ) {
                             let e = [i];
@@ -2314,7 +2314,7 @@ class tA extends e$ {
                                 ? m.A.parseReady.set(n, l)
                                 : "READY_SUPPLEMENTAL" === a
                                   ? m.A.parseReadySupplemental.set(n, l)
-                                  : l > 10 && c.A.mark("\uD83C\uDF10", "Parse " + a, l),
+                                  : l > 10 && u.A.mark("\uD83C\uDF10", "Parse " + a, l),
                             null != r && (this.seq = r),
                             i)
                         ) {
@@ -2387,11 +2387,11 @@ class tA extends e$ {
         let t = (this.heartbeatInterval = e.heartbeat_interval),
             n = Date.now(),
             i = n - this.connectionStartTime;
-        (ta.verbose(`[HELLO] via ${eu(e)}, heartbeat interval: ${t}, took ${i} ms`),
+        (ta.verbose(`[HELLO] via ${ec(e)}, heartbeat interval: ${t}, took ${i} ms`),
             (function (e) {
                 let { socket: t, gatewayUrl: n, now: i } = e;
                 T.default.track(
-                    ec.HAw.GATEWAY_CONNECTED,
+                    eu.HAw.GATEWAY_CONNECTED,
                     {
                         num_failed_connect_attempts: t.failedConnectAttempts,
                         gateway_url: n,
@@ -2422,8 +2422,8 @@ class tA extends e$ {
         if ("READY" === t) {
             let t = e.session_id;
             this.sessionId = t;
-            let n = eu(e);
-            (c.A.setServerTrace(n),
+            let n = ec(e);
+            (u.A.setServerTrace(n),
                 ta.info(`[READY] took ${i}ms, as ${t}`),
                 ta.verbose(`${n}`),
                 (this.connectionState = R.A.SESSION_ESTABLISHED),
@@ -2437,7 +2437,7 @@ class tA extends e$ {
                   this.gatewayBackoff.succeed(),
                   (this.iosGoingAwayEventCount = 0))
                 : "RESUMED" === t &&
-                  (ta.verbose(eu(e)),
+                  (ta.verbose(ec(e)),
                   (this.connectionState = R.A.SESSION_ESTABLISHED),
                   this.gatewayBackoff.succeed(),
                   (this.iosGoingAwayEventCount = 0));
@@ -2504,10 +2504,10 @@ class tA extends e$ {
             "Stream end encountered" === t &&
             ((this.iosGoingAwayEventCount += 1),
             3 === this.iosGoingAwayEventCount &&
-                A.Bo.get({ url: ec.Rsh.ME, headers: { authorization: this.token }, rejectWithError: !1 }).then(
+                A.Bo.get({ url: eu.Rsh.ME, headers: { authorization: this.token }, rejectWithError: !1 }).then(
                     (e) => {
                         let { status: t } = e;
-                        T.default.track(ec.HAw.IOS_INVALID_TOKEN_WORKAROUND_TRIGGERED, { api_status_code: t });
+                        T.default.track(eu.HAw.IOS_INVALID_TOKEN_WORKAROUND_TRIGGERED, { api_status_code: t });
                     },
                     (e) => {
                         let { status: t } = e;
@@ -2515,7 +2515,7 @@ class tA extends e$ {
                             ((this.connectionState = R.A.CLOSED),
                             ta.warn("[WS CLOSED] because of manual authentication failure, marking as closed."),
                             this._reset(n, 4004, "invalid token manually detected")),
-                            T.default.track(ec.HAw.IOS_INVALID_TOKEN_WORKAROUND_TRIGGERED, { api_status_code: t }));
+                            T.default.track(eu.HAw.IOS_INVALID_TOKEN_WORKAROUND_TRIGGERED, { api_status_code: t }));
                     },
                 ));
     }
@@ -2633,7 +2633,7 @@ class tA extends e$ {
             (this.identifyCount += 1),
             (this.identifyInstallationToken = "string" == typeof a.installation_id ? a.installation_id : void 0),
             this.send(eK.IDENTIFY, l, !1),
-            T.default.track(ec.HAw.SESSION_START_CLIENT, {}));
+            T.default.track(eu.HAw.SESSION_START_CLIENT, {}));
     }
     _doFastConnectIdentify() {
         ((this.seq = 0), (this.sessionId = null));
@@ -2649,7 +2649,7 @@ class tA extends e$ {
     }
     _doResumeOrIdentify() {
         let e = Date.now();
-        (null !== this.sessionId && (null == this.lastHeartbeatAckTime || e - this.lastHeartbeatAckTime <= tu)
+        (null !== this.sessionId && (null == this.lastHeartbeatAckTime || e - this.lastHeartbeatAckTime <= tc)
             ? this._doResume()
             : this._doIdentify(),
             this._updateLastHeartbeatAckTime());
@@ -2710,7 +2710,7 @@ class tA extends e$ {
         if (
             (p.A.increment({ name: _.K.SOCKET_CRASHED, tags: [`action:${i ?? t}`, `modded_client:${r}`] }, !0),
             !1 !== e.sentry && O.A.captureException(n, { tags: { socketCrashedAction: t } }),
-            T.default.track(ec.HAw.GATEWAY_SOCKET_RESET, {
+            T.default.track(eu.HAw.GATEWAY_SOCKET_RESET, {
                 error_message: n.message,
                 error_stack: n.stack,
                 has_client_mods: r,

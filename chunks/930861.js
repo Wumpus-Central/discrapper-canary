@@ -5,8 +5,8 @@ var i,
     l = n.n(s),
     o = n(615300),
     d = n(862482),
-    c = n(235986),
-    u = n(713517),
+    u = n(235986),
+    c = n(713517),
     _ = n(8295),
     E = (((i = {}).DEFAULT = "default"), (i.SMALL = "small"), i);
 let f = { default: _.hk, small: _.p$ },
@@ -18,9 +18,9 @@ class h extends a.PureComponent {
         return (0, r.jsx)(o.A.div, {
             ...i,
             className: l()(_.dj, e, { [_.EM]: n }),
-            children: (0, r.jsx)(c.A, {
-                align: c.A.Align.CENTER,
-                justify: c.A.Justify.CENTER,
+            children: (0, r.jsx)(u.A, {
+                align: u.A.Align.CENTER,
+                justify: u.A.Justify.CENTER,
                 className: f[t],
                 children: (0, r.jsx)("div", { className: A[t] }),
             }),
@@ -34,14 +34,14 @@ function I(e) {
             disabled: i,
             submitting: s,
             pauseAnimation: o,
-            shineSize: c = "default",
+            shineSize: u = "default",
             shinePaused: E,
             buttonShineClassName: f,
             onlyShineOnHover: A,
             ...I
         } = e,
         p = a.useRef(null),
-        m = (0, u.M)(p),
+        m = (0, c.M)(p),
         g = !i && !s && !0 !== o && (!A || m);
     return (0, r.jsxs)(d.$n, {
         "data-migration-pending": !0,
@@ -57,7 +57,7 @@ function I(e) {
                       "data-migration-pending": !0,
                       shinePaused: E,
                       className: l()(_.Qr, A ? _.PK : void 0, f),
-                      shineSize: c,
+                      shineSize: u,
                   })
                 : null,
         ],

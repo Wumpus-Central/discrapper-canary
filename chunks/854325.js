@@ -13,9 +13,9 @@ var i = n(205693),
     l = n(352430),
     o = n(912630),
     d = n(965162),
-    c = n(665096),
-    u = n(284009),
-    _ = n.n(u),
+    u = n(665096),
+    c = n(284009),
+    _ = n.n(c),
     E = n(577718),
     f = n(723702);
 let A = (0, n(945810).mj)({
@@ -35,7 +35,7 @@ async function m(e, t, n) {
     if (null == n) return p(e, t, i.gO.NONE);
     if ("blur" === n) return p(e, t, i.gO.BACKGROUND_BLUR);
     if ("string" == typeof n || "number" == typeof n) {
-        let e = (0, c.A)()[n];
+        let e = (0, u.A)()[n];
         ((s = e.isVideo ?? !1), (r = e.source));
     } else {
         let e = n.asset;

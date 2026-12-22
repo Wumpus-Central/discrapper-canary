@@ -5,7 +5,7 @@ var i = n(439372),
     l = n(572164),
     o = n(121862),
     d = n(696016);
-class c extends i.A {
+class u extends i.A {
     callback = null;
     actions = { CLIPS_REMOTE_TRIGGER: (e) => this.handleRemoteClipTrigger(e) };
     registerCallback(e) {
@@ -15,15 +15,15 @@ class c extends i.A {
         this.callback = null;
     }
     handleRemoteClipTrigger(e) {
-        let { userId: t, applicationId: n, partyId: i, remoteClipId: c } = e;
+        let { userId: t, applicationId: n, partyId: i, remoteClipId: u } = e;
         !s.A.getConfig({ location: "maybeSendRemoteClipTrigger" }).enableDistributedClips ||
             t === a.default.getId() ||
             (d.GU.info("Received remote clip trigger", { userId: t, applicationId: n, partyId: i }),
             null != (0, o.Ys)().find((e) => e.id === n) &&
                 (0, l.T)() &&
                 (null == r.A.getCurrentUserActiveStream() || r.A.getStreamerActiveStreamMetadata()?.id === n) &&
-                this.callback?.(t, c));
+                this.callback?.(t, u));
     }
 }
-let u = new c();
-n.d(t, {}, { A: u });
+let c = new u();
+n.d(t, {}, { A: c });

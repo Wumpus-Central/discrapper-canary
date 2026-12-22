@@ -1,6 +1,6 @@
 (n.d(t, {
     OAuth2AuthorizeModal: () => e5,
-    k: () => e8,
+    k: () => e4,
     getOAuth2AuthorizeProps: () => tr,
     openOAuth2Modal: () => ti,
     openOAuth2ModalWithCreateGuildModal: () => tn,
@@ -17,8 +17,8 @@ var i = n(477900),
     l = n(806163),
     o = n(172218),
     d = n(935399),
-    c = n(607399),
-    u = n(485845),
+    u = n(607399),
+    c = n(485845),
     _ = n(179771),
     E = n(136722),
     f = n(365199),
@@ -73,8 +73,8 @@ var er = n(716965),
     el = n(671523),
     eo = n(998445),
     ed = n(11023),
-    ec = n(173936),
-    eu = n(194261),
+    eu = n(173936),
+    ec = n(194261),
     e_ = n(215026),
     eE = n(406810),
     ef = n(430392),
@@ -93,8 +93,8 @@ function em(e) {
             disclosures: o,
             connectedAccount: d,
         } = e,
-        c = new Date(eI.default.extractTimestamp(n.id)),
-        u = (0, es.i4)(r),
+        u = new Date(eI.default.extractTimestamp(n.id)),
+        c = (0, es.i4)(r),
         E = (0, eh.D)(n);
     if (null != a && !E && !l)
         try {
@@ -107,10 +107,10 @@ function em(e) {
         className: ep.B_,
         children: [
             null != t
-                ? (0, i.jsx)(eg, { icon: ec.LinkIcon, text: en.intl.format(en.t["5k5OKD"], { origin: t }) })
+                ? (0, i.jsx)(eg, { icon: eu.LinkIcon, text: en.intl.format(en.t["5k5OKD"], { origin: t }) })
                 : null,
             (0, i.jsx)(eg, {
-                icon: eu.LockIcon,
+                icon: ec.LockIcon,
                 text: (function (e) {
                     let t = (0, G.t)(e);
                     if (null != e.privacy_policy_url && null != e.terms_of_service_url) {
@@ -143,14 +143,14 @@ function em(e) {
                 })(n),
             }),
             null != d ? (0, i.jsx)(eg, { icon: e_.HammerIcon, text: en.intl.string(en.t["8qui3M"]) }) : null,
-            (0, i.jsx)(eg, { icon: eE.ClockIcon, text: en.intl.formatToPlainString(en.t["+1bjc8"], { date: c }) }),
+            (0, i.jsx)(eg, { icon: eE.ClockIcon, text: en.intl.formatToPlainString(en.t["+1bjc8"], { date: u }) }),
             r.includes(_.F.BOT) && null != s
                 ? (0, i.jsx)(eg, {
                       icon: ef.RobotIcon,
                       text: en.intl.formatToPlainString(en.t.UHGHSP, { guildCount: s }),
                   })
                 : null,
-            (0, i.jsx)(eg, { icon: eA.ShieldIcon, text: u }),
+            (0, i.jsx)(eg, { icon: eA.ShieldIcon, text: c }),
             null != o
                 ? o.map((e) => {
                       let t = (0, w.wI)(e),
@@ -308,11 +308,11 @@ function eU(e) {
             isTrustedName: o = !1,
             noDivider: d = !1,
         } = e,
-        c = (0, ev.A)(() => es.O_[Math.floor(Math.random() * es.O_.length)]);
+        u = (0, ev.A)(() => es.O_[Math.floor(Math.random() * es.O_.length)]);
     if (0 === n.length) return null;
-    let E = c(),
+    let E = u(),
         f = o ? en.t.PZpY9c : en.t["1Hz+Sl"],
-        A = a === u.b.USER_INSTALL && r.includes(_.F.APPLICATIONS_COMMANDS);
+        A = a === c.b.USER_INSTALL && r.includes(_.F.APPLICATIONS_COMMANDS);
     return (0, i.jsxs)("div", {
         className: s()(eP.Wu, d ? eP.bc : void 0),
         children: [
@@ -343,7 +343,7 @@ function ek(e) {
         s(!1, E.pb(n, o));
     }, [o, s, n]);
     let d = ea.Q.filter((e) => E.zy(n, e)),
-        c = d
+        u = d
             .filter((e) => !E.zy(o, e))
             .map((e) => {
                 let t = (0, ea.hx)(e),
@@ -357,7 +357,7 @@ function ek(e) {
                     String(e),
                 );
             }),
-        u = d
+        c = d
             .filter((e) => E.zy(o, e))
             .map((e) => {
                 let t = (0, ea.hx)(e);
@@ -383,7 +383,7 @@ function ek(e) {
     return (0, i.jsxs)("div", {
         className: ex.AS,
         children: [
-            c.length > 0
+            u.length > 0
                 ? (0, i.jsxs)("div", {
                       children: [
                           (0, i.jsx)(g.E, {
@@ -391,11 +391,11 @@ function ek(e) {
                               color: "text-default",
                               children: en.intl.format(en.t.sOaT2j, { applicationName: t.name, guildName: l.name }),
                           }),
-                          (0, i.jsx)("ul", { className: ex.RH, children: c }),
+                          (0, i.jsx)("ul", { className: ex.RH, children: u }),
                       ],
                   })
                 : null,
-            u.length > 0
+            c.length > 0
                 ? (0, i.jsxs)("div", {
                       children: [
                           (0, i.jsx)(g.E, {
@@ -403,7 +403,7 @@ function ek(e) {
                               color: "text-default",
                               children: en.intl.format(en.t.fsOkF4, { applicationName: t.name }),
                           }),
-                          (0, i.jsx)("ul", { className: ex.RH, children: u }),
+                          (0, i.jsx)("ul", { className: ex.RH, children: c }),
                       ],
                   })
                 : null,
@@ -445,8 +445,8 @@ var eH = n(665260),
 let eQ = (0, eX.FT)(eX._3.SIZE_80);
 function eJ(e) {
     let { user: t, application: n, bot: a, accountScopes: s, showLogout: l, location: o, scopes: d } = e,
-        c = (0, ez.i)(),
-        u = q.Ay.getApplicationIconURL({ id: n.id, icon: n.icon }),
+        u = (0, ez.i)(),
+        c = q.Ay.getApplicationIconURL({ id: n.id, icon: n.icon }),
         _ = q.Ay.getUserAvatarURL(t),
         E = r.useMemo(
             () =>
@@ -498,7 +498,7 @@ function eJ(e) {
             [s.length, n, a, d],
         );
     return (0, i.jsxs)("header", {
-        id: c,
+        id: u,
         className: eq.wx,
         children: [
             (0, i.jsxs)("div", {
@@ -512,7 +512,7 @@ function eJ(e) {
                               className: eq.Ps,
                               "aria-label": n.name,
                           })
-                        : (0, i.jsx)(ej.eu, { className: eq.my, src: u, size: eX._3.SIZE_80, "aria-label": n.name }),
+                        : (0, i.jsx)(ej.eu, { className: eq.my, src: c, size: eX._3.SIZE_80, "aria-label": n.name }),
                     (0, i.jsxs)("div", {
                         className: eq.I5,
                         children: [
@@ -590,7 +590,7 @@ function e1(e) {
         null == t)
     )
         return null;
-    let c =
+    let u =
         null == l || l.guildId !== t ? [] : (l?.channels ?? []).map((e) => ({ id: e.id, value: e.id, label: e.name }));
     return (0, i.jsx)("div", {
         className: eB.g,
@@ -602,7 +602,7 @@ function e1(e) {
             errorMessage: s,
             onSelectionChange: a,
             placeholder: en.intl.string(en.t["Re/64R"]),
-            options: c,
+            options: u,
             value: n ?? void 0,
         }),
     });
@@ -626,22 +626,22 @@ let e6 = (0, F.Fe)({
         ]).then(n.bind(n, 991054)),
     webpackId: 991054,
 });
-function e8() {
+function e4() {
     let e = (0, l.zy)(),
         t = r.useMemo(() => (0, Z._)(e.search), [e.search]);
     (0, P.A)();
     let a = !e.search.includes("response_type"),
         [s, o] = r.useState(!1),
         d = r.useRef(!1),
-        [u, _] = r.useState(null),
-        E = !c.Fr && !s && (a || !$.default.isAuthenticated());
+        [c, _] = r.useState(null),
+        E = !u.Fr && !s && (a || !$.default.isAuthenticated());
     if (
         (r.useEffect(() => {
-            if (c.Ct && a) {
+            if (u.Ct && a) {
                 let t = new URL("discord://action/oauth2/authorize");
                 ((t.search = e.search), window.open(t.toString(), "_self"));
             } else
-                c.Fr ||
+                u.Fr ||
                     (!a && $.default.isAuthenticated()) ||
                     d.current ||
                     ((d.current = !0),
@@ -684,12 +684,12 @@ function e8() {
                             }
                         }));
         }, [e.search, a]),
-        E && !1 !== u)
+        E && !1 !== c)
     ) {
         let e;
         return (
             (e =
-                !0 === u
+                !0 === c
                     ? (0, i.jsxs)(i.Fragment, {
                           children: [
                               (0, i.jsx)(x.hE, { children: en.intl.string(en.t.csrAMJ) }),
@@ -732,14 +732,14 @@ function e5(e) {
             body: l,
             actions: o,
             nextStep: d,
-            appDetails: c,
-            hasContentBackground: u,
+            appDetails: u,
+            hasContentBackground: c,
             noPadding: _,
             modalSize: E,
             obscured: f,
         } = te({ ...e }),
         A =
-            null != a || null != l || null != c
+            null != a || null != l || null != u
                 ? (0, i.jsxs)("div", {
                       className: e3.Gq,
                       children: [
@@ -747,8 +747,8 @@ function e5(e) {
                           (0, i.jsx)("div", {
                               className: e3.FG,
                               children: (0, i.jsxs)("div", {
-                                  className: s()(e3.Qs, u ? e3.cw : null, _ ? e3.pN : null),
-                                  children: [l, null == d ? c : null],
+                                  className: s()(e3.Qs, c ? e3.cw : null, _ ? e3.pN : null),
+                                  children: [l, null == d ? u : null],
                               }),
                           }),
                       ],
@@ -765,14 +765,14 @@ function e5(e) {
         children: (0, i.jsx)(W.A, { className: e3.dx, obscured: !0 === f, children: A }),
     });
 }
-function e4(e) {
+function e8(e) {
     let { clientId: t, platformType: n, platformName: a } = e,
         s = (0, A.bG)([U.A], () => U.A.getApplication(t), [t]),
         l = (0, A.bG)([$.default, X.default], () => (null != $.default.getId() ? X.default.getCurrentUser() : null)),
         o = (0, b.Ay)(),
         d = D.A.get(n),
-        c = null != d ? ((0, p.q)(o) ? d.icon.lightSVG : d.icon.darkSVG) : null,
-        u = null != s ? q.Ay.getApplicationIconURL({ id: s.id, icon: s.icon }) : null,
+        u = null != d ? ((0, p.q)(o) ? d.icon.lightSVG : d.icon.darkSVG) : null,
+        c = null != s ? q.Ay.getApplicationIconURL({ id: s.id, icon: s.icon }) : null,
         _ = null != l ? q.Ay.getUserAvatarURL(l) : null,
         E = s?.name ?? "";
     return (
@@ -788,8 +788,8 @@ function e4(e) {
                         (0, i.jsxs)("div", {
                             className: e3.q3,
                             children: [
-                                null != u
-                                    ? (0, i.jsx)("img", { src: u, alt: E, className: e3.gO })
+                                null != c
+                                    ? (0, i.jsx)("img", { src: c, alt: E, className: e3.gO })
                                     : (0, i.jsx)("div", { className: e3.gO }),
                                 (0, i.jsx)(f.MoreHorizontalIcon, { size: "md", color: "currentColor" }),
                                 null != _ && (0, i.jsx)("img", { src: _, alt: "", className: e3.eh }),
@@ -806,7 +806,7 @@ function e4(e) {
                 (0, i.jsxs)("div", {
                     className: e3.eD,
                     children: [
-                        null != c && (0, i.jsx)("img", { src: c, alt: "", className: e3.sw }),
+                        null != u && (0, i.jsx)("img", { src: u, alt: "", className: e3.sw }),
                         (0, i.jsx)(g.E, { variant: "body-md/medium", className: e3.PP, children: a }),
                         (0, i.jsx)(h.$, {
                             variant: "primary",
@@ -877,7 +877,7 @@ function te(e) {
         n,
         a,
         s,
-        c,
+        u,
         {
             clientId: f,
             responseType: h,
@@ -901,8 +901,8 @@ function te(e) {
             callbackWithoutPost: ee,
             onClose: eo,
             disclosures: ed,
-            isExternalStandaloneOAuthPage: ec = !1,
-            isTwoWayLinkDiscordConsent: eu = !1,
+            isExternalStandaloneOAuthPage: eu = !1,
+            isTwoWayLinkDiscordConsent: ec = !1,
             hideCancel: e_ = !1,
             connectedAccountProvider: eE,
         } = e,
@@ -944,7 +944,7 @@ function te(e) {
             return { requestedScopes: t, accountScopes: n };
         }, [eq?.scopes, b, e$]),
         e2 = r.useMemo(() => (e$ ? E.iu(eq?.permissions ?? 0) : P) ?? Q.x3, [eq?.permissions, P, e$]),
-        e8 = r.useRef(!1),
+        e4 = r.useRef(!1),
         [e5, te] = r.useState(ed ?? []),
         [tt, tn] = r.useState(null != ed && ed.length > 0);
     ((0, d.Ay)(() => {
@@ -954,10 +954,10 @@ function te(e) {
             : (0, L.rQ)({ withAnalyticsToken: !0 }).catch(et.tEg);
     }),
         r.useEffect(() => {
-            if (!e8.current && null == ed) {
+            if (!e4.current && null == ed) {
                 if (!$.default.isAuthenticated()) return void (0, er.Vh)(eA, "oauth2_error_not_authenticated");
                 !(async function () {
-                    e8.current = !0;
+                    e4.current = !0;
                     try {
                         let { disclosures: e, allAcked: t } = await (0, w.vG)(f);
                         (tn(!t), te(e));
@@ -966,7 +966,7 @@ function te(e) {
                         if (401 === e) return void (0, er.Vh)(eA, "oauth2_error_failed_disclosures");
                         eN(Error(null != t.message ? t.message : `${Object.keys(t)[0]}: ${Object.values(t)[0]}`));
                     } finally {
-                        e8.current = !1;
+                        e4.current = !1;
                     }
                 })();
             }
@@ -995,8 +995,8 @@ function te(e) {
                         integrationType: eY,
                         connectedAccountProvider: eE,
                         permissions: E.TF(e2, ew),
-                        guildId: eY === u.b.GUILD_INSTALL && null != eD ? eD : void 0,
-                        channelId: eY === u.b.GUILD_INSTALL && null != eP ? eP : void 0,
+                        guildId: eY === c.b.GUILD_INSTALL && null != eD ? eD : void 0,
+                        channelId: eY === c.b.GUILD_INSTALL && null != eP ? eP : void 0,
                     });
                     if ((e && (await (0, w.Yx)(f, e5)), null != q))
                         (q({ application: eI?.application, location: n.location, guild: eW, scopes: eQ, canceled: t }),
@@ -1021,7 +1021,7 @@ function te(e) {
         ta = r.useRef(!1),
         ts = r.useCallback(async () => {
             if (!$.default.isAuthenticated()) return void (0, er.Vh)(eA, "oauth2_error_not_authenticated");
-            if (!e8.current && !ta.current) {
+            if (!e4.current && !ta.current) {
                 ta.current = !0;
                 try {
                     var e;
@@ -1091,19 +1091,19 @@ function te(e) {
                 eh &&
                 (null == eE || eF
                     ? null != ef
-                        ? (eK(ef.integration_type ?? u.b.GUILD_INSTALL), eT("AUTHORIZE_SCOPES"))
+                        ? (eK(ef.integration_type ?? c.b.GUILD_INSTALL), eT("AUTHORIZE_SCOPES"))
                         : tl.length > 1
                           ? eT("SELECT_INSTALL_TYPE")
-                          : (1 === tl.length ? eK(tl[0]) : null != k ? eK(k) : eK(u.b.GUILD_INSTALL),
+                          : (1 === tl.length ? eK(tl[0]) : null != k ? eK(k) : eK(c.b.GUILD_INSTALL),
                             eT("AUTHORIZE_SCOPES"))
                     : eT("CONNECT_ACCOUNT"));
         }, [ef, tl, ez, e$, eE, eF, k, eg, eh]),
         r.useEffect(() => {
-            "CONNECT_ACCOUNT" === eg && eF && (eK(k ?? u.b.USER_INSTALL), eT("AUTHORIZE_SCOPES"));
+            "CONNECT_ACCOUNT" === eg && eF && (eK(k ?? c.b.USER_INSTALL), eT("AUTHORIZE_SCOPES"));
         }, [eg, eF, k]),
         r.useEffect(() => {
             if (null == eY || null != eI || null != eS) return;
-            eY === u.b.USER_INSTALL && (ev(null), eM(null));
+            eY === c.b.USER_INSTALL && (ev(null), eM(null));
             let e = eQ.filter((e) => !es.gX.includes(e));
             0 === eQ.length
                 ? eN(Error("No scopes were provided."))
@@ -1116,11 +1116,11 @@ function te(e) {
     let td = r.useCallback((e) => {
             e && eL(!0);
         }, []),
-        tc = (0, o.K)(td);
+        tu = (0, o.K)(td);
     if (eS instanceof Error)
-        return ec
+        return eu
             ? { body: (0, i.jsx)(e0.gz, { message: eS.message }) }
-            : eu
+            : ec
               ? {
                     label: en.intl.string(en.t.j2d6Km),
                     header: (0, i.jsx)(g.E, {
@@ -1137,7 +1137,7 @@ function te(e) {
                     subtitle: eS.message,
                     actions: [{ onClick: eo, text: en.intl.string(en.t.cpT0Cq) }],
                 };
-    let tu = null != eE ? (D.A.get(eE)?.name ?? "") : "",
+    let tc = null != eE ? (D.A.get(eE)?.name ?? "") : "",
         t_ = !1,
         tE = !1,
         tf = !0,
@@ -1148,7 +1148,7 @@ function te(e) {
         case null:
             return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
         case "CONNECT_ACCOUNT":
-            ((t = (0, i.jsx)(e4, { clientId: f, platformType: eE, platformName: tu })),
+            ((t = (0, i.jsx)(e8, { clientId: f, platformType: eE, platformName: tc })),
                 (tf = !1),
                 (tA = !1),
                 (th = !1),
@@ -1172,17 +1172,17 @@ function te(e) {
                 return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
             let tp = null == eS || eS instanceof Error ? {} : eS,
                 tm = eb?.sort((e, t) => e.name.toLowerCase().localeCompare(t.name.toLowerCase())),
-                tg = eY === u.b.GUILD_INSTALL && eQ.includes(_.F.WEBHOOK_INCOMING),
+                tg = eY === c.b.GUILD_INSTALL && eQ.includes(_.F.WEBHOOK_INCOMING),
                 tT =
                     tg ||
-                    (eY === u.b.GUILD_INSTALL && (eQ.includes(_.F.BOT) || eQ.includes(_.F.APPLICATIONS_COMMANDS)));
+                    (eY === c.b.GUILD_INSTALL && (eQ.includes(_.F.BOT) || eQ.includes(_.F.APPLICATIONS_COMMANDS)));
             ((t = (0, i.jsxs)(i.Fragment, {
                 children: [
                     null != ex &&
                         eF &&
                         (0, i.jsx)(e7, {
                             platformType: ex.type,
-                            platformName: tu,
+                            platformName: tc,
                             connectedAccount: ex,
                             applicationName: eI.application.name,
                         }),
@@ -1195,7 +1195,7 @@ function te(e) {
                         errors: tp,
                         isTrustedName: H || ej,
                     }),
-                    (0, i.jsx)("div", { className: e3.sL, ref: tc }),
+                    (0, i.jsx)("div", { className: e3.sL, ref: tu }),
                     tT
                         ? (0, i.jsx)(eV, {
                               error: (tp[_.F.BOT] ?? tp[_.F.APPLICATIONS_COMMANDS] ?? [])[0],
@@ -1248,7 +1248,7 @@ function te(e) {
                     isEmbeddedFlow: W,
                     connectedAccount: ex,
                 }),
-                (0, i.jsx)("div", { className: e3.sL, ref: tc }),
+                (0, i.jsx)("div", { className: e3.sL, ref: tu }),
             ],
         });
     }
@@ -1256,7 +1256,7 @@ function te(e) {
         (tA &&
             null != eI &&
             null != eB &&
-            (c = (0, i.jsx)(eJ, {
+            (u = (0, i.jsx)(eJ, {
                 user: eB,
                 application: eI.application,
                 bot: eI.bot,
@@ -1290,7 +1290,7 @@ function te(e) {
     }
     return {
         label: "CONNECT_ACCOUNT" === eg ? en.intl.string(en.t.JGuDTr) : void 0,
-        header: c,
+        header: u,
         body: t,
         actions: tS,
         nextStep: a,

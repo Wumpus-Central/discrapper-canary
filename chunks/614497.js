@@ -5,15 +5,15 @@ var i = n(477900),
     l = n(611635),
     o = n(128539);
 let d = r.memo(function (e) {
-    let { dotRadius: t, x: n, y: r, spacing: a = 2.5, themed: d = !1, className: c, ref: u } = e,
+    let { dotRadius: t, x: n, y: r, spacing: a = 2.5, themed: d = !1, className: u, ref: c } = e,
         { focused: _ } = (0, l.x)();
     return (0, i.jsx)("svg", {
-        ref: u,
+        ref: c,
         x: n,
         y: r,
         width: 2 * t * 3 + (t / 2) * 2,
         height: 2 * t,
-        className: s()(c, o.r$, d ? o.Sp : null, _ ? null : o.Ft),
+        className: s()(u, o.r$, d ? o.Sp : null, _ ? null : o.Ft),
         "aria-hidden": !0,
         children: (0, i.jsx)("foreignObject", {
             width: "100%",

@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(253932),
     o = n(617617),
     d = n(559868);
-let c = {},
-    u = {},
+let u = {},
+    c = {},
     _ = null,
     E = null,
     f = null,
@@ -30,13 +30,13 @@ class g extends i.Ay.Store {
             }
     }
     getChangelog(e, t) {
-        return c[e]?.[t] ?? null;
+        return u[e]?.[t] ?? null;
     }
     latestChangelogId() {
         return _;
     }
     getChangelogLoadStatus(e, t) {
-        return u[e]?.[t] ?? d._f.NOT_LOADED;
+        return c[e]?.[t] ?? d._f.NOT_LOADED;
     }
     hasLoadedConfig() {
         return null != f;
@@ -54,7 +54,7 @@ class g extends i.Ay.Store {
         return I;
     }
     getStateForDebugging() {
-        return { changelogConfig: f, loadedChangelogs: u, lastSeenChangelogId: h, lastSeenChangelogDate: I };
+        return { changelogConfig: f, loadedChangelogs: c, lastSeenChangelogId: h, lastSeenChangelogDate: I };
     }
     isLocked() {
         return p.size > 0;
@@ -77,8 +77,8 @@ let T = new g(a.h, {
     },
     CHANGE_LOG_FETCH_SUCCESS: function (e) {
         let { id: t, changelog: n } = e;
-        (null == c[t] && (c[t] = {}),
-            (c[t][n.locale] = {
+        (null == u[t] && (u[t] = {}),
+            (u[t][n.locale] = {
                 id: t,
                 date: n.date,
                 body: n.content,
@@ -86,13 +86,13 @@ let T = new g(a.h, {
                 locale: n.locale,
                 [n.asset_type === d.PW.YOUTUBE_VIDEO_ID ? "youtube_video_id" : "image"]: n.asset,
             }),
-            null == u[t] && (u[t] = {}),
-            (u[t][n.locale] = d._f.LOADED_SUCCESS));
+            null == c[t] && (c[t] = {}),
+            (c[t][n.locale] = d._f.LOADED_SUCCESS));
     },
     CHANGE_LOG_FETCH_FAILED: function (e) {
         let { id: t, locale: n } = e;
-        if (null != c[t] && null != c[t][n]) return !1;
-        (null == u[t] && (u[t] = {}), (u[t][n] = d._f.LOADED_FAILURE));
+        if (null != u[t] && null != u[t][n]) return !1;
+        (null == c[t] && (c[t] = {}), (c[t][n] = d._f.LOADED_FAILURE));
     },
     CHANGE_LOG_SET_OVERRIDE: function (e) {
         let { id: t } = e;

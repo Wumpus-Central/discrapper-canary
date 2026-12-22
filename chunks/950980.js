@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(939249),
     o = n(173936),
     d = n(834730),
-    c = n(331322),
-    u = n(776078),
+    u = n(331322),
+    c = n(776078),
     _ = n(43990),
     E = n(46653),
     f = n(287809),
@@ -74,17 +74,17 @@ n.d(
                           (0, i.jsx)("div", {
                               children: (0, i.jsx)("div", {
                                   className: N.wx,
-                                  children: (0, i.jsxs)(c.B, {
+                                  children: (0, i.jsxs)(u.B, {
                                       direction: s ? "vertical" : "horizontal",
                                       justify: "space-between",
                                       align: s ? "stretch" : void 0,
                                       children: [
-                                          (0, i.jsxs)(c.B, {
+                                          (0, i.jsxs)(u.B, {
                                               direction: "horizontal",
                                               gap: 8,
                                               children: [
-                                                  (0, i.jsx)(u.ScienceIcon, { size: "lg" }),
-                                                  (0, i.jsxs)(c.B, {
+                                                  (0, i.jsx)(c.ScienceIcon, { size: "lg" }),
+                                                  (0, i.jsxs)(u.B, {
                                                       direction: "vertical",
                                                       gap: 0,
                                                       children: [
@@ -98,7 +98,7 @@ n.d(
                                               ],
                                           }),
                                           null != n || s
-                                              ? (0, i.jsxs)(c.B, {
+                                              ? (0, i.jsxs)(u.B, {
                                                     direction: "horizontal",
                                                     gap: 4,
                                                     align: "center",

@@ -61,8 +61,8 @@ var i,
             "BILLING_PURCHASE_BLOCKED_PARENT_CONSENT_REQUIRED_REGULATED"),
         (i[(i.VIRTUAL_CURRENCY_INSUFFICIENT_BALANCE = 590001)] = "VIRTUAL_CURRENCY_INSUFFICIENT_BALANCE"),
         i),
-    c =
-        (((r = c || {}).CARD_NUMBER = "cardNumber"),
+    u =
+        (((r = u || {}).CARD_NUMBER = "cardNumber"),
         (r.CARD_CVC = "cvc"),
         (r.CARD_EXPIRATION_DATE = "expirationDate"),
         (r.CARD_NAME = "name"),
@@ -74,7 +74,7 @@ var i,
         (r.ADDRESS_POSTAL_CODE = "postalCode"),
         (r.ADDRESS_COUNTRY = "country"),
         r);
-let u = Object.freeze({
+let c = Object.freeze({
         address_line1: "line1",
         address_line2: "line2",
         address_city: "city",
@@ -94,7 +94,7 @@ class h extends l.A {
     paymentId = null;
     cause;
     static ErrorCodes = d;
-    static Fields = c;
+    static Fields = u;
     static Sections = E;
     static CARD_ERRORS = f;
     static ADDRESS_ERRORS = A;
@@ -137,7 +137,7 @@ class h extends l.A {
                                             null != this.fields.captcha_key &&
                                             (this.message = o.intl.string(o.t["3s/vDN"])),
         this.fields)) {
-            let e = u[n] || _[n];
+            let e = c[n] || _[n];
             if (null != e) {
                 let t = this.fields[n];
                 (delete this.fields[n], (this.fields[e] = t));

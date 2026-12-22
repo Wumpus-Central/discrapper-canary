@@ -7,8 +7,8 @@ var s = n(855986),
     l = n(969724),
     o = n(773669),
     d = n(955945),
-    c = n(287809),
-    u = n(927578),
+    u = n(287809),
+    c = n(927578),
     _ = n(580630),
     E = n(561573),
     f = n(288106),
@@ -53,8 +53,8 @@ function m(e) {
             purchaseType: o,
             storeHasPrice: d,
         } = p({ sku: t, priceSetAssignmentPurchaseType: n, isOrbPrice: !1 }),
-        u = (0, s.yK)([E.A], () => E.A.getRewardsForSkuId(t?.id) ?? []),
-        _ = (0, s.bG)([c.default], () => c.default.getCurrentUser());
+        c = (0, s.yK)([E.A], () => E.A.getRewardsForSkuId(t?.id) ?? []),
+        _ = (0, s.bG)([u.default], () => u.default.getCurrentUser());
     return i.useMemo(() => {
         if (null == t) return { normalPrice: null, discountedPrice: null, discountPercent: null, userPrice: null };
         if (!d) {
@@ -62,7 +62,7 @@ function m(e) {
                 (t.productLine === A.EZt.SOCIAL_LAYER_GAME_ITEM ? (0, l.y8)(t, n) : t.getPrice(_?.premiumType)) ?? null;
             return { normalPrice: e, discountedPrice: null, discountPercent: null, userPrice: e };
         }
-        let e = u.find((e) => {
+        let e = c.find((e) => {
                 let t = e[o];
                 if (null == t || t.amount <= 0) return !1;
                 switch (t.type) {
@@ -78,16 +78,16 @@ function m(e) {
             }),
             i = null != e ? e[o] : null,
             s = null != i && null != r ? r : null,
-            c = null != i && i.amount > 0 ? i.amount : null,
+            u = null != i && i.amount > 0 ? i.amount : null,
             E = o === f.QK.GIFT ? A.FBC.GIFT : A.FBC.BASE,
             h = a?.prices[E]?.[f.v8.NORMAL];
         return {
             normalPrice: (null != i ? h?.find((e) => e.currency !== A.Yri.DISCORD_ORB) : r) ?? null,
             discountedPrice: s,
-            discountPercent: c,
+            discountPercent: u,
             userPrice: r ?? null,
         };
-    }, [t, n, _?.premiumType, d, r, a, o, u]);
+    }, [t, n, _?.premiumType, d, r, a, o, c]);
 }
 function g(e) {
     let t = (0, s.bG)([o.default], () => o.default.locale);
@@ -116,8 +116,8 @@ n.d(
         JL: function (e) {
             let { sku: t, priceSetAssignmentPurchaseType: n = A.lid.DEFAULT } = e,
                 { userPrice: r, storeHasPrice: a } = p({ sku: t, priceSetAssignmentPurchaseType: n, isOrbPrice: !0 }),
-                l = (0, s.bG)([c.default], () => c.default.getCurrentUser()),
-                o = i.useMemo(() => u.Ay.isPremium(l, h.PremiumTypes.TIER_2), [l]);
+                l = (0, s.bG)([u.default], () => u.default.getCurrentUser()),
+                o = i.useMemo(() => c.Ay.isPremium(l, h.PremiumTypes.TIER_2), [l]);
             return i.useMemo(() => {
                 if (null == t) return null;
                 if (!a) {

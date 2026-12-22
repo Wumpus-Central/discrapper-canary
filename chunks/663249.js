@@ -6,8 +6,8 @@ var i,
     l = n.n(s),
     o = n(284009),
     d = n.n(o),
-    c = n(570138),
-    u = n(350835),
+    u = n(570138),
+    c = n(350835),
     _ = n(665260),
     E = n(3026),
     f = n(462887),
@@ -73,7 +73,7 @@ function er(e) {
             return (
                 (0, K.A)(t) && (n = Z.fg2.SPOTIFY),
                 null != t.platform &&
-                    [c.y.PLAYSTATION_4, c.y.PLAYSTATION_5].includes(t.platform) &&
+                    [u.y.PLAYSTATION_4, u.y.PLAYSTATION_5].includes(t.platform) &&
                     (n = Z.fg2.PLAYSTATION),
                 n
             );
@@ -100,11 +100,11 @@ class es extends a.PureComponent {
     get activity() {
         let { activity: e, activityGuild: t } = this.props;
         return null != t &&
-            e?.type !== u.$.PLAYING &&
-            e?.type !== u.$.WATCHING &&
-            e?.type !== u.$.LISTENING &&
-            e?.type !== u.$.HANG_STATUS
-            ? { type: u.$.PLAYING, name: q.intl.string(q.t.eXan7B) }
+            e?.type !== c.$.PLAYING &&
+            e?.type !== c.$.WATCHING &&
+            e?.type !== c.$.LISTENING &&
+            e?.type !== c.$.HANG_STATUS
+            ? { type: c.$.PLAYING, name: q.intl.string(q.t.eXan7B) }
             : e;
     }
     getTypeClass(e, t) {
@@ -120,59 +120,59 @@ class es extends a.PureComponent {
         if (n || null == l) return null;
         let { name: o } = l;
         switch (l.type) {
-            case u.$.STREAMING:
+            case c.$.STREAMING:
                 t = q.intl.formatToPlainString(q.t.Dzgz4u, {
                     platform: [Z.fg2.TWITCH, Z.fg2.YOUTUBE].includes(o.toLowerCase()) ? o : O.A.get(Z.fg2.TWITCH).name,
                 });
                 break;
-            case u.$.LISTENING:
+            case c.$.LISTENING:
                 t = q.intl.formatToPlainString(q.t["5sYPnr"], { name: o });
                 break;
-            case u.$.WATCHING:
+            case c.$.WATCHING:
                 t = q.intl.formatToPlainString(q.t.Ge29Zy, { name: o });
                 break;
-            case u.$.PLAYING:
+            case c.$.PLAYING:
                 t = (function (e) {
                     let t = (0, X.A)(e) ?? "";
                     switch (t) {
-                        case c.y.PLAYSTATION_4:
-                        case c.y.PLAYSTATION_5:
+                        case u.y.PLAYSTATION_4:
+                        case u.y.PLAYSTATION_5:
                             return q.intl.formatToPlainString(q.t.A17aM8, { platform: t.toUpperCase() });
-                        case c.y.XBOX:
-                        case c.y.SAMSUNG:
+                        case u.y.XBOX:
+                        case u.y.SAMSUNG:
                             return q.intl.formatToPlainString(q.t.A17aM8, { platform: O.A.get(t).name });
                         default:
                             return q.intl.string(q.t["2TbM/G"]);
                     }
                 })(l);
                 break;
-            case u.$.COMPETING:
+            case c.$.COMPETING:
                 t = q.intl.formatToPlainString(q.t.SQCo6D, { name: o });
         }
         let d = (0, k.A)(l.session_id);
         if (null != d) {
             let e = (0, x.A)(d, l);
             switch (l.type) {
-                case u.$.PLAYING:
+                case c.$.PLAYING:
                     t = q.intl.formatToPlainString(q.t.A17aM8, { platform: e });
                     break;
-                case u.$.WATCHING:
+                case c.$.WATCHING:
                     t = q.intl.formatToPlainString(q.t.ENbTKQ, { platform: e });
                     break;
-                case u.$.LISTENING:
+                case c.$.LISTENING:
                     t = q.intl.formatToPlainString(q.t.EcHzWI, { platform: e });
                     break;
-                case u.$.COMPETING:
+                case c.$.COMPETING:
                     t = q.intl.formatToPlainString(q.t.ikpHeS, { platform: e });
                     break;
-                case u.$.STREAMING:
+                case c.$.STREAMING:
                     t = q.intl.formatToPlainString(q.t.Dzgz4u, { platform: e });
             }
         }
         return (
             null != i &&
                 (t = (0, _.Lt)(l?.flags ?? 0, Z.jUm.EMBEDDED)
-                    ? l.type === u.$.WATCHING
+                    ? l.type === c.$.WATCHING
                         ? q.intl.formatToPlainString(q.t["M/L8ot"], { guildName: i.name })
                         : q.intl.formatToPlainString(q.t["4chKQu"], { guildName: i.name })
                     : q.intl.formatToPlainString(q.t.sddlGK, { server: i.name })),
@@ -290,7 +290,7 @@ class es extends a.PureComponent {
     }
     renderGameImage(e) {
         let { user: t, type: n, application: i, activityGuild: a } = this.props;
-        return null != e.assets || (0, W.A)(e) || e.type !== u.$.PLAYING || "ActivityFeed" === n || t.bot
+        return null != e.assets || (0, W.A)(e) || e.type !== c.$.PLAYING || "ActivityFeed" === n || t.bot
             ? null
             : null == i && null != a
               ? (0, r.jsx)("div", { className: l()(ee.gameIcon, ee.screenshareIcon) })
@@ -300,29 +300,29 @@ class es extends a.PureComponent {
         let { user: t, application: n, hideName: i } = this.props;
         if (i) return null;
         let { details: a, type: s } = e;
-        if (s === u.$.CUSTOM_STATUS) return null;
+        if (s === c.$.CUSTOM_STATUS) return null;
         let o = (0, Y.A)(e),
             d = e.name,
-            c = d;
+            u = d;
         return (o && null != n
-            ? (c = (0, r.jsx)("span", { className: ee.activityName, children: c }))
+            ? (u = (0, r.jsx)("span", { className: ee.activityName, children: u }))
             : !o &&
               ((d = a),
-              (c = a),
+              (u = a),
               (0, K.A)(e) && null != e.sync_id && null != a
-                  ? (c = (0, r.jsx)(h.Anchor, {
+                  ? (u = (0, r.jsx)(h.Anchor, {
                         className: ee.bodyLink,
                         onClick: this.handleOpenSpotifyTrack,
                         children: a,
                     }))
-                  : (0, G.Cy)(e) && (c = e.name)),
-        null == c)
+                  : (0, G.Cy)(e) && (u = e.name)),
+        null == u)
             ? null
             : (0, r.jsx)(p.E, {
                   title: d,
                   variant: "body-sm/semibold",
                   className: l()((0, j.t)(ee, "name", t.bot ? "wrap" : "normal")),
-                  children: c,
+                  children: u,
               });
     }
     renderDetails(e) {
@@ -330,7 +330,7 @@ class es extends a.PureComponent {
             { details: n, state: i } = e,
             a = n,
             s = n;
-        if (e.type === u.$.CUSTOM_STATUS) a = i;
+        if (e.type === c.$.CUSTOM_STATUS) a = i;
         else if (!(0, Y.A)(e))
             if (((a = i), (s = i), (0, K.A)(e) && null != i)) {
                 let t = (t, n) =>
@@ -428,7 +428,7 @@ class es extends a.PureComponent {
                     : o;
             l = q.intl.format(q.t.vOLBEy, { album: o, albumHook: t });
         }
-        return (null != l && "" !== l && e.type !== u.$.CUSTOM_STATUS) || (0, G.Cy)(e)
+        return (null != l && "" !== l && e.type !== c.$.CUSTOM_STATUS) || (0, G.Cy)(e)
             ? (a?.size == null && [J.I4].includes(e.application_id ?? "")
                   ? (n = q.intl.formatToPlainString(q.t["u//9By"], { count: "0", max: t?.getMaxParticipants() ?? 0 }))
                   : (0, G.Cy)(e) && a?.size != null
@@ -462,8 +462,8 @@ class es extends a.PureComponent {
                 onOpenGameProfileModal: o,
             } = this.props,
             d = this.activity;
-        if (null == d || d.type === u.$.CUSTOM_STATUS) return null;
-        let c = "ActivityFeed" === t,
+        if (null == d || d.type === c.$.CUSTOM_STATUS) return null;
+        let u = "ActivityFeed" === t,
             _ = "StreamPreview" === t,
             E = !1;
         if ((0, $.A)(d)) ((e = this.renderXboxImage()), (E = !0));
@@ -514,7 +514,7 @@ class es extends a.PureComponent {
                                           }),
                                           p,
                                           _ ? null : T,
-                                          c ? m : null,
+                                          u ? m : null,
                                       ],
                                   }),
                         ],

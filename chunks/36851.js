@@ -6,8 +6,8 @@ var i = n(620632),
     l = n(24898),
     o = n(873985),
     d = n(927813),
-    c = n(723702),
-    u = n(731854);
+    u = n(723702),
+    c = n(731854);
 let _ = +d.A.Millis.SECOND,
     E = 30 * d.A.Millis.SECOND,
     f = new s.A("RTCLatencyTestManager");
@@ -36,14 +36,14 @@ class A extends a.A {
     };
     _fetchAndScheduleRefetch = () => {
         var e;
-        (((e = l.Ay.supports(u.O5.PORT_AWARE_LATENCY_TESTING) ? 2 : 1),
+        (((e = l.Ay.supports(c.O5.PORT_AWARE_LATENCY_TESTING) ? 2 : 1),
         i.Bo.get({ url: `https:${window.GLOBAL_ENV.RTC_LATENCY_ENDPOINT}?v=${e}`, rejectWithError: (0, i.fT)() }))
             .then((e) => this._handleTestRegionsResponse(e.body))
             .catch((e) => f.warn(e)),
             (this.refetchTimeout = setTimeout(this._fetchAndScheduleRefetch, 360 * d.A.Millis.MINUTE)));
     };
     _handleConnectionOpen = () => {
-        if (null != window.GLOBAL_ENV.RTC_LATENCY_ENDPOINT && c.isPlatformEmbedded && !__OVERLAY__) {
+        if (null != window.GLOBAL_ENV.RTC_LATENCY_ENDPOINT && u.isPlatformEmbedded && !__OVERLAY__) {
             let e = Math.floor(_ + Math.random() * E);
             (null != this.refetchTimeout && clearTimeout(this.refetchTimeout),
                 (this.refetchTimeout = setTimeout(this._fetchAndScheduleRefetch, e)));

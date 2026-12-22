@@ -24,8 +24,8 @@ var i = n(477900),
     d = n(173936),
     h = n(99677),
     C = n(194261),
-    A = n(34188),
-    _ = n(577473),
+    _ = n(34188),
+    A = n(577473),
     E = n(403581),
     f = n(323384),
     g = n(625903),
@@ -53,8 +53,8 @@ var L = n(769015),
     y = n(287809),
     j = n(147036),
     k = n(427262),
-    M = n(146587),
-    P = n(445388);
+    P = n(146587),
+    M = n(445388);
 class w extends r.PureComponent {
     node;
     componentDidMount() {
@@ -91,11 +91,11 @@ class w extends r.PureComponent {
             focusProps: { enabled: !1 },
             tabIndex: -1,
             innerRef: this.setRef,
-            className: s()(P.Ke, c),
+            className: s()(M.Ke, c),
             onClick: this.handleClick,
             onMouseEnter: this.handleMouseEnter,
             onContextMenu: r,
-            children: [t, null != n ? (0, i.jsx)("div", { className: P.fN, children: 0 | n }) : null],
+            children: [t, null != n ? (0, i.jsx)("div", { className: M.fN, children: 0 | n }) : null],
         });
     }
 }
@@ -103,30 +103,30 @@ class G extends r.Component {
     renderIcon() {
         let { guild: e } = this.props;
         return (0, i.jsx)("div", {
-            className: P._C,
-            children: (0, i.jsx)(v.Ay, { tabIndex: -1, guild: e, size: v.Ay.Sizes.MINI, className: P.$f }),
+            className: M._C,
+            children: (0, i.jsx)(v.Ay, { tabIndex: -1, guild: e, size: v.Ay.Sizes.MINI, className: M.$f }),
         });
     }
     renderName() {
         let { guild: e, inlineLabel: t } = this.props;
         return (0, i.jsxs)("div", {
-            className: P.UU,
+            className: M.UU,
             children: [
-                (0, i.jsx)("span", { className: P.YW, children: e.name }),
-                null != t ? (0, i.jsx)("span", { className: P.N4, children: t }) : null,
+                (0, i.jsx)("span", { className: M.YW, children: e.name }),
+                null != t ? (0, i.jsx)("span", { className: M.N4, children: t }) : null,
             ],
         });
     }
     renderContent() {
         let { unread: e, children: t } = this.props;
         return (0, i.jsxs)("div", {
-            className: e ? P.XB : P.xr,
-            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: P.Lr, children: t })],
+            className: e ? M.XB : M.xr,
+            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: M.Lr, children: t })],
         });
     }
     getAccessibilityLabel() {
         let { guild: e } = this.props;
-        return M.intl.formatToPlainString(M.t.WVq3Lr, { name: e.name });
+        return P.intl.formatToPlainString(P.t.WVq3Lr, { name: e.name });
     }
     render() {
         let { onMouseEnter: e, onClick: t, onFocus: n, onContextMenu: r, focused: l, score: s, id: a } = this.props;
@@ -151,10 +151,10 @@ class V extends r.Component {
         if (null == t) return null;
         let n = (0, j.Jg)(e) ?? "";
         return (0, i.jsx)("div", {
-            className: P.zc,
+            className: M.zc,
             role: "img",
             "aria-label": n,
-            children: (0, i.jsx)(t, { className: P.Kk, size: "xs", color: "currentColor" }),
+            children: (0, i.jsx)(t, { className: M.Kk, size: "xs", color: "currentColor" }),
         });
     }
     renderName() {
@@ -162,12 +162,12 @@ class V extends r.Component {
             t,
             { mentions: n, category: r, channel: l, isMentionLowImportance: s } = this.props;
         return (
-            null != n && n > 0 && (e = (0, i.jsx)(O, { className: P.qS, value: n, lowImportance: s })),
-            null != r && (t = (0, i.jsx)("span", { className: P.N4, children: (0, S.m1)(r, y.default, D.A) })),
+            null != n && n > 0 && (e = (0, i.jsx)(O, { className: M.qS, value: n, lowImportance: s })),
+            null != r && (t = (0, i.jsx)("span", { className: M.N4, children: (0, S.m1)(r, y.default, D.A) })),
             (0, i.jsxs)("div", {
-                className: P.UU,
+                className: M.UU,
                 children: [
-                    (0, i.jsx)("span", { className: P.YW, children: (0, S.m1)(l, y.default, D.A) }),
+                    (0, i.jsx)("span", { className: M.YW, children: (0, S.m1)(l, y.default, D.A) }),
                     e,
                     this.renderVoiceStates(),
                     t,
@@ -180,7 +180,7 @@ class V extends r.Component {
         return null == e
             ? null
             : (0, i.jsx)(x.A, {
-                  className: P.x7,
+                  className: M.x7,
                   guildId: t.guild_id,
                   users: e.map((e) => {
                       let { user: t } = e;
@@ -193,8 +193,8 @@ class V extends r.Component {
         let { unread: e, mentions: t, children: n } = this.props;
         return (0, i.jsxs)("div", {
             "aria-hidden": !0,
-            className: e || (null != t && t > 0) ? P.XB : P.xr,
-            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: P.Lr, children: n })],
+            className: e || (null != t && t > 0) ? M.XB : M.xr,
+            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: M.Lr, children: n })],
         });
     }
     getAccessibilityLabel() {
@@ -202,7 +202,7 @@ class V extends r.Component {
             t = R.A.getGuild(this.props.channel.guild_id)?.name,
             n = (0, S.m1)(e, y.default, D.A),
             i = (0, j.Jg)(e);
-        return M.intl.formatToPlainString(M.t["Vw/da+"], { name: n, type: i, guild: t });
+        return P.intl.formatToPlainString(P.t["Vw/da+"], { name: n, type: i, guild: t });
     }
     render() {
         let { onMouseEnter: e, onClick: t, onFocus: n, onContextMenu: r, focused: l, score: s, id: a } = this.props;
@@ -223,7 +223,7 @@ class F extends r.Component {
     renderIcon() {
         let { channel: e, status: t } = this.props;
         return (0, i.jsx)("div", {
-            className: P.IU,
+            className: M.IU,
             children: (0, i.jsx)(o.eu, { src: (0, m.Y)(e), size: c._3.SIZE_20, "aria-hidden": !0, status: t }),
         });
     }
@@ -231,26 +231,26 @@ class F extends r.Component {
         let e,
             { mentions: t, channel: n } = this.props;
         return (
-            null != t && t > 0 && (e = (0, i.jsx)(O, { className: P.qS, value: t })),
+            null != t && t > 0 && (e = (0, i.jsx)(O, { className: M.qS, value: t })),
             (0, i.jsxs)("div", {
-                className: P.UU,
-                children: [(0, i.jsx)("span", { className: P.YW, children: (0, S.m1)(n, y.default, D.A) }), e],
+                className: M.UU,
+                children: [(0, i.jsx)("span", { className: M.YW, children: (0, S.m1)(n, y.default, D.A) }), e],
             })
         );
     }
     renderContent() {
         let { mentions: e, children: t } = this.props;
         return (0, i.jsxs)("div", {
-            className: null != e && e > 0 ? P.XB : P.xr,
-            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: P.Lr, children: t })],
+            className: null != e && e > 0 ? M.XB : M.xr,
+            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: M.Lr, children: t })],
         });
     }
     getAccessibilityLabel() {
         let { channel: e, mentions: t } = this.props,
             n = (0, S.m1)(e, y.default, D.A);
         return null != t && t > 0
-            ? M.intl.formatToPlainString(M.t.LYdVfN, { name: n, mentions: t })
-            : M.intl.formatToPlainString(M.t.lLSbno, { name: n });
+            ? P.intl.formatToPlainString(P.t.LYdVfN, { name: n, mentions: t })
+            : P.intl.formatToPlainString(P.t.lLSbno, { name: n });
     }
     render() {
         let { onMouseEnter: e, onClick: t, onFocus: n, onContextMenu: r, focused: l, score: s, id: a } = this.props;
@@ -279,7 +279,7 @@ class H extends r.Component {
     renderIcon() {
         let { user: e, status: t, isMobile: n } = this.props;
         return (0, i.jsx)("div", {
-            className: P.zc,
+            className: M.zc,
             children: (0, i.jsx)(o.eu, {
                 src: e.getAvatarURL(void 0, 20),
                 "aria-hidden": !0,
@@ -297,13 +297,13 @@ class H extends r.Component {
             { user: t, mentions: n } = this.props,
             r = this.getDisplayNickname();
         return (
-            null != n && n > 0 && (e = (0, i.jsx)(O, { className: P.qS, value: n })),
+            null != n && n > 0 && (e = (0, i.jsx)(O, { className: M.qS, value: n })),
             (0, i.jsxs)("div", {
-                className: P.UU,
+                className: M.UU,
                 children: [
-                    (0, i.jsx)("span", { className: P.YW, children: r }),
+                    (0, i.jsx)("span", { className: M.YW, children: r }),
                     e,
-                    (0, i.jsx)("span", { className: P.Xh, children: k.Ay.getUserTag(t) }),
+                    (0, i.jsx)("span", { className: M.Xh, children: k.Ay.getUserTag(t) }),
                 ],
             })
         );
@@ -311,8 +311,8 @@ class H extends r.Component {
     renderContent() {
         let { children: e, mentions: t } = this.props;
         return (0, i.jsxs)("div", {
-            className: null != t && t > 0 ? P.XB : P.xr,
-            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: P.Lr, children: e })],
+            className: null != t && t > 0 ? M.XB : M.xr,
+            children: [this.renderIcon(), this.renderName(), (0, i.jsx)("div", { className: M.Lr, children: e })],
         });
     }
     getAccessibilityLabel() {
@@ -320,8 +320,8 @@ class H extends r.Component {
             n = this.getDisplayNickname(),
             i = k.Ay.getUserTag(t);
         return null != e && e > 0
-            ? M.intl.formatToPlainString(M.t["6b9UrR"], { name: n, id: i, mentions: e })
-            : M.intl.formatToPlainString(M.t.GWYOAY, { name: n, id: i });
+            ? P.intl.formatToPlainString(P.t["6b9UrR"], { name: n, id: i, mentions: e })
+            : P.intl.formatToPlainString(P.t.GWYOAY, { name: n, id: i });
     }
     render() {
         let { onMouseEnter: e, onClick: t, onFocus: n, onContextMenu: r, focused: l, score: s, id: a } = this.props;
@@ -342,14 +342,14 @@ class Y extends r.Component {
     renderContent() {
         let { children: e, application: t } = this.props;
         return (0, i.jsxs)("div", {
-            className: P.xr,
+            className: M.xr,
             children: [
                 (0, i.jsx)("div", {
-                    className: P.zc,
-                    children: (0, i.jsx)(L.A, { tabIndex: -1, className: P.Gt, game: t, size: P.D0 }),
+                    className: M.zc,
+                    children: (0, i.jsx)(L.A, { tabIndex: -1, className: M.Gt, game: t, size: M.D0 }),
                 }),
                 t.name,
-                (0, i.jsx)("div", { className: P.Lr, children: e }),
+                (0, i.jsx)("div", { className: M.Lr, children: e }),
             ],
         });
     }
@@ -374,20 +374,20 @@ function K(e) {
         onFocus: l,
         focused: s,
         children: (0, i.jsxs)("div", {
-            className: P.xr,
+            className: M.xr,
             children: [
                 (0, i.jsx)("div", {
-                    className: P.zc,
-                    children: (0, i.jsx)(b.A, { game: t, iconClassName: P.bN, withBackground: !0 }),
+                    className: M.zc,
+                    children: (0, i.jsx)(b.A, { game: t, iconClassName: M.bN, withBackground: !0 }),
                 }),
                 (0, i.jsxs)("div", {
-                    className: P.UU,
+                    className: M.UU,
                     children: [
-                        (0, i.jsx)("span", { className: P.YW, children: t.name }),
-                        null != o ? (0, i.jsx)("span", { className: P.N4, children: o }) : null,
+                        (0, i.jsx)("span", { className: M.YW, children: t.name }),
+                        null != o ? (0, i.jsx)("span", { className: M.N4, children: o }) : null,
                     ],
                 }),
-                (0, i.jsx)("div", { className: P.Lr, children: c }),
+                (0, i.jsx)("div", { className: M.Lr, children: c }),
             ],
         }),
     });
@@ -395,33 +395,33 @@ function K(e) {
 class z extends r.Component {
     render() {
         return (0, i.jsx)("div", {
-            className: P.__invalid_resultDefault,
+            className: M.__invalid_resultDefault,
             children: (0, i.jsx)("div", {
-                className: P.xr,
-                children: (0, i.jsx)("div", { className: P.wx, children: this.props.children }),
+                className: M.xr,
+                children: (0, i.jsx)("div", { className: M.wx, children: this.props.children }),
             }),
         });
     }
 }
 function W(e) {
-    if (null != e.inviteCode) return { label: M.intl.string(M.t.w6QG3F), Icon: u.MagicDoorIcon };
+    if (null != e.inviteCode) return { label: P.intl.string(P.t.w6QG3F), Icon: u.MagicDoorIcon };
     let t = (0, U.vu)(e.path);
     return null == t || void 0 === t.messageId
-        ? { label: M.intl.string(M.t.qbSCqj), Icon: d.LinkIcon }
+        ? { label: P.intl.string(P.t.qbSCqj), Icon: d.LinkIcon }
         : (0, U.r9)(t)
-          ? { label: M.intl.string(M.t["6Fd/j1"]), Icon: h.ChatArrowRightIcon }
-          : { label: M.intl.string(M.t.jQRwp4), Icon: C.LockIcon };
+          ? { label: P.intl.string(P.t["6Fd/j1"]), Icon: h.ChatArrowRightIcon }
+          : { label: P.intl.string(P.t.jQRwp4), Icon: C.LockIcon };
 }
 class Z extends r.Component {
     renderContent() {
         let { link: e, children: t } = this.props,
             { label: n, Icon: r } = W(e);
         return (0, i.jsxs)("div", {
-            className: P.xr,
+            className: M.xr,
             children: [
-                (0, i.jsx)("div", { className: P.zc, children: (0, i.jsx)(r, { size: "xs", color: "currentColor" }) }),
+                (0, i.jsx)("div", { className: M.zc, children: (0, i.jsx)(r, { size: "xs", color: "currentColor" }) }),
                 n,
-                (0, i.jsx)("div", { className: P.Lr, children: t }),
+                (0, i.jsx)("div", { className: M.Lr, children: t }),
             ],
         });
     }
@@ -442,19 +442,19 @@ class Z extends r.Component {
 function q(e) {
     switch (e.type) {
         case T.t1.SHOP:
-            return { label: M.intl.string(M.t.pWG4ze), Icon: A.ShopIcon };
+            return { label: P.intl.string(P.t.pWG4ze), Icon: _.ShopIcon };
         case T.t1.SHOP_ORBS_TAB:
-            return { label: M.intl.string(M.t.fG3RIg), Icon: A.ShopIcon };
+            return { label: P.intl.string(P.t.fG3RIg), Icon: _.ShopIcon };
         case T.t1.QUEST_ORBS:
-            return { label: `${M.intl.string(M.t.ElYQFS)} ${M.intl.string(M.t.JALI2K)}`, Icon: _.QuestsIcon };
+            return { label: `${P.intl.string(P.t.ElYQFS)} ${P.intl.string(P.t.JALI2K)}`, Icon: A.QuestsIcon };
         case T.t1.NITRO_HOME:
-            return { label: M.intl.string(M.t.Ipxkog), Icon: E.NitroWheelIcon };
+            return { label: P.intl.string(P.t.Ipxkog), Icon: E.NitroWheelIcon };
         case T.t1.QUEST_HOME:
-            return { label: M.intl.string(M.t.JALI2K), Icon: _.QuestsIcon };
+            return { label: P.intl.string(P.t.JALI2K), Icon: A.QuestsIcon };
         case T.t1.APPS_HOME:
-            return { label: M.intl.string(M.t.PHjkRE), Icon: f.AppsIcon };
+            return { label: P.intl.string(P.t.PHjkRE), Icon: f.AppsIcon };
         case T.t1.SETTINGS:
-            return { label: e.label ?? M.intl.string(M.t["3D5yo/"]), Icon: g.SettingsIcon };
+            return { label: e.label ?? P.intl.string(P.t["3D5yo/"]), Icon: g.SettingsIcon };
         case T.t1.PLAYGROUND:
             return { label: e.label ?? `${e.collectionId} Playground`, Icon: e.IconComponent ?? p.PotionIcon };
         default:
@@ -467,11 +467,11 @@ class Q extends r.Component {
             { label: n, Icon: r } = q(e),
             l = (0, i.jsx)(r, { size: "xs", color: "currentColor" });
         return (0, i.jsxs)("div", {
-            className: P.xr,
+            className: M.xr,
             children: [
-                (0, i.jsx)("div", { className: P.zc, children: l }),
-                (0, i.jsx)("div", { className: P.UU, children: n }),
-                (0, i.jsx)("div", { className: P.Lr, children: t }),
+                (0, i.jsx)("div", { className: M.zc, children: l }),
+                (0, i.jsx)("div", { className: M.UU, children: n }),
+                (0, i.jsx)("div", { className: M.Lr, children: t }),
             ],
         });
     }

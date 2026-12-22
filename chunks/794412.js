@@ -11,7 +11,7 @@ n.d(t, {
     w6: () => X,
     Ub: () => er,
     tV: () => ed,
-    kG: () => ec,
+    kG: () => eu,
     u$: () => ea,
     zN: () => el,
 });
@@ -22,8 +22,8 @@ var i = n(435558),
     l = n(406935),
     o = n(157559),
     d = n(541689),
-    c = n(771781),
-    u = n(976860),
+    u = n(771781),
+    c = n(976860),
     _ = n(594061),
     E = n(95701),
     f = n(46653),
@@ -61,7 +61,7 @@ function G(e) {
     (0, R.ai)(t) &&
         null != n &&
         e.has(n) &&
-        (0, u.pX)(
+        (0, c.pX)(
             M.BVt.CHANNEL(
                 t,
                 (function (e, t) {
@@ -165,18 +165,18 @@ async function K(e, t, n) {
                     let n = B(e.favoriteChannels, s.Ip.REFERENCE_ORIGINAL);
                     if (null != n) return (i || V(n), !1);
                 }
-                let c = A.A.getChannel(a);
+                let u = A.A.getChannel(a);
                 ((e.favoriteChannels[a] = s.wL.create({
                     nickname: "",
                     type: s.Ip.REFERENCE_ORIGINAL,
-                    channelType: null != c ? l.ZQ.create({ value: c.type }) : void 0,
+                    channelType: null != u ? l.ZQ.create({ value: u.type }) : void 0,
                     position: w(e.favoriteChannels),
                     parentId: d,
                 })),
                     x(e.favoriteChannels),
                     k(e.favoriteChannels, a),
                     (o = !0),
-                    (0, y.LO)(n, c?.type ?? null, F(e.favoriteChannels)));
+                    (0, y.LO)(n, u?.type ?? null, F(e.favoriteChannels)));
             }
             o && a && !i && ((e.guildVisible = l._t.create({ value: !0 })), (0, y.uS)("auto", !0));
         },
@@ -354,7 +354,7 @@ function eo() {
         },
     }),
         (0, d.Ab)(),
-        (0, c._0)(),
+        (0, u._0)(),
         (0, _.xB)(a.M.FAVORITES_GUILD_SUGGESTIONS));
 }
 function ed(e) {
@@ -366,6 +366,6 @@ function ed(e) {
         },
     });
 }
-function ec(e) {
-    (ed(e, "settings_page"), !e && (0, R.ai)(m.A.getGuildId()) && (0, u.pX)(M.BVt.ME));
+function eu(e) {
+    (ed(e, "settings_page"), !e && (0, R.ai)(m.A.getGuildId()) && (0, c.pX)(M.BVt.ME));
 }

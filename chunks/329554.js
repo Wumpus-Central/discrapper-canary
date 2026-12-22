@@ -6,8 +6,8 @@ var r = n(855986),
     l = n(834730),
     o = n(302959),
     d = n(765379),
-    c = n(961272),
-    u = n(506326),
+    u = n(961272),
+    c = n(506326),
     _ = n(409626),
     E = n(692969),
     f = n(301252),
@@ -24,8 +24,8 @@ function m(e) {
             sourceUserId: t.userId,
             trackEntryPointImpression: !0,
         }),
-        c = null != n && !(0, d.A)(n) && null != n.party,
-        A = null != t.state && t.state.length > 0 && !c;
+        u = null != n && !(0, d.A)(n) && null != n.party,
+        A = null != t.state && t.state.length > 0 && !u;
     return (0, i.jsxs)("div", {
         className: p.ec,
         children: [
@@ -71,8 +71,8 @@ function m(e) {
                                       })
                                     : null,
                                 null != n
-                                    ? (0, i.jsxs)(u.mG, {
-                                          location: u.N5.VOICE_USER_POPOUT,
+                                    ? (0, i.jsxs)(c.mG, {
+                                          location: c.N5.VOICE_USER_POPOUT,
                                           children: [
                                               (0, i.jsx)(f.QA, { activity: n }),
                                               (0, i.jsx)(f.cy, { activity: n }),
@@ -100,7 +100,7 @@ n.d(
                     embeddedApp: s,
                     applicationStream: l,
                     onAction: d,
-                    showHeader: u = !0,
+                    showHeader: c = !0,
                     buttonVariant: _ = "primary",
                 } = e,
                 E = (0, r.bG)([A.default], () => (null != a ? A.default.getUser(a) : null), [a]);
@@ -109,9 +109,9 @@ n.d(
             return (0, i.jsxs)("div", {
                 children: [
                     f.isSpotify
-                        ? (0, i.jsx)(I.vP, { resolvedActivity: f, showHeader: u })
-                        : (0, i.jsx)(m, { resolvedActivity: f, presenceActivity: n, showHeader: u }),
-                    (0, i.jsx)(c.A, {
+                        ? (0, i.jsx)(I.vP, { resolvedActivity: f, showHeader: c })
+                        : (0, i.jsx)(m, { resolvedActivity: f, presenceActivity: n, showHeader: c }),
+                    (0, i.jsx)(u.A, {
                         type: null != l ? o.M.STREAM_PREVIEW : o.M.VOICE_CHANNEL,
                         activity: n,
                         embeddedActivity: s?.embeddedActivity,

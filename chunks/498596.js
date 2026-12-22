@@ -16,18 +16,18 @@ n.d(
                 l = r()(t.base ?? e),
                 o = r()(e),
                 d = l.luminance(),
-                c = o,
-                u = n + i,
+                u = o,
+                c = n + i,
                 _ = r().contrast(l, o),
                 E = 100;
             for (; E-- > 0;) {
                 let e = _ < n,
-                    t = _ > u;
+                    t = _ > c;
                 if (!e && !t) break;
-                let i = c.luminance() > d;
-                ((c = (t && i) || (e && !i) ? c.darken() : c.brighten()), (_ = r().contrast(l, c)));
+                let i = u.luminance() > d;
+                ((u = (t && i) || (e && !i) ? u.darken() : u.brighten()), (_ = r().contrast(l, u)));
             }
-            return s(c);
+            return s(u);
         },
         Pf: function (e, t) {
             return s(r()(e).brighten(t));

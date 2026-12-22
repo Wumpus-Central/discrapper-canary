@@ -5,13 +5,13 @@ var i = n(855986),
     l = n(760751),
     o = n(189081),
     d = n(659096),
-    c = n(144914);
-function u(e) {
+    u = n(144914);
+function c(e) {
     return (0, i.yK)(
         [o.A, a.A, d.A, s.A],
         () => [
             null != e &&
-                (0, c.A)({
+                (0, u.A)({
                     LibraryApplicationStore: o.A,
                     LaunchableGameStore: a.A,
                     DispatchApplicationStore: d.A,
@@ -24,15 +24,15 @@ function u(e) {
     );
 }
 function _(e, t) {
-    let [n] = u(e),
-        [i] = u(t?.id);
+    let [n] = c(e),
+        [i] = c(t?.id);
     return null != e && n ? e : null != t && i ? t.id : null;
 }
 n.d(
     t,
     {},
     {
-        L_: u,
+        L_: c,
         au: function (e) {
             let { data: t } = (0, r.YY)(e);
             return _(

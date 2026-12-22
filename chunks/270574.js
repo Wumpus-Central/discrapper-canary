@@ -16,8 +16,8 @@ n.d(
                 invertBotTagColor: r,
                 nameColor: l,
                 className: d,
-                botType: c,
-                usernameClass: u,
+                botType: u,
+                usernameClass: c,
                 discriminatorClass: _,
                 botClass: E,
                 botVerified: f = !1,
@@ -31,15 +31,15 @@ n.d(
                 style: A,
                 children: [
                     (0, i.jsxs)("span", {
-                        className: a()(o.Xh, u),
+                        className: a()(o.Xh, c),
                         style: null != l ? { color: l } : void 0,
                         children: [I, t],
                     }),
                     p,
                     null != n ? (0, i.jsxs)("span", { className: _ ?? void 0, children: ["#", n] }) : null,
-                    null != c
+                    null != u
                         ? (0, i.jsx)(s.A, {
-                              type: c,
+                              type: u,
                               invertColor: r,
                               className: a()(E, o.Od),
                               verified: f,

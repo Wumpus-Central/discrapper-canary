@@ -6,8 +6,8 @@ var i = n(554146),
     l = n(927813),
     o = n(855986),
     d = n(73153);
-let c = u();
-function u() {
+let u = c();
+function c() {
     return { ignoreTimestamps: {} };
 }
 class _ extends o.Ay.PersistedStore {
@@ -15,19 +15,19 @@ class _ extends o.Ay.PersistedStore {
     static persistKey = "IgnoreNoticeStore";
     initialize(e) {
         let t = e?.ignoreTimestamps ?? {};
-        c = { ...u(), ignoreTimestamps: t };
+        u = { ...c(), ignoreTimestamps: t };
     }
     getState() {
-        return c;
+        return u;
     }
     getIgnoreTimestamps() {
-        return c.ignoreTimestamps;
+        return u.ignoreTimestamps;
     }
 }
 let E = new _(d.h, {
     RELATIONSHIP_IGNORE_USER_SUCCESS: function (e) {
         let { userId: t, timestamp: n } = e;
-        c.ignoreTimestamps[t] = n;
+        u.ignoreTimestamps[t] = n;
     },
 });
 var f = n(14594),

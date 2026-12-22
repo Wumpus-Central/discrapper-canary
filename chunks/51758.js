@@ -8,8 +8,8 @@ function o(e) {
     if (null == e) return !1;
     let o = t.getGuild(e),
         d = n.getCurrentUser(),
-        c = !1;
-    return (null != d && (c = i.getMember(e, d.id)?.isPending ?? !1), c && !!(0, l.Qd)(o));
+        u = !1;
+    return (null != d && (u = i.getMember(e, d.id)?.isPending ?? !1), u && !!(0, l.Qd)(o));
 }
 n.d(
     t,

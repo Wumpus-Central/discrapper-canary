@@ -6,8 +6,8 @@ let s = null,
     l = null,
     o = !1,
     d = 0,
-    c = null,
     u = null,
+    c = null,
     _ = !1,
     E = !1,
     f = !1,
@@ -22,8 +22,8 @@ function g() {
         (l = null),
         (o = !1),
         (d = 0),
-        (c = null),
         (u = null),
+        (c = null),
         (_ = !1),
         (E = !1),
         (f = !1),
@@ -33,14 +33,14 @@ function g() {
         (m = !1));
 }
 function T() {
-    return (c?.quantity ?? 0) + (u?.quantity ?? 0) + d;
+    return (u?.quantity ?? 0) + (c?.quantity ?? 0) + d;
 }
 function S(e) {
     let { userId: t } = e;
     return t === a.default.getId();
 }
 function N() {
-    ((c = u), (u = null));
+    ((u = c), (c = null));
 }
 class C extends i.Ay.PersistedStore {
     static displayName = "OrbVoidStore";
@@ -49,8 +49,8 @@ class C extends i.Ay.PersistedStore {
         (this.waitFor(a.default),
             g(),
             (s = e?.snapshot ?? null),
-            (c = e?.batch ?? null),
-            (u = e?.nextBatch ?? null),
+            (u = e?.batch ?? null),
+            (c = e?.nextBatch ?? null),
             (h = e?.hasConsented ?? !1),
             (I = e?.soundVolume ?? 100),
             (p = e?.isSoundMuted ?? !1),
@@ -59,8 +59,8 @@ class C extends i.Ay.PersistedStore {
     getState() {
         return {
             snapshot: s,
-            batch: c,
-            nextBatch: u,
+            batch: u,
+            nextBatch: c,
             hasConsented: h,
             soundVolume: I,
             isSoundMuted: p,
@@ -107,11 +107,11 @@ class C extends i.Ay.PersistedStore {
         return null == s ? null : s.totalBurned + T();
     }
     getBatchToSend() {
-        return _ || E ? null : c;
+        return _ || E ? null : u;
     }
     canSpend(e) {
         let t = this.getDisplayedBalance();
-        return !!o && null != l && null != t && !(t < e) && (u?.quantity ?? 0) + d + e <= l.maxBatchQuantity;
+        return !!o && null != l && null != t && !(t < e) && (c?.quantity ?? 0) + d + e <= l.maxBatchQuantity;
     }
 }
 let O = new C(r.h, {
@@ -146,12 +146,12 @@ let O = new C(r.h, {
     },
     ORB_VOID_STATE_FETCH_SUCCESS: function (e) {
         if (!S(e)) return !1;
-        (E && ((c = null), (E = !1)),
+        (E && ((u = null), (E = !1)),
             (o = e.state.eligible),
             (l = e.state.config),
             (_ && null != s) || (s = e.state.snapshot));
-        let t = (u?.quantity ?? 0) + d;
-        ((!o || s.balance < t) && ((u = null), (d = 0)), o || _ || (c = null), null == c && N());
+        let t = (c?.quantity ?? 0) + d;
+        ((!o || s.balance < t) && ((c = null), (d = 0)), o || _ || (u = null), null == u && N());
     },
     ORB_VOID_CLICK: function (e) {
         let { amount: t } = e;
@@ -161,9 +161,9 @@ let O = new C(r.h, {
     ORB_VOID_FLUSH: function (e) {
         let { sinkId: t, batchTimestamp: n } = e;
         if (d <= 0) return !1;
-        (null == c
-            ? (c = { sinkId: t, quantity: d, batchTimestamp: n })
-            : (u = null == u ? { sinkId: t, quantity: d, batchTimestamp: n } : { ...u, quantity: u.quantity + d }),
+        (null == u
+            ? (u = { sinkId: t, quantity: d, batchTimestamp: n })
+            : (c = null == c ? { sinkId: t, quantity: d, batchTimestamp: n } : { ...c, quantity: c.quantity + d }),
             (d = 0));
     },
     ORB_VOID_BURN_BEGIN: function () {
@@ -171,11 +171,11 @@ let O = new C(r.h, {
         _ = !0;
     },
     ORB_VOID_BURN_SUCCESS: function (e) {
-        if (!S(e) || c?.sinkId !== e.sinkId) return !1;
+        if (!S(e) || u?.sinkId !== e.sinkId) return !1;
         ((s = e.snapshot), N(), (_ = !1));
     },
     ORB_VOID_BURN_FAILURE: function (e) {
-        if (!S(e) || c?.sinkId !== e.sinkId) return !1;
+        if (!S(e) || u?.sinkId !== e.sinkId) return !1;
         ((_ = !1), (E = !e.retryable));
     },
     LOGOUT: function () {

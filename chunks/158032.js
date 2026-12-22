@@ -18,8 +18,8 @@ n.d(
                 code: l,
                 metadata: o,
                 referralCode: d,
-                loadId: c,
-                giftInfoOptions: u,
+                loadId: u,
+                giftInfoOptions: c,
                 expectedInvoicePrice: _,
                 expectedRenewalPrice: E,
             } = e;
@@ -33,8 +33,8 @@ n.d(
                     currency: n,
                     metadata: o,
                     referralCode: d,
-                    loadId: c,
-                    giftInfoOptions: u,
+                    loadId: u,
+                    giftInfoOptions: c,
                     expectedInvoicePrice: _,
                     expectedRenewalPrice: E,
                 });
@@ -44,31 +44,31 @@ n.d(
                     e
                 );
             } catch (e) {
-                throw (a.h.dispatch({ type: "PREMIUM_PAYMENT_SUBSCRIBE_FAIL", loadId: c, error: e }), e);
+                throw (a.h.dispatch({ type: "PREMIUM_PAYMENT_SUBSCRIBE_FAIL", loadId: u, error: e }), e);
             }
         },
         ET: function () {
             a.h.dispatch({ type: "PREMIUM_PAYMENT_ERROR_CLEAR" });
         },
-        Ir: async function (e, t, n, i, c, u) {
+        Ir: async function (e, t, n, i, u, c) {
             try {
                 let _ = (0, o.EL)(e);
                 r()(null != _, "Expected existing premium plan");
                 let E = (0, o.GX)(e, _.planId),
                     f = void 0 !== n ? n.toLowerCase() : e.currency;
-                ((0, l.U)(e, t, u),
+                ((0, l.U)(e, t, c),
                     await s.nV(
                         e,
                         { status: d.Dmq.ACTIVE, paymentSource: i, items: E, currency: n },
                         { amount: 0, currency: f },
                         (0, o.UC)(E, f, i?.id),
                         t,
-                        c,
                         u,
+                        c,
                     ),
                     a.h.dispatch({ type: "PREMIUM_PAYMENT_UPDATE_SUCCESS" }));
             } catch (e) {
-                throw (a.h.dispatch({ type: "PREMIUM_PAYMENT_UPDATE_FAIL", loadId: u, error: e }), e);
+                throw (a.h.dispatch({ type: "PREMIUM_PAYMENT_UPDATE_FAIL", loadId: c, error: e }), e);
             }
         },
         U: async function (e, t, n) {

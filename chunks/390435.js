@@ -5,7 +5,7 @@ var i = n(621466),
     l = n(203982),
     o = n(406975),
     d = n(652215);
-let c = {
+let u = {
     POP_LAYER: {
         binds: ["esc"],
         comboKeysBindGlobal: !0,
@@ -23,4 +23,4 @@ let c = {
     },
     ...o.Ay,
 };
-n.d(t, {}, { w: c });
+n.d(t, {}, { w: u });

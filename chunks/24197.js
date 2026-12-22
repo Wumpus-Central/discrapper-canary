@@ -6,8 +6,8 @@ var i,
     l = n(428420),
     o = n(505816),
     d = n(453360),
-    c = n(308588),
-    u = n(991023),
+    u = n(308588),
+    c = n(991023),
     _ =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.MARKETING_PAGE = 1)] = "MARKETING_PAGE"),
@@ -22,11 +22,11 @@ var i,
 class f extends o.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.NitroPerkCard", [
-            { no: 1, name: "header_localized", kind: "message", T: () => u.X },
+            { no: 1, name: "header_localized", kind: "message", T: () => c.X },
             { no: 2, name: "header", kind: "scalar", T: 9 },
-            { no: 3, name: "description_localized", kind: "message", T: () => u.X },
+            { no: 3, name: "description_localized", kind: "message", T: () => c.X },
             { no: 4, name: "description", kind: "scalar", T: 9 },
-            { no: 5, name: "button", kind: "message", T: () => c.$J },
+            { no: 5, name: "button", kind: "message", T: () => u.$J },
             { no: 6, name: "background", kind: "message", T: () => d.i },
             { no: 7, name: "foreground", kind: "message", T: () => d.i },
             { no: 8, name: "third_party_logo", kind: "message", T: () => d.i },
@@ -69,19 +69,19 @@ class f extends o.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.headerLocalized = u.X.internalBinaryRead(e, e.uint32(), n, r.headerLocalized);
+                    r.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, r.headerLocalized);
                     break;
                 case 2:
                     r.header = e.string();
                     break;
                 case 3:
-                    r.descriptionLocalized = u.X.internalBinaryRead(e, e.uint32(), n, r.descriptionLocalized);
+                    r.descriptionLocalized = c.X.internalBinaryRead(e, e.uint32(), n, r.descriptionLocalized);
                     break;
                 case 4:
                     r.description = e.string();
                     break;
                 case 5:
-                    r.button = c.$J.internalBinaryRead(e, e.uint32(), n, r.button);
+                    r.button = u.$J.internalBinaryRead(e, e.uint32(), n, r.button);
                     break;
                 case 6:
                     r.background = d.i.internalBinaryRead(e, e.uint32(), n, r.background);
@@ -116,12 +116,12 @@ class f extends o.G {
     internalBinaryWrite(e, t, n) {
         if (
             (e.headerLocalized &&
-                u.X.internalBinaryWrite(e.headerLocalized, t.tag(1, a.O0.LengthDelimited).fork(), n).join(),
+                c.X.internalBinaryWrite(e.headerLocalized, t.tag(1, a.O0.LengthDelimited).fork(), n).join(),
             "" !== e.header && t.tag(2, a.O0.LengthDelimited).string(e.header),
             e.descriptionLocalized &&
-                u.X.internalBinaryWrite(e.descriptionLocalized, t.tag(3, a.O0.LengthDelimited).fork(), n).join(),
+                c.X.internalBinaryWrite(e.descriptionLocalized, t.tag(3, a.O0.LengthDelimited).fork(), n).join(),
             "" !== e.description && t.tag(4, a.O0.LengthDelimited).string(e.description),
-            e.button && c.$J.internalBinaryWrite(e.button, t.tag(5, a.O0.LengthDelimited).fork(), n).join(),
+            e.button && u.$J.internalBinaryWrite(e.button, t.tag(5, a.O0.LengthDelimited).fork(), n).join(),
             e.background && d.i.internalBinaryWrite(e.background, t.tag(6, a.O0.LengthDelimited).fork(), n).join(),
             e.foreground && d.i.internalBinaryWrite(e.foreground, t.tag(7, a.O0.LengthDelimited).fork(), n).join(),
             e.thirdPartyLogo &&

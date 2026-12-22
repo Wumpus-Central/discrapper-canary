@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(534798),
     o = n(113325),
     d = n(707554),
-    c = n(95362),
-    u = n(22856),
+    u = n(95362),
+    c = n(22856),
     _ = n(150591),
     E = n(815390),
     f = n(592551);
@@ -33,7 +33,7 @@ n.d(
                 O = r.useId(),
                 R = r.useMemo(() => ({ id: O, headingId: `heading-${O}`, onClose: S, dismissable: g }), [g, O, S]),
                 y = (0, _.kS)(t, n);
-            return (0, i.jsx)(u.V.Provider, {
+            return (0, i.jsx)(c.V.Provider, {
                 value: R,
                 children: (0, i.jsx)(o.lG, {
                     id: O,
@@ -54,7 +54,7 @@ n.d(
                                         [f.exiting]: t === E.i.EXITING || t === E.i.EXITED,
                                     }),
                                     style: y,
-                                    children: (0, i.jsx)(c.Ar, {
+                                    children: (0, i.jsx)(u.Ar, {
                                         className: f.scroller,
                                         style: E.p,
                                         scrollbarGutter: !1,

@@ -21,16 +21,16 @@ function d(e) {
         }),
     });
 }
-function c(e) {
+function u(e) {
     let { children: t, text: n, macText: r, label: a, macLabel: l } = e,
         d = (0, s.cX)() || (0, s.Sn)(),
-        c = d && null != r ? o.systemFont : void 0,
-        u = d && null != l ? l : a,
+        u = d && null != r ? o.systemFont : void 0,
+        c = d && null != l ? l : a,
         _ = d && null != r ? r : (t ?? n);
     return (0, i.jsx)("span", {
-        className: c,
-        role: null != u ? "img" : void 0,
-        "aria-label": u ?? void 0,
+        className: u,
+        role: null != c ? "img" : void 0,
+        "aria-label": c ?? void 0,
         children: _,
     });
 }
@@ -40,75 +40,75 @@ n.d(
     {
         e: function (e) {
             let { shortcut: t, dim: n = !1, className: r, keyClassName: s } = e,
-                { i18n: u } = (0, l.G9)(),
+                { i18n: c } = (0, l.G9)(),
                 _ = {
-                    ctrl: () => (0, i.jsx)(c, { macText: "\u2303", text: "ctrl", label: u.KEY_CTRL_A11Y_LABEL }),
-                    cmd: () => (0, i.jsx)(c, { macText: "\u2318", text: "cmd", label: u.KEY_CMD_A11Y_LABEL }),
+                    ctrl: () => (0, i.jsx)(u, { macText: "\u2303", text: "ctrl", label: c.KEY_CTRL_A11Y_LABEL }),
+                    cmd: () => (0, i.jsx)(u, { macText: "\u2318", text: "cmd", label: c.KEY_CMD_A11Y_LABEL }),
                     mod: () =>
-                        (0, i.jsx)(c, {
+                        (0, i.jsx)(u, {
                             macText: "\u2318",
                             text: "ctrl",
-                            label: u.KEY_CTRL_A11Y_LABEL,
-                            macLabel: u.KEY_CMD_A11Y_LABEL,
+                            label: c.KEY_CTRL_A11Y_LABEL,
+                            macLabel: c.KEY_CMD_A11Y_LABEL,
                         }),
                     alt: () =>
-                        (0, i.jsx)(c, {
+                        (0, i.jsx)(u, {
                             macText: "\u2325",
                             text: "alt",
-                            label: u.KEY_ALT_A11Y_LABEL,
-                            macLabel: u.KEY_OPTION_A11Y_LABEL,
+                            label: c.KEY_ALT_A11Y_LABEL,
+                            macLabel: c.KEY_OPTION_A11Y_LABEL,
                         }),
-                    shift: () => (0, i.jsx)(c, { macText: "\u21E7", text: u.KEY_SHIFT, label: u.KEY_SHIFT_A11Y_LABEL }),
+                    shift: () => (0, i.jsx)(u, { macText: "\u21E7", text: c.KEY_SHIFT, label: c.KEY_SHIFT_A11Y_LABEL }),
                     up: () =>
-                        (0, i.jsx)(c, {
-                            label: u.KEY_UP_A11Y_LABEL,
+                        (0, i.jsx)(u, {
+                            label: c.KEY_UP_A11Y_LABEL,
                             macText: "\u25B2",
                             children: (0, i.jsx)(d, { direction: "up" }),
                         }),
                     down: () =>
-                        (0, i.jsx)(c, {
-                            label: u.KEY_DOWN_A11Y_LABEL,
+                        (0, i.jsx)(u, {
+                            label: c.KEY_DOWN_A11Y_LABEL,
                             macText: "\u25BC",
                             children: (0, i.jsx)(d, { direction: "down" }),
                         }),
                     left: () =>
-                        (0, i.jsx)(c, {
-                            label: u.KEY_LEFT_A11Y_LABEL,
+                        (0, i.jsx)(u, {
+                            label: c.KEY_LEFT_A11Y_LABEL,
                             macText: "\u25C0",
                             children: (0, i.jsx)(d, { direction: "left" }),
                         }),
                     right: () =>
-                        (0, i.jsx)(c, {
-                            label: u.KEY_RIGHT_A11Y_LABEL,
+                        (0, i.jsx)(u, {
+                            label: c.KEY_RIGHT_A11Y_LABEL,
                             macText: "\u25B6",
                             children: (0, i.jsx)(d, { direction: "right" }),
                         }),
-                    pageup: () => u.KEY_PAGEUP,
-                    pagedown: () => u.KEY_PAGEDOWN,
-                    "any-character": () => u.KEY_ANY,
+                    pageup: () => c.KEY_PAGEUP,
+                    pagedown: () => c.KEY_PAGEDOWN,
+                    "any-character": () => c.KEY_ANY,
                     plus: () => "+",
                     return: () =>
-                        (0, i.jsx)(c, {
+                        (0, i.jsx)(u, {
                             macText: "\u23CE",
-                            text: u.KEY_ENTER,
-                            label: u.KEY_ENTER_A11Y_LABEL,
-                            macLabel: u.KEY_RETURN_A11Y_LABEL,
+                            text: c.KEY_ENTER,
+                            label: c.KEY_ENTER_A11Y_LABEL,
+                            macLabel: c.KEY_RETURN_A11Y_LABEL,
                         }),
                     enter: () =>
-                        (0, i.jsx)(c, {
+                        (0, i.jsx)(u, {
                             macText: "\u23CE",
-                            text: u.KEY_ENTER,
-                            label: u.KEY_ENTER_A11Y_LABEL,
-                            macLabel: u.KEY_RETURN_A11Y_LABEL,
+                            text: c.KEY_ENTER,
+                            label: c.KEY_ENTER_A11Y_LABEL,
+                            macLabel: c.KEY_RETURN_A11Y_LABEL,
                         }),
-                    escape: () => (0, i.jsx)(c, { text: u.KEY_ESCAPE, label: u.KEY_ESCAPE_A11Y_LABEL }),
-                    esc: () => (0, i.jsx)(c, { text: u.KEY_ESCAPE, label: u.KEY_ESCAPE_A11Y_LABEL }),
+                    escape: () => (0, i.jsx)(u, { text: c.KEY_ESCAPE, label: c.KEY_ESCAPE_A11Y_LABEL }),
+                    esc: () => (0, i.jsx)(u, { text: c.KEY_ESCAPE, label: c.KEY_ESCAPE_A11Y_LABEL }),
                     backspace: () =>
-                        (0, i.jsx)(c, {
+                        (0, i.jsx)(u, {
                             macText: "\u232B",
-                            text: u.KEY_BACKSPACE,
-                            label: u.KEY_BACKSPACE_A11Y_LABEL,
-                            macLabel: u.KEY_DELETE_A11Y_LABEL,
+                            text: c.KEY_BACKSPACE,
+                            label: c.KEY_BACKSPACE_A11Y_LABEL,
+                            macLabel: c.KEY_DELETE_A11Y_LABEL,
                         }),
                 },
                 E = Array.isArray(t) ? t : t.split("+");

@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(863005),
     o = n(734057),
     d = n(808728),
-    c = n(217366),
-    u = n(129230),
+    u = n(217366),
+    c = n(129230),
     _ = n(661191),
     E = n(652215),
     f = n(790782);
@@ -17,11 +17,11 @@ function A(e) {
         readStateType: f.P.CHANNEL,
         messageId: o.A.getChannel(e)?.isForumLikeChannel()
             ? _.default.fromTimestamp(Date.now())
-            : c.Ay.lastMessageId(e),
+            : u.Ay.lastMessageId(e),
     }));
 }
 function h(e, t, n) {
-    return (u.default.track(E.HAw.MARK_AS_READ, { source: t, type: "guild" }), (0, a.Uq)(e, n));
+    return (c.default.track(E.HAw.MARK_AS_READ, { source: t, type: "guild" }), (0, a.Uq)(e, n));
 }
 n.d(
     t,
@@ -46,7 +46,7 @@ n.d(
                     (i.push({
                         channelId: _.default.cast(e),
                         readStateType: f.P.GUILD_EVENT,
-                        messageId: c.Ay.lastMessageId(e, f.P.GUILD_EVENT),
+                        messageId: u.Ay.lastMessageId(e, f.P.GUILD_EVENT),
                     }),
                         i.push({
                             channelId: _.default.cast(e),

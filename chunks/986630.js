@@ -5,7 +5,7 @@ var i = n(575593),
     l = n(931772),
     o = n(758836),
     d = n(652215);
-class c extends l.A {
+class u extends l.A {
     prices;
     type;
     premiumType;
@@ -59,7 +59,7 @@ class c extends l.A {
             is_first_party: h,
             ...I
         } = e;
-        return new c({
+        return new u({
             ...super.fromServer(I),
             type: t,
             premiumType: 0 === n ? null : n,
@@ -81,7 +81,7 @@ class c extends l.A {
                           bgAnimated: _.bg_animated,
                       }
                     : void 0,
-            variants: E?.map(u.fromServer),
+            variants: E?.map(c.fromServer),
             googleSkuIds: I.google_sku_ids,
             eligibleOffers: I.eligible_offers,
             badgeOverride: f,
@@ -100,7 +100,7 @@ class c extends l.A {
             E = e.skus.length > 1 && !_ ? i.R.VARIANTS_GROUP : l.type,
             { items: f, item: A } = (0, s.T7)(r) ?? {},
             [h] = r.selectedOptions;
-        return new c({
+        return new u({
             storeListingId: r.id,
             skuId: r.id,
             name: e.name,
@@ -129,7 +129,7 @@ class c extends l.A {
                               if (null == n) return null;
                               let { items: i, item: a } = (0, s.T7)(t) ?? {},
                                   [l] = t.selectedOptions;
-                              return new u({
+                              return new c({
                                   baseVariantName: e.name,
                                   baseVariantSkuId: r.id,
                                   variantLabel: l?.optionValue ?? "",
@@ -183,7 +183,7 @@ class c extends l.A {
         });
     }
 }
-class u extends c {
+class c extends u {
     baseVariantName;
     baseVariantSkuId;
     variantLabel;
@@ -197,7 +197,7 @@ class u extends c {
     }
     static fromServer(e) {
         let { base_variant_name: t, base_variant_sku_id: n, variant_label: i, variant_value: r, ...a } = e;
-        return new u({
+        return new c({
             ...super.fromServer(a),
             baseVariantName: t,
             baseVariantSkuId: n,
@@ -206,4 +206,4 @@ class u extends c {
         });
     }
 }
-n.d(t, {}, { A: c, x: u });
+n.d(t, {}, { A: u, x: c });

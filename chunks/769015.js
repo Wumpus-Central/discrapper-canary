@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(172218),
     o = n(109112),
     d = n(832604),
-    c = n(997013),
-    u = n(744700),
+    u = n(997013),
+    c = n(744700),
     _ = n(682163),
     E = n(776231),
     f = n(327891),
@@ -84,9 +84,9 @@ n.d(
                     })(N)),
                 null != a &&
                     null == t &&
-                    (a instanceof f.Ay || a instanceof c.A
+                    (a instanceof f.Ay || a instanceof u.A
                         ? (t = a.getIconURL(T(y)))
-                        : null != a.icon && (t = (0, u.A)(a.id, a.icon, { size: T(y) }))),
+                        : null != a.icon && (t = (0, c.A)(a.id, a.icon, { size: T(y) }))),
                 (t = (0, d.A)(C, t)),
                 r.useEffect(() => {
                     if (null == t || "" === t) return;

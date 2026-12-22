@@ -13,7 +13,7 @@ function d(e) {
     if (n !== o.accountId || i !== o.eligible || l !== o.ready)
         for (let t of ((e.value = { accountId: n, eligible: i, ready: l }), e.listeners)) t();
 }
-function c(e) {
+function u(e) {
     let t = i.useCallback(
             (t) =>
                 null == e
@@ -27,10 +27,10 @@ function c(e) {
                                   let e = r.default.getCurrentUser();
                                   a !== e && ((a = e), d(t));
                               }
-                              let c = (0, s.X6)(() => d(t));
+                              let u = (0, s.X6)(() => d(t));
                               (r.default.addChangeListener(i),
                                   (t.stop = () => {
-                                      (r.default.removeChangeListener(i), c());
+                                      (r.default.removeChangeListener(i), u());
                                   }),
                                   o.set(e.id, t),
                                   d((n = t)));
@@ -55,8 +55,8 @@ n.d(
     {},
     {
         A: function (e) {
-            return c(e).eligible;
+            return u(e).eligible;
         },
-        r: c,
+        r: u,
     },
 );

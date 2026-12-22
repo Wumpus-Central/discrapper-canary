@@ -9,8 +9,8 @@ var i = n(855986),
 let d = { onSince: {}, promptedAt: {}, lastActivePromptAt: null },
     h = d,
     C = {},
-    A = null,
-    _ = null;
+    _ = null,
+    A = null;
 function E(e, t) {
     return Object.fromEntries(
         Object.entries(e).filter((e) => {
@@ -20,12 +20,12 @@ function E(e, t) {
     );
 }
 function f() {
-    return ((h = d), (C = {}), (_ = null), (A = null), !0);
+    return ((h = d), (C = {}), (A = null), (_ = null), !0);
 }
 function g() {
     let e = a.default.getCurrentUser()?.id ?? null,
-        t = null != A && A !== e;
-    return (t && f(), (A = e), t);
+        t = null != _ && _ !== e;
+    return (t && f(), (_ = e), t);
 }
 function p() {
     let e = a.default.getCurrentUser();
@@ -45,8 +45,8 @@ class T extends i.Ay.PersistedStore {
     initialize(e) {
         (this.waitFor(l.Ay, s.A, a.default),
             (C = {}),
-            (_ = null),
-            (A = a.default.getCurrentUser()?.id ?? null),
+            (A = null),
+            (_ = a.default.getCurrentUser()?.id ?? null),
             (h = null != e ? { ...d, ...e } : d),
             p());
     }
@@ -57,7 +57,7 @@ class T extends i.Ay.PersistedStore {
         return h.onSince[e] ?? null;
     }
     getLastTypedAt() {
-        return _;
+        return A;
     }
 }
 let m = new T(r.h, {
@@ -74,7 +74,7 @@ let m = new T(r.h, {
     DISCORD_LABS_SET_ENABLED_START: function (e) {
         let { requestId: t, labId: n, enabled: i } = e,
             r = g();
-        return (null == A || (C = { ...C, [n]: { requestId: t, enabled: i } }), r);
+        return (null == _ || (C = { ...C, [n]: { requestId: t, enabled: i } }), r);
     },
     DISCORD_LABS_SET_ENABLED_SUCCESS: function (e) {
         let { requestId: t, labId: n } = e,
@@ -106,7 +106,7 @@ let m = new T(r.h, {
         );
     },
     TYPING_START_LOCAL: function () {
-        return ((_ = Date.now()), !1);
+        return ((A = Date.now()), !1);
     },
 });
 n.d(t, {}, { A: m });

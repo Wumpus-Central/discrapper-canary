@@ -38,9 +38,9 @@ n.d(
                     (this.hideBadge = e.hideBadge));
             }
             static fromServer(t) {
-                let { sku_ids: n, options: a, created_at: s, updated_at: l, skus: o, tenant_metadata: d, ...c } = t;
+                let { sku_ids: n, options: a, created_at: s, updated_at: l, skus: o, tenant_metadata: d, ...u } = t;
                 return new e({
-                    ...c,
+                    ...u,
                     skuIds: n,
                     options: a.map((e) => ({ name: e.name, optionValues: e.option_values })),
                     createdAt: new Date(s),

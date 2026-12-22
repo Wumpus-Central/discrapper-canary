@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(432005),
     o = n(95701),
     d = n(383233),
-    c = n(619019),
-    u = n(734057),
+    u = n(619019),
+    c = n(734057),
     _ = n(596344),
     E = n(661191);
 n(37411);
@@ -39,7 +39,7 @@ function g(e) {
 }
 function T(e) {
     if (e.type === f.lAJ.THREAD_STARTER_MESSAGE) return;
-    let t = u.A.getChannel(e.channel_id);
+    let t = c.A.getChannel(e.channel_id);
     null != t &&
         p(t, (t) => {
             ((t.mostRecentRawMessage = e), (t.mostRecentMessage = null));
@@ -56,7 +56,7 @@ function S(e) {
 }
 function N(e) {
     if (null != e && !(e.id in h)) {
-        let t = u.A.getChannel(e.id);
+        let t = c.A.getChannel(e.id);
         if (null != t) return (S(t), !0);
     }
     return !1;
@@ -94,7 +94,7 @@ function y() {
 class L extends a.Ay.Store {
     static displayName = "ThreadMessageStore";
     initialize() {
-        this.waitFor(u.A, _.A);
+        this.waitFor(c.A, _.A);
     }
     getCount(e) {
         return h[e]?.count ?? null;
@@ -125,7 +125,7 @@ let b = new L(s.h, {
         let { threadMessages: t } = e;
         for (let e in (h = { ...t })) {
             let n = t[e].mostRecentMessage;
-            null != n && (t[e].mostRecentMessage = new d.Ay({ ...n, author: new c.A(n.author) }));
+            null != n && (t[e].mostRecentMessage = new d.Ay({ ...n, author: new u.A(n.author) }));
         }
     },
     GUILD_CREATE: function (e) {
@@ -147,7 +147,7 @@ let b = new L(s.h, {
         let { threads: t, mostRecentMessages: n } = e;
         (t.forEach(S),
             n?.forEach((e) => {
-                let t = u.A.getChannel(e.channel_id);
+                let t = c.A.getChannel(e.channel_id);
                 null != t &&
                     e.type !== f.lAJ.THREAD_STARTER_MESSAGE &&
                     p(t, (t) => {
@@ -175,7 +175,7 @@ let b = new L(s.h, {
         var t, n;
         let { message: i, optimistic: r, isPushNotification: a, sendMessageOptions: s } = e;
         if (r || a || null != s) return !1;
-        let l = u.A.getChannel(i.channel_id);
+        let l = c.A.getChannel(i.channel_id);
         if (
             null == l ||
             !o.Le.has(l.type) ||
@@ -232,7 +232,7 @@ let b = new L(s.h, {
         let t = !1;
         for (let n of e.messages) t = N(n.thread) || t;
         if (e.isAfter || e.isBefore || e.hasMoreAfter) return t;
-        let n = u.A.getChannel(e.channelId);
+        let n = c.A.getChannel(e.channelId);
         if (null == n || !o.Le.has(n.type)) return t;
         p(n, (t) => {
             if (0 === e.messages.length) ((t.mostRecentRawMessage = null), (t.mostRecentMessage = null), (t.count = 0));

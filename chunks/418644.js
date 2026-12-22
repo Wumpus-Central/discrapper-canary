@@ -69,10 +69,10 @@ function d(e, t) {
         }
     );
 }
-function c(e) {
+function u(e) {
     return { name: I(e.name), startTime: p(e.startTime) };
 }
-function u(e) {
+function c(e) {
     return { startTime: p(e.startTime), size: p(e.size) };
 }
 function _(e, t) {
@@ -142,12 +142,12 @@ n.d(
                     loadEventEnd: E(i.loadEventEnd),
                 }));
             let T = e.paints.slice(0, 2),
-                S = T.map(c),
+                S = T.map(u),
                 N = e.marks.slice(0, 50),
-                C = N.map(c),
+                C = N.map(u),
                 O = [],
                 R = null;
-            null != e.largestContentfulPaints && (R = (O = e.largestContentfulPaints.slice(-10)).map(u));
+            null != e.largestContentfulPaints && (R = (O = e.largestContentfulPaints.slice(-10)).map(c));
             let y = 1 / 0,
                 L = g?.loadEventEnd;
             null != n && null != L && L > 0 && (y = Math.max(n - r, L, ...[...T, ...N, ...O].map((e) => e.startTime)));

@@ -11,17 +11,17 @@ n.d(
         aF: function (e) {
             let { renderModal: t, onCloseRequest: n, onCloseCallback: r } = e,
                 [d] = i.useState(() => a()()),
-                c = (0, o.k)();
+                u = (0, o.k)();
             (0, s.u5)(
                 () => (
-                    (0, l.qf)(t, { modalKey: d, onCloseRequest: n, onCloseCallback: r }, c),
+                    (0, l.qf)(t, { modalKey: d, onCloseRequest: n, onCloseCallback: r }, u),
                     () => {
-                        (0, l.Oo)(d, c);
+                        (0, l.Oo)(d, u);
                     }
                 ),
             );
-            let u = i.useRef(!0),
-                _ = { contextKey: c, modalKey: d, onCloseCallback: r },
+            let c = i.useRef(!0),
+                _ = { contextKey: u, modalKey: d, onCloseCallback: r },
                 E = i.useRef(_);
             return (
                 i.useEffect(() => {
@@ -29,7 +29,7 @@ n.d(
                 }),
                 i.useLayoutEffect(() => {
                     let { contextKey: e, modalKey: i, onCloseCallback: r } = E.current;
-                    (u.current || (0, l.zb)(i, t, n, r, e), (u.current = !1));
+                    (c.current || (0, l.zb)(i, t, n, r, e), (c.current = !1));
                 }, [t, n]),
                 null
             );

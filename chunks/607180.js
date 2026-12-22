@@ -5,10 +5,10 @@ var i = n(582128),
     l = n(652215);
 let o = { section: l.JJy.EXPRESSION_PICKER },
     d = { section: l.JJy.EMOJI_PICKER_POPOUT },
-    c = null;
-function u(e) {
+    u = null;
+function c(e) {
     let { location: t, locationObject: n } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-    return (c = {
+    return (u = {
         id: (0, r.A)(),
         openedAt: Date.now(),
         openedTab: e,
@@ -24,12 +24,12 @@ function u(e) {
     }).id;
 }
 function _() {
-    null != c && ((c.didSearch = !0), (c.searchOriginTab ??= c.tab));
+    null != u && ((u.didSearch = !0), (u.searchOriginTab ??= u.tab));
 }
 function E() {
-    if (null == c) return;
-    let e = c;
-    c = null;
+    if (null == u) return;
+    let e = u;
+    u = null;
     let t = Date.now();
     a.Ay.trackWithMetadata(l.HAw.EXPRESSION_PICKER_CLOSED, {
         location: e.location,
@@ -56,9 +56,9 @@ n.d(
             let { tab: t, hasSearchQuery: n, location: r } = e,
                 a = i.useRef(t),
                 l = i.useRef(r);
-            (i.useEffect(() => (u(a.current ?? s.kx.EMOJI, { location: l.current }), E), []),
+            (i.useEffect(() => (c(a.current ?? s.kx.EMOJI, { location: l.current }), E), []),
                 i.useEffect(() => {
-                    null != t && null != c && ((c.tab = t), c.tabsVisited.add(t));
+                    null != t && null != u && ((u.tab = t), u.tabsVisited.add(t));
                 }, [t]));
             let o = i.useRef(!1);
             i.useEffect(() => {
@@ -66,30 +66,30 @@ n.d(
                     o.current = !0;
                     return;
                 }
-                n ? _() : null != c && (c.searchOriginTab = null);
+                n ? _() : null != u && (u.searchOriginTab = null);
             }, [n]);
         },
         Kh: function () {
-            null != c && ((c.numSelections += 1), (c.lastSelectionAt = Date.now()));
+            null != u && ((u.numSelections += 1), (u.lastSelectionAt = Date.now()));
         },
         OC: d,
         S6: _,
-        U4: u,
+        U4: c,
         il: E,
         nC: function () {
-            return null == c
+            return null == u
                 ? {}
                 : {
-                      search_session_id: c.id,
-                      ...(null != c.searchOriginTab && { search_origin_tab: c.searchOriginTab }),
+                      search_session_id: u.id,
+                      ...(null != u.searchOriginTab && { search_origin_tab: u.searchOriginTab }),
                   };
         },
         nZ: o,
         v9: function () {
-            return null == c ? {} : { search_session_id: c.id };
+            return null == u ? {} : { search_session_id: u.id };
         },
         zl: function (e) {
-            null != c && null == c.closeReason && (c.closeReason = e);
+            null != u && null == u.closeReason && (u.closeReason = e);
         },
     },
 );

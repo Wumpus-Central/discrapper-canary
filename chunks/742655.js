@@ -1,4 +1,4 @@
-n.d(t, { t8: () => d, YX: () => c, bM: () => l, MW: () => o });
+n.d(t, { t8: () => d, YX: () => u, bM: () => l, MW: () => o });
 let i = [
     { minimumQuantity: 5, percentOff: 5 },
     { minimumQuantity: 10, percentOff: 10 },
@@ -28,7 +28,7 @@ function d(e) {
     }
     return t;
 }
-function c(e, t) {
+function u(e, t) {
     var n;
     let i,
         r,

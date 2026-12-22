@@ -6,8 +6,8 @@ var i = n(451988),
     l = n(77729),
     o = n(627363),
     d = n(598476),
-    c = n(454908),
-    u = n(652896),
+    u = n(454908),
+    c = n(652896),
     _ = n(324029),
     E = n(72611),
     f = n(616356),
@@ -87,7 +87,7 @@ class Y extends T.A {
                 break;
             case g.x.STREAM: {
                 if (null == i) return;
-                let { ownerId: e } = (0, u.Iy)(i);
+                let { ownerId: e } = (0, c.Iy)(i);
                 if (e !== r) return;
                 let t = y.A.getRTCConnection(i);
                 if (null == t) return;
@@ -106,7 +106,7 @@ class Y extends T.A {
         let { userId: t, channelId: n, guildId: i } = e;
         (this.maybeShowClipsWarning(t), this.applyUserVoiceRecording(t), this.applyUserSoundboardRecording(t));
         let r = y.A.getRTCConnection(
-            u._z({ streamType: null != i ? H.U4.GUILD : H.U4.CALL, ownerId: t, channelId: n, guildId: i }),
+            c._z({ streamType: null != i ? H.U4.GUILD : H.U4.CALL, ownerId: t, channelId: n, guildId: i }),
         );
         null != r && this.applyStreamRecording(t, r);
     }
@@ -197,7 +197,7 @@ class Y extends T.A {
         let { userId: t, context: n, channelId: i, guildId: r } = e;
         if (n !== g.x.STREAM || !(0, m.ri)(h.Ay)) return;
         let a = y.A.getRTCConnection(
-            u._z({ streamType: null != r ? H.U4.GUILD : H.U4.CALL, ownerId: t, channelId: i, guildId: r }),
+            c._z({ streamType: null != r ? H.U4.GUILD : H.U4.CALL, ownerId: t, channelId: i, guildId: r }),
         );
         null != a && this.applyStreamRecording(t, a);
     }
@@ -477,11 +477,11 @@ let eo = new (class extends Y {
             this.maybeOpenQuickBar());
     }
     prefetchRichPresenceData(e) {
-        (c.I.fetchMany([e]), o.YY.fetchMany([e]));
+        (u.I.fetchMany([e]), o.YY.fetchMany([e]));
     }
     handleStreamEnded(e) {
         if (!(0, F.T)()) return;
-        let { ownerId: t } = (0, u.Iy)(e.streamKey);
+        let { ownerId: t } = (0, c.Iy)(e.streamKey);
         t === A.default.getId() && this.fireClipsInitEvent();
     }
     fireClipsInitEvent() {

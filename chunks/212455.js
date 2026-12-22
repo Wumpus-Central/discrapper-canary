@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(821124);
 let o = null,
     d = {},
-    c = new Set(),
-    u = !1,
+    u = new Set(),
+    c = !1,
     _ = {};
 function E(e) {
     return {
@@ -25,7 +25,7 @@ function E(e) {
     };
 }
 function f(e) {
-    (delete d[e], c.delete(e), o === e && (o = null));
+    (delete d[e], u.delete(e), o === e && (o = null));
 }
 function A(e) {
     let { guildId: t, request: n } = e;
@@ -44,7 +44,7 @@ class h extends i.Ay.Store {
         return d[e];
     }
     isDiscoverVerificationRequired(e) {
-        return c.has(e);
+        return u.has(e);
     }
     computeGuildIds() {
         return Object.values(d)
@@ -55,7 +55,7 @@ class h extends i.Ay.Store {
         return null != _[e] ? (0, s.yF)(_[e]) : null;
     }
     get hasFetchedRequestToJoinGuilds() {
-        return u;
+        return c;
     }
     hasJoinRequestCoackmark() {
         return null != o;
@@ -64,7 +64,7 @@ class h extends i.Ay.Store {
 let I = new h(r.h, {
     CONNECTION_OPEN: function (e) {
         let { guildJoinRequests: t } = e;
-        ((u = !1),
+        ((c = !1),
             (_ = {}),
             (d = {}),
             t.forEach((e) => {
@@ -73,13 +73,13 @@ let I = new h(r.h, {
             }));
     },
     LOGOUT: function () {
-        if (0 === c.size) return !1;
-        c.clear();
+        if (0 === u.size) return !1;
+        u.clear();
     },
     DISCOVER_GUILD_VERIFICATION_REQUIRED: function (e) {
         let { guildId: t } = e;
-        if (c.has(t)) return !1;
-        c.add(t);
+        if (u.has(t)) return !1;
+        u.add(t);
     },
     GUILD_JOIN_REQUEST_UPDATE: A,
     GUILD_JOIN_REQUEST_CREATE: A,
@@ -99,7 +99,7 @@ let I = new h(r.h, {
     },
     USER_JOIN_REQUEST_GUILDS_FETCH: function (e) {
         let { guilds: t } = e;
-        ((u = !0),
+        ((c = !0),
             t.forEach((e) => {
                 let { id: t, name: n, features: i, icon: r, splash: a } = e;
                 _[t] = { id: t, name: n, features: i, icon: r, splash: a };

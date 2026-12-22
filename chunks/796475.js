@@ -24,7 +24,7 @@ var r = s(477900),
     A = s(245748),
     N = s(564228),
     C = s(505277);
-function R(e) {
+function S(e) {
     let {
             label: t,
             children: s,
@@ -75,7 +75,7 @@ function R(e) {
         ],
     });
 }
-function S(e) {
+function R(e) {
     let { threadId: t, sectionKey: s, revealKey: l, ...i } = e,
         [a, o] = (0, y.Yk)(t, s, !0),
         d = n.useRef(void 0);
@@ -83,7 +83,7 @@ function S(e) {
         n.useEffect(() => {
             null != l && d.current !== l && ((d.current = l), o(!0));
         }, [l, o]),
-        (0, r.jsx)(R, { ...i, "data-cap-info-section": s, expanded: a, onToggle: () => o(!a) })
+        (0, r.jsx)(S, { ...i, "data-cap-info-section": s, expanded: a, onToggle: () => o(!a) })
     );
 }
 var E = s(137193),
@@ -187,12 +187,12 @@ var W = s(149432),
     F = s(710253),
     H = s(504472),
     B = s(675607),
-    Z = s(905438),
-    J = s(346384),
+    J = s(905438),
+    Z = s(346384),
     X = s(319755);
 function Q(e) {
     let { link: t, removed: s = !1 } = e,
-        n = (0, Z.A)(t.pullRequest, t),
+        n = (0, J.A)(t.pullRequest, t),
         i =
             null == n.presentationTooltip
                 ? (n.title ?? t.title ?? t.context?.embedTitle)
@@ -201,7 +201,7 @@ function Q(e) {
         o = (0, I.rv)(t.url),
         d = (0, I.sM)(t.url);
     return (0, r.jsxs)("div", {
-        className: k()(X.Nr, J.nM),
+        className: k()(X.Nr, Z.nM),
         "data-cap-details-card": !0,
         "data-cap-pr-reference": !0,
         onContextMenu: o,
@@ -222,7 +222,7 @@ function Q(e) {
                         children: (0, r.jsx)("span", { "aria-hidden": !0 }),
                     }),
                     (0, r.jsxs)("div", {
-                        className: J.wx,
+                        className: Z.wx,
                         children: [
                             (0, r.jsx)(B.A, { state: (0, B._)(n) }),
                             (0, r.jsx)(H.A, { number: n.number, url: n.url }),
@@ -230,7 +230,7 @@ function Q(e) {
                                 variant: "body-sm/semibold",
                                 color: "text-strong",
                                 lineClamp: 1,
-                                className: J.Pf,
+                                className: Z.Pf,
                                 children: i ?? "",
                             }),
                         ],
@@ -271,14 +271,14 @@ function ee(e) {
         p = (0, K.U3)(i)?.classified ?? i.context,
         m = null != o || "pull_request" === i.kind ? void 0 : (i.context?.embedDescription ?? i.context?.snippet),
         f = (0, r.jsxs)("div", {
-            className: J.wx,
+            className: Z.wx,
             children: [
                 o?.icon,
                 (0, r.jsx)(x.A, {
                     variant: "body-sm/semibold",
                     color: a ? "text-muted" : "text-strong",
                     lineClamp: 1,
-                    className: J.Pf,
+                    className: Z.Pf,
                     children: c,
                 }),
                 null == o &&
@@ -286,13 +286,13 @@ function ee(e) {
                         variant: "body-xs/normal",
                         color: "text-muted",
                         lineClamp: 1,
-                        className: J.Hc,
+                        className: Z.Hc,
                         children: p?.domain ?? "",
                     }),
             ],
         });
     return (0, r.jsxs)("li", {
-        className: k()(X.Nr, J.nM),
+        className: k()(X.Nr, Z.nM),
         "data-cap-details-card": !0,
         "data-cap-other-link": i.url,
         onContextMenu: u,
@@ -301,7 +301,7 @@ function ee(e) {
         },
         children: [
             (0, r.jsxs)(l.Anchor, {
-                className: J.rf,
+                className: Z.rf,
                 href: null == h ? i.url : h.href,
                 onClick: h?.onClick,
                 target: null == h ? "_blank" : void 0,
@@ -351,7 +351,7 @@ function et(e) {
               children: (0, r.jsx)(F.A, { link: t, threadId: s, children: (0, r.jsx)(Q, { link: t, removed: !0 }) }),
           })
         : (0, r.jsxs)("li", {
-              className: k()(X.Nr, J.bZ),
+              className: k()(X.Nr, Z.bZ),
               "data-cap-details-card": !0,
               onContextMenu: c,
               children: [
@@ -387,7 +387,7 @@ function es(e) {
     }
     return 0 === h.length && 0 === u.length
         ? null
-        : (0, r.jsxs)(S, {
+        : (0, r.jsxs)(R, {
               threadId: l,
               sectionKey: "info:other",
               label: "Other links",
@@ -402,7 +402,7 @@ function es(e) {
                       renderItems: (e, t) => {
                           let s = (e) =>
                               (0, r.jsx)("ul", {
-                                  className: J.p_,
+                                  className: Z.p_,
                                   children: e.map((e) => (0, r.jsx)(ee, { link: e, now: i, muted: t }, e.url)),
                               });
                           return t ? s(e) : (0, r.jsx)(V, { items: e, threadId: l, section: "other", renderItems: s });
@@ -418,7 +418,7 @@ function es(e) {
                               a &&
                               u.length > 0 &&
                               (0, r.jsx)("ul", {
-                                  className: J.p_,
+                                  className: Z.p_,
                                   "aria-label": "Removed links",
                                   children: u.map((e) => (0, r.jsx)(et, { link: e, threadId: l }, e.url)),
                               }),
@@ -663,8 +663,8 @@ class eN {
     }
 }
 var eC = s(793765),
-    eR = s(655130),
-    eS = s(92414);
+    eS = s(655130),
+    eR = s(92414);
 (s(323874), s(14289), s(35956), s(134528), s(947204));
 var eE = s(100392),
     e$ = s(637065),
@@ -911,7 +911,7 @@ class eV extends T.Ay.Store {
         (this.clock?.clear(),
             (this.views = new Map()),
             (this.codeViews = new Map()),
-            (this.clock = new eS.b(() => {
+            (this.clock = new eR.b(() => {
                 this.prepare() && this.emitChange();
             })),
             (this.accountId = void 0),
@@ -921,13 +921,13 @@ class eV extends T.Ay.Store {
             (this.legacy = void 0),
             (this.experimentIds = new Set()),
             (this.experimentVersion = 0),
-            this.waitFor(eh.default, P.default, eo.A, eR.A, eC.A, ex.A, ef.A),
+            this.waitFor(eh.default, P.default, eo.A, eS.A, eC.A, ex.A, ef.A),
             this.syncWith(
                 [eh.default, P.default],
                 (0, eg.N_)("CapInfoPresentationStore", () => this.prepare("account")),
             ),
             this.syncWith(
-                [eo.A, eR.A, eC.A, ex.A, ef.A],
+                [eo.A, eS.A, eC.A, ex.A, ef.A],
                 (0, eg.N_)("CapInfoPresentationStore", () => this.prepare()),
             ),
             this.prepare());
@@ -983,7 +983,7 @@ class eV extends T.Ay.Store {
             (r.model.update(
                 {
                     threadId: r.threadId,
-                    links: eR.A.getThreadSignals(r.threadId).links,
+                    links: eS.A.getThreadSignals(r.threadId).links,
                     details: eo.A.getThreadDetails(r.threadId),
                     stacks: eo.A.getStackPresentations(),
                     pullRequests: eo.A.getPreparedThreadPullRequests(r.threadId),
@@ -1004,7 +1004,7 @@ class eV extends T.Ay.Store {
             s = !1;
         for (let r of this.codeViews.values()) {
             let n = eo.A.getThreadDetails(r.threadId),
-                l = "thread" === r.mode ? eR.A.getThreadSignals(r.threadId).links : r.links,
+                l = "thread" === r.mode ? eS.A.getThreadSignals(r.threadId).links : r.links,
                 i = r.now;
             ("thread" === r.mode && (i = this.views.get(r.threadId)?.model.get().now ?? i),
                 r.model.update({
@@ -1273,7 +1273,7 @@ function eB(e) {
             : (0, r.jsx)("div", { ...p, children: h }),
     });
 }
-function eZ(e) {
+function eJ(e) {
     let { projects: t, threadId: s } = e;
     return (0, r.jsx)("div", {
         className: eO.bN,
@@ -1281,7 +1281,7 @@ function eZ(e) {
             let { repository: t, area: n, count: l, active: i, earlier: a } = e;
             function o(e) {
                 return (0, r.jsx)("ul", {
-                    className: k()(J.p_, eO.aq),
+                    className: k()(Z.p_, eO.aq),
                     children: e.map((e) => (0, r.jsx)(eB, { group: e, threadId: s }, e.key)),
                 });
             }
@@ -1307,7 +1307,7 @@ function eZ(e) {
         }),
     });
 }
-function eJ(e) {
+function eZ(e) {
     let { links: t, dismissedUrls: s, threadId: l, now: i, mode: a = "snapshot" } = e,
         { projects: o, removed: d } = (function (e, t, s, r) {
             let l = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "snapshot",
@@ -1326,7 +1326,7 @@ function eJ(e) {
         h = n.useId();
     return 0 === o.length && 0 === d.length
         ? null
-        : (0, r.jsxs)(S, {
+        : (0, r.jsxs)(R, {
               threadId: l,
               sectionKey: "code",
               label: "Code references",
@@ -1335,7 +1335,7 @@ function eJ(e) {
               className: eO.MT,
               headerActions: (0, r.jsx)(eu, {}),
               children: [
-                  (0, r.jsx)(eZ, { projects: o, threadId: l }),
+                  (0, r.jsx)(eJ, { projects: o, threadId: l }),
                   d.length > 0 &&
                       (0, r.jsx)(N.Y, {
                           label: `Removed (${d.length})`,
@@ -1345,7 +1345,7 @@ function eJ(e) {
                           children:
                               c &&
                               (0, r.jsx)("ul", {
-                                  className: J.p_,
+                                  className: Z.p_,
                                   "aria-label": "Removed code references",
                                   children: d.map((e) => (0, r.jsx)(et, { link: e.link, threadId: l }, e.key)),
                               }),
@@ -1390,7 +1390,7 @@ function e2(e) {
     let { link: t, now: s, muted: n = !1, removed: l = !1 } = e,
         i = t.subconversation.threadId,
         a = (0, e1.Gw)(i),
-        o = (0, T.bG)([eR.A], () => eR.A.getThreadSignals(i), [i]),
+        o = (0, T.bG)([eS.A], () => eS.A.getThreadSignals(i), [i]),
         d = (0, T.bG)([eC.A], () => eC.A.getActivityAt(i) ?? t.createdAt, [i, t.createdAt]),
         c = o.statusDetail ?? (0, e3.DK)(o.status, o.statusEmoji);
     return (
@@ -1729,12 +1729,12 @@ function tN(e) {
     );
 }
 var tC = s(261986),
-    tR = s(468164);
-function tS(e) {
+    tS = s(468164);
+function tR(e) {
     let { links: t } = e,
         s = (0, I.Z9)();
     return (0, r.jsx)("ul", {
-        className: J.p_,
+        className: Z.p_,
         "aria-label": "Mentioned pull requests",
         children: t.map((e) =>
             (0, r.jsx)(
@@ -1754,7 +1754,7 @@ function tS(e) {
 function tE(e) {
     let { links: t, threadId: s } = e,
         l = (0, T.bG)([eo.A], () => eo.A.getThreadDetails(s), [s]),
-        i = (0, tR.Zw)(t, l),
+        i = (0, tS.Zw)(t, l),
         [a, o] = (0, y.Yk)(s, "pr:mentioned"),
         d = n.useId();
     return 0 === i.length
@@ -1764,7 +1764,7 @@ function tE(e) {
               expanded: a,
               controls: d,
               onToggle: () => o(!a),
-              children: (0, r.jsx)(tS, { links: i }),
+              children: (0, r.jsx)(tR, { links: i }),
           });
 }
 var t$ = s(56344),
@@ -1843,7 +1843,7 @@ function tq(e) {
                     children: [
                         i.earlier.map((e) => (0, r.jsx)(tL.A, { stack: e, threadId: t }, e.id)),
                         a.earlier.length > 0 && (0, r.jsx)(t_, { items: a.earlier, threadId: t, muted: !0 }),
-                        c.length > 0 && (0, r.jsx)(tS, { links: c }),
+                        c.length > 0 && (0, r.jsx)(tR, { links: c }),
                     ],
                 }),
             (o.length > 0 || i.removed.length > 0) &&
@@ -1966,8 +1966,8 @@ var tO = s(320448),
     tF = s(219087),
     tH = s(456460),
     tB = s(773669),
-    tZ = s(253932),
-    tJ = s(617617),
+    tJ = s(253932),
+    tZ = s(617617),
     tX = s(696451),
     tQ = s(562153),
     t0 = s(5377),
@@ -2217,9 +2217,9 @@ class t7 extends T.Ay.Store {
             (this.records = void 0),
             (this.preferences = void 0),
             (this.formatVersion = void 0),
-            this.waitFor(eh.default, eo.A, q.A, tX.Ay, tB.default, D.A, tJ.A, P.default),
+            this.waitFor(eh.default, eo.A, q.A, tX.Ay, tB.default, D.A, tZ.A, P.default),
             this.syncWith(
-                [eo.A, eh.default, tB.default, tJ.A],
+                [eo.A, eh.default, tB.default, tZ.A],
                 (0, eg.N_)("CapHistoryPresentationStore", () => this.prepareSafely()),
             ),
             this.syncWith(
@@ -2272,7 +2272,7 @@ class t7 extends T.Ay.Store {
         let r = null == t ? void 0 : eo.A.getUserAgnosticState().users[t],
             n = r?.threadDetails ?? {},
             l = r?.detailsHistoryPreferences,
-            i = `${tB.default.locale}:${tZ.PZ.getSetting()}`,
+            i = `${tB.default.locale}:${tJ.PZ.getSetting()}`,
             a = l !== this.preferences || i !== this.formatVersion;
         if (!e && !a && n === this.records) return s;
         if (a || null == this.records) {
@@ -2948,7 +2948,7 @@ function sC(e) {
         children: t.map((e) => (0, r.jsx)(sA, { link: e, now: s, label: n.get(e.url) ?? e.url }, e.url)),
     });
 }
-function sR(e) {
+function sS(e) {
     let { section: t, threadId: s, now: n, labels: l } = e,
         { kind: i, links: a } = t;
     if (0 === a.length) return null;
@@ -2998,7 +2998,7 @@ function sR(e) {
             return (0, r.jsx)(sC, { links: a, now: n, labels: l });
     }
 }
-function sS(e) {
+function sR(e) {
     var t;
     let s,
         l,
@@ -3036,7 +3036,7 @@ function sS(e) {
                     "data-cap-details-surface": !0,
                     children: [
                         o.showPullRequests &&
-                            (0, r.jsx)(S, {
+                            (0, r.jsx)(R, {
                                 threadId: a.id,
                                 sectionKey: "info:pull_request",
                                 revealKey: j?.channelId === a.id ? j.requestId : void 0,
@@ -3060,7 +3060,7 @@ function sS(e) {
                                 }),
                             }),
                         null != x &&
-                            (0, r.jsx)(S, {
+                            (0, r.jsx)(R, {
                                 threadId: a.id,
                                 sectionKey: "info:parent",
                                 label: "Parent conversation",
@@ -3071,13 +3071,13 @@ function sS(e) {
                             }),
                         c.map((e) =>
                             (0, r.jsxs)(
-                                S,
+                                R,
                                 {
                                     threadId: a.id,
                                     sectionKey: `info:${e.kind}`,
                                     label: e.label,
                                     children: [
-                                        (0, r.jsx)(sR, { section: e, threadId: a.id, now: d, labels: o.labels }),
+                                        (0, r.jsx)(sS, { section: e, threadId: a.id, now: d, labels: o.labels }),
                                         (0, r.jsx)(sy, { links: e.removed, threadId: a.id, label: e.label }),
                                     ],
                                 },
@@ -3085,7 +3085,7 @@ function sS(e) {
                             ),
                         ),
                         (0, r.jsx)(
-                            eJ,
+                            eZ,
                             { mode: "thread", links: o.signalLinks, dismissedUrls: v, threadId: a.id, now: d },
                             `code:${a.id}`,
                         ),
@@ -3144,7 +3144,7 @@ function sE(e) {
                 className: tM.Qs,
                 children:
                     "cap-details-info" === s
-                        ? (0, r.jsx)(sS, { channel: t })
+                        ? (0, r.jsx)(sR, { channel: t })
                         : "cap-details-history" === s
                           ? (0, r.jsx)(sv, { threadId: t.id })
                           : (0, r.jsx)(v.default, { channel: t }),

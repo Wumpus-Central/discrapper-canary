@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(620632),
     o = n(73153),
     d = n(334738),
-    c = n(149468),
-    u = n(445077),
+    u = n(149468),
+    c = n(445077),
     _ = n(529942),
     E = n(164956),
     f = n(816662),
@@ -118,7 +118,7 @@ let v = {
             r = (0, C.a)(i),
             a = (0, C.vV)(i),
             l = N.A.getEnabled(e) ? N.A.getDefaultChannelIds(e) : [],
-            [o, u] = (0, C._N)(e, t, l),
+            [o, c] = (0, C._N)(e, t, l),
             f = [...a, ...l],
             A = f.map((e) => h.A.getChannel(e)).filter(g.Vq),
             T = (0, O.w)(e, new Set(f), A, !0).length,
@@ -128,7 +128,7 @@ let v = {
             M = (0, C.OG)(v);
         if (
             (m.default.track(R.HAw.GUILD_ONBOARDING_STEP_COMPLETED, {
-                ...(0, c.H$)(e),
+                ...(0, u.H$)(e),
                 step: t.length - 1,
                 options_selected: null == n ? 0 : i.filter((e) => b.includes(e.id)).length,
                 skipped: b.length > 0,
@@ -138,7 +138,7 @@ let v = {
                 roles_granted: r.size,
                 channels_granted: T,
                 guild_onboarding_covered_channel_ids: o.map((e) => e.id),
-                guild_onboarding_uncovered_channel_ids: u.map((e) => e.id),
+                guild_onboarding_uncovered_channel_ids: c.map((e) => e.id),
                 provider_connections_connected: P.connected,
                 provider_connections_not_connected: P.notConnected,
                 application_connections_connected: M.connected,
@@ -171,7 +171,7 @@ let v = {
         let t = p.default.getCurrentUser();
         if (null != t) {
             let n = I.Ay.getMember(e, t.id)?.flags ?? 0;
-            await (0, u.T)(e, { flags: (0, s.lA)(n, y.D.COMPLETED_ONBOARDING, !1) });
+            await (0, c.T)(e, { flags: (0, s.lA)(n, y.D.COMPLETED_ONBOARDING, !1) });
         }
     },
 };

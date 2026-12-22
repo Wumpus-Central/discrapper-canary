@@ -6,8 +6,8 @@ var i = n(607399),
     l = n(778858),
     o = n(287912),
     d = n(257269),
-    c = n(149468),
-    u = n(121401),
+    u = n(149468),
+    c = n(121401),
     _ = n(587895),
     E = n(909338),
     f = n(725606),
@@ -98,7 +98,7 @@ function $(e) {
                 { applicationId: a, skuId: s } =
                     X.type === A.I.APP_DIRECTORY_PROFILE || X.type === A.I.APP_DIRECTORY_STOREFRONT
                         ? { applicationId: r, skuId: void 0 }
-                        : ((0, u.u)(r) ?? { applicationId: void 0, skuId: void 0 }),
+                        : ((0, c.u)(r) ?? { applicationId: void 0, skuId: void 0 }),
                 l = k.A.getGuildId() ?? void 0;
             return (
                 null == a
@@ -133,16 +133,16 @@ function $(e) {
                 i = _.A.getApplication(t),
                 r = new URL(n),
                 l = r.searchParams.get("referrer_id") ?? void 0,
-                { currentChannelId: o, isCurrentlyInInstance: c, canLaunchInChannel: u } = (0, f.t)(t);
+                { currentChannelId: o, isCurrentlyInInstance: u, canLaunchInChannel: c } = (0, f.t)(t);
             return (
-                !c &&
-                (!!u || i?.bot != null || !!(0, p.U4)(i)) &&
+                !u &&
+                (!!c || i?.bot != null || !!(0, p.U4)(i)) &&
                 ((0, d.d9)(t, r.searchParams.get("link_id"), r.searchParams.get("custom_id"))
                     .then((e) => {
                         let { customId: n } = e;
                         return s.A.launch({
                             applicationId: t,
-                            channelId: u ? o : null,
+                            channelId: c ? o : null,
                             fromLink: !0,
                             linkChannelId: (0, E.D)(r),
                             customId: n,
@@ -328,7 +328,7 @@ function $(e) {
                 e?.preventDefault(),
                 null != X &&
                     X.type === A.I.APP_OAUTH2_LINK &&
-                    c.Ay.trackWithMetadata(j.HAw.APP_OAUTH2_LINK_EMBED_URL_CLICKED, { application_id: r.clientId }),
+                    u.Ay.trackWithMetadata(j.HAw.APP_OAUTH2_LINK_EMBED_URL_CLICKED, { application_id: r.clientId }),
                 i(r),
                 !0
             );

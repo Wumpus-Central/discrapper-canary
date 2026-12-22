@@ -15,7 +15,7 @@ function d(e) {
         o.applicationIdToGuildIds[t].add(n),
         (o.applicationIdToGuildIds[t] = new Set(o.applicationIdToGuildIds[t])));
 }
-class c extends r.Ay.PersistedStore {
+class u extends r.Ay.PersistedStore {
     static displayName = "MyGuildApplicationsStore";
     static persistKey = "MyGuildApplicationsStore";
     initialize(e) {
@@ -42,7 +42,7 @@ class c extends r.Ay.PersistedStore {
         return o.fetchState;
     }
 }
-let u = new c(a.h, {
+let c = new u(a.h, {
     LOGOUT: function () {
         ((o.applicationIdToGuildIds = {}),
             (o.lastFetchTimeMs = null),
@@ -83,4 +83,4 @@ let u = new c(a.h, {
             })({ applicationId: t, guildId: n });
     },
 });
-n.d(t, {}, { A: u, e: l });
+n.d(t, {}, { A: c, e: l });

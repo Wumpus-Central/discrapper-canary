@@ -5,24 +5,24 @@ var i = n(855986),
 let l = new Map(),
     o = new Set(),
     d = new Set(),
-    c = new Set();
-function u(e) {
+    u = new Set();
+function c(e) {
     let t = !1;
     return (
         e.mention_games?.forEach((e) => {
-            l.has(e.id) || (l.set(e.id, new s.A(e)), (t = !0), c.delete(e.id), d.delete(e.id));
+            l.has(e.id) || (l.set(e.id, new s.A(e)), (t = !0), u.delete(e.id), d.delete(e.id));
         }),
-        null != e.referenced_message && (t = u(e.referenced_message) || t),
+        null != e.referenced_message && (t = c(e.referenced_message) || t),
         e.message_snapshots?.forEach((e) => {
             let { message: n } = e;
-            t = u(n) || t;
+            t = c(n) || t;
         }),
         t
     );
 }
 function _(e) {
     let { messages: t } = e;
-    return t.reduce((e, t) => u(t) || e, !1);
+    return t.reduce((e, t) => c(t) || e, !1);
 }
 function E(e) {
     let { data: t } = e,
@@ -32,7 +32,7 @@ function E(e) {
             let { messages: t } = e;
             t.forEach((e) => {
                 e.forEach((e) => {
-                    n = u(e) || n;
+                    n = c(e) || n;
                 });
             });
         }),
@@ -41,7 +41,7 @@ function E(e) {
 }
 function f(e) {
     let { message: t } = e;
-    return u(t);
+    return c(t);
 }
 class A extends i.Ay.Store {
     static displayName = "NewGameStore";
@@ -55,7 +55,7 @@ class A extends i.Ay.Store {
         return null != e ? l.get(e) : void 0;
     }
     hasNoData(e) {
-        return null != e && c.has(e);
+        return null != e && u.has(e);
     }
     getCoverImageUrl(e, t) {
         let n = null != e ? l.get(e)?.getCoverURL() : null;
@@ -67,12 +67,12 @@ class A extends i.Ay.Store {
 }
 let h = new A(r.h, {
     LOGOUT: function () {
-        ((l = new Map()), (o = new Set()), (d = new Set()), (c = new Set()));
+        ((l = new Map()), (o = new Set()), (d = new Set()), (u = new Set()));
     },
     GAME_FETCH: function (e) {
         let { gameIds: t, force: n = !1 } = e;
         t.forEach((e) => {
-            (o.add(e), d.delete(e), n && c.delete(e));
+            (o.add(e), d.delete(e), n && u.delete(e));
         });
     },
     GAME_FETCH_CANCELLED: function (e) {
@@ -89,7 +89,7 @@ let h = new A(r.h, {
                 (i.delete(e.id), l.set(e.id, new s.A(e)));
             }),
             i.forEach((e) => {
-                l.has(e) || c.add(e);
+                l.has(e) || u.add(e);
             }));
     },
     GLOBAL_DISCOVERY_GAMES_TRENDING_FETCH_SUCCESS: function (e) {
@@ -97,7 +97,7 @@ let h = new A(r.h, {
         if (0 === t.games.length) return !1;
         t.games.forEach((e) => {
             let { game: t } = e;
-            (l.set(t.id, new s.A(t)), c.delete(t.id), d.delete(t.id));
+            (l.set(t.id, new s.A(t)), u.delete(t.id), d.delete(t.id));
         });
     },
     GAME_FETCH_FAILURE: function (e) {
@@ -110,13 +110,13 @@ let h = new A(r.h, {
         let { games: t } = e;
         if (0 === t.length) return !1;
         t.forEach((e) => {
-            (l.set(e.id, new s.A(e)), c.delete(e.id), d.delete(e.id));
+            (l.set(e.id, new s.A(e)), u.delete(e.id), d.delete(e.id));
         });
     },
     SEARCH_MESSAGES_SUCCESS: E,
     SMART_SEARCH_FETCH_SUCCESS: function (e) {
         let { messages: t } = e;
-        return t.reduce((e, t) => u(t) || e, !1);
+        return t.reduce((e, t) => c(t) || e, !1);
     },
     MOD_VIEW_SEARCH_MESSAGES_SUCCESS: E,
     LOAD_MESSAGES_SUCCESS: _,
@@ -124,7 +124,7 @@ let h = new A(r.h, {
     LOAD_RECENT_MENTIONS_SUCCESS: _,
     CONVERSATION_MESSAGES_FETCH_SUCCESS: function (e) {
         let { messages: t, messageReferences: n } = e;
-        return t.concat(n).reduce((e, t) => u(t) || e, !1);
+        return t.concat(n).reduce((e, t) => c(t) || e, !1);
     },
     CHANNEL_CONVERSATIONS_FETCH_SUCCESS: function (e) {
         let { rawConversations: t } = e,
@@ -133,7 +133,7 @@ let h = new A(r.h, {
             t.forEach((e) => {
                 let { messages: t } = e;
                 t?.forEach((e) => {
-                    n = u(e) || n;
+                    n = c(e) || n;
                 });
             }),
             n
@@ -143,12 +143,12 @@ let h = new A(r.h, {
         let { pins: t } = e;
         return t.reduce((e, t) => {
             let { message: n } = t;
-            return u(n) || e;
+            return c(n) || e;
         }, !1);
     },
     THREAD_LIST_SYNC: function (e) {
         let { mostRecentMessages: t } = e;
-        return (t ?? []).reduce((e, t) => u(t) || e, !1);
+        return (t ?? []).reduce((e, t) => c(t) || e, !1);
     },
     MESSAGE_CREATE: f,
     MESSAGE_UPDATE: f,
@@ -158,7 +158,7 @@ let h = new A(r.h, {
         return (
             Object.values(t).forEach((e) => {
                 let { first_message: t, most_recent_message: i } = e;
-                (null != t && (n = u(t) || n), null != i && (n = u(i) || n));
+                (null != t && (n = c(t) || n), null != i && (n = c(i) || n));
             }),
             n
         );
@@ -169,7 +169,7 @@ let h = new A(r.h, {
         return (
             t.forEach((e) => {
                 let { message_preview: t } = e;
-                null != t && (n = u(t) || n);
+                null != t && (n = c(t) || n);
             }),
             n
         );
@@ -179,7 +179,7 @@ let h = new A(r.h, {
             n = !1;
         return (
             t.forEach((e) => {
-                null != e.message && (n = u(e.message) || n);
+                null != e.message && (n = c(e.message) || n);
             }),
             n
         );

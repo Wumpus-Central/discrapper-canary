@@ -1,5 +1,5 @@
 let i;
-n.d(t, { V: () => o, A: () => c });
+n.d(t, { V: () => o, A: () => u });
 var r = n(393001),
     a = n(486020),
     s = n(998304),
@@ -14,7 +14,7 @@ function d(e) {
         return (console.warn(t, "no emoji for", e), "");
     }
 }
-let c = {
+let u = {
     getURL:
         ((i = new Map()),
         (e) => {

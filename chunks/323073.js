@@ -5,8 +5,8 @@ var i = n(909504),
     l = n(112417),
     o = n(926995),
     d = n(207560),
-    c = n(288254),
-    u = n(260509),
+    u = n(288254),
+    c = n(260509),
     _ = n(734057),
     E = n(517019),
     f = n(71393),
@@ -32,7 +32,7 @@ function L() {
 function b(e) {
     if (!L() || null == e) return !1;
     let t = f.A.getGuild(e);
-    return null != t && (0, u.wh)(t);
+    return null != t && (0, c.wh)(t);
 }
 function D(e) {
     return !!L() && null != e && P(_.A.getChannel(e));
@@ -47,8 +47,8 @@ function P(e) {
         l = !(t && !n) || (a && r);
     if (e.isNSFW() && l) return !0;
     let o = e.guild_id,
-        c = f.A.getGuild(o);
-    return null != c && (0, u.wh)(c) && l;
+        u = f.A.getGuild(o);
+    return null != u && (0, c.wh)(u) && l;
 }
 function M(e) {
     let t = (0, s.n2)(),
@@ -56,8 +56,8 @@ function M(e) {
         a = (0, r.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed === !1),
         l = (0, d.aX)(i.t.AGE_GATED_SPACES),
         o = (0, r.bG)([f.A], () => f.A.getGuild(e?.guild_id)),
-        c = !(n && !a) || (l && t);
-    return null != e && ((!!e.isNSFW() && !!c) || (null != o && !!(0, u.wh)(o) && !!c));
+        u = !(n && !a) || (l && t);
+    return null != e && ((!!e.isNSFW() && !!u) || (null != o && !!(0, c.wh)(o) && !!u));
 }
 n.d(
     t,
@@ -69,7 +69,7 @@ n.d(
                 n = (0, T.a)(),
                 a = e === S.w_.NSFW_SERVER || e === S.w_.NSFW_SERVER_INVITE || e === S.w_.NSFW_SERVER_INVITE_EMBED,
                 o = (0, r.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed === !1),
-                c = (0, d.aX)(i.t.AGE_GATED_SPACES) && a ? (0, l.Z)(!0, "") : null;
+                u = (0, d.aX)(i.t.AGE_GATED_SPACES) && a ? (0, l.Z)(!0, "") : null;
             if (e === S.w_.JOIN_LARGE_GUILD_UNDERAGE || e === S.w_.ACCESS_LARGE_GUILD_UNDERAGE) {
                 let n = e === S.w_.JOIN_LARGE_GUILD_UNDERAGE ? C.t["u/xsK9"] : C.t.MjQbfi,
                     i = {
@@ -84,12 +84,12 @@ n.d(
             }
             return t
                 ? {
-                      verifyAgreementButtonText: C.intl.string(null != c ? C.t.FDSSia : C.t.Zt4Mf4),
+                      verifyAgreementButtonText: C.intl.string(null != u ? C.t.FDSSia : C.t.Zt4Mf4),
                       verifyGateDescription:
-                          c?.teen ?? (a ? C.intl.format(C.t["8tk6bB"], {}) : C.intl.format(C.t.XQZvwn, {})),
+                          u?.teen ?? (a ? C.intl.format(C.t["8tk6bB"], {}) : C.intl.format(C.t.XQZvwn, {})),
                       verifyTitle: a ? C.intl.string(C.t.xi46lg) : C.intl.string(C.t.ZmwvDc),
-                      verifyDisagreementButtonText: C.intl.string(null != c ? C.t["/g10LC"] : C.t.f3Pet9),
-                      verifyEmphasiseDisagree: null != c,
+                      verifyDisagreementButtonText: C.intl.string(null != u ? C.t["/g10LC"] : C.t.f3Pet9),
+                      verifyEmphasiseDisagree: null != u,
                   }
                 : e === S.w_.LARGE_GUILD
                   ? {
@@ -108,9 +108,9 @@ n.d(
                     : {
                           verifyAgreementButtonText: C.intl.string(C.t.FDSSia),
                           verifyGateDescription:
-                              c?.unverified ?? (a ? C.intl.string(C.t.V6Gmu9) : C.intl.string(C.t["5rygLk"])),
+                              u?.unverified ?? (a ? C.intl.string(C.t.V6Gmu9) : C.intl.string(C.t["5rygLk"])),
                           verifyTitle: a ? C.intl.string(C.t.xi46lg) : C.intl.string(C.t.ZmwvDc),
-                          verifyDisagreementButtonText: C.intl.string(null != c ? C.t["/g10LC"] : C.t.f3Pet9),
+                          verifyDisagreementButtonText: C.intl.string(null != u ? C.t["/g10LC"] : C.t.f3Pet9),
                       };
         },
         Jm: function (e) {
@@ -124,12 +124,12 @@ n.d(
         UK: D,
         k$: function (e) {
             let t = (0, s.b8)(),
-                n = (0, u.wh)(e),
+                n = (0, c.wh)(e),
                 o = (0, r.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed === !1),
-                c = (0, T.a)(),
+                u = (0, T.a)(),
                 _ = (function (e) {
                     if (!(0, d.aX)(i.t.AGE_GATED_SPACES)) return null;
-                    let t = (0, u.wh)(e),
+                    let t = (0, c.wh)(e),
                         n = e?.name ?? "";
                     return t || "" !== n ? (0, l.Z)(t, n) : null;
                 })(e),
@@ -139,7 +139,7 @@ n.d(
                     unverified: n ? C.intl.string(C.t.V6Gmu9) : C.intl.string(C.t["5rygLk"]),
                 },
                 f = C.intl.string(n ? C.t.xi46lg : C.t.ZmwvDc);
-            return c
+            return u
                 ? t
                     ? {
                           title: f,
@@ -186,7 +186,7 @@ n.d(
         },
         ni: function (e) {
             let t = M(e),
-                n = (0, c.IL)(e);
+                n = (0, u.IL)(e);
             return t || n;
         },
         p5: function () {

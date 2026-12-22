@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(486020),
     o = n(775602),
     d = n(531685),
-    c = n(940622),
-    u = n(601255),
+    u = n(940622),
+    c = n(601255),
     _ = n(476324);
 let E = function (e) {
     let { user: t, guildId: n, size: E, avatarDecorationOverride: f, onlyAnimateOnHoverOrFocus: A = !1 } = e,
@@ -16,20 +16,20 @@ let E = function (e) {
             let n = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
                 a = (0, r.bG)([d.A], () => d.A.isFocused()),
                 [s, l] = i.useState(!1),
-                c = i.useRef(null);
+                u = i.useRef(null);
             return (
                 i.useEffect(() => {
-                    null !== c.current && (clearTimeout(c.current), (c.current = null));
+                    null !== u.current && (clearTimeout(u.current), (u.current = null));
                     let i = a && (e || (!n && !t));
                     i && n
-                        ? (c.current = window.setTimeout(() => {
+                        ? (u.current = window.setTimeout(() => {
                               l(!0);
                           }, 1e3))
                         : l(i);
                 }, [a, e, n, t]),
                 i.useEffect(
                     () => () => {
-                        null !== c.current && (clearTimeout(c.current), (c.current = null));
+                        null !== u.current && (clearTimeout(u.current), (u.current = null));
                     },
                     [],
                 ),
@@ -37,8 +37,8 @@ let E = function (e) {
             );
         })(h, A),
         m = (0, r.bG)([s.Ay], () => (null != n && null != t ? s.Ay.getMember(n, t.id) : null)),
-        g = (0, u.A)((0, a.lw)({ userValue: t?.avatarDecoration, guildValue: m?.avatarDecoration, guildId: n })),
-        T = (0, c.VU)(),
+        g = (0, c.A)((0, a.lw)({ userValue: t?.avatarDecoration, guildValue: m?.avatarDecoration, guildId: n })),
+        T = (0, u.VU)(),
         S = i.useMemo(
             () =>
                 null != T && "" !== T

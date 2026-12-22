@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(547683),
     o = n(229527),
     d = n(316031),
-    c = n(164956),
-    u = n(857071),
+    u = n(164956),
+    c = n(857071),
     _ = n(152007),
     E = n(95701),
     f = n(260509),
@@ -125,10 +125,10 @@ function x(e) {
         lurkerPermissionsMask: d = b,
     } = e;
     if (o) return G(i.id, n, R, r);
-    let c = (s = null != s ? { ...m.A.getUnsafeMutableRoles(i.id), ...s } : m.A.getUnsafeMutableRoles(i.id))[
+    let u = (s = null != s ? { ...m.A.getUnsafeMutableRoles(i.id), ...s } : m.A.getUnsafeMutableRoles(i.id))[
             (0, f.af)(i)
         ],
-        _ = null != c ? c.permissions : L;
+        _ = null != u ? u.permissions : L;
     if (null != n)
         for (let e = 0; e < n.roles.length; e++) {
             let t = s[n.roles[e]];
@@ -136,7 +136,7 @@ function x(e) {
         }
     return (
         (_ = a.zy(_, C.xBc.ADMINISTRATOR) ? y : G(i.id, n, _, r)),
-        (u.A.isLurking(i.id) || n?.isPending) && (_ = a.pb(_, d)),
+        (c.A.isLurking(i.id) || n?.isPending) && (_ = a.pb(_, d)),
         p.Ay.isCurrentUserGuest(i.id) && (_ = a.pb(_, D)),
         w(_, i, t, l)
     );
@@ -166,11 +166,11 @@ function k(e) {
         t = null != e ? g.A.getGuild(e) : null;
     } else ((r = r ?? {}), (t = i));
     if (null == t) return R;
-    if (!(o === T.default.getCurrentUser()?.id && c.A.isViewingRoles(t.id)) && (0, f.bM)(t, o)) return w(y, t, o, s);
-    let u = p.Ay.getMember(t.id, o);
+    if (!(o === T.default.getCurrentUser()?.id && u.A.isViewingRoles(t.id)) && (0, f.bM)(t, o)) return w(y, t, o, s);
+    let c = p.Ay.getMember(t.id, o);
     return x({
         userId: o,
-        member: u,
+        member: c,
         guild: t,
         overwrites: r,
         roles: a,

@@ -9,8 +9,8 @@ var i = n(435558),
     d = n(723702),
     h = n(792205),
     C = n(731854);
-let A = { ignoredDevices: {} },
-    _ = A,
+let _ = { ignoredDevices: {} },
+    A = _,
     E = !1,
     f = {},
     g = {},
@@ -41,10 +41,10 @@ class L extends l.Ay.DeviceSettingsStore {
     static persistKey = "ConnectedDeviceStore";
     static migrations = [(e) => (null == e.ignoredDevices ? { ...e, ignoredDevices: {} } : e)];
     initialize(e) {
-        (this.waitFor(c.Ay, o.A, u.A), (_ = e ?? A));
+        (this.waitFor(c.Ay, o.A, u.A), (A = e ?? _));
     }
     getUserAgnosticState() {
-        return _;
+        return A;
     }
     get initialized() {
         return E;
@@ -99,13 +99,13 @@ let b = new L(s.h, {
             o = Object.keys(g),
             c = Object.keys(l),
             d = r().difference(s, a),
-            A = r().difference(o, c),
-            _ = r().difference(a, s),
+            _ = r().difference(o, c),
+            A = r().difference(a, s),
             S = r().difference(c, o);
         return (
-            (d.length > 0 || A.length > 0) && (p = {}),
+            (d.length > 0 || _.length > 0) && (p = {}),
             u.A.isConnected() &&
-                (_.forEach((e) => {
+                (A.forEach((e) => {
                     p[e] = I(p[e], e, h.E.INPUT);
                 }),
                 S.forEach((e) => {
@@ -137,11 +137,11 @@ let b = new L(s.h, {
     },
     CONNECTED_DEVICE_IGNORE: function (e) {
         let { displayName: t } = e;
-        ((_.ignoredDevices[t] = !0), (p = {}));
+        ((A.ignoredDevices[t] = !0), (p = {}));
     },
     CONNECTED_DEVICE_NEVER_SHOW_MODAL: function (e) {
         let { neverShowModal: t } = e;
-        (t && (p = {}), (_.neverShowModal = t));
+        (t && (p = {}), (A.neverShowModal = t));
     },
 });
 n.d(t, {}, { A: b, x: N });

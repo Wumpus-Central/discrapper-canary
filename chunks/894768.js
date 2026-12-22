@@ -6,8 +6,8 @@ var i = n(812729),
     l = n(350835),
     o = n(855986),
     d = n(73153),
-    c = n(933958),
-    u = n(570138),
+    u = n(933958),
+    c = n(570138),
     _ = n(478437),
     E = n(734057),
     f = n(969151),
@@ -51,8 +51,8 @@ function V(e) {
 function H(e) {
     if (
         (function (e) {
-            if (e.platform !== u.y.EMBEDDED || null == e.application_id) return !1;
-            let t = c.Ay.getSelfEmbeddedActivities().get(e.application_id),
+            if (e.platform !== c.y.EMBEDDED || null == e.application_id) return !1;
+            let t = u.Ay.getSelfEmbeddedActivities().get(e.application_id),
                 n = (0, f.H)(t?.location);
             return null != n && E.A.getBasicChannel(n)?.type === _.r.GUILD_SPACE;
         })(e)
@@ -103,7 +103,7 @@ function W() {
 class Y extends o.Ay.Store {
     static displayName = "SelfPresenceStore";
     initialize() {
-        (this.waitFor(E.A, T.A, c.Ay, S.A, N.A, C.A, O.A, R.A, I.A, m.A), this.syncWith([C.A], j));
+        (this.waitFor(E.A, T.A, u.Ay, S.A, N.A, C.A, O.A, R.A, I.A, m.A), this.syncWith([C.A], j));
     }
     getLocalPresence() {
         return { status: b, since: v, activities: M, afk: U };

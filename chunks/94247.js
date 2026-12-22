@@ -5,8 +5,8 @@ var a = n(435558),
     l = n(855986),
     o = n(73153),
     d = n(652896),
-    c = n(616356),
-    u = n(46653),
+    u = n(616356),
+    c = n(46653),
     _ = n(24898),
     E = n(485296),
     f = n(628983),
@@ -17,7 +17,7 @@ function h() {
     if (null == i) e = null;
     else {
         null != (e = f.A.getSelectedParticipantId(i)) && f.A.isParticipantPoppedOut(i, e) && (e = null);
-        let t = c.A.getLastActiveStream(),
+        let t = u.A.getLastActiveStream(),
             n = null != e ? f.A.getParticipant(i, e) : null;
         if (
             ((n?.type !== A.lp.ACTIVITY && (n?.type !== A.lp.USER || n.voiceState?.selfVideo)) || (e = null),
@@ -29,7 +29,7 @@ function h() {
         if (null == e) {
             let t,
                 n,
-                a = u.default.getId(),
+                a = c.default.getId(),
                 s = Date.now(),
                 l = [],
                 o = [];
@@ -53,10 +53,10 @@ function p() {
 class m extends l.Ay.Store {
     static displayName = "VideoSpeakerStore";
     initialize() {
-        (this.waitFor(f.A, u.default, E.A, c.A, _.Ay), this.syncWith([f.A, c.A], p));
+        (this.waitFor(f.A, c.default, E.A, u.A, _.Ay), this.syncWith([f.A, u.A], p));
     }
     getSpeaker(e) {
-        return (i !== e && ((i = e), (r = null), h(!1)), r ?? u.default.getId());
+        return (i !== e && ((i = e), (r = null), h(!1)), r ?? c.default.getId());
     }
 }
 let g = new m(o.h, { AUDIO_SET_LOCAL_VIDEO_DISABLED: p });

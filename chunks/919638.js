@@ -9,11 +9,11 @@ function d(e) {
         e.unavailableGuilds.length > 0 &&
             l.warn(`${e.unavailableGuilds.length} guilds are unavailable on connection open: ${e.unavailableGuilds}`));
 }
-function c(e) {
+function u(e) {
     if (!o.has(e.guild.id)) return !1;
     (o.delete(e.guild.id), l.info(`Guild has become available: ${e.guild.id}`));
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "GuildAvailabilityStore";
     initialize() {
         this.waitFor(s.A);
@@ -31,7 +31,7 @@ class u extends i.Ay.Store {
         return Array.from(o);
     }
 }
-let _ = new u(r.h, {
+let _ = new c(r.h, {
     CONNECTION_OPEN: d,
     OVERLAY_INITIALIZE: d,
     GUILD_UNAVAILABLE: function (e) {
@@ -45,8 +45,8 @@ let _ = new u(r.h, {
     GUILD_DELETE: function (e) {
         !0 !== e.guild.unavailable && o.delete(e.guild.id);
     },
-    GUILD_CREATE: c,
-    GUILD_UPDATE: c,
+    GUILD_CREATE: u,
+    GUILD_UPDATE: u,
     GUILD_GEO_RESTRICTED: function (e) {
         if (!o.has(e.guildId)) return !1;
         o.delete(e.guildId);

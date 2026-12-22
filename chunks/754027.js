@@ -7,7 +7,7 @@ let l = { type: i.U.APP_CHANNEL, channelId: "0" },
 function d(e) {
     return (e.type === i.U.APP_CHANNEL || e.type === i.U.VOICE_CHANNEL) && "0" === e.channelId;
 }
-function c(e) {
+function u(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : i.U.APP_CHANNEL,
         n = arguments.length > 2 ? arguments[2] : void 0,
         r = (0, a.BR)(t);
@@ -15,7 +15,7 @@ function c(e) {
         ? l
         : { type: r, channelId: "0", ...(null != e && { guildId: e }), ...(null != n && { instanceKey: n }) };
 }
-function u(e) {
+function c(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : r.A.getAllFrames();
     return t.filter((t) => t.applicationId === e && d(t.surface));
 }
@@ -24,11 +24,11 @@ n.d(
     t,
     {},
     {
-        Mm: u,
-        Op: c,
+        Mm: c,
+        Op: u,
         Q5: d,
         Rc: function (e) {
-            let t = u(e),
+            let t = c(e),
                 n = _.get(e);
             return (
                 t.find((e) => {
@@ -57,7 +57,7 @@ n.d(
         },
         p$: o,
         sY: function (e, t, n) {
-            _.set(e, (0, s.VA)(e, c(void 0, t, n)));
+            _.set(e, (0, s.VA)(e, u(void 0, t, n)));
         },
     },
 );

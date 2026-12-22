@@ -10,12 +10,12 @@ function d(e, t) {
     var n;
     return null != e ? ((n = e.ownerId), t.findActivity(n, o)) : null;
 }
-function c(e, t) {
+function u(e, t) {
     if (null == e) return null;
     let n = d(e, t);
     return null == n ? null : { id: n.application_id, name: n.name };
 }
-function u(e, t) {
+function c(e, t) {
     return e === t || (null != e && null != t && (0, a.A)(e, t));
 }
 n.d(
@@ -23,9 +23,9 @@ n.d(
     {},
     {
         AO: function (e) {
-            return (0, r.bG)([l.A], () => c(e, l.A), [e], u);
+            return (0, r.bG)([l.A], () => u(e, l.A), [e], c);
         },
-        Ee: c,
+        Ee: u,
         nr: d,
     },
 );

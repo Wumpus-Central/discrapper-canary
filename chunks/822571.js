@@ -6,7 +6,7 @@ var i = n(181370),
     o = n(767589),
     d = n(693369);
 n(852218);
-class c extends s.A {
+class u extends s.A {
     id;
     componentType;
     properties;
@@ -22,7 +22,7 @@ class c extends s.A {
             i = null != e.end_date ? new Date(e.end_date) : null,
             r = t?.startDate ?? null,
             s = t?.endDate ?? null;
-        return new c({
+        return new u({
             id: e.id,
             componentType: (0, d.uq)(e.component_type),
             properties: (0, o.ii)(a.m, e.properties),
@@ -78,4 +78,4 @@ class c extends s.A {
         return r().v3(`${this.promotionId}:${e}`) % 1e4 < n;
     }
 }
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

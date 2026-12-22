@@ -5,7 +5,7 @@ var i,
     l = n(488926),
     o = n(652215),
     d = (((i = {})[(i.VIEW = 0)] = "VIEW"), (i[(i.CHAT = 1)] = "CHAT"), i);
-function c(e) {
+function u(e) {
     return {
         channelId: e.channel_id,
         actionType: e.action_type,
@@ -15,7 +15,7 @@ function c(e) {
         icon: e.icon ?? null,
     };
 }
-function u(e) {
+function c(e) {
     return {
         channelId: e.channel_id,
         title: e.title,
@@ -68,7 +68,7 @@ n.d(
         },
         K5: f,
         NewMemberActionTypes: d,
-        RR: u,
+        RR: c,
         Rc: function (e) {
             switch (e.type) {
                 case o.rbe.GUILD_TEXT:
@@ -86,8 +86,8 @@ n.d(
                 l = { authorIds: t.author_ids, message: t.message };
             return {
                 welcomeMessage: l,
-                newMemberActions: n.filter((e) => (0, s.Vq)(a.A.getChannel(e.channel_id))).map(c),
-                resourceChannels: i.filter((e) => (0, s.Vq)(a.A.getChannel(e.channel_id))).map(u),
+                newMemberActions: n.filter((e) => (0, s.Vq)(a.A.getChannel(e.channel_id))).map(u),
+                resourceChannels: i.filter((e) => (0, s.Vq)(a.A.getChannel(e.channel_id))).map(c),
                 enabled: r,
             };
         },
@@ -132,7 +132,7 @@ n.d(
             return e.type === o.rbe.GUILD_TEXT && !l.MJ(o.xBc.SEND_MESSAGES, e) && l.MJ(o.xBc.VIEW_CHANNEL, e);
         },
         jJ: E,
-        kk: c,
+        kk: u,
         xr: function (e) {
             if (null == e) return null;
             let t = {};

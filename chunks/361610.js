@@ -29,10 +29,10 @@ function r(e, t, n) {
                     let t = e + 99;
                     return (o.push([e, t]), t + 1);
                 }
-                let c = l(0.5 * a),
-                    u = l(i, -c),
-                    _ = l(i + a, c);
-                for (u > 0 && (u = Math.max(d(0), u)), u = 100 * Math.floor(u / 100); u <= _;) u = d(u);
+                let u = l(0.5 * a),
+                    c = l(i, -u),
+                    _ = l(i + a, u);
+                for (c > 0 && (c = Math.max(d(0), c)), c = 100 * Math.floor(c / 100); c <= _;) c = d(c);
                 r(t, n, o);
             },
             un: function (e, t) {

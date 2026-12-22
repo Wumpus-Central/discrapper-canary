@@ -14,8 +14,8 @@ n.d(
                     theme: t,
                     gradient: n,
                     disableAdaptiveTheme: a,
-                    reduceAdaptiveTheme: c,
-                    customBackgroundClassName: u,
+                    reduceAdaptiveTheme: u,
+                    customBackgroundClassName: c,
                     children: _,
                 } = e,
                 { theme: E } = r.useContext(l.Dx),
@@ -24,12 +24,12 @@ n.d(
                 theme: f,
                 gradient: n,
                 disableAdaptiveTheme: a,
-                reduceAdaptiveTheme: c,
+                reduceAdaptiveTheme: u,
                 children: _(
                     s()((0, d.m)(f ?? E), {
-                        [u ?? ""]: null != n && null != u,
+                        [c ?? ""]: null != n && null != c,
                         "disable-adaptive-theme": a,
-                        "reduce-adaptive-theme": c,
+                        "reduce-adaptive-theme": u,
                     }),
                 ),
             });

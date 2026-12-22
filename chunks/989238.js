@@ -1,4 +1,4 @@
-n.d(t, { GM: () => o, OW: () => d, _V: () => c, oO: () => l });
+n.d(t, { GM: () => o, OW: () => d, _V: () => u, oO: () => l });
 var i = n(499979),
     r = n(381849),
     a = n(146587);
@@ -43,6 +43,6 @@ function d(e) {
             return "https://cdn.discordapp.com/assets/content/63e156d9534821fc67f772dace48c7add4186191274c63bebbd0895ee9a1d4d5.png";
     }
 }
-function c(e) {
+function u(e) {
     return Math.min(Math.max(Math.round(e / 10), 1), 9);
 }

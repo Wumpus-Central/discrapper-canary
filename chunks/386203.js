@@ -14,8 +14,8 @@ var i,
         i);
 let h = [],
     C = new Set(),
-    A = 0,
-    _ = [],
+    _ = 0,
+    A = [],
     E = 0,
     f = null,
     g = null,
@@ -66,10 +66,10 @@ class U extends a.Ay.Store {
         return !C.has(e);
     }
     getFetchState() {
-        return A;
+        return _;
     }
     getAvailableLabIds() {
-        return _;
+        return A;
     }
     getAvailableFetchState() {
         return E;
@@ -87,17 +87,17 @@ class U extends a.Ay.Store {
 let x = new U(o.h, {
     DISCORD_LABS_FETCH_START: function (e) {
         let { requestId: t } = e;
-        ((f = t), (A = 1));
+        ((f = t), (_ = 1));
     },
     DISCORD_LABS_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n, lockedLabIds: i } = e;
         if (t !== f) return !1;
-        ((h = n.filter(u.ZK)), (C = new Set(i.filter(u.ZK))), (A = 2));
+        ((h = n.filter(u.ZK)), (C = new Set(i.filter(u.ZK))), (_ = 2));
     },
     DISCORD_LABS_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
         if (t !== f) return !1;
-        A = 3;
+        _ = 3;
     },
     DISCORD_LABS_AVAILABLE_FETCH_START: function (e) {
         let { requestId: t } = e;
@@ -106,7 +106,7 @@ let x = new U(o.h, {
     DISCORD_LABS_AVAILABLE_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n } = e;
         if (t !== g) return !1;
-        ((_ = n.filter(u.ZK)), (E = 2), S.succeed());
+        ((A = n.filter(u.ZK)), (E = 2), S.succeed());
     },
     DISCORD_LABS_AVAILABLE_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
@@ -140,8 +140,8 @@ let x = new U(o.h, {
     LOGOUT: function () {
         ((h = []),
             (C = new Set()),
-            (A = 0),
-            (_ = []),
+            (_ = 0),
+            (A = []),
             (E = 0),
             (f = null),
             (g = null),

@@ -1,5 +1,5 @@
 let i, r;
-n.d(t, { A: () => u });
+n.d(t, { A: () => c });
 var a = n(477900);
 n(582128);
 var s = n(192308),
@@ -7,14 +7,14 @@ var s = n(192308),
 (n(669815), n(166403));
 var o = n(652215);
 let d = null;
-function c(e) {
+function u(e) {
     (null != i && e ? i() : null != r && r(), (i = null), (r = null));
 }
-let u = {
+let c = {
     init() {
         (l.h.subscribe("PREMIUM_REQUIRED_MODAL_OPEN", (e) => {
             let t;
-            (c(!1),
+            (u(!1),
                 (d = e.context),
                 (i = e.resolve),
                 (r = e.reject),
@@ -48,11 +48,11 @@ let u = {
         }),
             l.h.subscribe("PREMIUM_REQUIRED_MODAL_CLOSE", (e) => {
                 let { shouldContinue: t } = e;
-                ((d = null), c(t));
+                ((d = null), u(t));
             }),
             l.h.subscribe("OVERLAY_SET_INPUT_LOCKED", (e) => {
                 let { locked: t } = e;
-                t && null != d && ((d = null), c(!1));
+                t && null != d && ((d = null), u(!1));
             }));
     },
 };

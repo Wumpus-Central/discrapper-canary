@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(440121),
     o = n(159201),
     d = n(761821),
-    c = n(129230),
-    u = n(842144),
+    u = n(129230),
+    c = n(842144),
     _ = n(865318),
     E = n(191627),
     f = n(652215),
@@ -176,7 +176,7 @@ n.d(
                         gifts: l?.gifts ?? [],
                     };
                 return (
-                    c.default.track(f.HAw.FAMILY_CENTER_ACTION, {
+                    u.default.track(f.HAw.FAMILY_CENTER_ACTION, {
                         action: E.qb.LoadMore,
                         selected_teen_id: e,
                         action_display_type: t,
@@ -232,12 +232,12 @@ n.d(
             showTeenSettingsLoadErrorToast: g,
             async updateTeenSettings(e, t, n) {
                 let s = (0, o.f)(r.nT, t),
-                    l = u.A.getSettings(e)?.[t],
-                    c = (0, o.a)(l, n, s, r.nT, t);
-                if (null == c) return;
+                    l = c.A.getSettings(e)?.[t],
+                    u = (0, o.a)(l, n, s, r.nT, t);
+                if (null == u) return;
                 let { body: _ } = await i.Bo.patch({
                         url: f.Rsh.FAMILY_CENTER_TEEN_SETTINGS(e),
-                        body: { settings: (0, d.ob)(r.nT, c) },
+                        body: { settings: (0, d.ob)(r.nT, u) },
                         rejectWithError: (0, i.fT)(),
                     }),
                     { settings: E } = _;

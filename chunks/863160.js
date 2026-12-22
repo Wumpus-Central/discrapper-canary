@@ -36,9 +36,9 @@ n.d(
                                     : a.id === (o.id ?? r.A.findGame(o)?.id)
                                       ? { type: 1, game: a }
                                       : { type: 2, game: a }),
-                            c = this.resolutionsByPid.get(e.pid);
+                            u = this.resolutionsByPid.get(e.pid);
                         return (
-                            0 !== d.type ? t.set(e.pid, d) : null != c && t.set(e.pid, c),
+                            0 !== d.type ? t.set(e.pid, d) : null != u && t.set(e.pid, u),
                             (i = t.get(e.pid)),
                             i?.type !== 2
                                 ? o

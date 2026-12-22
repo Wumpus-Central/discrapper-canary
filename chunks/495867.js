@@ -5,8 +5,8 @@ var a = n(855986),
     l = n(451988),
     o = n(73153),
     d = n(507821),
-    c = n(435558),
-    u = n(977997),
+    u = n(435558),
+    c = n(977997),
     _ = n(607567),
     E = n(731854);
 class f {
@@ -46,15 +46,15 @@ class f {
             n.delete(this.userId),
             t.delete(this.userId),
             {
-                num_local_voice_user_mutes: (0, c.intersection)(Array.from(t), Array.from(this.totalParticipants))
+                num_local_voice_user_mutes: (0, u.intersection)(Array.from(t), Array.from(this.totalParticipants))
                     .length,
-                num_local_voice_volumes: (0, c.intersection)(Array.from(n), Array.from(this.totalParticipants)).length,
+                num_local_voice_volumes: (0, u.intersection)(Array.from(n), Array.from(this.totalParticipants)).length,
             }
         );
     }
     setSpeaking(e, t) {
         if (t !== E.ME.NONE) {
-            let n = u.A.getVoiceStateForChannel(this.channelId, e);
+            let n = c.A.getVoiceStateForChannel(this.channelId, e);
             if (null != n && !n.selfMute && !n.mute) {
                 this.totalSpeakers[e] = t;
                 let n = Object.values(this.totalSpeakers).filter((e) => e !== E.ME.NONE).length;
@@ -64,7 +64,7 @@ class f {
         if (this.userId === e) {
             if (t === this.speaking) return;
             if (t !== E.ME.NONE) {
-                let e = Object.values(u.A.getVoiceStatesForChannel(this.channelId)).filter(
+                let e = Object.values(c.A.getVoiceStatesForChannel(this.channelId)).filter(
                     (e) => !e.selfDeaf && !e.deaf,
                 );
                 (e.forEach((e) => this.totalListeners.add(e.userId)),
@@ -76,7 +76,7 @@ class f {
     setChannelId(e) {
         if (e === this.channelId) return;
         ((this.channelId = e), (this.totalParticipants = new Set([this.userId])));
-        let t = Object.keys(u.A.getVoiceStatesForChannel(this.channelId));
+        let t = Object.keys(c.A.getVoiceStatesForChannel(this.channelId));
         (t.forEach((e) => this.totalParticipants.add(e)),
             (this.maxVoiceStateCount = t.length),
             (this.speaking = E.ME.NONE),

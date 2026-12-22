@@ -7,8 +7,8 @@ var i,
 n(321073);
 var o = n(620632),
     d = n(626584),
-    c = n(723702),
-    u = n(572164),
+    u = n(723702),
+    c = n(572164),
     _ = (((i = {}).MISSING = "missing"), (i.DOWNLOADED = "downloaded"), (i.DOWNLOADING = "downloading"), i),
     E = n(652215);
 let f = new d.A("ClipsAssetManager"),
@@ -19,7 +19,7 @@ let f = new d.A("ClipsAssetManager"),
         downloadRunning = !1;
         downloadPromise = null;
         async start() {
-            if ((f.info("Clips asset manager started"), !(0, u.T)() || !(0, c.uF)() || __OVERLAY__))
+            if ((f.info("Clips asset manager started"), !(0, c.T)() || !(0, u.uF)() || __OVERLAY__))
                 return { allAssetsDownloaded: !1 };
             if (null != this.downloadPromise && (this.downloadRunning || this.areAllAssetsDownloaded()))
                 await this.downloadPromise;
@@ -137,7 +137,7 @@ let p = { stable: 0.05, ptb: 1, canary: 1, development: 1 },
     R = null;
 function y() {
     if (!(0, s.ri)(r.Ay)) return;
-    let e = (0, u.T)(),
+    let e = (0, c.T)(),
         t = r.Ay.getMediaEngine(),
         n = e && (0, h.s)(),
         i = l.Ay.getEnableAutoclipping(),

@@ -72,10 +72,10 @@ function l(e, t) {
             }
             let o = a.map((e) => `YYYY-MM-DD ${e}`),
                 d = r().utc(`${t.format("YYYY-MM-DD")} ${i}`, o, !0),
-                [, , , c] = d.parsingFlags().parsedDateParts;
-            if (!d.isValid() || c === r().duration(1, "day").asHours()) return;
-            let u = d.creationData().format;
-            return { time: d, hasSeconds: "string" == typeof u && u.includes("s") };
+                [, , , u] = d.parsingFlags().parsedDateParts;
+            if (!d.isValid() || u === r().duration(1, "day").asHours()) return;
+            let c = d.creationData().format;
+            return { time: d, hasSeconds: "string" == typeof c && c.includes("s") };
         })(t, e);
     if (null == i) return;
     let { time: l } = i;
@@ -104,9 +104,9 @@ n.d(
                 let i = l(e, t, n);
                 a = null == i ? [] : [i];
             }
-            let c = n ? "second" : "minute",
-                u = a.find((t) => t.isSameOrAfter(e, c)) ?? a[0];
-            return { times: a, preferred: u };
+            let u = n ? "second" : "minute",
+                c = a.find((t) => t.isSameOrAfter(e, u)) ?? a[0];
+            return { times: a, preferred: c };
         },
     },
 );

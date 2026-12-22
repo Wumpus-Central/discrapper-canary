@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(181370),
     o = n.n(l),
     d = n(52133),
-    c = n(856383),
-    u = n(873119),
+    u = n(856383),
+    c = n(873119),
     _ = n(98424),
     E = n(280164);
 let f = new Set([
@@ -256,7 +256,7 @@ function p(e) {
 }
 let m = new (s())({ max: 256 }),
     g = new (s())({ max: 256 }),
-    T = (0, u.Gn)(),
+    T = (0, c.Gn)(),
     S = new Map();
 function N(e) {
     if (e.length > 1e4) return !1;
@@ -269,30 +269,30 @@ function C(e, t) {
         a = (0, E.Ct)(e ?? "", r),
         s = i.use(a),
         l = (0, E.F0)(e ?? "", r),
-        u = i.useMemo(() => o()(`${l}\0${e}\0${t}`), [l, e, t]),
+        c = i.useMemo(() => o()(`${l}\0${e}\0${t}`), [l, e, t]),
         f = i.useCallback(
             function () {
                 let n,
                     i = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : s;
-                if (g.has(u)) return;
-                let r = m.get(u);
+                if (g.has(c)) return;
+                let r = m.get(c);
                 if (void 0 !== r) return r;
                 if (null != i) {
                     try {
                         n = (0, _.jL)(l, "message", () => ("v1" !== l || N(t) ? i.highlightToHtml(t) : null));
                     } catch (t) {
-                        (g.set(u, !0),
-                            m.del(u),
-                            c.A.captureException(t instanceof Error ? t : Error(String(t)), {
+                        (g.set(c, !0),
+                            m.del(c),
+                            u.A.captureException(t instanceof Error ? t : Error(String(t)), {
                                 tags: { app_context: "syntax_highlighting" },
                                 extra: { lang: e, engine: l },
                             }));
                         return;
                     }
-                    return (m.set(u, n ?? null), n);
+                    return (m.set(c, n ?? null), n);
                 }
             },
-            [u, t, l, s, e],
+            [c, t, l, s, e],
         ),
         [A, h] = i.useState(f);
     return (
@@ -304,13 +304,13 @@ function C(e, t) {
                 n = A?.missingInjections;
             if (null == n || 0 === n.length) return;
             let i =
-                (null == (t = S.get(u)) &&
-                    T(u) &&
+                (null == (t = S.get(c)) &&
+                    T(c) &&
                     ((t = (async function (e, t, n) {
                         let i = await (0, E.jr)(t, n);
                         return (S.delete(e), m.del(e), i);
-                    })(u, n, l)),
-                    S.set(u, t)),
+                    })(c, n, l)),
+                    S.set(c, t)),
                 t);
             if (null == i) return;
             let s = !1;
@@ -335,7 +335,7 @@ function C(e, t) {
                     s = !0;
                 }
             );
-        }, [u, l, f, A?.missingInjections, a, e, r]),
+        }, [c, l, f, A?.missingInjections, a, e, r]),
         A?.html ?? null
     );
 }

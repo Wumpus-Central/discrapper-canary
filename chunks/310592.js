@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(703443),
     o = n(838624),
     d = n(116832),
-    c = n(652664),
-    u = n(77692),
+    u = n(652664),
+    c = n(77692),
     _ = n(677654),
     E = n(534798),
     f = n(399522),
@@ -103,8 +103,8 @@ function N(e) {
                 if (null == i) return;
                 let { left: l, width: d } = i.getBoundingClientRect();
                 if (d <= 0) return;
-                let c = Math.min(Math.max((e - l) / d, 0), 1);
-                ("rtl" === o && (c = 1 - c), t.setThumbValue(0, S(r, a + c * (s - a))));
+                let u = Math.min(Math.max((e - l) / d, 0), 1);
+                ("rtl" === o && (u = 1 - u), t.setThumbValue(0, S(r, a + u * (s - a))));
             }
             return {
                 onPointerDown(e) {
@@ -128,9 +128,9 @@ function N(e) {
                 },
             };
         })({ state: en, trackRef: H, inputRef: Y, sortedMarks: q, minValue: y, maxValue: L, disabled: a }),
-        ec = ((t = en.getThumbValue(0)), Q ? q[t] : t),
-        eu = et(ec),
-        e_ = `${Z(ec)}%`,
+        eu = ((t = en.getThumbValue(0)), Q ? q[t] : t),
+        ec = et(eu),
+        e_ = `${Z(eu)}%`,
         eE = eo && z,
         ef = !a && (eE || el || K);
     function eA(e) {
@@ -138,7 +138,7 @@ function N(e) {
             k && T.has(t.key) ? t.preventDefault() : e?.(t);
         };
     }
-    let eh = (0, c.v)(ei, Q ? ed : er),
+    let eh = (0, u.v)(ei, Q ? ed : er),
         eI = (0, A.z)({
             "--grabber-size": ef ? "20px" : "16px",
             "--bar-size": ef ? "6px" : "4px",
@@ -183,7 +183,7 @@ function N(e) {
                     className: g.u4,
                     ref: H,
                     children: (0, i.jsx)(m.m, {
-                        text: Q || G ? null : eu,
+                        text: Q || G ? null : ec,
                         forceOpen: el || eE,
                         positionKey: e_,
                         spacing: 10,
@@ -195,7 +195,7 @@ function N(e) {
                             ref: j,
                             className: g.Ub,
                             style: { insetInlineStart: e_, touchAction: "none" },
-                            children: (0, i.jsx)(u.s, {
+                            children: (0, i.jsx)(c.s, {
                                 children: (0, i.jsx)("input", {
                                     ref: Y,
                                     ...es,
@@ -205,10 +205,10 @@ function N(e) {
                                     "aria-describedby": N,
                                     "aria-errormessage": C,
                                     "aria-invalid": null != C,
-                                    "aria-valuetext": eu,
+                                    "aria-valuetext": ec,
                                     "aria-valuemin": Q ? q[0] : y,
                                     "aria-valuemax": Q ? q[q.length - 1] : L,
-                                    "aria-valuenow": ec,
+                                    "aria-valuenow": eu,
                                 }),
                             }),
                         }),

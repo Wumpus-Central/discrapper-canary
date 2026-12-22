@@ -44,8 +44,8 @@ class d {
         this._pendingRequests.add(e);
     }
 }
-var c = n(518782),
-    u = n(734057),
+var u = n(518782),
+    c = n(734057),
     _ = n(696451),
     E = n(309010);
 let f = new (class {
@@ -101,7 +101,7 @@ function h(e, t) {
     return (f.request(e, t), !1);
 }
 function I(e, t) {
-    for (let n of (0, c.e7)(t.guild_space_data?.leaderboard)) h(e, n);
+    for (let n of (0, u.e7)(t.guild_space_data?.leaderboard)) h(e, n);
 }
 function p(e, t) {
     return (
@@ -114,7 +114,7 @@ function p(e, t) {
 }
 function m(e) {
     let { channelId: t, messages: n } = e,
-        i = u.A.getChannel(t);
+        i = c.A.getChannel(t);
     return null != i && null != i.guild_id && p(i.guild_id, n);
 }
 function g(e) {
@@ -136,7 +136,7 @@ function g(e) {
 class T extends r.Ay.Store {
     static displayName = "GuildMemberRequesterStore";
     initialize() {
-        this.waitFor(u.A, _.Ay, E.Ay);
+        this.waitFor(c.A, _.Ay, E.Ay);
     }
     requestMember(e, t) {
         h(e, t);
@@ -179,7 +179,7 @@ let S = new T(a.h, {
     LOAD_RECENT_MENTIONS_SUCCESS: m,
     LOAD_PINNED_MESSAGES_SUCCESS: function (e) {
         let { pins: t, channelId: n } = e,
-            i = u.A.getChannel(n);
+            i = c.A.getChannel(n);
         return (
             null != i &&
             null != i.guild_id &&
@@ -195,17 +195,17 @@ let S = new T(a.h, {
     MESSAGE_CREATE: function (e) {
         let { guildId: t, channelId: n, message: r } = e;
         if (n !== E.Ay.getCurrentlySelectedChannelId()) return !1;
-        let a = t ?? u.A.getChannel(n)?.guild_id;
+        let a = t ?? c.A.getChannel(n)?.guild_id;
         return null != a && (r.type === i.l.GUILD_SPACE_MESSAGE && I(a, r), !1);
     },
     CONVERSATION_MESSAGES_FETCH_SUCCESS: function (e) {
         let { channelId: t, messages: n, messageReferences: i } = e,
-            r = u.A.getChannel(t);
+            r = c.A.getChannel(t);
         return null != r && null != r.guild_id && p(r.guild_id, n.concat(i));
     },
     CHANNEL_CONVERSATIONS_FETCH_SUCCESS: function (e) {
         let { channelId: t, rawConversations: n } = e,
-            i = u.A.getChannel(t);
+            i = c.A.getChannel(t);
         if (null == i || null == i.guild_id) return !1;
         let r = n
             .map((e) => {

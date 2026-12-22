@@ -5,10 +5,10 @@ var i = n(463347),
 let l = [a.BVt.CONJURE, a.BVt.CONJURE_PROJECT(":projectId")],
     o = a.BVt.CONJURE_APP(":projectId"),
     d = a.BVt.CHANNEL(i.pv.guildId(), s.VV.CONJURE_PROJECT, ":projectId");
-function c(e) {
+function u(e) {
     return (0, r.B)(e, { path: a.BVt.CONJURE_PROJECT(":projectId"), exact: !0 })?.params.projectId ?? null;
 }
-function u(e) {
+function c(e) {
     return (0, r.B)(e, { path: o, exact: !0 })?.params.projectId ?? null;
 }
 n.d(
@@ -28,10 +28,10 @@ n.d(
         Vl: function (e) {
             return a.BVt.CONJURE_APP(e);
         },
-        WJ: u,
-        Ww: c,
+        WJ: c,
+        Ww: u,
         Xj: function (e) {
-            return u(e) ?? c(e) ?? (0, r.B)(e, { path: d, exact: !0 })?.params.projectId ?? null;
+            return c(e) ?? u(e) ?? (0, r.B)(e, { path: d, exact: !0 })?.params.projectId ?? null;
         },
         _g: l,
         hU: function (e) {

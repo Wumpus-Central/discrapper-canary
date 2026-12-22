@@ -11,13 +11,13 @@ function l(e) {
             height: l,
             color: o = r.A.colors.INTERACTIVE_ICON_DEFAULT,
             colorClass: d = "",
-            ...c
+            ...u
         } = e,
-        u = (0, a.J)(t),
-        _ = u?.width ?? n,
-        E = u?.height ?? l;
+        c = (0, a.J)(t),
+        _ = c?.width ?? n,
+        E = c?.height ?? l;
     return (0, i.jsx)("svg", {
-        ...(0, s.A)(c),
+        ...(0, s.A)(u),
         xmlns: "http://www.w3.org/2000/svg",
         width: _,
         height: E,

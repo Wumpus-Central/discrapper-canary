@@ -11,7 +11,7 @@ function d(e) {
     let { applicationId: t } = e;
     a.delete(t);
 }
-class c extends i.Ay.Store {
+class u extends i.Ay.Store {
     static displayName = "LaunchableGameStore";
     initialize() {
         "u" > typeof window &&
@@ -32,7 +32,7 @@ class c extends i.Ay.Store {
         return null == s[e] && l.has(e);
     }
 }
-let u = new c(r.h, {
+let c = new u(r.h, {
     GAME_LAUNCHABLE_UPDATE: function (e) {
         let { gameId: t, isLaunchable: n } = e;
         s[t] = n;
@@ -45,4 +45,4 @@ let u = new c(r.h, {
     GAME_CLOUD_SYNC_ERROR: d,
     GAME_CLOUD_SYNC_COMPLETE: d,
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

@@ -14,7 +14,7 @@ let d = {
         addClickListener: () => o.tEg,
         removeClickListener: o.tEg,
     },
-    c = r.createContext(d);
+    u = r.createContext(d);
 n.d(
     t,
     {},
@@ -24,7 +24,7 @@ n.d(
                     children: t,
                     confettiCanvas: n,
                     spriteCanvas: o,
-                    baseConfig: u,
+                    baseConfig: c,
                     addClickListener: _,
                     removeClickListener: E,
                 } = e,
@@ -37,22 +37,22 @@ n.d(
                             : {
                                   confettiCanvas: n,
                                   cannon: f,
-                                  createConfetti: (e, t) => f.createConfetti({ ...u, ...e }, t),
+                                  createConfetti: (e, t) => f.createConfetti({ ...c, ...e }, t),
                                   createConfettiAt: (e, t, n, i) =>
                                       f.createConfetti(
-                                          { ...u, position: { type: "static", value: { x: e, y: t } }, ...n },
+                                          { ...c, position: { type: "static", value: { x: e, y: t } }, ...n },
                                           i,
                                       ),
                                   createMultipleConfetti: function (e) {
                                       let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 20,
                                           n = arguments.length > 2 ? arguments[2] : void 0;
-                                      return f.createMultipleConfetti({ ...u, ...e }, t, n);
+                                      return f.createMultipleConfetti({ ...c, ...e }, t, n);
                                   },
                                   createMultipleConfettiAt: function (e, t, n) {
                                       let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 20,
                                           r = arguments.length > 4 ? arguments[4] : void 0;
                                       return f.createMultipleConfetti(
-                                          { ...u, position: { type: "static", value: { x: e, y: t } }, ...n },
+                                          { ...c, position: { type: "static", value: { x: e, y: t } }, ...n },
                                           i,
                                           r,
                                       );
@@ -60,10 +60,10 @@ n.d(
                                   addClickListener: _,
                                   removeClickListener: E,
                               },
-                    [_, u, f, n, A, E],
+                    [_, c, f, n, A, E],
                 );
-            return (0, i.jsx)(c.Provider, { value: h, children: t });
+            return (0, i.jsx)(u.Provider, { value: h, children: t });
         },
-        x: c,
+        x: u,
     },
 );

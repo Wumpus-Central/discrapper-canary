@@ -6,7 +6,7 @@ var i = n(477900),
     o = (n(451988), n(628274), n(235986), n(652215)),
     d = n(686111);
 (o.DUB.NORMAL, d.qb, o.DUB.MINIMUM, d.Bp, o.DUB.NO_CHAT, d.Oo, o.DUB.FULL_SCREEN, d.iy);
-class c extends r.PureComponent {
+class u extends r.PureComponent {
     constructor(e) {
         (super(e), (this.state = { animation: new l.A.Value(0) }));
     }
@@ -28,4 +28,4 @@ class c extends r.PureComponent {
         });
     }
 }
-(r.PureComponent, o.DUB.MINIMUM, n.d(t, {}, { o: c }));
+(r.PureComponent, o.DUB.MINIMUM, n.d(t, {}, { o: u }));

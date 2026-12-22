@@ -5,8 +5,8 @@ var i,
     l,
     o,
     d,
-    c,
-    u = (((i = {}).MESSAGE = "message"), i),
+    u,
+    c = (((i = {}).MESSAGE = "message"), i),
     _ = (((r = {})[(r.OWNER = 1)] = "OWNER"), (r[(r.MEMBER = 2)] = "MEMBER"), r),
     E =
         (((a = {})[(a.REVIEW_PENDING = 1)] = "REVIEW_PENDING"),
@@ -51,5 +51,5 @@ var i,
         (d[(d.AGE_VERIFY = 1)] = "AGE_VERIFY"),
         (d[(d.IN_APP = 2)] = "IN_APP"),
         d),
-    p = (((c = {})[(c.PENDING = 0)] = "PENDING"), (c[(c.SUCCESS = 1)] = "SUCCESS"), (c[(c.FAILED = 2)] = "FAILED"), c);
-n.d(t, {}, { Il: I, PN: A, RH: h, Wi: E, X2: f, Xo: u, Z9: _, nU: p });
+    p = (((u = {})[(u.PENDING = 0)] = "PENDING"), (u[(u.SUCCESS = 1)] = "SUCCESS"), (u[(u.FAILED = 2)] = "FAILED"), u);
+n.d(t, {}, { Il: I, PN: A, RH: h, Wi: E, X2: f, Xo: c, Z9: _, nU: p });

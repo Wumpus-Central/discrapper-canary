@@ -5,15 +5,15 @@ var i = n(852015),
     l = n(330287),
     o = n(991023),
     d = n(453360),
-    c = n(414525);
-class u extends s.G {
+    u = n(414525);
+class c extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.BillingSettingsNitroGiftBanner", [
             { no: 1, name: "asset_url", kind: "scalar", T: 9 },
             { no: 2, name: "header", kind: "scalar", T: 9 },
             { no: 3, name: "body", kind: "scalar", T: 9 },
             { no: 4, name: "background_asset_url", kind: "scalar", T: 9 },
-            { no: 5, name: "gradient", kind: "message", T: () => c.H },
+            { no: 5, name: "gradient", kind: "message", T: () => u.H },
             { no: 6, name: "text_color", kind: "scalar", T: 9 },
             { no: 7, name: "additional_terms", kind: "scalar", T: 9 },
             { no: 8, name: "asset", kind: "message", T: () => d.i },
@@ -51,7 +51,7 @@ class u extends s.G {
                     a.backgroundAssetUrl = e.string();
                     break;
                 case 5:
-                    a.gradient = c.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
+                    a.gradient = u.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
                     break;
                 case 6:
                     a.textColor = e.string();
@@ -81,8 +81,8 @@ class u extends s.G {
                     let s = n.readUnknownField;
                     if ("throw" === s)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${r}) for ${this.typeName}`);
-                    let u = e.skip(r);
-                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, u);
+                    let c = e.skip(r);
+                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, c);
             }
         }
         return a;
@@ -92,7 +92,7 @@ class u extends s.G {
             "" !== e.header && t.tag(2, i.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(3, i.O0.LengthDelimited).string(e.body),
             "" !== e.backgroundAssetUrl && t.tag(4, i.O0.LengthDelimited).string(e.backgroundAssetUrl),
-            e.gradient && c.H.internalBinaryWrite(e.gradient, t.tag(5, i.O0.LengthDelimited).fork(), n).join(),
+            e.gradient && u.H.internalBinaryWrite(e.gradient, t.tag(5, i.O0.LengthDelimited).fork(), n).join(),
             "" !== e.textColor && t.tag(6, i.O0.LengthDelimited).string(e.textColor),
             "" !== e.additionalTerms && t.tag(7, i.O0.LengthDelimited).string(e.additionalTerms),
             e.asset && d.i.internalBinaryWrite(e.asset, t.tag(8, i.O0.LengthDelimited).fork(), n).join(),
@@ -109,5 +109,5 @@ class u extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let _ = new u();
+let _ = new c();
 n.d(t, {}, { v: _ });

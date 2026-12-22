@@ -2,8 +2,8 @@ n.d(t, { A: () => k });
 var r = n(477900),
     i = n(503698),
     l = n.n(i),
-    a = n(575593),
-    s = n(855986),
+    s = n(575593),
+    a = n(855986),
     u = n(778712),
     o = n(947641),
     c = n(646514),
@@ -26,40 +26,40 @@ function E(e) {
 function b(e) {
     let { product: t, isCardHovered: n } = e,
         i = (0, g.YW)(t),
-        { isPurchased: s, isPartiallyOwnedBundle: u } = (0, f.h)(t),
-        o = i === a.R.PROFILE_EFFECT || i === a.R.PROFILE_FRAME || i === a.R.BUNDLE;
+        { isPurchased: a, isPartiallyOwnedBundle: u } = (0, f.h)(t),
+        o = i === s.R.PROFILE_EFFECT || i === s.R.PROFILE_FRAME || i === s.R.BUNDLE;
     return (0, r.jsxs)(r.Fragment, {
         children: [
             (0, r.jsx)("div", {
-                className: l()(_.mA, { [_.zj]: (s || u) && !n, [_.Ge]: o }),
+                className: l()(_.mA, { [_.zj]: (a || u) && !n, [_.Ge]: o }),
                 children: (0, r.jsx)(y, { product: t, isCardHovered: n }),
             }),
-            s && (0, r.jsx)(R, { hidden: n }),
+            a && (0, r.jsx)(R, { hidden: n }),
         ],
     });
 }
 function y(e) {
     let t,
         { product: n, isCardHovered: i } = e,
-        l = (0, s.bG)([d.default], () => d.default.getCurrentUser()),
+        l = (0, a.bG)([d.default], () => d.default.getCurrentUser()),
         o = (0, g.YW)(n),
         c =
             ((t = (0, p.Q)(n)),
-            n?.type === a.R.VARIANTS_GROUP && null != n.variants && n.variants.length > t
+            n?.type === s.R.VARIANTS_GROUP && null != n.variants && n.variants.length > t
                 ? n.variants[t].items[0]
                 : n.items[0]);
     switch (o) {
-        case a.R.PROFILE_EFFECT:
+        case s.R.PROFILE_EFFECT:
             return (0, r.jsx)(I.A, { skuId: c.skuId, isHighlighted: i, removeSetHeight: !0, hideBackground: !0 });
-        case a.R.PROFILE_FRAME:
+        case s.R.PROFILE_FRAME:
             return (0, r.jsx)("div", { className: _.pI, children: (0, r.jsx)(m.A, { frame: c, filterLayer: E }) });
-        case a.R.AVATAR_DECORATION:
+        case s.R.AVATAR_DECORATION:
             return (0, r.jsx)(x.i, { item: c, user: l, isHighlighted: i, avatarSize: u._3.SIZE_120 });
-        case a.R.NAMEPLATE:
+        case s.R.NAMEPLATE:
             return (0, r.jsx)(A.A, { nameplate: c, user: l, isHighlighted: i });
-        case a.R.BUNDLE:
+        case s.R.BUNDLE:
             return (0, r.jsx)(C.X, { product: n, user: l, isHighlighted: i });
-        case a.R.EXTERNAL_SKU:
+        case s.R.EXTERNAL_SKU:
             return (0, r.jsx)(v.B, { product: n, animationState: i ? "on" : "off" });
         default:
             return null;
@@ -78,8 +78,8 @@ function R(e) {
 let k = function (e) {
     let { skuId: t, isCardHovered: n, overrideVariantIndex: i } = e,
         l = (0, h.Vm)(t),
-        a = (0, p.Q)(l);
+        s = (0, p.Q)(l);
     if (null == l) return null;
-    let s = (0, g.rb)(l, i ?? a);
-    return (0, r.jsx)(b, { product: s, isCardHovered: n });
+    let a = (0, g.rb)(l, i ?? s);
+    return (0, r.jsx)(b, { product: a, isCardHovered: n });
 };

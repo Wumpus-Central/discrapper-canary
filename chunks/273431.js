@@ -16,11 +16,11 @@ n.d(
                     isRetryable: l,
                     retryAfterMs: o,
                     onRetry: d,
-                    onlineTimeoutMs: c,
-                    onUserChange: u = "throwUserChanged",
+                    onlineTimeoutMs: u,
+                    onUserChange: c = "throwUserChanged",
                     signal: _,
                 } = n,
-                E = "ignore" === u ? null : a();
+                E = "ignore" === c ? null : a();
             return (0, i.A)(() => e(), {
                 ...(function (e) {
                     if (null != e.delayMs) return { delayMs: e.delayMs };
@@ -49,10 +49,10 @@ n.d(
                             } finally {
                                 (clearTimeout(a), t?.removeEventListener("abort", n));
                             }
-                        })("function" == typeof c ? c() : c, _),
-                        _?.aborted !== !0 && "ignore" !== u && E !== a())
+                        })("function" == typeof u ? u() : u, _),
+                        _?.aborted !== !0 && "ignore" !== c && E !== a())
                     )
-                        throw "throwLastError" === u ? e : Error("User changed.");
+                        throw "throwLastError" === c ? e : Error("User changed.");
                 },
             });
         },

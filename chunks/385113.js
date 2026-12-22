@@ -10,8 +10,8 @@ var i,
 let l = [],
     o = {},
     d = {},
-    c = "NOT_FETCHED",
-    u = [],
+    u = "NOT_FETCHED",
+    c = [],
     _ = "NOT_FETCHED",
     E = [];
 function f(e) {
@@ -25,7 +25,7 @@ function f(e) {
     }
 }
 function A() {
-    ((o = {}), (d = {}), (c = "NOT_FETCHED"), (u = []), (_ = "NOT_FETCHED"), (E = []));
+    ((o = {}), (d = {}), (u = "NOT_FETCHED"), (c = []), (_ = "NOT_FETCHED"), (E = []));
 }
 class h extends r.Ay.Store {
     static displayName = "ApplicationWidgetConfigStore";
@@ -39,7 +39,7 @@ class h extends r.Ay.Store {
         return d[e] ?? "NOT_FETCHED";
     }
     getFeaturedFetchState() {
-        return c;
+        return u;
     }
     getDeveloperFetchState() {
         return _;
@@ -48,7 +48,7 @@ class h extends r.Ay.Store {
         return o;
     }
     getFeaturedApplicationIds() {
-        return u;
+        return c;
     }
     getDeveloperApplicationIds() {
         return E;
@@ -58,13 +58,13 @@ let I = new h(a.h, {
     LOGOUT: A,
     APPLICATION_WIDGET_CONFIG_DEBUG_RESET: A,
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_START: function (e) {
-        c = "FETCHING";
+        u = "FETCHING";
     },
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: function (e) {
-        ((c = "SUCCESS"), (u = Object.keys(e.configs)), f(e.configs));
+        ((u = "SUCCESS"), (c = Object.keys(e.configs)), f(e.configs));
     },
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_FAILURE: function () {
-        c = "FAILURE";
+        u = "FAILURE";
     },
     APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_START: function () {
         _ = "FETCHING";

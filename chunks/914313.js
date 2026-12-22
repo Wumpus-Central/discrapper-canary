@@ -13,7 +13,7 @@ n.d(t, {
     hn: () => y,
     LV: () => S,
     Ds: () => T,
-    uK: () => u,
+    uK: () => c,
     lk: () => I,
 });
 var i,
@@ -26,8 +26,8 @@ var i,
         i),
     o = n(945810),
     d = n(646917),
-    c = n(576761);
-let u = (0, o.mj)({
+    u = n(576761);
+let c = (0, o.mj)({
         name: "2025-11-video-end-card-v2",
         kind: "user",
         defaultConfig: { enabled: !1 },
@@ -72,7 +72,7 @@ function I(e) {
     let { enabled: t } = h.useConfig({ location: e }),
         n = (0, d.z)();
     return {
-        shouldShowBonusOrbsUX: n !== c.MA.INELIGIBLE && n !== c.MA.XBOX_GAME_PASS && t,
+        shouldShowBonusOrbsUX: n !== u.MA.INELIGIBLE && n !== u.MA.XBOX_GAME_PASS && t,
         multiplier: l.PREMIUM_TIER_2_MULTIPLIER_PERCENTAGE_POINTS / 100,
     };
 }

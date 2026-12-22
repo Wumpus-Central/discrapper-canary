@@ -1,5 +1,5 @@
 n.d(t, {
-    ge: () => u,
+    ge: () => c,
     L8: () => E,
     tT: () => d,
     u: () => o,
@@ -30,9 +30,9 @@ function o(e) {
 function d(e) {
     return a(e, "image");
 }
-let c = /\.(webp|gif|avif)$/i;
-function u(e) {
-    return r(e, c);
+let u = /\.(webp|gif|avif)$/i;
+function c(e) {
+    return r(e, u);
 }
 let _ = (0, i.un)()
     ? /\.(mp3|m4a|wav|aif|aiff|ogg|opus|flac)$/i

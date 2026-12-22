@@ -5,7 +5,7 @@ var i = n(306173),
     l = n(598476),
     o = n(826406);
 let d = null;
-function c() {
+function u() {
     if (!(0, i.isLibdiscoreInitialized)() || (0, o.hw)()) return;
     let e = {};
     for (let t of o.ML) {
@@ -14,9 +14,9 @@ function c() {
     }
     (null != d && (0, r.A)(d, e)) || ((0, i.Ih)().flushToCache(JSON.stringify(e)), (d = e));
 }
-class u extends a.A {
+class c extends a.A {
     actions = {};
-    stores = new Map().set(l.A, c);
+    stores = new Map().set(l.A, u);
     _initialize() {
         o.ML.forEach((e) => {
             e.setExperiment(
@@ -36,5 +36,5 @@ class u extends a.A {
     }
     _terminate() {}
 }
-let _ = new u();
+let _ = new c();
 n.d(t, {}, { A: _ });

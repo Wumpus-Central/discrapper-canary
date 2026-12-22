@@ -1,4 +1,4 @@
-n.d(t, { LG: () => a.A, ex: () => u, Ey: () => s.Ay, eR: () => E, ct: () => f, _: () => A, Wl: () => r.A });
+n.d(t, { LG: () => a.A, ex: () => c, Ey: () => s.Ay, eR: () => E, ct: () => f, _: () => A, Wl: () => r.A });
 var i,
     r = n(178253),
     a = n(181658),
@@ -7,7 +7,7 @@ var i,
 var l = n(5377),
     o = n(927813),
     d = n(146587);
-class c extends r.A {
+class u extends r.A {
     constructor(e, t) {
         (super(e, t), 429 === this.status && (this.message = this._getMessageFromRateLimit(e)));
     }
@@ -17,7 +17,7 @@ class c extends r.A {
         return (0, l.uN)(n, { days: d.t["iXc/Ib"], hours: d.t.WW9P57, minutes: d.t.I7rYev });
     }
 }
-let u = c;
+let c = u;
 var _ = n(652215);
 class E extends Error {
     code = _.t02.INVALID_GIFT_REDEMPTION_CLIENT_UPDATE_REQUIRED;

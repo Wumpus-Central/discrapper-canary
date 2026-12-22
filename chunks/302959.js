@@ -6,8 +6,8 @@ var r = n(350835),
     l = n(663249),
     o = n(961272),
     d = n(587895),
-    c = n(172710),
-    u = n(616356),
+    u = n(172710),
+    c = n(616356),
     _ = n(734057),
     E = n(71393),
     f = n(977997),
@@ -15,7 +15,7 @@ var r = n(350835),
     h = n(652215),
     I = n(349789);
 function p(e) {
-    let { type: t, source: n, activity: r, applicationStream: a, user: s, guildId: l, channelId: d, onAction: c } = e;
+    let { type: t, source: n, activity: r, applicationStream: a, user: s, guildId: l, channelId: d, onAction: u } = e;
     return (0, i.jsx)(o.A, {
         className: (0, A.t)(I, "actions", t),
         type: t,
@@ -26,7 +26,7 @@ function p(e) {
         guildId: l,
         buttonVariant: "primary",
         channelId: d,
-        onAction: c,
+        onAction: u,
     });
 }
 let m = l.A.Types;
@@ -45,7 +45,7 @@ n.d(
                     ...g
                 } = e,
                 T = (0, a.bG)([f.A, _.A], () => _.A.getChannel(f.A.getVoiceStateForUser(n.id)?.channelId)),
-                S = (0, a.bG)([u.A], () => (o ? u.A.getAnyStreamForUser(n.id) : null)),
+                S = (0, a.bG)([c.A], () => (o ? c.A.getAnyStreamForUser(n.id) : null)),
                 N = (0, a.bG)([E.A, f.A, _.A], () =>
                     (0, s.A)(t, h.jUm.EMBEDDED)
                         ? E.A.getGuild(
@@ -74,9 +74,9 @@ n.d(
                       renderActions: A
                           ? () => (0, i.jsx)(p, { ...g, applicationStream: S, activity: t, user: n })
                           : null,
-                      onOpenSpotifyTrack: c.Mp,
-                      onOpenSpotifyArtist: c.mN,
-                      onOpenSpotifyAlbum: c.QX,
+                      onOpenSpotifyTrack: u.Mp,
+                      onOpenSpotifyArtist: u.mN,
+                      onOpenSpotifyAlbum: u.QX,
                   });
         },
         M: m,

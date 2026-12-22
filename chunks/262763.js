@@ -6,8 +6,8 @@ var r = n(192308),
     l = n(976860),
     o = n(549022),
     d = n(148354),
-    c = n(152007),
-    u = n(7909),
+    u = n(152007),
+    c = n(7909),
     _ = n(46653),
     E = n(309010),
     f = n(977997),
@@ -33,8 +33,8 @@ n.d(
                     transitionExtras: R,
                 } = e;
                 t.isThread() &&
-                    (await u.A.unarchiveThreadIfNecessary(t.id),
-                    c.A.hasJoined(t.id) || (await u.A.joinThread(t, "Join Voice")));
+                    (await c.A.unarchiveThreadIfNecessary(t.id),
+                    u.A.hasJoined(t.id) || (await c.A.joinThread(t, "Join Voice")));
                 let y = s.default.getRemoteSessionId(),
                     L = f.A.getVoiceStateForSession(_.default.getId(), y),
                     b = L?.channelId === t.id || E.Ay.getChannelId() === f.A.getCurrentClientVoiceChannelId(t.guild_id),

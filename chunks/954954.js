@@ -7,8 +7,8 @@ var i = n(439372),
 var l = n(292572),
     o = n(122906),
     d = n(916988),
-    c = n(128391),
-    u = n(73153),
+    u = n(128391),
+    c = n(73153),
     _ = n(167189),
     E = n(254160),
     f = n(67480),
@@ -74,7 +74,7 @@ function w(e) {
 function G(e, t) {
     return 50 > w(e) && Date.now() >= e.pausedUntil && !(0, b.b)(y.A.getUserProfile(t));
 }
-u.h.subscribe("LOGOUT", () => {
+c.h.subscribe("LOGOUT", () => {
     (U.controller.abort(), (U = M()));
 });
 var x = n(799704),
@@ -199,7 +199,7 @@ function j(e, t) {
                         null != f.A.get(r) ||
                             f.A.isFetching(r) ||
                             f.A.didFetchingSkuFail(r) ||
-                            (u.h.dispatch({
+                            (c.h.dispatch({
                                 type: "STORE_LISTINGS_FETCH_START",
                                 skuId: r,
                                 withGoogleSkuIds: (0, p.A)().withGoogleSkuIds,
@@ -308,7 +308,7 @@ class K extends i.A {
                     : (this.channelInvites.set(e, new Map()), this.rebuildChannelInvites(e)));
     };
     constructor() {
-        (super(), (0, c.A)(this, W));
+        (super(), (0, u.A)(this, W));
     }
     setupInviteSubscriptions() {
         ((this.actions.MESSAGE_CREATE = {

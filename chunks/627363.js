@@ -6,7 +6,7 @@ var i = n(855986),
     l = n(327891),
     o = n(587895),
     d = n(652215);
-async function c(e) {
+async function u(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         n = arguments.length > 2 ? arguments[2] : void 0;
     if ("object" == typeof t)
@@ -45,13 +45,13 @@ async function c(e) {
         throw (a.h.dispatch({ type: "APPLICATION_FETCH_FAIL", applicationId: e }), t);
     }
 }
-let u = (0, i.UT)(o.A, {
+let c = (0, i.UT)(o.A, {
         getQueryId: d.fic.APPLICATIONS,
         get: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
             return null != e && (t || o.A.isHydrated(e)) ? (o.A.getApplication(e) ?? null) : null;
         },
-        load: (e) => (null != e ? c(e, !1).then(d.tEg) : Promise.resolve()),
+        load: (e) => (null != e ? u(e, !1).then(d.tEg) : Promise.resolve()),
         getIsLoading: (e) => null != e && o.A.isFetchingApplication(e),
     }),
     _ = "9223372036854775807",
@@ -218,14 +218,14 @@ let f = (0, i.UT)(o.A, {
     A = new Map();
 function h(e, t) {
     let n = "object" == typeof t;
-    return (n ? f : u)(e, n ? void 0 : t);
+    return (n ? f : c)(e, n ? void 0 : t);
 }
 (a.h.subscribe("LOGOUT", () => {
     (E.reset(), Array.from(A.values()).forEach((e) => e.finish()));
 }),
-    (h.refetch = u.refetch),
-    (h.fetchMany = u.fetchMany),
-    (h.refetchMany = u.refetchMany),
+    (h.refetch = c.refetch),
+    (h.fetchMany = c.fetchMany),
+    (h.refetchMany = c.refetchMany),
     n.d(
         t,
         {},
@@ -325,7 +325,7 @@ function h(e, t) {
                         });
                     }
                 },
-                fetchApplication: c,
+                fetchApplication: u,
             },
             NP: function (e) {
                 let { data: t, isLoading: n, error: r } = h(e);
@@ -345,7 +345,7 @@ function h(e, t) {
                     error: r ?? void 0,
                 };
             },
-            TA: c,
+            TA: u,
             YY: h,
         },
     ));

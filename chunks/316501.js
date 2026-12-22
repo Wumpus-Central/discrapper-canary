@@ -6,8 +6,8 @@ var i = n(695497),
     l = n(111162),
     o = n(723702),
     d = n(650583);
-let c = new s.A("KeyboardLayoutMapUtils"),
-    u = (0, o.j9)() ? d.C8 : (0, o.cX)() ? d.V8 : (0, o.uF)() || __OVERLAY__ ? d.Nu : r().codes,
+let u = new s.A("KeyboardLayoutMapUtils"),
+    c = (0, o.j9)() ? d.C8 : (0, o.cX)() ? d.V8 : (0, o.uF)() || __OVERLAY__ ? d.Nu : r().codes,
     _ = new Set([192, 220, 222, 223, 229]),
     E = Object.freeze({
         KeyA: "a",
@@ -115,7 +115,7 @@ function p(e) {
     for (let [i, r] of Object.entries(e)) {
         let e = f(i);
         if (t.has(e) && null != n[e] && n[e] !== r) {
-            c.error(`Seperate keyCode mappings found for: ${e}`);
+            u.error(`Seperate keyCode mappings found for: ${e}`);
             continue;
         }
         (t.add(e), (n[e] = r));
@@ -206,7 +206,7 @@ class T {
                         ? (this.keyMap[t.key] = t.keyCode)
                         : this.keyMap[t.key] !== t.keyCode &&
                           l.default.logKeyboardMismatches &&
-                          c.error(
+                          u.error(
                               `KeyboardMapper - Key code mismatch for key ${t.key}: ${this.keyMap[t.key]} !== ${t.keyCode}`,
                           ),
                     (this.keyCodeMap[t.keyCode] = this.keyCodeMap[t.keyCode] ?? []),
@@ -354,12 +354,12 @@ function O() {
         ? C
         : (C = (async function () {
               (await I(),
-                  (N = new S(u)),
+                  (N = new S(c)),
                   document.addEventListener("keydown", (e) => {
                       try {
                           N?.addEvent(e);
                       } catch (t) {
-                          c.error("KeyboardMapper - Error adding event", { event: e, error: t });
+                          u.error("KeyboardMapper - Error adding event", { event: e, error: t });
                       }
                   }));
           })());

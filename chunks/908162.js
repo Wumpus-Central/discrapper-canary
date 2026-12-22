@@ -7,8 +7,8 @@ var r = n(192308),
     l = n(793574),
     o = n(778705),
     d = n(404885),
-    c = n(287809),
-    u = n(875112),
+    u = n(287809),
+    c = n(875112),
     _ = n(927578),
     E = n(620632),
     f = n(669815),
@@ -51,20 +51,20 @@ class m extends s.A {
         });
     }
     _maybeFetchPremiumOffer = async () => {
-        let e = c.default.getCurrentUser();
+        let e = u.default.getCurrentUser();
         if (null != e && e.verified) {
-            let t = (u.A.canFractionalPremiumUserUseOffer() || !(0, _.TW)(e)) && !u.A.isFetchingOffer();
+            let t = (c.A.canFractionalPremiumUserUseOffer() || !(0, _.TW)(e)) && !c.A.isFetchingOffer();
             await (0, p._D)("PremiumManager", t);
         }
         a.h.dispatch({ type: "PREMIUM_MARKETING_DATA_READY" });
     };
     _handlePaymentSourceChange = () => {
-        !(0, _.TW)(c.default.getCurrentUser()) &&
-            Object.keys(u.A.getState().userDiscountOffers).length > 0 &&
+        !(0, _.TW)(u.default.getCurrentUser()) &&
+            Object.keys(c.A.getState().userDiscountOffers).length > 0 &&
             (0, p._D)("UserOfferStore", !0);
     };
     _maybeFetchCheckoutRecovery = async () => {
-        let e = c.default.getCurrentUser();
+        let e = u.default.getCurrentUser();
         null != e &&
             e.verified &&
             !(0, _.TW)(e) &&

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n.n(s),
     o = n(284009),
     d = n.n(o),
-    c = n(333007),
-    u = n(621466),
+    u = n(333007),
+    c = n(621466),
     _ = n(559106),
     E = n(38021),
     f = n(821609),
@@ -16,8 +16,8 @@ var i = n(477900),
 let p = new WeakMap(),
     m = new WeakMap();
 function g(e) {
-    let t = (0, u.p3)(e, I.qd);
-    return (null == t && (t = (0, u.wB)(e, A.IP)), t ?? null);
+    let t = (0, c.p3)(e, I.qd);
+    return (null == t && (t = (0, c.wB)(e, A.IP)), t ?? null);
 }
 function T(e) {
     let { positionKey: t, position: n, align: i } = e;
@@ -200,15 +200,15 @@ class O extends r.Component {
             { style: a, nudge: s } = this.calculatePositionStyle(e, i, r),
             l = { position: e, style: a, nudge: s },
             o = S(e, a, i, r, n),
-            c = o,
-            u = null,
+            u = o,
+            c = null,
             _ = 0;
         if (t && o < 0) {
             let t = N(e),
                 a = this.calculatePositionStyle(t, i, r);
-            ((u = a.style), (_ = a.nudge));
-            let s = S(t, u, i, r, n);
-            if ((s > o && ((l = { position: t, style: u, nudge: _ }), (c = s)), o < 0 && s < 0)) {
+            ((c = a.style), (_ = a.nudge));
+            let s = S(t, c, i, r, n);
+            if ((s > o && ((l = { position: t, style: c, nudge: _ }), (u = s)), o < 0 && s < 0)) {
                 let a,
                     s = l.position;
                 if (
@@ -222,11 +222,11 @@ class O extends r.Component {
                 ) {
                     let e = this.calculatePositionStyle(a, i, r, s),
                         t = S(N(s), e.style, i, r, n);
-                    t > c && ((l = { position: s, ...e }), (c = t));
+                    t > u && ((l = { position: s, ...e }), (u = t));
                 }
             }
         }
-        var E = c,
+        var E = u,
             f = l;
         if (
             null != E &&
@@ -300,7 +300,7 @@ class O extends r.Component {
                 t.style.bottom !== e.style.bottom ||
                 t.style.left !== e.style.left ||
                 t.style.right !== e.style.right) &&
-                (0, c.flushSync)(() => this.setState(t)));
+                (0, u.flushSync)(() => this.setState(t)));
     };
     calculateMaxHeight() {
         let e = this.elementRef.current;
@@ -315,8 +315,8 @@ class O extends r.Component {
     }
     render() {
         let { id: e, className: t, children: n, fixed: r, disablePointerEvents: a, clickTrap: s = !1 } = this.props,
-            { position: o, isPositioned: d, nudge: c } = this.state,
-            u = this.calculateMaxHeight();
+            { position: o, isPositioned: d, nudge: u } = this.state,
+            c = this.calculateMaxHeight();
         return (0, i.jsx)("div", {
             ref: this.clickTrapRef,
             className: l()({ [I.ld]: !0, [I.x7]: s }),
@@ -332,12 +332,12 @@ class O extends r.Component {
                                 style: {
                                     position: r ? "fixed" : "absolute",
                                     ...this.state.style,
-                                    "--reference-position-layer-max-height": null != u ? `${u}px` : void 0,
+                                    "--reference-position-layer-max-height": null != c ? `${c}px` : void 0,
                                 },
                                 ref: this.elementRef,
                                 children: (0, i.jsx)(_.xp, {
                                     containerRef: this.elementRef,
-                                    children: n({ position: o, nudge: c, isPositioned: d }, this.updatePosition),
+                                    children: n({ position: o, nudge: u, isPositioned: d }, this.updatePosition),
                                 }),
                             }),
                     });

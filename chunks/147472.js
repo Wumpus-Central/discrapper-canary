@@ -5,12 +5,12 @@ var i = n(91871),
     l = n(121681),
     o = n(7584),
     d = n(607180),
-    c = n(129230),
-    u = n(942875),
+    u = n(129230),
+    c = n(942875),
     _ = n(316747),
     E = n(652215);
 let f = s()(function (e, t) {
-        c.default.track(E.HAw.SEARCH_STARTED, {
+        u.default.track(E.HAw.SEARCH_STARTED, {
             ...(0, d.v9)(),
             channel_id: t,
             search_type: E.I4_.SOUNDBOARD,
@@ -18,7 +18,7 @@ let f = s()(function (e, t) {
         });
     }, 350),
     A = s()(function (e, t, n, i) {
-        c.default.track(E.HAw.SEARCH_RESULT_VIEWED, {
+        u.default.track(E.HAw.SEARCH_RESULT_VIEWED, {
             ...(0, d.v9)(),
             search_type: E.I4_.SOUNDBOARD,
             channel_id: n,
@@ -30,25 +30,25 @@ let f = s()(function (e, t) {
 function h(e, t, n, i) {
     let a = t.reduce((t, a) => {
         var s;
-        let d, c, E, f, A, h;
+        let d, u, E, f, A, h;
         return (
             (t[a.soundId] =
                 ((s = e.toLocaleLowerCase()),
                 (d = 0),
-                (c = (0, u._9)(a).toLocaleLowerCase()),
+                (u = (0, c._9)(a).toLocaleLowerCase()),
                 (E = null != a.emojiId ? l.Ay.getCustomEmojiById(a.emojiId) : null),
                 (A =
                     null != (f = null != a.emojiName ? o.Ay.convertSurrogateToName(a.emojiName, !1) : null)
                         ? o.Ay.getByName(f)
                         : null),
                 (h = null != E ? [E.name] : (A?.names ?? [])),
-                s === c && (d += 8),
+                s === u && (d += 8),
                 h.includes(s) && (d += 7),
-                c.startsWith(s) && (d += 6),
+                u.startsWith(s) && (d += 6),
                 h.some((e) => e.startsWith(s)) && (d += 5),
-                c.endsWith(s) && (d += 4),
+                u.endsWith(s) && (d += 4),
                 h.some((e) => e.endsWith(s)) && (d += 3),
-                r()(s, c) && (d += 2),
+                r()(s, u) && (d += 2),
                 h.some((e) => r()(s, e)) && (d += 1),
                 d > 0 && (0, _.Ir)(n, a, i) && (d += 100),
                 d)),

@@ -5,20 +5,20 @@ var i = n(47671),
     l = n(967535),
     o = n(211824),
     d = n(185928);
-function c() {
+function u() {
     return [d.Fc.LIGHT, d.Fc.DARK].filter((e) => (0, l.oB)(r.A.getSyncedClientTheme(e)?.backgroundGradientPresetId));
 }
 n.d(
     t,
     {},
     {
-        U0: c,
+        U0: u,
         Yx: function () {
             return (0, l.Jy)(s.default.getCurrentUser()?.displayNameStyles);
         },
         qi: function () {
             return (0, a.v)()
-                ? c().length > 0
+                ? u().length > 0
                 : ((0, l.oB)(i.A.gradientPreset?.id) && !i.A.isUpsellGradientPreview) ||
                       i.A.hasHiddenHexagonCampaignPreset;
         },

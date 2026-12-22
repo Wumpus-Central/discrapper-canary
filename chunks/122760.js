@@ -1,4 +1,4 @@
-let i, r, a, s, l, o, d, c, u, _, E, f, A, h, I, p, m, g, T, S, N, C, O, R, y, L;
+let i, r, a, s, l, o, d, u, c, _, E, f, A, h, I, p, m, g, T, S, N, C, O, R, y, L;
 n.d(t, { A: () => el });
 var b = n(435558),
     D = n(412703),
@@ -26,8 +26,8 @@ function $() {
         (l = new Map()),
         (o = new Map()),
         (d = new Map()),
-        (c = 0),
-        (u = !1),
+        (u = 0),
+        (c = !1),
         (_ = new Set()),
         (E = new Set()),
         (f = new Set()),
@@ -138,10 +138,10 @@ class ea extends P.Ay.Store {
         return I.has(e);
     }
     get hasSucceededFetchingCurrentQuests() {
-        return u;
+        return c;
     }
     get lastFetchedCurrentQuests() {
-        return c;
+        return u;
     }
     getQuestPreviewOverride(e) {
         let t = S.get(e);
@@ -267,8 +267,8 @@ let es = new ea(M.h, {
                     message: `handleFetchCurrentQuestsSuccess: ${_.length} quest(s) removed during rebuild`,
                     data: { prevQuestIds: s, nextQuestIds: d, removedIds: _ },
                 }),
-                (c = Date.now()),
-                (u = !0),
+                (u = Date.now()),
+                (c = !0),
                 (i = !1),
                 (l = new Map()));
             let E = new Map();
@@ -298,7 +298,7 @@ let es = new ea(M.h, {
                 })());
         },
         QUESTS_FETCH_CURRENT_QUESTS_FAILURE: function () {
-            ((c = 0), (i = !1));
+            ((u = 0), (i = !1));
         },
         QUESTS_FETCH_CLAIMED_QUESTS_BEGIN: function () {
             r = !0;
@@ -319,14 +319,14 @@ let es = new ea(M.h, {
             ((a = !1), (s = new Map(s)).set(n, !1));
             let o = (0, U.Ce)(r),
                 d = C.get(n),
-                c = new Map(d?.earnedDecisionByQuestId);
+                u = new Map(d?.earnedDecisionByQuestId);
             for (let [e, n] of t)
-                if ((c.set(e, { fetchedAt: i, ttlMillis: o, shouldDeliver: null != n }), null != n)) {
+                if ((u.set(e, { fetchedAt: i, ttlMillis: o, shouldDeliver: null != n }), null != n)) {
                     let t = l.get(e),
                         i = (0, V.rO)(n);
                     null != t ? X(e, i) : ((l = new Map(l)).set(e, i), (O = new Map(O)).set(e, (0, B.Ic)(i)));
                 }
-            C.set(n, { earnedDecisionByQuestId: c });
+            C.set(n, { earnedDecisionByQuestId: u });
         },
         QUESTS_FETCH_EARNED_QUEST_TO_DELIVER_FAILURE: function (e) {
             let { content: t } = e;

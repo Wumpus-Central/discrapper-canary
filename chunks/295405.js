@@ -5,11 +5,11 @@ let s = {},
     l = null,
     o = !1,
     d = !1;
-function c(e) {
+function u(e) {
     let { paymentSource: t } = e;
     ((s = { ...s, [t.id]: t }), (t.isDefault || 1 === Object.keys(s).length) && (l = t.id));
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "PaymentSourceStore";
     get paymentSources() {
         return s;
@@ -37,10 +37,10 @@ class u extends i.Ay.Store {
         return s[e];
     }
 }
-let _ = new u(r.h, {
-    BILLING_PAYMENT_SOURCE_CREATE_SUCCESS: c,
-    BILLING_PAYMENT_SOURCE_UPDATE_SUCCESS: c,
-    BILLING_PAYMENT_SOURCE_FETCH_SUCCESS: c,
+let _ = new c(r.h, {
+    BILLING_PAYMENT_SOURCE_CREATE_SUCCESS: u,
+    BILLING_PAYMENT_SOURCE_UPDATE_SUCCESS: u,
+    BILLING_PAYMENT_SOURCE_FETCH_SUCCESS: u,
     BILLING_PAYMENT_SOURCES_FETCH_SUCCESS: function (e) {
         let { paymentSources: t } = e;
         for (let e of ((s = {}), (l = null), t)) ((s[e.id] = a.Ay.createFromServer(e)), e.default && (l = e.id));

@@ -5,8 +5,8 @@ var i = n(115560),
     l = n(41984),
     o = n(83880),
     d = n(157257),
-    c = n(531685),
-    u = n(5463),
+    u = n(531685),
+    c = n(5463),
     _ = n(9302),
     E = n(391973),
     f = n(652215);
@@ -125,7 +125,7 @@ let A = new a.A("OverlayActionCreators"),
                 0 === n.length || null == r || null == a || null == l || null == d || null == A || null == h)
             )
                 return;
-            let I = c.A.windowSize(),
+            let I = u.A.windowSize(),
                 p = { width: 0, height: 0 },
                 m = { top: 0, left: 0, right: 0, bottom: 0 },
                 g = { width: 312, height: 0 },
@@ -136,31 +136,31 @@ let A = new a.A("OverlayActionCreators"),
                     let { type: t, id: n, anchor: i, size: r } = e;
                     switch (t) {
                         case f.uss.TEXT:
-                            ((p = (0, u.fd)(r, I)), (0, E.uv)(n));
+                            ((p = (0, c.fd)(r, I)), (0, E.uv)(n));
                             break;
                         case f.uss.GUILDS:
-                            ((m = (0, u.NR)(i, r, I)), (g = (0, u.fd)(r, I)), (0, E.uv)(n));
+                            ((m = (0, c.NR)(i, r, I)), (g = (0, c.fd)(r, I)), (0, E.uv)(n));
                             break;
                         case f.uss.GUILDS_TEXT:
-                            ((T = (0, u.NR)(i, r, I)), (S = (0, u.fd)(r, I)), (0, E.uv)(n));
+                            ((T = (0, c.NR)(i, r, I)), (S = (0, c.fd)(r, I)), (0, E.uv)(n));
                     }
                 }),
                 e)
             ) {
                 let e = "auto" === S.width ? d.minSize.width : S.width;
                 e -= A.minSize.width;
-                let [n, r] = (0, u.M4)(T, { ...S, width: A.minSize.width }, I),
-                    [a, s] = (0, u.n7)(T, { ...S, width: e }, I, { x: 10, y: 10 }),
+                let [n, r] = (0, c.M4)(T, { ...S, width: A.minSize.width }, I),
+                    [a, s] = (0, c.n7)(T, { ...S, width: e }, I, { x: 10, y: 10 }),
                     l = o.A.getWidgetDefaultSettings(f.uss.TEXT);
                 if (null == l) throw Error("OverlayActionCreators.setPinChat: No config for TEXT exists");
                 (0, E.jn)({ ...l, type: f.uss.TEXT, id: (0, i.A)(), size: s, anchor: a, layoutId: t });
-                let c = o.A.getWidgetDefaultSettings(f.uss.GUILDS);
-                if (null == c) throw Error("OverlayActionCreators.setPinChat: No config for GUILDS exists");
-                (0, E.jn)({ ...c, type: f.uss.GUILDS, id: (0, i.A)(), size: r, anchor: n, layoutId: t });
+                let u = o.A.getWidgetDefaultSettings(f.uss.GUILDS);
+                if (null == u) throw Error("OverlayActionCreators.setPinChat: No config for GUILDS exists");
+                (0, E.jn)({ ...u, type: f.uss.GUILDS, id: (0, i.A)(), size: r, anchor: n, layoutId: t });
             } else {
                 let e = "auto" === p.width ? h.minSize.width : p.width;
                 e += A.minSize.width;
-                let [n, r] = (0, u.M4)(m, { height: g.height, width: e }, I),
+                let [n, r] = (0, c.M4)(m, { height: g.height, width: e }, I),
                     a = o.A.getWidgetDefaultSettings(f.uss.GUILDS_TEXT);
                 if (null == a) throw Error("OverlayActionCreators.setPinChat: No config for GUILDS_TEXT exists");
                 (0, E.jn)({ ...a, type: f.uss.GUILDS_TEXT, id: (0, i.A)(), layoutId: t, anchor: n, size: r });

@@ -7,8 +7,8 @@ var i = n(435558),
 var l = n(323073),
     o = n(597306),
     d = n(782460),
-    c = n(753727),
-    u = n(807632),
+    u = n(753727),
+    c = n(807632),
     _ = n(143413),
     E = n(95701),
     f = n(46653),
@@ -152,10 +152,10 @@ n.d(
         _M: function (e) {
             let t,
                 n,
-                i = (0, c.A)(),
+                i = (0, u.A)(),
                 r = ((t = (0, s.bG)([h.A], () => h.A.can(m.xBc.CONNECT, e))), (n = b(e)), t && n),
                 a = g.useExperiment({ guildId: e.guild_id, location: "e791ea_1" }, { autoTrackExposure: !1 }).enabled,
-                d = (0, u.YG)(e),
+                d = (0, c.YG)(e),
                 _ = (0, o.a)() && (0, l.UK)(e.id);
             return !i && e.isVocalThread() && (a || d) && r && !_;
         },

@@ -10,7 +10,7 @@ function d(e) {
     let { user: t } = e;
     l = t.id;
 }
-class c extends i.Ay.PersistedStore {
+class u extends i.Ay.PersistedStore {
     static displayName = "LoginRequiredActionStore";
     static persistKey = "LoginRequiredActionStore";
     initialize(e) {
@@ -30,7 +30,7 @@ class c extends i.Ay.PersistedStore {
         return a;
     }
 }
-let u = new c(r.h, {
+let c = new u(r.h, {
     LOGIN_ATTEMPTED: function (e) {
         let { required_actions: t, user_id: n } = e;
         o((s = n), t);
@@ -50,4 +50,4 @@ let u = new c(r.h, {
         o(t, null);
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(566345),
     o = n(649050),
     d = n(978495),
-    c = n(140735),
-    u = n(834730),
+    u = n(140735),
+    c = n(834730),
     _ = n(160733),
     E = n(747556),
     f = n(710778),
@@ -77,8 +77,8 @@ n.d(
                                 (0, i.jsxs)("div", {
                                     className: p.P_,
                                     children: [
-                                        H && (0, i.jsx)(u.E, { variant: "body-sm/medium", lineClamp: a, children: n }),
-                                        (0, i.jsx)(u.E, {
+                                        H && (0, i.jsx)(c.E, { variant: "body-sm/medium", lineClamp: a, children: n }),
+                                        (0, i.jsx)(c.E, {
                                             variant: "body-sm/normal",
                                             color: H ? "text-subtle" : "text-default",
                                             lineClamp: U,
@@ -117,7 +117,7 @@ n.d(
                     : null,
             );
             return (0, i.jsxs)(i.Fragment, {
-                children: [V, M || null == W ? null : (0, i.jsx)(c.A, { id: k, children: W }), $],
+                children: [V, M || null == W ? null : (0, i.jsx)(u.A, { id: k, children: W }), $],
             });
         },
     },

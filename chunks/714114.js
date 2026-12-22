@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(818348);
 let o = { ChannelStore: r.A, PermissionStore: a.A, VoiceStateStore: s.A },
     d = Object.freeze({ voiceState: void 0, voiceChannel: void 0 });
-function c(e) {
+function u(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : o,
         n = (function (e) {
             let { userId: t, guildId: n, includeNonDiscoverable: i = !1 } = e,
@@ -42,13 +42,13 @@ n.d(
             return (0, i.cf)(
                 [r.A, a.A, s.A],
                 () =>
-                    c(
+                    u(
                         { userId: t, guildId: n, includeNonDiscoverable: l },
                         { ChannelStore: r.A, PermissionStore: a.A, VoiceStateStore: s.A },
                     ),
                 [n, t, l],
             );
         },
-        t$: c,
+        t$: u,
     },
 );

@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(577700),
     o = n(264322),
     d = n(210978);
-let c = "no primary app command for application",
-    u = [a.kc.PRIMARY_ENTRY_POINT];
+let u = "no primary app command for application",
+    c = [a.kc.PRIMARY_ENTRY_POINT];
 function _(e, t) {
     return o.Ay.query(
         e,
@@ -27,7 +27,7 @@ function E(e, t) {
             (r = t),
             (0, o.ZA)(
                 n,
-                { commandTypes: u },
+                { commandTypes: c },
                 {
                     placeholderCount: 1,
                     scoreMethod: d.M.COMMAND_ONLY,
@@ -36,13 +36,13 @@ function E(e, t) {
                     allowApplicationState: !0,
                 },
             )),
-        c = a[0],
-        _ = null != c;
+        u = a[0],
+        _ = null != u;
     return (
         i.useEffect(() => {
             _ || s || (0, l.$)({ type: "application", applicationId: t });
         }, [t, _, s]),
-        c
+        u
     );
 }
 n.d(
@@ -60,7 +60,7 @@ n.d(
                 null != n)
             )
                 return n;
-            throw Error(c);
+            throw Error(u);
         },
         E0: E,
         Vr: function (e) {
@@ -77,7 +77,7 @@ n.d(
                 })(s)
             );
         },
-        c5: c,
+        c5: u,
         eI: _,
     },
 );

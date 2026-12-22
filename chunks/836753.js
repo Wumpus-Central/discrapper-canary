@@ -6,8 +6,8 @@ var r = n(192308),
     l = n(960736),
     o = n(129230),
     d = n(972387),
-    c = n(539895),
-    u = n(652215);
+    u = n(539895),
+    c = n(652215);
 let _ = "INVITE_MODAL_KEY";
 class E extends s.A {
     _initialize() {
@@ -21,7 +21,7 @@ class E extends s.A {
     }
     handleOpenModal(e) {
         let { context: t } = e;
-        c.A.isOpen() &&
+        u.A.isOpen() &&
             !(0, r.kB)(_) &&
             (0, r.mM)(
                 async () => {
@@ -52,8 +52,8 @@ class E extends s.A {
                     onCloseRequest: () => {
                         let e = (0, l.p9)(),
                             t = (0, l.xD)();
-                        (o.default.track(u.HAw.INVITE_ACCEPT_DISMISSED, { invite_code: e, guild_id: t }),
-                            d.A.close(c.A.getProps().invite?.code ?? e));
+                        (o.default.track(c.HAw.INVITE_ACCEPT_DISMISSED, { invite_code: e, guild_id: t }),
+                            d.A.close(u.A.getProps().invite?.code ?? e));
                     },
                 },
             );

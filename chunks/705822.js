@@ -51,11 +51,11 @@ n.d(
                         l = e.startingIsInPastDueCheckout && !e.hasAddedPaymentSourceThisSession,
                         o = i || e.getIsInvoiceTotalPaidByWallet(),
                         d = !o || l || r,
-                        c = d && !s && "unavailable" !== e.expressCheckoutStatus,
-                        u = "review_footer" === n.configurationType;
+                        u = d && !s && "unavailable" !== e.expressCheckoutStatus,
+                        c = "review_footer" === n.configurationType;
                     return {
                         shouldMountExpressCheckoutElement: d,
-                        shouldExpressCheckoutBeVisible: c,
+                        shouldExpressCheckoutBeVisible: u,
                         shouldDisablePaymentSelect: (
                             e.startingIsInPastDueCheckout ? e.hasAddedPaymentSourceThisSession : o
                         )
@@ -63,9 +63,9 @@ n.d(
                             : a,
                         isLoading: a,
                         isSubmitting: r,
-                        isExpressCheckoutEnabledForFooter: u,
+                        isExpressCheckoutEnabledForFooter: c,
                         isExpressCheckoutEnabledForPaymentSelect: "payment_selector" === n.configurationType,
-                        isExpressCheckoutVisibleInFooter: u && c,
+                        isExpressCheckoutVisibleInFooter: c && u,
                     };
                 },
                 getExpressCheckoutConfig: (e) => {
@@ -73,9 +73,9 @@ n.d(
                         o = (n === a.C.PREMIUM_CHECKOUT || n === a.C.INBOUND_PREMIUM_PROMOTION_CHECKOUT) && i;
                     if (null == n || !s.has(n) || o) return null;
                     let d = r.I.getConfig({ location: e ?? "CheckoutStore" }, { autoTrackExposure: null != e }),
-                        c = n === a.C.INBOUND_PREMIUM_PROMOTION_CHECKOUT || l;
+                        u = n === a.C.INBOUND_PREMIUM_PROMOTION_CHECKOUT || l;
                     return d.enabled
-                        ? { ...d, configurationType: c ? "payment_selector" : "review_footer" }
+                        ? { ...d, configurationType: u ? "payment_selector" : "review_footer" }
                         : { ...d, configurationType: null };
                 },
                 getIsExpressCheckoutEnabled: (e) => {

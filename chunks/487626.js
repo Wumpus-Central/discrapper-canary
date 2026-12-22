@@ -16,13 +16,13 @@ function o(e, t, n) {
             .sortBy("position")
             .value(),
         d = new Set(o.map((e) => e.id)),
-        c = n.filter((e) => !e.isCategory() && (null == e.parent_id || !d.has(e.parent_id)));
-    for (let e of ((c = r().sortBy(c, (e) => (e.isGuildVocal() ? e.position + 1e4 : e.position))), o)) {
-        i || c.push(e);
+        u = n.filter((e) => !e.isCategory() && (null == e.parent_id || !d.has(e.parent_id)));
+    for (let e of ((u = r().sortBy(u, (e) => (e.isGuildVocal() ? e.position + 1e4 : e.position))), o)) {
+        i || u.push(e);
         let s = t.has(e.id) ? a[e.id] : n.filter((t) => t.parent_id === e.id);
-        ((s = r().sortBy(s ?? [], (e) => (e.isGuildVocal() ? e.position + 1e4 : e.position))), c.push(...s));
+        ((s = r().sortBy(s ?? [], (e) => (e.isGuildVocal() ? e.position + 1e4 : e.position))), u.push(...s));
     }
-    return c;
+    return u;
 }
 n.d(
     t,

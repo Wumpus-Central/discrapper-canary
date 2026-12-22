@@ -6,8 +6,8 @@ var i,
     l = n(435558),
     o = n.n(l),
     d = n(536637),
-    c = n.n(d),
-    u = n(61090),
+    u = n.n(d),
+    c = n(61090),
     _ = n(855986),
     E = n(73153),
     f = n(283047),
@@ -227,20 +227,20 @@ function eo(e) {
     return null != t ? (ea[t]?.getUsableEmoji(e) ?? void 0) : void 0;
 }
 function ed() {
-    if ((ec(), null == es)) for (let e in ((es = {}), ea)) for (let t of ea[e].emojiIds()) es[t] = e;
+    if ((eu(), null == es)) for (let e in ((es = {}), ea)) for (let t of ea[e].emojiIds()) es[t] = e;
     return es;
 }
-async function ec() {
+async function eu() {
     if (0 !== ei) return;
     let e = A.A.database();
     if (null == e) return;
     ei = 1;
     let t = await (0, h.ES)("EmojiStore.loadSavedEmojis", () =>
-        u.A.timeAsync("\uD83D\uDCBE", "loadSavedEmojis", () => p.getAsync(e)),
+        c.A.timeAsync("\uD83D\uDCBE", "loadSavedEmojis", () => p.getAsync(e)),
     );
     ((ei = 2), null != t && E.h.dispatch({ type: "CACHED_EMOJIS_LOADED", emojis: t }));
 }
-function eu(e) {
+function ec(e) {
     return {
         computeBonus: () => 100,
         lookupKey: (e) => {
@@ -482,11 +482,11 @@ function eE() {
     let e = j.A.getIndexablePackEmojis();
     return e !== Q && ((Q = e), e_.reset(), ef.markDirty(), eA.markDirty(), !0);
 }
-let ef = ((i = e_.resetFrequentlyUsed), new f.A({ ...eu(i) })),
+let ef = ((i = e_.resetFrequentlyUsed), new f.A({ ...ec(i) })),
     eA =
         ((r = e_.resetFrequentlyUsedReactionEmojis),
         new f.A({
-            ...eu(r),
+            ...ec(r),
             computeFrecency: (e, t, n) =>
                 null == n.maxTotalUse ? 0 : Math.trunc(1e3 * ((e / n.maxTotalUse) * 0.2 + (t / 1e3) * 0.8)),
             calculateMaxTotalUse: !0,
@@ -618,17 +618,17 @@ class eN extends _.Ay.PersistedStore {
         return eA;
     }
     getGuildEmoji(e) {
-        ec();
+        eu();
         let t = null == e ? void 0 : ea[e];
         return t?.emojis ?? et;
     }
     getHiddenEmojiIds(e) {
-        ec();
+        eu();
         let t = null == e ? void 0 : ea[e];
         return t?.hiddenEmojiIds ?? en;
     }
     getUsableGuildEmoji(e) {
-        ec();
+        eu();
         let t = ea[e];
         return t?.usableEmojis ?? et;
     }
@@ -636,7 +636,7 @@ class eN extends _.Ay.PersistedStore {
         return ea;
     }
     getDisambiguatedEmojiContext(e) {
-        return (ec(), e_.get(e));
+        return (eu(), e_.get(e));
     }
     getSearchResultsOrder(e, t, n, i) {
         let r = t.toLowerCase(),
@@ -657,8 +657,8 @@ class eN extends _.Ay.PersistedStore {
                             if (null == n || null == a) return 0;
                             let o = n.toLowerCase(),
                                 d = 1 + 4 * (o === r) + (s(o) || s(n) ? 2 : 0) + +!!l(n),
-                                c = i === K.EmojiIntention.REACTION ? eA.getScore(a) : ef.getScore(a);
-                            return (null != c && (d *= Math.max(1, c / 100)), d);
+                                u = i === K.EmojiIntention.REACTION ? eA.getScore(a) : ef.getScore(a);
+                            return (null != u && (d *= Math.max(1, u / 100)), d);
                         })(e),
                     (e) => (null != e.names ? e.names[0] : e.name),
                 ],
@@ -679,11 +679,11 @@ class eN extends _.Ay.PersistedStore {
                 showOnlyUnicode: o,
                 bypassPremiumEmojiEntitlement: d,
             } = e;
-        ec();
-        let c = i.toLowerCase().replaceAll(/[ _]/g, ""),
-            u = k.A.escape(c);
+        eu();
+        let u = i.toLowerCase().replaceAll(/[ _]/g, ""),
+            c = k.A.escape(u);
         if (null == l) {
-            let e = RegExp(`${u}`, "i");
+            let e = RegExp(`${c}`, "i");
             t = (t) => e.test(t.replaceAll("_", ""));
         } else t = l;
         let _ = null != n ? n.getGuildId() : null,
@@ -714,23 +714,23 @@ class eN extends _.Ay.PersistedStore {
         };
     }
     getUsableCustomEmojiById(e) {
-        return (ec(), eo(e));
+        return (eu(), eo(e));
     }
     getCustomEmojiById(e) {
         let t;
-        return (ec(), null != (t = ed()[e]) ? (ea[t]?.getEmoji(e) ?? void 0) : void 0);
+        return (eu(), null != (t = ed()[e]) ? (ea[t]?.getEmoji(e) ?? void 0) : void 0);
     }
     getTopEmoji(e) {
-        return null == e ? ee : (ec(), e_.get(e).getTopEmojiWithoutFetchingLatest(e));
+        return null == e ? ee : (eu(), e_.get(e).getTopEmojiWithoutFetchingLatest(e));
     }
     getNewlyAddedEmoji(e) {
-        return null == e ? ee : (ec(), e_.get(e).getNewlyAddedEmojiForGuild(e));
+        return null == e ? ee : (eu(), e_.get(e).getNewlyAddedEmojiForGuild(e));
     }
     getTopEmojisMetadata(e) {
         return el.get(e);
     }
     hasUsableEmojiInAnyGuild() {
-        return (ec(), F.default.keys(ea).some((e) => ea[e].hasUsableEmoji()));
+        return (eu(), F.default.keys(ea).some((e) => ea[e].hasUsableEmoji()));
     }
     hasFavoriteEmojis(e) {
         let t = e_.get(e);
@@ -809,7 +809,7 @@ let eC = new eN(E.h, {
     GUILD_ROLE_UPDATE: eS,
     TOP_EMOJIS_FETCH_SUCCESS: function (e) {
         let { guildId: t, topEmojisMetadata: n } = e;
-        el.set(t, { emojiIds: n.map((e) => e.emojiId), topEmojisTTL: c()(c()()).add(1, "days").valueOf() });
+        el.set(t, { emojiIds: n.map((e) => e.emojiId), topEmojisTTL: u()(u()()).add(1, "days").valueOf() });
     },
     TOGGLE_GUILD_EXPANDED_STATE: function (e) {
         let { guildId: t } = e,

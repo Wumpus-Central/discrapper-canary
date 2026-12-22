@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(896170),
     o = n(612324),
     d = n(646514),
-    c = n(603392),
-    u = n(559106),
+    u = n(603392),
+    c = n(559106),
     _ = n(452027),
     E = n(15626),
     f = n(941030),
@@ -55,10 +55,10 @@ function D(e) {
             isOpen: s = !0,
             setIsOpen: o,
             options: d,
-            ...c
+            ...u
         } = e,
         {
-            selectionMode: u,
+            selectionMode: c,
             disabled: _,
             readOnly: E,
             closeOnSelect: f,
@@ -68,7 +68,7 @@ function D(e) {
             customMatchSorter: p,
             matchSorterOptions: m,
             required: g,
-        } = c,
+        } = u,
         T = r.useId(),
         S = r.useRef(null),
         [C, R] = r.useState(null),
@@ -103,18 +103,18 @@ function D(e) {
         H = r.useRef(void 0),
         j = r.useMemo(
             () =>
-                ("single" === u ? (H.current = U.find((e) => e.value === I)) : (H.current = void 0),
+                ("single" === c ? (H.current = U.find((e) => e.value === I)) : (H.current = void 0),
                 null == I || (Array.isArray(I) && 0 === I.length))
                     ? []
                     : (Array.isArray(I) ? I : [I]).map((e) => U.find((t) => t.value === e)).filter((e) => null != e),
-            [I, U, u],
+            [I, U, c],
         );
     (r.useEffect(() => {
-        y || ("single" === u && k(H.current?.label ?? "", ""));
-    }, [k, j, u, y]),
+        y || ("single" === c && k(H.current?.label ?? "", ""));
+    }, [k, j, c, y]),
         r.useEffect(() => {
-            n && !s && "multiple" === u && k("", "");
-        }, [n, s, u, k]),
+            n && !s && "multiple" === c && k("", "");
+        }, [n, s, c, k]),
         r.useEffect(() => {
             if (s) {
                 if (null != H.current) {
@@ -128,23 +128,23 @@ function D(e) {
             (e) => {
                 if (W || (g && 0 === e.length)) return;
                 let t = Array.from(e);
-                ("multiple" === u && t.length < 1
+                ("multiple" === c && t.length < 1
                     ? h([])
-                    : "multiple" === u
+                    : "multiple" === c
                       ? h(t.map((e) => e.value))
                       : h(t[0]?.value),
                     "" === D ||
-                        ("single" !== u && n) ||
+                        ("single" !== c && n) ||
                         R((e) => {
                             let t = null != e ? B[e] : void 0,
                                 n = null != t ? U.indexOf(t) : -1;
                             return -1 !== n ? n : null;
                         }),
-                    "multiple" !== u || n || k("", ""),
+                    "multiple" !== c || n || k("", ""),
                     f && s && o?.(!1),
                     L(!1));
             },
-            [W, u, n, h, f, s, o, g, k, D, B, U],
+            [W, c, n, h, f, s, o, g, k, D, B, U],
         ),
         K = j.length > 0;
     return (0, i.jsx)(N.Provider, {
@@ -170,7 +170,7 @@ function D(e) {
             setIsOpen: o,
             isEditing: y,
             setIsEditing: L,
-            ...c,
+            ...u,
         },
         children: t,
     });
@@ -178,7 +178,7 @@ function D(e) {
 function v(e) {
     let { ref: t, ...n } = e,
         { fieldProps: a, props: s } = (0, _.n)(n),
-        l = (0, c.r)(d.A.modules.select.MAX_WIDTH),
+        l = (0, u.r)(d.A.modules.select.MAX_WIDTH),
         o = r.useMemo(() => ({ horizontalControlColumnWidth: `minmax(${l}px, auto)` }), [l]);
     return (0, i.jsx)(_.D, {
         ...a,
@@ -194,7 +194,7 @@ function P(e) {
             placeholder: a,
             hideTags: l,
             name: d,
-            form: c,
+            form: u,
             showChevronButton: _ = !1,
             selectOnBlur: f = !1,
             onQueryChange: A,
@@ -239,8 +239,8 @@ function P(e) {
         } = S(),
         eo = "multiple" === F && q,
         ed = eo && !0 !== l,
-        ec = null != x && (Z || !X) ? (0, R.ZN)(Y, x) : void 0,
-        eu = r.useCallback(() => {
+        eu = null != x && (Z || !X) ? (0, R.ZN)(Y, x) : void 0,
+        ec = r.useCallback(() => {
             z || ee?.((e) => (e || M.current?.focus(), !e));
         }, [z, ee]),
         e_ = r.useCallback(() => {
@@ -407,7 +407,7 @@ function P(e) {
                 isInert: z,
                 hasValue: q,
                 hasError: w?.errorMessageId != null,
-                handleToggle: eu,
+                handleToggle: ec,
                 handleClear: e_,
                 children: (0, i.jsx)("div", {
                     className: s()(L._U, { [L.kS]: eo, [L.kj]: eo && b }),
@@ -416,7 +416,7 @@ function P(e) {
                         className: L.P$,
                         children: [
                             eT,
-                            (0, i.jsx)(u.vN, {
+                            (0, i.jsx)(c.vN, {
                                 ringTarget: K,
                                 children: (0, i.jsx)(p.p, {
                                     ref: M,
@@ -432,7 +432,7 @@ function P(e) {
                                     "aria-busy": H,
                                     "aria-controls": Y,
                                     "aria-expanded": !X || Z,
-                                    "aria-activedescendant": ec,
+                                    "aria-activedescendant": eu,
                                     "aria-labelledby": w?.labelId,
                                     "aria-describedby": w?.describedById,
                                     "aria-errormessage": w?.errorMessageId,
@@ -452,7 +452,7 @@ function P(e) {
             }),
             (0, i.jsx)(m.H, {
                 name: d,
-                form: c,
+                form: u,
                 disabled: z,
                 selectionMode: F,
                 selectedItems: en,
@@ -469,8 +469,8 @@ function M(e) {
             selectedOptions: l,
             options: o,
             groups: d,
-            activeDescendantIndex: c,
-            selectionMode: u,
+            activeDescendantIndex: u,
+            selectionMode: c,
             listBoxId: _,
             required: E,
             disabled: I,
@@ -496,10 +496,10 @@ function M(e) {
         items: s ?? o,
         groups: d,
         tabIndex: -1,
-        selectionMode: u,
+        selectionMode: c,
         selectedItems: l,
         onSelectionChange: p,
-        activeDescendantIndex: c,
+        activeDescendantIndex: u,
         renderListItem: t,
         renderEmptyState:
             n ??

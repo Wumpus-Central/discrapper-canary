@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(834730),
     h = n(64585),
     C = n(906688),
-    A = n(857015);
-function _(e) {
+    _ = n(857015);
+function A(e) {
     let { color: t } = e;
     return (0, i.jsxs)("svg", {
         width: "48",
@@ -26,7 +26,7 @@ function _(e) {
                 width: "14.4203",
                 height: "14.4203",
                 transform: "rotate(45 10.1968 7)",
-                className: A.__invalid_toastBG,
+                className: _.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "27.3936",
@@ -34,7 +34,7 @@ function _(e) {
                 width: "23.4851",
                 height: "23.4851",
                 transform: "rotate(45 27.3936 0.59021)",
-                className: A.__invalid_toastBG,
+                className: _.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "44.5903",
@@ -42,7 +42,7 @@ function _(e) {
                 width: "14.4203",
                 height: "14.4203",
                 transform: "rotate(45 44.5903 7)",
-                className: A.__invalid_toastBG,
+                className: _.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "10.1968",
@@ -82,17 +82,17 @@ function E(e) {
     let p = null != f && n,
         T = p ? u.D : "div";
     return (0, i.jsxs)(T, {
-        className: c()(A.kL, p && A.b),
+        className: c()(_.kL, p && _.b),
         onClick: function () {
             p && f();
         },
         children: [
             (0, i.jsx)("div", {
-                className: A.zc,
+                className: _.zc,
                 children: (0, i.jsx)(C.A, { achievementId: t.id, size: C.A.Sizes.SIZE_40, unlocked: n }),
             }),
             (0, i.jsxs)("div", {
-                className: A.__invalid_nameContainer,
+                className: _.__invalid_nameContainer,
                 children: [
                     (0, i.jsx)(d.E, { variant: "body-md/semibold", color: "text-strong", children: l() }),
                     (0, i.jsx)(d.E, {
@@ -102,7 +102,7 @@ function E(e) {
                     }),
                 ],
             }),
-            (0, i.jsx)("div", { className: A.Db, children: (0, i.jsx)(_, { color: g }) }),
+            (0, i.jsx)("div", { className: _.Db, children: (0, i.jsx)(A, { color: g }) }),
         ],
     });
 }

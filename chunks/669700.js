@@ -47,11 +47,11 @@ var r = n(620632),
     l = n(856383),
     o = n(668131),
     d = n(797632),
-    c = n(880652),
-    u = n(652215);
+    u = n(880652),
+    c = n(652215);
 async function _(e) {
     try {
-        let t = (await r.Bo.get({ url: u.Rsh.EMBEDDED_SURVEY(e), rejectWithError: !0 })).body;
+        let t = (await r.Bo.get({ url: c.Rsh.EMBEDDED_SURVEY(e), rejectWithError: !0 })).body;
         return (a.h.dispatch({ type: "QUALTRICS_SURVEY_FETCH_SUCCESS", surveyId: e, surveyDetails: t }), t);
     } catch (e) {
         return (l.A.captureException(e), null);
@@ -66,16 +66,16 @@ async function E(e, t) {
             for (let [e, n] of Object.entries(t)) {
                 let t = i.Questions[e];
                 if (null != t)
-                    if (t.QuestionType === c.SQ.MULTIPLE_CHOICE && t.Selector === c.BO.MULTIPLE_ANSWER)
+                    if (t.QuestionType === u.SQ.MULTIPLE_CHOICE && t.Selector === u.BO.MULTIPLE_ANSWER)
                         ((r[e] = n.split(",")), null != t.ChoiceOrder && (r[`${e}_DO`] = t.ChoiceOrder));
-                    else if (t.QuestionType === c.SQ.MULTIPLE_CHOICE && t.Selector === c.BO.SINGLE_ANSWER) {
+                    else if (t.QuestionType === u.SQ.MULTIPLE_CHOICE && t.Selector === u.BO.SINGLE_ANSWER) {
                         if (n.includes(":TEXT:")) {
                             let t = n.split(":TEXT:", 2)[0],
                                 i = n.split(":TEXT:", 2)[1];
                             ((r[e] = parseInt(t)), (r[`${e}_${t}_TEXT`] = i));
                         } else r[e] = parseInt(n);
                         null != t.ChoiceOrder && (r[`${e}_DO`] = t.ChoiceOrder);
-                    } else t.QuestionType === c.SQ.TEXT_ENTRY ? (r[`${e}_TEXT`] = n) : (r[e] = n);
+                    } else t.QuestionType === u.SQ.TEXT_ENTRY ? (r[`${e}_TEXT`] = n) : (r[e] = n);
             }
             let a = Object.keys(t);
             return (
@@ -84,8 +84,8 @@ async function E(e, t) {
                         let t = i.Questions[e];
                         null != t &&
                             null != t.ChoiceOrder &&
-                            t.QuestionType === c.SQ.MULTIPLE_CHOICE &&
-                            (t.Selector === c.BO.MULTIPLE_ANSWER && (r[e] = []), (r[`${e}_DO`] = t.ChoiceOrder));
+                            t.QuestionType === u.SQ.MULTIPLE_CHOICE &&
+                            (t.Selector === u.BO.MULTIPLE_ANSWER && (r[e] = []), (r[`${e}_DO`] = t.ChoiceOrder));
                     }
                 }),
                 r
@@ -96,7 +96,7 @@ async function E(e, t) {
         return {
             responseId: (
                 await r.Bo.post({
-                    url: u.Rsh.EMBEDDED_SURVEY_RESPONSE(e),
+                    url: c.Rsh.EMBEDDED_SURVEY_RESPONSE(e),
                     body: { values_json: JSON.stringify(i) },
                     rejectWithError: !0,
                 })
@@ -115,7 +115,7 @@ async function f(e, t) {
     null != t && (l.metadata = t);
     try {
         let e = await r.Bo.post({
-            url: u.Rsh.EMBEDDED_SURVEY_ACTION,
+            url: c.Rsh.EMBEDDED_SURVEY_ACTION,
             query: { force_survey_id: n, supports_native: !0, supports_nps: !0 },
             body: l,
             rejectWithError: !0,

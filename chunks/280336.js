@@ -10,15 +10,15 @@ n.d(
             let { shouldShow: t, onExitComplete: n, onAnimationRest: l } = e,
                 { reducedMotion: o } = i.useContext(a.C),
                 d = { scale: 0.95, opacity: 0 },
-                c = { scale: 1, opacity: 0 };
+                u = { scale: 1, opacity: 0 };
             return (0, r.p)(
                 t,
                 {
                     keys: (e) => (e ? "tooltip" : "empty"),
                     config: s,
-                    from: o.enabled ? c : d,
+                    from: o.enabled ? u : d,
                     enter: { scale: 1, opacity: 1 },
-                    leave: o.enabled ? c : d,
+                    leave: o.enabled ? u : d,
                     onRest: (e, i) => {
                         (t || n?.(), l?.(e, i));
                     },

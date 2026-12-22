@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(31728),
     d = n(933958),
-    c = n(216418),
-    u = n(969151),
+    u = n(216418),
+    c = n(969151),
     _ = n(108959),
     E = n(449571),
     f = n(628983),
@@ -65,8 +65,8 @@ class B extends r.PureComponent {
                 appContext: l,
                 roundCorners: o,
                 getDockedRectPositionY: d,
-                windowSize: c,
-                inPopoutWindow: u,
+                windowSize: u,
+                inPopoutWindow: c,
                 activityPIPWindow: _,
                 chatOpen: E,
                 callChatSidebarWidth: f,
@@ -75,7 +75,7 @@ class B extends r.PureComponent {
             { selectedPIPWindowHeight: h } = this.state,
             I = document.body.style.getPropertyValue("--custom-guild-sidebar-width"),
             p = "" !== I ? parseInt(I, 10) : 240,
-            S = c.width - p - (E ? f : 0);
+            S = u.width - p - (E ? f : 0);
         return (0, i.jsxs)(T.ic, {
             children: [
                 (0, i.jsx)(g.Ay, {
@@ -103,8 +103,8 @@ class B extends r.PureComponent {
                               null != e && !0 !== e.hidden && null == s ? { position: e.position, height: h } : null,
                       })
                     : null,
-                u ? null : (0, i.jsx)(m.A, {}),
-                (0, i.jsx)(T.Md, { className: !u && null != _ && E && S < 550 ? w.ah : void 0 }),
+                c ? null : (0, i.jsx)(m.A, {}),
+                (0, i.jsx)(T.Md, { className: !c && null != _ && E && S < 550 ? w.ah : void 0 }),
             ],
         });
     }
@@ -124,7 +124,7 @@ let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, f.A, C.Ay, h.A], (e)
         a = N.A.getWindowOpen(v.MLl.CHANNEL_CALL_POPOUT),
         l = N.A.getWindowOpen(v.MLl.ACTIVITY_POPOUT),
         o = d.Ay.getCurrentEmbeddedActivity(),
-        E = (0, u.H)(o?.location),
+        E = (0, c.H)(o?.location),
         p = null != o && !(0, _.A)(E, R.A, L.Ay),
         m = d.Ay.getActivityPanelMode(),
         g = p && m === P.Gd.PANEL,
@@ -157,7 +157,7 @@ let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, f.A, C.Ay, h.A], (e)
         X = L.Ay.getChannelId() === z,
         q = null != z && f.A.getChatOpen(z),
         Q = g || T,
-        J = Q && null != o && (0, c.q)(o.applicationId),
+        J = Q && null != o && (0, u.q)(o.applicationId),
         Z = !Q && null != t && X;
     return {
         selectedPIPWindow: t,

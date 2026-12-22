@@ -8,19 +8,19 @@ function d(e) {
     let t = s.A.getGuild(e);
     return null != t && !!t.features.has(l.GuildFeatures.HUB) && ((o = !0), !0);
 }
-function c() {
+function u() {
     return !0;
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "HubLinkNoticeStore";
     initialize() {
-        (this.waitFor(s.A, a.A), this.syncWith([a.A], c));
+        (this.waitFor(s.A, a.A), this.syncWith([a.A], u));
     }
     channelNoticePredicate(e) {
         return !!e.features.has(l.GuildFeatures.LINKED_TO_HUB) && !o;
     }
 }
-let _ = new u(r.h, {
+let _ = new c(r.h, {
     CONNECTION_OPEN: function (e) {
         for (let t of e.guilds) if (d(t.id)) return !0;
         return !1;

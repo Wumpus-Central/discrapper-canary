@@ -14,8 +14,8 @@ n.d(
                 d = null != u && !u.isPurchasedExternally,
                 h = null != u && u.hasPremiumNitroMonthly,
                 C = !0 === a && o === l.xb.ORBS,
-                A = !0 === a && o === l.xb.DISCOUNT && d && h;
-            return { isEligibleForIncentive: C || A, referralRewardType: o, useAltReferralCardArt: c };
+                _ = !0 === a && o === l.xb.DISCOUNT && d && h;
+            return { isEligibleForIncentive: C || _, referralRewardType: o, useAltReferralCardArt: c };
         },
     },
 );

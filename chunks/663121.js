@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(435558),
     o = n(621466),
     d = n(821609),
-    c = n(972213),
-    u = n(456501),
+    u = n(972213),
+    c = n(456501),
     _ = n(707597),
     E = n(20619),
     f = n(693755),
@@ -96,12 +96,12 @@ n.d(
                                             (0, i.jsx)(_.A, { channelId: n, messageId: a }),
                                             (0, i.jsx)(I.A, {
                                                 label: m.intl.string(m.t.cpT0Cq),
-                                                icon: c.XLargeIcon,
+                                                icon: u.XLargeIcon,
                                                 onClick: () => (0, E.ci)(t),
                                             }),
                                         ],
                                     }),
-                                    children: (0, i.jsx)(u.A, {
+                                    children: (0, i.jsx)(c.A, {
                                         onPointerDown: (e) => {
                                             (D.handlePress(t, e.currentTarget, e.nativeEvent, !0),
                                                 w.current?.startHandleDrag(e.nativeEvent));

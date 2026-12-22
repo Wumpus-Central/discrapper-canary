@@ -24,8 +24,8 @@ var i = n(115560),
     l = n(975807),
     o = n(438457),
     d = n(144779),
-    c = n(7588),
-    u = n(249612),
+    u = n(7588),
+    c = n(249612),
     _ = n(522978),
     E = n(780964),
     f = n(203982),
@@ -164,7 +164,7 @@ function w(e, t) {
                 }
             })(l, (s = (0, i.A)()))));
     let { impressionId: E } = t,
-        A = null != E ? (0, c.vV)(e.config.ctaConfig?.ios?.iosAppId != null, t.sourceQuestContent, e.id) : null;
+        A = null != E ? (0, u.vV)(e.config.ctaConfig?.ios?.iosAppId != null, t.sourceQuestContent, e.id) : null;
     (f._.dispatch(C.jej.QUEST_GAME_LINK_OPENED),
         U({
             link: l,
@@ -198,7 +198,7 @@ function w(e, t) {
                     );
                 })({ questId: e.id, trackingCtx: t, overlaySurface: n }),
             appStoreOverlayCarouselScrollContext: { questId: e.id },
-            getIosAttribution: null != A && null != E ? () => (0, u.FW)({ impressionId: E }) : void 0,
+            getIosAttribution: null != A && null != E ? () => (0, c.FW)({ impressionId: E }) : void 0,
         }).then((n) => {
             "custom" === n
                 ? (0, o.r)({
@@ -232,9 +232,9 @@ function G(e, t) {
             E = P(a);
         (null != E && (_ = E), f._.dispatch(C.jej.QUEST_GAME_LINK_OPENED));
         let { impressionId: A } = t,
-            h = null != A ? (0, c.vV)(a.ios?.iosAppId != null, t.sourceQuestContent, i) : null,
+            h = null != A ? (0, u.vV)(a.ios?.iosAppId != null, t.sourceQuestContent, i) : null,
             T = M(a),
-            S = null != h && null != A ? () => (0, u.FW)({ impressionId: A }) : void 0;
+            S = null != h && null != A ? () => (0, c.FW)({ impressionId: A }) : void 0;
         function N(e) {
             "custom" === e
                 ? (0, o.r)({

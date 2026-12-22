@@ -6,8 +6,8 @@ var i = n(115560),
     l = n(587895),
     o = n(20015),
     d = n(628983),
-    c = n(655087),
-    u = n(913379),
+    u = n(655087),
+    c = n(913379),
     _ = n(122760),
     E = n(639214),
     f = n(734057),
@@ -46,7 +46,7 @@ function D(e, t) {
     if (i.length > 0) {
         let n = [`application_id:${e}`],
             r = i.find((e) => e.userStatus?.enrolledAt != null)?.id;
-        (null != r && n.push(`quest_id:${r}`), u.A.increment({ name: t, tags: n }));
+        (null != r && n.push(`quest_id:${r}`), c.A.increment({ name: t, tags: n }));
     }
 }
 n.d(
@@ -63,7 +63,7 @@ n.d(
             let {
                     isStart: l,
                     inviterUserId: o,
-                    channelId: u,
+                    channelId: c,
                     launchId: _,
                     compositeInstanceId: E,
                     activitiesInfraVersion: p,
@@ -73,7 +73,7 @@ n.d(
                 } = n,
                 y = h.default.getCurrentUser();
             if (null == y) return;
-            let v = null != u ? f.A.getChannel(u) : null,
+            let v = null != c ? f.A.getChannel(c) : null,
                 P = n.guildId ?? v?.getGuildId() ?? null,
                 M = n.locationKind ?? (null == v ? void 0 : null != P ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL),
                 U = A.A.getMediaSessionId(),
@@ -86,7 +86,7 @@ n.d(
                 mediaSessionIds: w,
                 activitiesInfraVersion: p,
                 connectedSince: Date.now(),
-                frameChannelId: u,
+                frameChannelId: c,
                 frameGuildId: P,
                 frameLocationKind: M,
             };
@@ -95,9 +95,9 @@ n.d(
                 F = (0, T.A)({ applicationId: e, activityConfigs: x }),
                 B = 1 + k.findIndex((t) => t === e),
                 { releasePhase: V } = L(F),
-                H = c.A.getRawThermalState();
+                H = u.A.getRawThermalState();
             (I.default.track(O.HAw.ACTIVITY_SESSION_JOINED, {
-                channel_id: u,
+                channel_id: c,
                 guild_id: P,
                 media_session_id: w[0],
                 activity_session_id: E,
@@ -121,7 +121,7 @@ n.d(
                 D(e, a.K.FRAME_SESSION_JOIN),
                 I.default.track(O.HAw.ACTIVITY_IFRAME_MOUNT, {
                     location_stack: S,
-                    channel_id: u,
+                    channel_id: c,
                     channel_type: v?.type,
                     guild_id: P,
                     application_id: e,
@@ -147,15 +147,15 @@ n.d(
                 s = g.Ay.getShelfActivities(r),
                 l = (0, T.A)({ applicationId: e, activityConfigs: s }),
                 { releasePhase: o } = L(l),
-                d = c.A.getRawThermalState(),
-                u = null != t.connectedSince ? Date.now() - t.connectedSince : null;
+                d = u.A.getRawThermalState(),
+                c = null != t.connectedSince ? Date.now() - t.connectedSince : null;
             (I.default.track(O.HAw.ACTIVITY_SESSION_LEFT, {
                 channel_id: i,
                 guild_id: r,
                 media_session_id: t.mediaSessionIds[0],
                 activity_session_id: t.activitySessionId,
                 application_id: e,
-                duration_ms: u,
+                duration_ms: c,
                 user_premium_tier: n.premiumType,
                 raw_thermal_state: d,
                 release_phase: o,
@@ -173,7 +173,7 @@ n.d(
                     media_session_ids: t.mediaSessionIds,
                     activity_user_session_id: t.activityUserSessionId,
                     raw_thermal_state: d,
-                    duration_ms: u,
+                    duration_ms: c,
                     embedded_activity_location_kind: t.frameLocationKind,
                 }),
                 delete R[e]);
@@ -181,21 +181,21 @@ n.d(
         ms: async function (e, t, n) {
             let i = b(e, n);
             if (null == i) return;
-            let { isStart: r, channelId: s, guildId: l, locationKind: o, analyticsLocations: d, source: u } = i,
+            let { isStart: r, channelId: s, guildId: l, locationKind: o, analyticsLocations: d, source: c } = i,
                 _ = null != s ? f.A.getChannel(s) : null,
                 E = await (0, S.f)(t, e);
             (I.default.track(O.HAw.ACTIVITY_SESSION_JOIN_FAILED, {
                 channel_id: s,
                 guild_id: l ?? _?.getGuildId(),
                 application_id: e,
-                raw_thermal_state: c.A.getRawThermalState(),
+                raw_thermal_state: u.A.getRawThermalState(),
                 is_activity_start: r,
                 channel_type: _?.type,
                 location_stack: d,
                 error_type: E.errorType,
                 error_status: E.errorStatus,
                 error_code: E.errorCode,
-                source: u,
+                source: c,
                 embedded_activity_location_kind: o,
             }),
                 D(e, a.K.FRAME_SESSION_JOIN_FAILED));

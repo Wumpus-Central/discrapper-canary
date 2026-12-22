@@ -5,8 +5,8 @@ var i = n(149468),
     l = n(734057),
     o = n(31717),
     d = n(129230),
-    c = n(723702),
-    u = n(969043),
+    u = n(723702),
+    c = n(969043),
     _ = n(768953),
     E = n(944279),
     f = n(652215);
@@ -43,7 +43,7 @@ n.d(
                     voice_chat_enabled: s,
                 });
             }
-            u.A.isLoading(r) ? u.A.addConditionalChangeListener(() => !!u.A.isLoading(r) || (l(), !1)) : l();
+            c.A.isLoading(r) ? c.A.addConditionalChangeListener(() => !!c.A.isLoading(r) || (l(), !1)) : l();
         },
         Ml: function (e) {
             let { guildId: t, channelId: n, postId: r, location: a } = e;
@@ -104,10 +104,10 @@ n.d(
             let a = o.A.getThreadSettings(n),
                 s = r.template?.trim(),
                 d = o.A.getDraft(n, o.C.FirstThreadMessage),
-                c = null == d || 0 === d.length || d?.trim() === s,
-                u = a?.appliedTags == null || a?.appliedTags?.size === 0,
+                u = null == d || 0 === d.length || d?.trim() === s,
+                c = a?.appliedTags == null || a?.appliedTags?.size === 0,
                 _ = a?.name == null || a?.name?.trim()?.length === 0;
-            (c && u && _) ||
+            (u && c && _) ||
                 i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_NEW_POST_DRAFT_CREATED, {
                     ...(0, E.fO)({ channelId: n }),
                     guild_id: t,
@@ -198,7 +198,7 @@ n.d(
                 ...(0, r.C)(e, !0),
                 ...(0, a.q)(e.id),
                 channel_view: "Split View",
-                platform: (0, c.uo)(),
+                platform: (0, u.uo)(),
             }),
                 (0, s.A)({ channelId: e.id }));
         },

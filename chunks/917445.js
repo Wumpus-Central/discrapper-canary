@@ -6,8 +6,8 @@ var i = n(51906),
     l = n(370480),
     o = n(734057),
     d = n(696451),
-    c = n(851767),
-    u = n(253932),
+    u = n(851767),
+    c = n(253932),
     _ = n(486020);
 function E(e, t) {
     let n;
@@ -21,11 +21,11 @@ function E(e, t) {
                 id: i,
                 guildId: t,
                 banner: e.guild_member_profile.banner,
-                canAnimate: u.kt.getSetting(),
+                canAnimate: c.kt.getSetting(),
                 size: 600,
             })),
         e?.user_profile?.banner != null &&
-            (n = (0, _.z)({ id: i, banner: e.user_profile.banner, canAnimate: u.kt.getSetting(), size: 600 })),
+            (n = (0, _.z)({ id: i, banner: e.user_profile.banner, canAnimate: c.kt.getSetting(), size: 600 })),
         null == n || (new Image().src = n));
 }
 function f(e) {
@@ -36,7 +36,7 @@ function f(e) {
 function A(e, t) {
     let {
         type: n,
-        withMutualGuilds: u = !1,
+        withMutualGuilds: c = !1,
         withMutualFriendsCount: _ = !1,
         withMutualFriends: A = !1,
         waitForRefetch: h = !0,
@@ -45,17 +45,17 @@ function A(e, t) {
         joinRequestId: m,
         abortSignal: g,
     } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-    if ("" === e || c.A.isFetchingProfile(e, I)) return Promise.resolve(!1);
-    let T = c.A.getUserProfile(e),
-        S = c.A.getGuildMemberProfile(e, I),
+    if ("" === e || u.A.isFetchingProfile(e, I)) return Promise.resolve(!1);
+    let T = u.A.getUserProfile(e),
+        S = u.A.getGuildMemberProfile(e, I),
         N = null != I ? S : T,
         C = Date.now() - (N?.fetchEndedAt ?? 0) >= 6e4;
     if (f(N)) return Promise.resolve(!1);
-    let O = c.A.getMutualGuilds(e),
-        R = c.A.getMutualFriends(e),
-        y = c.A.getMutualFriendsCount(e),
+    let O = u.A.getMutualGuilds(e),
+        R = u.A.getMutualFriends(e),
+        y = u.A.getMutualFriendsCount(e),
         L = null == I ? null == T : null == S,
-        b = !L && (C || (null == O && u) || (null == R && A) || (null == y && _));
+        b = !L && (C || (null == O && c) || (null == R && A) || (null == y && _));
     if (!L && !b) return Promise.resolve(!1);
     let D = null != I ? S?.profileEffect : T?.profileEffect;
     null != D && (0, s.RE)(D.skuId);
@@ -63,7 +63,7 @@ function A(e, t) {
     (null != v && (0, s.RE)(v.skuId), null != t && (0, a.l0)(t));
     let P = {
             type: n,
-            withMutualGuilds: u,
+            withMutualGuilds: c,
             withMutualFriends: A,
             withMutualFriendsCount: _,
             guildId: I,

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(310685),
     o = n(774136),
     d = n(466754),
-    c = n(712577),
-    u = n(34387);
+    u = n(712577),
+    c = n(34387);
 n.d(
     t,
     {},
@@ -21,9 +21,9 @@ n.d(
                     I.current = e;
                 }, []);
             return (0, i.jsxs)("div", {
-                className: u.i,
+                className: c.i,
                 children: [
-                    (0, i.jsx)(c.A, { ..._, paused: n, onResize: h, onVideoElement: p }),
+                    (0, i.jsx)(u.A, { ..._, paused: n, onResize: h, onVideoElement: p }),
                     f && E ? (0, i.jsx)(o.A, { streamKey: t, dimensions: A, visible: !n, videoRef: I }) : null,
                 ],
             });

@@ -51,12 +51,12 @@ function S(e, t, s) {
         [a, l]
     );
 }
-function C(e, t, s, a) {
+function T(e, t, s, a) {
     if (null == a) return [t, !1];
     let i = Math.min((s - a) / 200, 1);
     return 1 === i ? [t, !1] : [(0, c.De)(e, t, i), !0];
 }
-function T(e, t, s) {
+function C(e, t, s) {
     if (null == e) return 1;
     let a = Math.max(0, Math.min(e - (s > 1 ? (t / (s - 1)) * 60 : 0), 100));
     return Math.max(0, r.easeOutBack(a, 0, 1, 100, 2));
@@ -69,27 +69,27 @@ function A(e) {
             fluid: r = !1,
             neutralPlaybackColors: c = !1,
             animateOnMount: A = !1,
-            waveform: x,
-            currentTime: b,
-            duration: k,
-            played: _,
-            playing: M,
-            onDrag: P,
-            onDragStart: w,
-            onDragEnd: D,
+            waveform: _,
+            currentTime: x,
+            duration: M,
+            played: w,
+            playing: k,
+            onDrag: D,
+            onDragStart: P,
+            onDragEnd: b,
         } = e,
-        { ref: R, width: E } = (0, h.Ay)(),
+        { ref: E, width: R } = (0, h.Ay)(),
         I = i.useMemo(
             () =>
                 6 *
                     Math.floor(
-                        ((k <= 0.5 ? 40 : k >= 45 ? 294 : ((Math.min(k, 45) - 0.5) / 44.5) * 254 + 40) + 4) / 6,
+                        ((M <= 0.5 ? 40 : M >= 45 ? 294 : ((Math.min(M, 45) - 0.5) / 44.5) * 254 + 40) + 4) / 6,
                     ) -
                 4,
-            [k],
+            [M],
         ),
-        N = i.useRef(void 0),
-        V =
+        V = i.useRef(void 0),
+        N =
             ((t = i.useMemo(
                 () =>
                     (function (e) {
@@ -103,15 +103,15 @@ function A(e) {
                         let s = [];
                         for (let e = 0; e < t.length; e++) s[e] = t.charCodeAt(e) / 255;
                         return s;
-                    })(x),
-                [x],
+                    })(_),
+                [_],
             )),
             (s = i.useMemo(
                 () =>
                     (function (e) {
                         if (null != e) return Math.floor((e + 4) / 6);
-                    })(E),
-                [E],
+                    })(R),
+                [R],
             )),
             i.useMemo(
                 () =>
@@ -138,9 +138,9 @@ function A(e) {
                     })(t ?? [], s, r) ?? g,
                 [t, s, r],
             )),
-        j = M && !c,
-        O = i.useRef(_),
-        U = i.useRef(j),
+        j = k && !c,
+        U = i.useRef(w),
+        O = i.useRef(j),
         L = i.useRef(null),
         F = i.useRef(null),
         W = i.useRef(A),
@@ -148,9 +148,9 @@ function A(e) {
         {
             lastBackgroundFillColor: B,
             backgroundFillColor: z,
-            lastActiveFillColor: q,
-            activeFillColor: K,
-            lastInactiveFillColor: Y,
+            lastActiveFillColor: Y,
+            activeFillColor: q,
+            lastInactiveFillColor: K,
             inactiveFillColor: X,
         } = (function (e, t) {
             let s = (0, u.r)(o.A.colors.BACKGROUND_MOD_MUTED).hex(),
@@ -170,40 +170,40 @@ function A(e) {
                 lastInactiveFillColor: p,
                 inactiveFillColor: f,
             };
-        })(_, j),
-        $ = { currentTime: b, duration: k, played: _ },
-        G = i.useRef($);
+        })(w, j),
+        G = { currentTime: x, duration: M, played: w },
+        Z = i.useRef(G);
     (i.useEffect(() => {
-        G.current = $;
+        Z.current = G;
     }),
         i.useEffect(() => {
             ((F.current = null), (W.current = A));
-        }, [A, V]),
+        }, [A, N]),
         i.useEffect(() => {
-            let { currentTime: e, duration: t, played: s } = G.current,
-                a = y({ showAll: !s, currentTime: e, duration: t, numSegments: V.length });
-            N.current = V.map((e, t) => new p.A(t < a ? e : 0));
-        }, [V]),
+            let { currentTime: e, duration: t, played: s } = Z.current,
+                a = y({ showAll: !s, currentTime: e, duration: t, numSegments: N.length });
+            V.current = N.map((e, t) => new p.A(t < a ? e : 0));
+        }, [N]),
         i.useEffect(() => {
-            let e = N.current;
+            let e = V.current;
             if (null == e) return;
-            let t = y({ showAll: !_, currentTime: b, duration: k, numSegments: V.length });
+            let t = y({ showAll: !w, currentTime: x, duration: M, numSegments: N.length });
             for (let s = 0; s < e.length; s++) {
                 let a = e[s];
                 if (s < t) {
-                    a.animateTo(V[s]);
+                    a.animateTo(N[s]);
                     continue;
                 }
                 a.reset();
             }
-        }, [V, b, k, _]),
+        }, [N, x, M, w]),
         i.useEffect(() => {
             let e = null;
             return (
                 (e = requestAnimationFrame(function t(s) {
-                    let a = R.current,
+                    let a = E.current,
                         i = a?.getContext("2d"),
-                        n = N.current;
+                        n = V.current;
                     if (null == a || null == i || null == n) return;
                     let l = !1;
                     W.current && ((W.current = !1), (F.current = s));
@@ -212,32 +212,32 @@ function A(e) {
                         let e = s - F.current;
                         e < 160 ? ((r = e), (l = !0)) : (F.current = null);
                     }
-                    ((O.current !== _ || U.current !== j) && ((O.current = _), (U.current = j), (L.current = s)),
+                    ((U.current !== w || O.current !== j) && ((U.current = w), (O.current = j), (L.current = s)),
                         null != L.current && s > L.current + 200 && (L.current = null));
                     let o = a.height / H;
                     (i.clearRect(0, 0, a.width, a.height), i.beginPath());
-                    let [u, h] = C(B, z, s, L.current);
+                    let [u, h] = T(B, z, s, L.current);
                     ((l = l || h), (i.fillStyle = u));
-                    for (let e = 0; e < V.length; e++) {
-                        let t = T(r, e, V.length);
+                    for (let e = 0; e < N.length; e++) {
+                        let t = C(r, e, N.length);
                         v({
                             context: i,
                             devicePixelRatio: H,
                             canvasHeight: o,
-                            segmentValue: V[e] * t,
+                            segmentValue: N[e] * t,
                             segmentIndex: e,
                             constrainMin: !0,
                         });
                     }
                     i.fill();
-                    let [d, c] = C(Y, X, s, L.current);
+                    let [d, c] = T(K, X, s, L.current);
                     l = l || c;
-                    let [m, p] = C(q, K, s, L.current);
+                    let [m, p] = T(Y, q, s, L.current);
                     l = l || p;
                     for (let e = 0; e < n.length; e++) {
                         let t = n[e],
-                            s = T(r, e, n.length),
-                            a = Math.max(t.getCurrentValue(), V[e] - 0.1) * s;
+                            s = C(r, e, n.length),
+                            a = Math.max(t.getCurrentValue(), N[e] - 0.1) * s;
                         (i.beginPath(),
                             (i.fillStyle = t.isReset ? d : m),
                             v({
@@ -257,8 +257,8 @@ function A(e) {
                     null != e && cancelAnimationFrame(e);
                 }
             );
-        }, [R, H, V, E, A, b, k, _, j, B, z, q, K, Y, X]));
-    let [, Z] = (function (e) {
+        }, [E, H, N, R, A, x, M, w, j, B, z, Y, q, K, X]));
+    let [, J] = (function (e) {
         let { ref: t, onDrag: s, onDragStart: a, onDragEnd: n } = e,
             [l, r] = i.useState(!1);
         return (
@@ -291,13 +291,13 @@ function A(e) {
                 ),
             ]
         );
-    })({ ref: R, onDrag: P, onDragStart: w, onDragEnd: D });
+    })({ ref: E, onDrag: D, onDragStart: P, onDragEnd: b });
     return (0, a.jsx)("canvas", {
-        onMouseDown: Z,
+        onMouseDown: J,
         className: l()(f.J, n),
         style: r ? void 0 : { width: I },
-        ref: R,
+        ref: E,
         height: 32 * window.devicePixelRatio,
-        width: (E ?? 0) * window.devicePixelRatio,
+        width: (R ?? 0) * window.devicePixelRatio,
     });
 }

@@ -6,8 +6,8 @@ var i = n(151754),
     l = n(929921),
     o = n(616356),
     d = n(495867),
-    c = n(86596),
-    u = n(129230),
+    u = n(86596),
+    c = n(129230),
     _ = n(419490),
     E = n(696016),
     f = n(652215);
@@ -102,11 +102,11 @@ n.d(
                 crop: m(e.editMetadata?.crop?.preset, t.editMetadata?.crop?.preset),
             };
             Object.values(n).every((e) => null == e) ||
-                u.default.track(f.HAw.CLIP_EDITED, { ...I(), clip_uuid: e.id, ...n });
+                c.default.track(f.HAw.CLIP_EDITED, { ...I(), clip_uuid: e.id, ...n });
         },
         TX: function (e) {
             let t = o.A.getCurrentUserActiveStream(),
-                n = null != t ? c.A.getRTCConnection((0, s._z)(t)) : null;
+                n = null != t ? u.A.getRTCConnection((0, s._z)(t)) : null;
             return {
                 ...h(e),
                 ...I(),

@@ -5,18 +5,18 @@ var i = n(488428),
     l = n(403362),
     o = n(652215),
     d = n(146587);
-function c(e) {
+function u(e) {
     let { storageHash: t, canAnimate: n = !1, allowWebp: i = !0 } = e;
     if (n && (0, s.VI)(t)) return i && s.QB ? "webp" : "gif";
     let { CDN_HOST: r } = window.GLOBAL_ENV;
     return null == r ? "jpg" : i && s.QB ? "webp" : "png";
 }
-function u(e) {
-    let { userId: t, avatarId: n, storageHash: a, canAnimate: l = !1, allowWebp: d = !0, size: u } = e,
+function c(e) {
+    let { userId: t, avatarId: n, storageHash: a, canAnimate: l = !1, allowWebp: d = !0, size: c } = e,
         { CDN_HOST: _ } = window.GLOBAL_ENV,
         E = null != _ ? `https://${_}` : location.protocol + window.GLOBAL_ENV.API_ENDPOINT,
-        f = c({ storageHash: a, canAnimate: l, allowWebp: d }),
-        A = { size: (0, r.kr)(u * (0, r.mZ)()) };
+        f = u({ storageHash: a, canAnimate: l, allowWebp: d }),
+        A = { size: (0, r.kr)(c * (0, r.mZ)()) };
     return (
         "webp" === f && l && (0, s.VI)(a) && (A.animated = !0), `${E}${o.Rsh.ARCHIVED_AVATAR(t, n, a, f)}?${i.As(A)}`
     );
@@ -45,7 +45,7 @@ n.d(
             let { userId: t, image: n, size: i = 80, canAnimate: r = !0 } = e;
             return null != n && "string" != typeof n
                 ? n.assetOrigin === a.E.ARCHIVED_ASSET
-                    ? u({
+                    ? c({
                           userId: t,
                           avatarId: n.originalAsset.id,
                           storageHash: n.originalAsset.storageHash,
@@ -57,9 +57,9 @@ n.d(
                       : (n.staticImageUri ?? n.imageUri)
                 : n;
         },
-        Xp: u,
+        Xp: c,
         yM: function (e, t) {
-            let n = c({ storageHash: e, canAnimate: !0, allowWebp: s.QB }),
+            let n = u({ storageHash: e, canAnimate: !0, allowWebp: s.QB }),
                 i = null == t ? d.intl.string(d.t.lqaIxI) : t.split(",")[0];
             return {
                 filename: `${i}.${n}`,

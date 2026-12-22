@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(170148),
     d = n(550151),
-    c = n(55730),
-    u = n(765379),
+    u = n(55730),
+    c = n(765379),
     _ = n(90644),
     E = n(61330),
     f = n(960076),
@@ -125,7 +125,7 @@ function ei(e, t, n) {
             let t = I.A.getApplication(e);
             return null != t ? t : (Z(e), null);
         })(a);
-        if ((0, u.A)(i) && !(0, c.A)(i, F.jUm.CONTEXTLESS)) {
+        if ((0, c.A)(i) && !(0, u.A)(i, F.jUm.CONTEXTLESS)) {
             let t = (0, o.A)(),
                 n = x.A.getVoiceStateForUser(e.id)?.channelId,
                 r = b.A.getChannel(n);

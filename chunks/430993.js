@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(500764),
     o = n.n(l),
     d = n(612324),
-    c = n(707554),
-    u = n(475825),
+    u = n(707554),
+    c = n(475825),
     _ = n(516521),
     E = n(834730),
     f = n(815390),
@@ -55,12 +55,12 @@ function I(e) {
                 t = S?.current?.getScrollerNode() ?? null;
             return (null != t && e.observe(t), C?.current != null && e.observe(C.current), () => e.disconnect());
         }, [L]),
-        (0, i.jsxs)(c.F, {
+        (0, i.jsxs)(u.F, {
             children: [
                 (0, i.jsx)("div", { className: s()(A.bodySpacerTop, { [A.bodySpacerTopBorder]: g && null == t }) }),
                 null != t && (0, i.jsx)("header", { className: s()(A.bodyControls, { [A.showFade]: h }), children: t }),
                 null != a
-                    ? (0, i.jsx)(u.Ei, {
+                    ? (0, i.jsx)(c.Ei, {
                           ...a,
                           className: A.bodyList,
                           innerAriaOrientation: a.innerAriaOrientation ?? "vertical",

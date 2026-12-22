@@ -9,15 +9,15 @@ n.d(
     {},
     {
         A: function (e) {
-            let { applicationId: t, channel: n, analyticsContext: s, launch: d, invite: c, showErrorModal: u } = e;
+            let { applicationId: t, channel: n, analyticsContext: s, launch: d, invite: u, showErrorModal: c } = e;
             if (null == n) {
                 let e = a.A.launchFrame({
                     applicationId: t,
                     surface: l.sd,
                     analyticsContext: s,
                     launch: d,
-                    invite: c,
-                    showErrorModal: u,
+                    invite: u,
+                    showErrorModal: c,
                 });
                 return { frameId: (0, l.VA)(t, l.sd), launched: e };
             }

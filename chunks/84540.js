@@ -13,8 +13,8 @@ n.d(
             let { guildId: t, ...n } = e,
                 i = o.default.getCurrentUser();
             if (null == i) return;
-            let c = d.A.getUserProfile(i.id),
-                u = null == t ? c : d.A.getGuildMemberProfile(i.id, t),
+            let u = d.A.getUserProfile(i.id),
+                c = null == t ? u : d.A.getGuildMemberProfile(i.id, t),
                 _ = null != t ? l.Ay.getMember(t, i.id) : null,
                 E = {};
             if (
@@ -40,7 +40,7 @@ n.d(
             }
             if (
                 ("pronouns" in n &&
-                    (n.pronouns === u?.pronouns ? (E.pendingPronouns = void 0) : (E.pendingPronouns = n.pronouns)),
+                    (n.pronouns === c?.pronouns ? (E.pendingPronouns = void 0) : (E.pendingPronouns = n.pronouns)),
                 "avatar" in n &&
                     ((null != t && n.avatar?.imageUri === _?.avatar) || (null == t && n.avatar?.imageUri === i.avatar)
                         ? (E.pendingAvatar = void 0)
@@ -56,32 +56,32 @@ n.d(
                         ? (E.pendingNameplate = void 0)
                         : (E.pendingNameplate = n.nameplate)),
                 "profileEffect" in n &&
-                    (n.profileEffect?.skuId === u?.profileEffect?.skuId
+                    (n.profileEffect?.skuId === c?.profileEffect?.skuId
                         ? (E.pendingProfileEffect = void 0)
                         : (E.pendingProfileEffect = n.profileEffect)),
                 "profileFrame" in n &&
-                    (n.profileFrame?.skuId === u?.profileFrame?.skuId
+                    (n.profileFrame?.skuId === c?.profileFrame?.skuId
                         ? (E.pendingProfileFrame = void 0)
                         : (E.pendingProfileFrame = n.profileFrame)),
                 "banner" in n &&
-                    ((n.banner?.imageUri ?? null) === (null != t ? (u?.banner ?? null) : (i.banner ?? null))
+                    ((n.banner?.imageUri ?? null) === (null != t ? (c?.banner ?? null) : (i.banner ?? null))
                         ? (E.pendingBanner = void 0)
                         : (E.pendingBanner = n.banner)),
                 "accentColor" in n)
             ) {
                 let e = n.accentColor ?? null;
-                e === (u?.accentColor ?? null) ? (E.pendingAccentColor = void 0) : (E.pendingAccentColor = e);
+                e === (c?.accentColor ?? null) ? (E.pendingAccentColor = void 0) : (E.pendingAccentColor = e);
             }
             if ("themeColors" in n) {
                 let e =
                         null != t && null != n.themeColors && null == n.themeColors[0] && null == n.themeColors[1]
                             ? null
                             : (n.themeColors ?? null),
-                    i = u?.themeColors ?? null;
+                    i = c?.themeColors ?? null;
                 r()(e, i) ? (E.pendingThemeColors = void 0) : (E.pendingThemeColors = n.themeColors);
             }
             if (
-                ("bio" in n && (n.bio === u?.bio ? (E.pendingBio = void 0) : (E.pendingBio = n.bio)),
+                ("bio" in n && (n.bio === c?.bio ? (E.pendingBio = void 0) : (E.pendingBio = n.bio)),
                 "primaryGuildId" in n)
             ) {
                 let e = (0, s.Zo)(i.primaryGuild).guildId ?? null;

@@ -1,4 +1,4 @@
-n.d(t, { AF: () => c, WM: () => d });
+n.d(t, { AF: () => u, WM: () => d });
 let i = (0, n(945810).mj)({
     name: "2026-08-vq-remaining-time-truncation",
     kind: "user",
@@ -33,6 +33,6 @@ function d(e) {
         { truncateMoreThanSeconds: n } = i.getConfig({ location: a.rE.QUESTS_CARD });
     return o(e, { truncateMoreThanSeconds: n, hideDuration: t });
 }
-function c(e) {
+function u(e) {
     return o(e, { truncateMoreThanSeconds: null });
 }

@@ -5,8 +5,8 @@ var i = n(635377),
     l = n(309010),
     o = n(403362),
     d = n(661191),
-    c = n(501503),
-    u = n(461207),
+    u = n(501503),
+    c = n(461207),
     _ = n(120570),
     E = n(575279);
 let f = new (r())({ max: 10, dispose: I }),
@@ -25,10 +25,10 @@ function p(e) {
     let n = I(e);
     return t || n;
 }
-class m extends c.A {
+class m extends u.A {
     static displayName = "ChannelConversationsStore";
     initialize() {
-        this.waitFor(s.A, l.Ay, u.A, _.A);
+        this.waitFor(s.A, l.Ay, c.A, _.A);
     }
     hasChannelData(e) {
         return f.has(e);
@@ -72,11 +72,11 @@ let g = new m(a.h, {
     },
     CHANNEL_CONVERSATIONS_FETCH_SUCCESS: function (e) {
         var t;
-        let { channelId: n, rawConversations: i, requestId: a, direction: l, anchor: c, isJump: E, requestKey: A } = e;
+        let { channelId: n, rawConversations: i, requestId: a, direction: l, anchor: u, isJump: E, requestKey: A } = e;
         if (!h({ type: "CHANNEL_CONVERSATIONS_FETCH_FAILURE", channelId: n, requestKey: A, requestId: a })) return !1;
-        let I = i.map((e) => u.A.getConversation(e.id)).filter(o.Vq),
+        let I = i.map((e) => c.A.getConversation(e.id)).filter(o.Vq),
             p = f.peek(n),
-            m = ((t = n), (f.peek(t)?.conversationIds ?? []).map((e) => u.A.getConversation(e)).filter(o.Vq)),
+            m = ((t = n), (f.peek(t)?.conversationIds ?? []).map((e) => c.A.getConversation(e)).filter(o.Vq)),
             g = _.A.getSelectedConversationId(n),
             T = E ? m.filter((e) => e.id === g) : m,
             S = E ? null : (p?.reachedOldest ?? null),
@@ -84,9 +84,9 @@ let g = new m(a.h, {
             C = new Set(T.map((e) => e.id));
         if (
             (I.some((e) => !C.has(e.id)) ||
-                null == c ||
+                null == u ||
                 ("before" === l ? (S = Date.now()) : "after" === l && (N = Date.now())),
-            "before" === l && null == c && (N = Date.now()),
+            "before" === l && null == u && (N = Date.now()),
             (I = (function (e, t) {
                 let n = new Map();
                 for (let t of e) n.set(t.id, t);
@@ -102,7 +102,7 @@ let g = new m(a.h, {
                     if (null == t) return 0;
                     let n = e.findIndex((e) => d.default.compare(e.startMessageId, t) >= 0);
                     return (-1 === n && (n = e.length), Math.max(0, Math.min(n - 25, e.length - 50)));
-                })(I, c);
+                })(I, u);
                 (e > 0 && (S = null), e + 50 < I.length && (N = null), (I = I.slice(e, e + 50)));
             }
         let O = {

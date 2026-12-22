@@ -13,15 +13,15 @@ n.d(
             let t = s.A.getChannel(e);
             if (null == t || t.type !== d.rbe.GUILD_APP) return null;
             let n = t.application_id,
-                c = (0, o.HD)(t);
+                u = (0, o.HD)(t);
             return null == n ||
-                null == c ||
+                null == u ||
                 !l.A.can(d.xBc.VIEW_CHANNEL, t) ||
                 (0, r.qR)(t) ||
                 (0, a.BV)(t) ||
                 null == (0, i.Ay)(n)
                 ? null
-                : { frameId: (0, o.VA)(n, c), applicationId: n, surface: c };
+                : { frameId: (0, o.VA)(n, u), applicationId: n, surface: u };
         },
     },
 );

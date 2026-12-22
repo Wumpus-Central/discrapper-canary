@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(855986),
     o = n(554146),
     d = n(192308),
-    c = n(543862),
-    u = n(263775),
+    u = n(543862),
+    c = n(263775),
     _ = n(641436),
     E = n(412260),
     f = n(457421),
@@ -65,7 +65,7 @@ let C = function () {
                         [n, e],
                     )),
                 d = (0, _.uF)(s.oW.SHOP_TAB_TOOLTIP),
-                c =
+                u =
                     ((t = d?.surface ?? null),
                     (r = (0, I.T)(t?.asset)),
                     (0, i.useMemo)(
@@ -85,10 +85,10 @@ let C = function () {
                                   },
                         [r, t],
                     )),
-                E = l ?? c,
+                E = l ?? u,
                 f = (null != l ? a?.promotionId : d?.promotionId) ?? "",
                 A = null != E && "" !== f,
-                [h, S] = (0, u.Cc)(A ? o.M.SHOP_TAB_TOOLTIP : null, f, void 0, !0);
+                [h, S] = (0, c.Cc)(A ? o.M.SHOP_TAB_TOOLTIP : null, f, void 0, !0);
             return { campaignOptions: A && null != h ? E : null, dismissCampaignMarketing: S };
         })(),
         n = null != e,
@@ -99,7 +99,7 @@ let C = function () {
                 (!E.A.isFetchingActivePromotions && null != E.A.lastFetchedActivePromotionsLocale),
         ),
         h = (0, l.bG)([f.A], () => f.A.getMarketingBySurface(r.R.DESKTOP_SHOP_BUTTON)),
-        [C] = (0, u.RF)(!A || n ? null : o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h?.version ?? 0, void 0, !0),
+        [C] = (0, c.RF)(!A || n ? null : o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h?.version ?? 0, void 0, !0),
         O = (0, d.Rv)(),
         R = (0, S.bv)(h),
         y = i.useMemo(
@@ -176,14 +176,14 @@ let C = function () {
                 if (null != L) {
                     (t(e),
                         null != h &&
-                            (0, c.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
+                            (0, u.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
                                 dismissAction: N.i.AUTO_DISMISS,
                             }));
                     return;
                 }
                 null != y &&
                     null != h &&
-                    (0, c.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
+                    (0, u.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
                         dismissAction: e,
                         version: h.version,
                     });

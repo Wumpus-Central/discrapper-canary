@@ -7,8 +7,8 @@ var r = n(855986),
     l = n(597306),
     o = n(10862),
     d = n(734057),
-    c = n(576705),
-    u = n(84804),
+    u = n(576705),
+    c = n(84804),
     _ = n(503698),
     E = n.n(_),
     f = n(342952),
@@ -44,9 +44,9 @@ let B = function (e) {
         s = (0, r.bG)([M.A], () => M.A.getGuildId()),
         l = null != a && t.guild_id !== s,
         d = (0, b.A)(t),
-        c = (0, w.Ay)(t),
-        u = (0, r.bG)([D.A], () => D.A.getAllApplicationStreamsForChannel(t.id)[0]),
-        { actionString: _, actionAriaLabel: B, canWatch: V, isWatching: H } = (0, C.K)(u),
+        u = (0, w.Ay)(t),
+        c = (0, r.bG)([D.A], () => D.A.getAllApplicationStreamsForChannel(t.id)[0]),
+        { actionString: _, actionAriaLabel: B, canWatch: V, isWatching: H } = (0, C.K)(c),
         j = (0, i.jsxs)("div", {
             className: E()(F.HA, l && F.wS),
             children: [
@@ -55,15 +55,15 @@ let B = function (e) {
                     variant: l ? "body-xs/medium" : "body-sm/medium",
                     color: l ? "text-muted" : "text-strong",
                     className: F.Kw,
-                    children: c,
+                    children: u,
                 }),
             ],
         }),
         W =
-            null != u &&
+            null != c &&
             (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, i.jsx)(O.A, { stream: u, className: F.Rh, noText: !0 }),
+                    (0, i.jsx)(O.A, { stream: c, className: F.Rh, noText: !0 }),
                     V &&
                         (0, i.jsx)("div", {
                             className: F.H_,
@@ -109,7 +109,7 @@ let B = function (e) {
             (0, i.jsxs)("div", {
                 className: F.Bm,
                 children: [
-                    null != u &&
+                    null != c &&
                         (0, i.jsxs)("div", {
                             className: F.tL,
                             children: [
@@ -121,12 +121,12 @@ let B = function (e) {
                                     ? (0, i.jsx)(h.D, {
                                           className: F.yt,
                                           onClick: function () {
-                                              null != u &&
-                                                  (v.default.getId() !== u.ownerId &&
-                                                      g.default.selectVoiceChannel(u.channelId),
+                                              null != c &&
+                                                  (v.default.getId() !== c.ownerId &&
+                                                      g.default.selectVoiceChannel(c.channelId),
                                                   H
-                                                      ? ((0, N.A)(u), m.A.selectParticipant(u.channelId, (0, S._z)(u)))
-                                                      : (0, T.Nl)(u));
+                                                      ? ((0, N.A)(c), m.A.selectParticipant(c.channelId, (0, S._z)(c)))
+                                                      : (0, T.Nl)(c));
                                           },
                                           "aria-label": B,
                                           children: W,
@@ -178,7 +178,7 @@ var V = n(652215),
     H = n(396975);
 function j(e) {
     let { channel: t, children: n, childWrapperClassName: r } = e;
-    return (0, i.jsx)(u.A, {
+    return (0, i.jsx)(c.A, {
         renderPopout: () => (0, i.jsx)(B, { channel: t }),
         childWrapperClassName: r,
         children: n,
@@ -186,14 +186,14 @@ function j(e) {
 }
 function W(e) {
     let { guild: t, message: n } = e,
-        { voiceState: u, voiceChannel: _ } = (0, a.Ay)({ userId: n.author.id, guildId: t.id }),
+        { voiceState: c, voiceChannel: _ } = (0, a.Ay)({ userId: n.author.id, guildId: t.id }),
         E = (0, r.bG)([d.A], () => d.A.getChannel(n.channel_id)?.isVocal()),
-        f = (0, r.bG)([c.A], () => {
+        f = (0, r.bG)([u.A], () => {
             if (null == _) return !1;
             let e = (0, l.r)() && (0, s.UK)(_.id);
-            return (_.isPrivate() || (c.A.can(V.xBc.VIEW_CHANNEL, _) && c.A.can(V.xBc.CONNECT, _))) && !e;
+            return (_.isPrivate() || (u.A.can(V.xBc.VIEW_CHANNEL, _) && u.A.can(V.xBc.CONNECT, _))) && !e;
         });
-    return null != u && null != _ && _.isGuildVocal() && f && !E
+    return null != c && null != _ && _.isGuildVocal() && f && !E
         ? (0, i.jsx)(j, {
               channel: _,
               childWrapperClassName: H.y,

@@ -6,8 +6,8 @@ var i,
     l,
     o,
     d,
-    c,
     u,
+    c,
     _,
     E,
     f,
@@ -76,17 +76,17 @@ var i,
         (d[(d.STATUS_PUSH_DISABLED = 2)] = "STATUS_PUSH_DISABLED"),
         d),
     H =
-        (((c = {})[(c.UNSET = 0)] = "UNSET"),
-        (c[(c.GOOGLE = 1)] = "GOOGLE"),
-        (c[(c.BING = 2)] = "BING"),
-        (c[(c.DUCKDUCKGO = 3)] = "DUCKDUCKGO"),
-        (c[(c.CUSTOM = 4)] = "CUSTOM"),
-        c),
-    j =
-        (((u = {})[(u.OFF = 0)] = "OFF"),
-        (u[(u.ON_FOR_LARGE_GUILDS = 1)] = "ON_FOR_LARGE_GUILDS"),
-        (u[(u.ON = 2)] = "ON"),
+        (((u = {})[(u.UNSET = 0)] = "UNSET"),
+        (u[(u.GOOGLE = 1)] = "GOOGLE"),
+        (u[(u.BING = 2)] = "BING"),
+        (u[(u.DUCKDUCKGO = 3)] = "DUCKDUCKGO"),
+        (u[(u.CUSTOM = 4)] = "CUSTOM"),
         u),
+    j =
+        (((c = {})[(c.OFF = 0)] = "OFF"),
+        (c[(c.ON_FOR_LARGE_GUILDS = 1)] = "ON_FOR_LARGE_GUILDS"),
+        (c[(c.ON = 2)] = "ON"),
+        c),
     W =
         (((_ = {})[(_.ACTIVITY_STATUS_UNSET = 0)] = "ACTIVITY_STATUS_UNSET"),
         (_[(_.ACTIVITY_STATUS_OFF = 1)] = "ACTIVITY_STATUS_OFF"),
@@ -199,7 +199,7 @@ class es extends v.G {
         super("discord_protos.discord_users.v1.PreloadedUserSettings", [
             { no: 1, name: "versions", kind: "message", T: () => U.u },
             { no: 2, name: "inbox", kind: "message", T: () => ed },
-            { no: 3, name: "guilds", kind: "message", T: () => eu },
+            { no: 3, name: "guilds", kind: "message", T: () => ec },
             { no: 4, name: "user_content", kind: "message", T: () => eO },
             { no: 5, name: "voice_and_video", kind: "message", T: () => ev },
             { no: 6, name: "text_and_images", kind: "message", T: () => eV },
@@ -209,10 +209,10 @@ class es extends v.G {
             { no: 10, name: "game_library", kind: "message", T: () => eX },
             { no: 11, name: "status", kind: "message", T: () => eQ },
             { no: 12, name: "localization", kind: "message", T: () => e1 },
-            { no: 13, name: "appearance", kind: "message", T: () => e8 },
+            { no: 13, name: "appearance", kind: "message", T: () => e4 },
             { no: 14, name: "guild_folders", kind: "message", T: () => tt },
             { no: 15, name: "favorites", kind: "message", T: () => ta },
-            { no: 16, name: "audio_context_settings", kind: "message", T: () => tu },
+            { no: 16, name: "audio_context_settings", kind: "message", T: () => tc },
             { no: 17, name: "communities", kind: "message", T: () => tE },
             { no: 18, name: "broadcast", kind: "message", T: () => tm },
             { no: 19, name: "clips", kind: "message", T: () => tT },
@@ -248,7 +248,7 @@ class es extends v.G {
                     r.inbox = ed.internalBinaryRead(e, e.uint32(), n, r.inbox);
                     break;
                 case 3:
-                    r.guilds = eu.internalBinaryRead(e, e.uint32(), n, r.guilds);
+                    r.guilds = ec.internalBinaryRead(e, e.uint32(), n, r.guilds);
                     break;
                 case 4:
                     r.userContent = eO.internalBinaryRead(e, e.uint32(), n, r.userContent);
@@ -278,7 +278,7 @@ class es extends v.G {
                     r.localization = e1.internalBinaryRead(e, e.uint32(), n, r.localization);
                     break;
                 case 13:
-                    r.appearance = e8.internalBinaryRead(e, e.uint32(), n, r.appearance);
+                    r.appearance = e4.internalBinaryRead(e, e.uint32(), n, r.appearance);
                     break;
                 case 14:
                     r.guildFolders = tt.internalBinaryRead(e, e.uint32(), n, r.guildFolders);
@@ -287,7 +287,7 @@ class es extends v.G {
                     r.favorites = ta.internalBinaryRead(e, e.uint32(), n, r.favorites);
                     break;
                 case 16:
-                    r.audioContextSettings = tu.internalBinaryRead(e, e.uint32(), n, r.audioContextSettings);
+                    r.audioContextSettings = tc.internalBinaryRead(e, e.uint32(), n, r.audioContextSettings);
                     break;
                 case 17:
                     r.communities = tE.internalBinaryRead(e, e.uint32(), n, r.communities);
@@ -338,7 +338,7 @@ class es extends v.G {
     internalBinaryWrite(e, t, n) {
         (e.versions && U.u.internalBinaryWrite(e.versions, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.inbox && ed.internalBinaryWrite(e.inbox, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
-            e.guilds && eu.internalBinaryWrite(e.guilds, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
+            e.guilds && ec.internalBinaryWrite(e.guilds, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
             e.userContent && eO.internalBinaryWrite(e.userContent, t.tag(4, L.O0.LengthDelimited).fork(), n).join(),
             e.voiceAndVideo && ev.internalBinaryWrite(e.voiceAndVideo, t.tag(5, L.O0.LengthDelimited).fork(), n).join(),
             e.textAndImages && eV.internalBinaryWrite(e.textAndImages, t.tag(6, L.O0.LengthDelimited).fork(), n).join(),
@@ -348,11 +348,11 @@ class es extends v.G {
             e.gameLibrary && eX.internalBinaryWrite(e.gameLibrary, t.tag(10, L.O0.LengthDelimited).fork(), n).join(),
             e.status && eQ.internalBinaryWrite(e.status, t.tag(11, L.O0.LengthDelimited).fork(), n).join(),
             e.localization && e1.internalBinaryWrite(e.localization, t.tag(12, L.O0.LengthDelimited).fork(), n).join(),
-            e.appearance && e8.internalBinaryWrite(e.appearance, t.tag(13, L.O0.LengthDelimited).fork(), n).join(),
+            e.appearance && e4.internalBinaryWrite(e.appearance, t.tag(13, L.O0.LengthDelimited).fork(), n).join(),
             e.guildFolders && tt.internalBinaryWrite(e.guildFolders, t.tag(14, L.O0.LengthDelimited).fork(), n).join(),
             e.favorites && ta.internalBinaryWrite(e.favorites, t.tag(15, L.O0.LengthDelimited).fork(), n).join(),
             e.audioContextSettings &&
-                tu.internalBinaryWrite(e.audioContextSettings, t.tag(16, L.O0.LengthDelimited).fork(), n).join(),
+                tc.internalBinaryWrite(e.audioContextSettings, t.tag(16, L.O0.LengthDelimited).fork(), n).join(),
             e.communities && tE.internalBinaryWrite(e.communities, t.tag(17, L.O0.LengthDelimited).fork(), n).join(),
             e.broadcast && tm.internalBinaryWrite(e.broadcast, t.tag(18, L.O0.LengthDelimited).fork(), n).join(),
             e.clips && tT.internalBinaryWrite(e.clips, t.tag(19, L.O0.LengthDelimited).fork(), n).join(),
@@ -424,7 +424,7 @@ class eo extends v.G {
     }
 }
 let ed = new eo();
-class ec extends v.G {
+class eu extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AllGuildSettings", [
             { no: 1, name: "guilds", kind: "map", K: 6, V: { kind: "message", T: () => eA } },
@@ -486,7 +486,7 @@ class ec extends v.G {
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eu = new ec();
+let ec = new eu();
 class e_ extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GuildDismissibleContentState", [
@@ -3111,7 +3111,7 @@ class e6 extends v.G {
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e8 = new e6();
+let e4 = new e6();
 class e5 extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.CustomUserThemeSettings", [
@@ -3172,12 +3172,12 @@ class e5 extends v.G {
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e4 = new e5();
+let e8 = new e5();
 class e7 extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ClientThemeSettings", [
             { no: 2, name: "background_gradient_preset_id", kind: "message", T: () => P.ZQ },
-            { no: 4, name: "custom_user_theme_settings", kind: "message", T: () => e4 },
+            { no: 4, name: "custom_user_theme_settings", kind: "message", T: () => e8 },
         ]);
     }
     create(e) {
@@ -3203,7 +3203,7 @@ class e7 extends v.G {
                     );
                     break;
                 case 4:
-                    r.customUserThemeSettings = e4.internalBinaryRead(e, e.uint32(), n, r.customUserThemeSettings);
+                    r.customUserThemeSettings = e8.internalBinaryRead(e, e.uint32(), n, r.customUserThemeSettings);
                     break;
                 default:
                     let a = n.readUnknownField;
@@ -3219,7 +3219,7 @@ class e7 extends v.G {
         (e.backgroundGradientPresetId &&
             P.ZQ.internalBinaryWrite(e.backgroundGradientPresetId, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
             e.customUserThemeSettings &&
-                e4.internalBinaryWrite(e.customUserThemeSettings, t.tag(4, L.O0.LengthDelimited).fork(), n).join());
+                e8.internalBinaryWrite(e.customUserThemeSettings, t.tag(4, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -3572,7 +3572,7 @@ class to extends v.G {
     }
 }
 let td = new to();
-class tc extends v.G {
+class tu extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AudioSettings", [
             { no: 1, name: "user", kind: "map", K: 6, V: { kind: "message", T: () => td } },
@@ -3668,7 +3668,7 @@ class tc extends v.G {
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tu = new tc();
+let tc = new tu();
 class t_ extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.CommunitiesSettings", [
@@ -4787,7 +4787,7 @@ n.d(
         H$: t3,
         Ip: en,
         Ju: em,
-        KJ: eu,
+        KJ: ec,
         KP: $,
         NS: q,
         PZ: Z,

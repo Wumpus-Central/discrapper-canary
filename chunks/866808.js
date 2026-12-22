@@ -5,8 +5,8 @@ var i = n(73153),
     l = n(457827),
     o = n(919638),
     d = n(71393),
-    c = n(83880),
-    u = n(897720),
+    u = n(83880),
+    c = n(897720),
     _ = n(644434),
     E = n(652215),
     f = n(165610);
@@ -16,8 +16,8 @@ class A extends a.A {
 let h = new A();
 function I(e) {
     let t = new Set();
-    for (let n of c.A.getWidgetsByTypeAndLayout(E.uss.CONJURE, _.GJ))
-        (0, u.Du)(n) && e(n) && ((0, r.uv)(n.id), t.add(n.meta.applicationId));
+    for (let n of u.A.getWidgetsByTypeAndLayout(E.uss.CONJURE, _.GJ))
+        (0, c.Du)(n) && e(n) && ((0, r.uv)(n.id), t.add(n.meta.applicationId));
     return t;
 }
 function p(e) {

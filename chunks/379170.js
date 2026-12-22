@@ -6,8 +6,8 @@ var i = n(451988),
     l = n(166403),
     o = n(469778),
     d = n(620632),
-    c = n(73153),
-    u = n(652215),
+    u = n(73153),
+    c = n(652215),
     _ = n(818348),
     E = n(60558),
     f = n(733196),
@@ -40,23 +40,23 @@ class I extends a.A {
         if (n <= 0) return;
         if (n > h.b) {
             let e = n - h.b + 1e3;
-            this.windowOpenTimeout.start(Math.min(e, u.mnr), this.evaluate);
+            this.windowOpenTimeout.start(Math.min(e, c.mnr), this.evaluate);
             return;
         }
         let i = t.currentPeriodEnd.getTime();
         E.A.hasRequested(t.id, i) ||
             (async function (e, t) {
-                c.h.dispatch({ type: "GIFT_EXPIRATION_CONTEXT_FETCH_START", subscriptionId: e, currentPeriodEnd: t });
+                u.h.dispatch({ type: "GIFT_EXPIRATION_CONTEXT_FETCH_START", subscriptionId: e, currentPeriodEnd: t });
                 try {
                     var n;
                     let i = (
                         await d.Bo.get({
-                            url: u.Rsh.BILLING_SUBSCRIPTIONS,
+                            url: c.Rsh.BILLING_SUBSCRIPTIONS,
                             query: { include_gift_expiration_context: !0, subscription_type: _.rz.PREMIUM },
                             rejectWithError: !0,
                         })
                     ).body.find((t) => t.id === e);
-                    c.h.dispatch({
+                    u.h.dispatch({
                         type: "GIFT_EXPIRATION_CONTEXT_FETCH_SUCCESS",
                         subscriptionId: e,
                         currentPeriodEnd: t,
@@ -70,7 +70,7 @@ class I extends a.A {
                                   }),
                     });
                 } catch {
-                    c.h.dispatch({
+                    u.h.dispatch({
                         type: "GIFT_EXPIRATION_CONTEXT_FETCH_FAILURE",
                         subscriptionId: e,
                         currentPeriodEnd: t,

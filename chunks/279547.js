@@ -1,26 +1,26 @@
-var i = e(582128),
-    l = e(627784);
-e.d(
-    n,
+var i = n(582128),
+    a = n(627784);
+n.d(
+    e,
     {},
     {
         d: function (t) {
-            let { onError: n, onSuccess: e, report: a } = t,
+            let { onError: e, onSuccess: n, report: l } = t,
                 [s, r] = i.useState(!1);
             return {
                 reportFalsePositive: i.useCallback(async () => {
                     if (!s) {
                         r(!0);
                         try {
-                            (await a(), e?.());
-                        } catch (e) {
-                            let t = new l.LG(e);
-                            n?.(t);
+                            (await l(), n?.());
+                        } catch (n) {
+                            let t = new a.LG(n);
+                            e?.(t);
                         } finally {
                             r(!1);
                         }
                     }
-                }, [s, n, e, a]),
+                }, [s, e, n, l]),
                 isReportFalsePositiveLoading: s,
             };
         },

@@ -6,14 +6,14 @@ var i = n(665260),
     l = n(787763),
     o = n(46653),
     d = n(741394);
-let c = (0, n(945810).mj)({
+let u = (0, n(945810).mj)({
     kind: "user",
     name: "2026-07-autoclipping-default-override",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var u = n(696016);
-let _ = { clipsEnabledSource: u.$D.UNSET, version: 0, enableAutoclipping: null };
+var c = n(696016);
+let _ = { clipsEnabledSource: c.$D.UNSET, version: 0, enableAutoclipping: null };
 var E = n(458977),
     f = n(110742),
     A = n(652215),
@@ -49,7 +49,7 @@ let I = "default",
         clipsEnabled: !1,
         storageLocation: I,
         clipsQuality: { resolution: h.on.RESOLUTION_1080, frameRate: h.kn.FPS_60, bitratePercent: 75 },
-        clipsLength: u.LX.SECONDS_30,
+        clipsLength: c.LX.SECONDS_30,
         remindersEnabled: !0,
         decoupledClipsEnabled: !1,
         maxAutoClips: 20,
@@ -58,7 +58,7 @@ let I = "default",
         enableAutoclipping: void 0,
         showPovClipsInGallery: !1,
         autoDeleteEnabled: !1,
-        autoDeleteScope: u.EF.AUTO,
+        autoDeleteScope: c.EF.AUTO,
         autoDeleteAfterDays: 7,
     },
     Y = { lastShownAt: null, dontShowAgain: !1 },
@@ -220,8 +220,8 @@ class Z extends r.Ay.DeviceSettingsStore {
             return {
                 ...e,
                 hasAutoEnabledClipsForHardware:
-                    t === u.k9.MEETS_AUTO_ENABLE ||
-                    (t === u.k9.MEETS_MINIMUM && (e.hasClips || e.hasTakenDecoupledClip)),
+                    t === c.k9.MEETS_AUTO_ENABLE ||
+                    (t === c.k9.MEETS_MINIMUM && (e.hasClips || e.hasTakenDecoupledClip)),
             };
         },
         (e) => ({
@@ -244,7 +244,7 @@ class Z extends r.Ay.DeviceSettingsStore {
                         let t = await s.A.app.getPath("videos");
                         e = (0, d.CN)(t, p);
                     } catch (t) {
-                        (u.GU.error("Failed to resolve videos path for default storage migration", t),
+                        (c.GU.error("Failed to resolve videos path for default storage migration", t),
                             (e = await s.A.app.getPath("documents")));
                     }
                     ((K.clipsSettings.storageLocation = e), ee.emitChange());
@@ -281,7 +281,7 @@ class Z extends r.Ay.DeviceSettingsStore {
         return (
             K.clipsSettings.enableAutoclipping ??
             K.clipsDefaultSettingsState.enableAutoclipping ??
-            c.getConfig({ location: "getAutoclippingDefault" }).enabled
+            u.getConfig({ location: "getAutoclippingDefault" }).enabled
         );
     }
     hasUserSetAutoclippingSettings() {
@@ -370,7 +370,7 @@ let ee = new Z(a.h, {
             let { settings: t } = e,
                 n =
                     null != t.clipsEnabled
-                        ? { ...K.clipsDefaultSettingsState, clipsEnabledSource: u.$D.USER }
+                        ? { ...K.clipsDefaultSettingsState, clipsEnabledSource: c.$D.USER }
                         : K.clipsDefaultSettingsState;
             K = { ...K, clipsSettings: { ...K.clipsSettings, ...t }, clipsDefaultSettingsState: n };
         },
@@ -411,14 +411,14 @@ let ee = new Z(a.h, {
         },
         CLIPS_SAVE_CLIP_START: function (e) {
             let { clipType: t } = e;
-            ((S += 1), (K.hasTakenDecoupledClip = K.hasTakenDecoupledClip || t === u.Fv.DECOUPLED));
+            ((S += 1), (K.hasTakenDecoupledClip = K.hasTakenDecoupledClip || t === c.Fv.DECOUPLED));
         },
         CLIPS_SAVE_CLIP_ERROR: function () {
             S = Math.max(S - 1, 0);
         },
         CLIPS_SAVE_CLIP_NO_OP: function (e) {
             let { reason: t } = e;
-            (t === u.RC.BUFFER_WARMING_UP || t === u.RC.BRIDGE_SHUTDOWN || t === u.RC.INSUFFICIENT_DISK_SPACE) &&
+            (t === c.RC.BUFFER_WARMING_UP || t === c.RC.BRIDGE_SHUTDOWN || t === c.RC.INSUFFICIENT_DISK_SPACE) &&
                 (S = Math.max(S - 1, 0));
         },
         CLIPS_CLEAR_LAST_CLIPS_SESSION: function () {
@@ -477,8 +477,8 @@ let ee = new Z(a.h, {
                 i = K.hardwareClassification;
             ((K.hardwareClassificationVersion = 3), (K.hardwareClassification = t));
             let r =
-                    K.clipsDefaultSettingsState.clipsEnabledSource === u.$D.UNSET &&
-                    t === u.k9.MEETS_AUTO_ENABLE &&
+                    K.clipsDefaultSettingsState.clipsEnabledSource === c.$D.UNSET &&
+                    t === c.k9.MEETS_AUTO_ENABLE &&
                     !K.hasAutoEnabledClipsForHardware,
                 a = r && !K.clipsSettings.clipsEnabled;
             if (
@@ -490,14 +490,14 @@ let ee = new Z(a.h, {
                 let { clipsEnabled: e, defaultState: t } = (function (e) {
                     let { defaultState: t, clipsEnabled: n, decision: i, previousHardwareClassification: r } = e,
                         a = i.clipsEnabled,
-                        s = u.$D.DEFAULT;
+                        s = c.$D.DEFAULT;
                     return (
-                        t.clipsEnabledSource === u.$D.USER
-                            ? ((a = n), (s = u.$D.USER))
-                            : t.clipsEnabledSource === u.$D.UNSET &&
+                        t.clipsEnabledSource === c.$D.USER
+                            ? ((a = n), (s = c.$D.USER))
+                            : t.clipsEnabledSource === c.$D.UNSET &&
                               null != r &&
-                              (n !== (r === u.k9.MEETS_AUTO_ENABLE)
-                                  ? ((a = n), (s = u.$D.USER))
+                              (n !== (r === c.k9.MEETS_AUTO_ENABLE)
+                                  ? ((a = n), (s = c.$D.USER))
                                   : (a = n && i.clipsEnabled)),
                         {
                             clipsEnabled: a,
@@ -512,7 +512,7 @@ let ee = new Z(a.h, {
                     defaultState: K.clipsDefaultSettingsState,
                     clipsEnabled: K.clipsSettings.clipsEnabled,
                     decision: n,
-                    previousHardwareClassification: a ? u.k9.MEETS_AUTO_ENABLE : i,
+                    previousHardwareClassification: a ? c.k9.MEETS_AUTO_ENABLE : i,
                 });
                 K = { ...K, clipsSettings: { ...K.clipsSettings, clipsEnabled: e }, clipsDefaultSettingsState: t };
             }
@@ -531,11 +531,11 @@ let ee = new Z(a.h, {
         CLIPS_DISMISS_EDUCATION: function (e) {
             let { educationType: t } = e;
             switch (t) {
-                case u.P4.Error:
+                case c.P4.Error:
                     w = null;
                     break;
-                case u.P4.Disabled:
-                case u.P4.Enabled:
+                case c.P4.Disabled:
+                case c.P4.Enabled:
                     ((K.clipsEducationState.dismissedAt = Date.now()),
                         (K.clipsEducationState.numberOfGamesLaunchedSinceDismissal = 0),
                         (K.clipsEducationState.numberOfTimesDismissed += 1));

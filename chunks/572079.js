@@ -52,8 +52,8 @@ let { useCopyExperimentMessage: l, getCopyExperimentMessage: o } = (function (e)
     };
 })({ "2026-11-nitro-mking-page-main-cta": { elements: { element1: [s.t.JST6jl, s.t.sEAnVH, s.t.JPI1pf] } } });
 var d = n(832946),
-    c = n(287809),
-    u = n(166403),
+    u = n(287809),
+    c = n(166403),
     _ = n(927578),
     E = n(683760),
     f = n(363075),
@@ -67,8 +67,8 @@ function I(e) {
             defaultTextOverride: a,
             enableMarketingSubscribeCopyTest: o = !1,
         } = e,
-        I = (0, i.bG)([c.default], () => c.default.getCurrentUser()),
-        p = (0, i.bG)([u.A], () => u.A.getPremiumTypeSubscription()),
+        I = (0, i.bG)([u.default], () => u.default.getCurrentUser()),
+        p = (0, i.bG)([c.A], () => c.A.getPremiumTypeSubscription()),
         m = (0, i.bG)([E.A], () => E.A.getPremiumTypeOverride()),
         g = l(s.t["2pG5Ga"], "2026-11-nitro-mking-page-main-cta", "element1", o),
         T = (0, f.TT)();
@@ -91,11 +91,11 @@ function I(e) {
                 return { disabledButtonText: t, disabledButtonTooltipText: n };
             let o = null != i ? A.WN[(0, _.mH)(i)] : null,
                 d = null != o ? A.ci[o] : null,
-                c = null != r ? A.ci[r] : null;
+                u = null != r ? A.ci[r] : null;
             return (
                 a
                     ? (n = (0, _.Q8)(l) ?? void 0)
-                    : null != c && null != d && d < c
+                    : null != u && null != d && d < u
                       ? ((t = s.intl.string(s.t["2pG5Ga"])), (n = s.intl.string(s.t.jXaaRk)))
                       : null != o && null != r && o === r
                         ? ((t = s.intl.string(s.t.ymSxhy)), (n = s.intl.string(s.t.jXaaRk)))

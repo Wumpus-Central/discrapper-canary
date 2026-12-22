@@ -6,8 +6,8 @@ var i = n(350835),
     l = n(885576),
     o = n(309010),
     d = n(967198),
-    c = n(513425),
-    u = n(886540),
+    u = n(513425),
+    c = n(886540),
     _ = n(499466),
     E = n(735769),
     f = n(260498),
@@ -61,8 +61,8 @@ function L(e) {
     let r = (function (e) {
         let t = f.Ay.getProject(e);
         if (null == t || null == (0, A.fL)(t)) return null;
-        let n = c.A.getMessages(e),
-            i = (0, u.Ji)(n);
+        let n = u.A.getMessages(e),
+            i = (0, c.Ji)(n);
         if (null == i) return null;
         let r = n.slice(0, n.lastIndexOf(i)).findLast((e) => "user" === e.role);
         return (r?.user_id ?? t.owner_user_id) === s.default.getId() ? e : null;
@@ -83,8 +83,8 @@ function L(e) {
 class b extends r.Ay.Store {
     static displayName = "ConjureRichPresenceStore";
     initialize() {
-        (this.waitFor(s.default, c.A, E.A, f.Ay, l.A, o.Ay, d.A),
-            this.syncWith([l.A, o.Ay, d.A, f.Ay, E.A, c.A], () => L({ withGracePeriod: !0 })));
+        (this.waitFor(s.default, u.A, E.A, f.Ay, l.A, o.Ay, d.A),
+            this.syncWith([l.A, o.Ay, d.A, f.Ay, E.A, u.A], () => L({ withGracePeriod: !0 })));
     }
     getActivity() {
         return m;

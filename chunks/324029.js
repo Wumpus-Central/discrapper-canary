@@ -13,8 +13,8 @@ let o = "" === r.Ay.releaseChannel ? "stable" : r.Ay.releaseChannel,
         deleteConfig: () => r.Ay.deleteCs2GsiConfig(o),
         debugLogPayload: (e) => r.Ay.debugLogCs2GsiPayload(e),
     }),
-    c = d.ensureGsiConfigInstalled,
-    u = d.registerGsiHandler,
+    u = d.ensureGsiConfigInstalled,
+    c = d.registerGsiHandler,
     _ = d.unregisterGsiHandler,
     E = d.handleGsiRequest;
 n.d(
@@ -22,8 +22,8 @@ n.d(
     {},
     {
         JX: E,
-        se: c,
-        v_: u,
+        se: u,
+        v_: c,
         xp: function (e) {
             return e === d.getGsiPath();
         },

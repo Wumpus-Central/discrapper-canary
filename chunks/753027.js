@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(723176);
 let o = new a.A("FileSystemStore"),
     d = 10 * s.A.Millis.MINUTE;
-class c extends i.Ay.Store {
+class u extends i.Ay.Store {
     isLowDisk = !1;
     constructor() {
         (super(r.h, {
@@ -40,5 +40,5 @@ class c extends i.Ay.Store {
         }
     }
 }
-let u = new c();
-n.d(t, {}, { A: u });
+let c = new u();
+n.d(t, {}, { A: c });

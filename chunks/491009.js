@@ -6,8 +6,8 @@ var i = n(812729),
     l = n(570138),
     o = n(350835),
     d = n(665260),
-    c = n(855986),
-    u = n(73153),
+    u = n(855986),
+    c = n(73153),
     _ = n(933958),
     E = n(182892),
     f = n(587895),
@@ -26,7 +26,7 @@ function S() {
     }
     return !r()(e, T) && ((T = e), !0);
 }
-class N extends c.Ay.Store {
+class N extends u.Ay.Store {
     static displayName = "FirstPartyRichPresenceStore";
     initialize() {
         this.syncWith(g, S);
@@ -35,7 +35,7 @@ class N extends c.Ay.Store {
         return T;
     }
 }
-let C = new N(u.h);
+let C = new N(c.h);
 var O = n(155718),
     R = n(977556),
     y = n(655116),
@@ -78,15 +78,15 @@ function V() {
             null == n && e?.id != null && (n = t.find((t) => t.id === e.id) ?? null),
             null != n ? (null == B && (B = n.start ?? Date.now()), (d = n)) : (B = null));
     } else B = null;
-    let c = null != d ? h.Ay.getSdkResolutionForPID(d.pid) : void 0,
-        u = null != c && c.type !== p.r.UNRESOLVED ? c.game.id : void 0,
+    let u = null != d ? h.Ay.getSdkResolutionForPID(d.pid) : void 0,
+        c = null != u && u.type !== p.r.UNRESOLVED ? u.game.id : void 0,
         _ = w.A.getRemoteActivities(),
         E =
-            null != u &&
+            null != c &&
             [...e, ..._].some(
                 (e) =>
-                    e.application_id === u ||
-                    f.A.getApplication(e.application_id ?? void 0)?.getCanonicalGameId() === u,
+                    e.application_id === c ||
+                    f.A.getApplication(e.application_id ?? void 0)?.getCanonicalGameId() === c,
             ),
         I =
             null != d &&
@@ -127,7 +127,7 @@ function V() {
 function H(e) {
     return e.platform === l.y.EMBEDDED && !(0, E.e)(e);
 }
-class j extends c.Ay.Store {
+class j extends u.Ay.Store {
     static displayName = "LocalActivityStore";
     initialize() {
         (this.waitFor(f.A, D.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, y.A, b.A), this.syncWith([C], () => V()));
@@ -155,7 +155,7 @@ class j extends c.Ay.Store {
         return null;
     }
 }
-let W = new j(u.h, {
+let W = new j(c.h, {
     ROBLOX_SUBGAME_UPDATE: V,
     ROBLOX_SUBGAME_APPLICATION_FETCH_SUCCESS: V,
     OVERLAY_INITIALIZE: function (e) {

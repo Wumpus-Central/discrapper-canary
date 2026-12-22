@@ -13,8 +13,8 @@ n.d(
                     className: l,
                     style: o,
                     focusProps: d,
-                    onClick: c,
-                    onMouseEnter: u,
+                    onClick: u,
+                    onMouseEnter: c,
                     onDoubleClick: _,
                     onContextMenu: E,
                     onKeyDown: f,
@@ -37,8 +37,8 @@ n.d(
                 ref: L,
                 className: l,
                 style: o,
-                onClick: c,
-                onMouseEnter: u,
+                onClick: u,
+                onMouseEnter: c,
                 onMouseOver: I,
                 onMouseLeave: m,
                 onDoubleClick: _,
@@ -55,7 +55,7 @@ n.d(
                         "aria-expanded": N,
                         "data-list-item-id": C ?? g?.["data-list-item-id"],
                         onClick: (e) => {
-                            (e.stopPropagation(), c?.(e));
+                            (e.stopPropagation(), u?.(e));
                         },
                         onKeyDown: f,
                         onFocus: A,

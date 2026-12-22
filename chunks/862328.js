@@ -5,15 +5,15 @@ var i = n(477900),
     l = n(646514),
     o = n(602853),
     d = n(756790),
-    c = n(622112);
-function u(e) {
+    u = n(622112);
+function c(e) {
     let {
             children: t,
             viewBoxSize: n,
             className: a,
             style: o,
             innerClassName: d,
-            isFolder: u,
+            isFolder: c,
             lowerBadgeSize: _,
             highlight: E,
             badgeMaskStroke: f,
@@ -35,8 +35,8 @@ function u(e) {
         D = `${O}-highlight_mask`,
         v = _?.width != null ? _.width : 16,
         P = _?.height != null ? _.height : 16,
-        M = { width: u ? n : n + 8, height: u ? n : n + 8, x: u ? 0 : -4, y: u ? 0 : -4 },
-        U = u ? 20 : A,
+        M = { width: c ? n : n + 8, height: c ? n : n + 8, x: c ? 0 : -4, y: c ? 0 : -4 },
+        U = c ? 20 : A,
         w = p
             ? (function (e) {
                   switch (e) {
@@ -67,7 +67,7 @@ function u(e) {
     return (0, i.jsxs)(
         "div",
         {
-            className: s()(a, c.iE),
+            className: s()(a, u.iE),
             style: o,
             onFocus: function () {
                 S(!0);
@@ -83,7 +83,7 @@ function u(e) {
                         width: M.width,
                         height: M.height,
                         viewBox: `${M.x} ${M.y} ${M.width} ${M.height}`,
-                        className: s()(c.JW, { [c.Qq]: E, [c.Pm]: !u }),
+                        className: s()(u.JW, { [u.Qq]: E, [u.Pm]: !c }),
                         overflow: "visible",
                         role: "none",
                         children: [
@@ -128,7 +128,7 @@ function u(e) {
                                         ? (0, i.jsx)("use", {
                                               href: `#${L}`,
                                               fill: "white",
-                                              className: s()({ [c.OV]: E }),
+                                              className: s()({ [u.OV]: E }),
                                           })
                                         : (0, i.jsx)("rect", { width: n, height: n, fill: "white" }),
                                     N ? (0, i.jsx)("use", { href: `#${R}`, fill: "black" }) : null,
@@ -155,12 +155,12 @@ function u(e) {
                                 ? (0, i.jsxs)(i.Fragment, {
                                       children: [
                                           (0, i.jsx)("g", {
-                                              className: c.ZD,
+                                              className: u.ZD,
                                               mask: `url(#${b})`,
                                               children: (0, i.jsx)("use", { href: `#${L}` }),
                                           }),
                                           (0, i.jsxs)("g", {
-                                              className: c.e7,
+                                              className: u.e7,
                                               children: [
                                                   null != h ? (0, i.jsx)("use", { href: `#${R}` }) : null,
                                                   null != I ? (0, i.jsx)("use", { href: `#${y}` }) : null,
@@ -174,7 +174,7 @@ function u(e) {
                                     d: w,
                                     stroke: l.A.unsafe_rawColors.BRAND_500.css,
                                     strokeWidth: 2,
-                                    className: c.Zt,
+                                    className: u.Zt,
                                     mask: `url(#${b})`,
                                 }),
                             (0, i.jsx)(
@@ -186,8 +186,8 @@ function u(e) {
                     },
                     "svg",
                 ),
-                null != I ? (0, i.jsx)("div", { className: c.H7, children: I }) : null,
-                null != h ? (0, i.jsx)("div", { className: c.A8, children: h }) : null,
+                null != I ? (0, i.jsx)("div", { className: u.H7, children: I }) : null,
+                null != h ? (0, i.jsx)("div", { className: u.A8, children: h }) : null,
             ],
         },
         `${C}-${N}`,
@@ -205,13 +205,13 @@ n.d(
                     rounded: a = !1,
                     ...s
                 } = e,
-                c = !!s.isFolder,
+                u = !!s.isFolder,
                 _ = (0, d.qK)("BlobMask"),
                 E = (0, o.r)(l.A.modules.guildbar.AVATAR_SIZE),
                 f = (0, o.r)(l.A.modules.guildbar.FOLDER_SIZE),
-                A = !_ && c ? f : E,
+                A = !_ && u ? f : E,
                 h = A / 2;
-            return (0, i.jsx)(u, {
+            return (0, i.jsx)(c, {
                 ...s,
                 selected: t,
                 rounded: a,

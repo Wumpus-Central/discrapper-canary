@@ -9,7 +9,7 @@ var o = n(790782);
 function d(e) {
     a.h.dispatch({ type: "CONJURE_PROJECT_ACK", projectId: e });
 }
-function c(e, t) {
+function u(e, t) {
     return e > 0 || (null != t && 0 !== l.default.getNonTimestampBits(t));
 }
 n.d(
@@ -21,7 +21,7 @@ n.d(
                 [s.Ay],
                 () =>
                     null != e &&
-                    c(s.Ay.getMentionCount(e, o.P.CONJURING_PROJECT), s.Ay.ackMessageId(e, o.P.CONJURING_PROJECT)),
+                    u(s.Ay.getMentionCount(e, o.P.CONJURING_PROJECT), s.Ay.ackMessageId(e, o.P.CONJURING_PROJECT)),
                 [e],
             );
             i.useEffect(() => {
@@ -30,7 +30,7 @@ n.d(
         },
         rW: d,
         tz: function (e) {
-            return c(s.Ay.getMentionCount(e, o.P.CONJURING_PROJECT), s.Ay.ackMessageId(e, o.P.CONJURING_PROJECT));
+            return u(s.Ay.getMentionCount(e, o.P.CONJURING_PROJECT), s.Ay.ackMessageId(e, o.P.CONJURING_PROJECT));
         },
         wB: function (e) {
             i.useLayoutEffect(() => () => d(e), [e]);

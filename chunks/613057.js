@@ -44,7 +44,7 @@ var i,
         (a[(a.INVALID_DRIVE = 2078)] = "INVALID_DRIVE"),
         (a[(a.DISK_FULL = 2080)] = "DISK_FULL"),
         a),
-    c = (((s = {}).IPC = "ipc"), (s.WEBSOCKET = "ws"), (s.HTTP = "http"), (s.POST_MESSAGE = "post_message"), s);
+    u = (((s = {}).IPC = "ipc"), (s.WEBSOCKET = "ws"), (s.HTTP = "http"), (s.POST_MESSAGE = "post_message"), s);
 n.d(
     t,
     {},
@@ -89,6 +89,6 @@ n.d(
         hj: "RPC_LOCAL_SCOPE",
         kw: "RPC_PRIVATE_LIMITED_SCOPE",
         sm: l,
-        z4: c,
+        z4: u,
     },
 );

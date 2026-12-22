@@ -7,10 +7,10 @@ function l() {
 }
 let o = "electron" === a.toLowerCase() ? parseInt(r().version ?? "", 10) : -1,
     d = "firefox" === a.toLowerCase() ? parseInt(r().version ?? "", 10) : -1;
-function c() {
+function u() {
     return d;
 }
-let u = "edge" === a.toLowerCase() ? parseInt(r().version ?? "", 10) : -1,
+let c = "edge" === a.toLowerCase() ? parseInt(r().version ?? "", 10) : -1,
     _ = "safari" === a.toLowerCase() ? parseInt(r().version ?? "", 10) : -1;
 function E() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : navigator.userAgent,
@@ -21,7 +21,7 @@ n.d(
     t,
     {},
     {
-        EL: c,
+        EL: u,
         TM: function () {
             let e = window.navigator,
                 t = e.mediaCapabilities?.decodingInfo != null;
@@ -29,7 +29,7 @@ n.d(
         },
         Z5: l,
         cy: function () {
-            return -1 !== l() || -1 !== o || -1 !== c() || -1 !== u || _ >= 14;
+            return -1 !== l() || -1 !== o || -1 !== u() || -1 !== c || _ >= 14;
         },
         gm: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : navigator.userAgent;

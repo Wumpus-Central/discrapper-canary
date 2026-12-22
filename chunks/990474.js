@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(866665),
     o = n(43990),
     d = n(721768),
-    c = n(842209),
-    u = n(392054),
+    u = n(842209),
+    c = n(392054),
     _ = n(332173),
     E = n(406704),
     f = n(253932),
@@ -36,13 +36,13 @@ function N(e, t, n, i, r) {
         if (null == e) return;
         let a = A.A.getChannel(e);
         if (null == a) return;
-        let { command: s, application: l } = c.EW({ channel: a, type: "channel" }, n, r);
+        let { command: s, application: l } = u.EW({ channel: a, type: "channel" }, n, r);
         if (null != s && s.untranslatedName === t) {
             m._.dispatch(g.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: e });
             let t =
                 null != l
                     ? {
-                          type: u.Hf.APPLICATION,
+                          type: c.Hf.APPLICATION,
                           id: l.id,
                           icon: l.icon,
                           name: l?.bot?.username ?? l.name,
@@ -62,7 +62,7 @@ function C(e) {
             hasUseAppCommandsPerm: I.A.can(g.xBc.USE_APPLICATION_COMMANDS, l),
         })),
         h = void 0 !== l ? { type: "channel", channel: l } : { type: "contextless" },
-        { command: m } = c.D3(h, t.commandKey ?? ""),
+        { command: m } = u.D3(h, t.commandKey ?? ""),
         S = f.D_.useSetting(),
         C = r.useMemo(() => {
             if (null == m || null == l || m.untranslatedName !== t.commandName || S) return !1;
@@ -77,7 +77,7 @@ function C(e) {
                     null != l &&
                         null != t.commandName &&
                         null != t.commandKey &&
-                        N(l.id, t.commandName, t.commandKey, u.Oh.MENTION));
+                        N(l.id, t.commandName, t.commandKey, c.Oh.MENTION));
             },
             [l, t.commandKey, t.commandName],
         );
@@ -104,7 +104,7 @@ n.d(
                     variant: "secondary",
                     onClick: function (e) {
                         (e?.stopPropagation(),
-                            N(r, t.untranslatedName, t.id, u.Oh.POPULAR_COMMANDS, t.applicationId),
+                            N(r, t.untranslatedName, t.id, c.Oh.POPULAR_COMMANDS, t.applicationId),
                             n?.(t.id));
                     },
                     text: `/${t.displayName}`,

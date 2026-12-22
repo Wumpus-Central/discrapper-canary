@@ -52,10 +52,10 @@ class o extends i.Ay.Store {
 function d() {
     l({ closeReason: a.Se.DISMISSED });
 }
-function c() {
+function u() {
     l({ closeReason: a.Se.COMMAND });
 }
-let u = new o(r.h, {
+let c = new o(r.h, {
     APP_LAUNCHER_SHOW: function (e) {
         let { entrypoint: t, activeViewType: n, initialState: i, activeChannelId: r } = e;
         return (
@@ -73,7 +73,7 @@ let u = new o(r.h, {
     CONNECTION_OPEN: d,
     LOGOUT: d,
     CHANNEL_SELECT: d,
-    APPLICATION_COMMAND_SET_ACTIVE_COMMAND: c,
-    APP_LAUNCHER_SET_ACTIVE_COMMAND: c,
+    APPLICATION_COMMAND_SET_ACTIVE_COMMAND: u,
+    APP_LAUNCHER_SET_ACTIVE_COMMAND: u,
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

@@ -5,8 +5,8 @@ var i = n(73153),
     l = n(225142),
     o = n(565586),
     d = n(976860),
-    c = n(95701),
-    u = n(734057),
+    u = n(95701),
+    c = n(734057),
     _ = n(940382),
     E = n(652215),
     f = n(746080);
@@ -80,8 +80,8 @@ n.d(
             },
             openThreadAsSidebar(e) {
                 let { guildId: t, baseChannelId: n, channelId: l, flash: f = !0, details: A } = e,
-                    h = u.A.getChannel(n);
-                null != h && (0, c.oI)(h.type) && !(0, s.rm)()
+                    h = c.A.getChannel(n);
+                null != h && (0, u.oI)(h.type) && !(0, s.rm)()
                     ? (0, d.bG)(E.BVt.CHANNEL(t, l, A.initialMessageId ?? void 0))
                     : (i.h.dispatch({
                           type: "SIDEBAR_VIEW_CHANNEL",

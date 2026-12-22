@@ -1,87 +1,87 @@
-var i = n(477900),
-    l = n(582128),
-    r = n(192308),
-    a = n(509434),
-    o = n(307301),
-    d = n(954040),
-    u = n(165862),
-    c = n(477782),
-    s = n(212613),
-    p = n(342384),
-    A = n(129230),
-    P = n(957565),
-    g = n(998218),
-    C = n(692848),
-    b = n(771855),
-    f = n(403777),
-    x = n(993401),
-    _ = n(652215),
-    h = n(146587);
-n.d(
-    t,
+var t = l(477900),
+    i = l(582128),
+    r = l(192308),
+    o = l(509434),
+    a = l(307301),
+    u = l(954040),
+    d = l(165862),
+    c = l(477782),
+    s = l(212613),
+    p = l(342384),
+    A = l(129230),
+    x = l(957565),
+    j = l(998218),
+    P = l(692848),
+    f = l(771855),
+    g = l(403777),
+    C = l(993401),
+    b = l(652215),
+    I = l(146587);
+l.d(
+    n,
     {},
     {
         A: function (e) {
-            let { user: t, closePopout: n, variant: I, hideIcon: j = !1, ...k } = e,
-                v = l.useRef(null),
-                { application: D, selectedChannel: S, showOpenAppButton: m, isVisible: E } = (0, b.A)(t),
-                R = t.id,
-                O = l.useCallback(() => {
-                    null != D &&
-                        (m
-                            ? ((0, s.hg)(D.id),
-                              (0, r.Oo)((0, f.n1)(R, S?.guild_id)),
-                              n?.(),
-                              A.default.track(_.HAw.APP_PROFILE_OPEN_APP_BUTTON_CLICKED, { application_id: D.id }))
-                            : (0, C.o)({ applicationId: D.id, ...D }));
-                }, [D, m, R, S?.guild_id, n]),
-                y = m ? h.intl.string(h.t["Cia+A8"]) : h.intl.string(h.t.NgXl3C);
-            if (null == D || !E) return null;
-            let { customInstallUrl: F } = D,
-                T = null == F || g.A.isDiscordUrl(F) ? o.PlusSmallIcon : a.LinkExternalSmallIcon,
-                U = m || j ? void 0 : T;
-            return P.p5
-                ? (0, i.jsx)(d.Y, {
-                      targetElementRef: v,
+            let { user: n, closePopout: l, variant: m, hideIcon: v = !1, ...h } = e,
+                k = i.useRef(null),
+                { application: _, selectedChannel: y, showOpenAppButton: D, isVisible: S } = (0, f.A)(n),
+                E = n.id,
+                R = i.useCallback(() => {
+                    null != _ &&
+                        (D
+                            ? ((0, s.hg)(_.id),
+                              (0, r.Oo)((0, g.n1)(E, y?.guild_id)),
+                              l?.(),
+                              A.default.track(b.HAw.APP_PROFILE_OPEN_APP_BUTTON_CLICKED, { application_id: _.id }))
+                            : (0, P.o)({ applicationId: _.id, ..._ }));
+                }, [_, D, E, y?.guild_id, l]),
+                F = D ? I.intl.string(I.t["Cia+A8"]) : I.intl.string(I.t.NgXl3C);
+            if (null == _ || !S) return null;
+            let { customInstallUrl: O } = _,
+                B = null == O || j.A.isDiscordUrl(O) ? a.PlusSmallIcon : o.LinkExternalSmallIcon,
+                N = D || v ? void 0 : B;
+            return x.p5
+                ? (0, t.jsx)(u.Y, {
+                      targetElementRef: k,
                       renderPopout: (e) => {
-                          let { closePopout: t } = e;
-                          return (0, i.jsx)(u.W, {
+                          let { closePopout: n } = e;
+                          return (0, t.jsx)(d.W, {
                               "data-menu-migrated-auto": !0,
                               navId: "user-bot-profile-add-app",
-                              onClose: t,
-                              "aria-label": h.intl.string(h.t.dbkxVm),
+                              onClose: n,
+                              "aria-label": I.intl.string(I.t.dbkxVm),
                               onSelect: void 0,
-                              children: (0, i.jsx)(c.rX, {
-                                  children: (0, i.jsx)(c.Dr, {
+                              children: (0, t.jsx)(c.rX, {
+                                  children: (0, t.jsx)(c.Dr, {
                                       id: "copy",
-                                      label: h.intl.string(h.t.XWDihq),
-                                      action: () => (0, P.C)((0, p.V)(D)),
+                                      label: I.intl.string(I.t.XWDihq),
+                                      action: () => (0, x.C)((0, p.V)(_)),
                                   }),
                               }),
                           });
                       },
                       children: (e) => {
-                          let { onClick: t, ...n } = e;
-                          return (0, i.jsx)(x.FD, {
-                              buttonRef: v,
+                          let { onClick: n, ...l } = e;
+                          return (0, t.jsx)(C.FD, {
+                              buttonRef: k,
                               action: "PRESS_ADD_APP",
-                              text: y,
-                              icon: U,
-                              onContextMenu: t,
-                              onClick: O,
-                              variant: I,
-                              ...n,
-                              ...k,
+                              text: F,
+                              icon: N,
+                              onContextMenu: n,
+                              onClick: R,
+                              variant: m,
+                              ...l,
+                              ...h,
                           });
                       },
                   })
-                : (0, i.jsx)(x.FD, {
+                : (0, t.jsx)(C.FD, {
                       action: "PRESS_ADD_APP",
-                      text: y,
-                      icon: U,
-                      onClick: O,
-                      variant: I ?? "primary",
-                      ...k,
+                      text: F,
+                      icon: N,
+                      onClick: R,
+                      variant: m ?? "primary",
+                      ...h,
                   });
         },
     },

@@ -9,7 +9,7 @@ var i,
     d = n(146587),
     h = (((i = {}).RESTRICTING = "restricting"), (i.EXPANDING = "expanding"), i);
 let C = r.Qd;
-function A(e) {
+function _(e) {
     switch (e) {
         case C.ACTIVITY_STATUS_OFF:
             return 2;
@@ -21,18 +21,18 @@ function A(e) {
             return -1;
     }
 }
-let _ = new Map([
+let A = new Map([
     [r.KP.FRIENDS_AND_ALL_GUILDS, C.ACTIVITY_STATUS_OFF],
     [r.KP.FRIENDS_AND_SMALL_GUILDS, C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS],
     [r.KP.FRIENDS_ONLY, C.ACTIVITY_STATUS_ON],
 ]);
 function E(e) {
-    return _.get(e) ?? C.ACTIVITY_STATUS_OFF;
+    return A.get(e) ?? C.ACTIVITY_STATUS_OFF;
 }
 function f(e, t) {
     if (e === t) return null;
-    let n = A(e),
-        i = A(t);
+    let n = _(e),
+        i = _(t);
     if (n < 0 || i < 0) return null;
     let r = i < n ? "restricting" : "expanding",
         l = (0, u.Kk)(),
@@ -111,7 +111,7 @@ n.d(
         gS: function (e, t) {
             let n = E(t),
                 i = l._Z.getSetting();
-            if (i === n || A(E(e)) > A(n) != A(i) > A(n)) return null;
+            if (i === n || _(E(e)) > _(n) != _(i) > _(n)) return null;
             let s = f(i, n);
             if (null == s) return null;
             let a = (function (e) {

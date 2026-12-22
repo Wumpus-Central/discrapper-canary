@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(616356),
     o = n(46653),
     d = n(734057),
-    c = n(24898),
-    u = n(576705),
+    u = n(24898),
+    c = n(576705),
     _ = n(290863),
     E = n(994500),
     f = n(894768),
@@ -19,13 +19,13 @@ var i = n(582128),
 let T = Object.freeze([]),
     S = {
         ApplicationStreamingStore: l.A,
-        MediaEngineStore: c.Ay,
+        MediaEngineStore: u.Ay,
         PresenceStore: _.A,
         RelationshipStore: E.A,
         SelfPresenceStore: f.A,
         UserProfileStore: h.A,
     },
-    N = { ChannelStore: d.A, PermissionStore: u.A, PresenceStore: _.A, VoiceStateStore: A.A },
+    N = { ChannelStore: d.A, PermissionStore: c.A, PresenceStore: _.A, VoiceStateStore: A.A },
     C = { ...S, ...N },
     O = Object.freeze({ voiceActivity: void 0, voiceChannel: void 0, voiceState: void 0 });
 function R(e) {
@@ -96,13 +96,13 @@ n.d(
             let { userId: t, currentUserId: n, guildId: a } = e,
                 s = (0, r.bG)([o.default], () => n ?? o.default.getId()),
                 I = (0, r.cf)(
-                    [l.A, c.Ay, _.A, E.A, f.A, h.A],
+                    [l.A, u.Ay, _.A, E.A, f.A, h.A],
                     () =>
                         R(
                             { userId: t, currentUserId: s, guildId: a },
                             {
                                 ApplicationStreamingStore: l.A,
-                                MediaEngineStore: c.Ay,
+                                MediaEngineStore: u.Ay,
                                 PresenceStore: _.A,
                                 RelationshipStore: E.A,
                                 SelfPresenceStore: f.A,
@@ -112,11 +112,11 @@ n.d(
                     [s, a, t],
                 ),
                 p = (0, r.cf)(
-                    [d.A, u.A, _.A, A.A],
+                    [d.A, c.A, _.A, A.A],
                     () =>
                         y(
                             { userId: t, guildId: a },
-                            { ChannelStore: d.A, PermissionStore: u.A, PresenceStore: _.A, VoiceStateStore: A.A },
+                            { ChannelStore: d.A, PermissionStore: c.A, PresenceStore: _.A, VoiceStateStore: A.A },
                         ),
                     [a, t],
                 );

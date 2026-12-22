@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(7467),
     o = n.n(l),
     d = n(855986),
-    c = n(449275),
-    u = n(773669),
+    u = n(449275),
+    c = n(773669),
     _ = n(163950);
 function E(e) {
     let {
@@ -28,8 +28,8 @@ function E(e) {
         I = r.useMemo(() => t.toDate(), [t]),
         p = r.useMemo(() => a?.toDate(), [a]),
         m = r.useMemo(() => n?.toDate(), [n]),
-        g = (0, d.bG)([u.default], () => u.default.locale),
-        T = (0, c.QO)(),
+        g = (0, d.bG)([c.default], () => c.default.locale),
+        T = (0, u.QO)(),
         S = r.useRef(null),
         N = r.useCallback((e) => {
             let t = e.currentTarget;

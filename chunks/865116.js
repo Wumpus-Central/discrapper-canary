@@ -98,9 +98,9 @@ class d extends r.Ay.DeviceSettingsStore {
             });
     }
 }
-let c = new d(a.h, {
+let u = new d(a.h, {
     DEV_TOOLS_DEV_SETTING_SET: function (e) {
         !1 === e.value ? delete o[e.toggle] : (o[e.toggle] = e.value);
     },
 });
-n.d(t, {}, { Ay: c, gO: l, xW: s });
+n.d(t, {}, { Ay: u, gO: l, xW: s });

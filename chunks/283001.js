@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(126600),
     o = n(837381),
     d = n(317097),
-    c = n(319060),
-    u = n(602853),
+    u = n(319060),
+    c = n(602853),
     _ = n(646514),
     E = n(331322),
     f = n(866323),
@@ -36,7 +36,7 @@ var i = n(477900),
 function x(e) {
     let { guildId: t, animate: n } = e,
         r = (0, S.bG)([M.A], () => M.A.getGuild(t), [t]),
-        a = (0, u.r)(_.A.modules.guildbar.AVATAR_SIZE);
+        a = (0, c.r)(_.A.modules.guildbar.AVATAR_SIZE);
     return null == r
         ? (0, i.jsx)("div", {
               className: s()(G.VL, G.zU),
@@ -81,8 +81,8 @@ function F(e) {
             mentionCount: l = 0,
             isMentionLowImportance: o,
             conjureOnlyMentions: d = !1,
-            tooltipName: c,
-            folderGroupId: u,
+            tooltipName: u,
+            folderGroupId: c,
             folderButtonContent: E,
             onClick: f,
             onContextMenu: A,
@@ -129,10 +129,10 @@ function F(e) {
                 "aria-setsize": g,
                 "aria-posinset": T,
                 "aria-expanded": n,
-                "aria-owns": u,
+                "aria-owns": c,
                 children: [
                     (0, i.jsx)(y.A, {
-                        children: w.intl.formatToPlainString(w.t["90/DwM"], { folderName: c, mentions: l }),
+                        children: w.intl.formatToPlainString(w.t["90/DwM"], { folderName: u, mentions: l }),
                     }),
                     (0, i.jsx)(L.Q, {
                         "aria-hidden": !0,
@@ -162,13 +162,13 @@ var B = n(531053),
     j = n(550591),
     W = n(114329),
     Y = n(937067);
-let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
+let K = (0, m.xI)(u.A.FOLDER_ITEM_ANIMATION_DURATION),
     $ = (0, h.P)(E.B),
     z = r.memo(function (e) {
         var t;
         let n,
             a,
-            c,
+            u,
             {
                 folderNode: E,
                 setNodeRef: h,
@@ -212,20 +212,20 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
             ed = r.useCallback((e) => {
                 er(e);
             }, []),
-            ec = r.useCallback(
+            eu = r.useCallback(
                 (e) => {
                     (("ArrowRight" === e.key && !S) || ("ArrowLeft" === e.key && S)) && M();
                 },
                 [M, S],
             ),
-            eu = null != Z && "" !== Z ? Z : null != L && "" !== L ? L : w.intl.string(w.t.xV9hVh),
+            ec = null != Z && "" !== Z ? Z : null != L && "" !== L ? L : w.intl.string(w.t.xV9hVh),
             e_ = (0, o.Vd)(`${J}`),
             eE = `folder-items-${J}`,
             ef =
                 ((t = ee.length),
-                (n = (0, u.r)(_.A.modules.guildbar.FOLDER_SIZE)),
-                (a = (0, u.r)(_.A.modules.guildbar.AVATAR_SIZE)),
-                t * (a + (c = (0, u.r)(_.A.space.SPACE_XS))) - c + (c - (n - a) / 2) + (0, u.r)(_.A.space.SPACE_4)),
+                (n = (0, c.r)(_.A.modules.guildbar.FOLDER_SIZE)),
+                (a = (0, c.r)(_.A.modules.guildbar.AVATAR_SIZE)),
+                t * (a + (u = (0, c.r)(_.A.space.SPACE_XS))) - u + (u - (n - a) / 2) + (0, c.r)(_.A.space.SPACE_4)),
             eA = (0, f.p)(!el && S, {
                 from: { height: 0 },
                 enter: { height: 1 },
@@ -243,7 +243,7 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                         unread: y,
                     }),
                     (0, i.jsx)(j.A, {
-                        text: eu,
+                        text: ec,
                         disabled: D,
                         selected: m,
                         disableWrapper: !0,
@@ -254,7 +254,7 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                   }
                                 : void 0,
                             className: s()(G.MJ, { [G.L0]: "icon" === z || es, [Y.oR]: !el && ei && !S }),
-                            "data-dnd-name": eu,
+                            "data-dnd-name": ec,
                             children: el
                                 ? (0, i.jsx)(V.A, { isFolder: !0 })
                                 : (0, i.jsx)(F, {
@@ -265,12 +265,12 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                       mentionCount: C,
                                       isMentionLowImportance: O,
                                       conjureOnlyMentions: R,
-                                      tooltipName: eu,
+                                      tooltipName: ec,
                                       folderGroupId: eE,
                                       onClick: U ?? M,
                                       onContextMenu: x,
                                       onHoverChange: en,
-                                      onKeyDown: ec,
+                                      onKeyDown: eu,
                                       treeItemProps: e_,
                                       folderButtonContent: X,
                                       "aria-setsize": q,
@@ -278,7 +278,7 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                   }),
                         }),
                     }),
-                    b ? (0, i.jsx)(B.Ay, { name: eu, targetNode: E, onDragOverChanged: ed }) : null,
+                    b ? (0, i.jsx)(B.Ay, { name: ec, targetNode: E, onDragOverChanged: ed }) : null,
                 ],
             }),
             ep = (0, W.rk)(E.color),
@@ -311,7 +311,7 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                         )
                     );
                 }),
-                b && S ? (0, i.jsx)(B.qv, { name: eu, targetNode: E }) : null,
+                b && S ? (0, i.jsx)(B.qv, { name: ec, targetNode: E }) : null,
             ],
         });
     });

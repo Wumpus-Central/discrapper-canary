@@ -6,8 +6,8 @@ var i = n(350835),
     l = n(714114),
     o = n(773669),
     d = n(734057),
-    c = n(576705),
-    u = n(290863),
+    u = n(576705),
+    c = n(290863),
     _ = n(994500),
     E = n(287809),
     f = n(977997),
@@ -32,8 +32,8 @@ function P(e) {
     if (!_.A.isFriend(e)) return null;
     let t = E.default.getUser(e);
     if (null == t) return null;
-    let n = u.A.getStatus(e),
-        r = u.A.getActivities(e),
+    let n = c.A.getStatus(e),
+        r = c.A.getActivities(e),
         a = r.findIndex((e) => {
             let { type: t } = e;
             return t === i.$.PLAYING || t === i.$.COMPETING;
@@ -278,9 +278,9 @@ class ee extends r.Ay.PersistedStore {
         ((O = e?.groupingMode ?? m.Vj.ACTIVE_NOW),
             (R = e?.voiceGroupingEnabled ?? !0),
             K(),
-            this.waitFor(d.A, o.default, c.A, u.A, _.A, E.default, f.A),
+            this.waitFor(d.A, o.default, u.A, c.A, _.A, E.default, f.A),
             this.syncWith([o.default], Z),
-            this.syncWith([c.A], J));
+            this.syncWith([u.A], J));
     }
     getState() {
         return { groupingMode: O, voiceGroupingEnabled: R };

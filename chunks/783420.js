@@ -6,8 +6,8 @@ var r = n(855986),
     l = n(822123),
     o = n(976860),
     d = n(780964),
-    c = n(766075),
-    u = n(287809),
+    u = n(766075),
+    c = n(287809),
     _ = n(166403),
     E = n(416226),
     f = n(77528),
@@ -33,7 +33,7 @@ n.d(
                     shouldDisallowPlanSelection: y = !1,
                     children: L,
                 } = e,
-                b = (0, r.bG)([u.default], () => u.default.getCurrentUser()),
+                b = (0, r.bG)([c.default], () => c.default.getCurrentUser()),
                 D = (0, r.bG)([_.A], () => _.A.getPremiumTypeSubscription()),
                 { analyticsLocations: v } = (0, s.Ay)(),
                 P = (0, f.V)(),
@@ -43,7 +43,7 @@ n.d(
                     if ((e.preventDefault(), null == b))
                         return void (0, o.pX)(h.BVt.LOGIN, { source: "premium_subscribe_button" });
                     if ((t?.(e), D?.status === h.Dmq.ACCOUNT_HOLD)) {
-                        ((0, l.xf)(), (0, c.openUserSettings)(d.WebUserSettings.NITRO_PANEL), m?.(!1));
+                        ((0, l.xf)(), (0, u.openUserSettings)(d.WebUserSettings.NITRO_PANEL), m?.(!1));
                         return;
                     }
                     if (!b.isClaimed())
@@ -75,7 +75,7 @@ n.d(
                     let r = M ? P.subscriptionTrial?.id : null,
                         s = h.btD.BUY;
                     null != r ? (s = h.btD.TRIAL) : O && (s = h.btD.GIFT);
-                    let u = {
+                    let c = {
                         isGift: O,
                         initialPlanId: R,
                         subscriptionTier: I,
@@ -90,8 +90,8 @@ n.d(
                         confirmationFooter: C,
                     };
                     y && null != R
-                        ? (0, A.A)({ ...u, initialPlanId: R, shouldDisallowPlanSelection: !0 })
-                        : (0, A.A)(u);
+                        ? (0, A.A)({ ...c, initialPlanId: R, shouldDisallowPlanSelection: !0 })
+                        : (0, A.A)(c);
                 },
             });
         },

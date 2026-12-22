@@ -6,8 +6,8 @@ var i,
     l = n(5180),
     o = n(976860),
     d = n(378570),
-    c = n(734057),
-    u = n(217366),
+    u = n(734057),
+    c = n(217366),
     _ = n(994500),
     E = n(309010),
     f = n(741961),
@@ -24,7 +24,7 @@ function S(e, t) {
             isTabSwitch: i = !1,
             transitionExtras: r,
         } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-        s = c.A.getChannel(e);
+        s = u.A.getChannel(e);
     n && !i && null != s && s.isGuildVocal() && a.A.updateChatOpen(e, !0);
     let l = i ? { ...r, state: { ...r?.state, restoreSavedScroll: !0 } } : r;
     null != t ? (0, o.pX)(g.BVt.CHANNEL(t, e), { openChannel: !0, ...l }) : (0, d.iN)(e, l);
@@ -70,7 +70,7 @@ function O(e, t) {
         ...("tab_click" === n
             ? (function (e) {
                   if ("channel" !== e.kind) return { mention_count: 0, had_unread_dot: !1, had_typing_indicator: !1 };
-                  let t = u.Ay.getMentionCount(e.channelId),
+                  let t = c.Ay.getMentionCount(e.channelId),
                       n = A.Ay.isGuildOrCategoryOrChannelMuted(e.guildId, e.channelId),
                       i =
                           0 === t &&
@@ -84,7 +84,7 @@ function O(e, t) {
                           })(e.channelId);
                   return {
                       mention_count: t,
-                      had_unread_dot: 0 === t && !i && !n && u.Ay.hasUnread(e.channelId),
+                      had_unread_dot: 0 === t && !i && !n && c.Ay.hasUnread(e.channelId),
                       had_typing_indicator: i,
                   };
               })(e)
@@ -220,7 +220,7 @@ n.d(
             if (i < 0 || i >= n.entries.length) return "noop";
             let a = n.entries[i];
             if ("route" === a.kind) t = () => N(a, T);
-            else if (null != c.A.getChannel(a.channelId)) t = () => S(a.channelId, a.guildId, T);
+            else if (null != u.A.getChannel(a.channelId)) t = () => S(a.channelId, a.guildId, T);
             else {
                 if (null == a.guildId) return "noop";
                 let { guildId: e, channelId: n } = a;
@@ -288,7 +288,7 @@ n.d(
             r.h.dispatch({ type: "CHANNEL_TABS_SAVE_SCROLL_POSITION", key: e, scrollTop: t });
         },
         oZ: function (e) {
-            (0, m.Z6)("showCallViewOnJoin") && c.A.getChannel(e)?.isGuildVocal() === !0 && a.A.updateChatOpen(e, !1);
+            (0, m.Z6)("showCallViewOnJoin") && u.A.getChannel(e)?.isGuildVocal() === !0 && a.A.updateChatOpen(e, !1);
         },
         ug: L,
     },

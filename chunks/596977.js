@@ -8,7 +8,7 @@ var i = n(91242),
 function d(e) {
     return "string" == typeof e && "" !== e ? e : void 0;
 }
-let c = {
+let u = {
     [o.e$_.OPEN_CONTEXT_MENU]: (e) =>
         "custom" !== e.args.type
             ? { result: { opened: !0 }, answered: "opened, no selection to make" }
@@ -93,8 +93,8 @@ let c = {
     [o.e$_.OPEN_INVITE_DIALOG]: () => ({ result: void 0, answered: "opened" }),
     [o.e$_.OPEN_SHARE_MOMENT_DIALOG]: () => ({ result: void 0, answered: "opened" }),
 };
-Object.keys(c);
-let u = { drain: () => [], end: () => {}, iframeId: null },
+Object.keys(u);
+let c = { drain: () => [], end: () => {}, iframeId: null },
     _ = [];
 function E(e) {
     let t = _.find((t) => t.iframeId === e.iframeId),
@@ -114,9 +114,9 @@ function E(e) {
                               answered: "screen capture allowed for the selected game capture",
                           }
                     : null;
-            })(e) ?? (null != t ? (c[e.cmd]?.(e) ?? null) : null);
+            })(e) ?? (null != t ? (u[e.cmd]?.(e) ?? null) : null);
     if (null == n) return null;
-    let { result: r, answered: d, options: u, subject: E } = n;
+    let { result: r, answered: d, options: c, subject: E } = n;
     return (
         null != t &&
             e.cmd !== o.e$_.GET_DEVICE_PERMISSIONS &&
@@ -124,7 +124,7 @@ function E(e) {
             t.recorded.push({
                 command: e.cmd,
                 answered: d,
-                ...(null != u && u.length > 0 ? { options: u } : {}),
+                ...(null != c && c.length > 0 ? { options: c } : {}),
                 ...(null != E ? { subject: E } : {}),
             }),
         { result: r }
@@ -146,7 +146,7 @@ n.d(
             };
         },
         uE: function (e, t) {
-            if (null == e) return u;
+            if (null == e) return c;
             let n = { iframeId: e, recorded: [] };
             return (
                 t?.beneathBatches === !0 ? _.push(n) : _.unshift(n),

@@ -6,7 +6,7 @@ var i = n(582128),
     l = n(971276),
     o = n(887947),
     d = n(157695);
-let c = (0, n(945810).mj)({
+let u = (0, n(945810).mj)({
     name: "2026-11-ad-refresh-immediate-on-focus",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -23,10 +23,10 @@ let c = (0, n(945810).mj)({
         9: { enabled: !0 },
     },
 });
-var u = n(107195),
+var c = n(107195),
     _ = n(577090);
 function E(e, t, n, i, r) {
-    if (!(!(0, l.s)() || (e.length > 0 && e.every((e) => (0, u.sv)(e))))) {
+    if (!(!(0, l.s)() || (e.length > 0 && e.every((e) => (0, c.sv)(e))))) {
         if ("focused" !== a.A.getState()) {
             e.length > 0 && (0, o.F)(t, Math.min(...e.map((e) => e.ttlMillis)), r);
             return;
@@ -36,11 +36,11 @@ function E(e, t, n, i, r) {
 }
 function f(e, t) {
     let { fetch: n, callerSource: l, refetchOnFocus: o } = t,
-        { enabled: u } = c.useConfig(
+        { enabled: c } = u.useConfig(
             { location: e === s.p9.QUEST_HOME_BANNER_DESKTOP ? _.rE.QUEST_HOME_HERO : _.rE.QUESTS_BAR },
             { autoTrackExposure: null != e && null == o },
         ),
-        f = o ?? u,
+        f = o ?? c,
         A = a.A.useState(),
         h = f ? A : null,
         I = (0, r.bG)([d.A], () => (null == e ? null : d.A.getAdDecisionsForPlacement(e)), [e]);

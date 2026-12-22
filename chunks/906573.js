@@ -5,10 +5,10 @@ var i = n(855986),
 let l = new Set(),
     o = new a.Z(),
     d = 0;
-function c() {
+function u() {
     return (o.clear(), (d = 0), !0);
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "ContextualReferralDismissalsStore";
     initialize() {
         this.waitFor(s.A);
@@ -29,9 +29,9 @@ class u extends i.Ay.Store {
         return o.shouldFetch();
     }
 }
-let _ = new u(r.h, {
-    CONNECTION_OPEN: c,
-    LOGOUT: c,
+let _ = new c(r.h, {
+    CONNECTION_OPEN: u,
+    LOGOUT: u,
     CONTEXTUAL_REFERRAL_UPSELL_DISMISSALS_FETCH_START: function () {
         return !o.isLoading() && (o.setLoading(), !0);
     },

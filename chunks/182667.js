@@ -1,4 +1,4 @@
-n.d(t, { i: () => u, x: () => E });
+n.d(t, { i: () => c, x: () => E });
 var i = n(972347),
     r = n(507821),
     a = n(654186);
@@ -190,14 +190,14 @@ class d {
         }
     };
 }
-let c = new WeakMap();
-function u(e, t) {
-    let n = c.get(e);
+let u = new WeakMap();
+function c(e, t) {
+    let n = u.get(e);
     if (null == n || n.userId !== t) {
-        (n?.connection.close(), (n = { connection: new s(e, t), users: 0, userId: t }), c.set(e, n));
+        (n?.connection.close(), (n = { connection: new s(e, t), users: 0, userId: t }), u.set(e, n));
         let i = n;
         i.connection.on(a.I.Disconnect, () => {
-            c.get(e) === i && c.delete(e);
+            u.get(e) === i && u.delete(e);
         });
     }
     n.users++;
@@ -206,7 +206,7 @@ function u(e, t) {
     return {
         connection: i.connection,
         release() {
-            r || ((r = !0), 0 == --i.users && (i.connection.close(), c.get(e) === i && c.delete(e)));
+            r || ((r = !0), 0 == --i.users && (i.connection.close(), u.get(e) === i && u.delete(e)));
         },
     };
 }
@@ -216,7 +216,7 @@ function E(e, t, n) {
     if (null == i || i.userId !== t) {
         i?.owner.close();
         let n = new d(
-            () => u(e, t),
+            () => c(e, t),
             () => {
                 _.get(e)?.owner === n && _.delete(e);
             },

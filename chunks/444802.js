@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(207560),
     o = n(253932),
     d = n(287809),
-    c = n(652215);
-function u(e) {
+    u = n(652215);
+function c(e) {
     let { setting: t, isDm: n = !1, isFriend: i = !1 } = e;
     if (null != t && t !== a.TO.UNSET_EXPLICIT_CONTENT_REDACTION) return t;
     let o = d.default.getCurrentUser();
@@ -29,9 +29,9 @@ function _(e) {
 function E(e) {
     let t = e ?? o.qN.getSetting();
     return {
-        goreContentGuilds: u({ setting: t?.goreContentGuilds }),
-        goreContentNonFriendDm: u({ setting: t?.goreContentNonFriendDm, isDm: !0 }),
-        goreContentFriendDm: u({ setting: t?.goreContentFriendDm, isDm: !0, isFriend: !0 }),
+        goreContentGuilds: c({ setting: t?.goreContentGuilds }),
+        goreContentNonFriendDm: c({ setting: t?.goreContentNonFriendDm, isDm: !0 }),
+        goreContentFriendDm: c({ setting: t?.goreContentFriendDm, isDm: !0, isFriend: !0 }),
     };
 }
 n.d(
@@ -40,9 +40,9 @@ n.d(
     {
         T4: E,
         WX: function () {
-            return i.useMemo(() => c.MVz.EXPLICIT_MEDIA_REDACTION, []);
+            return i.useMemo(() => u.MVz.EXPLICIT_MEDIA_REDACTION, []);
         },
-        gC: u,
+        gC: c,
         jj: _,
         qY: function (e) {
             let t = E();

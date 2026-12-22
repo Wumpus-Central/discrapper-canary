@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(834730),
     o = n(423814),
     d = n(77528),
-    c = n(465794),
-    u = n(511484),
+    u = n(465794),
+    c = n(511484),
     _ = n(832608),
     E = n(976860),
     f = n(287809),
@@ -24,8 +24,8 @@ n.d(
             let t = (0, d.V)(),
                 n = (0, o.O)(),
                 a = (0, r.bG)([f.default], () => A.Ay.isPremium(f.default.getCurrentUser())),
-                s = t?.subscriptionTrial?.skuId === p.pe.TIER_2 || (0, u.U9)(n, p.pe.TIER_2);
-            return (0, i.jsx)(c.A, {
+                s = t?.subscriptionTrial?.skuId === p.pe.TIER_2 || (0, c.U9)(n, p.pe.TIER_2);
+            return (0, i.jsx)(u.A, {
                 ...e,
                 subscriptionTier: p.pe.TIER_2,
                 buttonTextOverride: s

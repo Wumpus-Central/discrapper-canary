@@ -6,8 +6,8 @@ var i = n(73153),
     l = n(574172),
     o = n(976860),
     d = n(288254),
-    c = n(734057),
-    u = n(24898),
+    u = n(734057),
+    c = n(24898),
     _ = n(115560),
     E = n(192308),
     f = n(890615),
@@ -42,13 +42,13 @@ let U = {
                 opensChannel: o,
                 isAppStartupNavigation: d,
             } = e,
-            { fromGuildId: c, fromChannelId: u } = P;
+            { fromGuildId: u, fromChannelId: c } = P;
         i.h.dispatch({
             type: "CHANNEL_SELECT",
             guildId: t === M.ME ? null : t,
             channelId: n,
-            fromGuildId: c,
-            fromChannelId: u,
+            fromGuildId: u,
+            fromChannelId: c,
             messageId: r,
             jumpType: a,
             source: s,
@@ -64,18 +64,18 @@ let U = {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
             a = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
             s = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-            l = c.A.getChannel(e),
+            l = u.A.getChannel(e),
             P = l?.getGuildId();
         l?.isGuildVocalOrThread() && ((0, r.qR)(l) || (0, d.BV)(l))
             ? (0, o.pX)(M.BVt.CHANNEL(P, e))
-            : u.Ay.isSupported() &&
-              (null != e && u.Ay.getMediaEngine().interact(),
+            : c.Ay.isSupported() &&
+              (null != e && c.Ay.getMediaEngine().interact(),
               (function (e, t) {
                   let r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                       a = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
                       { lockVoiceStateForResume: s = !1, bypassIdleUpdate: l = !1 } =
                           arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
-                      o = c.A.getChannel(e),
+                      o = u.A.getChannel(e),
                       d = D.A.getCurrentClientVoiceChannelId(t ?? null) === e,
                       P = null != o ? L.A.getCheck(o.guild_id) : null;
                   if (!(null != t && (0, A.V)(t)) && (null == P || P.canChat || (0, h.pC)(o))) {
@@ -120,7 +120,7 @@ let U = {
                       (r && (0, p.PX)(),
                           (function (e, t, n) {
                               let r = C.Ay.getVoiceChannelId(),
-                                  a = c.A.getChannel(r);
+                                  a = u.A.getChannel(r);
                               if (null == t && null != r && null != a) {
                                   let t,
                                       r,
@@ -145,8 +145,8 @@ let U = {
                                               ...((e = (0, g.i)(O.default.getCurrentUser())),
                                               {
                                                   video_device_name:
-                                                      u.Ay.getVideoDevices()[u.Ay.getVideoDeviceId()]?.name,
-                                                  video_hardware_scaling_enabled: u.Ay.getHardwareEncoding(),
+                                                      c.Ay.getVideoDevices()[c.Ay.getVideoDeviceId()]?.name,
+                                                  video_hardware_scaling_enabled: c.Ay.getHardwareEncoding(),
                                                   video_effect_type: (0, S.wC)(e),
                                                   video_effect_detail: (0, S._V)(e),
                                               }),

@@ -5,8 +5,8 @@ var i,
     l,
     o,
     d,
-    c,
     u,
+    c,
     _ = n(873298),
     E = (((i = {}).BAD = "bad"), (i.NEUTRAL = "neutral"), (i.GOOD = "good"), i),
     f =
@@ -82,8 +82,8 @@ var h =
         (d.DESYNC = "DESYNC"),
         (d.NO_GAME_AUDIO = "NO_GAME_AUDIO"),
         d),
-    T = (((c = {}).FREEFORM = "FREEFORM"), (c.TOXIC_OR_INAPPROPRIATE = "TOXIC_OR_INAPPROPRIATE"), c),
-    S = (((u = {}).UNSPECIFIED = "UNSPECIFIED"), (u.SELF = "SELF"), (u.SOMEONE = "SOMEONE"), (u.OTHERS = "OTHERS"), u);
+    T = (((u = {}).FREEFORM = "FREEFORM"), (u.TOXIC_OR_INAPPROPRIATE = "TOXIC_OR_INAPPROPRIATE"), u),
+    S = (((c = {}).UNSPECIFIED = "UNSPECIFIED"), (c.SELF = "SELF"), (c.SOMEONE = "SOMEONE"), (c.OTHERS = "OTHERS"), c);
 n.d(
     t,
     { MW: () => _.iL },

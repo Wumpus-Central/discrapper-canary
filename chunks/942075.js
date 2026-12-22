@@ -8,12 +8,12 @@ var l = n(652215),
 function d(e) {
     return e;
 }
-function c(e, t) {
+function u(e, t) {
     let n = a.A.getGuild(e),
         i = t?.total_months_subscribed ?? 0;
     return { guild: n, totalMonthsSubscribed: i, showWithDuration: i > 0, isRenewal: t?.is_renewal ?? !1 };
 }
-function u(e) {
+function c(e) {
     let {
             username: t,
             usernameOnClickHandler: n = d,
@@ -21,7 +21,7 @@ function u(e) {
             guildId: r,
             roleSubscriptionData: a,
         } = e,
-        { guild: s, totalMonthsSubscribed: u, showWithDuration: _, isRenewal: E } = c(r, a);
+        { guild: s, totalMonthsSubscribed: c, showWithDuration: _, isRenewal: E } = u(r, a);
     return {
         content: _ ? (E ? o.t.Iy66M7 : o.t.eCgb2W) : E ? o.t.mPTTdv : o.t.mYjFFx,
         formatParams: {
@@ -30,7 +30,7 @@ function u(e) {
             guildName: s?.name,
             handleGuildNameClick: i,
             tierName: a?.tier_name,
-            months: u,
+            months: c,
         },
     };
 }
@@ -46,7 +46,7 @@ n.d(
                     guildId: r,
                     roleSubscriptionData: a,
                 } = e,
-                { content: s, formatParams: l } = u({
+                { content: s, formatParams: l } = c({
                     username: t,
                     usernameOnClickHandler: n,
                     roleSubscriptionOnClickHandler: i,
@@ -64,11 +64,11 @@ n.d(
                     guildId: a,
                     roleSubscriptionData: s,
                 } = e,
-                { guild: u, totalMonthsSubscribed: _, showWithDuration: E, isRenewal: f } = c(a, s);
+                { guild: c, totalMonthsSubscribed: _, showWithDuration: E, isRenewal: f } = u(a, s);
             return (
                 (t = E ? (f ? o.t.OQ0OUy : o.t["+N9bxq"]) : f ? o.t.OxP1NC : o.t["6Z1E+7"]),
                 o.intl.formatToParts(t, {
-                    guildName: u?.name,
+                    guildName: c?.name,
                     tierName: s?.tier_name,
                     username: n,
                     usernameOnClick: i,
@@ -88,7 +88,7 @@ n.d(
                     guildId: r,
                     roleSubscriptionData: a,
                 } = e,
-                { content: s, formatParams: l } = u({
+                { content: s, formatParams: l } = c({
                     username: t,
                     usernameOnClickHandler: n,
                     roleSubscriptionOnClickHandler: i,

@@ -5,7 +5,7 @@ var i = n(855986),
 let l = { lastViewedPath: null, lastViewedNonVoicePath: null },
     o = l,
     d = "LAST_VIEWED_PATH";
-class c extends i.Ay.PersistedStore {
+class u extends i.Ay.PersistedStore {
     static displayName = "DefaultRouteStore";
     static persistKey = "DefaultRouteStore";
     static migrations = [
@@ -31,7 +31,7 @@ class c extends i.Ay.PersistedStore {
         return o;
     }
 }
-let u = new c(a.h, {
+let c = new u(a.h, {
     SAVE_LAST_ROUTE: function (e) {
         let { path: t } = e;
         return ((o.lastViewedPath = t), !0);
@@ -44,4 +44,4 @@ let u = new c(a.h, {
         o = { lastViewedPath: null, lastViewedNonVoicePath: null };
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

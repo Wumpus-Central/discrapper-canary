@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(806163),
     o = n(939249),
     d = n(140735),
-    c = n(646514),
-    u = n(602853),
+    u = n(646514),
+    c = n(602853),
     _ = n(240248),
     E = n(570001);
 let f = [18, 18, 16, 16, 14, 12, 10];
@@ -48,7 +48,7 @@ n.d(
                     },
                     [R, S, N],
                 ),
-                L = (0, u.r)(c.A.modules.guildbar.AVATAR_SIZE);
+                L = (0, c.r)(u.A.modules.guildbar.AVATAR_SIZE);
             return (0, i.jsxs)(o.D, {
                 ...O,
                 onClick: y,

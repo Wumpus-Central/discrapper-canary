@@ -43,7 +43,7 @@ function d(e, t, n) {
         }
     }
 }
-let c = new o(
+let u = new o(
     {
         LOGOUT: (e, t) => t.clear(),
         BACKGROUND_SYNC: (e, t) => t.clear(),
@@ -80,4 +80,4 @@ let c = new o(
     },
     r.P4.getCachedBridgedStoreMode(),
 );
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

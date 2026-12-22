@@ -14,8 +14,8 @@ let o = l.U.F6,
         [l.U.Home, "home"],
         [l.U.End, "end"],
     ]),
-    c = new Set(["tab", "shift+tab", "down", "up", "left", "right", "home", "end"]);
-var u =
+    u = new Set(["tab", "shift+tab", "down", "up", "left", "right", "home", "end"]);
+var c =
     (((i = {})[(i.KEYBOARD_KEY = 0)] = "KEYBOARD_KEY"),
     (i[(i.MOUSE_BUTTON = 1)] = "MOUSE_BUTTON"),
     (i[(i.KEYBOARD_MODIFIER_KEY = 2)] = "KEYBOARD_MODIFIER_KEY"),
@@ -419,4 +419,4 @@ var A =
         (s[(s.Back = 3)] = "Back"),
         (s[(s.Forward = 4)] = "Forward"),
         s);
-n.d(t, { N$: () => l.U }, { C8: _, G1: d, Nu: f, RX: I, V8: E, Yy: c, dh: h, g$: A, mi: o, zY: u });
+n.d(t, { N$: () => l.U }, { C8: _, G1: d, Nu: f, RX: I, V8: E, Yy: u, dh: h, g$: A, mi: o, zY: c });

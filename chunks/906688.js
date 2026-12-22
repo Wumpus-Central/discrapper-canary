@@ -14,20 +14,20 @@ let C = {
         locked: r.A.unsafe_rawColors.PRIMARY_400.css,
         unlocked: r.A.unsafe_rawColors.GREEN_330.css,
     },
-    A = {
+    _ = {
         trophy: r.A.unsafe_rawColors.PRIMARY_400.css,
         locked: r.A.unsafe_rawColors.PRIMARY_400.css,
         unlocked: r.A.unsafe_rawColors.GREEN_330.css,
     };
-function _(e) {
+function A(e) {
     let { achievementId: t, unlocked: n, size: r = s._3.SIZE_40 } = e,
-        _ = (0, c.Ay)(),
+        A = (0, c.Ay)(),
         E = (0, d.vM)(t);
     if (null == E) return null;
     let f = (0, s.Kj)(r),
         { name: g, rarity: p } = E,
         { color: T } = (0, d.ag)(p),
-        m = (0, l.M)(_) ? C : A,
+        m = (0, l.M)(A) ? C : _,
         S = (f.size - f.offset - 2 * f.stroke) * 0.8,
         N = f.size - f.stroke,
         I = { width: 0.4 * S, height: 0.4 * S },
@@ -53,4 +53,4 @@ function _(e) {
         ],
     });
 }
-((_.Sizes = s._3), n.d(t, {}, { A: _ }));
+((A.Sizes = s._3), n.d(t, {}, { A: A }));

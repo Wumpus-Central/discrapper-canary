@@ -6,7 +6,7 @@ var i = n(485845),
     l = n(505527),
     o = n(815807),
     d = n(652215);
-class c extends a.A {
+class u extends a.A {
     type;
     content;
     attachments;
@@ -38,14 +38,14 @@ class c extends a.A {
         return (0, r.Lt)(this.flags, e);
     }
 }
-class u extends a.A {
+class c extends a.A {
     message;
     moderatorReport;
     constructor(e) {
-        (super(), (this.message = new c(e.message)), (this.moderatorReport = e.moderator_report ?? null));
+        (super(), (this.message = new u(e.message)), (this.moderatorReport = e.moderator_report ?? null));
     }
 }
-let _ = class extends c {
+let _ = class extends u {
     id;
     channel_id;
     author;
@@ -266,10 +266,10 @@ let _ = class extends c {
                 return r;
             }),
             { count: a, burst_count: s, count_details: d } = r[i] ?? {},
-            c = d?.normal ?? 0,
-            u = d?.burst ?? 0,
+            u = d?.normal ?? 0,
+            c = d?.burst ?? 0,
             _ = d?.vote ?? 0;
-        return (-1 !== i && a <= 0 && s <= 0 && c <= 0 && u <= 0 && _ <= 0 && r.splice(i, 1), this.set("reactions", r));
+        return (-1 !== i && a <= 0 && s <= 0 && u <= 0 && c <= 0 && _ <= 0 && r.splice(i, 1), this.set("reactions", r));
     }
     removeReactionsForEmoji(e) {
         return this.set(
@@ -314,7 +314,7 @@ n.d(
         _c: function (e) {
             return (0, r.Lt)(e.flags, d.pr7.IS_COMPONENTS_V2);
         },
-        go: c,
-        vF: u,
+        go: u,
+        vF: c,
     },
 );

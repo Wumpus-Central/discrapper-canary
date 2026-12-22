@@ -2,8 +2,8 @@ n.d(t, { A: () => k });
 var r = n(477900),
     i = n(582128),
     l = n(503698),
-    a = n.n(l),
-    s = n(837381),
+    s = n.n(l),
+    a = n(837381),
     u = n(741918),
     o = n(646514),
     c = n(866665),
@@ -53,16 +53,16 @@ function E(e) {
         y = (0, I.A)(`shop-variants-group-${t.storeListingId}-${E}`, u.Gl.HORIZONTAL);
     return 0 === h.length
         ? null
-        : (0, r.jsx)(s.hD, {
+        : (0, r.jsx)(a.hD, {
               navigator: y,
-              children: (0, r.jsx)(s.PR, {
+              children: (0, r.jsx)(a.PR, {
                   children: (e) => {
-                      let { ref: i, ...s } = e;
+                      let { ref: i, ...a } = e;
                       return (0, r.jsxs)("div", {
-                          className: a()({ [_.yZ]: o, [_.sz]: !o, [_.LV]: c }, _.lO),
+                          className: s()({ [_.yZ]: o, [_.sz]: !o, [_.LV]: c }, _.lO),
                           ref: i,
-                          ...s,
-                          tabIndex: -1 === f ? -1 : s.tabIndex,
+                          ...a,
+                          tabIndex: -1 === f ? -1 : a.tabIndex,
                           children: [
                               h.map((e, t) =>
                                   (0, r.jsx)(
@@ -109,7 +109,7 @@ function b(e) {
             onTrackClick: I,
             parentTabIndex: m,
         } = e,
-        { onFocus: g, ...v } = (0, s.rm)(`shop-variants-group-${t.storeListingId}-${t.variantLabel}`),
+        { onFocus: g, ...v } = (0, a.rm)(`shop-variants-group-${t.storeListingId}-${t.variantLabel}`),
         { isPurchased: x } = (0, h.h)(t),
         E = i.useCallback(
             (e) => {
@@ -127,7 +127,7 @@ function b(e) {
             onClick: E,
             onMouseEnter: o,
             onMouseLeave: p,
-            className: a()(_.bP, { [_.wH]: l }),
+            className: s()(_.bP, { [_.wH]: l }),
             style: { backgroundColor: t.variantValue, zIndex: f },
             ...v,
             tabIndex: -1 === m ? -1 : v.tabIndex,
@@ -145,7 +145,7 @@ function y(e) {
 }
 function R(e) {
     let { zIndex: t, isSelected: n, onOverflowClick: l, storeListingId: u, onTrackClick: o, parentTabIndex: c } = e,
-        { onFocus: p, ...I } = (0, s.rm)(`shop-variants-group-${u}-overflow`),
+        { onFocus: p, ...I } = (0, a.rm)(`shop-variants-group-${u}-overflow`),
         m = i.useCallback(
             (e) => {
                 (e.stopPropagation(), o?.(C.sH.VARIANT_CLICK_MORE), l(e), p());
@@ -155,7 +155,7 @@ function R(e) {
     return (0, r.jsx)(d.D, {
         "aria-label": A.intl.string(A.t["+0zcgs"]),
         onClick: m,
-        className: a()(_.bP, _.V3, { [_.wH]: n }),
+        className: s()(_.bP, _.V3, { [_.wH]: n }),
         style: { zIndex: t },
         ...I,
         tabIndex: -1 === c ? -1 : I.tabIndex,
@@ -168,8 +168,8 @@ let k = function (e) {
             isCollapsed: n = !1,
             wrap: i = !1,
             onVariantEnter: l,
-            onVariantExit: a,
-            overflowProps: s,
+            onVariantExit: s,
+            overflowProps: a,
             onTrackClick: u,
             parentTabIndex: o,
         } = e,
@@ -178,10 +178,10 @@ let k = function (e) {
         ? (0, r.jsx)(E, {
               product: c,
               onVariantEnter: l,
-              onVariantExit: a,
+              onVariantExit: s,
               isCollapsed: n,
               wrap: i,
-              overflowProps: s,
+              overflowProps: a,
               onTrackClick: u,
               parentTabIndex: o,
           })

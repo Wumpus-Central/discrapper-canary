@@ -6,8 +6,8 @@ var i,
     l = n(73153),
     o = n(188321),
     d = n(284016),
-    c = n(413599),
-    u = n(253932),
+    u = n(413599),
+    c = n(253932),
     _ = n(617617),
     E = n(353835),
     f = n(652215),
@@ -83,8 +83,8 @@ function N() {
         !m.officialMessageStyleExplicitlySet &&
         !!(
             "default" === m.officialMessageStyle &&
-            c.A.theme === f.NJ8.LIGHT &&
-            (null != (e = u.eh.getSetting()).backgroundGradientPresetId ||
+            u.A.theme === f.NJ8.LIGHT &&
+            (null != (e = c.eh.getSetting()).backgroundGradientPresetId ||
                 (e.customUserThemeSettings?.colors?.length ?? 0) > 0)
         ) &&
         ((m.officialMessageStyle = "no_text_color"), !0)
@@ -241,14 +241,14 @@ class O extends a.Ay.DeviceSettingsStore {
         return m.keyboardNavigationExplainerModalSeen;
     }
     get messageGroupSpacing() {
-        return null != m.messageGroupSpacing ? m.messageGroupSpacing : 16 * !u.hH.getSetting();
+        return null != m.messageGroupSpacing ? m.messageGroupSpacing : 16 * !c.hH.getSetting();
     }
     get isMessageGroupSpacingIncreased() {
-        let e = 16 * !u.hH.getSetting();
+        let e = 16 * !c.hH.getSetting();
         return this.messageGroupSpacing > e;
     }
     get isMessageGroupSpacingDecreased() {
-        let e = 16 * !u.hH.getSetting();
+        let e = 16 * !c.hH.getSetting();
         return this.messageGroupSpacing < e;
     }
     get isSubmitButtonEnabled() {

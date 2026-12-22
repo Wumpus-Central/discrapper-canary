@@ -6,8 +6,8 @@ var i,
     l = n(573648),
     o = n(643068),
     d = n(652215),
-    c = n(146587);
-let u = {};
+    u = n(146587);
+let c = {};
 function _(e, t) {
     return t.map((t) => e + t);
 }
@@ -16,7 +16,7 @@ function E(e) {
 }
 function f(e, t) {
     e.forEach((e) => {
-        u[e] = t;
+        c[e] = t;
     });
 }
 var A =
@@ -48,24 +48,24 @@ n.d(
                 n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
             switch (e) {
                 case 1:
-                    return c.intl.string(c.t.HumZAi);
+                    return u.intl.string(u.t.HumZAi);
                 case 2:
-                    return c.intl.string(c.t.gmCUFw);
+                    return u.intl.string(u.t.gmCUFw);
                 case 3:
-                    return c.intl.string(c.t["Ql/e9Y"]);
+                    return u.intl.string(u.t["Ql/e9Y"]);
                 case 4:
-                    return c.intl.string(c.t.Op8B3O);
+                    return u.intl.string(u.t.Op8B3O);
                 case 5:
-                    return c.intl.string(c.t["/3vIRd"]);
+                    return u.intl.string(u.t["/3vIRd"]);
                 case 6:
-                    if (null != t && !n) return c.intl.formatToPlainString(c.t.EIUjRy, { vanityUrl: t });
-                    return c.intl.string(c.t.dGiD1O);
+                    if (null != t && !n) return u.intl.formatToPlainString(u.t.EIUjRy, { vanityUrl: t });
+                    return u.intl.string(u.t.dGiD1O);
                 case 7:
-                    return c.intl.string(c.t.vdu7oS);
+                    return u.intl.string(u.t.vdu7oS);
                 case 8:
-                    return c.intl.string(c.t["9/ZreX"]);
+                    return u.intl.string(u.t["9/ZreX"]);
                 default:
-                    return c.intl.string(c.t.DvMBkS);
+                    return u.intl.string(u.t.DvMBkS);
             }
         },
         UP: A,
@@ -78,22 +78,22 @@ n.d(
         },
         uY: function (e, t) {
             t.forEach((t) => {
-                u[e + t] = 3;
+                c[e + t] = 3;
             });
         },
         v8: function (e) {
             switch (e) {
                 case "twitch":
-                    return c.intl.string(c.t.AVGAkw);
+                    return u.intl.string(u.t.AVGAkw);
                 case "youtube":
-                    return c.intl.string(c.t.PHSAsn);
+                    return u.intl.string(u.t.PHSAsn);
                 default:
-                    return c.intl.string(c.t.gmCUFw);
+                    return u.intl.string(u.t.gmCUFw);
             }
         },
         vk: async function (e, t) {
             let n = _(e, t),
-                i = n.filter((e) => u[e] <= 1).map(E);
+                i = n.filter((e) => c[e] <= 1).map(E);
             if (0 === i.length) return [];
             f(n, 2);
             try {
@@ -111,8 +111,8 @@ n.d(
                 });
                 let l = _(e, s),
                     o = i.filter((e) => !s.includes(e)),
-                    c = _(e, o);
-                return (f(l, 3), f(c, 0), a);
+                    u = _(e, o);
+                return (f(l, 3), f(u, 0), a);
             } catch (e) {
                 f(n, 0);
             }

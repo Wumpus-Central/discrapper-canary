@@ -6,8 +6,8 @@ var i = n(478437),
     l = n(596344),
     o = n(309010),
     d = n(45787),
-    c = n(884883),
-    u = n(158390),
+    u = n(884883),
+    c = n(158390),
     _ = n(73153),
     E = n(966608),
     f = n(439372),
@@ -25,8 +25,8 @@ class T extends f.A {
         GIFT_INTENT_DISMISSALS_FETCH_FAILURE: () => this.onReconcileSettled(!1),
         LOGOUT: () => this.onLogout(),
     };
-    stores = new Map([[c.A, () => this.onPremiumGiftingIntentStoreChange()]]);
-    reconcileBackoff = new u.A(m, g);
+    stores = new Map([[u.A, () => this.onPremiumGiftingIntentStoreChange()]]);
+    reconcileBackoff = new c.A(m, g);
     isReconciling = !1;
     heldGiftingPromptSystemMessage = !1;
     lastReconciledDismissalAtMs = new Map();
@@ -43,14 +43,14 @@ class T extends f.A {
         this.isReconcileEligible() && this.attemptReconcileFetch();
     };
     isReconcileEligible() {
-        return c.A.getFriendAnniversaries().length > 0;
+        return u.A.getFriendAnniversaries().length > 0;
     }
     getServerDismissalTimestampMs() {
         return Number(h.A.settings.userContent?.lastGiftIntentDismissedAtMs ?? "0");
     }
     attemptReconcileFetch() {
         let e = this.getServerDismissalTimestampMs();
-        c.A.getLastKnownGiftIntentDismissedAtMs() >= e ||
+        u.A.getLastKnownGiftIntentDismissedAtMs() >= e ||
             this.isReconciling ||
             ((this.isReconciling = !0), (0, d.qH)(e));
     }
@@ -81,11 +81,11 @@ class T extends f.A {
     }
     maybeRetryHeldGiftingPromptSystemMessage() {
         !this.heldGiftingPromptSystemMessage ||
-            c.A.getLastKnownGiftIntentDismissedAtMs() < this.getServerDismissalTimestampMs() ||
+            u.A.getLastKnownGiftIntentDismissedAtMs() < this.getServerDismissalTimestampMs() ||
             ((this.heldGiftingPromptSystemMessage = !1), this.sendGiftingPromptSystemMessagesIfEligible());
     }
     shouldHoldGiftingPromptSystemMessageForServerReconcile() {
-        return c.A.getLastKnownGiftIntentDismissedAtMs() < this.getServerDismissalTimestampMs();
+        return u.A.getLastKnownGiftIntentDismissedAtMs() < this.getServerDismissalTimestampMs();
     }
     trySendGiftingPromptSystemMessage(e, t, n, i) {
         return this.shouldHoldGiftingPromptSystemMessageForServerReconcile()
@@ -119,7 +119,7 @@ let N = new (class extends T {
         if (!a.oz.getSetting()) return;
         let r = o.Ay.getChannelId(),
             s = l.A.isReady(e);
-        c.A.isGiftIntentMessageInCooldown(n) ||
+        u.A.isGiftIntentMessageInCooldown(n) ||
             e !== r ||
             (s
                 ? this.trySendGiftingPromptSystemMessage(e, t, n, i) && (0, d.xs)(n)
@@ -131,7 +131,7 @@ let N = new (class extends T {
         let t = s.A.getChannel(e);
         if (null != t && this.isChannelEligible(t)) {
             let e = new Set(t.recipients),
-                n = c.A.getFriendAnniversaries().filter((t) => e.has(t));
+                n = u.A.getFriendAnniversaries().filter((t) => e.has(t));
             if (n.length > 0) {
                 let e = n[0];
                 this.maybeSendGiftingPromptSystemMessageDelayed(t.id, S.np.FRIEND_ANNIVERSARY, e, S.l1.SEND_MESSAGE);

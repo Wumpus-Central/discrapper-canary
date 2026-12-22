@@ -6,8 +6,8 @@ var r = n(435558),
     l = n(665260),
     o = n(855986),
     d = n(620632),
-    c = n(451988),
-    u = n(933681),
+    u = n(451988),
+    c = n(933681),
     _ = n(73153),
     E = n(933958),
     f = n(874850);
@@ -62,8 +62,8 @@ var P = n(970278),
 let eo = new p.A("ReadStateStore");
 __OVERLAY__ && (i = n(373954).default);
 let ed = en.hVb.VIEW_CHANNEL | en.hVb.READ_MESSAGE_HISTORY,
-    ec = J.Ay.getChannelId(),
-    eu = null,
+    eu = J.Ay.getChannelId(),
+    ec = null,
     e_ = null,
     eE = null,
     ef = new Set(),
@@ -297,8 +297,8 @@ class eP {
             _persisted: l,
             loadedMessages: o,
             _lastMessageId: d,
-            _lastMessageTimestamp: c,
-            _ackMessageId: u,
+            _lastMessageTimestamp: u,
+            _ackMessageId: c,
             _ackMessageTimestamp: _,
             ackPinTimestamp: E,
             lastPinTimestamp: f,
@@ -320,8 +320,8 @@ class eP {
                 _persisted: l,
                 loadedMessages: o,
                 _lastMessageId: d,
-                _lastMessageTimestamp: c,
-                _ackMessageId: u,
+                _lastMessageTimestamp: u,
+                _ackMessageId: c,
                 _ackMessageTimestamp: _,
                 ackPinTimestamp: E,
                 lastPinTimestamp: f,
@@ -338,8 +338,8 @@ class eP {
             _guildId: i,
             _persisted: l,
             _lastMessageId: d,
-            _lastMessageTimestamp: c,
-            _ackMessageId: u,
+            _lastMessageTimestamp: u,
+            _ackMessageId: c,
             _ackMessageTimestamp: _,
             ackPinTimestamp: E,
             lastPinTimestamp: f,
@@ -363,8 +363,8 @@ class eP {
             _isJoinedThread: l,
             _persisted: o,
             loadedMessages: d,
-            _lastMessageId: c,
-            _lastMessageTimestamp: u,
+            _lastMessageId: u,
+            _lastMessageTimestamp: c,
             _ackMessageId: _,
             _ackMessageTimestamp: E,
             ackPinTimestamp: f,
@@ -386,8 +386,8 @@ class eP {
                 : ((this._isActiveThread = s ?? !1), (this._isJoinedThread = l ?? !1)),
             (this._persisted = !1 !== o),
             (this.loadedMessages = d ?? !1),
-            (this._lastMessageId = c),
-            (this._lastMessageTimestamp = u),
+            (this._lastMessageId = u),
+            (this._lastMessageTimestamp = c),
             (this._ackMessageId = _),
             (this._ackMessageTimestamp = E),
             (this.ackPinTimestamp = f),
@@ -652,7 +652,7 @@ class eP {
                     P.A.hasLoaded(n.guild_id) &&
                         V.default
                             .keys(P.A.getThreadsForParent(n.guild_id, i))
-                            .every((e) => e8.hasOpenedThread(e) || 0 > V.default.compare(e, r.ackMessageId)) &&
+                            .every((e) => e4.hasOpenedThread(e) || 0 > V.default.compare(e, r.ackMessageId)) &&
                         r.ack({
                             trackAnalytics: !0,
                             location: {
@@ -1027,11 +1027,11 @@ function e$(e) {
     return eP.clear(t.id);
 }
 function ez() {
-    let e = j.Ay.getCurrentSidebarChannelId(ec),
+    let e = j.Ay.getCurrentSidebarChannelId(eu),
         t = !1;
     return (
-        eu !== e
-            ? ((t = eQ(eu)), eq({ previousChannelId: eu, newChannelId: e }), (eu = e))
+        ec !== e
+            ? ((t = eQ(ec)), eq({ previousChannelId: ec, newChannelId: e }), (ec = e))
             : (t =
                   eF(
                       {
@@ -1073,7 +1073,7 @@ function eJ(e) {
     let { channelId: t, messageId: n, manual: i, newMentionCount: r } = e,
         a = eP.get(t);
     return i
-        ? ((t === ec || t === eu) && ef.add(t), a.rebuildChannelState(n, !0, r), a.clearOutgoingAck(), !0)
+        ? ((t === eu || t === ec) && ef.add(t), a.rebuildChannelState(n, !0, r), a.clearOutgoingAck(), !0)
         : n !== a._ackMessageId && a.ack({ messageId: n, local: !0, trackAnalytics: !1 });
 }
 function eZ(e) {
@@ -1299,7 +1299,7 @@ class e6 extends o.Ay.Store {
         return em.getAllChannelIdsForWindowId(e);
     }
 }
-let e8 = new e6(_.h, {
+let e4 = new e6(_.h, {
         BACKGROUND_SYNC_CHANNEL_MESSAGES: function (e) {
             let { changesByChannelId: t } = e;
             for (let e in t) {
@@ -1386,10 +1386,10 @@ let e8 = new e6(_.h, {
         },
         OVERLAY_INITIALIZE: function (e) {
             let { readStates: t, selectedChannelId: n } = e;
-            (eO(), (eE = null), eq({ previousChannelId: ec, newChannelId: n }), (ec = n));
+            (eO(), (eE = null), eq({ previousChannelId: eu, newChannelId: n }), (eu = n));
             let i = j.Ay.getCurrentSidebarChannelId(n);
-            (eq({ previousChannelId: eu, newChannelId: i }),
-                (eu = i),
+            (eq({ previousChannelId: ec, newChannelId: i }),
+                (ec = i),
                 eP.clearAll(),
                 t.forEach((e) => {
                     let t = eP.get(e.channelId);
@@ -1404,7 +1404,7 @@ let e8 = new e6(_.h, {
                     let t = e.type ?? es.P.CHANNEL;
                     e.type = t;
                     let n = eP._readStates.get(t) ?? new Map();
-                    (n.set(e.channelId, (0, u.pp)(e, eP)), eP._readStates.has(t) || eP._readStates.set(t, n));
+                    (n.set(e.channelId, (0, c.pp)(e, eP)), eP._readStates.has(t) || eP._readStates.set(t, n));
                 }));
         },
         GUILD_CREATE: function (e) {
@@ -1449,8 +1449,8 @@ let e8 = new e6(_.h, {
             )
                 return !1;
             let d = eP.get(r),
-                c = d.hasUnread(),
-                u = null != d.lastMessageId && d.lastMessageId >= a.id;
+                u = d.hasUnread(),
+                c = null != d.lastMessageId && d.lastMessageId >= a.id;
             d.lastMessageId = a.id;
             let _ = W.A.getBasicChannel(r);
             if (null != a.author && null != o && a.author.id === o.id && !en.MRS.SELF_MENTIONABLE_SYSTEM.has(a.type))
@@ -1497,8 +1497,8 @@ let e8 = new e6(_.h, {
             if (
                 (null == d.oldestUnreadMessageId || d.oldestUnreadMessageIdStale
                     ? (d.oldestUnreadMessageId = a.id)
-                    : c || (0, D.i$)() === r || (d.oldestUnreadMessageId = a.id),
-                !u && d.unreadCount++,
+                    : u || (0, D.i$)() === r || (d.oldestUnreadMessageId = a.id),
+                !c && d.unreadCount++,
                 !(
                     Q.A.isBlockedOrIgnoredForMessage(a) ||
                     (a.type === en.lAJ.RECIPIENT_REMOVE && _?.type === en.rbe.GROUP_DM)
@@ -1583,10 +1583,10 @@ let e8 = new e6(_.h, {
                 ((e.ackMessageIdAtChannelSelect = e.ackMessageId ?? V.default.fromTimestamp(e.getAckTimestamp())),
                     e.recordLastViewedTime());
             }
-            (eq({ previousChannelId: ec, newChannelId: t }), eq({ previousChannelId: eu, newChannelId: n }));
+            (eq({ previousChannelId: eu, newChannelId: t }), eq({ previousChannelId: ec, newChannelId: n }));
             let r = !1;
-            (ec !== t && ((r = eQ(ec) || r), (r = eQ(eu) || r)),
-                (ec === t || (i?.type != null && en.kvI.GUILD_THREADS_ONLY.has(i.type))) &&
+            (eu !== t && ((r = eQ(eu) || r), (r = eQ(ec) || r)),
+                (eu === t || (i?.type != null && en.kvI.GUILD_THREADS_ONLY.has(i.type))) &&
                     (r =
                         eF(
                             {
@@ -1603,7 +1603,7 @@ let e8 = new e6(_.h, {
             }
             return (
                 (r = a !== e_ || r),
-                ec === t &&
+                eu === t &&
                     (r =
                         eF(
                             {
@@ -1613,8 +1613,8 @@ let e8 = new e6(_.h, {
                             },
                             n,
                         ) || r),
-                (ec = t),
-                (eu = n),
+                (eu = t),
+                (ec = n),
                 r
             );
         },
@@ -1739,7 +1739,7 @@ let e8 = new e6(_.h, {
             ((t = n.filter(
                 (e) =>
                     W.A.getChannel(e.channelId)?.isForumLikeChannel() === !0 ||
-                    (null != e.messageId && e8.hasUnreadOrMentions(e.channelId, e.readStateType)),
+                    (null != e.messageId && e4.hasUnreadOrMentions(e.channelId, e.readStateType)),
             )),
                 t.forEach((e) => {
                     let { channelId: t, messageId: n, readStateType: i } = e;
@@ -1781,7 +1781,7 @@ let e8 = new e6(_.h, {
                                 ((eh.length = 0), (eI = !1));
                                 return;
                             }
-                            (await (0, c.BK)(1e3), e(t));
+                            (await (0, u.BK)(1e3), e(t));
                         })(r)));
         },
         ENABLE_AUTOMATIC_ACK: function (e) {
@@ -1970,4 +1970,4 @@ let e8 = new e6(_.h, {
             );
         },
     }),
-    e5 = e8;
+    e5 = e4;

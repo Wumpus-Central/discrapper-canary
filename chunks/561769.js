@@ -1,8 +1,8 @@
 var r = n(582128),
     i = n(575593),
     l = n(164636),
-    a = n(688810),
-    s = n(821925),
+    s = n(688810),
+    a = n(821925),
     u = n(129230),
     o = n(857512),
     c = n(590180),
@@ -46,8 +46,8 @@ n.d(
         },
         Vm: function (e) {
             let { flattenProductVariants: t, productOverride: n } = r.useContext(C),
-                { legacyProduct: i, storefrontProduct: a } = (0, l.cf)(
-                    [c.A, s.A],
+                { legacyProduct: i, storefrontProduct: s } = (0, l.cf)(
+                    [c.A, a.A],
                     () => {
                         if (null != n) return { legacyProduct: void 0, storefrontProduct: void 0 };
                         let r =
@@ -56,21 +56,21 @@ n.d(
                                 : c.A.getCategoryForProduct(e)?.products.find((t) => t.skuId === e);
                         return {
                             legacyProduct: r,
-                            storefrontProduct: null == r ? s.A.getProductsForSku(e)?.[0] : void 0,
+                            storefrontProduct: null == r ? a.A.getProductsForSku(e)?.[0] : void 0,
                         };
                     },
                     [e, t, n],
                 ),
-                u = null == n && null == i && null == a;
+                u = null == n && null == i && null == s;
             r.useEffect(() => {
                 u && "" !== e && p.p.requestProducts([e]);
             }, [u, e]);
             let o = r.useMemo(
                 () =>
-                    null != a
-                        ? (I.A.fromStorefrontProductRecord(a, { flattenVariantSkuId: !0 === t ? e : void 0 }) ?? void 0)
+                    null != s
+                        ? (I.A.fromStorefrontProductRecord(s, { flattenVariantSkuId: !0 === t ? e : void 0 }) ?? void 0)
                         : void 0,
-                [a, t, e],
+                [s, t, e],
             );
             return n ?? i ?? o;
         },
@@ -79,10 +79,10 @@ n.d(
         },
         ql: function (e, t, n) {
             let i = (0, d.Mk)(),
-                s = i?.tab,
+                a = i?.tab,
                 u = (0, o.uM)(),
                 { standalonePreview: p, flattenProductVariants: I } = r.useContext(C),
-                { analyticsLocations: v } = (0, a.Ay)(t),
+                { analyticsLocations: v } = (0, s.Ay)(t),
                 x = (0, l.bG)([c.A], () => c.A.getCategoryForProduct(e.skuId)),
                 A = (0, f.Q)(e),
                 _ = (0, m.rb)(e, A).skuId,
@@ -95,7 +95,7 @@ n.d(
                               flattenVariants: I,
                               analyticsLocations: v,
                               analyticsSource: t,
-                              tab: s,
+                              tab: a,
                               returnRef: E,
                               initialVariantSkuId: _,
                               cardId: u?.cardId,
@@ -109,13 +109,13 @@ n.d(
                               analyticsLocations: v,
                               analyticsSource: t,
                               returnRef: E,
-                              tab: s,
+                              tab: a,
                               cardId: u?.cardId,
                               sessionId: u?.sessionId,
                               tilePosition: u?.tilePosition,
                           });
                 },
-                [e, _, s, x, p, I, t, v, n, u?.cardId, u?.sessionId, u?.tilePosition],
+                [e, _, a, x, p, I, t, v, n, u?.cardId, u?.sessionId, u?.tilePosition],
             );
         },
         v3: C,

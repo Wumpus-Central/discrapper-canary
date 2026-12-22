@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(73153),
     o = n(734057),
     d = n(309010),
-    c = n(967198),
-    u = n(652215);
+    u = n(967198),
+    c = n(652215);
 let _ = {},
     E = {};
 function f() {
@@ -24,7 +24,7 @@ function f() {
 class A extends a.Ay.Store {
     static displayName = "CallStore";
     initialize() {
-        this.waitFor(o.A, d.Ay, c.A);
+        this.waitFor(o.A, d.Ay, u.A);
     }
     getCall(e) {
         return _[e];
@@ -88,7 +88,7 @@ let h = new A(l.h, {
             (delete E[t],
                 1 !== e.indexOf("all") && (e = null),
                 s.Bo.post({
-                    url: u.Rsh.CALL_RING(t),
+                    url: c.Rsh.CALL_RING(t),
                     body: { recipients: e },
                     oldFormErrors: !0,
                     rejectWithError: !0,

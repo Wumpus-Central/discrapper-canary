@@ -6,8 +6,8 @@ let s = new r.E([], a.$G.OPEN_USER_SETTINGS, { location: "open user settings" })
 var l = n(593643),
     o = n(186369),
     d = n(581007),
-    c = n(164696);
-let u = (0, n(600975).C)({
+    u = n(164696);
+let c = (0, n(600975).C)({
         kind: "guild",
         id: "2026-04_voice_call_trigger_point",
         label: "Voice Call Trigger Point Experiment",
@@ -15,7 +15,7 @@ let u = (0, n(600975).C)({
         defaultConfig: { enabled: !1 },
         treatments: [{ id: 1, label: "Treatment", config: { enabled: !0 } }],
     }),
-    _ = new r.E([o.S, d.aC, c.Ay, u, l._U], a.$G.VOICE_CALL, { location: "voice call initiated" });
+    _ = new r.E([o.S, d.aC, u.Ay, c, l._U], a.$G.VOICE_CALL, { location: "voice call initiated" });
 class E extends i.A {
     actions = {
         VOICE_CHANNEL_SELECT: this.handleVoiceChannelSelect,

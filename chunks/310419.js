@@ -7,8 +7,8 @@ var i,
     o = n(212534);
 n(684249);
 var d = n(435220),
-    c = n(652215),
-    u =
+    u = n(652215),
+    c =
         (((i = {}).HOME = "home"),
         (i.SEARCH = "search"),
         (i.APPLICATION = "application"),
@@ -43,8 +43,8 @@ n.d(
             let {
                 location: { pathname: e, search: t },
             } = (0, l.JK)();
-            if (null != (0, s.B)(e, { path: c.BVt.GLOBAL_DISCOVERY_APPS, exact: !0 })) return { type: "home" };
-            if (null != (0, s.B)(e, { path: c.BVt.GLOBAL_DISCOVERY_APPS_SEARCH, exact: !0 })) {
+            if (null != (0, s.B)(e, { path: u.BVt.GLOBAL_DISCOVERY_APPS, exact: !0 })) return { type: "home" };
+            if (null != (0, s.B)(e, { path: u.BVt.GLOBAL_DISCOVERY_APPS_SEARCH, exact: !0 })) {
                 let e = new URLSearchParams(t),
                     n = { type: "search" },
                     i = e.get("q");
@@ -54,18 +54,18 @@ n.d(
                 let a = Number(e.get("page"));
                 return (null != a && a > 1 && (n.page = a), n);
             }
-            let n = (0, s.B)(e, { path: [c.BVt.GLOBAL_DISCOVERY_APPS_CATEGORY(":categoryId")], exact: !0 }),
+            let n = (0, s.B)(e, { path: [u.BVt.GLOBAL_DISCOVERY_APPS_CATEGORY(":categoryId")], exact: !0 }),
                 { categoryId: i } = n?.params ?? {};
             if (null != n && null != i) return { type: "category", categoryId: i };
             let r = (0, s.B)(e, {
                     path: [
-                        c.BVt.GLOBAL_DISCOVERY_APPS_PROFILE(":applicationId"),
-                        c.BVt.GLOBAL_DISCOVERY_APPS_PROFILE_SECTION(":applicationId", ":section"),
-                        c.BVt.GLOBAL_DISCOVERY_APPS_PROFILE_STORE_SKU(":applicationId", ":skuId"),
+                        u.BVt.GLOBAL_DISCOVERY_APPS_PROFILE(":applicationId"),
+                        u.BVt.GLOBAL_DISCOVERY_APPS_PROFILE_SECTION(":applicationId", ":section"),
+                        u.BVt.GLOBAL_DISCOVERY_APPS_PROFILE_STORE_SKU(":applicationId", ":skuId"),
                     ],
                     exact: !0,
                 }),
-                { applicationId: a, section: u, skuId: _ } = r?.params ?? {};
+                { applicationId: a, section: c, skuId: _ } = r?.params ?? {};
             if (null != r && null != a) {
                 let e = o.A.getApplication(a)?.name;
                 return {
@@ -73,11 +73,11 @@ n.d(
                     applicationId: a,
                     applicationName: e,
                     section:
-                        u ?? (null != _ ? d.GlobalDiscoveryAppsSections.STORE : d.GlobalDiscoveryAppsSections.ABOUT),
+                        c ?? (null != _ ? d.GlobalDiscoveryAppsSections.STORE : d.GlobalDiscoveryAppsSections.ABOUT),
                 };
             }
         },
-        ev: u,
+        ev: c,
         h: f,
         sW: E,
         tS: _,

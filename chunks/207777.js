@@ -5,8 +5,8 @@ var r = n(435558),
     l = n(602137),
     o = n(357758),
     d = n(855986),
-    c = n(73153),
-    u = n(970278),
+    u = n(73153),
+    c = n(970278),
     _ = n(456874),
     E = n(46653),
     f = n(734057),
@@ -66,7 +66,7 @@ function x(e) {
     let r = f.A.getChannel(T);
     if (null == r) return;
     (e?.refreshThreadIds &&
-        ((L = Object.values(u.A.getThreadsForParent(r.guild_id, r.id)).map((e) => {
+        ((L = Object.values(c.A.getThreadsForParent(r.guild_id, r.id)).map((e) => {
             let { id: t } = e;
             return t;
         })),
@@ -99,7 +99,7 @@ function x(e) {
 class k extends d.Ay.Store {
     static displayName = "ForumActivePostStore";
     initialize() {
-        this.waitFor(u.A, E.default, f.A, A.Ay, h.Ay, _.A);
+        this.waitFor(c.A, E.default, f.A, A.Ay, h.Ay, _.A);
     }
     getNewThreadCount() {
         return O;
@@ -132,7 +132,7 @@ class k extends d.Ay.Store {
         return i;
     }
 }
-let F = new k(c.h, {
+let F = new k(u.h, {
     CONNECTION_OPEN: G,
     OVERLAY_INITIALIZE: G,
     GUILD_CREATE: G,
@@ -188,7 +188,7 @@ n.d(
             let t = f.A.getChannel(e);
             return null == t
                 ? []
-                : Object.values(u.A.getThreadsForParent(t.guild_id, t.id))
+                : Object.values(c.A.getThreadsForParent(t.guild_id, t.id))
                       .map((e) => {
                           let { id: t } = e;
                           return t;

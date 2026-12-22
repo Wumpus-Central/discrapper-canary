@@ -27,8 +27,8 @@ let a = parseInt(r().version ?? "0", 10),
         ("Firefox" === r().name && a >= 80) ||
         "Opera" === r().name ||
         "Microsoft Edge" === r().name,
-    c = "u" > typeof RTCPeerConnection && "function" == typeof RTCPeerConnection.prototype.addTransceiver,
-    u =
+    u = "u" > typeof RTCPeerConnection && "function" == typeof RTCPeerConnection.prototype.addTransceiver,
+    c =
         "u" > typeof RTCRtpSender &&
         ("transform" in RTCRtpSender.prototype || "createEncodedStreams" in RTCRtpSender.prototype),
     _ =
@@ -40,4 +40,4 @@ let a = parseInt(r().version ?? "0", 10),
         ("Safari" === r().name && a >= 11) ||
         ("Opera" === r().name && a >= 60) ||
         ("Microsoft Edge" === r().name && a >= 79);
-n.d(t, {}, { Hz: o, It: a, LU: E, PF: c, VP: l, fA: _, g7: d, zU: u });
+n.d(t, {}, { Hz: o, It: a, LU: E, PF: u, VP: l, fA: _, g7: d, zU: c });

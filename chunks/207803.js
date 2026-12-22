@@ -5,15 +5,15 @@ var i = n(620632),
     l = n(724165),
     o = n(61310),
     d = n(451909),
-    c = n(287809),
-    u = n(129230),
+    u = n(287809),
+    c = n(129230),
     _ = n(203982),
     E = n(814390),
     f = n(652215),
     A = n(682901),
     h = n(146587);
 function I(e) {
-    u.default.track(f.HAw.PREMIUM_FEATURE_TRY_OUT, { feature_name: e, feature_tier: A.tz.PREMIUM_STANDARD });
+    c.default.track(f.HAw.PREMIUM_FEATURE_TRY_OUT, { feature_name: e, feature_tier: A.tz.PREMIUM_STANDARD });
 }
 n.d(
     t,
@@ -28,7 +28,7 @@ n.d(
                 I(A.Ae.AVATAR_DECORATION));
         },
         Gr: function (e, t) {
-            let n = c.default.getCurrentUser()?.id;
+            let n = u.default.getCurrentUser()?.id;
             null != n &&
                 a.h.dispatch({ type: "USER_PROFILE_PIN_BADGES_ON_CLIENT", badges: e, ttlInSeconds: t, userId: n });
         },
@@ -51,24 +51,24 @@ n.d(
             (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_AVATAR", avatar: e }), I(A.Ae.ANIMATED_AVATAR));
         },
         gi: async function (e, t, n) {
-            let r = c.default.getCurrentUser()?.id;
+            let r = u.default.getCurrentUser()?.id;
             if (null == r) return;
-            let u = (0, E.h)();
-            null != e.bio && u && (e.bio = d.Ay.parse(void 0, e.bio).content);
+            let c = (0, E.h)();
+            null != e.bio && c && (e.bio = d.Ay.parse(void 0, e.bio).content);
             try {
                 a.h.dispatch({ type: "USER_PROFILE_UPDATE_START", userId: r, guildId: t });
                 let { url: s, bannerSurface: d } =
                         null != t
                             ? { url: f.Rsh.USER_GUILD_PROFILE(t, f.ME), bannerSurface: o.f.USER_GUILD_PROFILE_BANNER }
                             : { url: f.Rsh.USER_PROFILE(f.ME), bannerSurface: o.f.USER_DEFAULT_PROFILE_BANNER },
-                    c = await i.Bo.patch({
+                    u = await i.Bo.patch({
                         url: s,
                         body: e,
                         headers: l.A.buildHeadersForMd5({ [d]: n }),
                         oldFormErrors: !0,
                         rejectWithError: !1,
                     });
-                return (a.h.dispatch({ type: "USER_PROFILE_UPDATE_SUCCESS", userId: r, guildId: t, ...c.body }), c);
+                return (a.h.dispatch({ type: "USER_PROFILE_UPDATE_SUCCESS", userId: r, guildId: t, ...u.body }), u);
             } catch (i) {
                 let e = new s.LG(i),
                     n = i?.body ?? {};

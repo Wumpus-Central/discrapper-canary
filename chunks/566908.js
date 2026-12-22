@@ -6,8 +6,8 @@ var i = n(536637),
     l = n(626584),
     o = n(432005),
     d = n(677413),
-    c = n(576705),
-    u = n(287809),
+    u = n(576705),
+    c = n(287809),
     _ = n(129230),
     E = n(403362),
     f = n(474090),
@@ -102,12 +102,12 @@ n.d(
             }
         },
         ZG: function () {
-            return C((0, f.ki)(u.default.getCurrentUser(), p.PremiumTypes.TIER_2));
+            return C((0, f.ki)(c.default.getCurrentUser(), p.PremiumTypes.TIER_2));
         },
         _O: S,
         dx: T,
         kJ: function (e) {
-            return !!e.isPrivate() || c.A.can(I.xBc.SEND_MESSAGES, e);
+            return !!e.isPrivate() || u.A.can(I.xBc.SEND_MESSAGES, e);
         },
         q8: function (e) {
             let { entryPoint: t, isEditing: n, channelId: i } = e;
@@ -118,11 +118,11 @@ n.d(
             });
         },
         vK: function (e) {
-            return (0, s.bG)([c.A], () => null != e && (!!e.isPrivate() || c.A.can(I.xBc.SEND_MESSAGES, e)));
+            return (0, s.bG)([u.A], () => null != e && (!!e.isPrivate() || u.A.can(I.xBc.SEND_MESSAGES, e)));
         },
         yp: N,
         yz: function () {
-            return C((0, s.bG)([u.default], () => (0, f.ki)(u.default.getCurrentUser(), p.PremiumTypes.TIER_2)));
+            return C((0, s.bG)([c.default], () => (0, f.ki)(c.default.getCurrentUser(), p.PremiumTypes.TIER_2)));
         },
         zs: function (e) {
             let { content: t, flags: n } = e;

@@ -10,7 +10,7 @@ async function o(e, t) {
     return `${i}/agent/game-captures/${encodeURIComponent(t.id)}?${a}`;
 }
 let d = new Map();
-function c(e) {
+function u(e) {
     if (s.A.getBuilderPreviewApplicationId() !== e) return null;
     let t = a.Ay.findProjectByApplicationId(e);
     if (null == t || t.preview_application_id !== e) return null;
@@ -23,10 +23,10 @@ n.d(
     {
         _F: o,
         fX: function (e) {
-            return null != c(e);
+            return null != u(e);
         },
         ng: async function (e) {
-            let t = c(e);
+            let t = u(e);
             if (null == t) return { status: "capture_failed" };
             let { projectId: n, capture: r } = t;
             try {

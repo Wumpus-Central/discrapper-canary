@@ -15,8 +15,8 @@ let s = [a.x.PLAYPEN_SANS, a.x.ORBITRON, a.x.NEW_ROCKER, a.x.KALAM],
         ...s,
     ],
     d = [r.z.SOLID, r.z.GRADIENT, r.z.NEON, r.z.TOON, r.z.POP, ...l],
-    c = [a.x.HEXAGON],
-    u = [2417517, 1874155, 0xc32aff, 0xda0149, 0xf93722, 0xc6a615],
+    u = [a.x.HEXAGON],
+    c = [2417517, 1874155, 0xc32aff, 0xda0149, 0xf93722, 0xc6a615],
     _ = [
         [2797222, 16762e3],
         [0xe45eff, 2522592],
@@ -46,7 +46,7 @@ n.d(
         NU: f,
         Wf: _,
         _k: s,
-        fY: c,
+        fY: u,
         gz: l,
         ii: function (e) {
             switch (e) {
@@ -58,7 +58,7 @@ n.d(
                 case r.z.GLOW:
                     return _.map((e) => e.colors);
                 default:
-                    return u.map((e) => [e]);
+                    return c.map((e) => [e]);
             }
         },
         lU: E,

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(939249),
     o = n(770178),
     d = n(908031),
-    c = n(155545),
-    u = n(561155),
+    u = n(155545),
+    c = n(561155),
     _ = n(723702),
     E = n(253400),
     f = n(146587),
@@ -31,14 +31,14 @@ function p(e) {
             onClick: () => h(t),
             "aria-label": f.intl.string(f.t.G1u0hK),
             tabIndex: -1,
-            children: (0, i.jsx)(c.A, {}),
+            children: (0, i.jsx)(u.A, {}),
         }),
         o = (0, i.jsx)(l.D, {
             className: s()(A.R6, A.T0),
             onClick: () => E.Ay.minimize(t),
             "aria-label": f.intl.string(f.t.CxOC4U),
             tabIndex: -1,
-            children: (0, i.jsx)(u.A, {}),
+            children: (0, i.jsx)(c.A, {}),
         });
     return (0, i.jsxs)("div", { className: s()(A.kU, { [A.Fx]: n }), children: [o, a, r] });
 }
@@ -51,11 +51,11 @@ n.d(
             return t ? 16 : 24;
         },
         cq: function (e) {
-            let { leading: t, title: n, trailing: a, windowKey: l, className: d, growLeading: c } = e,
-                u = (0, _.uo)(),
+            let { leading: t, title: n, trailing: a, windowKey: l, className: d, growLeading: u } = e,
+                c = (0, _.uo)(),
                 f = r.useCallback(() => h(l), [l]),
-                m = u === _.fg.WINDOWS || u === _.fg.LINUX,
-                g = r.useMemo(() => u === _.fg.OSX && "rtl" === E.Ay.getSystemUIDirection(), [u]),
+                m = c === _.fg.WINDOWS || c === _.fg.LINUX,
+                g = r.useMemo(() => c === _.fg.OSX && "rtl" === E.Ay.getSystemUIDirection(), [c]),
                 T = r.useRef(null),
                 S = r.useRef(null),
                 N = r.useRef(0),
@@ -70,15 +70,15 @@ n.d(
                     [C],
                 );
             return (
-                (0, o.g)(S, O, [], { enabled: c, fireOnMount: !0 }),
+                (0, o.g)(S, O, [], { enabled: u, fireOnMount: !0 }),
                 r.useEffect(() => {
-                    if (!c) return;
+                    if (!u) return;
                     let e = () => {
                         let e = S.current;
                         null != e && C(e.getBoundingClientRect().width);
                     };
                     return (window.addEventListener("resize", e), () => window.removeEventListener("resize", e));
-                }, [c, C]),
+                }, [u, C]),
                 (0, i.jsxs)("div", {
                     ref: T,
                     className: s()(A.M0, { [A.CP]: g, [A.L_]: (0, _.xl)() }, d),
@@ -86,7 +86,7 @@ n.d(
                     "data-window-chrome": "true",
                     children: [
                         (0, i.jsx)("div", { className: A.DD, children: n }),
-                        (0, i.jsx)("div", { className: s()(A.R4, { [A.MY]: c }), onDoubleClick: I, children: t }),
+                        (0, i.jsx)("div", { className: s()(A.R4, { [A.MY]: u }), onDoubleClick: I, children: t }),
                         (0, i.jsxs)("div", {
                             ref: S,
                             className: A.ZY,

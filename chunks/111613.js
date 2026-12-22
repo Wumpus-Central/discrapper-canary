@@ -9,16 +9,16 @@ function s(e) {
     let o = t.map(i).sort().join(":"),
         d = n.map(i).sort().join(":");
     if (o !== d) return (a.warn("Object IDs in the old ordering and the new ordering are not the same.", o, d), []);
-    let c = new Map();
-    for (let e = 0; e < l; e++) c.set(i(t[e]), r(t[e]));
-    let u = [];
+    let u = new Map();
+    for (let e = 0; e < l; e++) u.set(i(t[e]), r(t[e]));
+    let c = [];
     for (let e = 0; e < l; e++) {
         let t = i(n[e]),
-            a = c.get(t),
+            a = u.get(t),
             o = s ? e : l - 1 - e;
-        (a !== o || r(n[e]) !== o) && u.push({ id: t, position: o });
+        (a !== o || r(n[e]) !== o) && c.push({ id: t, position: o });
     }
-    return (s || u.reverse(), u);
+    return (s || c.reverse(), c);
 }
 function l(e, t, n) {
     let i = e[t],
@@ -42,8 +42,8 @@ n.d(
                     ascending: d = !0,
                 } = e;
                 Array.isArray(t) || (t = r().values(t));
-                let c = l(t, n, i);
-                return s({ oldOrdering: t, newOrdering: c, idGetter: a, existingPositionGetter: o, ascending: d });
+                let u = l(t, n, i);
+                return s({ oldOrdering: t, newOrdering: u, idGetter: a, existingPositionGetter: o, ascending: d });
             },
         },
         E8: l,

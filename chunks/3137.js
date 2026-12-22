@@ -24,7 +24,7 @@ let l = !1,
         warningSeen: !1,
     },
     d = (0, i.cloneDeep)(o);
-class c extends r.Ay.DeviceSettingsStore {
+class u extends r.Ay.DeviceSettingsStore {
     static displayName = "PoggermodeSettingsStore";
     static persistKey = "PoggermodeSettingsStore";
     initialize(e) {
@@ -62,7 +62,7 @@ class c extends r.Ay.DeviceSettingsStore {
         return d.comboSoundsEnabled;
     }
 }
-let u = new c(a.h, {
+let c = new u(a.h, {
     POGGERMODE_SETTINGS_UPDATE: function (e) {
         let { settings: t } = e;
         d = { ...d, ...t };
@@ -71,4 +71,4 @@ let u = new c(a.h, {
         l = !0;
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

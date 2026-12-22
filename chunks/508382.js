@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(149110),
     o = n(503698),
     d = n.n(o),
-    c = n(38021),
-    u = n(821609),
+    u = n(38021),
+    c = n(821609),
     _ = n(337836),
     E = n(633861),
     f = n(391878);
@@ -114,8 +114,8 @@ function p(e) {
         }),
         { getReferenceProps: et, getFloatingProps: en } = (0, s.bv)([Z, ee]),
         ei = q.hide?.referenceHidden ? "hidden" : "visible",
-        er = (0, c.wR)(),
-        ea = er !== c.PQ,
+        er = (0, u.wR)(),
+        ea = er !== u.PQ,
         es = r.useContext(E.N),
         el = r.useMemo(() => ({ focus: o }), [o]);
     return (0, i.jsxs)(i.Fragment, {
@@ -149,7 +149,7 @@ function p(e) {
                                     }),
                                 })),
                             (n = ea
-                                ? (0, i.jsx)(u.N, {
+                                ? (0, i.jsx)(c.N, {
                                       theme: es ?? void 0,
                                       disableAdaptiveTheme: er.disableAdaptiveTheme,
                                       reduceAdaptiveTheme: er.reduceAdaptiveTheme,

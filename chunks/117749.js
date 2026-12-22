@@ -5,7 +5,7 @@ var i = n(439372),
     l = n(918467),
     o = n(652215),
     d = n(682901);
-class c extends i.A {
+class u extends i.A {
     actions = {
         SKU_PURCHASE_SUCCESS: this.onPurchaseSuccess.bind(this),
         GIFT_CODE_REDEEM_SUCCESS: this.onGiftCodeRedeemSuccess.bind(this),
@@ -29,5 +29,5 @@ class c extends i.A {
         (0, s.rd)([o.FYj, d.tv]);
     }
 }
-let u = new c();
-n.d(t, {}, { A: u });
+let c = new u();
+n.d(t, {}, { A: c });

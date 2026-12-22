@@ -6,12 +6,12 @@ var i = n(620632),
 let o = Object.freeze({});
 async function d(e) {
     let { code: t, options: n = o, onRedeemed: d } = e,
-        { channelId: c = null, paymentSource: u = null, loadId: _ } = n;
+        { channelId: u = null, paymentSource: c = null, loadId: _ } = n;
     r.h.dispatch({ type: "GIFT_CODE_REDEEM", code: t });
     try {
         let e = await i.Bo.post({
             url: l.Rsh.GIFT_CODE_REDEEM(t),
-            body: { channel_id: c, payment_source_id: u?.id, gateway_checkout_context: await (0, s.ob)(u) },
+            body: { channel_id: u, payment_source_id: c?.id, gateway_checkout_context: await (0, s.ob)(c) },
             oldFormErrors: !0,
             rejectWithError: (0, i.fT)(),
         });

@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(506774),
     o = n(73153),
     d = n(380610),
-    c = n(626584),
-    u = n(46653),
+    u = n(626584),
+    c = n(46653),
     _ = n(536802),
     E = n(129230),
     f = n(824120),
@@ -118,7 +118,7 @@ let D = "scientist:triggered",
     v = "exerimentOverrides",
     P = "userExperimentOverrides",
     M = "guildExperimentOverrides",
-    U = new c.A("ExperimentStore"),
+    U = new u.A("ExperimentStore"),
     w = !1,
     G = {},
     x = new Map(),
@@ -185,17 +185,17 @@ function Z(e) {
         case "override":
             return !1;
         case "ready_payload":
-            n.sessionId !== u.default.getSessionId() && (d = !0);
+            n.sessionId !== c.default.getSessionId() && (d = !0);
             break;
         case "logged_out_api":
-            n.fingerprint !== u.default.getFingerprint() && (d = !0);
+            n.fingerprint !== c.default.getFingerprint() && (d = !0);
             break;
         default:
             d = !0;
     }
     if (n.override) return !1;
-    let c = o === L.vf.AUTO_FALLBACK && !!n.triggerDebuggingEnabled,
-        _ = q(t, n, i, c),
+    let u = o === L.vf.AUTO_FALLBACK && !!n.triggerDebuggingEnabled,
+        _ = q(t, n, i, u),
         f = Q(n);
     if ((d && x.get(_) === f) || J(_, f)) return !1;
     switch (n.type) {
@@ -218,13 +218,13 @@ function Z(e) {
                 holdout_bucket: n.holdoutBucket,
             };
             null != a && (e.context_guild_id = a.guildId);
-            let _ = c ? b.HAw.EXPERIMENT_USER_TRIGGERED_FALLBACK : b.HAw.EXPERIMENT_USER_TRIGGERED;
+            let _ = u ? b.HAw.EXPERIMENT_USER_TRIGGERED_FALLBACK : b.HAw.EXPERIMENT_USER_TRIGGERED;
             if (d) {
                 let t = {
                     ...e,
                     assignment_fingerprint: n.fingerprint,
-                    current_session_id: u.default.getSessionId(),
-                    current_fingerprint: u.default.getFingerprint(),
+                    current_session_id: c.default.getSessionId(),
+                    current_fingerprint: c.default.getFingerprint(),
                     current_source: F.source,
                 };
                 E.default.track(b.HAw.EXPERIMENT_USER_TRIGGERED_IGNORED, t, { flush: !1, fingerprint: s });
@@ -232,7 +232,7 @@ function Z(e) {
             break;
         }
         case L.Vh.GUILD: {
-            let e = c ? b.HAw.EXPERIMENT_GUILD_TRIGGERED_FALLBACK : b.HAw.EXPERIMENT_GUILD_TRIGGERED,
+            let e = u ? b.HAw.EXPERIMENT_GUILD_TRIGGERED_FALLBACK : b.HAw.EXPERIMENT_GUILD_TRIGGERED,
                 a = {
                     name: t,
                     revision: n.revision,
@@ -254,15 +254,15 @@ function Z(e) {
                 let e = {
                     ...a,
                     assignment_fingerprint: n.fingerprint,
-                    current_session_id: u.default.getSessionId(),
-                    current_fingerprint: u.default.getFingerprint(),
+                    current_session_id: c.default.getSessionId(),
+                    current_fingerprint: c.default.getFingerprint(),
                     current_source: F.source,
                 };
                 E.default.track(b.HAw.EXPERIMENT_GUILD_TRIGGERED_IGNORED, e, { flush: !1, fingerprint: s });
             } else E.default.track(e, a, { flush: !0, fingerprint: s });
         }
     }
-    d ? x.set(_, f) : ((G[q(t, n, i, c)] = { time: Date.now(), hash: Q(n) }), e_(G));
+    d ? x.set(_, f) : ((G[q(t, n, i, u)] = { time: Date.now(), hash: Q(n) }), e_(G));
 }
 function ee(e) {
     let [t, n] = e;
@@ -299,11 +299,11 @@ function en(e) {
         (B = {}),
         (V = {}),
         (H = {}));
-    let t = "CONNECTION_OPEN" === e.type || null == e.fingerprint || e.fingerprint === u.default.getFingerprint(),
+    let t = "CONNECTION_OPEN" === e.type || null == e.fingerprint || e.fingerprint === c.default.getFingerprint(),
         { experiments: n, guildExperiments: i } = e,
         r = "CONNECTION_OPEN" === e.type ? "ready_payload" : "logged_out_api",
-        a = "sessionId" in e ? e.sessionId : (u.default.getSessionId() ?? ""),
-        s = u.default.getFingerprint();
+        a = "sessionId" in e ? e.sessionId : (c.default.getSessionId() ?? ""),
+        s = c.default.getFingerprint();
     (t && ei({ rawUserExperiments: n, rawGuildExperiments: i ?? [], source: r, sessionId: a, fingerprint: s }, !1),
         (w = !0));
 }
@@ -312,15 +312,15 @@ function ei(e) {
         s = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     ((F = { rawUserExperiments: t, rawGuildExperiments: n ?? [], source: i, sessionId: r, fingerprint: a }),
         t.forEach((e) => {
-            let [t, n, l, o, d, c, u, _, E, f, A] = e;
+            let [t, n, l, o, d, u, c, _, E, f, A] = e;
             B[t] = {
                 type: "user",
                 revision: n,
                 population: d,
                 bucket: l,
                 override: 0 === o,
-                hashResult: c ?? -1,
-                aaMode: 1 === u,
+                hashResult: u ?? -1,
+                aaMode: 1 === c,
                 triggerDebuggingEnabled: 1 === _,
                 assignmentSource: i,
                 sessionId: r,
@@ -333,7 +333,7 @@ function ei(e) {
         }),
         null != n &&
             n.forEach((e) => {
-                let [t, n, l, o, d, c, u, _, E, f] = e;
+                let [t, n, l, o, d, u, c, _, E, f] = e;
                 V[t] = {
                     hashKey: n,
                     revision: l,
@@ -344,8 +344,8 @@ function ei(e) {
                         for (let { b: n, k: i } of e) for (let e of i) t[e] = n;
                         return t;
                     })(d),
-                    overridesFormatted: (c ?? []).map((e) => e.map(et)),
-                    holdoutName: u ?? null,
+                    overridesFormatted: (u ?? []).map((e) => e.map(et)),
+                    holdoutName: c ?? null,
                     holdoutControlBucket: _ ?? null,
                     aaMode: 1 === E,
                     triggerDebuggingEnabled: 1 === f,
@@ -405,7 +405,7 @@ function es(e) {
         }),
         (V = ea(t.loadedGuildExperiments)),
         (H = {}),
-        __OVERLAY__ && ((Y = t.cookieOverrides ?? null), ec()));
+        __OVERLAY__ && ((Y = t.cookieOverrides ?? null), eu()));
 }
 function el() {
     w = !0;
@@ -422,7 +422,7 @@ function eo(e) {
 function ed() {
     ((w = !1), (G = {}), (V = {}), l.w.remove(D));
 }
-function ec() {
+function eu() {
     let e = !1,
         t = __OVERLAY__ ? Y : (0, d.DI)();
     for (let n in t)
@@ -446,7 +446,7 @@ function ec() {
             (e = !0));
     return e;
 }
-function eu() {
+function ec() {
     try {
         l.w.set(P, j);
     } catch (e) {
@@ -494,7 +494,7 @@ function ef(e) {
         !r)
     )
         for (let e of [j, W]) for (let t in e) null == k[t] && delete j[t];
-    eu();
+    ec();
 }
 function eA(e) {
     let { guild: t } = e;
@@ -555,7 +555,7 @@ class eh extends _.A {
                         (delete n[e], (t = !0));
                 }
             }
-        ((t = ec() || t) && eu(), this.waitFor(u.default), this.loadCache());
+        ((t = eu() || t) && ec(), this.waitFor(c.default), this.loadCache());
     }
     loadCache() {
         let e = this.readSnapshot(eh.LATEST_SNAPSHOT_VERSION);
@@ -610,14 +610,14 @@ class eh extends _.A {
                           triggerDebuggingEnabled: o,
                       };
             let d = z(`${r.hashKey ?? n}:${t}`) % 1e4,
-                c = null;
+                u = null;
             for (let e of r.overridesFormatted ?? [])
-                if (null !== (c = er(t, e, d)))
+                if (null !== (u = er(t, e, d)))
                     return {
                         type: L.Vh.GUILD,
                         guildId: t,
                         revision: r.revision,
-                        bucket: c,
+                        bucket: u,
                         override: !0,
                         hashResult: d,
                         triggerDebuggingEnabled: o,
@@ -625,29 +625,29 @@ class eh extends _.A {
                         sessionId: r.sessionId,
                         loadedFromCache: r.loadedFromCache,
                     };
-            if (null == (c = er(t, r.populations, d))) return null;
-            let u = null;
+            if (null == (u = er(t, r.populations, d))) return null;
+            let c = null;
             return null != r.holdoutName &&
                 null != r.holdoutControlBucket &&
                 r.holdoutName !== n &&
-                ((u = e(t, r.holdoutName)), u?.bucket != null) &&
-                (!0 !== u.override && Z({ experimentId: r.holdoutName, descriptor: u }),
-                u?.bucket === r.holdoutControlBucket)
+                ((c = e(t, r.holdoutName)), c?.bucket != null) &&
+                (!0 !== c.override && Z({ experimentId: r.holdoutName, descriptor: c }),
+                c?.bucket === r.holdoutControlBucket)
                 ? null
                 : {
                       type: L.Vh.GUILD,
                       guildId: t,
                       revision: r.revision,
-                      bucket: c,
+                      bucket: u,
                       hashResult: d,
                       aaMode: s,
                       triggerDebuggingEnabled: o,
                       assignmentSource: r.assignmentSource,
                       sessionId: r.sessionId,
                       loadedFromCache: r.loadedFromCache,
-                      holdoutName: null != u ? r.holdoutName : null,
-                      holdoutRevision: u?.revision,
-                      holdoutBucket: u?.bucket,
+                      holdoutName: null != c ? r.holdoutName : null,
+                      holdoutRevision: c?.revision,
+                      holdoutBucket: c?.bucket,
                   };
         })(n, e);
         return ((H[r] = a), a);

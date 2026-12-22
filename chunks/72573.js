@@ -5,8 +5,8 @@ var i = n(158390),
     l = n(927813),
     o = n(967535),
     d = n(773240),
-    c = n(211824);
-let u = new a.A("HexagonCampaignExpiredPerkRestoreManager"),
+    u = n(211824);
+let c = new a.A("HexagonCampaignExpiredPerkRestoreManager"),
     _ = l.A.Millis.DAY,
     E = l.A.Millis.HOUR,
     f = 5 * l.A.Millis.MINUTE,
@@ -44,7 +44,7 @@ class h extends r.A {
             i =
                 ((e = s.default.getCurrentUser()?.premiumType),
                 0 ===
-                (t = Object.values(c.vB)
+                (t = Object.values(u.vB)
                     .map((t) => (0, o.cC)(t, e))
                     .filter((e) => e <= n)).length
                     ? null
@@ -66,7 +66,7 @@ class h extends r.A {
         try {
             i = await (0, d.d_)([]);
         } catch (e) {
-            u.warn(`Failed to restore expired Hexagon campaign perks: ${e}`);
+            c.warn(`Failed to restore expired Hexagon campaign perks: ${e}`);
         } finally {
             this.isRestoring = !1;
         }
@@ -79,7 +79,7 @@ class h extends r.A {
             ((e = s.default.getCurrentUser()?.premiumType),
             (t = Date.now()),
             0 ===
-            (n = Object.values(c.vB)
+            (n = Object.values(u.vB)
                 .map((t) => (0, o.cC)(t, e))
                 .filter((e) => e > t)).length
                 ? null

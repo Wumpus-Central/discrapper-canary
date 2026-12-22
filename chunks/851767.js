@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(506774),
     o = n(451988),
     d = n(573648),
-    c = n(628856),
-    u = n(773669),
+    u = n(628856),
+    c = n(773669),
     _ = n(619019),
     E = n(46653),
     f = n(71393),
@@ -140,7 +140,7 @@ function H(e, t) {
                     delete P[e]?.[t ?? y]?.[i.skuId]);
             }),
             "guildId" in n ? v.get(e)?.set(n.guildId, n) : D.set(e, n),
-            eu.emitChange()));
+            ec.emitChange()));
 }
 function j() {
     (L.clear(), b.clear(), D.clear(), v.clear(), M.clear(), U.clear(), w.clear(), (B = !1));
@@ -157,7 +157,7 @@ function K(e) {
     return r()(e)
         .map((e) => ({
             key: e.id,
-            user: new _.A({ ...e, collectibles: (0, c.t)(e.collectibles) }),
+            user: new _.A({ ...e, collectibles: (0, u.t)(e.collectibles) }),
             status: h.A.getStatus(e.id),
         }))
         .sortBy((e) => {
@@ -211,7 +211,7 @@ function z(e) {
                   })
                 : [];
     null != V && V.userId === t.user.id && (Date.now() > V.expiresAtMs ? (V = null) : X(o, V));
-    let c = Date.now();
+    let u = Date.now();
     if (
         (D.set(t.user.id, {
             ...C(t.user_profile),
@@ -228,7 +228,7 @@ function z(e) {
             premiumType: t.premium_type,
             premiumGuildSince: s,
             fetchStartedAt: n,
-            fetchEndedAt: c,
+            fetchEndedAt: u,
             legacyUsername: t.legacy_username,
             application:
                 null != l
@@ -269,7 +269,7 @@ function z(e) {
                 pronouns: t.guild_member_profile.pronouns,
                 badges: t.guild_badges,
                 fetchStartedAt: n,
-                fetchEndedAt: c,
+                fetchEndedAt: u,
             },
             i = v.get(t.user.id);
         if (null != i) i.set(t.guild_member_profile.guild_id, e);
@@ -342,12 +342,12 @@ function Z(e) {
                           theme_colors: o,
                           collectibles: d,
                       } = e,
-                      c = v.get(t);
-                  if (null == n || null == c) return;
-                  let u = c.get(n);
-                  null == u ||
-                      (c.set(n, {
-                          ...u,
+                      u = v.get(t);
+                  if (null == n || null == u) return;
+                  let c = u.get(n);
+                  null == c ||
+                      (u.set(n, {
+                          ...c,
                           ...C({ collectibles: d }),
                           accentColor: i,
                           banner: r,
@@ -432,7 +432,7 @@ function ed(e) {
     let n = v.get(e);
     if (null != n) for (let e of n.values()) ((e.fetchStartedAt = 0), (e.fetchEndedAt = 0), (e.fetchError = void 0));
 }
-class ec extends A.A {
+class eu extends A.A {
     static displayName = "UserProfileStore";
     static LATEST_SNAPSHOT_VERSION = 1;
     constructor() {
@@ -464,7 +464,7 @@ class ec extends A.A {
         });
     }
     initialize() {
-        (this.waitFor(I.Ay), this.syncWith([u.default], eo), l.w.remove("ProfileReadStateStore"));
+        (this.waitFor(I.Ay), this.syncWith([c.default], eo), l.w.remove("ProfileReadStateStore"));
     }
     isFetchingProfile(e, t) {
         let n = L.get(e);
@@ -517,7 +517,7 @@ class ec extends A.A {
         return this.getProfileReadState(e)?.[t] ?? null;
     }
     loadCache = () => {
-        let e = this.readSnapshot(ec.LATEST_SNAPSHOT_VERSION);
+        let e = this.readSnapshot(eu.LATEST_SNAPSHOT_VERSION);
         null != e &&
             e.forEach((e) => {
                 let { userId: t, profile: n } = e;
@@ -528,9 +528,9 @@ class ec extends A.A {
         let e = E.default.getId(),
             t = D.get(e);
         return null != t
-            ? { version: ec.LATEST_SNAPSHOT_VERSION, data: [{ userId: e, profile: t }] }
-            : { version: ec.LATEST_SNAPSHOT_VERSION, data: [] };
+            ? { version: eu.LATEST_SNAPSHOT_VERSION, data: [{ userId: e, profile: t }] }
+            : { version: eu.LATEST_SNAPSHOT_VERSION, data: [] };
     }
 }
-let eu = new ec(),
-    e_ = eu;
+let ec = new eu(),
+    e_ = ec;

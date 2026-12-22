@@ -10,20 +10,20 @@ n.d(
             let { applicationId: t, surface: n, shouldStartClosed: l } = e,
                 o = (0, a.VA)(t, n),
                 d = (0, r.A)(t, n),
-                [c, u] = i.useState(null);
+                [u, c] = i.useState(null);
             return (
-                c?.frameId !== o
-                    ? u({ frameId: o, hasLaunched: !1, isClosed: null == d && (s.has(o) || l()) })
-                    : (0, a.x1)(d) && !c.hasLaunched
-                      ? u({ ...c, hasLaunched: !0 })
-                      : null == d && c.hasLaunched && !c.isClosed && u({ ...c, isClosed: !0 }),
+                u?.frameId !== o
+                    ? c({ frameId: o, hasLaunched: !1, isClosed: null == d && (s.has(o) || l()) })
+                    : (0, a.x1)(d) && !u.hasLaunched
+                      ? c({ ...u, hasLaunched: !0 })
+                      : null == d && u.hasLaunched && !u.isClosed && c({ ...u, isClosed: !0 }),
                 i.useEffect(() => {
-                    c?.hasLaunched === !0 && (c.isClosed ? s.add(c.frameId) : s.delete(c.frameId));
-                }, [c]),
+                    u?.hasLaunched === !0 && (u.isClosed ? s.add(u.frameId) : s.delete(u.frameId));
+                }, [u]),
                 {
-                    isClosed: c?.frameId === o && c.isClosed,
+                    isClosed: u?.frameId === o && u.isClosed,
                     launch: function () {
-                        u((e) => (null != e ? { ...e, hasLaunched: !1, isClosed: !1 } : e));
+                        c((e) => (null != e ? { ...e, hasLaunched: !1, isClosed: !1 } : e));
                     },
                 }
             );

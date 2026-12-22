@@ -1,8 +1,8 @@
-n.d(t, { D0: () => p, iW: () => d, Pu: () => c });
-var r = n(855986),
-    i = n(287809),
-    s = n(474090);
-let u = (0, n(945810).mj)({
+n.d(t, { D0: () => h, iW: () => u, Pu: () => d });
+var i = n(855986),
+    r = n(287809),
+    l = n(474090);
+let s = (0, n(945810).mj)({
     name: "2026-11-discord-labs",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -10,15 +10,15 @@ let u = (0, n(945810).mj)({
 });
 var a = n(682901);
 let o = "discord_labs_access",
-    l = { autoTrackExposure: !1 };
-function d() {
-    return (0, s.ki)(i.default.getCurrentUser(), a.PremiumTypes.TIER_2) && u.getConfig({ location: o }, l).enabled;
+    c = { autoTrackExposure: !1 };
+function u() {
+    return (0, l.ki)(r.default.getCurrentUser(), a.PremiumTypes.TIER_2) && s.getConfig({ location: o }, c).enabled;
 }
-function c() {
-    let e = (0, r.bG)([i.default], () => (0, s.ki)(i.default.getCurrentUser(), a.PremiumTypes.TIER_2)),
-        { enabled: t } = u.useConfig({ location: o }, l);
+function d() {
+    let e = (0, i.bG)([r.default], () => (0, l.ki)(r.default.getCurrentUser(), a.PremiumTypes.TIER_2)),
+        { enabled: t } = s.useConfig({ location: o }, c);
     return e && t;
 }
-function p(e) {
-    return d() && e.isTreatment(e.experiment.getConfig({ location: o }, l));
+function h(e) {
+    return u() && e.isTreatment(e.experiment.getConfig({ location: o }, c));
 }

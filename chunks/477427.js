@@ -7,8 +7,8 @@ var i,
     o = n(596344),
     d = n(543465);
 n(129230);
-var c = n(652215),
-    u = n(406535),
+var u = n(652215),
+    c = n(406535),
     _ = n(790782),
     E = n(355097),
     f =
@@ -40,10 +40,10 @@ var c = n(652215),
         (i.OverrideDeleted = "channel override deleted"),
         i);
 let A = Object.freeze({
-    [c.orn.ALL_MESSAGES]: "All",
-    [c.orn.ONLY_MENTIONS]: "Mentions",
-    [c.orn.NO_MESSAGES]: "Nothing",
-    [c.orn.NULL]: null,
+    [u.orn.ALL_MESSAGES]: "All",
+    [u.orn.ONLY_MENTIONS]: "Mentions",
+    [u.orn.NO_MESSAGES]: "Nothing",
+    [u.orn.NULL]: null,
 });
 function h(e, t, n) {
     return (i) => {
@@ -102,11 +102,11 @@ n.d(
                       ? "unreads set to mentions"
                       : "unreads set to the default",
             notifications: (e) =>
-                e === c.orn.ALL_MESSAGES
+                e === u.orn.ALL_MESSAGES
                     ? "notifications set to all messages"
-                    : e === c.orn.ONLY_MENTIONS
+                    : e === u.orn.ONLY_MENTIONS
                       ? "notifications set to mentions"
-                      : e === c.orn.NO_MESSAGES
+                      : e === u.orn.NO_MESSAGES
                         ? "notifications set to nothing"
                         : "notifications set to the default",
         },
@@ -141,12 +141,12 @@ n.d(
                 I = f("guild_flags") ?? 0,
                 m = (_.guild_flags ?? 0) ^ I,
                 g = 0 === (0, r.iE)(m, E.n3.OPT_IN_CHANNELS_OFF, E.n3.OPT_IN_CHANNELS_ON);
-            a.Ay.trackWithMetadata(c.HAw.NOTIFICATION_SETTINGS_UPDATED, {
+            a.Ay.trackWithMetadata(u.HAw.NOTIFICATION_SETTINGS_UPDATED, {
                 ..._,
                 ...s.A.getStats(e),
                 location: l,
                 guild_id: e,
-                update_type: u.Y.GUILD,
+                update_type: c.Y.GUILD,
                 label: i,
                 guild_flags_old: f("guild_flags"),
                 guild_is_muted_old: f("guild_is_muted"),
@@ -165,7 +165,7 @@ n.d(
         },
         ct: function (e) {
             let {
-                updateType: t = u.Y.CHANNEL,
+                updateType: t = c.Y.CHANNEL,
                 guildId: n,
                 channelId: i,
                 applicationId: d,
@@ -198,7 +198,7 @@ n.d(
                 y = (N.channel_flags ?? 0) ^ R,
                 L = 0 === (0, r.iE)(y, E.vv.FAVORITED, E.vv.OPT_IN_ENABLED),
                 b = o.A.getLastMessage(i)?.type ?? null;
-            a.Ay.trackWithMetadata(c.HAw.NOTIFICATION_SETTINGS_UPDATED, {
+            a.Ay.trackWithMetadata(u.HAw.NOTIFICATION_SETTINGS_UPDATED, {
                 ...N,
                 ...s.A.getStats(n),
                 location: g,

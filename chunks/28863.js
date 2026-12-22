@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(470562),
     o = n(59652),
     d = n(531142),
-    c = n(939249),
-    u = n(559106),
+    u = n(939249),
+    c = n(559106),
     _ = n(975533);
 n.d(
     t,
@@ -42,7 +42,7 @@ n.d(
             return (null == t || (0, l.e)(t) || ((C.rel = "noreferrer noopener"), (C.target = "_blank")),
             N && delete C.href,
             null != n)
-                ? (0, i.jsx)(c.D, {
+                ? (0, i.jsx)(u.D, {
                       tag: "a",
                       ...S,
                       ...C,
@@ -52,7 +52,7 @@ n.d(
                       role: "link",
                       children: E,
                   })
-                : (0, i.jsx)(u.vN, { ...m, children: (0, i.jsx)("a", { ...S, ...C, ref: g, children: E }) });
+                : (0, i.jsx)(c.vN, { ...m, children: (0, i.jsx)("a", { ...S, ...C, ref: g, children: E }) });
         },
     },
 );

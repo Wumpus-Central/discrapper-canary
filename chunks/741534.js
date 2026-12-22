@@ -19,8 +19,8 @@ var i = n(350835),
     l = n(812020),
     o = n(616356),
     d = n(696451),
-    c = n(290863),
-    u = n(994500),
+    u = n(290863),
+    c = n(994500),
     _ = n(287809),
     E = n(129230),
     f = n(486020),
@@ -56,8 +56,8 @@ function T(e) {
     );
 }
 function S(e) {
-    let t = c.A.getStatus(e),
-        n = c.A.isMobileOnline(e);
+    let t = u.A.getStatus(e),
+        n = u.A.isMobileOnline(e);
     return t === g.cl.ONLINE && n ? `${t}-mobile` : t === g.cl.ONLINE ? `${t}-desktop` : t;
 }
 function N(e) {
@@ -65,14 +65,14 @@ function N(e) {
         l = _.default.getUser(n);
     if (null == l) return {};
     let o = (0, I.AP)(l?.id, s ? i : void 0),
-        u = s && null != i ? d.Ay.getMember(i, l?.id) : null;
+        c = s && null != i ? d.Ay.getMember(i, l?.id) : null;
     return {
         profile_layout: t,
         profile_session_id: r,
         source_profile_session_id: a,
         profile_properties: T({ user: l, userProfile: o?._userProfile }),
-        guild_profile_properties: T({ guildMember: u, guildMemberProfile: o?._guildMemberProfile }),
-        profile_activity_types: c.A.getActivities(l.id)
+        guild_profile_properties: T({ guildMember: c, guildMemberProfile: o?._guildMemberProfile }),
+        profile_activity_types: u.A.getActivities(l.id)
             .map((e) => {
                 let { type: t } = e;
                 return t;
@@ -101,8 +101,8 @@ function C(e) {
     let n = l.A.getUserAffinity(t);
     return {
         related_user_id: t,
-        relationship_type: u.A.getRelationshipType(t),
-        related_since: u.A.getSince(t),
+        relationship_type: c.A.getRelationshipType(t),
+        related_since: c.A.getSince(t),
         num_mutual_friends: A.A.getMutualFriendsCount(t),
         num_mutual_guilds: A.A.getMutualGuilds(t)?.length,
         communication_probability: n?.communicationProbability,
@@ -128,22 +128,22 @@ function R(e) {
         analyticsLocations: l,
         action: o,
         section: d,
-        applicationId: c,
-        hasUnreadIndicator: u,
+        applicationId: u,
+        hasUnreadIndicator: c,
     } = e;
     E.default.track(m.HAw.USER_PROFILE_ACTION, {
         ...(0, r.H$)(t),
         ...(0, r.Ou)(n),
         ...N(e),
         ...C(e),
-        ...O(c),
+        ...O(u),
         location_stack: l,
         profile_action: o,
         profile_section: d,
         source_message_id: i,
         source_role_id: a,
         widget_type: s,
-        has_unread_indicator: u,
+        has_unread_indicator: c,
     });
 }
 function y(e) {
@@ -163,11 +163,11 @@ function y(e) {
         fetchStartedAt: l,
         timeToInteractiveMs: o,
         timeToLoadMs: d,
-        timeToFetchMs: c,
+        timeToFetchMs: u,
     } = e;
     (o ?? 0) <= 0 ||
         (d ?? 0) <= 0 ||
-        (c ?? 0) <= 0 ||
+        (u ?? 0) <= 0 ||
         E.default.track(m.HAw.USER_PROFILE_UI_VIEWED, {
             ...(0, r.H$)(t),
             ...(0, r.Ou)(n),
@@ -179,7 +179,7 @@ function y(e) {
             fetch_started_at: l,
             time_to_interactive_ms: o,
             time_to_load_ms: d,
-            time_to_fetch_ms: c,
+            time_to_fetch_ms: u,
         });
 }
 function L(e) {
@@ -191,8 +191,8 @@ function L(e) {
         action: l,
         display: o,
         activity: d,
-        stream: c,
-        entry: u,
+        stream: u,
+        entry: c,
         outbox: _,
         voiceChannelId: f,
     } = e;
@@ -205,7 +205,7 @@ function L(e) {
         activity_action: l,
         activity_display: o,
         activity_type:
-            null == (t = null != c ? i.$.STREAMING : d?.type)
+            null == (t = null != u ? i.$.STREAMING : d?.type)
                 ? t
                 : "VOICE" === t
                   ? "VOICE"
@@ -214,8 +214,8 @@ function L(e) {
         activity_platform: d?.platform,
         activity_session_id: d?.session_id,
         activity_application_id: d?.application_id,
-        item_id: u?.id,
-        author_id_v2: u?.author_id,
+        item_id: c?.id,
+        author_id_v2: c?.author_id,
         item_ids: _?.entries.map((e) => {
             let { id: t } = e;
             return t;
@@ -229,7 +229,7 @@ function L(e) {
 }
 function b(e) {
     let { guildId: t, channelId: n, analyticsLocations: i, badgeId: s, badgeAction: l, position: o, userId: d } = e,
-        c = null != s && null != d ? a.Ay.getBadgeById(s, d)?.current_tier : void 0;
+        u = null != s && null != d ? a.Ay.getBadgeById(s, d)?.current_tier : void 0;
     E.default.track(m.HAw.USER_PROFILE_BADGE_ACTION, {
         ...(0, r.H$)(t),
         ...(0, r.Ou)(n),
@@ -238,7 +238,7 @@ function b(e) {
         location_stack: i,
         badge_action: l,
         badge_id: s,
-        badge_tier: c,
+        badge_tier: u,
         position: o,
     });
 }
@@ -247,7 +247,7 @@ function D(e) {
         r = t?.userId,
         a =
             null != r
-                ? c.A.findActivity(r, (e) => {
+                ? u.A.findActivity(r, (e) => {
                       let { type: t } = e;
                       return null != o.A.getAnyStreamForUser(r) ? t === i.$.PLAYING : t !== i.$.CUSTOM_STATUS;
                   })
@@ -256,7 +256,7 @@ function D(e) {
         ...N({ userId: r }),
         is_profile_open: n,
         has_images: !!(a?.assets?.large_image ?? a?.assets?.small_image),
-        is_friend: u.A.isFriend(r),
+        is_friend: c.A.isFriend(r),
         viewed_profile_user_id: r,
         profile_has_nitro_customization: t?.hasPremiumCustomization(),
         profile_has_theme_color_customized: t?.hasThemeColors(),
@@ -273,21 +273,21 @@ function v(e) {
         gameId: l,
         numResults: o,
         numCharacters: d,
-        applicationId: c,
+        applicationId: u,
     } = e;
     (R({ ...e, action: a }),
         E.default.track(m.HAw.USER_PROFILE_EDIT_ACTION, {
             ...(0, r.H$)(t),
             ...(0, r.Ou)(n),
             ...N(e),
-            ...O(c),
+            ...O(u),
             location_stack: i,
             edit_action: a,
             widget_edited: s,
             game_id: l,
             num_results: o,
             num_characters: d,
-            application_id: c,
+            application_id: u,
         }));
 }
 function P(e) {

@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(875317),
     o = n(413599),
     d = n(253932),
-    c = n(652215);
-function u(e) {
+    u = n(652215);
+function c(e) {
     let {
             theme: t,
             darkSidebar: n,
@@ -24,16 +24,16 @@ function _() {
         t = d.l$.useSetting(),
         n = (0, a.k)((e) => e.isEditorActive()),
         r = null != (0, l.Q)(),
-        c = (0, l.gM)();
+        u = (0, l.gM)();
     return (0, i.bG)([o.A, s.A], () =>
-        u({
+        c({
             theme: o.A.theme,
             darkSidebar: t,
             gradientPreset: s.A.gradientPreset,
             clientThemeSettings: e,
             isCustomThemeEditorActive: n,
             hasActiveGuildTheme: r,
-            isGuildThemePreviewActive: c,
+            isGuildThemePreviewActive: u,
         }),
     );
 }
@@ -43,7 +43,7 @@ n.d(
     {
         $i: function () {
             let e = (0, l.fX)();
-            return u({
+            return c({
                 theme: o.A.theme,
                 darkSidebar: d.l$.getSetting(),
                 gradientPreset: s.A.gradientPreset,
@@ -54,7 +54,7 @@ n.d(
             });
         },
         NC: function () {
-            return _() ? c.NJ8.ASH : void 0;
+            return _() ? u.NJ8.ASH : void 0;
         },
         qo: _,
     },

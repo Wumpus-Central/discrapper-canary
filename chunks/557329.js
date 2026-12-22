@@ -17,8 +17,8 @@ function r(e, t) {
                     l[o][i] = d;
                     continue;
                 }
-                let c = e[o][i] / a;
-                l[o][i] = c >= t.minDominanceRatio && r;
+                let u = e[o][i] / a;
+                l[o][i] = u >= t.minDominanceRatio && r;
             }
     }
     return l;
@@ -103,8 +103,8 @@ n.d(
                         weight: i.shoutingWeight,
                     },
                 ],
-                c = 0;
-            for (let { emotion: e, gated: t, intensity: n, threshold: l, weight: u } of s) {
+                u = 0;
+            for (let { emotion: e, gated: t, intensity: n, threshold: l, weight: c } of s) {
                 let s;
                 if (0 === t.length) continue;
                 let _ = d(t, l, i);
@@ -121,11 +121,11 @@ n.d(
                     (null == s || i > s.mag) && (s = { mag: i, window: e });
                 }
                 if (null == s) continue;
-                c += u * s.mag;
+                u += c * s.mag;
                 let { tStart: E, tEnd: f, peakT: A, peakV: h } = s.window;
                 r.push({ emotion: e, peakT: A, peakV: h, sustain: f - E + 1, tStart: E, tEnd: f });
             }
-            return { mainEventScore: c, anchors: l(a, i.eventChainGapChunks), events: r };
+            return { mainEventScore: u, anchors: l(a, i.eventChainGapChunks), events: r };
         },
         bU: r,
         br: function (e, t, n) {
@@ -151,8 +151,8 @@ n.d(
                 for (let e = 0; e < r.length; e++) {
                     let s = r[e];
                     if (0 !== s.length)
-                        for (let { tStart: r, tEnd: l, peakT: o, peakV: c } of d(s, a, t))
-                            n.push({ channel: e, emotion: i, tStart: r, tEnd: l, peakT: o, peakV: c });
+                        for (let { tStart: r, tEnd: l, peakT: o, peakV: u } of d(s, a, t))
+                            n.push({ channel: e, emotion: i, tStart: r, tEnd: l, peakT: o, peakV: u });
                 }
             return n;
         },
@@ -180,15 +180,15 @@ n.d(
             let o = [];
             for (let d of e) {
                 let e = (0, i.qE)(d.tStart - a.lagPreChunks, 0, l - 1),
-                    c = (0, i.qE)(d.tEnd + a.lagPostChunks, 0, l - 1),
-                    u = 1;
+                    u = (0, i.qE)(d.tEnd + a.lagPostChunks, 0, l - 1),
+                    c = 1;
                 for (let i = 0; i < s; i++) {
                     if (i === r) continue;
                     let a = 0;
-                    for (let r = e; r <= c; r++) a = Math.max(a, t[i][r], n[i][r]);
-                    u *= 1 - a;
+                    for (let r = e; r <= u; r++) a = Math.max(a, t[i][r], n[i][r]);
+                    c *= 1 - a;
                 }
-                o.push(1 - u);
+                o.push(1 - c);
             }
             return Math.max(0, ...o);
         },

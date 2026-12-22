@@ -5,7 +5,7 @@ var i = n(91242),
     l = n(192888),
     o = n(652215),
     d = n(165610);
-function c(e, t) {
+function u(e, t) {
     let n = e?.querySelector("iframe");
     return null != n ? n : null == t ? null : document.querySelector(`[data-frame-id="${CSS.escape(t)}"] iframe`);
 }
@@ -30,7 +30,7 @@ n.d(
         },
         n5: function (e, t) {
             return (
-                c(e, t) ??
+                u(e, t) ??
                 (function (e) {
                     if (null == e || !r.A.getWindowOpen(o.MLl.ACTIVITY_POPOUT)) return null;
                     let t = i.A.getMainFrame();
@@ -38,6 +38,6 @@ n.d(
                 })(t)
             );
         },
-        ow: c,
+        ow: u,
     },
 );

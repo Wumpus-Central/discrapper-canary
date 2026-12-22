@@ -6,8 +6,8 @@ var i = n(439372),
     l = n(723702),
     o = n(321034),
     d = n(253400),
-    c = n(652215);
-let u = 5 * s.A.Millis.MINUTE;
+    u = n(652215);
+let c = 5 * s.A.Millis.MINUTE;
 function _() {
     return l.isPlatformEmbedded;
 }
@@ -23,7 +23,7 @@ class E extends i.A {
             (clearInterval(this._heartbeatAnalyticsInterval),
             (this._heartbeatAnalyticsInterval = setInterval(async () => {
                 await this.trackPerfAnalytics();
-            }, u)));
+            }, c)));
     }
     async trackPerfAnalytics() {
         let e,
@@ -71,7 +71,7 @@ class E extends i.A {
                 );
             })();
         if (null == s) return;
-        let u =
+        let c =
                 ((e = o.A.getMemoryHeapStats()),
                 (t = o.A.getBlinkMemoryInfo()),
                 (n = null),
@@ -120,8 +120,8 @@ class E extends i.A {
                         } else i.push(-1);
                 return { gpu_dedicated_memory: n, gpu_renderer_used_memory: i };
             })(),
-            E = { ...s, ...u, ..._ };
-        a.default.track(c.HAw.DESKTOP_PERF_HEARTBEAT, E);
+            E = { ...s, ...c, ..._ };
+        a.default.track(u.HAw.DESKTOP_PERF_HEARTBEAT, E);
     }
 }
 let f = new E();

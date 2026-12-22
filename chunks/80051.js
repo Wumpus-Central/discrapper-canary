@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(847374),
     o = n(177953),
     d = n(367513),
-    c = n(693409),
-    u = n(146587),
+    u = n(693409),
+    c = n(146587),
     _ = n(730393);
 function E(e) {
     let { className: t, isVertical: n } = e;
@@ -51,8 +51,8 @@ n.d(
                     },
                     [a, l],
                 );
-            return (0, i.jsx)(c.A, {
-                label: a ? u.intl.string(u.t.QJMRUB) : u.intl.string(u.t.vZiwmG),
+            return (0, i.jsx)(u.A, {
+                label: a ? c.intl.string(c.t.QJMRUB) : c.intl.string(c.t.vZiwmG),
                 className: s()(_.N9, n),
                 onClick: function (e) {
                     (e.stopPropagation(), d.A.toggleParticipants(t, !a));

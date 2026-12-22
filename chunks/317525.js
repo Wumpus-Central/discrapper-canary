@@ -5,20 +5,20 @@ var i = n(136722),
     l = n(260509),
     o = n(34457),
     d = n(9865),
-    c = n(7864);
-function u(e) {
+    u = n(7864);
+function c(e) {
     return (0, r.yE)(o.xh, { ...e, permissions: i.iu(e.permissions) });
 }
 class _ extends s.yW {
     static displayName = "GuildRoleStore";
-    database = this.addKKVDatabase("guild_roles", u);
+    database = this.addKKVDatabase("guild_roles", c);
     stateWrapper() {
         return this.database;
     }
     serializeAllGuildRoles() {
         return this.database.mapPartitions(d.cH);
     }
-    getSortedRoles = this.database.memoizedPartition((e, t) => c.gE(Object.values(t)));
+    getSortedRoles = this.database.memoizedPartition((e, t) => u.gE(Object.values(t)));
     getRolesSnapshot = this.database.memoizedPartition((e, t) => ({ ...t }));
     getUnsafeMutableRoles(e) {
         return this.database.getPartition(e);
@@ -61,7 +61,7 @@ let A = new _(
                     t.setPartition(
                         e.id,
                         "partial" === e.data_mode
-                            ? c.ly(e.id, n, e.partial_updates.roles, e.partial_updates.deleted_role_ids)
+                            ? u.ly(e.id, n, e.partial_updates.roles, e.partial_updates.deleted_role_ids)
                             : d.hd(e.id, e.roles),
                     );
             }

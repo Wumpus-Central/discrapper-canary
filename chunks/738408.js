@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(404938),
     o = n(522978),
     d = n(826673),
-    c = n(24898),
-    u = n(129230),
+    u = n(24898),
+    c = n(129230),
     _ = n(855986),
     E = n(643501),
     f = n(464251);
@@ -28,7 +28,7 @@ let m = "game_console_alert_modal",
     g = "game_console_ptt_alert_modal",
     T = {
         maybeShowPTTAlert(e) {
-            if (c.Ay.getMode() !== I.TBI.PUSH_TO_TALK || (0, d.k8)(a.M.CONSOLE_PTT_DISABLE_ALERT))
+            if (u.Ay.getMode() !== I.TBI.PUSH_TO_TALK || (0, d.k8)(a.M.CONSOLE_PTT_DISABLE_ALERT))
                 return Promise.resolve();
             let t = {
                 [I.fg2.XBOX]: p.intl.string(p.t.bVZ7vy),
@@ -55,10 +55,10 @@ let m = "game_console_alert_modal",
         showSelfDismissableAlert(e) {
             let { title: t, body: n, errorCodeMessage: r, reconnectPlatformType: a } = e,
                 d = (0, i.jsx)(A, { body: n, errorCodeMessage: r, dismissCallback: () => (0, s.Oo)(m) });
-            function c() {
+            function u() {
                 null != a &&
                     ((0, o.A)({ platformType: a }),
-                    u.default.track(I.HAw.ACCOUNT_LINK_STEP, {
+                    c.default.track(I.HAw.ACCOUNT_LINK_STEP, {
                         previous_step: h.yM,
                         current_step: "desktop oauth",
                         platform_type: a,
@@ -68,7 +68,7 @@ let m = "game_console_alert_modal",
                 return (0, i.jsx)(l.a, {
                     ...e,
                     title: t,
-                    actions: [{ text: p.intl.string(p.t.BddRzS), onClick: c }],
+                    actions: [{ text: p.intl.string(p.t.BddRzS), onClick: u }],
                     children: d,
                 });
             }

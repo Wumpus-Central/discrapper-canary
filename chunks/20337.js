@@ -6,8 +6,8 @@ var i = n(192308),
     l = n(439372),
     o = n(426620),
     d = n(31717),
-    c = n(309010),
-    u = n(274184),
+    u = n(309010),
+    c = n(274184),
     _ = n(669700);
 class E extends l.A {
     timer = null;
@@ -36,12 +36,12 @@ class E extends l.A {
         (null != this.timer && clearTimeout(this.timer), (this.timer = null), (this.fired = !1));
     }
     isUserBusy() {
-        let e = c.Ay.getChannelId();
+        let e = u.Ay.getChannelId();
         return (
-            null != c.Ay.getVoiceChannelId() ||
+            null != u.Ay.getVoiceChannelId() ||
             (null != e && "" !== d.A.getDraft(e, d.C.ChannelMessage)) ||
             null != o.A.getType() ||
-            null != u.Ay.getCurrentSurvey() ||
+            null != c.Ay.getCurrentSurvey() ||
             this.isPlatformBusy()
         );
     }

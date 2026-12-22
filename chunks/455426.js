@@ -6,8 +6,8 @@ var i = n(611599),
     l = n(395771),
     o = n(681971),
     d = n(207228);
-let c = new i.Vy("ConjureFrameScreenCapture"),
-    u = null,
+let u = new i.Vy("ConjureFrameScreenCapture"),
+    c = null,
     _ = null,
     E = !1,
     f = [],
@@ -21,20 +21,20 @@ function I(e) {
 }
 async function p(e) {
     let t,
-        n = u;
+        n = c;
     if (null == n) return;
     try {
         t = await (0, a.We)(new Blob([e.image], { type: e.mimeType }));
     } catch (e) {
-        u === n &&
+        c === n &&
             I({ status: "capture_failed", reason: `read failed: ${e instanceof Error ? e.message : String(e)}` });
         return;
     }
-    if (u !== n) return;
+    if (c !== n) return;
     let i = Date.now();
     n.hasFrame ||
         ((n.hasFrame = !0),
-        c.info(`first frame after ${i - n.startedAt}ms`, {
+        u.info(`first frame after ${i - n.startedAt}ms`, {
             applicationId: n.applicationId,
             width: e.width,
             height: e.height,
@@ -66,7 +66,7 @@ function m(e) {
             : { status: "capture_failed", reason: "snapshots stopped" };
 }
 function g() {
-    let e = null != u ? m(u) : null;
+    let e = null != c ? m(c) : null;
     null != e && S(e);
 }
 function T(e, t) {
@@ -74,10 +74,10 @@ function T(e, t) {
         t ? n.addChangeListener(g) : n.removeChangeListener(g);
 }
 function S(e) {
-    null != u &&
-        (c.info(`capture stopped: ${e.reason}`, { applicationId: u.applicationId }),
-        T(u, !1),
-        (u = null),
+    null != c &&
+        (u.info(`capture stopped: ${e.reason}`, { applicationId: c.applicationId }),
+        T(c, !1),
+        (c = null),
         (_ = null),
         null != A && clearTimeout(A),
         (A = null),
@@ -91,7 +91,7 @@ function C(e, t) {
     let { status: n, reason: i } = t,
         r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 0;
     return (
-        ("timeout" === n || "capture_failed" === n ? c.warn : c.info)(`capture ${n}: ${i}`, {
+        ("timeout" === n || "capture_failed" === n ? u.warn : u.info)(`capture ${n}: ${i}`, {
             applicationId: e,
             waitedMs: r,
         }),
@@ -107,7 +107,7 @@ n.d(
             if (!(0, d.y8)()) return C(t, { status: "unsupported", reason: "media engine" });
             if (e.gate?.isAllowed() === !1) {
                 let n = { status: "no_game", reason: "game not targeted" };
-                return (u?.frameId === e.frameId && S(n), C(t, n));
+                return (c?.frameId === e.frameId && S(n), C(t, n));
             }
             if (!(0, d.aG)()) return C(t, { status: "no_game", reason: "no visible game" });
             if (!1 === e.gameFocused)
@@ -115,10 +115,10 @@ n.d(
             E = !1;
             let n = N(e.maxWidth),
                 i = N(e.maxHeight);
-            if (null == u || u.frameId !== e.frameId || u.maxWidth !== n || u.maxHeight !== i) {
+            if (null == c || c.frameId !== e.frameId || c.maxWidth !== n || c.maxHeight !== i) {
                 if (
-                    (null != u && T(u, !1),
-                    (u = {
+                    (null != c && T(c, !1),
+                    (c = {
                         frameId: e.frameId,
                         applicationId: t,
                         maxWidth: n,
@@ -135,7 +135,7 @@ n.d(
                         S({ status: "unsupported", reason: "snapshots did not start" }),
                         C(t, { status: "unsupported", reason: "snapshots did not start" })
                     );
-                T(u, !0);
+                T(c, !0);
             }
             (null != A && clearTimeout(A),
                 (A = setTimeout(() => S({ status: "capture_failed", reason: "idle" }), 3e4)));
@@ -158,12 +158,12 @@ n.d(
                               f.push(n);
                           });
             return "status" in a
-                ? ("timeout" === a.status && u?.frameId === e.frameId && (0, d.DD)(t, "timeout"),
+                ? ("timeout" === a.status && c?.frameId === e.frameId && (0, d.DD)(t, "timeout"),
                   C(t, a, Date.now() - r))
                 : ((0, d.DD)(t, null), { status: "ok", image: a.image, width: a.width, height: a.height });
         },
         s: function () {
-            null != u && S(m(u) ?? { status: "capture_failed", reason: "stopped" });
+            null != c && S(m(c) ?? { status: "capture_failed", reason: "stopped" });
         },
     },
 );

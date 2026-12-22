@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(73153),
     o = n(283047),
     d = n(24898),
-    c = n(287809),
-    u = n(731854);
+    u = n(287809),
+    c = n(731854);
 let _ = {
-        inputDeviceFrecency: u.oh.AUDIO_INPUT,
-        outputDeviceFrecency: u.oh.AUDIO_OUTPUT,
-        videoDeviceFrecency: u.oh.VIDEO_INPUT,
+        inputDeviceFrecency: c.oh.AUDIO_INPUT,
+        outputDeviceFrecency: c.oh.AUDIO_OUTPUT,
+        videoDeviceFrecency: c.oh.VIDEO_INPUT,
     },
     E = {
         afterCompute: () => {},
@@ -25,21 +25,21 @@ function f(e, t) {
     if (!m.isSampling(e)) return !1;
     (m.stopSampling(e, n), m.startSampling(e));
 }
-let A = { [u.oh.AUDIO_INPUT]: new s.W0(), [u.oh.AUDIO_OUTPUT]: new s.W0(), [u.oh.VIDEO_INPUT]: new s.W0() },
-    h = { [u.oh.AUDIO_INPUT]: {}, [u.oh.AUDIO_OUTPUT]: {}, [u.oh.VIDEO_INPUT]: {} },
-    I = { [u.oh.AUDIO_INPUT]: new o.A(E), [u.oh.AUDIO_OUTPUT]: new o.A(E), [u.oh.VIDEO_INPUT]: new o.A(E) };
+let A = { [c.oh.AUDIO_INPUT]: new s.W0(), [c.oh.AUDIO_OUTPUT]: new s.W0(), [c.oh.VIDEO_INPUT]: new s.W0() },
+    h = { [c.oh.AUDIO_INPUT]: {}, [c.oh.AUDIO_OUTPUT]: {}, [c.oh.VIDEO_INPUT]: {} },
+    I = { [c.oh.AUDIO_INPUT]: new o.A(E), [c.oh.AUDIO_OUTPUT]: new o.A(E), [c.oh.VIDEO_INPUT]: new o.A(E) };
 class p extends a.Ay.PersistedStore {
     static displayName = "DeviceFrecencyStore";
     static persistKey = "DeviceFrecencyStore";
     static migrations = [(e) => r().mapKeys(e, (e, t) => _[t])];
     initialize(e) {
-        (this.waitFor(d.Ay, c.default),
-            [u.oh.AUDIO_INPUT, u.oh.AUDIO_OUTPUT, u.oh.VIDEO_INPUT].forEach((t) => {
+        (this.waitFor(d.Ay, u.default),
+            [c.oh.AUDIO_INPUT, c.oh.AUDIO_OUTPUT, c.oh.VIDEO_INPUT].forEach((t) => {
                 (e?.[t] != null && I[t].overwriteHistory(e[t]), A[t].reset());
             }));
     }
     reset() {
-        [u.oh.AUDIO_INPUT, u.oh.AUDIO_OUTPUT, u.oh.VIDEO_INPUT].forEach((e) => {
+        [c.oh.AUDIO_INPUT, c.oh.AUDIO_OUTPUT, c.oh.VIDEO_INPUT].forEach((e) => {
             (A[e].reset(), (h[e] = {}));
         });
     }
@@ -60,9 +60,9 @@ class p extends a.Ay.PersistedStore {
             let n =
                 t ??
                 {
-                    [u.oh.AUDIO_INPUT]: { getCurrentDeviceId: (e) => e.getInputDeviceId() },
-                    [u.oh.AUDIO_OUTPUT]: { getCurrentDeviceId: (e) => e.getOutputDeviceId() },
-                    [u.oh.VIDEO_INPUT]: { getCurrentDeviceId: (e) => e.getVideoDeviceId() },
+                    [c.oh.AUDIO_INPUT]: { getCurrentDeviceId: (e) => e.getInputDeviceId() },
+                    [c.oh.AUDIO_OUTPUT]: { getCurrentDeviceId: (e) => e.getOutputDeviceId() },
+                    [c.oh.VIDEO_INPUT]: { getCurrentDeviceId: (e) => e.getVideoDeviceId() },
                 }[e].getCurrentDeviceId(d.Ay);
             this.track(e, n, i);
         }
@@ -70,34 +70,34 @@ class p extends a.Ay.PersistedStore {
     }
     getState() {
         return {
-            [u.oh.AUDIO_INPUT]: I[u.oh.AUDIO_INPUT].usageHistory,
-            [u.oh.AUDIO_OUTPUT]: I[u.oh.AUDIO_OUTPUT].usageHistory,
-            [u.oh.VIDEO_INPUT]: I[u.oh.VIDEO_INPUT].usageHistory,
+            [c.oh.AUDIO_INPUT]: I[c.oh.AUDIO_INPUT].usageHistory,
+            [c.oh.AUDIO_OUTPUT]: I[c.oh.AUDIO_OUTPUT].usageHistory,
+            [c.oh.VIDEO_INPUT]: I[c.oh.VIDEO_INPUT].usageHistory,
         };
     }
     getDeviceIdsSortedByFrecency(e) {
         return I[e].frequently;
     }
     getUsageStats() {
-        let e = { [u.oh.AUDIO_INPUT]: [], [u.oh.AUDIO_OUTPUT]: [], [u.oh.VIDEO_INPUT]: [] };
+        let e = { [c.oh.AUDIO_INPUT]: [], [c.oh.AUDIO_OUTPUT]: [], [c.oh.VIDEO_INPUT]: [] };
         return (
-            [u.oh.AUDIO_INPUT, u.oh.AUDIO_OUTPUT].forEach((t) => {
+            [c.oh.AUDIO_INPUT, c.oh.AUDIO_OUTPUT].forEach((t) => {
                 (this.isSampling(t) && (this.stopSampling(t), this.startSampling(t)), (e[t] = Object.entries(h[t])));
             }),
             {
-                duration_input_device_used_ids: e[u.oh.AUDIO_INPUT].map((e) => {
+                duration_input_device_used_ids: e[c.oh.AUDIO_INPUT].map((e) => {
                     let [t, n] = e;
                     return t;
                 }),
-                duration_input_device_used_ms: e[u.oh.AUDIO_INPUT].map((e) => {
+                duration_input_device_used_ms: e[c.oh.AUDIO_INPUT].map((e) => {
                     let [t, n] = e;
                     return n;
                 }),
-                duration_output_device_used_ids: e[u.oh.AUDIO_OUTPUT].map((e) => {
+                duration_output_device_used_ids: e[c.oh.AUDIO_OUTPUT].map((e) => {
                     let [t, n] = e;
                     return t;
                 }),
-                duration_output_device_used_ms: e[u.oh.AUDIO_OUTPUT].map((e) => {
+                duration_output_device_used_ms: e[c.oh.AUDIO_OUTPUT].map((e) => {
                     let [t, n] = e;
                     return n;
                 }),
@@ -106,18 +106,18 @@ class p extends a.Ay.PersistedStore {
     }
 }
 let m = new p(l.h, {
-        AUDIO_SET_INPUT_DEVICE: (e) => f(u.oh.AUDIO_INPUT, e),
-        AUDIO_SET_OUTPUT_DEVICE: (e) => f(u.oh.AUDIO_OUTPUT, e),
-        MEDIA_ENGINE_SET_VIDEO_DEVICE: (e) => f(u.oh.VIDEO_INPUT, e),
+        AUDIO_SET_INPUT_DEVICE: (e) => f(c.oh.AUDIO_INPUT, e),
+        AUDIO_SET_OUTPUT_DEVICE: (e) => f(c.oh.AUDIO_OUTPUT, e),
+        MEDIA_ENGINE_SET_VIDEO_DEVICE: (e) => f(c.oh.VIDEO_INPUT, e),
         SPEAKING: function (e) {
             let { context: t, userId: n, speakingFlags: i } = e;
-            if (t !== u.x.DEFAULT) return !1;
-            let r = c.default.getCurrentUser()?.id;
+            if (t !== c.x.DEFAULT) return !1;
+            let r = u.default.getCurrentUser()?.id;
             if (null == r) return !1;
-            let a = n === r ? u.oh.AUDIO_INPUT : u.oh.AUDIO_OUTPUT;
-            if (i === u.ME.NONE && m.isSampling(a)) m.stopSampling(a);
+            let a = n === r ? c.oh.AUDIO_INPUT : c.oh.AUDIO_OUTPUT;
+            if (i === c.ME.NONE && m.isSampling(a)) m.stopSampling(a);
             else {
-                if (i === u.ME.NONE || m.isSampling(a)) return !1;
+                if (i === c.ME.NONE || m.isSampling(a)) return !1;
                 m.startSampling(a);
             }
         },

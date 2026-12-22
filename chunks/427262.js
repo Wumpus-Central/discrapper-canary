@@ -7,28 +7,28 @@ function o(e) {
     return `${e[0]}\u{2026}`;
 }
 let d = { mode: "full", decoration: "never", identifiable: "auto" };
-function c(e) {
+function u(e) {
     return !!(null != e && e.length > 0);
 }
-function u(e) {
-    return c(e.global_name) ? e.global_name : c(e.globalName) ? e.globalName : c(e.username) ? e.username : "???";
+function c(e) {
+    return u(e.global_name) ? e.global_name : u(e.globalName) ? e.globalName : u(e.username) ? e.username : "???";
 }
 function _(e) {
     if (null == e) return;
     let t = r.A.hidePersonalInformation,
-        n = u(e);
+        n = c(e);
     return (t && n.toLocaleLowerCase() === e.username?.toLocaleLowerCase() && "0" === e.discriminator && (n = o(n)), n);
 }
 function E(e) {
     let t = (0, i.bG)([r.A], () => r.A.hidePersonalInformation);
     if (null == e) return;
-    let n = u(e);
+    let n = c(e);
     return (t && n.toLocaleLowerCase() === e.username?.toLocaleLowerCase() && "0" === e.discriminator && (n = o(n)), n);
 }
 function f(e) {
     if (null != e)
-        if (c(e.globalName)) return e.globalName;
-        else if (c(e.global_name)) return e.global_name;
+        if (u(e.globalName)) return e.globalName;
+        else if (u(e.global_name)) return e.global_name;
         else return;
 }
 function A(e) {
@@ -62,7 +62,7 @@ function h(e, t) {
 }
 function I(e, t, n) {
     if (null == e) return l.intl.string(l.t.sKdZ6U);
-    if (!c(e.username)) return "???";
+    if (!u(e.username)) return "???";
     let i = n;
     if (
         ("always" === t.identifiable ? (i = !1) : "never" === t.identifiable && (i = !0),
@@ -97,7 +97,7 @@ n.d(
     t,
     {},
     {
-        $3: u,
+        $3: c,
         Ay: {
             getName: _,
             useName: E,

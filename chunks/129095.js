@@ -6,8 +6,8 @@ var i = n(778858),
     l = n(652896),
     o = n(854492),
     d = n(616356),
-    c = n(734057),
-    u = n(71393),
+    u = n(734057),
+    c = n(71393),
     _ = n(576705),
     E = n(309010),
     f = n(993838),
@@ -28,7 +28,7 @@ class g extends I.A {
     handleVoiceChannelSelect = (e) => {
         let { channelId: t, guildId: n } = e;
         if (null != t) {
-            let e = c.A.getChannel(t);
+            let e = u.A.getChannel(t);
             if (null == e || e.isGuildStageVoice()) return;
         }
         (this.terminate(), this.handleDisconnectFromStageChannel(null == t ? null : (n ?? null)));
@@ -45,13 +45,13 @@ let T = new g();
 async function S(e, t) {
     var n;
     let r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-        a = c.A.getChannel(t);
+        a = u.A.getChannel(t);
     if (null != a) return (N(a, r), a);
     (await (0, o.A)([e]), await i.A.joinGuild(e, { lurker: !0 }));
     let s = await ((n = t),
     new Promise((e) => {
-        u.A.addConditionalChangeListener(() => {
-            let t = c.A.getChannel(n);
+        c.A.addConditionalChangeListener(() => {
+            let t = u.A.getChannel(n);
             return null == t || (e(t), !1);
         });
     }));

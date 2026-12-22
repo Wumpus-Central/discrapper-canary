@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(489452),
     o = n(673383),
     d = n(652215);
-let c = (0, i.UT)(s.A, {
+let u = (0, i.UT)(s.A, {
     getQueryId: d.fic.GAME_ORGANIZATION_INVITE,
     staleAfter: 5 * r.A.Seconds.MINUTE,
     failureStaleAfter: 5 * r.A.Seconds.MINUTE,
@@ -19,4 +19,4 @@ let c = (0, i.UT)(s.A, {
         null != e && (await a.A.resolveGameOrganizationInvite(e));
     },
 });
-n.d(t, {}, { i: c });
+n.d(t, {}, { i: u });

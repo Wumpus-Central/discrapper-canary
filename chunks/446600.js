@@ -14,12 +14,12 @@ function d(e) {
     let { instance: t } = e;
     o(t.guild_id, [t]);
 }
-function c(e, t) {
+function u(e, t) {
     if ((delete l[t], null == e)) return;
     let n = { ...(s[e] ?? {}) };
     (delete n[t], (s[e] = n));
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "StageInstanceStore";
     getStageInstanceByChannel(e) {
         if (null != e) return l[e];
@@ -37,7 +37,7 @@ class u extends i.Ay.Store {
         return Object.values(l);
     }
 }
-let _ = new u(r.h, {
+let _ = new c(r.h, {
     CONNECTION_OPEN: function (e) {
         let { guilds: t } = e;
         ((s = {}), (l = {}), t.forEach((e) => o(e.id, e.stage_instances)));
@@ -58,11 +58,11 @@ let _ = new u(r.h, {
     STAGE_INSTANCE_UPDATE: d,
     STAGE_INSTANCE_DELETE: function (e) {
         let { instance: t } = e;
-        c(t.guild_id, t.channel_id);
+        u(t.guild_id, t.channel_id);
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        c(t.guild_id, t.id);
+        u(t.guild_id, t.id);
     },
     LOGOUT: function () {
         ((l = {}), (s = {}));

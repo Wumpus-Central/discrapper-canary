@@ -5,8 +5,8 @@ var i = n(855986),
 let l = null,
     o = null,
     d = null,
-    c = null,
-    u = !1,
+    u = null,
+    c = !1,
     _ = "unchecked",
     E = null;
 function f() {
@@ -21,7 +21,7 @@ function h() {
     null != e && r.w.set(e, { reactiveCheckStatus: _, reactiveCheckMissAt: E });
 }
 function I() {
-    ((o = null), (d = null), (c = null));
+    ((o = null), (d = null), (u = null));
 }
 function p() {
     return "miss" === _ && null != E && Date.now() - E < 864e5;
@@ -32,7 +32,7 @@ class m extends i.Ay.Store {
     }
     static displayName = "AgeVerificationStore";
     get loading() {
-        return u;
+        return c;
     }
     get methods() {
         return l;
@@ -44,7 +44,7 @@ class m extends i.Ay.Store {
         return d;
     }
     get methodsV2OutageBannerMessage() {
-        return c;
+        return u;
     }
     getReactiveCheckStatus() {
         return _;
@@ -61,18 +61,18 @@ class m extends i.Ay.Store {
 }
 let g = new m(a.h, {
     AGE_VERIFICATION_METHODS_LOAD_START: function () {
-        u = !0;
+        c = !0;
     },
     AGE_VERIFICATION_METHODS_LOAD_SUCCESS: function (e) {
         let { methods: t } = e;
-        ((l = t), (u = !1));
+        ((l = t), (c = !1));
     },
     AGE_VERIFICATION_METHODS_LOAD_FAILURE: function () {
-        u = !1;
+        c = !1;
     },
     AGE_VERIFICATION_METHODS_V2_LOAD_SUCCESS: function (e) {
         let { methods: t, footerMessage: n, outageBannerMessage: i } = e;
-        ((o = t), (d = n), (c = i));
+        ((o = t), (d = n), (u = i));
     },
     AGE_VERIFICATION_METHODS_V2_INVALIDATE: I,
     INITIATE_AGE_VERIFICATION: I,

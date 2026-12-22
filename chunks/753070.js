@@ -11,13 +11,13 @@ var i,
         (i[(i.RESOLUTION_1440 = 1440)] = "RESOLUTION_1440"),
         (i[(i.RESOLUTION_SOURCE = 0)] = "RESOLUTION_SOURCE"),
         i),
-    c =
+    u =
         (((r = {})[(r.FPS_5 = 5)] = "FPS_5"),
         (r[(r.FPS_15 = 15)] = "FPS_15"),
         (r[(r.FPS_30 = 30)] = "FPS_30"),
         (r[(r.FPS_60 = 60)] = "FPS_60"),
         r),
-    u =
+    c =
         (((a = {})[(a.PRESET_VIDEO = 1)] = "PRESET_VIDEO"),
         (a[(a.PRESET_DOCUMENTS = 2)] = "PRESET_DOCUMENTS"),
         (a[(a.PRESET_CUSTOM = 3)] = "PRESET_CUSTOM"),
@@ -105,8 +105,8 @@ n.d(
         Jk: A,
         ZV: _,
         ce: h,
-        jQ: u,
-        kn: c,
+        jQ: c,
+        kn: u,
         on: d,
         zr: f,
     },

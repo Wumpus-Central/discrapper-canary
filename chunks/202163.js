@@ -19,21 +19,21 @@ n.d(
         iE: function (e) {
             let t = (0, s.A)(e),
                 n = (0, r.yK)([a.A], () => e.map((e) => !a.A.isHydrated(e) && !a.A.didFetchingApplicationFail(e)), [e]),
-                c = i.useMemo(() => t.map((e) => e?.getCanonicalGameId() ?? null), [t]),
-                u = i.useMemo(() => c.filter(l.Vq), [c]);
-            (0, d.x)(u);
-            let _ = (0, r.yK)([o.A], () => c.map((e) => o.A.getGame(e) ?? null), [c]),
+                u = i.useMemo(() => t.map((e) => e?.getCanonicalGameId() ?? null), [t]),
+                c = i.useMemo(() => u.filter(l.Vq), [u]);
+            (0, d.x)(c);
+            let _ = (0, r.yK)([o.A], () => u.map((e) => o.A.getGame(e) ?? null), [u]),
                 E = (0, r.yK)(
                     [o.A],
                     () =>
-                        c.map(
+                        u.map(
                             (e) => null != e && null == o.A.getGame(e) && !o.A.hasNoData(e) && !o.A.didFetchingFail(e),
                         ),
-                    [c],
+                    [u],
                 );
             return i.useMemo(
-                () => c.map((e, t) => ({ gameId: e, gameRecord: _[t], isLoading: n[t] || E[t] })),
-                [c, _, n, E],
+                () => u.map((e, t) => ({ gameId: e, gameRecord: _[t], isLoading: n[t] || E[t] })),
+                [u, _, n, E],
             );
         },
     },

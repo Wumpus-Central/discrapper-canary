@@ -10,8 +10,8 @@ var i = n(477900),
     g = n(688810),
     m = n(47671),
     A = n(292413),
-    E = n(332132),
-    h = n(793943),
+    h = n(332132),
+    E = n(793943),
     S = n(340479),
     f = n(248797),
     p = n(694080),
@@ -31,7 +31,7 @@ var i = n(477900),
     R = n(146587),
     L = n(510081);
 function U() {
-    ((0, h.nf)(h.HP.CLIENT_THEMES), (0, v.default)());
+    ((0, E.nf)(E.HP.CLIENT_THEMES), (0, v.default)());
 }
 function G() {
     let e = x.R.useConfig({ location: "appearance_theme_trial_cta" }),
@@ -113,7 +113,7 @@ function V() {
 function k() {
     return (0, f.R)() !== D.S9.LOCKED
         ? null
-        : (0, i.jsx)(c.B, { padding: { top: 32 }, children: (0, i.jsx)(S.A, { type: E.v0.SETTINGS, isLocked: !0 }) });
+        : (0, i.jsx)(c.B, { padding: { top: 32 }, children: (0, i.jsx)(S.A, { type: h.v0.SETTINGS, isLocked: !0 }) });
 }
 n.d(
     t,
@@ -121,11 +121,11 @@ n.d(
     {
         J3: U,
         sB: function () {
-            return (0, i.jsx)(E.Ay, {
-                type: E.v0.SETTINGS,
+            return (0, i.jsx)(h.Ay, {
+                type: h.v0.SETTINGS,
                 children: (0, i.jsxs)(w, {
                     children: [
-                        (0, i.jsx)(E.ew, {
+                        (0, i.jsx)(h.ew, {
                             renderCTAButtons: () => (0, i.jsx)(M, {}),
                             headingClassName: L.EK,
                             titleTextVariant: "body-md/semibold",
@@ -137,7 +137,7 @@ n.d(
                             wrap: !0,
                             gap: 8,
                             padding: { top: 24 },
-                            children: (0, i.jsx)(E.Zg, { disabled: !1, size: O.ni.SIZE_48 }),
+                            children: (0, i.jsx)(h.Zg, { disabled: !1, size: O.ni.SIZE_48 }),
                         }),
                         (0, i.jsx)(k, {}),
                         (0, i.jsx)(V, {}),

@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(442433),
     o = n(152465),
     d = n(442247),
-    c = n(60465),
-    u = n(409626),
+    u = n(60465),
+    c = n(409626),
     _ = n(106191),
     E = n(332173),
     f = n(936755),
@@ -151,10 +151,10 @@ let C = function (e) {
         L = r.useCallback(
             (e) => {
                 (e.stopPropagation(), e.preventDefault(), g)
-                    ? c.default.openGameProfileModal({
+                    ? u.default.openGameProfileModal({
                           gameId: t,
                           gameProfileModalChecks: { shouldOpenGameProfile: !0, gameId: t },
-                          source: u.GameProfileSources.GameMention,
+                          source: c.GameProfileSources.GameMention,
                           sourceUserId: A,
                       })
                     : y();

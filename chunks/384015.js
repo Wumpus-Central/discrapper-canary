@@ -23,11 +23,11 @@ s.d(
                     focusProps: y,
                     onDownload: v,
                     onClick: S,
-                    ...C
+                    ...T
                 } = e,
-                T = i.useMemo(() => n.V.getDefaultLinkInterceptor(t), [t]),
-                [A, x] = i.useState(!1),
-                b = i.useCallback(
+                C = i.useMemo(() => n.V.getDefaultLinkInterceptor(t), [t]),
+                [A, _] = i.useState(!1),
+                x = i.useCallback(
                     async (e) => {
                         if (A) return void e.preventDefault();
                         (u.default.track(h.HAw.MEDIA_DOWNLOAD_BUTTON_TAPPED, {
@@ -36,36 +36,36 @@ s.d(
                         }),
                             S?.());
                         let t = v?.();
-                        if (null == t) return void T?.(e);
-                        (e.preventDefault(), x(!0));
+                        if (null == t) return void C?.(e);
+                        (e.preventDefault(), _(!0));
                         try {
                             await t;
                         } finally {
-                            x(!1);
+                            _(!1);
                         }
                     },
-                    [T, f, S, v, A],
+                    [C, f, S, v, A],
                 );
             return null != g
                 ? (0, a.jsx)(l.Anchor, {
                       href: t,
-                      onClick: b,
+                      onClick: x,
                       target: p,
                       rel: m,
                       className: s,
                       focusProps: y,
-                      ...C,
+                      ...T,
                       children: g,
                   })
                 : (0, a.jsx)(l.Anchor, {
                       href: t,
-                      onClick: b,
+                      onClick: x,
                       target: p,
                       rel: m,
                       className: s,
                       "aria-label": d.intl.string(d.t["1WjMbC"]),
                       focusProps: y,
-                      ...C,
+                      ...T,
                       children: A
                           ? (0, a.jsx)(r.y, { type: r.t.PULSING_ELLIPSIS, className: c })
                           : (0, a.jsx)(o.DownloadIcon, { size: "md", color: "currentColor", className: c }),

@@ -10,16 +10,16 @@ var i = n(477900),
     m = n(646514),
     f = n(565645),
     p = n(287809),
-    h = n(562153),
-    g = n(401381);
+    g = n(562153),
+    h = n(401381);
 function A(e) {
     let { avatarURL: t, avatarLabel: n, text: l, leading: r } = e;
     return (0, i.jsxs)("div", {
-        className: g.AB,
+        className: h.AB,
         children: [
             (0, i.jsx)(o.eu, { "aria-label": n, size: u._3.SIZE_24, src: t }),
             (0, i.jsxs)(c.E, {
-                className: g.PW,
+                className: h.PW,
                 color: "text-overlay-light",
                 variant: "body-sm/normal",
                 children: [r, l],
@@ -29,10 +29,10 @@ function A(e) {
 }
 function C(e) {
     let { user: t, guildId: n, channelId: l } = e,
-        r = (0, h.tx)(n, l, t);
+        r = (0, g.tx)(n, l, t);
     return null == t ? null : (0, i.jsx)(A, { avatarURL: t.getAvatarURL(n, 24, !1), avatarLabel: r, text: r });
 }
-function E(e) {
+function v(e) {
     let { soundboard: t, user: n, guildId: l } = e;
     if (null == n) return null;
     let r =
@@ -47,11 +47,11 @@ function E(e) {
             : (0, i.jsx)(d.SoundboardIcon, { size: "refresh_sm", color: m.A.colors.ICON_DEFAULT });
     return (0, i.jsx)(A, { avatarURL: n.getAvatarURL(l, 24, !1), avatarLabel: n.username, text: t.name, leading: r });
 }
-let x = l.memo(function (e) {
+let E = l.memo(function (e) {
     let { speakingUserIds: t, activeSoundboards: n, userIds: l, guildId: r, channelId: o } = e,
         u = (0, s.cf)([p.default], () => a().pick(p.default.getUsers(), l));
     return (0, i.jsxs)("div", {
-        className: g.zr,
+        className: h.zr,
         children: [
             t.map((e) => {
                 let t = u[e];
@@ -60,7 +60,7 @@ let x = l.memo(function (e) {
             n.map((e) => {
                 let t = null != e.userId ? u[e.userId] : void 0;
                 return (0, i.jsx)(
-                    E,
+                    v,
                     { soundboard: e, user: t, guildId: r, channelId: o },
                     `${e.soundboardId}:${e.userId}`,
                 );
@@ -68,4 +68,4 @@ let x = l.memo(function (e) {
         ],
     });
 });
-n.d(t, {}, { A: x });
+n.d(t, {}, { A: E });

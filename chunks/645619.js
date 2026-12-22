@@ -16,16 +16,16 @@ function d(e) {
             (i += a.boostPrice);
     return i;
 }
-function c(e) {
+function u(e) {
     if (null == o[e]) {
         let t = d(e);
         o[e] = { allPowerups: {}, powerupCatalog: {}, unlockedPowerups: {}, appliedBoosts: t };
     }
     return o[e];
 }
-function u(e, t) {
+function c(e, t) {
     let { guildId: n, entitlements: i } = e,
-        r = c(n);
+        r = u(n);
     (i.forEach((e) => {
         t ? (r.unlockedPowerups[e.sku_id] = e) : delete r.unlockedPowerups[e.sku_id];
     }),
@@ -88,7 +88,7 @@ let E = new _(r.h, {
     },
     GUILD_POWERUP_CATALOG_FETCH_SUCCESS: function (e) {
         let { guildId: t, allPowerups: n, powerupCatalog: i } = e,
-            r = c(t);
+            r = u(t);
         o = {
             ...o,
             [t]: {
@@ -102,7 +102,7 @@ let E = new _(r.h, {
     },
     GUILD_BOOST_ENTITLEMENTS_FETCH_SUCCESS: function (e) {
         let { guildId: t, unlockedPowerups: n } = e,
-            i = c(t),
+            i = u(t),
             r = d(t);
         o = {
             ...o,
@@ -116,20 +116,20 @@ let E = new _(r.h, {
         };
     },
     GUILD_POWERUP_ENTITLEMENTS_CREATE: function (e) {
-        u(e, !0);
+        c(e, !0);
     },
     GUILD_POWERUP_ENTITLEMENTS_DELETE: function (e) {
-        u(e, !1);
+        c(e, !1);
     },
     GUILD_UPDATE: function (e) {
         let {
             guild: { id: t },
         } = e;
-        o[t] = { ...c(t), appliedBoosts: d(t) };
+        o[t] = { ...u(t), appliedBoosts: d(t) };
     },
     GAME_SERVER_FETCH_INSTANCES_SUCCESS: function (e) {
         let { guildId: t } = e;
-        o[t] = { ...c(t), appliedBoosts: d(t) };
+        o[t] = { ...u(t), appliedBoosts: d(t) };
     },
 });
 n.d(t, {}, { A: E });

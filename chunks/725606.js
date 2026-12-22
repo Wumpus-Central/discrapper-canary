@@ -20,13 +20,13 @@ n.d(
                 l = r.Ay.getEmbeddedActivitiesForChannel(n).filter((t) => t.applicationId === e),
                 o = l.length > 0 ? l[0] : void 0,
                 d = o?.compositeInstanceId,
-                c = o?.location,
-                u = r.Ay.getCurrentEmbeddedActivity();
+                u = o?.location,
+                c = r.Ay.getCurrentEmbeddedActivity();
             return {
                 currentChannelId: n,
                 instanceId: d,
-                instanceLocation: c,
-                isCurrentlyInInstance: null != d && u?.compositeInstanceId === d,
+                instanceLocation: u,
+                isCurrentlyInInstance: null != d && c?.compositeInstanceId === d,
                 canLaunchInChannel: i,
             };
         },
@@ -40,13 +40,13 @@ n.d(
                 l = n?.compositeInstanceId,
                 o = n?.location,
                 d = (0, i.bG)([r.Ay], () => r.Ay.getCurrentEmbeddedActivity()),
-                c = (0, a.et)(t) === a.xy.CAN_LAUNCH;
+                u = (0, a.et)(t) === a.xy.CAN_LAUNCH;
             return {
                 currentChannelId: t,
                 instanceId: l,
                 instanceLocation: o,
                 isCurrentlyInInstance: null != l && d?.compositeInstanceId === l,
-                canLaunchInChannel: c,
+                canLaunchInChannel: u,
             };
         },
     },

@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(855986),
     o = n(80682),
     d = n(55730),
-    c = n(627363),
-    u = n(473503),
+    u = n(627363),
+    c = n(473503),
     _ = n(691060),
     E = n(454908),
     f = n(826767),
@@ -73,14 +73,14 @@ n.d(
                     let { data: n } = (0, E.I)(t?.gameId);
                     return n?.getOfficialApplicationId();
                 })(e),
-                n = (0, c.YY)(t);
+                n = (0, u.YY)(t);
             return (0, i.useMemo)(() => {
                 let { data: e, ...t } = n;
                 return { application: e, ...t };
             }, [n]);
         },
         n5: function (e, t) {
-            return (0, u.OA)(e, { enabled: t, allowArchived: !0 });
+            return (0, c.OA)(e, { enabled: t, allowArchived: !0 });
         },
         t4: T,
         yk: function (e, t) {

@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(287809),
     o = n(723702),
     d = n(927578),
-    c = n(682901),
-    u = n(731854);
+    u = n(682901),
+    c = n(731854);
 function _() {
     let e = A(s.Ay),
         t = (0, i.bG)([r.Ay, a.A], () => a.A.isDeveloper && r.Ay.get("clips_ignore_platform_requirement"));
@@ -16,11 +16,11 @@ function E() {
     return a.A.isDeveloper && r.Ay.get("clips_ignore_platform_requirement");
 }
 function f(e) {
-    return d.Ay.isPremiumAtLeast(e?.premiumType, c.PremiumTypes.TIER_2);
+    return d.Ay.isPremiumAtLeast(e?.premiumType, u.PremiumTypes.TIER_2);
 }
 function A(e) {
     let t = e.getMediaEngine();
-    return o.xl() && t.supports(u.O5.CLIPS) && t.hasClipsV3Support();
+    return o.xl() && t.supports(c.O5.CLIPS) && t.hasClipsV3Support();
 }
 n.d(
     t,

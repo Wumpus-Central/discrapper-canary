@@ -13,8 +13,8 @@ n.d(
             let {
                     userId: t,
                     guildId: n,
-                    size: c,
-                    showPending: u = !1,
+                    size: u,
+                    showPending: c = !1,
                     animateOnHover: _ = !1,
                     avatarOverride: E,
                     avatarDecorationOverride: f,
@@ -27,8 +27,8 @@ n.d(
                 } = (0, d.A)({
                     user: A,
                     guildId: n,
-                    size: (0, a.FT)(c),
-                    showPending: u,
+                    size: (0, a.FT)(u),
+                    showPending: c,
                     animateOnHover: _,
                     avatarOverride: E,
                 }),
@@ -40,7 +40,7 @@ n.d(
                     user: A,
                     guildId: n,
                     avatarDecorationOverride: f,
-                    size: (0, s.T)(c),
+                    size: (0, s.T)(u),
                     onlyAnimateOnHoverOrFocus: _,
                 });
             return {

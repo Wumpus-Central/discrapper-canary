@@ -5,8 +5,8 @@ var i,
     l = (((i = {})[(i.FETCHING = 0)] = "FETCHING"), (i[(i.FETCHED = 1)] = "FETCHED"), (i[(i.ERROR = 2)] = "ERROR"), i);
 let o = {},
     d = {},
-    c = new Set(),
-    u = {};
+    u = new Set(),
+    c = {};
 class _ extends r.Ay.Store {
     static displayName = "ApplicationDirectoryApplicationsStore";
     getApplication(e) {
@@ -27,21 +27,21 @@ class _ extends r.Ay.Store {
         return d;
     }
     isInvalidApplication(e) {
-        return null != e && c.has(e);
+        return null != e && u.has(e);
     }
     getInvalidApplicationIds() {
-        return c;
+        return u;
     }
     isFetching(e) {
         return 0 === this.getApplicationFetchState(e);
     }
     getApplicationLastFetchTime(e) {
-        if (null != e) return u[e];
+        if (null != e) return c[e];
     }
 }
 let E = new _(a.h, {
     LOGOUT: function () {
-        ((o = {}), (d = {}), (c = new Set()), (u = {}));
+        ((o = {}), (d = {}), (u = new Set()), (c = {}));
     },
     APPLICATION_DIRECTORY_FETCH_APPLICATION: function (e) {
         let { applicationId: t } = e;
@@ -51,11 +51,11 @@ let E = new _(a.h, {
         let { application: t } = e;
         ((o = { ...o, [t.id]: t }), (d = { ...d, [t.id]: 1 }));
         let n = Date.now();
-        ((u = { ...u, [t.id]: n }), c.has(t.id) && (c.delete(t.id), (c = new Set(c))));
+        ((c = { ...c, [t.id]: n }), u.has(t.id) && (u.delete(t.id), (u = new Set(u))));
     },
     APPLICATION_DIRECTORY_FETCH_APPLICATION_FAILURE: function (e) {
         let { applicationId: t, isInvalidApplication: n } = e;
-        ((d = { ...d, [t]: 2 }), n && (c.add(t), (c = new Set(c))));
+        ((d = { ...d, [t]: 2 }), n && (u.add(t), (u = new Set(u))));
     },
 });
 n.d(t, {}, { A: E, e: l });

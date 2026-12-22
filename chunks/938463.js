@@ -10,7 +10,7 @@ n.d(
     {
         A: function (e, t, n) {
             if (null == e || null == t) return { valid: !1, reason: o.intl.string(o.t.d34xi4) };
-            let { releaseChannel: i, expiresAt: d, validForUserIds: c, allowedVersions: u, targetBuildOverride: _ } = e,
+            let { releaseChannel: i, expiresAt: d, validForUserIds: u, allowedVersions: c, targetBuildOverride: _ } = e,
                 E = Object.keys(_);
             if (0 === r().intersection(E, t).length)
                 return {
@@ -23,13 +23,13 @@ n.d(
                 let e = i === l.BIo.PTB ? i.toUpperCase() : `${i.charAt(0).toUpperCase()}${i.slice(1)}`;
                 return { valid: !1, reason: o.intl.formatToPlainString(o.t.GOEF0C, { releaseChannel: e }) };
             }
-            if (null != u) {
+            if (null != c) {
                 let e = !1;
                 if (null == n) e = !1;
-                else if (u.includes(n)) e = !0;
+                else if (c.includes(n)) e = !0;
                 else {
                     let [t] = n.split(".");
-                    for (let n of u) {
+                    for (let n of c) {
                         let [i, r] = n.split(".");
                         if ("*" === r && t === i) {
                             e = !0;
@@ -40,13 +40,13 @@ n.d(
                 if (!e)
                     return {
                         valid: !1,
-                        reason: o.intl.formatToPlainString(o.t.GOEF0C, { releaseChannel: u.join(", ") }),
+                        reason: o.intl.formatToPlainString(o.t.GOEF0C, { releaseChannel: c.join(", ") }),
                     };
             }
             let f = null != d ? new Date(d).getTime() : null;
             return null != f && f < Date.now()
                 ? { valid: !1, reason: o.intl.string(o.t["8eRE6S"]) }
-                : c.length > 0 && !c.includes(a.default.getId())
+                : u.length > 0 && !u.includes(a.default.getId())
                   ? { valid: !1, reason: o.intl.string(o.t.qZgV0a) }
                   : { valid: !0 };
         },

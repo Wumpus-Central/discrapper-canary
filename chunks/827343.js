@@ -6,8 +6,8 @@ var i = n(732787),
     l = n(626584),
     o = n(747016),
     d = n(669700),
-    c = n(400492),
-    u = n(833473),
+    u = n(400492),
+    c = n(833473),
     _ = n(386723),
     E = n(855302),
     f = n(854325),
@@ -24,7 +24,7 @@ var i = n(732787),
     O = n(731854);
 let R = new l.A("AudioActionCreators");
 function y() {
-    (0, c.Ak)("mention3", void 0, void 0, void 0, { outputChannel: C.a.VOICE });
+    (0, u.Ak)("mention3", void 0, void 0, void 0, { outputChannel: C.a.VOICE });
 }
 function L() {
     return I.Ay.getInputDevices()[I.Ay.getInputDeviceId()];
@@ -35,20 +35,20 @@ function b(e, t, n, i) {
     let s = m.Ay.getVoiceChannelId(),
         l = null != s ? h.A.getChannel(s) : null,
         d = e[t],
-        c = e[n],
-        u = I.Ay.getMediaEngine().getAudioSubsystem(),
+        u = e[n],
+        c = I.Ay.getMediaEngine().getAudioSubsystem(),
         _ = I.Ay.getMediaEngine().getAudioLayer();
     T.default.track(N.HAw.MEDIA_DEVICE_CHANGED, {
         device_from_name: A.A.getCertifiedDeviceName(t, null != d ? d.name : ""),
-        device_to_name: A.A.getCertifiedDeviceName(n, null != c ? c.name : ""),
+        device_to_name: A.A.getCertifiedDeviceName(n, null != u ? u.name : ""),
         device_from_hardware_id: "Video" === i ? null : (0, o.A)(d?.hardwareId),
-        device_to_hardware_id: "Video" === i ? null : (0, o.A)(c?.hardwareId),
+        device_to_hardware_id: "Video" === i ? null : (0, o.A)(u?.hardwareId),
         device_type: i,
         device_is_certified: A.A.isCertified(n),
         location: r,
         location_stack: a,
         voice_channel_type: l?.type,
-        audio_subsystem: u,
+        audio_subsystem: c,
         audio_layer: _,
     });
 }
@@ -150,8 +150,8 @@ n.d(
             },
             setSpatialAudio(e, t) {
                 if (M()) return;
-                let n = u.A.isSpatialAudioEnabled(),
-                    i = u.A.isSpatialAudioActive();
+                let n = c.A.isSpatialAudioEnabled(),
+                    i = c.A.isSpatialAudioActive();
                 ((0, E.A)("spatial_audio_enabled", e, n, t),
                     this.setSpatialAudioEnabled(e),
                     n && i && !e && d.Ay.fireSurveyAction(a.w.SPATIAL_AUDIO_OPT_OUT));

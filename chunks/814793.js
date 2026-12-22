@@ -5,8 +5,8 @@ var i = n(267548),
     l = n(71393),
     o = n(576705),
     d = n(977997),
-    c = n(87549),
-    u = n(590202),
+    u = n(87549),
+    c = n(590202),
     _ = n(792620),
     E = n(577090);
 function f(e) {
@@ -48,11 +48,11 @@ n.d(
         iM: A,
         jQ: function (e) {
             let { questId: t, fromContent: n, utmSource: i, utmMedium: r } = e;
-            c.A.getState().setUtmCurrentContext({
+            u.A.getState().setUtmCurrentContext({
                 utmSourceCurrent: i,
                 utmMediumCurrent: r,
                 utmCampaignCurrent: t,
-                utmContentCurrent: (0, u.jO)(n),
+                utmContentCurrent: (0, c.jO)(n),
             });
         },
         pv: function (e) {

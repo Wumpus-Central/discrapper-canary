@@ -6,8 +6,8 @@ var i,
     o = n(849442);
 (n(883392), n(190460));
 var d = n(778712),
-    c = n(867873),
-    u =
+    u = n(867873),
+    c =
         (((i = {}).SQUIRCLE = "svg-mask-squircle"),
         (i.NOTCHED_SQUIRCLE_16 = "svg-mask-notched-squircle-16"),
         (i.NOTCHED_SQUIRCLE_20 = "svg-mask-notched-squircle-20"),
@@ -687,14 +687,14 @@ function F(e, t) {
         s = g((n.size - n.status - i - n.offset) / n.size),
         l = (2.5 * n.status + 2 * n.stroke) / n.size / 1.2,
         o = (n.status + 2 * n.stroke) / n.size / 1.2,
-        c = g(o / 2 / n.size);
+        u = g(o / 2 / n.size);
     return (0, r.jsxs)("mask", {
         id: e,
         maskContentUnits: "objectBoundingBox",
         viewBox: "0 0 1 1",
         children: [
             (0, r.jsx)("rect", { fill: "white", x: 0, y: 0, width: "100%", height: "100%" }),
-            (0, r.jsx)("rect", { fill: "black", x: s, y: a, width: l, height: o, rx: c, ry: c }),
+            (0, r.jsx)("rect", { fill: "black", x: s, y: a, width: l, height: o, rx: u, ry: u }),
         ],
     });
 }
@@ -783,8 +783,8 @@ function j(e, t) {
         s = a + 2 * n.stroke,
         l = i + 2 * n.stroke,
         o = g((n.size - a - n.stroke - n.offset) / n.size),
-        c = g((n.size - i - n.stroke - n.offset) / n.size),
-        u = s / n.size / 1.2,
+        u = g((n.size - i - n.stroke - n.offset) / n.size),
+        c = s / n.size / 1.2,
         _ = l / n.size / 1.2;
     return (0, r.jsxs)("mask", {
         id: e,
@@ -795,8 +795,8 @@ function j(e, t) {
             (0, r.jsx)("rect", {
                 fill: "black",
                 x: o,
-                y: c,
-                width: u,
+                y: u,
+                width: c,
                 height: _,
                 rx: (0.5 * l) / n.size,
                 ry: (0.5 * l) / n.size,
@@ -828,7 +828,7 @@ function Y(e) {
         rightOverhang: a = 0,
         bottomOverhang: s = 0,
         children: d,
-        className: u,
+        className: c,
         style: _,
         "aria-label": E,
         ...f
@@ -838,7 +838,7 @@ function Y(e) {
         (0, r.jsx)("svg", {
             width: n + a,
             height: i + s,
-            className: l()(c.J, u),
+            className: l()(u.J, c),
             viewBox: `0 0 ${n + a} ${i + s}`,
             style: _,
             "aria-label": E,
@@ -855,7 +855,7 @@ function Y(e) {
         })
     );
 }
-((Y.Masks = u),
+((Y.Masks = c),
     (0, o.$d)([
         "svg-mask-avatar-default",
         "svg-mask-squircle",
@@ -1442,7 +1442,7 @@ n.d(
         Vf: P,
         X7: p,
         aM: h,
-        hW: u,
+        hW: c,
         l8: {
             16: "svg-mask-notched-squircle-16",
             20: "svg-mask-notched-squircle-20",

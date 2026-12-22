@@ -6,20 +6,20 @@ let s = [],
     l = new Map(),
     o = new Map(),
     d = new Map(),
-    c = new Map(),
     u = new Map(),
+    c = new Map(),
     _ = new Map(),
     E = new Set(),
     f = { botUserIdToAppUsage: {} };
 function A(e) {
     let t = l.get(e.id);
-    u.set(e.id, Date.now());
+    c.set(e.id, Date.now());
     let n = e;
     for (let i of (null != t && (n = t.mergeFromApplicationUpdate(e)),
     l.set(e.id, n),
-    c.set(e.name.toLowerCase(), n),
+    u.set(e.name.toLowerCase(), n),
     e.aliases))
-        c.set(i.toLowerCase(), n);
+        u.set(i.toLowerCase(), n);
     if (null != e.linkedGames)
         for (let t of e.linkedGames)
             null != t.application &&
@@ -107,10 +107,10 @@ class S extends i.Ay.PersistedStore {
     getApplicationByName(e) {
         if (null == e) return;
         let t = e.toLowerCase();
-        return c.has(t) ? c.get(t) : void 0;
+        return u.has(t) ? u.get(t) : void 0;
     }
     getApplicationLastUpdated(e) {
-        return u.get(e);
+        return c.get(e);
     }
     isFetchingApplication(e) {
         return !0 === _.get(e);
@@ -130,7 +130,7 @@ class S extends i.Ay.PersistedStore {
 }
 let N = new S(r.h, {
     LOGOUT: function () {
-        (l.clear(), o.clear(), d.clear(), c.clear(), u.clear(), _.clear(), E.clear());
+        (l.clear(), o.clear(), d.clear(), u.clear(), c.clear(), _.clear(), E.clear());
     },
     OVERLAY_INITIALIZE: function (e) {
         let { applications: t } = e;

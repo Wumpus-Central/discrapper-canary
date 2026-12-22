@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(927813),
     o = n(967535),
     d = n(211824);
-let c = new a.A("HexagonActionCreators"),
-    u = 10 * l.A.Millis.SECOND,
+let u = new a.A("HexagonActionCreators"),
+    c = 10 * l.A.Millis.SECOND,
     _ = null;
 function E(e) {
     r.h.dispatch({ type: "HEXAGON_CAMPAIGN_PREVIOUS_PERK_VALUES_SAVED", previousPerkValues: e });
@@ -27,7 +27,7 @@ n.d(
                                           await i.Bo.post({ url: d.tK, rejectWithError: !0 });
                                       })();
                                   } catch (e) {
-                                      return (c.warn(`Failed to enroll in the Hexagon campaign: ${e}`), !1);
+                                      return (u.warn(`Failed to enroll in the Hexagon campaign: ${e}`), !1);
                                   }
                                   return (
                                       (await (function (e) {
@@ -43,10 +43,10 @@ n.d(
                                                     }
                                                     let i = setTimeout(() => {
                                                         (s.default.removeChangeListener(n), e(!1));
-                                                    }, u);
+                                                    }, c);
                                                     s.default.addChangeListener(n);
                                                 });
-                                      })(e)) || c.warn(`Timed out waiting for the Hexagon campaign ${e} perk to sync`),
+                                      })(e)) || u.warn(`Timed out waiting for the Hexagon campaign ${e} perk to sync`),
                                       !0
                                   );
                               })(e);

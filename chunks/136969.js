@@ -6,7 +6,7 @@ var i,
     l = n(250953),
     o = (((i = {}).AUTOMATIC = "automatic"), (i.USER_INTERACTION = "user_interaction"), i),
     d = n(33524);
-let c = new (class {
+let u = new (class {
     queue = [];
     enqueue(e) {
         this.queue.push(e);
@@ -15,7 +15,7 @@ let c = new (class {
         for (; this.queue.length > 0;) this.queue.shift()?.();
     }
 })();
-var u = n(775602),
+var c = n(775602),
     _ = n(652215);
 let E = {
     push(e, t) {
@@ -29,7 +29,7 @@ let E = {
                     return {
                         key: t.key ?? i ?? "modal",
                         modal: e,
-                        animation: t.animation ?? (u.Ay.useReducedMotion ? _.WMy.FADE : _.WMy.SLIDE_UP),
+                        animation: t.animation ?? (c.Ay.useReducedMotion ? _.WMy.FADE : _.WMy.SLIDE_UP),
                         shouldPersistUnderModals: t.shouldPersistUnderModals ?? !1,
                         props: n,
                         backdropStyle: t.backdropStyle ?? null,
@@ -59,7 +59,7 @@ let E = {
                     })
                   : e()
               ).then((e) => this.push(e, t, n, i))
-            : new Promise((r) => c.enqueue(() => r(this.pushLazy(e, t, n, i))));
+            : new Promise((r) => u.enqueue(() => r(this.pushLazy(e, t, n, i))));
     },
     updateAnimation(e, t) {
         s.h.dispatch({ type: "MODAL_UPDATE", key: e, props: {}, partial: !0, animation: t });

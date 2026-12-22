@@ -6,16 +6,16 @@ let s = null,
     l = null,
     o = {},
     d = {};
-function c(e, t) {
+function u(e, t) {
     return `${e}:${t}`;
 }
-function u(e, t) {
+function c(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
         i = o[e];
     if (null == i) return;
     let r = i[t ?? "null"];
     if (null != r) {
-        for (let t of Object.values(a.x)) (n === t || null == n) && (delete r[t], delete d[c(n ?? t, e)]);
+        for (let t of Object.values(a.x)) (n === t || null == n) && (delete r[t], delete d[u(n ?? t, e)]);
         o[e][t ?? "null"] = r;
     }
 }
@@ -33,7 +33,7 @@ class _ extends i.Ay.Store {
         return d;
     }
     getTimedoutVideo(e, t) {
-        return d[c(e, t)];
+        return d[u(e, t)];
     }
 }
 let E = new _(r.h, {
@@ -52,8 +52,8 @@ let E = new _(r.h, {
             (t in o || (o[t] = {}),
                 (e = o[t][n ?? "null"] ?? {}),
                 (o[t][n ?? "null"] = { ...e, [r]: { streamId: i } }),
-                delete d[c(r, t)]);
-        } else u(t, n, r);
+                delete d[u(r, t)]);
+        } else c(t, n, r);
     },
     VOICE_STATE_UPDATES: function (e) {
         let { voiceStates: t } = e;
@@ -64,18 +64,18 @@ let E = new _(r.h, {
                 else ((o = {}), (d = {}));
             else {
                 if (null != r || o[n]?.[a ?? "null"] == null) return e;
-                u(n, a);
+                c(n, a);
             }
             return !0;
         }, !1);
     },
     VIDEO_STREAM_READY_TIMEOUT: function (e) {
         let { videoStreamId: t, userId: n, streamKey: i, mediaContext: r } = e;
-        d[c(r, n)] = { videoStreamId: t, userId: n, streamKey: i, mediaContext: r };
+        d[u(r, n)] = { videoStreamId: t, userId: n, streamKey: i, mediaContext: r };
     },
     CLEAR_VIDEO_STREAM_READY_TIMEOUT: function (e) {
         let { mediaContext: t, userId: n } = e,
-            i = c(t, n);
+            i = u(t, n);
         if (null == d[i]) return !1;
         delete d[i];
     },

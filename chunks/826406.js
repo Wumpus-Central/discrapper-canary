@@ -6,11 +6,11 @@ var i = n(284009),
     l = n(157016);
 let o = new s.A("libdiscoreExperiments"),
     d = [],
-    c = Symbol("unknown");
-class u {
+    u = Symbol("unknown");
+class c {
     id;
     inner = null;
-    cachedConfig = c;
+    cachedConfig = u;
     constructor(e, t) {
         ((this.id = e), d.push(this));
     }
@@ -20,7 +20,7 @@ class u {
     }
     getCachedConfig() {
         return (
-            this.cachedConfig === c &&
+            this.cachedConfig === u &&
                 ((0, a.isLibdiscoreInitialized)()
                     ? (this.cachedConfig = (0, a.Ih)().getConfig(this.id))
                     : (this.cachedConfig = void 0)),
@@ -42,7 +42,7 @@ class u {
         t?.treatmentId === e.treatmentId && this.getCurrentConfig();
     }
 }
-class _ extends u {
+class _ extends c {
     label;
     defaultValue;
     constructor(e, t, n = !1) {
@@ -59,7 +59,7 @@ class _ extends u {
         return null == e || -1 === e.treatmentId ? this.defaultValue : 1 === e.treatmentId;
     }
 }
-let E = new (class extends u {
+let E = new (class extends c {
         storeName;
         constructor(e, t, n) {
             (super(e, n), (this.storeName = t));
@@ -92,7 +92,7 @@ let E = new (class extends u {
             return [{ treatmentId: 0 }, { treatmentId: 1 }, { treatmentId: 2 }];
         }
     })("2026-01-libdiscore-batch-store-refactor", "batch-store-refactor"),
-    f = new (class extends u {
+    f = new (class extends c {
         MAX_EMISSIONS_PER_APP_LAUNCH = 5;
         emissionsCount = 0;
         getLabel() {
@@ -126,7 +126,7 @@ let E = new (class extends u {
         }
     })("2025-09-libdiscore-telemetry");
 new _("2026-09-react-compiler-mobile", "React Compiler for mobile");
-class A extends u {
+class A extends c {
     label;
     treatmentCount;
     getLabel() {

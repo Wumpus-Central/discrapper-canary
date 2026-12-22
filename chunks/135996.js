@@ -5,7 +5,7 @@ n.d(
     {},
     {
         A: (e) => {
-            let { src: t, className: n, width: l, height: a, onError: s } = e,
+            let { src: t, className: n, width: l, height: s, onError: a } = e,
                 u = i.useRef(null);
             return (
                 i.useEffect(() => {
@@ -18,14 +18,14 @@ n.d(
                                 null != n &&
                                 ((t.width = e.naturalWidth), (t.height = e.naturalHeight), n.drawImage(e, 0, 0));
                         }),
-                        (e.onerror = s ?? null),
+                        (e.onerror = a ?? null),
                         (e.src = t),
                         () => {
                             ((e.onload = null), (e.onerror = null));
                         }
                     );
-                }, [t, s]),
-                (0, r.jsx)("canvas", { ref: u, className: n, width: l, height: a, "aria-hidden": "true" })
+                }, [t, a]),
+                (0, r.jsx)("canvas", { ref: u, className: n, width: l, height: s, "aria-hidden": "true" })
             );
         },
     },

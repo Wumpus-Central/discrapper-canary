@@ -6,8 +6,8 @@ var r = n(404938),
     l = n(834730),
     o = n(73153),
     d = n(272355),
-    c = n(652215),
-    u = n(146587);
+    u = n(652215),
+    c = n(146587);
 let _ = "ActivityInviteManager";
 function E() {
     o.h.dispatch({ type: "ACTIVITY_INVITE_MODAL_CLOSE" });
@@ -23,22 +23,22 @@ class f extends d.A {
     }
     handleModalOpen(e) {
         let { activity: t, isPrivate: o, context: d } = e,
-            f = d === c.BRT.POPOUT ? "popout" : a.SY;
+            f = d === u.BRT.POPOUT ? "popout" : a.SY;
         o
             ? (0, s.qf)(
                   (e) =>
                       (0, i.jsx)(r.a, {
-                          title: u.intl.formatToPlainString(u.t["2tN7ih"], { name: t.name }),
+                          title: c.intl.formatToPlainString(c.t["2tN7ih"], { name: t.name }),
                           actions: [
                               {
                                   variant: "primary",
-                                  text: u.intl.string(u.t.BddRzS),
+                                  text: c.intl.string(c.t.BddRzS),
                                   onClick: e.onClose,
                                   autoFocus: !0,
                               },
                           ],
                           ...e,
-                          children: (0, i.jsx)(l.E, { variant: "body-md/normal", children: u.intl.string(u.t.MAxtks) }),
+                          children: (0, i.jsx)(l.E, { variant: "body-md/normal", children: c.intl.string(c.t.MAxtks) }),
                       }),
                   { onCloseCallback: E, modalKey: _ },
                   f,

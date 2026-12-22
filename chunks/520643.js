@@ -5,8 +5,8 @@ var i = n(73153),
     l = n(723702),
     o = n(53677),
     d = n(419490),
-    c = n(145367),
-    u = n(652215);
+    u = n(145367),
+    c = n(652215);
 n.d(
     t,
     {},
@@ -18,7 +18,7 @@ n.d(
             let e = d.Ay.getActiveClipsSession();
             null != e &&
                 (await i.h.dispatch({ type: "CLIPS_SESSION_STOP", gameId: e.gameId }),
-                a.default.track(u.HAw.CLIPS_SESSION_ENDED, {
+                a.default.track(c.HAw.CLIPS_SESSION_ENDED, {
                     ...o.lc(),
                     current_clip_session_id: e.id,
                     application_id: e.gameId,
@@ -30,20 +30,20 @@ n.d(
         },
         mN: function (e) {
             let t = d.Ay.getActiveClipsSession()?.gameId ?? null,
-                n = new c.k(e);
+                n = new u.k(e);
             return (
                 i.h.dispatch({ type: "CLIPS_SESSION_START", session: n, previousGameId: t }),
                 (function (e) {
                     let { storageLocation: t } = d.Ay.getSettings();
                     if (!(0, l.xl)() || !(0, l.uF)() || "" === t || t === d.he)
-                        return a.default.track(u.HAw.CLIPS_SESSION_STARTED, e);
+                        return a.default.track(c.HAw.CLIPS_SESSION_STARTED, e);
                     let n = !1,
                         i = function () {
                             let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
                             n ||
                                 ((n = !0),
                                 clearTimeout(r),
-                                a.default.track(u.HAw.CLIPS_SESSION_STARTED, { ...e, ...t }));
+                                a.default.track(c.HAw.CLIPS_SESSION_STARTED, { ...e, ...t }));
                         },
                         r = setTimeout(() => i(), 1e3);
                     try {

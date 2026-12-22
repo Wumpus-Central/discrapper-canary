@@ -5,19 +5,19 @@ var i = n(855986),
     l = n(576705),
     o = n(977997),
     d = n(652215);
-function c(e) {
+function u(e) {
     let {
             channel: t,
             AuthenticationStore: n = a.default,
             VoiceStateStore: i = o.A,
-            MediaEngineStore: c = s.Ay,
-            PermissionStore: u = l.A,
+            MediaEngineStore: u = s.Ay,
+            PermissionStore: c = l.A,
             ImpersonateStore: _ = r.A,
         } = e,
         E = null != t ? i.getVoiceState(t.getGuildId(), n.getId()) : null,
-        f = c.isSelfMute() || c.isSelfMutedTemporarily(),
+        f = u.isSelfMute() || u.isSelfMutedTemporarily(),
         A = t?.getGuildId(),
-        h = _.isViewingRoles(A) && !u.can(d.xBc.SPEAK, t);
+        h = _.isViewingRoles(A) && !c.can(d.xBc.SPEAK, t);
     return { selfMute: f, suppress: E?.suppress || h, mute: E?.mute ?? !1 };
 }
 n.d(
@@ -26,7 +26,7 @@ n.d(
     {
         A: function (e) {
             return (0, i.cf)([a.default, o.A, s.Ay, l.A, r.A], () =>
-                c({
+                u({
                     channel: e,
                     AuthenticationStore: a.default,
                     VoiceStateStore: o.A,
@@ -36,6 +36,6 @@ n.d(
                 }),
             );
         },
-        k: c,
+        k: u,
     },
 );

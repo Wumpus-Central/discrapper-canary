@@ -10,8 +10,8 @@ var d =
         (i[(i.INAPPROPRIATE_CONVERSATION_TIER_2 = 3)] = "INAPPROPRIATE_CONVERSATION_TIER_2"),
         (i[(i.LIKELY_ATO = 4)] = "LIKELY_ATO"),
         i),
-    c = (((r = {})[(r.UPVOTE = 0)] = "UPVOTE"), (r[(r.DOWNVOTE = 1)] = "DOWNVOTE"), r);
-let u = [],
+    u = (((r = {})[(r.UPVOTE = 0)] = "UPVOTE"), (r[(r.DOWNVOTE = 1)] = "DOWNVOTE"), r);
+let c = [],
     _ = {},
     E = new Set();
 function f(e) {
@@ -42,7 +42,7 @@ class h extends a.Ay.Store {
         return _[e]?.find((e) => e.id === t);
     }
     getChannelSafetyWarnings(e) {
-        return _[e] ?? u;
+        return _[e] ?? c;
     }
     hasShownInitialTooltipForChannel(e) {
         return E.has(e);
@@ -85,4 +85,4 @@ let I = new h(s.h, {
         E.add(t);
     },
 });
-n.d(t, {}, { Ay: I, _j: d, fy: c });
+n.d(t, {}, { Ay: I, _j: d, fy: u });

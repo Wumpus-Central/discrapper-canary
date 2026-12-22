@@ -57,7 +57,7 @@ class d extends i.Ay.Store {
         return n;
     }
 }
-let c = new d(r.h, {
+let u = new d(r.h, {
     USER_ACTIVITY_STATISTICS_FETCH_SUCCESS: function (e) {
         let { statistics: t } = e;
         (t.forEach((e) => {
@@ -84,4 +84,4 @@ let c = new d(r.h, {
         ((s = {}), (l = null), (o = !1));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

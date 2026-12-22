@@ -6,8 +6,8 @@ var i = n(395102),
     l = n(73153),
     o = n(677313),
     d = n(873298),
-    c = n(775602),
-    u = n(644235),
+    u = n(775602),
+    c = n(644235),
     _ = n(284016),
     E = n(964404),
     f = n(617617),
@@ -19,7 +19,7 @@ var i = n(395102),
 function g(e) {
     if (!__OVERLAY__ && m.isPlatformEmbedded)
         try {
-            let t = I.A.colors.BACKGROUND_BASE_LOWEST.resolve({ theme: e, saturation: c.Ay.saturation }).hex();
+            let t = I.A.colors.BACKGROUND_BASE_LOWEST.resolve({ theme: e, saturation: u.Ay.saturation }).hex();
             p.A.setApplicationBackgroundColor(t);
         } catch {}
 }
@@ -55,7 +55,7 @@ function w() {
                       let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
                       if (__OVERLAY__) return A.NJ8.DARK;
                       let i = h.dP;
-                      if (c.Ay.syncForcedColors && "active" === c.Ay.systemForcedColors && e !== h.Fc.NO_PREFERENCE)
+                      if (u.Ay.syncForcedColors && "active" === u.Ay.systemForcedColors && e !== h.Fc.NO_PREFERENCE)
                           return t[e];
                       let r = _.A.getAppearanceSettings(),
                           a = r?.theme,
@@ -67,10 +67,10 @@ function w() {
                       return E.Ay.useSystemTheme === h.Q_.ON && e !== h.Fc.NO_PREFERENCE
                           ? n
                               ? t[e]
-                              : (0, u.GX)(t[e], l)
+                              : (0, c.GX)(t[e], l)
                           : null != a
-                            ? (0, u.GX)(a, r?.clientThemeSettings?.customUserThemeSettings)
-                            : (0, u.GX)(i[s?.theme ?? d.Sx.UNSET], s?.clientThemeSettings?.customUserThemeSettings);
+                            ? (0, c.GX)(a, r?.clientThemeSettings?.customUserThemeSettings)
+                            : (0, c.GX)(i[s?.theme ?? d.Sx.UNSET], s?.clientThemeSettings?.customUserThemeSettings);
                   })(D, b, U),
               )
             : y(P);

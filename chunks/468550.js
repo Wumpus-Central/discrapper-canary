@@ -16,10 +16,10 @@ let o = (0, r.v)(() => ({
 function d() {
     o.setState({ showDiskFullPopover: !1 });
 }
-function c() {
+function u() {
     return o.getState().autoclipsBlockedForDiskSpace;
 }
-function u(e) {
+function c(e) {
     (e || (i = void 0), o.setState({ autoclipsBlockedForDiskSpace: e }));
 }
 function _() {
@@ -33,9 +33,9 @@ n.d(
     {},
     {
         HQ: function () {
-            if (!c()) return;
+            if (!u()) return;
             let e = i ?? (0, s.lc)();
-            (u(!1),
+            (c(!1),
                 a.default.track(l.HAw.CLIPS_AUTOCLIP_STATUS_CHANGED, {
                     ...e,
                     status: "active",
@@ -56,7 +56,7 @@ n.d(
             o.setState({ isOpen: !0, openedAt: Date.now(), applicationId: e, storageNoticeTrigger: t });
         },
         RJ: function (e, t) {
-            (c() &&
+            (u() &&
                 a.default.track(l.HAw.CLIPS_AUTOCLIP_STATUS_CHANGED, {
                     ...(0, s.lc)(),
                     current_clip_session_id: e,
@@ -65,7 +65,7 @@ n.d(
                     reason: "disk_space_recovered",
                     ...(null != t ? { free_bytes: t } : {}),
                 }),
-                u(!1),
+                c(!1),
                 d());
         },
         RL: d,
@@ -79,14 +79,14 @@ n.d(
             o.setState({ showDiskFullPopover: !0 });
         },
         aQ: E,
-        fk: c,
+        fk: u,
         h8: function () {
             o.setState({ largeLibraryPopover: null, largeLibraryPopoverShownInfo: null });
         },
         jd: function (e, t) {
             return (
-                !c() &&
-                (u(!0),
+                !u() &&
+                (c(!0),
                 (i = { ...(0, s.lc)(), current_clip_session_id: e }),
                 a.default.track(l.HAw.CLIPS_AUTOCLIP_STATUS_CHANGED, {
                     ...i,
