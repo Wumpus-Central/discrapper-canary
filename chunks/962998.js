@@ -1,49 +1,52 @@
-var i = n(73153),
-    r = n(587895),
-    l = n(975189),
-    a = n(276983),
-    s = n(908276),
-    o = n(260498),
-    p = n(612210),
-    u = n(677690),
-    d = n(664619),
-    c = n(722701),
-    _ = n(811587),
-    h = n(28883);
-let g = new Map();
-function f(e, t) {
-    (clearTimeout(g.get(e)),
-        g.delete(e),
-        t?.status === "pending" &&
-            g.set(
-                e,
-                setTimeout(() => y(e), 18e4),
-            ),
-        i.h.dispatch({ type: "CONJURE_PROJECT_SAFETY_RECHECK", projectId: e, recheck: t }));
-}
-function y(e) {
-    c.A.getSafetyRecheck(e)?.status === "pending" && f(e, { status: "unavailable" });
-}
+var i = n(51906),
+    l = n(73153),
+    r = n(803306),
+    a = n(587895),
+    s = n(975189),
+    o = n(276983),
+    u = n(908276),
+    p = n(260498),
+    d = n(426035),
+    c = n(612210),
+    _ = n(677690),
+    h = n(664619),
+    g = n(722701),
+    f = n(811587),
+    y = n(28883);
 let b = new Map();
 function E(e, t) {
-    (i.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), w(e, t));
-    let n = b.get(e);
-    null != n && (b.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+    (clearTimeout(b.get(e)),
+        b.delete(e),
+        t?.status === "pending" &&
+            b.set(
+                e,
+                setTimeout(() => m(e), 18e4),
+            ),
+        l.h.dispatch({ type: "CONJURE_PROJECT_SAFETY_RECHECK", projectId: e, recheck: t }));
 }
-let m = new Map();
-function A(e, t) {
-    let n = m.get(e);
-    null != n && (m.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+function m(e) {
+    g.A.getSafetyRecheck(e)?.status === "pending" && E(e, { status: "unavailable" });
 }
-let P = new Set(_.n),
-    v = new Set(["activity", "automod", "widget", "bot"]);
-function R(e) {
-    return null != e && v.has(e) ? e : null;
+let A = new Map();
+function P(e, t) {
+    (l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), T(e, t));
+    let n = A.get(e);
+    null != n && (A.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
-let C = new Map();
-function w(e, t) {
-    let n = C.get(e);
-    null != n && (C.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+let v = new Map();
+function R(e, t) {
+    let n = v.get(e);
+    null != n && (v.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+}
+let C = new Set(f.n),
+    S = new Set(["activity", "automod", "widget", "bot"]);
+function w(e) {
+    return null != e && S.has(e) ? e : null;
+}
+let O = new Map();
+function T(e, t) {
+    let n = O.get(e);
+    null != n && (O.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 n.d(
     t,
@@ -51,29 +54,29 @@ n.d(
     {
         $C: function (e) {
             return new Promise((t, n) => {
-                let i = (0, l.KY)(e);
+                let i = (0, s.KY)(e);
                 if (null == i) return void n(Error("Not connected"));
-                A(e, "Superseded by a newer draft request");
-                let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    a = setTimeout(() => {
-                        A(e, "Draft timed out");
+                R(e, "Superseded by a newer draft request");
+                let l = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+                    r = setTimeout(() => {
+                        R(e, "Draft timed out");
                     }, 45e3);
-                m.set(e, { resolve: t, reject: n, timeout: a, nonce: r });
+                v.set(e, { resolve: t, reject: n, timeout: r, nonce: l });
                 try {
-                    i.sendDraftPatchNotes(r);
+                    i.sendDraftPatchNotes(l);
                 } catch (t) {
-                    (m.delete(e), clearTimeout(a), n(t instanceof Error ? t : Error("draft send failed")));
+                    (v.delete(e), clearTimeout(r), n(t instanceof Error ? t : Error("draft send failed")));
                 }
             });
         },
         $N: function (e) {
-            c.A.getSafetyRecheck(e)?.status === "cleared" && f(e, null);
+            g.A.getSafetyRecheck(e)?.status === "cleared" && E(e, null);
         },
-        BC: A,
+        BC: R,
         BG: function (e, t, n) {
-            i.h.dispatch({ type: "CONJURE_PROJECT_PATCH_NOTES_SENT", projectId: e, sent: t });
+            l.h.dispatch({ type: "CONJURE_PROJECT_PATCH_NOTES_SENT", projectId: e, sent: t });
             try {
-                let i = (0, l.KY)(e);
+                let i = (0, s.KY)(e);
                 if (null == i) throw Error("Not connected");
                 i.sendPatchNotesSent(t, n);
             } catch (t) {
@@ -81,44 +84,44 @@ n.d(
             }
         },
         JP: function (e) {
-            return b.has(e);
+            return A.has(e);
         },
-        Mz: E,
-        Nc: y,
+        Mz: P,
+        Nc: m,
         TV: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                { adds: r } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-                a = !1;
-            return new Promise((s, o) => {
-                let p = (0, l.KY)(e);
-                if (null == p) return void o(Error("Not connected"));
-                if (b.has(e)) return void o(Error("Your app is already being added or updated"));
-                let u = setTimeout(() => {
-                    E(e, "Adding or updating your app timed out");
+                { adds: i } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
+                r = !1;
+            return new Promise((a, o) => {
+                let u = (0, s.KY)(e);
+                if (null == u) return void o(Error("Not connected"));
+                if (A.has(e)) return void o(Error("Your app is already being added or updated"));
+                let p = setTimeout(() => {
+                    P(e, "Adding or updating your app timed out");
                 }, 9e5);
-                (b.set(e, { resolve: s, reject: o, timeout: u }),
-                    (a = !0),
-                    i.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_START", projectId: e, adds: r }));
+                (A.set(e, { resolve: a, reject: o, timeout: p }),
+                    (r = !0),
+                    l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_START", projectId: e, adds: i }));
                 try {
-                    p.sendPublish(t, n);
+                    u.sendPublish(t, n);
                 } catch (t) {
-                    (b.delete(e), clearTimeout(u), o(t instanceof Error ? t : Error("publish send failed")));
+                    (A.delete(e), clearTimeout(p), o(t instanceof Error ? t : Error("publish send failed")));
                 }
             })
                 .catch((t) => {
-                    throw ((0, d.Is)(e, t instanceof Error ? t.message : "publish failed", !1), t);
+                    throw ((0, h.Is)(e, t instanceof Error ? t.message : "publish failed", !1), t);
                 })
                 .finally(() => {
-                    a && i.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_SETTLE", projectId: e });
+                    r && l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_SETTLE", projectId: e });
                 });
         },
         dx: function (e) {
-            (0, l.KY)(e)?.sendPreparePublish();
+            (0, s.KY)(e)?.sendPreparePublish();
         },
         qy: {
             publish_notice(e, t) {
                 let { projectId: n } = t;
-                i.h.dispatch({
+                l.h.dispatch({
                     type: "CONJURE_CHAT_PUBLISH_NOTICE",
                     projectId: n,
                     id: e.id,
@@ -149,20 +152,20 @@ n.d(
                                 return null;
                         }
                     })(e);
-                null != i && f(n, i);
+                null != i && E(n, i);
             },
             publish_options(e, t) {
                 let { projectId: n } = t,
-                    i = C.get(n);
+                    i = O.get(n);
                 if (null == i || i.nonce !== e.nonce) return;
-                (C.delete(n), clearTimeout(i.timeout));
-                let r = e.options;
+                (O.delete(n), clearTimeout(i.timeout));
+                let l = e.options;
                 !0 !== e.ok ||
-                null == r ||
-                !Array.isArray(r.destinations) ||
-                0 === r.destinations.length ||
-                r.destinations.length > 7 ||
-                r.destinations.some(
+                null == l ||
+                !Array.isArray(l.destinations) ||
+                0 === l.destinations.length ||
+                l.destinations.length > 7 ||
+                l.destinations.some(
                     (e) =>
                         "string" != typeof e?.id ||
                         0 === e.id.length ||
@@ -172,28 +175,28 @@ n.d(
                         e.label.length > 100,
                 ) ||
                 new Set(
-                    r.destinations.map((e) => {
+                    l.destinations.map((e) => {
                         let { id: t } = e;
                         return t;
                     }),
-                ).size !== r.destinations.length ||
-                !r.destinations.some((e) => {
+                ).size !== l.destinations.length ||
+                !l.destinations.some((e) => {
                     let { id: t } = e;
-                    return t === r.selected_destination_id;
+                    return t === l.selected_destination_id;
                 })
                     ? i.reject(Error(e.error ?? "Could not load where to add your app. Try again."))
-                    : i.resolve(r);
+                    : i.resolve(l);
             },
             async publish_approval_required(e, t) {
-                let { projectId: r } = t;
-                if ((0, h.dd)(e.approval_url, e.approval_kind)) {
-                    if (c.A.getPublishApprovalUrl(r) === e.approval_url) return;
+                let { projectId: i } = t;
+                if ((0, y.dd)(e.approval_url, e.approval_kind)) {
+                    if (g.A.getPublishApprovalUrl(i) === e.approval_url) return;
                     let t = "string" == typeof e.approval_title ? e.approval_title : void 0,
-                        l = "string" == typeof e.approval_body ? e.approval_body : void 0,
-                        a = null == t && null == l ? void 0 : { title: t, body: l };
-                    i.h.dispatch({
+                        r = "string" == typeof e.approval_body ? e.approval_body : void 0,
+                        a = null == t && null == r ? void 0 : { title: t, body: r };
+                    l.h.dispatch({
                         type: "CONJURE_PROJECT_PUBLISH_APPROVAL",
-                        projectId: r,
+                        projectId: i,
                         approvalUrl: e.approval_url,
                         approvalCopy: a,
                     });
@@ -205,38 +208,41 @@ n.d(
             },
             publish_progress(e, t) {
                 let { projectId: n } = t;
-                if (!P.has(e.stage)) return;
-                let r = Number.isFinite(e.stage_elapsed_ms) ? Math.max(0, e.stage_elapsed_ms) : 0;
+                if (!C.has(e.stage)) return;
+                let i = Number.isFinite(e.stage_elapsed_ms) ? Math.max(0, e.stage_elapsed_ms) : 0;
                 ("approval" !== e.stage &&
-                    i.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null }),
-                    i.h.dispatch({
+                    l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null }),
+                    l.h.dispatch({
                         type: "CONJURE_PROJECT_PUBLISH_PROGRESS",
                         projectId: n,
-                        progress: { stage: e.stage, stageStartedAt: Date.now() - r },
+                        progress: { stage: e.stage, stageStartedAt: Date.now() - i },
                     }));
             },
             publish_cta(e, t) {
                 let { projectId: n } = t;
                 null != e.publish_cta &&
-                    i.h.dispatch({
+                    l.h.dispatch({
                         type: "CONJURE_CHAT_TURN_PATCH",
                         projectId: n,
                         turnId: e.turn_id,
                         patch: {
                             publishCta: {
-                                surface: R(e.publish_cta.surface),
+                                surface: w(e.publish_cta.surface),
                                 reason: "new_ui" === e.publish_cta.reason ? "new_ui" : "first_publish",
                             },
                         },
                     });
             },
             publish_status(e, t) {
-                let { projectId: n } = t;
-                i.h.dispatch({
+                let { projectId: n } = t,
+                    a = g.A.getPublishStatus(n),
+                    s = "number" == typeof e.published_revision ? e.published_revision : null,
+                    u = !0 === e.publishing;
+                (l.h.dispatch({
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
                     projectId: n,
                     publishState: e.publish_state,
-                    surface: R(e.surface),
+                    surface: w(e.surface),
                     previewAppChannels: Array.isArray(e.preview_app_channels)
                         ? e.preview_app_channels.filter((e) => "string" == typeof e)
                         : [],
@@ -244,11 +250,11 @@ n.d(
                         ? e.new_app_channels.filter((e) => "string" == typeof e)
                         : [],
                     previewDevicePermissions: Array.isArray(e.preview_device_permissions)
-                        ? e.preview_device_permissions.filter(a.de)
+                        ? e.preview_device_permissions.filter(o.de)
                         : [],
-                    publishedRevision: "number" == typeof e.published_revision ? e.published_revision : null,
+                    publishedRevision: s,
                     publishedAt: "string" == typeof e.published_at ? e.published_at : null,
-                    publishing: !0 === e.publishing,
+                    publishing: u,
                     patchNotesSent: Array.isArray(e.patch_notes_sent)
                         ? e.patch_notes_sent.flatMap((e) =>
                               "number" == typeof e?.published_revision &&
@@ -272,30 +278,43 @@ n.d(
                     externalAppDisabled: !0 === e.external_app_disabled,
                     externalAppTitle: "string" == typeof e.external_app_title ? e.external_app_title : null,
                     externalAppBody: "string" == typeof e.external_app_body ? e.external_app_body : null,
-                    voiceChannelPin: (0, u.O_)(e.voice_channel_pin),
-                    views: (0, p.s)(e),
+                    voiceChannelPin: (0, _.O_)(e.voice_channel_pin),
+                    views: (0, c.s)(e),
                     pendingChangesSummary: Array.isArray(e.pending_changes_summary)
                         ? e.pending_changes_summary.filter((e) => "string" == typeof e)
                         : [],
                     pendingChangesSummaryLoading: !0 === e.pending_changes_summary_loading,
-                });
+                }),
+                    (function (e, t, n, l, a) {
+                        if (a || !(0, f.lE)(n)) return;
+                        let s = p.Ay.getProject(e);
+                        null == s ||
+                            "guild" !== s.install_scope ||
+                            null == s.guild_id ||
+                            !1 !== (0, d.AS)(s, s.guild_id) ||
+                            (null != t &&
+                                !0 !== t.publishing &&
+                                (0, f.lE)(t.publishState) &&
+                                (null == l || l === t.publishedRevision)) ||
+                            (0, i.yO)((0, r.eO)((0, d.Du)(s), { withMutualGuilds: !0 }));
+                    })(n, a, e.publish_state, s, u));
             },
             publish_result(e, t) {
                 let { projectId: n } = t;
-                i.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null });
-                let l = b.get(n);
-                (b.delete(n),
-                    null != l && (clearTimeout(l.timeout), l.resolve(e)),
+                l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null });
+                let i = A.get(n);
+                (A.delete(n),
+                    null != i && (clearTimeout(i.timeout), i.resolve(e)),
                     !0 !== e.ok
-                        ? (0, d.Is)(n, e.error ?? "publish_result not ok", !1)
+                        ? (0, h.Is)(n, e.error ?? "publish_result not ok", !1)
                         : (function (e) {
-                              let t = o.Ay.getProject(e),
-                                  n = c.A.getPublishStatus(e)?.previewDevicePermissions;
+                              let t = p.Ay.getProject(e),
+                                  n = g.A.getPublishStatus(e)?.previewDevicePermissions;
                               if (t?.install_scope !== "user" || "" === t.application_id || null == n) return;
                               let i = t.application_id;
-                              (0, s.Ay)({
+                              (0, u.Ay)({
                                   applicationId: i,
-                                  appName: r.A.getApplication(i)?.name ?? t.name,
+                                  appName: a.A.getApplication(i)?.name ?? t.name,
                                   iframeId: null,
                                   permissions: n,
                               });
@@ -303,34 +322,34 @@ n.d(
             },
             patch_notes_draft(e, t) {
                 let { projectId: n } = t,
-                    i = m.get(n);
-                null != i && i.nonce === e.nonce && (m.delete(n), clearTimeout(i.timeout), i.resolve(e));
+                    i = v.get(n);
+                null != i && i.nonce === e.nonce && (v.delete(n), clearTimeout(i.timeout), i.resolve(e));
             },
         },
         xQ: function (e) {
             return new Promise((t, n) => {
-                let i = (0, l.KY)(e);
+                let i = (0, s.KY)(e);
                 if (null == i) return n(Error("Not connected"));
                 if (!i.supportsPublishOptions)
                     return void t({
                         destinations: [{ id: "conjuring", label: "Conjure" }],
                         selected_destination_id: "conjuring",
                     });
-                w(e, "Replaced by a newer request");
-                let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    a = setTimeout(() => w(e, "Could not load where to add your app. Try again."), 15e3);
-                C.set(e, { resolve: t, reject: n, timeout: a, nonce: r });
+                T(e, "Replaced by a newer request");
+                let l = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+                    r = setTimeout(() => T(e, "Could not load where to add your app. Try again."), 15e3);
+                O.set(e, { resolve: t, reject: n, timeout: r, nonce: l });
                 try {
-                    i.sendPublishOptions(r);
+                    i.sendPublishOptions(l);
                 } catch {
-                    w(e, "Could not load where to add your app. Try again.");
+                    T(e, "Could not load where to add your app. Try again.");
                 }
             });
         },
         zu: function (e) {
-            if (c.A.getSafetyRecheck(e)?.status === "pending") return;
-            let t = (0, l.b4)(e, "safety recheck", (e) => e.sendSafetyRecheck());
-            f(e, t ? { status: "pending" } : { status: "unavailable" });
+            if (g.A.getSafetyRecheck(e)?.status === "pending") return;
+            let t = (0, s.b4)(e, "safety recheck", (e) => e.sendSafetyRecheck());
+            E(e, t ? { status: "pending" } : { status: "unavailable" });
         },
     },
 );
