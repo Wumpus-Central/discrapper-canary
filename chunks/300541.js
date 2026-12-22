@@ -36,10 +36,8 @@ let m = {
         if (void 0 !== t.minLength || void 0 !== t.maxLength) {
             if (null == i) return { success: !1 };
             let e = (function (e, t, n) {
-                if (
-                    (void 0 !== t.minLength && e.length < t.minLength) ||
-                    (void 0 !== t.maxLength && e.length > t.maxLength)
-                ) {
+                let l = [...e].length;
+                if ((void 0 !== t.minLength && l < t.minLength) || (void 0 !== t.maxLength && l > t.maxLength)) {
                     if (void 0 !== t.maxLength && void 0 !== t.minLength && t.minLength === t.maxLength)
                         return {
                             success: !1,
