@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700238, Version Hash: f34cad14fdc2e73e5614888d8521e45eef06be5c`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700241, Version Hash: 736cb86f63c512ba0237d411753ab3ae57acfe6c`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700238";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700241";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -19152,7 +19152,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700238" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700241" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -37785,337 +37785,335 @@ function bC(e, t) {
         );
 }
 let bO = {
-        [V.e$_.GET_CHANNEL]: Lj(V.e$_.GET_CHANNEL, {
-            scope: { [No.sm.ANY]: [Ln.F.RPC, Ln.F.GUILDS, Ln.F.GUILDS_CHANNELS_READ, Ln.F.BOT, Ln.F.SDK_SOCIAL_LAYER] },
-            validateAccess(e) {
-                let {
+    [V.e$_.GET_CHANNEL]: Lj(V.e$_.GET_CHANNEL, {
+        scope: { [No.sm.ANY]: [Ln.F.RPC, Ln.F.GUILDS, Ln.F.GUILDS_CHANNELS_READ, Ln.F.BOT, Ln.F.SDK_SOCIAL_LAYER] },
+        validateAccess(e) {
+            let {
+                args: { channel_id: t },
+                socket: n,
+                botScopeOnly: i,
+            } = e;
+            if (i) return (0, bN.h4)(n, t);
+        },
+        handler(e) {
+            let {
                     args: { channel_id: t },
                     socket: n,
                     botScopeOnly: i,
-                } = e;
-                if (i) return (0, bN.h4)(n, t);
-            },
-            handler(e) {
-                let {
-                        args: { channel_id: t },
-                        socket: n,
-                        botScopeOnly: i,
-                    } = e,
-                    r = nT.A.getChannel(t);
-                if (LQ(n)) {
-                    if (
-                        null == r ||
-                        null == r.getGuildId() ||
-                        null == e1.A.getGuild(r.guild_id) ||
-                        !nG.A.can(V.xBc.VIEW_CHANNEL, r)
-                    )
-                        throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Guild channel is unavailable");
-                    return r.type === V.rbe.GUILD_VOICE
-                        ? (async function (e) {
-                              let t = LJ(e),
-                                  n = await (0, y5.SN)(t, !1),
-                                  i = nN.Ay.getVoiceChannelId() === e,
-                                  r = i && nS.A.isConnected();
-                              return {
-                                  ...n,
-                                  selected: i,
-                                  speaking_available: r,
-                                  voice_states: n.voice_states.map((e) => ({
-                                      ...e,
-                                      speaking: r ? SA.A.isSpeaking(e.user.id) : null,
-                                  })),
-                              };
-                          })(t)
-                        : (0, y5.SN)(r, !1, !1);
-                }
-                if (null == r) throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, `Invalid channel id: ${t}`);
-                if (r.isPrivate()) {
-                    let e = n.authorization.scopes;
-                    if (!e.has(Ln.F.RPC) && !e.has(Ln.F.DM_CHANNELS_READ))
-                        throw new yY.A({ errorCode: V.Lw6.INVALID_PERMISSIONS }, "Invalid scope");
-                }
-                return (0, y5.SN)(r, i ? (0, bN.Ol)(n, r) : (0, y5.B_)(r, n.application.id, n.authorization.scopes));
-            },
-        }),
-        [V.e$_.GET_CHANNELS]: Lj(V.e$_.GET_CHANNELS, {
-            scope: { [No.sm.ANY]: [Ln.F.RPC, Ln.F.BOT, Ln.F.SDK_SOCIAL_LAYER] },
-            validateAccess(e) {
-                let {
-                    args: { guild_id: t },
-                    socket: n,
-                    botScopeOnly: i,
-                } = e;
-                if (i) {
-                    if (null == t || "" === t)
-                        throw new yY.A(
-                            { errorCode: V.Lw6.INVALID_PERMISSIONS },
-                            "Access to channel data via BotScope is only available for a guild in embedded apps",
-                        );
-                    return (0, bN.f$)(n, t);
-                }
-            },
-            handler(e) {
-                let {
-                    args: { guild_id: t },
-                    socket: n,
-                    botScopeOnly: i,
-                } = e;
-                if (LQ(n) && (null == t || "" === t || null == e1.A.getGuild(t)))
-                    throw new yY.A({ errorCode: V.Lw6.INVALID_GUILD }, "Invalid guild");
-                let r = iG().values(nT.A.loadAllGuildAndPrivateChannelsFromDisk());
-                if (null != t && "" !== t) {
-                    let e = e1.A.getGuild(t);
-                    if (null == e) throw new yY.A({ errorCode: V.Lw6.INVALID_GUILD }, `Invalid guild id: ${t}`);
-                    r = r.filter((t) => {
-                        let { guild_id: n } = t;
-                        return n === e.id;
-                    });
-                }
-                return (
-                    i && (r = r.filter((e) => (0, bN.sR)(n, e))),
-                    {
-                        channels: r
-                            .filter((e) => nG.A.can(V.xBc.VIEW_CHANNEL, e) && (!LQ(n) || e.type === V.rbe.GUILD_VOICE))
-                            .map((e) => {
-                                let { id: t, name: n, type: i } = e;
-                                return { id: t, name: n, type: i };
-                            }),
-                    }
-                );
-            },
-        }),
-        [V.e$_.GET_CHANNEL_PERMISSIONS]: Lj(V.e$_.GET_CHANNEL_PERMISSIONS, {
-            scope: { [No.sm.ANY]: [Ln.F.GUILDS_MEMBERS_READ, Ln.F.GUILDS_CHANNELS_READ, Ln.F.BOT] },
-            validateAccess(e) {
-                let { socket: t, botScopeOnly: n } = e;
-                if (!(0, bf.A)(t))
-                    throw new yY.A(
-                        { errorCode: V.Lw6.INVALID_COMMAND },
-                        "Access to the current user's permissions within the embedded context's associated channel is only available for embedded apps",
-                    );
-                let i = (0, sW.A)(t.context.surface);
-                if (null == i)
-                    throw new yY.A(
-                        { errorCode: V.Lw6.INVALID_COMMAND },
-                        "Current embedded context not associated to a channel",
-                    );
-                n && (0, bN.h4)(t, i);
-            },
-            handler(e) {
-                let { socket: t } = e,
-                    n = (0, bf.A)(t) ? (0, sW.A)(t.context.surface) : void 0,
-                    i = nT.A.getChannel(n);
-                if (null == i) throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Invalid channel");
-                return { permissions: (0, y5.hG)(nG.A.computePermissions(i)) };
-            },
-        }),
-        [V.e$_.SELECT_VOICE_CHANNEL]: Lj(V.e$_.SELECT_VOICE_CHANNEL, {
-            scope: { [No.sm.ANY]: [Ln.F.RPC, No.W_, Ln.F.SDK_SOCIAL_LAYER] },
-            handler(e) {
-                let {
-                    server: t,
-                    socket: n,
-                    args: { channel_id: i, expected_channel_id: r, timeout: a = 0, force: s = !1, navigate: l = !1 },
-                } = e;
-                if (LQ(n)) {
-                    let e = nN.Ay.getVoiceChannelId();
-                    if (null == i) {
-                        if (null == e) return null;
-                        if (r !== e)
-                            throw new yY.A({ errorCode: V.Lw6.INVALID_PERMISSIONS }, "Cannot leave an unrelated call");
-                        return (LJ(e), tZ.default.selectVoiceChannel(null), null);
-                    }
-                    let t = LJ(i);
-                    if (null != e && nT.A.getChannel(e)?.type !== V.rbe.GUILD_VOICE)
-                        throw new yY.A({ errorCode: V.Lw6.INVALID_PERMISSIONS }, "Cannot leave an unrelated call");
-                    if (null != e && e !== t.id && !s)
-                        throw new yY.A(
-                            { errorCode: V.Lw6.SELECT_VOICE_FORCE_REQUIRED },
-                            "User is already joined to a voice channel",
-                        );
-                    if (!nG.A.can(V.xBc.CONNECT, t))
-                        throw new yY.A(
-                            { errorCode: V.Lw6.INVALID_PERMISSIONS },
-                            "Connect permission required to join channel",
-                        );
-                    if (e !== t.id && (0, bS.Pd)(t, nx.A, e1.A))
-                        throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Channel is full");
-                    return (tZ.default.selectVoiceChannel(t.id), null);
-                }
-                let o = n.authorization.scopes.has(Ln.F.RPC) ? null : (0, yK.Ay)(n),
-                    d =
-                        null != o
-                            ? (function (e) {
-                                  let { frame: t } = e;
-                                  if ((0, yK.OQ)(t.applicationId)) return { kind: "any" };
-                                  let n = t.surface.type !== y9.U.OVERLAY ? t.surface.guildId : void 0;
-                                  if (null == n)
-                                      throw new yY.A(
-                                          { errorCode: V.Lw6.UNAUTHORIZED_FOR_APPLICATION },
-                                          "This app can only select a voice channel in the server it is installed in",
-                                      );
-                                  return { kind: "guild", guildId: n };
-                              })(o)
-                            : { kind: "any" },
-                    u = nN.Ay.getVoiceChannelId();
-                function c() {
-                    null != u && bC(d, nT.A.getChannel(u)?.getGuildId());
-                }
-                if (null == i) return (c(), tZ.default.selectVoiceChannel(null), null);
-                if (null != u && u !== i) {
-                    if (!1 === s)
-                        throw new yY.A(
-                            { errorCode: V.Lw6.SELECT_VOICE_FORCE_REQUIRED },
-                            "User is already joined to a voice channel.",
-                        );
-                    c();
-                }
-                return t
-                    .storeWait(n, () => nT.A.getChannel(i), a)
-                    .catch(() => {
-                        throw new yY.A(
-                            { errorCode: V.Lw6.SELECT_CHANNEL_TIMED_OUT },
-                            "Request to select voice channel timed out.",
-                        );
-                    })
-                    .then((e) => {
-                        if (null == e) throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, `Invalid channel id: ${i}`);
-                        if (!(0, ng.gV)(e.type))
-                            throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Channel is not a voice channel");
-                        return (
-                            bC(d, e.getGuildId()),
-                            Promise.all([
-                                Promise.resolve(e),
-                                (0, y5.SN)(e, (0, y5.B_)(e, n.application.id, n.authorization.scopes)),
-                            ])
-                        );
-                    })
-                    .then(async (e) => {
-                        let [t, n] = e;
-                        if (null != n.guild_id) {
-                            if ((0, bS.Pd)(t, nx.A, e1.A))
-                                throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Channel is full");
-                            if (!nG.A.can(V.xBc.CONNECT, t))
-                                throw new yY.A(
-                                    { errorCode: V.Lw6.INVALID_PERMISSIONS },
-                                    "Connect permission required to join channel",
-                                );
-                        }
-                        return (
-                            null != o &&
-                                (await (async function (e) {
-                                    let { frame: t, iframeId: n } = e,
-                                        [i] = await (0, L6.Ay)({
-                                            applicationId: t.applicationId,
-                                            iframeId: n,
-                                            permissions: ["connect_user_to_voice"],
-                                        });
-                                    if (i?.state !== "granted")
-                                        throw new yY.A(
-                                            { errorCode: V.Lw6.UNAUTHORIZED_FOR_APPLICATION },
-                                            "The user has not allowed this app to join voice channels",
-                                        );
-                                })(o)),
-                            tZ.default.selectVoiceChannel(t.id),
-                            l && (0, sE.bG)(V.BVt.CHANNEL(t.guild_id, t.id)),
-                            n
-                        );
-                    });
-            },
-        }),
-        [V.e$_.GET_SELECTED_VOICE_CHANNEL]: Lj(V.e$_.GET_SELECTED_VOICE_CHANNEL, {
-            scope: { [No.sm.ANY]: [Ln.F.RPC, Ln.F.RPC_VOICE_READ] },
-            handler(e) {
-                let { socket: t } = e,
-                    n = nN.Ay.getVoiceChannelId(),
-                    i = null != n ? nT.A.getChannel(n) : null;
-                return null != i ? (0, y5.SN)(i, (0, y5.B_)(i, t.application.id, t.authorization.scopes)) : null;
-            },
-        }),
-        [V.e$_.SELECT_TEXT_CHANNEL]: Lj(V.e$_.SELECT_TEXT_CHANNEL, {
-            scope: Ln.F.RPC,
-            handler(e) {
-                let {
-                    server: t,
-                    socket: n,
-                    args: { channel_id: i, timeout: r = 0 },
-                } = e;
-                return null == i
-                    ? ((0, sE.pX)(V.BVt.ME), null)
-                    : t
-                          .storeWait(n, () => nT.A.getChannel(i), r)
-                          .catch(() => {
-                              throw new yY.A(
-                                  { errorCode: V.Lw6.SELECT_CHANNEL_TIMED_OUT },
-                                  "Request to select text channel timed out.",
-                              );
-                          })
-                          .then((e) => {
-                              if (null == e)
-                                  throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, `Invalid channel id: ${i}`);
-                              if (!(0, ng.pQ)(e.type))
-                                  throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Channel is not a text channel");
-                              return Promise.all([
-                                  Promise.resolve(e),
-                                  (0, y5.SN)(e, (0, y5.B_)(e, n.application.id, n.authorization.scopes)),
-                              ]);
-                          })
-                          .then((e) => {
-                              let [t, n] = e;
-                              if (null == n.guild_id) tZ.default.selectPrivateChannel(t.id);
-                              else {
-                                  if (!nG.A.can(V.xBc.VIEW_CHANNEL, t))
-                                      throw new yY.A(
-                                          { errorCode: V.Lw6.INVALID_CHANNEL },
-                                          "No permission to see channel",
-                                      );
-                                  (0, sE.bG)(V.BVt.CHANNEL(n.guild_id, t.id));
-                              }
-                              return n;
-                          });
-            },
-        }),
-        [V.e$_.CREATE_CHANNEL_INVITE]: Lj(V.e$_.CREATE_CHANNEL_INVITE, {
-            scope: Ln.F.RPC,
-            handler(e) {
-                let {
-                    args: { channel_id: t, ...n },
-                } = e;
-                return Ru.Ay.createInvite(t, n, "RPC").catch(() => {
+                } = e,
+                r = nT.A.getChannel(t);
+            if (LQ(n)) {
+                if (
+                    null == r ||
+                    null == r.getGuildId() ||
+                    null == e1.A.getGuild(r.guild_id) ||
+                    !nG.A.can(V.xBc.VIEW_CHANNEL, r)
+                )
+                    throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Guild channel is unavailable");
+                return r.type === V.rbe.GUILD_VOICE
+                    ? (async function (e) {
+                          let t = LJ(e),
+                              n = await (0, y5.SN)(t, !1),
+                              i = nN.Ay.getVoiceChannelId() === e,
+                              r = i && nS.A.isConnected();
+                          return {
+                              ...n,
+                              selected: i,
+                              speaking_available: r,
+                              voice_states: n.voice_states.map((e) => ({
+                                  ...e,
+                                  speaking: r ? SA.A.isSpeaking(e.user.id) : null,
+                              })),
+                          };
+                      })(t)
+                    : (0, y5.SN)(r, !1, !1);
+            }
+            if (null == r) throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, `Invalid channel id: ${t}`);
+            if (r.isPrivate()) {
+                let e = n.authorization.scopes;
+                if (!e.has(Ln.F.RPC) && !e.has(Ln.F.DM_CHANNELS_READ))
+                    throw new yY.A({ errorCode: V.Lw6.INVALID_PERMISSIONS }, "Invalid scope");
+            }
+            return (0, y5.SN)(r, i ? (0, bN.Ol)(n, r) : (0, y5.B_)(r, n.application.id, n.authorization.scopes));
+        },
+    }),
+    [V.e$_.GET_CHANNELS]: Lj(V.e$_.GET_CHANNELS, {
+        scope: { [No.sm.ANY]: [Ln.F.RPC, Ln.F.BOT, Ln.F.SDK_SOCIAL_LAYER] },
+        validateAccess(e) {
+            let {
+                args: { guild_id: t },
+                socket: n,
+                botScopeOnly: i,
+            } = e;
+            if (i) {
+                if (null == t || "" === t)
                     throw new yY.A(
                         { errorCode: V.Lw6.INVALID_PERMISSIONS },
-                        `Unable to generate an invite for ${t}. Does this user have permissions?`,
+                        "Access to channel data via BotScope is only available for a guild in embedded apps",
+                    );
+                return (0, bN.f$)(n, t);
+            }
+        },
+        handler(e) {
+            let {
+                args: { guild_id: t },
+                socket: n,
+                botScopeOnly: i,
+            } = e;
+            if (LQ(n) && (null == t || "" === t || null == e1.A.getGuild(t)))
+                throw new yY.A({ errorCode: V.Lw6.INVALID_GUILD }, "Invalid guild");
+            let r = iG().values(nT.A.loadAllGuildAndPrivateChannelsFromDisk());
+            if (null != t && "" !== t) {
+                let e = e1.A.getGuild(t);
+                if (null == e) throw new yY.A({ errorCode: V.Lw6.INVALID_GUILD }, `Invalid guild id: ${t}`);
+                r = r.filter((t) => {
+                    let { guild_id: n } = t;
+                    return n === e.id;
+                });
+            }
+            return (
+                i && (r = r.filter((e) => (0, bN.sR)(n, e))),
+                {
+                    channels: r
+                        .filter((e) => nG.A.can(V.xBc.VIEW_CHANNEL, e) && (!LQ(n) || e.type === V.rbe.GUILD_VOICE))
+                        .map((e) => {
+                            let { id: t, name: n, type: i } = e;
+                            return { id: t, name: n, type: i };
+                        }),
+                }
+            );
+        },
+    }),
+    [V.e$_.GET_CHANNEL_PERMISSIONS]: Lj(V.e$_.GET_CHANNEL_PERMISSIONS, {
+        scope: { [No.sm.ANY]: [Ln.F.GUILDS_MEMBERS_READ, Ln.F.GUILDS_CHANNELS_READ, Ln.F.BOT] },
+        validateAccess(e) {
+            let { socket: t, botScopeOnly: n } = e;
+            if (!(0, bf.A)(t))
+                throw new yY.A(
+                    { errorCode: V.Lw6.INVALID_COMMAND },
+                    "Access to the current user's permissions within the embedded context's associated channel is only available for embedded apps",
+                );
+            let i = (0, sW.A)(t.context.surface);
+            if (null == i)
+                throw new yY.A(
+                    { errorCode: V.Lw6.INVALID_COMMAND },
+                    "Current embedded context not associated to a channel",
+                );
+            n && (0, bN.h4)(t, i);
+        },
+        handler(e) {
+            let { socket: t } = e,
+                n = (0, bf.A)(t) ? (0, sW.A)(t.context.surface) : void 0,
+                i = nT.A.getChannel(n);
+            if (null == i) throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Invalid channel");
+            return { permissions: (0, y5.hG)(nG.A.computePermissions(i)) };
+        },
+    }),
+    [V.e$_.SELECT_VOICE_CHANNEL]: Lj(V.e$_.SELECT_VOICE_CHANNEL, {
+        scope: { [No.sm.ANY]: [Ln.F.RPC, No.W_, Ln.F.SDK_SOCIAL_LAYER] },
+        handler(e) {
+            let {
+                server: t,
+                socket: n,
+                args: { channel_id: i, expected_channel_id: r, timeout: a = 0, force: s = !1, navigate: l = !1 },
+            } = e;
+            if (LQ(n)) {
+                let e = nN.Ay.getVoiceChannelId();
+                if (null == i) {
+                    if (null == e) return null;
+                    if (r !== e)
+                        throw new yY.A({ errorCode: V.Lw6.INVALID_PERMISSIONS }, "Cannot leave an unrelated call");
+                    return (LJ(e), tZ.default.selectVoiceChannel(null), null);
+                }
+                let t = LJ(i);
+                if (null != e && nT.A.getChannel(e)?.type !== V.rbe.GUILD_VOICE)
+                    throw new yY.A({ errorCode: V.Lw6.INVALID_PERMISSIONS }, "Cannot leave an unrelated call");
+                if (null != e && e !== t.id && !s)
+                    throw new yY.A(
+                        { errorCode: V.Lw6.SELECT_VOICE_FORCE_REQUIRED },
+                        "User is already joined to a voice channel",
+                    );
+                if (!nG.A.can(V.xBc.CONNECT, t))
+                    throw new yY.A(
+                        { errorCode: V.Lw6.INVALID_PERMISSIONS },
+                        "Connect permission required to join channel",
+                    );
+                if (e !== t.id && (0, bS.Pd)(t, nx.A, e1.A))
+                    throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Channel is full");
+                return (tZ.default.selectVoiceChannel(t.id), null);
+            }
+            let o = n.authorization.scopes.has(Ln.F.RPC) ? null : (0, yK.Ay)(n),
+                d =
+                    null != o
+                        ? (function (e) {
+                              let { frame: t } = e;
+                              if ((0, yK.OQ)(t.applicationId)) return { kind: "any" };
+                              let n = t.surface.type !== y9.U.OVERLAY ? t.surface.guildId : void 0;
+                              if (null == n)
+                                  throw new yY.A(
+                                      { errorCode: V.Lw6.UNAUTHORIZED_FOR_APPLICATION },
+                                      "This app can only select a voice channel in the server it is installed in",
+                                  );
+                              return { kind: "guild", guildId: n };
+                          })(o)
+                        : { kind: "any" },
+                u = nN.Ay.getVoiceChannelId();
+            function c() {
+                null != u && bC(d, nT.A.getChannel(u)?.getGuildId());
+            }
+            if (null == i) return (c(), tZ.default.selectVoiceChannel(null), null);
+            if (null != u && u !== i) {
+                if (!1 === s)
+                    throw new yY.A(
+                        { errorCode: V.Lw6.SELECT_VOICE_FORCE_REQUIRED },
+                        "User is already joined to a voice channel.",
+                    );
+                c();
+            }
+            return t
+                .storeWait(n, () => nT.A.getChannel(i), a)
+                .catch(() => {
+                    throw new yY.A(
+                        { errorCode: V.Lw6.SELECT_CHANNEL_TIMED_OUT },
+                        "Request to select voice channel timed out.",
+                    );
+                })
+                .then((e) => {
+                    if (null == e) throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, `Invalid channel id: ${i}`);
+                    if (!(0, ng.gV)(e.type))
+                        throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Channel is not a voice channel");
+                    return (
+                        bC(d, e.getGuildId()),
+                        Promise.all([
+                            Promise.resolve(e),
+                            (0, y5.SN)(e, (0, y5.B_)(e, n.application.id, n.authorization.scopes)),
+                        ])
+                    );
+                })
+                .then(async (e) => {
+                    let [t, n] = e;
+                    if (null != n.guild_id) {
+                        if ((0, bS.Pd)(t, nx.A, e1.A))
+                            throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Channel is full");
+                        if (!nG.A.can(V.xBc.CONNECT, t))
+                            throw new yY.A(
+                                { errorCode: V.Lw6.INVALID_PERMISSIONS },
+                                "Connect permission required to join channel",
+                            );
+                    }
+                    return (
+                        null != o &&
+                            (await (async function (e) {
+                                let { frame: t, iframeId: n } = e,
+                                    [i] = await (0, L6.Ay)({
+                                        applicationId: t.applicationId,
+                                        iframeId: n,
+                                        permissions: ["connect_user_to_voice"],
+                                    });
+                                if (i?.state !== "granted")
+                                    throw new yY.A(
+                                        { errorCode: V.Lw6.UNAUTHORIZED_FOR_APPLICATION },
+                                        "The user has not allowed this app to join voice channels",
+                                    );
+                            })(o)),
+                        tZ.default.selectVoiceChannel(t.id),
+                        l && (0, sE.bG)(V.BVt.CHANNEL(t.guild_id, t.id)),
+                        n
                     );
                 });
-            },
-        }),
-    },
-    bR = {
-        [V.e$_.SET_CONFIG]: Lj(V.e$_.SET_CONFIG, {
-            scope: No.VH,
-            handler(e) {
-                let {
-                    socket: t,
-                    args: { use_interactive_pip: n },
-                } = e;
-                if (t.transport !== No.z4.POST_MESSAGE)
-                    throw new yY.A(
-                        { errorCode: V.Lw6.INVALID_COMMAND },
-                        `command not available from "${t.transport} transport`,
-                    );
-                if (null == t.application.id)
-                    throw new yY.A({ errorCode: V.Lw6.INVALID_COMMAND }, "invalid application");
-                return (
-                    G.h.dispatch({
-                        type: "EMBEDDED_ACTIVITY_SET_CONFIG",
-                        applicationId: t.application.id,
-                        config: { useInteractivePIP: n },
-                    }),
-                    Promise.resolve({ use_interactive_pip: n })
+        },
+    }),
+    [V.e$_.GET_SELECTED_VOICE_CHANNEL]: Lj(V.e$_.GET_SELECTED_VOICE_CHANNEL, {
+        scope: { [No.sm.ANY]: [Ln.F.RPC, Ln.F.RPC_VOICE_READ] },
+        handler(e) {
+            let { socket: t } = e,
+                n = nN.Ay.getVoiceChannelId(),
+                i = null != n ? nT.A.getChannel(n) : null;
+            return null != i ? (0, y5.SN)(i, (0, y5.B_)(i, t.application.id, t.authorization.scopes)) : null;
+        },
+    }),
+    [V.e$_.SELECT_TEXT_CHANNEL]: Lj(V.e$_.SELECT_TEXT_CHANNEL, {
+        scope: Ln.F.RPC,
+        handler(e) {
+            let {
+                server: t,
+                socket: n,
+                args: { channel_id: i, timeout: r = 0 },
+            } = e;
+            return null == i
+                ? ((0, sE.pX)(V.BVt.ME), null)
+                : t
+                      .storeWait(n, () => nT.A.getChannel(i), r)
+                      .catch(() => {
+                          throw new yY.A(
+                              { errorCode: V.Lw6.SELECT_CHANNEL_TIMED_OUT },
+                              "Request to select text channel timed out.",
+                          );
+                      })
+                      .then((e) => {
+                          if (null == e)
+                              throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, `Invalid channel id: ${i}`);
+                          if (!(0, ng.pQ)(e.type))
+                              throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "Channel is not a text channel");
+                          return Promise.all([
+                              Promise.resolve(e),
+                              (0, y5.SN)(e, (0, y5.B_)(e, n.application.id, n.authorization.scopes)),
+                          ]);
+                      })
+                      .then((e) => {
+                          let [t, n] = e;
+                          if (null == n.guild_id) tZ.default.selectPrivateChannel(t.id);
+                          else {
+                              if (!nG.A.can(V.xBc.VIEW_CHANNEL, t))
+                                  throw new yY.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "No permission to see channel");
+                              (0, sE.bG)(V.BVt.CHANNEL(n.guild_id, t.id));
+                          }
+                          return n;
+                      });
+        },
+    }),
+    [V.e$_.CREATE_CHANNEL_INVITE]: Lj(V.e$_.CREATE_CHANNEL_INVITE, {
+        scope: Ln.F.RPC,
+        handler(e) {
+            let {
+                args: { channel_id: t, ...n },
+            } = e;
+            return Ru.Ay.createInvite(t, n, "RPC").catch(() => {
+                throw new yY.A(
+                    { errorCode: V.Lw6.INVALID_PERMISSIONS },
+                    `Unable to generate an invite for ${t}. Does this user have permissions?`,
                 );
-            },
-        }),
-    };
+            });
+        },
+    }),
+};
+n(333807);
+let bR = {
+    [V.e$_.SET_CONFIG]: Lj(V.e$_.SET_CONFIG, {
+        scope: No.VH,
+        handler(e) {
+            let {
+                socket: t,
+                args: { use_interactive_pip: n },
+            } = e;
+            if (t.transport !== No.z4.POST_MESSAGE)
+                throw new yY.A(
+                    { errorCode: V.Lw6.INVALID_COMMAND },
+                    `command not available from "${t.transport} transport`,
+                );
+            if (null == t.application.id) throw new yY.A({ errorCode: V.Lw6.INVALID_COMMAND }, "invalid application");
+            let i = n && !0;
+            return (
+                G.h.dispatch({
+                    type: "EMBEDDED_ACTIVITY_SET_CONFIG",
+                    applicationId: t.application.id,
+                    config: { useInteractivePIP: i },
+                }),
+                Promise.resolve({ use_interactive_pip: i })
+            );
+        },
+    }),
+};
 var by = n(673953);
 function bL(e) {
     let { type: t, title: n, body: i, confirmText: r, cancelText: a, onSettle: s, ...l } = e,
