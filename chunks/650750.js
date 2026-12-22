@@ -1,11 +1,11 @@
-(r.d(t, { nY: () => m, dL: () => _ }), r(321073));
+(r.d(t, { nY: () => m, dL: () => M }), r(321073));
 var n = r(582128),
     a = r(21574);
 let i = Symbol.for("pass");
 var l = r(307930),
-    u = r(597807),
-    s = r(944181);
-function o(e) {
+    s = r(597807),
+    o = r(944181);
+function u(e) {
     let t = e;
     for (; null != t && t !== document.body;) {
         if (t?.getAttribute("aria-hidden") === "true") return !0;
@@ -13,9 +13,9 @@ function o(e) {
     }
     return !1;
 }
-let c = Array.from(s.aria.keys()),
+let c = Array.from(o.aria.keys()),
     d = c.map((e) => `[${e}]`).join(", "),
-    f = new Set(s.roles.keys()),
+    f = new Set(o.roles.keys()),
     h = [
         {
             id: "alt-text",
@@ -24,7 +24,7 @@ let c = Array.from(s.aria.keys()),
             metadata: { description: "Images must have alternative text.", help: "" },
             check: function (e) {
                 return "" === (0, l.D0)(e)
-                    ? ("IMG" === e.tagName && e.hasAttribute("alt")) || o(e) || !(0, u.z)(e)
+                    ? ("IMG" === e.tagName && e.hasAttribute("alt")) || u(e) || !(0, s.z)(e)
                         ? i
                         : "Image has no alternative text"
                     : i;
@@ -40,12 +40,12 @@ let c = Array.from(s.aria.keys()),
             },
             check: function (e) {
                 let t = (0, l.Lw)(e),
-                    r = s.roles.get(t);
+                    r = o.roles.get(t);
                 if (null == r) return i;
                 for (let n of c)
                     if (e.hasAttribute(n) && !r.props.hasOwnProperty(n)) {
                         if ("aria-expanded" === n && e.hasAttribute("aria-controls")) continue;
-                        if (!(0, u.z)(e)) return i;
+                        if (!(0, s.z)(e)) return i;
                         return `'${t}' does not support the ${n} attribute`;
                     }
                 return i;
@@ -61,7 +61,7 @@ let c = Array.from(s.aria.keys()),
                     for (let y of c)
                         if (e.hasAttribute(y)) {
                             let c = e.getAttribute(y),
-                                $ = s.aria.get(y);
+                                $ = o.aria.get(y);
                             switch ($.type) {
                                 case "string":
                                     return i;
@@ -79,8 +79,8 @@ let c = Array.from(s.aria.keys()),
                                         n,
                                         a,
                                         l,
+                                        s,
                                         u,
-                                        o,
                                         d,
                                         f,
                                         h = y,
@@ -107,16 +107,16 @@ let c = Array.from(s.aria.keys()),
                                 case "number":
                                     return (
                                         (l = y),
-                                        isFinite(Number((u = c))) ? i : `${l} requires a numeric value but got ${u}`
+                                        isFinite(Number((s = c))) ? i : `${l} requires a numeric value but got ${s}`
                                     );
                                 case "boolean":
                                     return (
-                                        (o = y),
+                                        (u = y),
                                         (d = c),
                                         (f = $),
                                         "true" === d || "false" === d || ("" === d && !0 === f.allowundefined)
                                             ? i
-                                            : `${o} must be either "true" or "false"`
+                                            : `${u} must be either "true" or "false"`
                                     );
                                 case "token":
                                     return (function (e, t, r) {
@@ -157,7 +157,7 @@ let c = Array.from(s.aria.keys()),
                         }
                     return i;
                 })(e);
-                return t !== i && (o(e) || !(0, u.z)(e)) ? i : t;
+                return t !== i && (u(e) || !(0, s.z)(e)) ? i : t;
             },
         },
         {
@@ -180,12 +180,12 @@ let c = Array.from(s.aria.keys()),
             tags: ["wcag2a", "wcag412", "section508", "section508.22.a", "ACT"],
             metadata: { description: "Ensures buttons have discernible text", help: "" },
             check: function (e) {
-                return "" !== (0, l.D0)(e) || o(e) || !(0, u.z)(e) ? i : "button's accessible name is empty.";
+                return "" !== (0, l.D0)(e) || u(e) || !(0, s.z)(e) ? i : "button's accessible name is empty.";
             },
         },
         {
             id: "nested-interactive",
-            selector: `button, a, ${Array.from(s.roles.entries())
+            selector: `button, a, ${Array.from(o.roles.entries())
                 .reduce((e, t) => {
                     let [r, n] = t;
                     return (!0 === n.childrenPresentational && e.push(`[role="${r}"]`), e);
@@ -231,7 +231,7 @@ let c = Array.from(s.aria.keys()),
                         r = t.nextNode();
                     }
                     return !0;
-                })(e) && (0, u.z)(e)
+                })(e) && (0, s.z)(e)
                     ? "Nested interactive element"
                     : i;
             },
@@ -246,16 +246,16 @@ let c = Array.from(s.aria.keys()),
                 help: "Please provide a name for this input with a HTML label, aria-label, or aria-labelledby.",
             },
             check: function (e) {
-                return "" === (0, l.D0)(e) ? (o(e) || !(0, u.z)(e) ? i : "Form input has no label") : i;
+                return "" === (0, l.D0)(e) ? (u(e) || !(0, s.z)(e) ? i : "Form input has no label") : i;
             },
         },
         {
             id: "target-size",
             selector: 'a, button, input, [role="button"], [role="link"]',
-            tags: ["wcag2a", "wcag111", "section508", "section508.22.a", "ACT"],
+            tags: ["wcag22aa", "wcag258"],
             metadata: {
                 description: "Below minimum target size",
-                help: "Interactive elements must meet a minimum target size of 24px by 24px.",
+                help: "WCAG 2.2 AA 2.5.8 Target Size (Minimum) asks for pointer targets of at least 24 by 24 CSS pixels, unless: undersized targets are spaced so a 24 CSS pixel circle centered on each does not overlap another target or its circle; another control on the same page performs the same function and meets the criterion; the target is in a sentence or its size is constrained by the line height of non-target text; the browser determines the size and the author has not modified it; or the presentation is essential or legally required. This checker only skips inline elements, so treat a finding as a prompt to review, not a conformance result.",
             },
             check: function (e) {
                 if ("inline" === getComputedStyle(e).display) return i;
@@ -273,20 +273,20 @@ let c = Array.from(s.aria.keys()),
     A = null,
     y = { hash: 0, violations: new Map() },
     $ = () => {},
-    x = document.body;
-function k() {
+    k = document.body;
+function x() {
     ((v = 0), (w = 0), (A = null), (y = { hash: 0, violations: new Map() }));
 }
 function I() {
     p = requestIdleCallback(N);
 }
 function E() {
-    ((A = null), (w = 0), v < h.length - 1 ? ((v += 1), I()) : ($(y), k()));
+    ((A = null), (w = 0), v < h.length - 1 ? ((v += 1), I()) : ($(y), x()));
 }
 function N() {
     let e = h[v];
     if (
-        (null == A && (A = null != e.selector ? Array.from(x.querySelectorAll(e.selector)) : e.select(x)),
+        (null == A && (A = null != e.selector ? Array.from(k.querySelectorAll(e.selector)) : e.select(k)),
         0 === A.length)
     )
         return E();
@@ -297,38 +297,38 @@ function N() {
             r = e.check(t);
         if (r !== i) {
             let n = (0, a.h)(t),
-                i = L(
+                i = _(
                     `${r}_${e.id}_${
                         null == n
                             ? (function (e) {
                                   let t = "",
                                       r = e;
                                   for (; null != r;) ((t += r.className), (r = r.parentElement));
-                                  return L(t);
+                                  return _(t);
                               })(t)
                             : n.join("\n")
                     }`,
                 );
-            y.hash = L(`${y.hash}${i}`);
+            y.hash = _(`${y.hash}${i}`);
             let l = i.toString(),
-                u = `${e.id}_${i}`,
-                s = y.violations.get(e.id) ?? { rule: e, instances: new Map() },
-                o = s.instances.get(u) ?? [],
+                s = `${e.id}_${i}`,
+                o = y.violations.get(e.id) ?? { rule: e, instances: new Map() },
+                u = o.instances.get(s) ?? [],
                 c = { element: t, message: r, trace: n ?? [], hash: l };
-            (o.push(c), s.instances.set(u, o), y.violations.set(e.id, s));
+            (u.push(c), o.instances.set(s, u), y.violations.set(e.id, o));
         }
     }
     if (w < A.length - 1) return I();
     E();
 }
-let M = (e) => {
+let S = (e) => {
     0 !== e.filter((e) => "attributes" !== e.type || e.attributeName !== m).length &&
-        (k(),
+        (x(),
         null != g && (clearTimeout(g), (g = null)),
         null != p && (clearTimeout(p), (p = null)),
         (g = setTimeout(I, 250)));
 };
-function _(e, t) {
+function M(e, t) {
     let r = (0, n.useRef)(t);
     ((0, n.useLayoutEffect)(() => {
         r.current = t;
@@ -336,15 +336,15 @@ function _(e, t) {
         (0, n.useLayoutEffect)(() => {
             if (b && null != e) {
                 let t;
-                (($ = r.current), (x = e));
-                let n = ((t = new MutationObserver(M)).observe(e, { attributes: !0, childList: !0, subtree: !0 }), t);
+                (($ = r.current), (k = e));
+                let n = ((t = new MutationObserver(S)).observe(e, { attributes: !0, childList: !0, subtree: !0 }), t);
                 return () => {
                     (($ = () => {}), n.disconnect());
                 };
             }
         }, [e]));
 }
-function L(e) {
+function _(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0,
         r = 0xdeadbeef ^ t,
         n = 0x41c6ce57 ^ t;

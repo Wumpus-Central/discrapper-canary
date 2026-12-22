@@ -17,16 +17,16 @@ var i = n(477900),
     S = n(697228),
     x = n(503698),
     N = n.n(x),
-    f = n(165862),
-    v = n(477782),
+    v = n(165862),
+    f = n(477782),
     j = n(28863),
     I = n(954040),
     _ = n(975807),
     C = n(212031),
     P = n(975571);
 n(321073);
-var b = n(481613),
-    y = n.n(b),
+var y = n(481613),
+    b = n.n(y),
     T = n(939249),
     O = n(140735),
     R = n(77729),
@@ -40,16 +40,16 @@ var b = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "700315",
-        r = "42a7fbbbe9fb2f88e4c4f3e33bbb03137c74e86a".substring(0, 7),
+        n = "700317",
+        r = "f5d48d60741b0939a713ed0c79eef21c041185be".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797954413371", !1) : null,
+        d = null != c ? (0, L.A)("1797955694177", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
-            let e = y()?.os?.toString();
+            let e = b()?.os?.toString();
             if (null == e || null == R.A) return null;
             let t = R.A.os.release,
                 [n, i, r] = G.Ay.parsedOSRelease;
@@ -132,21 +132,21 @@ var F = n(652215),
     z = n(370658);
 function H(e) {
     let { onClose: t } = e;
-    return (0, i.jsx)(f.W, {
+    return (0, i.jsx)(v.W, {
         "data-menu-migrated-auto": !0,
         navId: "settings-footer-more-menu",
         onClose: t,
         onSelect: () => {},
         "aria-label": B.intl.string(B.t["6Ic4Ev"]),
-        children: (0, i.jsxs)(v.rX, {
+        children: (0, i.jsxs)(f.rX, {
             children: [
-                (0, i.jsx)(v.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
-                (0, i.jsx)(v.Dr, {
+                (0, i.jsx)(f.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
+                (0, i.jsx)(f.Dr, {
                     id: "acknowledgements",
                     label: B.intl.string(B.t["0nUKy3"]),
                     action: () => (0, _.A)(F.X7G.ACKNOWLEDGEMENTS),
                 }),
-                (0, i.jsx)(v.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
+                (0, i.jsx)(f.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
             ],
         }),
     });
