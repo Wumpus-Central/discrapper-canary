@@ -12,8 +12,8 @@ var r = n(73153),
     _ = n(519325),
     h = n(513845),
     f = n(392739),
-    g = n(573083),
-    E = n(855859),
+    E = n(573083),
+    g = n(855859),
     T = n(869018);
 let S = new Map();
 function C(e, t) {
@@ -48,7 +48,7 @@ n.d(
                             build: n.build,
                             probe: n.probe,
                         }),
-                            !0 !== n.probe && n.spec?.mode === "widget" && (0, E.b)(e, "widget"));
+                            !0 !== n.probe && n.spec?.mode === "widget" && (0, g.b)(e, "widget"));
                         try {
                             r = await _.A.relayPreviewCapture(e, n.id, {
                                 probe: n.probe,
@@ -126,8 +126,8 @@ n.d(
             preview_operation(e, t) {
                 let { projectId: n } = t;
                 "begin" === e.phase
-                    ? ((0, h.T5)(n), (0, g.pF)(n, "tuning" === e.mode), _.A.beginPreviewOperation(n))
-                    : ((0, g.pF)(n, !1), _.A.endPreviewOperation(n));
+                    ? ((0, h.T5)(n), (0, E.pF)(n, "tuning" === e.mode), _.A.beginPreviewOperation(n))
+                    : ((0, E.pF)(n, !1), _.A.endPreviewOperation(n));
             },
             widget_refreshed() {
                 !(async function () {

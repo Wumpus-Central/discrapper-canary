@@ -89,8 +89,8 @@ function M(e) {
         ],
     });
 }
-var D = n(747016),
-    R = n(24898),
+var R = n(747016),
+    D = n(24898),
     O = n(495867),
     x = n(129230),
     L = n(652215),
@@ -106,13 +106,13 @@ class P extends r.PureComponent {
         this._initTimeout.start(1e3, this.setupVoiceActivity);
     }
     setupVoiceActivity = () => {
-        R.Ay.getMediaEngine().on(c.bg.VoiceActivity, this.handleVoiceActivity);
+        D.Ay.getMediaEngine().on(c.bg.VoiceActivity, this.handleVoiceActivity);
     };
     componentWillUnmount() {
         (this._initTimeout.stop(),
             this._silenceTimeout.stop(),
             this._micTestStop(),
-            R.Ay.getMediaEngine().removeListener(c.bg.VoiceActivity, this.handleVoiceActivity));
+            D.Ay.getMediaEngine().removeListener(c.bg.VoiceActivity, this.handleVoiceActivity));
     }
     handleVoiceActivity = (e) => {
         let { isMicTesting: t } = this.state;
@@ -148,10 +148,10 @@ class P extends r.PureComponent {
             this.setState({ isMicTesting: !0, isDetectingInput: !0, didDeafenUser: h }),
             x.default.track(L.HAw.MIC_TESTING_STARTED, {
                 input_device_name: t,
-                input_device_hardware_id: (0, D.A)(n),
+                input_device_hardware_id: (0, R.A)(n),
                 input_device_volume: i,
                 output_device_name: l,
-                output_device_hardware_id: (0, D.A)(r),
+                output_device_hardware_id: (0, R.A)(r),
                 output_device_volume: s,
                 input_mode: a,
                 input_sensitivity_is_automatic: o,
@@ -282,22 +282,22 @@ function b(e) {
             outputVolume: a,
             inputMode: o,
             isDeafened: c,
-        } = (0, d.cf)([R.Ay], () => {
-            let e = R.Ay.getInputDeviceId(),
-                t = R.Ay.getInputDevices(),
+        } = (0, d.cf)([D.Ay], () => {
+            let e = D.Ay.getInputDeviceId(),
+                t = D.Ay.getInputDevices(),
                 n = u().find(t, (t) => {
                     let { id: n } = t;
                     return n === e;
                 }),
-                i = R.Ay.getOutputDeviceId(),
-                l = R.Ay.getOutputDevices(),
+                i = D.Ay.getOutputDeviceId(),
+                l = D.Ay.getOutputDevices(),
                 r = u().find(l, (e) => {
                     let { id: t } = e;
                     return t === i;
                 }),
-                { threshold: s, autoThreshold: a } = R.Ay.getModeOptions(),
-                o = R.Ay.getInputVolume(),
-                d = R.Ay.getOutputVolume();
+                { threshold: s, autoThreshold: a } = D.Ay.getModeOptions(),
+                o = D.Ay.getInputVolume(),
+                d = D.Ay.getOutputVolume();
             return {
                 inputDevice: n,
                 outputDevice: r,
@@ -305,8 +305,8 @@ function b(e) {
                 autoThreshold: a,
                 inputVolume: o,
                 outputVolume: d,
-                inputMode: R.Ay.getMode(),
-                isDeafened: R.Ay.isSelfDeaf(),
+                inputMode: D.Ay.getMode(),
+                isDeafened: D.Ay.isSelfDeaf(),
             };
         }),
         h = (0, d.bG)([O.A], () => O.A.isConnected()),

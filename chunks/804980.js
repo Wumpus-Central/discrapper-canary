@@ -23,8 +23,8 @@ var i = n(477900),
     y = n(793574),
     v = n(688810),
     M = n(698141),
-    D = n(429913),
-    R = n(625180),
+    R = n(429913),
+    D = n(625180),
     O = n(91242),
     x = n(898879),
     L = n(293495),
@@ -77,10 +77,10 @@ function z(e) {
         N = j.Ay.getName(r.getGuildId(), r.id, p?.[0]),
         T = (0, m.vG)({ userId: G.default.getCurrentUser()?.id, channelId: r.id, application: n }) === m.Gy.CAN_JOIN,
         y = r.getGuildId() ?? void 0,
-        D = l.useId(),
-        R = n.id,
+        R = l.useId(),
+        D = n.id,
         O = l.useMemo(() => ({ channel: r, type: "channel" }), [r]),
-        { submitting: x } = (0, M.A)({ applicationId: R, context: O, launchingComponentId: D });
+        { submitting: x } = (0, M.A)({ applicationId: D, context: O, launchingComponentId: R });
     return (0, i.jsxs)("div", {
         className: B.Yi,
         children: [
@@ -111,7 +111,7 @@ function z(e) {
                                           activityChannelId: r.id,
                                           locationObject: _.location,
                                           analyticsLocations: C,
-                                          componentId: D,
+                                          componentId: R,
                                       }));
                           },
                           loading: x,
@@ -139,7 +139,7 @@ n.d(
                 _ = g?.data.layoutMode,
                 M = null != m || A,
                 P = null != m ? f : A,
-                [G] = (0, D.A)([d]),
+                [G] = (0, R.A)([d]),
                 { url: F } = (0, p.A)({ applicationId: d, names: W, size: 1024 }),
                 j = !r && P,
                 H = !P,
@@ -155,7 +155,7 @@ n.d(
                     j &&
                         null != m &&
                         _ !== V.y0.FOCUSED &&
-                        R.A.updateFrameLayoutMode({ frameId: m, layoutMode: V.y0.FOCUSED });
+                        D.A.updateFrameLayoutMode({ frameId: m, layoutMode: V.y0.FOCUSED });
                 }, [j, m, _]),
                 (0, i.jsx)(v.f5, {
                     value: u,

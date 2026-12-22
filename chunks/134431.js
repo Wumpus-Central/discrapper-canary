@@ -68,24 +68,24 @@ function H(e) {
 function L(e) {
     return null != e && r.A.isHydrated(e) ? (r.A.getApplication(e) ?? null) : null;
 }
-let O = new Map();
-function B(e) {
+let B = new Map();
+function O(e) {
     if (null == e || r.A.isHydrated(e)) return Promise.resolve();
-    let t = O.get(e);
+    let t = B.get(e);
     if (null != t) return t;
     let n = (async function (e) {
         try {
             await (0, g.$N)(e);
         } catch {
         } finally {
-            O.delete(e);
+            B.delete(e);
         }
     })(e);
-    return (O.set(e, n), n);
+    return (B.set(e, n), n);
 }
 async function R(e) {
     let t = m.Ay.getProject(e);
-    null != t && (0, v._7)(t) && (await Promise.all([B(t.application_id), B(t.preview_application_id)]));
+    null != t && (0, v._7)(t) && (await Promise.all([O(t.application_id), O(t.preview_application_id)]));
 }
 let $ = 221552 == n.j ? [] : null;
 n.d(
@@ -100,8 +100,8 @@ n.d(
                     liveApplication: g,
                     previewApplication: A,
                     pendingBotPermissions: w,
-                    liveCoverImage: O,
-                    previewCoverImage: B,
+                    liveCoverImage: B,
+                    previewCoverImage: O,
                     removedBotPermissions: z,
                 } = (0, a.cf)(
                     [m.Ay, C.A, r.A, d.A, o.A, c.A],
@@ -338,13 +338,13 @@ n.d(
                                   liveApplication: g,
                                   previewApplication: A,
                                   pendingBotPermissions: w,
-                                  liveCoverImage: O,
-                                  previewCoverImage: B,
+                                  liveCoverImage: B,
+                                  previewCoverImage: O,
                                   removedBotPermissions: z,
                                   pendingPlacement: G,
                                   removedAppChannels: M,
                               }),
-                    [t, n, g, A, w, O, B, z, G, M],
+                    [t, n, g, A, w, B, O, z, G, M],
                 ),
                 W = l.useMemo(
                     () =>

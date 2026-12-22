@@ -48,8 +48,8 @@ function T(e) {
 var y = n(819027),
     v = n(652215),
     M = n(621380),
-    D = n(731854),
-    R = n(146587),
+    R = n(731854),
+    D = n(146587),
     O = n(293008),
     x = n(788066);
 function L(e) {
@@ -76,8 +76,8 @@ function L(e) {
         properties: { location_stack: H },
     });
     let B = (0, y.A)(t),
-        W = (0, f.H)({ deviceType: D.oh.AUDIO_INPUT, analyticsLocations: H, asSubmenu: !0 }),
-        Y = (0, f.H)({ deviceType: D.oh.AUDIO_OUTPUT, analyticsLocations: H, asSubmenu: !0 }),
+        W = (0, f.H)({ deviceType: R.oh.AUDIO_INPUT, analyticsLocations: H, asSubmenu: !0 }),
+        Y = (0, f.H)({ deviceType: R.oh.AUDIO_OUTPUT, analyticsLocations: H, asSubmenu: !0 }),
         z = (0, s.bG)([S.Ay], () => S.Ay.getActiveInputProfile()),
         K = (0, E.A)(H),
         $ = (0, m.A)(H),
@@ -104,7 +104,7 @@ function L(e) {
             onClose: N,
             navId: "audio-device-context",
             variant: "fixed",
-            "aria-label": R.intl.string(R.t.ZR1Ss6),
+            "aria-label": D.intl.string(D.t.ZR1Ss6),
             className: x.MK,
             children: [
                 (0, i.jsxs)(u.rX, { children: [G && W, w && K, P && Y] }),
@@ -116,12 +116,12 @@ function L(e) {
                             (0, i.jsx)(u.aK, {
                                 id: "input-device-meter",
                                 interactive: !1,
-                                label: R.intl.string(R.t["ye+BAy"]),
+                                label: D.intl.string(D.t["ye+BAy"]),
                                 control: (e, t) =>
                                     (0, i.jsx)(T, {
                                         ...e,
                                         ref: t,
-                                        "aria-label": R.intl.string(R.t["ye+BAy"]),
+                                        "aria-label": D.intl.string(D.t["ye+BAy"]),
                                         location: { section: v.JJy.CONTEXT_MENU },
                                         containerClassName: x.Eq,
                                         notchClassName: x.CO,
@@ -137,7 +137,7 @@ function L(e) {
                             (0, i.jsx)(u.sL, {
                                 checked: ee === v.TBI.PUSH_TO_TALK,
                                 id: "input-mode",
-                                label: R.intl.string(R.t.Q8gkVL),
+                                label: D.intl.string(D.t.Q8gkVL),
                                 action: () => d.default.setMode(et, void 0, void 0, { analyticsLocations: H }),
                                 disabled: z === M.m.STUDIO,
                             }),
@@ -146,7 +146,7 @@ function L(e) {
                                 u.sL,
                                 {
                                     id: "deafen",
-                                    label: R.intl.string(R.t.wjcRFX),
+                                    label: D.intl.string(D.t.wjcRFX),
                                     action: () => d.default.toggleSelfDeaf({ context: Z, location: "AudioDeviceMenu" }),
                                     checked: q,
                                 },
@@ -156,12 +156,12 @@ function L(e) {
                             X !== I.L3.HIDDEN &&
                             (0, i.jsx)(u.sL, {
                                 id: "spatial-audio",
-                                label: R.intl.string(O.default.EWQJcc),
+                                label: D.intl.string(O.default.EWQJcc),
                                 checked: Q,
                                 disabled: (0, I.Xt)(X),
                                 subtext: (function (e) {
                                     if ((0, I.Xt)(e))
-                                        return R.intl.format(
+                                        return D.intl.format(
                                             e === I.L3.BLOCKED_MONO_OUTPUT ? O.default.rOXfEw : O.default.O7Aa3Y,
                                             {},
                                         );

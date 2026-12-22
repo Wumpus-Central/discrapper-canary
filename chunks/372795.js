@@ -25,7 +25,7 @@ n.d(
                 g = r.useRef(null),
                 x = r.useRef(null),
                 v = r.useRef(null),
-                [b, j] = r.useState(!1),
+                [j, b] = r.useState(!1),
                 y = (0, i.A)(),
                 w = r.useCallback(
                     async (e) => {
@@ -38,7 +38,7 @@ n.d(
                                 ((r.width = l.width), (r.height = l.height)),
                                 i.drawImage(l, 0, 0),
                                 (x.current = e),
-                                j(!0));
+                                b(!0));
                         } finally {
                             l.close();
                         }
@@ -52,13 +52,13 @@ n.d(
                 S = r.useRef(C);
             (r.useEffect(() => {
                 if (S.current === C) return;
-                ((S.current = C), (x.current = null), j(!1));
+                ((S.current = C), (x.current = null), b(!1));
                 let e = g.current;
                 e?.getContext("2d")?.clearRect(0, 0, e.width, e.height);
             }, [C]),
                 r.useEffect(() => {
-                    p?.(I, b);
-                }, [I, b, p]),
+                    p?.(I, j);
+                }, [I, j, p]),
                 r.useEffect(() => {
                     c && g.current?.focus();
                 }, [c]));

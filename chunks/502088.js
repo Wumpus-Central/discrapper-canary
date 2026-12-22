@@ -137,7 +137,7 @@ class v {
                 ...this._textualScore.scoreInfo,
                 rawSignalsScore: { ...this.scoreInfo.rawSignalsScore, ...this._textualScore.scoreInfo.rawSignalsScore },
             }),
-            D(t, 2)
+            R(t, 2)
         );
     }
     _computeVoiceUsersScore(e) {
@@ -203,11 +203,11 @@ function M(e, t, n) {
     let i = t - e;
     return i <= 0 ? 1 : i >= n ? 0 : 1 - i / n;
 }
-function D(e) {
+function R(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1;
     return e <= 0 ? 0 : e >= t ? t : e;
 }
-function R(e) {
+function D(e) {
     let t = e.getGuildId?.() ?? null;
     if (e.isDM?.()) {
         let t = e.getRecipientId?.() ?? null;
@@ -234,7 +234,7 @@ function x(e, t) {
     );
 }
 function L(e, t) {
-    return 0.8 * (null != e.guildId ? D(t.getNormalizedGuildAffinity(e.guildId)) : 0);
+    return 0.8 * (null != e.guildId ? R(t.getNormalizedGuildAffinity(e.guildId)) : 0);
 }
 class U {
     candidate;
@@ -452,7 +452,7 @@ function ee(e, t, n) {
     if (!Q(e, "TEXT")) return null;
     let i = u.A.getChannel(e);
     if (null == i) return null;
-    let l = R({
+    let l = D({
         id: i.id,
         getGuildId: () => i.getGuildId?.() ?? null,
         isDM: () => i.isDM?.() ?? !1,
@@ -471,7 +471,7 @@ function et(e, t, n) {
     if (!Q(e, "VOICE")) return null;
     let i = u.A.getChannel(e);
     if (null == i) return null;
-    let l = R({
+    let l = D({
         id: i.id,
         getGuildId: () => i.getGuildId?.() ?? null,
         isDM: () => i.isDM?.() ?? !1,

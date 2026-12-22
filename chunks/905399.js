@@ -1,16 +1,16 @@
-var n = l(812081),
-    u = l(418811);
-l.d(
-    e,
+var s = a(812081),
+    t = a(418811);
+a.d(
+    c,
     {},
     {
-        A: function (t, e, l) {
-            (0, n.HW)({
-                project: t,
-                label: t.name,
-                target: (0, n.TW)(e),
-                sourceRect: l?.sourceRect,
-                onLanded: () => (0, u.A)(t),
+        A: function (e, c, a) {
+            (0, s.HW)({
+                project: e,
+                label: e.name,
+                target: (0, s.TW)(c),
+                sourceRect: a?.sourceRect,
+                onLanded: () => (0, t.A)(e),
             });
         },
     },

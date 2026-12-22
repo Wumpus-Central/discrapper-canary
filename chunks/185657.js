@@ -45,10 +45,10 @@ let v = new a.J(
 function M(e, t) {
     return String(Math.floor(Math.max(0, Math.min(e, Number("9".repeat(t)))))).padStart(t, "0");
 }
-function D(e) {
+function R(e) {
     return M(1e6 - Math.max(0, Math.min(1e6, Math.round(1e6 * e))), 7);
 }
-let R = new Map();
+let D = new Map();
 function O() {
     let e = new Map();
     for (let t of u.A.getGroups())
@@ -56,7 +56,7 @@ function O() {
             let i = e.get(n);
             (null == i && ((i = []), e.set(n, i)), i.push(t.id));
         }
-    R = e;
+    D = e;
 }
 function x() {
     let e = A.A.getPrimaryActivity();
@@ -128,7 +128,7 @@ function U(e) {
                                       ? { category: "ONLINE", displayActivities: o }
                                       : { category: "OFFLINE", displayActivities: o }),
                         O = "IN_GAME" === v ? (M[0]?.name ?? null) : null,
-                        x = R.get(g) ?? [],
+                        x = D.get(g) ?? [],
                         [U] = C.A.isFavorite(p.x.FRIENDS, g),
                         w = f.Ay.getVoiceChannelId() ?? f.Ay.getChannelId(),
                         P = null != w ? c.A.getChannel(w)?.guild_id : null,
@@ -164,9 +164,9 @@ function U(e) {
                             if ("IN_GAME" === l) {
                                 let e,
                                     t = (e = r?.trim().toLowerCase() ?? "").length > 0 ? e : "\uFFFF";
-                                return `FRD\0${u}\0${d}\0${c}\0${t}\0${D(s)}\0${h}\0${o}`;
+                                return `FRD\0${u}\0${d}\0${c}\0${t}\0${R(s)}\0${h}\0${o}`;
                             }
-                            return `FRD\0${u}\0${d}\0${c}\0${D(s)}\0${h}\0${o}`;
+                            return `FRD\0${u}\0${d}\0${c}\0${R(s)}\0${h}\0${o}`;
                         })({
                             isOnline: G,
                             hasDisplayableActivity: F,
@@ -196,7 +196,7 @@ function U(e) {
                         category: "SUGGESTION",
                         activityCategory: null,
                         groupIds: [],
-                        sortKey: `SUG\0${u ? "0" : "1"}\0${D(r)}\0${d.toLowerCase()}\0${t}`,
+                        sortKey: `SUG\0${u ? "0" : "1"}\0${R(r)}\0${d.toLowerCase()}\0${t}`,
                     };
                 })({ userId: e, user: t, activities: s, nickname: a, affinity: o });
     })(e);
@@ -321,7 +321,7 @@ let G = new P(
               }),
               LOGOUT: b(function () {
                   let e = v.size() > 0;
-                  return (v.clear(), (i = void 0), (R = new Map()), e);
+                  return (v.clear(), (i = void 0), (D = new Map()), e);
               }),
           },
 );

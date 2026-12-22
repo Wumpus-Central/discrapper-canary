@@ -1,23 +1,23 @@
-var n = r(687966),
-    a = r(323384),
-    l = r(632015),
-    i = r(31300),
-    s = r(231483),
-    o = r(430392),
-    c = r(591138),
-    u = r(188762),
-    d = r(693182),
-    m = r(729063),
-    h = r(285270),
-    f = r(649567),
-    g = r(764050),
-    v = r(155765),
-    p = r(663979),
-    x = r(271009),
-    b = r(37943),
-    y = r(60026);
+var r = n(687966),
+    l = n(323384),
+    a = n(632015),
+    i = n(31300),
+    s = n(231483),
+    o = n(430392),
+    c = n(591138),
+    u = n(188762),
+    d = n(693182),
+    m = n(729063),
+    h = n(285270),
+    f = n(649567),
+    g = n(764050),
+    v = n(155765),
+    p = n(663979),
+    x = n(271009),
+    b = n(37943),
+    y = n(60026);
 let j =
-        221552 == r.j
+        221552 == n.j
             ? {
                   "server-calendar": v,
                   "cowboy-chat-bot": y,
@@ -33,14 +33,14 @@ let j =
               }
             : null,
     N = {
-        games: n.GameControllerIcon,
-        apps: a.AppsIcon,
-        profile_widget: l.WidgetsIcon,
+        games: r.GameControllerIcon,
+        apps: l.AppsIcon,
+        profile_widget: a.WidgetsIcon,
         overlay_widget: i.ScreenIcon,
         automod: s.ShieldIcon,
         chat_bot: o.RobotIcon,
     };
-r.d(
+n.d(
     t,
     {},
     {

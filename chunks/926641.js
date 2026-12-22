@@ -24,8 +24,8 @@ var i = n(477900),
     y = n(24898),
     v = n(129230),
     M = n(975571),
-    D = n(917592),
-    R = n(652215),
+    R = n(917592),
+    D = n(652215),
     O = n(731854),
     x = n(146587),
     L = n(300303),
@@ -33,7 +33,7 @@ var i = n(477900),
 let w = function (e) {
     let [t, n] = (0, l.useState)("idle");
     (0, l.useEffect)(() => {
-        v.default.track(R.HAw.OPEN_POPOUT, { type: "RTC Connection" });
+        v.default.track(D.HAw.OPEN_POPOUT, { type: "RTC Connection" });
     }, []);
     let r = (0, l.useCallback)(() => {
             let { closePopout: t } = e;
@@ -42,8 +42,8 @@ let w = function (e) {
         s = (0, l.useCallback)(() => {
             "idle" === t &&
                 (n("uploading"),
-                (0, _.a)(R.Umv.RTC),
-                v.default.track(R.HAw.DEBUG_LOG_UPLOADED, {
+                (0, _.a)(D.Umv.RTC),
+                v.default.track(D.HAw.DEBUG_LOG_UPLOADED, {
                     media_session_id: o.A.getMediaSessionId() ?? null,
                     rtc_connection_id: o.A.getRTCConnectionId() ?? null,
                 }),
@@ -51,7 +51,7 @@ let w = function (e) {
                     (n("success"), setTimeout(() => n("idle"), 2e3));
                 }, 2e3));
         }, [t]),
-        a = M.A.getArticleURL(R.MVz.VOICE_VIDEO_TROUBLESHOOTING),
+        a = M.A.getArticleURL(D.MVz.VOICE_VIDEO_TROUBLESHOOTING),
         u =
             null != e.outboundLossRate
                 ? x.intl.format(x.t["3pFz1P"], { badPing: 250, badLossRate: 10, url: a })
@@ -72,7 +72,7 @@ let w = function (e) {
                                     variant: "body-sm/semibold",
                                     color: "text-default",
                                     className: L.VU,
-                                    children: D.A.getShortHostname(t),
+                                    children: R.A.getShortHostname(t),
                                 }),
                             ],
                         }),
@@ -113,18 +113,18 @@ let w = function (e) {
         { connectionState: c, connectionTypeText: h } = e,
         w = T.Q_.getSetting(),
         P = {
-            [R.S7L.AWAITING_ENDPOINT]: x.intl.format(x.t.Eu2vUR, { url: R.qF7.STATUS }),
-            [R.S7L.CONNECTING]: x.intl.string(x.t["y+E8aD"]),
-            [R.S7L.AUTHENTICATING]: x.intl.string(x.t["5lGIZH"]),
-            [R.S7L.DISCONNECTED]: x.intl.string(x.t.fOX25I),
-            [R.S7L.RTC_CONNECTING]: x.intl.string(x.t.b5Ubd5),
-            [R.S7L.ICE_CHECKING]: x.intl.format(x.t.SyoYUb, { url: M.A.getArticleURL(R.MVz.VOICE_CONNECTION_ERRORS) }),
-            [R.S7L.DTLS_CONNECTING]: x.intl.format(x.t.SyoYUb, {
-                url: M.A.getArticleURL(R.MVz.VOICE_CONNECTION_ERRORS),
+            [D.S7L.AWAITING_ENDPOINT]: x.intl.format(x.t.Eu2vUR, { url: D.qF7.STATUS }),
+            [D.S7L.CONNECTING]: x.intl.string(x.t["y+E8aD"]),
+            [D.S7L.AUTHENTICATING]: x.intl.string(x.t["5lGIZH"]),
+            [D.S7L.DISCONNECTED]: x.intl.string(x.t.fOX25I),
+            [D.S7L.RTC_CONNECTING]: x.intl.string(x.t.b5Ubd5),
+            [D.S7L.ICE_CHECKING]: x.intl.format(x.t.SyoYUb, { url: M.A.getArticleURL(D.MVz.VOICE_CONNECTION_ERRORS) }),
+            [D.S7L.DTLS_CONNECTING]: x.intl.format(x.t.SyoYUb, {
+                url: M.A.getArticleURL(D.MVz.VOICE_CONNECTION_ERRORS),
             }),
-            [R.S7L.RTC_CONNECTED]: d,
-            [R.S7L.NO_ROUTE]: x.intl.format(x.t["2tgQnk"], { url: M.A.getArticleURL(R.MVz.VOICE_CONNECTION_ERRORS) }),
-            [R.S7L.RTC_DISCONNECTED]: x.intl.string(x.t.fOX25I),
+            [D.S7L.RTC_CONNECTED]: d,
+            [D.S7L.NO_ROUTE]: x.intl.format(x.t["2tgQnk"], { url: M.A.getArticleURL(D.MVz.VOICE_CONNECTION_ERRORS) }),
+            [D.S7L.RTC_DISCONNECTED]: x.intl.string(x.t.fOX25I),
         }[c];
     return (0, i.jsxs)("div", {
         className: L.kL,

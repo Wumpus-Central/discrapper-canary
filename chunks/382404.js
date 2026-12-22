@@ -37,12 +37,12 @@ let y = { [N.vkP.CONNECTED]: T.nf, [N.vkP.CONNECTING]: T._6, [N.vkP.ERROR]: T.Il
         [N.bFR.BAD]: u.ConnectionBadIcon,
         [N.bFR.UNKNOWN]: d.ConnectionUnknownIcon,
     };
-function D(e) {
+function R(e) {
     let { quality: t, largePing: n, ...l } = e,
         r = M[t];
     return (0, i.jsx)(r, { className: s()(T.hU, { [T.kV]: n }), ...l });
 }
-function R(e) {
+function D(e) {
     let { accessory: t, children: n } = e;
     return null == t ? n : (0, i.jsxs)("div", { className: T.Bs, children: [n, t] });
 }
@@ -85,13 +85,13 @@ function O(e) {
                                             onClick: (e) => {
                                                 ((0, A.XJ)(f.A.RTC_PANEL, A.OP.CONNECTION_STATUS), l(e));
                                             },
-                                            children: (0, i.jsx)(D, { quality: t, largePing: d }),
+                                            children: (0, i.jsx)(R, { quality: t, largePing: d }),
                                         }),
                                     }),
                                 (0, i.jsxs)("div", {
                                     className: T.ei,
                                     children: [
-                                        (0, i.jsx)(R, {
+                                        (0, i.jsx)(D, {
                                             accessory: S,
                                             children: (0, i.jsx)(g.D, {
                                                 onClick: (e) => {

@@ -1,6 +1,6 @@
 var i,
-    r = n(215380),
-    l = n(146587),
+    l = n(215380),
+    r = n(146587),
     a =
         (((i = {}).PUBLISH_APPROVAL_REQUIRED = "publish-approval-required"),
         (i.PUBLISH_ENROLL_APPROVAL_REQUIRED = "publish-enroll-approval-required"),
@@ -18,43 +18,43 @@ n.d(
             switch (e) {
                 case "publish-approval-required":
                     return {
-                        title: t?.title ?? l.intl.string(r.default["5qiUbF"]),
-                        body: t?.body ?? l.intl.string(r.default["8kdvyn"]),
-                        action: l.intl.string(r.default.z25acw),
-                        cancel: l.intl.string(l.t["ETE/oC"]),
+                        title: t?.title ?? r.intl.string(l.default["5qiUbF"]),
+                        body: t?.body ?? r.intl.string(l.default["8kdvyn"]),
+                        action: r.intl.string(l.default.z25acw),
+                        cancel: r.intl.string(r.t["ETE/oC"]),
                     };
                 case "publish-enroll-approval-required":
                     return {
-                        title: t?.title ?? l.intl.string(r.default.UO6m21),
-                        body: t?.body ?? l.intl.string(r.default.THVBXs),
-                        action: l.intl.string(r.default.z25acw),
-                        cancel: l.intl.string(l.t["ETE/oC"]),
+                        title: t?.title ?? r.intl.string(l.default.UO6m21),
+                        body: t?.body ?? r.intl.string(l.default.THVBXs),
+                        action: r.intl.string(l.default.z25acw),
+                        cancel: r.intl.string(r.t["ETE/oC"]),
                     };
                 case "publish-link-approval-required":
                     return {
-                        title: t?.title ?? l.intl.string(r.default["6yJrna"]),
-                        body: t?.body ?? l.intl.string(r.default.XFjPBA),
-                        action: l.intl.string(r.default.z25acw),
-                        cancel: l.intl.string(l.t["ETE/oC"]),
+                        title: t?.title ?? r.intl.string(l.default["6yJrna"]),
+                        body: t?.body ?? r.intl.string(l.default.XFjPBA),
+                        action: r.intl.string(l.default.z25acw),
+                        cancel: r.intl.string(r.t["ETE/oC"]),
                     };
                 case "no-preview":
                     return {
-                        title: l.intl.string(r.default.ZNGLFE),
-                        body: l.intl.string(r.default.ffxKGK),
-                        action: l.intl.string(r.default["/omTNx"]),
+                        title: r.intl.string(l.default.ZNGLFE),
+                        body: r.intl.string(l.default.ffxKGK),
+                        action: r.intl.string(l.default["/omTNx"]),
                     };
                 case "missing-manage-server":
                     return {
-                        title: l.intl.string(r.default.qpffbI),
+                        title: r.intl.string(l.default.qpffbI),
                         body: t?.body ?? "",
-                        action: l.intl.string(l.t.BddRzS),
+                        action: r.intl.string(r.t.BddRzS),
                     };
                 case "missing-manage-channels":
                     return {
-                        title: l.intl.string(r.default.qpffbI),
+                        title: r.intl.string(l.default.qpffbI),
                         body: t?.body ?? "",
-                        action: l.intl.string(r.default.dVtQRH),
-                        cancel: l.intl.string(l.t["ETE/oC"]),
+                        action: r.intl.string(l.default.dVtQRH),
+                        cancel: r.intl.string(r.t["ETE/oC"]),
                     };
             }
         },

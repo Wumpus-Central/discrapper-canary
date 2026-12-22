@@ -5,11 +5,11 @@ var r,
     a = n(542840),
     l = n(979816),
     E = n(890634),
-    A = n(146587),
-    o = (((r = {}).NEW = "new"), (r.RECOMMENDED = "recommended"), (r.BETA = "beta"), (r.ALPHA = "alpha"), r);
+    o = n(146587),
+    A = (((r = {}).NEW = "new"), (r.RECOMMENDED = "recommended"), (r.BETA = "beta"), (r.ALPHA = "alpha"), r);
 let s = {
     [E.uh.SPAM_LINK]: {
-        getDefaultRuleName: () => A.intl.string(A.t.ffR2cM),
+        getDefaultRuleName: () => o.intl.string(o.t.ffR2cM),
         type: E.uh.SPAM_LINK,
         eventType: E.Mc.MESSAGE_SEND,
         perGuildMaxCount: 0,
@@ -18,7 +18,7 @@ let s = {
         defaultActionTypes: new Set(),
     },
     [E.uh.KEYWORD]: {
-        getDefaultRuleName: () => A.intl.string(A.t.ffR2cM),
+        getDefaultRuleName: () => o.intl.string(o.t.ffR2cM),
         type: E.uh.KEYWORD,
         eventType: E.Mc.MESSAGE_SEND,
         perGuildMaxCount: 6,
@@ -27,7 +27,7 @@ let s = {
         defaultActionTypes: new Set([E.AH.BLOCK_MESSAGE]),
     },
     [E.uh.ML_SPAM]: {
-        getDefaultRuleName: () => A.intl.string(A.t["puF/Os"]),
+        getDefaultRuleName: () => o.intl.string(o.t["puF/Os"]),
         type: E.uh.ML_SPAM,
         eventType: E.Mc.MESSAGE_SEND,
         perGuildMaxCount: 1,
@@ -36,7 +36,7 @@ let s = {
         defaultActionTypes: new Set([E.AH.BLOCK_MESSAGE]),
     },
     [E.uh.DEFAULT_KEYWORD_LIST]: {
-        getDefaultRuleName: () => A.intl.string(A.t.LnGhZv),
+        getDefaultRuleName: () => o.intl.string(o.t.LnGhZv),
         type: E.uh.DEFAULT_KEYWORD_LIST,
         eventType: E.Mc.MESSAGE_SEND,
         perGuildMaxCount: 1,
@@ -45,7 +45,7 @@ let s = {
         defaultActionTypes: new Set([E.AH.BLOCK_MESSAGE]),
     },
     [E.uh.MENTION_SPAM]: {
-        getDefaultRuleName: () => A.intl.string(A.t.pX7i6n),
+        getDefaultRuleName: () => o.intl.string(o.t.pX7i6n),
         type: E.uh.MENTION_SPAM,
         eventType: E.Mc.MESSAGE_SEND,
         perGuildMaxCount: 1,
@@ -54,7 +54,7 @@ let s = {
         defaultActionTypes: new Set([E.AH.BLOCK_MESSAGE]),
     },
     [E.uh.USER_PROFILE]: {
-        getDefaultRuleName: () => A.intl.string(A.t.q1L2v8),
+        getDefaultRuleName: () => o.intl.string(o.t.q1L2v8),
         type: E.uh.USER_PROFILE,
         eventType: E.Mc.GUILD_MEMBER_JOIN_OR_UPDATE,
         perGuildMaxCount: 1,
@@ -63,7 +63,7 @@ let s = {
         defaultActionTypes: new Set([E.AH.QUARANTINE_USER]),
     },
     [E.uh.SERVER_POLICY]: {
-        getDefaultRuleName: () => A.intl.string(A.t.ZQr92M),
+        getDefaultRuleName: () => o.intl.string(o.t.ZQr92M),
         type: E.uh.SERVER_POLICY,
         eventType: E.Mc.MESSAGE_SEND,
         perGuildMaxCount: 1,
@@ -72,7 +72,7 @@ let s = {
         defaultActionTypes: new Set(),
     },
     [E.uh.APPLICATION]: {
-        getDefaultRuleName: () => A.intl.string(A.t.VxE3o6),
+        getDefaultRuleName: () => o.intl.string(o.t.VxE3o6),
         type: E.uh.APPLICATION,
         eventType: E.Mc.MESSAGE_SEND,
         perGuildMaxCount: 5,
@@ -97,7 +97,7 @@ n.d(
     t,
     {},
     {
-        H2: o,
+        H2: A,
         J6: function (e) {
             return Array.from(s[e].availableActionTypes);
         },

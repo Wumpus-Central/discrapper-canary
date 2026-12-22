@@ -24,10 +24,10 @@ let _ = !1,
     y = [],
     v = !1,
     M = !1,
-    D = new Set(),
-    R = null;
+    R = new Set(),
+    D = null;
 function O() {
-    ((N = ""), (T = 0), (y = []), (D = new Set()), (_ = !1), (R = null), (M = !1));
+    ((N = ""), (T = 0), (y = []), (R = new Set()), (_ = !1), (D = null), (M = !1));
 }
 function x(e) {
     return M !== e && ((M = e), !0);
@@ -38,7 +38,7 @@ function L(e) {
 function U() {
     let e, t, n;
     if (!_) return !1;
-    let l = f.A.getChannel(R);
+    let l = f.A.getChannel(D);
     if (0 === N.trim().length)
         return (
             null != i && i.clearQuery(),
@@ -160,7 +160,7 @@ function F() {
 }
 function j(e) {
     if (e.key !== C.TLS) return !1;
-    ((_ = !0), w(), (i = F()), (R = null), L(""));
+    ((_ = !0), w(), (i = F()), (D = null), L(""));
 }
 function k(e) {
     if (e.key !== C.TLS) return !1;
@@ -187,13 +187,13 @@ class B extends l.Ay.Store {
         return v;
     }
     getSelectedUsers() {
-        return D;
+        return R;
     }
     getQuery() {
         return N;
     }
     getState() {
-        return { query: N, selectedRow: T, selectedUsers: D, results: y, hasFriends: v, isLoading: M };
+        return { query: N, selectedRow: T, selectedUsers: R, results: y, hasFriends: v, isLoading: M };
     }
 }
 let W = new B(r.h, {
@@ -211,29 +211,29 @@ let W = new B(r.h, {
         let { guildId: t, channelId: n } = e;
         if (null != t) return !1;
         let i = _;
-        return (O(), (_ = i), (R = n), U());
+        return (O(), (_ = i), (D = n), U());
     },
     MODAL_PUSH: j,
     SHOW_ACTION_SHEET: j,
     PRIVATE_CHANNEL_RECIPIENTS_INVITE_OPEN: function (e) {
-        ((_ = !0), w(), (i = F()), (R = e.channelId), L(""));
+        ((_ = !0), w(), (i = F()), (D = e.channelId), L(""));
     },
     MODAL_POP: k,
     HIDE_ACTION_SHEET: k,
     PRIVATE_CHANNEL_RECIPIENTS_INVITE_CLOSE: V,
     PRIVATE_CHANNEL_RECIPIENTS_INVITE_QUERY: function (e) {
-        ((R = e.channelId), L(e.query));
+        ((D = e.channelId), L(e.query));
     },
     PRIVATE_CHANNEL_RECIPIENTS_INVITE_SELECT: function (e) {
         T = e.row;
     },
     PRIVATE_CHANNEL_RECIPIENTS_ADD_USER: function (e) {
         let { userId: t } = e;
-        (D.add(t), (D = new Set(D)));
+        (R.add(t), (R = new Set(R)));
     },
     PRIVATE_CHANNEL_RECIPIENTS_REMOVE_USER: function (e) {
         let { userId: t } = e;
-        (D.delete(t), (D = new Set(D)));
+        (R.delete(t), (R = new Set(R)));
     },
 });
 n.d(t, {}, { A: W });

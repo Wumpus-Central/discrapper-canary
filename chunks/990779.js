@@ -13,8 +13,8 @@ let i = { pending: !1, info: null, error: null, observedAt: null },
     _ = new Map(),
     h = new Map(),
     f = new Map(),
-    g = new Map(),
     E = new Map(),
+    g = new Map(),
     T = new Map(),
     S = new Map();
 class C extends r.Ay.Store {
@@ -25,13 +25,13 @@ class C extends r.Ay.Store {
         return u.get(e) ?? "idle";
     }
     getLastCompaction(e) {
-        return g.get(e) ?? null;
+        return E.get(e) ?? null;
     }
     getLastTurnUsage(e) {
         return T.get(e) ?? null;
     }
     getLastCompactionDecline(e) {
-        return E.get(e) ?? null;
+        return g.get(e) ?? null;
     }
     getForceCompactionState(e) {
         return c.get(e) ?? "idle";
@@ -72,8 +72,8 @@ let R = new C(l.h, {
             0 === _.size &&
             0 === h.size &&
             0 === f.size &&
-            0 === g.size &&
             0 === E.size &&
+            0 === g.size &&
             0 === T.size &&
             0 === S.size
         )
@@ -85,8 +85,8 @@ let R = new C(l.h, {
             _.clear(),
             h.clear(),
             f.clear(),
-            g.clear(),
             E.clear(),
+            g.clear(),
             T.clear(),
             S.clear());
     },
@@ -133,7 +133,7 @@ let R = new C(l.h, {
         r || null == n ? u.set(t, "failed") : (d.set(t, n), u.set(t, "loaded"));
     },
     CONJURE_DEBUG_COMPACTION_REPORT: function (e) {
-        g.set(e.projectId, {
+        E.set(e.projectId, {
             tokensBefore: e.tokensBefore,
             tokensAfter: e.tokensAfter,
             retainedMessages: e.retainedMessages,
@@ -142,7 +142,7 @@ let R = new C(l.h, {
         });
     },
     CONJURE_DEBUG_COMPACTION_DECLINED: function (e) {
-        E.set(e.projectId, {
+        g.set(e.projectId, {
             promptCeiling: e.promptCeiling,
             threshold: e.threshold,
             projected: e.projected,
@@ -272,8 +272,8 @@ let R = new C(l.h, {
             _.delete(t),
             h.delete(t),
             f.delete(t),
-            g.delete(t),
             E.delete(t),
+            g.delete(t),
             T.delete(t),
             S.delete(t));
     },

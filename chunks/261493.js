@@ -1,4 +1,4 @@
-n.d(l, { A: () => H });
+n.d(l, { A: () => y });
 var t = n(477900),
     r = n(582128),
     o = n(503698),
@@ -67,8 +67,8 @@ let N = {
     automod: b.ShieldIcon,
 };
 var L = n(652215),
-    P = n(98478);
-function R(e) {
+    S = n(98478);
+function P(e) {
     let { projectId: l, preview: n = !1, className: o } = e,
         i = (0, p.bG)([f.Ay], () => (null != l ? f.Ay.getProject(l) : void 0), [l]),
         s = n ? (i?.preview_supported_surfaces ?? i?.supported_surfaces) : i?.supported_surfaces,
@@ -82,27 +82,27 @@ function R(e) {
               theme: L.NJ8.DARK,
               children: (e) =>
                   (0, t.jsxs)("ul", {
-                      className: a()(P._A, e, o),
+                      className: a()(S._A, e, o),
                       children: [
-                          null != c ? (0, t.jsx)(S, { icon: N[c], label: d.intl.string(A[c]) }) : null,
-                          g ? (0, t.jsx)(S, { icon: m.UserIcon, label: d.intl.string(u.default.KxFFKT) }) : null,
+                          null != c ? (0, t.jsx)(R, { icon: N[c], label: d.intl.string(A[c]) }) : null,
+                          g ? (0, t.jsx)(R, { icon: m.UserIcon, label: d.intl.string(u.default.KxFFKT) }) : null,
                       ],
                   }),
           })
         : null;
 }
-function S(e) {
+function R(e) {
     let { icon: l, label: n } = e;
     return (0, t.jsxs)("li", {
-        className: P.Tc,
+        className: S.Tc,
         children: [
             (0, t.jsx)(l, { size: "xxs", color: "currentColor", "aria-hidden": !0 }),
-            (0, t.jsx)(g.E, { className: P.Pf, variant: "body-xs/medium", color: "none", children: n }),
+            (0, t.jsx)(g.E, { className: S.Pf, variant: "body-xs/medium", color: "none", children: n }),
         ],
     });
 }
 var w = n(41799);
-function H(e) {
+function y(e) {
     let {
         projectId: l,
         coverURL: n,
@@ -141,7 +141,7 @@ function H(e) {
                       children: (0, t.jsx)(i.C, { coverURL: n ?? null, seedId: l ?? "", started: !0, className: w.Iv }),
                   }),
             null != o ? (0, t.jsx)("div", { className: a()(w.Ag, { [w.H5]: null != s }), children: o }) : null,
-            (0, t.jsx)(R, { projectId: l, preview: u, className: w._A }),
+            (0, t.jsx)(P, { projectId: l, preview: u, className: w._A }),
             (0, t.jsxs)("div", {
                 className: w.Qs,
                 children: [

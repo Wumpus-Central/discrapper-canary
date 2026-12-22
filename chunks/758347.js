@@ -1,4 +1,4 @@
-n.d(l, { s: () => P, A: () => b });
+n.d(l, { s: () => S, A: () => b });
 var t = n(477900),
     r = n(582128),
     o = n(621466),
@@ -86,7 +86,7 @@ function b(e) {
         }
     }, [i, s, a, b, I]);
     let L = r.useCallback(() => b("cardHovered", !0), [b]),
-        P = r.useCallback(() => b("cardHovered", !1), [b]);
+        S = r.useCallback(() => b("cardHovered", !1), [b]);
     return j
         ? (0, t.jsx)(N, {
               ...u,
@@ -98,7 +98,7 @@ function b(e) {
               isPointerOver: h,
               cardRef: C,
               onCardEnter: L,
-              onCardLeave: P,
+              onCardLeave: S,
               onClose: I,
           })
         : null;
@@ -125,17 +125,17 @@ function N(e) {
     let _ = C?.conjureProjectId != null ? C : null,
         E = null != _,
         { creator: I, project: b, remixProject: N, isSettled: L } = (0, g.A)(_, n, o && (c || d)),
-        R = d && E;
+        P = d && E;
     return (0, t.jsx)(i.Y, {
         targetElementRef: s,
         position: h,
         animationPosition: "top",
         spacing: A,
-        shouldShow: R,
+        shouldShow: P,
         onRequestClose: x,
         renderPopout: () =>
             null != _
-                ? (0, t.jsx)(P, {
+                ? (0, t.jsx)(S, {
                       application: _,
                       creator: o ? I : null,
                       isCreatorLoading: o && !L,
@@ -156,7 +156,7 @@ function N(e) {
 function L(e) {
     e.stopPropagation();
 }
-function P(e) {
+function S(e) {
     let l,
         {
             application: n,
@@ -176,13 +176,13 @@ function P(e) {
             onMouseLeave: A,
             onClose: b,
         } = e,
-        { copyProject: N, copyTicket: P } =
+        { copyProject: N, copyTicket: S } =
             ((l = (0, f.A)(a)),
             null != d
                 ? { ownerProject: null, copyProject: d.project, copyTicket: d.ticket ?? void 0 }
                 : { ownerProject: null, copyProject: l ? a : null, copyTicket: void 0 }),
-        R = n.getIconURL(96),
-        S = n.description?.trim();
+        P = n.getIconURL(96),
+        R = n.description?.trim();
     return (0, t.jsx)(E.A, {
         projectId: n.conjureProjectId,
         coverURL: n.getCoverImageURL(640),
@@ -196,18 +196,18 @@ function P(e) {
         onMouseDown: j ? L : void 0,
         onContextMenu: j ? L : void 0,
         icon:
-            null != R
-                ? (0, t.jsx)("img", { alt: "", src: R, className: I.Dp })
+            null != P
+                ? (0, t.jsx)("img", { alt: "", src: P, className: I.Dp })
                 : (0, t.jsx)(v.A, { applicationId: n.id, name: n.name, glyphSize: 20, className: I.oL }),
         name: (0, t.jsx)(s.E, { variant: "body-md/medium", color: "text-strong", lineClamp: 1, children: n.name }),
         description:
-            null != S && S.length > 0
+            null != R && R.length > 0
                 ? (0, t.jsx)(s.E, {
                       className: I.h_,
                       variant: "body-xs/normal",
                       color: "text-subtle",
                       lineClamp: 3,
-                      children: S,
+                      children: R,
                   })
                 : null,
         notice: i,
@@ -220,7 +220,7 @@ function P(e) {
                               "aria-hidden": null == r,
                               children: null != r ? (0, t.jsx)(_.A, { creator: r, guildId: u }) : null,
                           }),
-                          null != N ? (0, t.jsx)(C, { project: N, guildId: u, ticket: P, onClose: b }) : null,
+                          null != N ? (0, t.jsx)(C, { project: N, guildId: u, ticket: S, onClose: b }) : null,
                       ],
                   })
                 : null,

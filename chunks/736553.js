@@ -11,13 +11,13 @@ s.d(
             open(e) {
                 let { url: t, ticket: s, builder: o = !1, onEvent: n, onPong: i, onClose: r, onError: c } = e;
                 this.close();
-                let h = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
-                    a = new URLSearchParams({ ticket: s, debug: "on_demand", builder: o ? "1" : "0" }),
-                    d = new WebSocket(`${h}/agent/ws?${a}`);
-                ((this.socket = d),
-                    d.addEventListener("message", (e) => {
+                let a = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
+                    h = new URLSearchParams({ ticket: s, debug: "on_demand", builder: o ? "1" : "0" }),
+                    k = new WebSocket(`${a}/agent/ws?${h}`);
+                ((this.socket = k),
+                    k.addEventListener("message", (e) => {
                         let t;
-                        if (this.socket === d) {
+                        if (this.socket === k) {
                             if ("pong" === e.data) return void i?.();
                             try {
                                 t = JSON.parse(e.data);
@@ -28,11 +28,11 @@ s.d(
                             ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), n(t));
                         }
                     }),
-                    d.addEventListener("error", (e) => {
-                        this.socket === d && c?.(e);
+                    k.addEventListener("error", (e) => {
+                        this.socket === k && c?.(e);
                     }),
-                    d.addEventListener("close", () => {
-                        this.socket === d && r?.();
+                    k.addEventListener("close", () => {
+                        this.socket === k && r?.();
                     }));
             }
             sendPublishScheduleMessage(e) {
@@ -48,9 +48,9 @@ s.d(
                     remix: i,
                     copy: r,
                     queueBehindTurn: c,
-                    clarificationAnswers: h,
-                    linkEmbeds: a,
-                    inReplyTo: d,
+                    clarificationAnswers: a,
+                    linkEmbeds: h,
+                    inReplyTo: k,
                 } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(
@@ -62,9 +62,9 @@ s.d(
                         remix: i,
                         copy: r,
                         queue_behind_turn: c,
-                        clarification_answers: h,
-                        link_embeds: a,
-                        in_reply_to: d,
+                        clarification_answers: a,
+                        link_embeds: h,
+                        in_reply_to: k,
                         theme: (0, o.M)(n.A.theme) ? "dark" : "light",
                     }),
                 );

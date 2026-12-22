@@ -30,12 +30,12 @@ let p = [
     v = 0;
 function M() {
     if (null == T || !O(T)) return !1;
-    let e = R(T);
+    let e = D(T);
     if (e.lastActionTime > Date.now() - c.A.Millis.DAY && e.viewDuration > S) return !1;
     let t = Date.now();
     return ((e.lastActionTime = t), (e.viewDuration += t - y), (y = t), !0);
 }
-function D() {
+function R() {
     return (
         0 !== v && (clearInterval(v), (v = 0)),
         d.Ay.useNewNotifications &&
@@ -45,7 +45,7 @@ function D() {
         !1
     );
 }
-function R(e) {
+function D(e) {
     return (e in _.channels || (_.channels[e] = { lastActionTime: 0, viewDuration: 0, numSends: 0 }), _.channels[e]);
 }
 function O(e) {
@@ -78,7 +78,7 @@ class L extends l.Ay.PersistedStore {
     static persistKey = "UnreadSettingNoticeStore2";
     initialize(e) {
         (null != e && (_.channels = e.channels),
-            this.syncWith([d.Ay], D),
+            this.syncWith([d.Ay], R),
             this.waitFor(s.default, a.A, o.A, u.Ay, d.Ay));
     }
     getState() {
@@ -132,7 +132,7 @@ let U = new L(r.h, {
             return ((T = u.Ay.getChannelId()), (y = Date.now()), e);
         },
         CONNECTION_OPEN: function () {
-            ((T = u.Ay.getChannelId()), (y = Date.now()), D());
+            ((T = u.Ay.getChannelId()), (y = Date.now()), R());
             let e = Date.now() - C;
             h.default.forEach(_.channels, (t, n) => {
                 let { lastActionTime: i } = t;
@@ -142,7 +142,7 @@ let U = new L(r.h, {
         MESSAGE_CREATE: function (e) {
             if (e.optimistic || e.isPushNotification || e.message.author?.id !== s.default.getId() || !O(e.channelId))
                 return !1;
-            let t = R(e.channelId);
+            let t = D(e.channelId);
             ((t.lastActionTime = Date.now()), t.numSends++);
         },
     }),
