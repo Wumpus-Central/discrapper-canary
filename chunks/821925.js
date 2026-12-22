@@ -94,10 +94,17 @@ let a = new s(n.h, {
                     e
                 ),
                 {},
-            );
-        (t.forEach((e) => {
-            null == o[e] ? delete i[e] : (i[e] = { state: "success", products: o[e], fetchedAt: n, pricingKey: l });
+            ),
+            u = new Set(t);
+        (Object.entries(o).forEach((e) => {
+            let [t, r] = e,
+                c = i[t]?.state;
+            (u.has(t) || null == c || "error" === c) &&
+                (i[t] = { state: "success", products: r, fetchedAt: n, pricingKey: l });
         }),
+            t.forEach((e) => {
+                null == o[e] && delete i[e];
+            }),
             r.forEach((e) => {
                 c[e.id] = { state: "success", product: e, fetchedAt: n, includePricing: !0 };
             }));
