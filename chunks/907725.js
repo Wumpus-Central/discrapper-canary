@@ -15,9 +15,9 @@ var i = n(477900),
     m = n(152056),
     p = n(780964),
     S = n(403992),
-    x = n(503698),
-    N = n.n(x),
-    f = n(165862),
+    f = n(503698),
+    x = n.n(f),
+    N = n(165862),
     v = n(477782),
     j = n(28863),
     I = n(954040),
@@ -40,13 +40,13 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "700538",
-        r = "21f597efcffd0867fe310848a13a1b4be369de4e".substring(0, 7),
+        n = "700545",
+        r = "fbc6563444f5f752fe6765232dfac069c3b7be4f".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797978044887", !1) : null,
+        d = null != c ? (0, L.A)("1797978596286", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
             let e = b()?.os?.toString();
@@ -75,7 +75,7 @@ function M() {
                         (0, i.jsxs)(T.D, {
                             ...d,
                             "aria-describedby": e,
-                            className: N()(U.vk, U.oE),
+                            className: x()(U.vk, U.oE),
                             children: [
                                 (0, i.jsxs)("div", {
                                     className: U.Cr,
@@ -132,7 +132,7 @@ var F = n(652215),
     z = n(370658);
 function H(e) {
     let { onClose: t } = e;
-    return (0, i.jsx)(f.W, {
+    return (0, i.jsx)(N.W, {
         "data-menu-migrated-auto": !0,
         navId: "settings-footer-more-menu",
         onClose: t,
@@ -194,7 +194,7 @@ function V() {
                                 ...t,
                                 ref: e,
                                 useDefaultUnderlineStyles: !1,
-                                className: N()(z.Mj, { [z.vu]: n.isShown }),
+                                className: x()(z.Mj, { [z.vu]: n.isShown }),
                                 children: (0, i.jsx)(l.E, {
                                     tag: "span",
                                     variant: "footnote/normal",
@@ -225,10 +225,10 @@ function Q(e) {
         l = r.useCallback(() => {
             (m.A.setState({ query: "" }), h.A.terminate());
         }, []),
-        [x, N] = r.useState(!1);
+        [f, x] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == E.default.getCurrentUser() && (N(!0), (0, Y.default)());
+            null == E.default.getCurrentUser() && (x(!0), (0, Y.default)());
         }
         return (
             g.default.addChangeListener(e),
@@ -237,7 +237,7 @@ function Q(e) {
             }
         );
     }, []),
-    x)
+    f)
         ? null
         : (0, i.jsx)(A.A, {
               partialRoot: S.D,

@@ -245,11 +245,16 @@ function k(e) {
     return (0, i.jsx)(Y, {
         size: "video",
         targetElementRef: l,
-        asset: (0, i.jsx)(h.E, {
-            withReducedMotion: "halt",
-            fit: "contain",
+        asset: (0, i.jsx)("div", {
+            role: "img",
+            "aria-label": M.intl.string(O.default.rNxeyf),
             className: P.Sl,
-            stateMachine: s ? "SM_Main_Int" : "SM_Auto",
+            children: (0, i.jsx)(h.E, {
+                withReducedMotion: "halt",
+                fit: "contain",
+                className: P.Sl,
+                stateMachine: s ? "SM_Main_Int" : "SM_Auto",
+            }),
         }),
         title: M.intl.string(O.default["eX64+z"]),
         body: M.intl.string(O.default.NpgfEB),
