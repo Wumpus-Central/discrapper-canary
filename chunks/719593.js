@@ -1,4 +1,4 @@
-n.d(t, { A: () => w });
+n.d(t, { A: () => b });
 var l = n(858899),
     i = n(582128),
     a = n(738604),
@@ -11,30 +11,31 @@ var l = n(858899),
     p = n(771871),
     f = n(95477),
     g = n(834730),
-    m = n(192308);
-function v(e) {
+    m = n(192308),
+    v = n(693472);
+function h(e) {
     let { options: t, onDone: n, transitionState: l, onClose: a } = e,
         [s, m] = i.useState(t.selected_destination_id),
-        [v, h] = i.useState(""),
-        y = u.intl.string(r.default.lJrOGW),
-        A = t.destinations.find((e) => {
+        [h, y] = i.useState(""),
+        A = u.intl.string(r.default.lJrOGW),
+        _ = t.destinations.find((e) => {
             let { id: t } = e;
             return t === s;
         }),
-        _ = A?.needs_app_name === !0;
+        C = _?.needs_app_name === !0;
     return (0, o.jsx)(d.a, {
         transitionState: l,
         onClose: a,
-        title: y,
+        title: A,
         size: "sm",
         actions: [
             { text: u.intl.string(r.default.y83r6D), variant: "secondary", onClick: a },
             {
                 text: u.intl.string(r.default.zh1Izp),
                 variant: "primary",
-                disabled: _ && "" === v.trim(),
+                disabled: C && "" === h.trim(),
                 onClick: () => {
-                    (n(_ ? { destinationId: s, externalAppName: v.trim() } : { destinationId: s }), a());
+                    (n(C ? { destinationId: s, externalAppName: h.trim() } : { destinationId: s }), a());
                 },
             },
         ],
@@ -42,7 +43,7 @@ function v(e) {
             gap: 16,
             children: [
                 (0, o.jsx)(p.z, {
-                    label: y,
+                    label: A,
                     options: t.destinations.map((e) => {
                         let { id: t, label: n } = e;
                         return { name: n, value: t };
@@ -50,22 +51,22 @@ function v(e) {
                     value: s,
                     onChange: m,
                 }),
-                _
+                C
                     ? (0, o.jsxs)(c.B, {
                           gap: 8,
                           children: [
                               (0, o.jsx)(f.k, {
-                                  label: A?.app_name_label ?? u.intl.string(r.default.tufeL9),
-                                  value: v,
-                                  onChange: h,
-                                  placeholder: A?.app_name_placeholder ?? "my-app",
-                                  maxLength: 343,
+                                  label: _?.app_name_label ?? u.intl.string(r.default.tufeL9),
+                                  value: h,
+                                  onChange: y,
+                                  placeholder: _?.app_name_placeholder ?? "my-app",
+                                  maxLength: v.BX,
                                   autoFocus: !0,
                               }),
                               (0, o.jsx)(g.E, {
                                   variant: "body-sm/normal",
                                   color: "text-muted",
-                                  children: A?.app_name_hint ?? u.intl.string(r.default.sQiF4T),
+                                  children: _?.app_name_hint ?? u.intl.string(r.default.sQiF4T),
                               }),
                           ],
                       })
@@ -74,12 +75,12 @@ function v(e) {
         }),
     });
 }
-var h = n(962998),
-    y = n(855986),
-    A = n(722701);
-function _(e) {
+var y = n(962998),
+    A = n(855986),
+    _ = n(722701);
+function C(e) {
     let { projectId: t, ...n } = e,
-        l = (0, y.bG)([A.A], () => A.A.getSafetyRecheck(t), [t]),
+        l = (0, A.bG)([_.A], () => _.A.getSafetyRecheck(t), [t]),
         i = (function (e) {
             switch (e?.status) {
                 case void 0:
@@ -121,22 +122,22 @@ function _(e) {
                           text: u.intl.string(r.default["nmwy0/"]),
                           variant: "primary",
                           loading: l?.status === "pending",
-                          onClick: () => (0, h.zu)(t),
+                          onClick: () => (0, y.zu)(t),
                       },
                   ],
     });
 }
-let C = {
+let w = {
     showPublishBlocked: s.A,
     showSafetyHold: function (e) {
-        ((0, h.$N)(e), (0, m.qf)((t) => (0, o.jsx)(_, { ...t, projectId: e })));
+        ((0, y.$N)(e), (0, m.qf)((t) => (0, o.jsx)(C, { ...t, projectId: e })));
     },
     promptPublishDestination: function (e) {
         return new Promise((t) => {
             let n = null;
             (0, m.qf)(
                 (t) =>
-                    (0, o.jsx)(v, {
+                    (0, o.jsx)(h, {
                         ...t,
                         options: e,
                         onDone: (e) => {
@@ -150,10 +151,10 @@ let C = {
     showError: (e) => (0, l.P0)({ text: e, variant: "critical" }),
     showConfirmation: (e) => (0, l.P0)({ text: e, variant: "success" }),
 };
-function w(e, t, n) {
+function b(e, t, n) {
     let l, s, o, d, c;
     return (
-        (l = i.useMemo(() => ({ guildId: t, platform: C, busy: n }), [t, C, n])),
+        (l = i.useMemo(() => ({ guildId: t, platform: w, busy: n }), [t, w, n])),
         (s = (0, a.Ay)(e, l, !0)),
         (o = s?.state ?? "hidden"),
         (c = (d = s?.status?.safetyHold === !0) || "up_to_date" === o || "auto_synced" === o),

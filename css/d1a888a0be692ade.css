@@ -468,6 +468,37 @@
     transform: translateY(-50%)
 }
 
+.bar_y_AarU {
+    align-items: flex-start;
+    background: var(--background-feedback-mod-info);
+    border-bottom: 1px solid var(--inlinenotice-border-info);
+    gap: var(--space-8);
+    padding-block: var(--space-8);
+    padding-inline: var(--space-12) var(--space-8)
+}
+
+.bar_y_AarU,
+.icon_y_AarU {
+    display: flex;
+    flex: 0 0 auto
+}
+
+.icon_y_AarU {
+    align-items: center;
+    height: 1lh
+}
+
+.message_y_AarU {
+    flex: 1 1 auto;
+    min-width: 0
+}
+
+.close_y_AarU {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto
+}
+
 .toolbar_qaPTLC {
     gap: var(--space-8);
     justify-content: space-between
@@ -557,4 +588,4 @@
     flex: none
 }
 
-/*# sourceMappingURL=7a8363e1f4fcf20d.css.map*/
+/*# sourceMappingURL=d1a888a0be692ade.css.map*/

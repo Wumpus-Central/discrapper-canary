@@ -71,6 +71,37 @@
     padding-inline: var(--space-16)
 }
 
+.workBrandRow_08xPzs {
+    align-items: center;
+    display: flex;
+    gap: var(--space-12);
+    min-width: 0
+}
+
+.workLogo_08xPzs {
+    align-items: center;
+    background: var(--background-feedback-notification);
+    border-radius: var(--radius-sm);
+    color: var(--icon-overlay-light);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: var(--space-32);
+    justify-content: center;
+    width: var(--space-32)
+}
+
+.workBrandMeta_08xPzs {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.workDescription_08xPzs {
+    max-width: 600px
+}
+
 .serverName_08xPzs {
     overflow-wrap: anywhere;
     padding-inline-end: var(--space-4)
@@ -102,4 +133,4 @@
     padding-inline: var(--space-16)
 }
 
-/*# sourceMappingURL=f013b5ceac256240.css.map*/
+/*# sourceMappingURL=be5b6a411b4f3c06.css.map*/
