@@ -41,14 +41,12 @@ class A extends r.Ay {
     }
     getUserFacingMessage() {
         let { blockingReasonCode: e = null, fallbackMessage: t = c.intl.string(c.t["5mlOCW"]) } =
-            arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-        if (
-            this.unsatisfiedConstraints.some((e) => {
+                arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+            n = this.unsatisfiedConstraints.find((e) => {
                 let { reason_code: t } = e;
                 return t === d.j.PURCHASE_RESTRICTED;
-            })
-        )
-            return c.intl.string(c.t.ngZimk);
+            });
+        if (null != n) return null != (0, l.$2)(n) && null != n.message ? n.message : c.intl.string(c.t.ngZimk);
         if (null != e) {
             let n = this.unsatisfiedConstraints.find((t) => {
                 let { reason_code: n } = t;
@@ -56,9 +54,9 @@ class A extends r.Ay {
             });
             return (0, l.f$)(null != n ? n : e, t);
         }
-        let n = this.unsatisfiedConstraints.find((e) => !(0, l.hR)(e.reason_code));
-        return null != n
-            ? (0, l.f$)(n, t)
+        let i = this.unsatisfiedConstraints.find((e) => !(0, l.hR)(e.reason_code));
+        return null != i
+            ? (0, l.f$)(i, t)
             : null != this.order.error && 4001 === this.order.error.code
               ? this.order.error.message
               : t;
