@@ -222,6 +222,11 @@
     flex: 0 0 auto
 }
 
+.trailingAsset_GOn4W8 {
+    align-items: center;
+    display: flex
+}
+
 .body_GOn4W8 {
     flex: 2 1 auto;
     min-width: 0
@@ -619,4 +624,4 @@ html:not(.has-webkit-scrollbar) .list_IGVgGV {
     background-color: var(--background-mod-strong)
 }
 
-/*# sourceMappingURL=c14e45f686255c2a.css.map*/
+/*# sourceMappingURL=4d19191381c8f7de.css.map*/
