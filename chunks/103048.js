@@ -552,17 +552,25 @@ function es(e) {
         children: [
             r
                 ? null
-                : o.map((e) =>
-                      (0, i.jsx)(
+                : o.map((e) => {
+                      let t = e.name?.trim(),
+                          n = null == t || "" === t ? Q.intl.string(Q.t["1LJjZD"]) : e.require_colons ? `:${t}:` : t;
+                      return (0, i.jsx)(
                           h.m,
                           {
-                              text: e.require_colons ? `:${e.name}:` : e.name,
+                              text: n,
+                              ariaHidden: !0,
                               ...J.Uk,
-                              children: (0, i.jsx)(p.A, { className: et.Th, emojiId: e.id, animated: e.animated }),
+                              children: (0, i.jsx)(p.A, {
+                                  className: et.Th,
+                                  emojiId: e.id,
+                                  animated: e.animated,
+                                  alt: n,
+                              }),
                           },
                           e.id,
-                      ),
-                  ),
+                      );
+                  }),
             !l &&
                 (d === X.u.GET_PREMIUM
                     ? (0, i.jsxs)(i.Fragment, {

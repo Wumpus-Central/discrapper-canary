@@ -12,67 +12,73 @@ var l = n(477900),
     d = n(939249),
     A = n(565645),
     g = n(429913),
-    I = n(376310),
-    T = n(734057),
-    N = n(317525),
-    G = n(287809),
-    O = n(147036),
-    S = n(403362),
-    m = n(240248),
-    D = n(427262),
-    R = n(898472),
-    L = n(652215),
-    h = n(146587),
-    C = n(165259);
-let M = { [L.RWi.CREATE]: C.typeCreate, [L.RWi.UPDATE]: C.typeUpdate, [L.RWi.DELETE]: C.typeDelete };
-function U(e) {
+    I = n(730906),
+    T = n(376310),
+    N = n(734057),
+    G = n(317525),
+    O = n(287809),
+    S = n(147036),
+    m = n(403362),
+    D = n(240248),
+    R = n(427262),
+    L = n(898472),
+    h = n(652215),
+    C = n(146587),
+    M = n(165259);
+let U = { [h.RWi.CREATE]: M.typeCreate, [h.RWi.UPDATE]: M.typeUpdate, [h.RWi.DELETE]: M.typeDelete };
+function f(e) {
     let { applicationId: t } = e,
         n = (0, g.h)(t);
     return (0, l.jsx)("strong", { children: n?.name ?? t });
 }
-function f(e, t) {
-    return (0, l.jsx)("div", { className: C.colorHook, style: { backgroundColor: t } }, e);
+function x(e) {
+    let { emojiId: t } = e,
+        n = (0, I.A)({ emojiId: t })?.trim();
+    return (0, l.jsx)(A.A, { emojiId: t, alt: (0, D.uJ)(n) ? C.intl.string(C.t["1LJjZD"]) : n });
 }
-class x extends r.PureComponent {
+function p(e, t) {
+    return (0, l.jsx)("div", { className: M.colorHook, style: { backgroundColor: t } }, e);
+}
+class k extends r.PureComponent {
     render() {
         let { actionType: e, targetType: t, action: n, themeOverride: r } = this.props,
-            a = null != r ? C[`themeOverride${(0, m.$G)(r)}`] : null,
+            a = null != r ? M[`themeOverride${(0, D.$G)(r)}`] : null,
             s = i()(
-                C.icon,
-                M[e],
-                n === L.F_X.MESSAGE_DELETE
-                    ? C.targetMessage
-                    : n === L.F_X.AUTO_MODERATION_BLOCK_MESSAGE ||
-                        n === L.F_X.AUTO_MODERATION_FLAG_TO_CHANNEL ||
-                        n === L.F_X.AUTO_MODERATION_USER_COMMUNICATION_DISABLED ||
-                        n === L.F_X.AUTO_MODERATION_QUARANTINE_USER
-                      ? C.autoModerationBlockMessage
+                M.icon,
+                U[e],
+                n === h.F_X.MESSAGE_DELETE
+                    ? M.targetMessage
+                    : n === h.F_X.AUTO_MODERATION_BLOCK_MESSAGE ||
+                        n === h.F_X.AUTO_MODERATION_FLAG_TO_CHANNEL ||
+                        n === h.F_X.AUTO_MODERATION_USER_COMMUNICATION_DISABLED ||
+                        n === h.F_X.AUTO_MODERATION_QUARANTINE_USER
+                      ? M.autoModerationBlockMessage
                       : {
-                            [L.GaG.ALL]: C.targetAll,
-                            [L.GaG.GUILD]: C.targetGuild,
-                            [L.GaG.CHANNEL]: C.targetChannel,
-                            [L.GaG.CHANNEL_OVERWRITE]: C.targetChannel,
-                            [L.GaG.USER]: C.targetMember,
-                            [L.GaG.ROLE]: C.targetRole,
-                            [L.GaG.ONBOARDING_PROMPT]: C.targetOnboarding,
-                            [L.GaG.GUILD_ONBOARDING]: C.targetOnboarding,
-                            [L.GaG.HOME_SETTINGS]: C.targetOnboarding,
-                            [L.GaG.INTEGRATION]: C.targetIntegration,
-                            [L.GaG.INVITE]: C.targetInvite,
-                            [L.GaG.WEBHOOK]: C.targetWebhook,
-                            [L.GaG.EMOJI]: C.targetEmoji,
-                            [L.GaG.STICKER]: C.targetSticker,
-                            [L.GaG.STAGE_INSTANCE]: C.targetStageInstance,
-                            [L.GaG.GUILD_SCHEDULED_EVENT]: C.targetGuildScheduledEvent,
-                            [L.GaG.GUILD_SCHEDULED_EVENT_EXCEPTION]: C.targetGuildScheduledEvent,
-                            [L.GaG.THREAD]: C.thread,
-                            [L.GaG.APPLICATION_COMMAND]: C.applicationCommand,
-                            [L.GaG.AUTO_MODERATION_RULE]: C.autoModerationRule,
-                            [L.GaG.GUILD_HOME]: C.targetGuildHome,
-                            [L.GaG.GUILD_SOUNDBOARD]: C.targetGuildSoundboard,
-                            [L.GaG.VOICE_CHANNEL_STATUS]: C.targetChannel,
-                            [L.GaG.GUILD_MEMBER_VERIFICATION]: C.targetMember,
-                            [L.GaG.GUILD_PROFILE]: C.targetGuild,
+                            [h.GaG.ALL]: M.targetAll,
+                            [h.GaG.GUILD]: M.targetGuild,
+                            [h.GaG.CHANNEL]: M.targetChannel,
+                            [h.GaG.CHANNEL_OVERWRITE]: M.targetChannel,
+                            [h.GaG.USER]: M.targetMember,
+                            [h.GaG.ROLE]: M.targetRole,
+                            [h.GaG.ONBOARDING_PROMPT]: M.targetOnboarding,
+                            [h.GaG.GUILD_ONBOARDING]: M.targetOnboarding,
+                            [h.GaG.HOME_SETTINGS]: M.targetOnboarding,
+                            [h.GaG.INTEGRATION]: M.targetIntegration,
+                            [h.GaG.INVITE]: M.targetInvite,
+                            [h.GaG.WEBHOOK]: M.targetWebhook,
+                            [h.GaG.EMOJI]: M.targetEmoji,
+                            [h.GaG.STICKER]: M.targetSticker,
+                            [h.GaG.STAGE_INSTANCE]: M.targetStageInstance,
+                            [h.GaG.GUILD_SCHEDULED_EVENT]: M.targetGuildScheduledEvent,
+                            [h.GaG.GUILD_SCHEDULED_EVENT_EXCEPTION]: M.targetGuildScheduledEvent,
+                            [h.GaG.THREAD]: M.thread,
+                            [h.GaG.APPLICATION_COMMAND]: M.applicationCommand,
+                            [h.GaG.AUTO_MODERATION_RULE]: M.autoModerationRule,
+                            [h.GaG.GUILD_HOME]: M.targetGuildHome,
+                            [h.GaG.GUILD_SOUNDBOARD]: M.targetGuildSoundboard,
+                            [h.GaG.VOICE_CHANNEL_STATUS]: M.targetChannel,
+                            [h.GaG.GUILD_MEMBER_VERIFICATION]: M.targetMember,
+                            [h.GaG.GUILD_PROFILE]: M.targetGuild,
                         }[t],
                 a,
             );
@@ -83,29 +89,29 @@ n.d(
     t,
     {},
     {
-        H: x,
+        H: k,
         r: function (e) {
             let { log: t, guild: n, onContentClick: a, className: s } = e,
                 u = r.useCallback(
                     (e) => {
                         if (null == t.changes) return null;
                         let u = 0,
-                            g = t.changes
+                            A = t.changes
                                 .flatMap((a) => {
-                                    if (R.shouldNotRenderChangeDetail(t, a)) return null;
+                                    if (L.shouldNotRenderChangeDetail(t, a)) return null;
                                     let { oldValue: i, newValue: s } = (() => {
                                             if (
-                                                (t.action === L.F_X.CHANNEL_UPDATE ||
-                                                    t.action === L.F_X.CHANNEL_CREATE) &&
-                                                a.key === L.gGk.TYPE
+                                                (t.action === h.F_X.CHANNEL_UPDATE ||
+                                                    t.action === h.F_X.CHANNEL_CREATE) &&
+                                                a.key === h.gGk.TYPE
                                             )
                                                 return {
-                                                    oldValue: a.oldValue ?? (0, O.Jg)({ type: a.oldValue }),
-                                                    newValue: a.newValue ?? (0, O.Jg)({ type: a.newValue }),
+                                                    oldValue: a.oldValue ?? (0, S.Jg)({ type: a.oldValue }),
+                                                    newValue: a.newValue ?? (0, S.Jg)({ type: a.newValue }),
                                                 };
                                             if (
-                                                t.action === L.F_X.MEMBER_UPDATE &&
-                                                a.key === L.gGk.COMMUNICATION_DISABLED_UNTIL
+                                                t.action === h.F_X.MEMBER_UPDATE &&
+                                                a.key === h.gGk.COMMUNICATION_DISABLED_UNTIL
                                             ) {
                                                 let e = o()(a.newValue);
                                                 return {
@@ -113,17 +119,17 @@ n.d(
                                                     newValue: e.isValid() ? e.calendar() : a.newValue,
                                                 };
                                             }
-                                            return t.action === L.F_X.GUILD_UPDATE && a.key === L.gGk.OWNER_ID
+                                            return t.action === h.F_X.GUILD_UPDATE && a.key === h.gGk.OWNER_ID
                                                 ? {
-                                                      oldValue: D.Ay.getUserTag(a.oldValue, { mode: "username" }),
-                                                      newValue: D.Ay.getUserTag(a.newValue, { mode: "username" }),
+                                                      oldValue: R.Ay.getUserTag(a.oldValue, { mode: "username" }),
+                                                      newValue: R.Ay.getUserTag(a.newValue, { mode: "username" }),
                                                   }
                                                 : a;
                                         })(),
                                         d = (() => {
                                             if (
-                                                t.action === L.F_X.MEMBER_ROLE_UPDATE ||
-                                                (t.action === L.F_X.INVITE_CREATE && a.key === L.gGk.ROLE_IDS)
+                                                t.action === h.F_X.MEMBER_ROLE_UPDATE ||
+                                                (t.action === h.F_X.INVITE_CREATE && a.key === h.gGk.ROLE_IDS)
                                             )
                                                 return (function (e) {
                                                     let { newValue: t } = e;
@@ -131,16 +137,16 @@ n.d(
                                                         ? t.map((e) =>
                                                               (0, l.jsx)(
                                                                   "div",
-                                                                  { className: C.subListItem, children: e.name },
+                                                                  { className: M.subListItem, children: e.name },
                                                                   e.id,
                                                               ),
                                                           )
                                                         : null;
                                                 })(a);
                                             if (
-                                                t.targetType === L.GaG.ROLE ||
-                                                t.action === L.F_X.CHANNEL_OVERWRITE_CREATE ||
-                                                t.action === L.F_X.CHANNEL_OVERWRITE_UPDATE
+                                                t.targetType === h.GaG.ROLE ||
+                                                t.action === h.F_X.CHANNEL_OVERWRITE_CREATE ||
+                                                t.action === h.F_X.CHANNEL_OVERWRITE_UPDATE
                                             )
                                                 return (function (e, t) {
                                                     let { newValue: n } = e;
@@ -149,8 +155,8 @@ n.d(
                                                               (0, l.jsx)(
                                                                   "div",
                                                                   {
-                                                                      className: C.subListItem,
-                                                                      children: R.getStringForPermission(e, t),
+                                                                      className: M.subListItem,
+                                                                      children: L.getStringForPermission(e, t),
                                                                   },
                                                                   n,
                                                               ),
@@ -158,9 +164,9 @@ n.d(
                                                         : null;
                                                 })(a, t);
                                             if (
-                                                (t.action === L.F_X.CHANNEL_UPDATE ||
-                                                    t.action === L.F_X.THREAD_UPDATE) &&
-                                                a.key === L.gGk.FLAGS
+                                                (t.action === h.F_X.CHANNEL_UPDATE ||
+                                                    t.action === h.F_X.THREAD_UPDATE) &&
+                                                a.key === h.gGk.FLAGS
                                             )
                                                 return (function (e) {
                                                     let { newValue: t, oldValue: n } = e,
@@ -171,8 +177,8 @@ n.d(
                                                                 (0, l.jsx)(
                                                                     "div",
                                                                     {
-                                                                        className: C.subListItem,
-                                                                        children: R.getStringForRemovedChannelFlag(e),
+                                                                        className: M.subListItem,
+                                                                        children: L.getStringForRemovedChannelFlag(e),
                                                                     },
                                                                     e,
                                                                 ),
@@ -184,8 +190,8 @@ n.d(
                                                                 (0, l.jsx)(
                                                                     "div",
                                                                     {
-                                                                        className: C.subListItem,
-                                                                        children: R.getStringForAddedChannelFlag(e),
+                                                                        className: M.subListItem,
+                                                                        children: L.getStringForAddedChannelFlag(e),
                                                                     },
                                                                     e,
                                                                 ),
@@ -196,18 +202,18 @@ n.d(
                                                         : null;
                                                 })(a);
                                             if (
-                                                (t.action === L.F_X.ONBOARDING_PROMPT_UPDATE ||
-                                                    t.action === L.F_X.ONBOARDING_PROMPT_CREATE) &&
-                                                a.key === L.gGk.OPTIONS
+                                                (t.action === h.F_X.ONBOARDING_PROMPT_UPDATE ||
+                                                    t.action === h.F_X.ONBOARDING_PROMPT_CREATE) &&
+                                                a.key === h.gGk.OPTIONS
                                             )
                                                 return (function (e, t, n) {
                                                     let { newValue: r, oldValue: a } = e;
                                                     function i(e) {
-                                                        let t = null != n ? N.A.getRole(n.id, e)?.name : void 0;
+                                                        let t = null != n ? G.A.getRole(n.id, e)?.name : void 0;
                                                         return null == t ? null : `@${t}`;
                                                     }
                                                     function s(e) {
-                                                        let t = T.A.getChannel(e)?.name;
+                                                        let t = N.A.getChannel(e)?.name;
                                                         return null == t ? null : `#${t}`;
                                                     }
                                                     let u = E().keyBy(a ?? [], "id"),
@@ -222,7 +228,7 @@ n.d(
                                                     return (0, l.jsxs)(
                                                         "ul",
                                                         {
-                                                            className: C.onboardingChangeLogContainer,
+                                                            className: M.onboardingChangeLogContainer,
                                                             children: [
                                                                 c.map((e) => {
                                                                     let {
@@ -231,25 +237,25 @@ n.d(
                                                                             title: a,
                                                                             id: E,
                                                                         } = e,
-                                                                        u = (n ?? []).map(i).filter(S.Vq),
-                                                                        o = (r ?? []).map(s).filter(S.Vq);
+                                                                        u = (n ?? []).map(i).filter(m.Vq),
+                                                                        o = (r ?? []).map(s).filter(m.Vq);
                                                                     return (0, l.jsxs)(
                                                                         "li",
                                                                         {
                                                                             children: [
                                                                                 (0, l.jsxs)("div", {
                                                                                     className:
-                                                                                        C.onboardingChangeLogItemTitle,
+                                                                                        M.onboardingChangeLogItemTitle,
                                                                                     children: [
-                                                                                        (0, l.jsx)(x, {
-                                                                                            actionType: L.RWi.CREATE,
+                                                                                        (0, l.jsx)(k, {
+                                                                                            actionType: h.RWi.CREATE,
                                                                                             targetType: t.targetType,
                                                                                             action: t.action,
                                                                                         }),
                                                                                         (0, l.jsx)(_.E, {
                                                                                             variant: "body-md/normal",
-                                                                                            children: h.intl.format(
-                                                                                                h.t.CZ1tyo,
+                                                                                            children: C.intl.format(
+                                                                                                C.t.CZ1tyo,
                                                                                                 { title: a },
                                                                                             ),
                                                                                         }),
@@ -257,14 +263,14 @@ n.d(
                                                                                 }),
                                                                                 (0, l.jsxs)("div", {
                                                                                     className:
-                                                                                        C.onboardingChangeLogItemChanges,
+                                                                                        M.onboardingChangeLogItemChanges,
                                                                                     children: [
                                                                                         u.length > 0 &&
                                                                                             (0, l.jsx)(_.E, {
                                                                                                 variant:
                                                                                                     "body-md/normal",
-                                                                                                children: h.intl.format(
-                                                                                                    h.t["gt/5z1"],
+                                                                                                children: C.intl.format(
+                                                                                                    C.t["gt/5z1"],
                                                                                                     {
                                                                                                         roles: u.join(
                                                                                                             ", ",
@@ -276,8 +282,8 @@ n.d(
                                                                                             (0, l.jsx)(_.E, {
                                                                                                 variant:
                                                                                                     "body-md/normal",
-                                                                                                children: h.intl.format(
-                                                                                                    h.t["4q006W"],
+                                                                                                children: C.intl.format(
+                                                                                                    C.t["4q006W"],
                                                                                                     {
                                                                                                         channels:
                                                                                                             o.join(
@@ -299,17 +305,17 @@ n.d(
                                                                         {
                                                                             children: (0, l.jsxs)("div", {
                                                                                 className:
-                                                                                    C.onboardingChangeLogItemTitle,
+                                                                                    M.onboardingChangeLogItemTitle,
                                                                                 children: [
-                                                                                    (0, l.jsx)(x, {
-                                                                                        actionType: L.RWi.DELETE,
+                                                                                    (0, l.jsx)(k, {
+                                                                                        actionType: h.RWi.DELETE,
                                                                                         targetType: t.targetType,
                                                                                         action: t.action,
                                                                                     }),
                                                                                     (0, l.jsx)(_.E, {
                                                                                         variant: "body-md/normal",
-                                                                                        children: h.intl.format(
-                                                                                            h.t["m3dt+K"],
+                                                                                        children: C.intl.format(
+                                                                                            C.t["m3dt+K"],
                                                                                             { title: e.title },
                                                                                         ),
                                                                                     }),
@@ -322,10 +328,10 @@ n.d(
                                                                 A.map((e) =>
                                                                     (function (e, n) {
                                                                         let { title: r, id: a } = n,
-                                                                            u = e.role_ids.map(i).filter(S.Vq),
-                                                                            o = e.channel_ids.map(s).filter(S.Vq),
-                                                                            c = n.role_ids.map(i).filter(S.Vq),
-                                                                            d = n.channel_ids.map(s).filter(S.Vq),
+                                                                            u = e.role_ids.map(i).filter(m.Vq),
+                                                                            o = e.channel_ids.map(s).filter(m.Vq),
+                                                                            c = n.role_ids.map(i).filter(m.Vq),
+                                                                            d = n.channel_ids.map(s).filter(m.Vq),
                                                                             A = E().difference(c, u),
                                                                             g = E().difference(u, c),
                                                                             I = E().difference(d, o),
@@ -347,11 +353,11 @@ n.d(
                                                                                       children: [
                                                                                           (0, l.jsxs)("div", {
                                                                                               className:
-                                                                                                  C.onboardingChangeLogItemTitle,
+                                                                                                  M.onboardingChangeLogItemTitle,
                                                                                               children: [
-                                                                                                  (0, l.jsx)(x, {
+                                                                                                  (0, l.jsx)(k, {
                                                                                                       actionType:
-                                                                                                          L.RWi.UPDATE,
+                                                                                                          h.RWi.UPDATE,
                                                                                                       targetType:
                                                                                                           t.targetType,
                                                                                                       action: t.action,
@@ -360,8 +366,8 @@ n.d(
                                                                                                       variant:
                                                                                                           "body-md/normal",
                                                                                                       children:
-                                                                                                          h.intl.format(
-                                                                                                              h.t[
+                                                                                                          C.intl.format(
+                                                                                                              C.t[
                                                                                                                   "WZO+ia"
                                                                                                               ],
                                                                                                               {
@@ -373,15 +379,15 @@ n.d(
                                                                                           }),
                                                                                           (0, l.jsxs)("div", {
                                                                                               className:
-                                                                                                  C.onboardingChangeLogItemChanges,
+                                                                                                  M.onboardingChangeLogItemChanges,
                                                                                               children: [
                                                                                                   A.length > 0 &&
                                                                                                       (0, l.jsx)(_.E, {
                                                                                                           variant:
                                                                                                               "body-md/normal",
                                                                                                           children:
-                                                                                                              h.intl.format(
-                                                                                                                  h.t[
+                                                                                                              C.intl.format(
+                                                                                                                  C.t[
                                                                                                                       "R+km+d"
                                                                                                                   ],
                                                                                                                   {
@@ -396,8 +402,8 @@ n.d(
                                                                                                           variant:
                                                                                                               "body-md/normal",
                                                                                                           children:
-                                                                                                              h.intl.format(
-                                                                                                                  h.t
+                                                                                                              C.intl.format(
+                                                                                                                  C.t
                                                                                                                       .xIVRoU,
                                                                                                                   {
                                                                                                                       roles: g.join(
@@ -411,8 +417,8 @@ n.d(
                                                                                                           variant:
                                                                                                               "body-md/normal",
                                                                                                           children:
-                                                                                                              h.intl.format(
-                                                                                                                  h.t
+                                                                                                              C.intl.format(
+                                                                                                                  C.t
                                                                                                                       .iYowX4,
                                                                                                                   {
                                                                                                                       channels:
@@ -427,8 +433,8 @@ n.d(
                                                                                                           variant:
                                                                                                               "body-md/normal",
                                                                                                           children:
-                                                                                                              h.intl.format(
-                                                                                                                  h.t
+                                                                                                              C.intl.format(
+                                                                                                                  C.t
                                                                                                                       .JLdJpL,
                                                                                                                   {
                                                                                                                       channels:
@@ -445,8 +451,8 @@ n.d(
                                                                                                               variant:
                                                                                                                   "body-md/normal",
                                                                                                               children:
-                                                                                                                  h.intl.format(
-                                                                                                                      h
+                                                                                                                  C.intl.format(
+                                                                                                                      C
                                                                                                                           .t[
                                                                                                                           "0698za"
                                                                                                                       ],
@@ -480,39 +486,39 @@ n.d(
                                                     );
                                                 })(a, t, n);
                                             if (
-                                                t.action === L.F_X.HOME_SETTINGS_CREATE ||
-                                                t.action === L.F_X.HOME_SETTINGS_UPDATE
+                                                t.action === h.F_X.HOME_SETTINGS_CREATE ||
+                                                t.action === h.F_X.HOME_SETTINGS_UPDATE
                                             )
                                                 return (function (e, t) {
                                                     var n, r;
                                                     let { oldValue: a, newValue: i, key: s } = e,
                                                         { targetType: u, action: o } = t;
                                                     switch (s) {
-                                                        case L.gGk.WELCOME_MESSAGE:
+                                                        case h.gGk.WELCOME_MESSAGE:
                                                             let c, d, A, g;
                                                             return (
-                                                                (c = G.default.getUser(a?.author_ids?.[0])),
-                                                                (d = G.default.getUser(i.author_ids?.[0])),
+                                                                (c = O.default.getUser(a?.author_ids?.[0])),
+                                                                (d = O.default.getUser(i.author_ids?.[0])),
                                                                 (A =
                                                                     c?.id !== d?.id
                                                                         ? (0, l.jsx)("li", {
                                                                               children: (0, l.jsx)("div", {
                                                                                   className:
-                                                                                      C.onboardingChangeLogItemTitle,
+                                                                                      M.onboardingChangeLogItemTitle,
                                                                                   children: (0, l.jsx)(_.E, {
                                                                                       variant: "body-md/normal",
-                                                                                      children: h.intl.format(
-                                                                                          h.t["PrOzA+"],
+                                                                                      children: C.intl.format(
+                                                                                          C.t["PrOzA+"],
                                                                                           {
                                                                                               oldUser:
                                                                                                   c?.username ??
-                                                                                                  h.intl.string(
-                                                                                                      h.t.PoWNfe,
+                                                                                                  C.intl.string(
+                                                                                                      C.t.PoWNfe,
                                                                                                   ),
                                                                                               newUser:
                                                                                                   d?.username ??
-                                                                                                  h.intl.string(
-                                                                                                      h.t.PoWNfe,
+                                                                                                  C.intl.string(
+                                                                                                      C.t.PoWNfe,
                                                                                                   ),
                                                                                           },
                                                                                       ),
@@ -525,16 +531,16 @@ n.d(
                                                                         ? (0, l.jsx)("li", {
                                                                               children: (0, l.jsx)("div", {
                                                                                   className:
-                                                                                      C.onboardingChangeLogItemTitle,
+                                                                                      M.onboardingChangeLogItemTitle,
                                                                                   children: (0, l.jsx)(_.E, {
                                                                                       variant: "body-md/normal",
-                                                                                      children: h.intl.format(
-                                                                                          h.t.oB7rBb,
+                                                                                      children: C.intl.format(
+                                                                                          C.t.oB7rBb,
                                                                                           {
                                                                                               oldMessage:
                                                                                                   a?.message ??
-                                                                                                  h.intl.string(
-                                                                                                      h.t.PoWNfe,
+                                                                                                  C.intl.string(
+                                                                                                      C.t.PoWNfe,
                                                                                                   ),
                                                                                               newMessage: i.message,
                                                                                           },
@@ -545,15 +551,15 @@ n.d(
                                                                         : null),
                                                                 (0, l.jsxs)("ul", { children: [A, g] })
                                                             );
-                                                        case L.gGk.NEW_MEMBER_ACTIONS:
-                                                            let I, T, N, O, S, m;
+                                                        case h.gGk.NEW_MEMBER_ACTIONS:
+                                                            let I, T, N, G, S, m;
                                                             return (
                                                                 (I = (n = a ?? []).map((e) => e.channel_id)),
                                                                 (T = i.map((e) => e.channel_id)),
                                                                 (N = E().difference(T, I)),
-                                                                (O = E().difference(I, T)),
+                                                                (G = E().difference(I, T)),
                                                                 (S = i.filter((e) => N.includes(e.channel_id))),
-                                                                (m = n.filter((e) => O.includes(e.channel_id))),
+                                                                (m = n.filter((e) => G.includes(e.channel_id))),
                                                                 (0, l.jsxs)("ul", {
                                                                     children: [
                                                                         S.map((e) =>
@@ -562,19 +568,19 @@ n.d(
                                                                                 {
                                                                                     children: (0, l.jsxs)("div", {
                                                                                         className:
-                                                                                            C.onboardingChangeLogItemTitle,
+                                                                                            M.onboardingChangeLogItemTitle,
                                                                                         children: [
-                                                                                            (0, l.jsx)(x, {
+                                                                                            (0, l.jsx)(k, {
                                                                                                 actionType:
-                                                                                                    L.RWi.CREATE,
+                                                                                                    h.RWi.CREATE,
                                                                                                 targetType: u,
                                                                                                 action: o,
                                                                                             }),
                                                                                             (0, l.jsx)(_.E, {
                                                                                                 variant:
                                                                                                     "body-md/normal",
-                                                                                                children: h.intl.format(
-                                                                                                    h.t.oFSu66,
+                                                                                                children: C.intl.format(
+                                                                                                    C.t.oFSu66,
                                                                                                     { name: e.title },
                                                                                                 ),
                                                                                             }),
@@ -590,19 +596,19 @@ n.d(
                                                                                 {
                                                                                     children: (0, l.jsxs)("div", {
                                                                                         className:
-                                                                                            C.onboardingChangeLogItemTitle,
+                                                                                            M.onboardingChangeLogItemTitle,
                                                                                         children: [
-                                                                                            (0, l.jsx)(x, {
+                                                                                            (0, l.jsx)(k, {
                                                                                                 actionType:
-                                                                                                    L.RWi.DELETE,
+                                                                                                    h.RWi.DELETE,
                                                                                                 targetType: u,
                                                                                                 action: o,
                                                                                             }),
                                                                                             (0, l.jsx)(_.E, {
                                                                                                 variant:
                                                                                                     "body-md/normal",
-                                                                                                children: h.intl.format(
-                                                                                                    h.t.GssWar,
+                                                                                                children: C.intl.format(
+                                                                                                    C.t.GssWar,
                                                                                                     { name: e.title },
                                                                                                 ),
                                                                                             }),
@@ -615,15 +621,15 @@ n.d(
                                                                     ],
                                                                 })
                                                             );
-                                                        case L.gGk.RESOURCE_CHANNELS:
-                                                            let D, R, M, U, f, p;
+                                                        case h.gGk.RESOURCE_CHANNELS:
+                                                            let D, R, L, U, f, x;
                                                             return (
                                                                 (D = (r = a ?? []).map((e) => e.channel_id)),
                                                                 (R = i.map((e) => e.channel_id)),
-                                                                (M = E().difference(R, D)),
+                                                                (L = E().difference(R, D)),
                                                                 (U = E().difference(D, R)),
-                                                                (f = i.filter((e) => M.includes(e.channel_id))),
-                                                                (p = r.filter((e) => U.includes(e.channel_id))),
+                                                                (f = i.filter((e) => L.includes(e.channel_id))),
+                                                                (x = r.filter((e) => U.includes(e.channel_id))),
                                                                 (0, l.jsxs)("ul", {
                                                                     children: [
                                                                         f.map((e) =>
@@ -632,19 +638,19 @@ n.d(
                                                                                 {
                                                                                     children: (0, l.jsxs)("div", {
                                                                                         className:
-                                                                                            C.onboardingChangeLogItemTitle,
+                                                                                            M.onboardingChangeLogItemTitle,
                                                                                         children: [
-                                                                                            (0, l.jsx)(x, {
+                                                                                            (0, l.jsx)(k, {
                                                                                                 actionType:
-                                                                                                    L.RWi.CREATE,
+                                                                                                    h.RWi.CREATE,
                                                                                                 targetType: u,
                                                                                                 action: o,
                                                                                             }),
                                                                                             (0, l.jsx)(_.E, {
                                                                                                 variant:
                                                                                                     "body-md/normal",
-                                                                                                children: h.intl.format(
-                                                                                                    h.t.HlGndE,
+                                                                                                children: C.intl.format(
+                                                                                                    C.t.HlGndE,
                                                                                                     { name: e.title },
                                                                                                 ),
                                                                                             }),
@@ -654,25 +660,25 @@ n.d(
                                                                                 e.channel_id,
                                                                             ),
                                                                         ),
-                                                                        p.map((e) =>
+                                                                        x.map((e) =>
                                                                             (0, l.jsx)(
                                                                                 "li",
                                                                                 {
                                                                                     children: (0, l.jsxs)("div", {
                                                                                         className:
-                                                                                            C.onboardingChangeLogItemTitle,
+                                                                                            M.onboardingChangeLogItemTitle,
                                                                                         children: [
-                                                                                            (0, l.jsx)(x, {
+                                                                                            (0, l.jsx)(k, {
                                                                                                 actionType:
-                                                                                                    L.RWi.DELETE,
+                                                                                                    h.RWi.DELETE,
                                                                                                 targetType: u,
                                                                                                 action: o,
                                                                                             }),
                                                                                             (0, l.jsx)(_.E, {
                                                                                                 variant:
                                                                                                     "body-md/normal",
-                                                                                                children: h.intl.format(
-                                                                                                    h.t["7pysg6"],
+                                                                                                children: C.intl.format(
+                                                                                                    C.t["7pysg6"],
                                                                                                     { name: e.title },
                                                                                                 ),
                                                                                             }),
@@ -691,7 +697,7 @@ n.d(
                                                 })(a, t);
                                             return null;
                                         })(),
-                                        g = e[a.key];
+                                        A = e[a.key];
                                     return (function (e) {
                                         let {
                                             changeItem: t,
@@ -703,29 +709,29 @@ n.d(
                                             change: u,
                                         } = e;
                                         if (null == t) return (console.warn("No change string for", u), null);
-                                        let o = h.intl.format(t, {
+                                        let o = C.intl.format(t, {
                                             oldValue: s,
                                             newValue: E,
                                             count: Array.isArray(E) ? E.length : 0,
                                             subtarget: i.options.subtarget ?? u.subtarget ?? "",
-                                            newColorHook: (e, t) => f(t, u.newValue),
+                                            newColorHook: (e, t) => p(t, u.newValue),
                                             newColorsHook: (e, t) => {
                                                 let { primary_color: n, secondary_color: a, tertiary_color: i } = E;
                                                 return (0, l.jsx)(
                                                     "span",
                                                     {
                                                         children: [n, a, i]
-                                                            .filter(S.Vq)
+                                                            .filter(m.Vq)
                                                             .map((e, n) =>
                                                                 (0, l.jsxs)(
                                                                     r.Fragment,
                                                                     {
                                                                         children: [
                                                                             (0, l.jsx)("span", {
-                                                                                className: C.colorsHook,
+                                                                                className: M.colorsHook,
                                                                                 children: `${n > 0 ? ", " : ""}${(0, c.Hl)(e).toUpperCase()} `,
                                                                             }),
-                                                                            f(t, (0, c.Hl)(e)),
+                                                                            p(t, (0, c.Hl)(e)),
                                                                         ],
                                                                     },
                                                                     n,
@@ -735,38 +741,38 @@ n.d(
                                                     t,
                                                 );
                                             },
-                                            oldColorHook: (e, t) => f(t, u.oldValue),
+                                            oldColorHook: (e, t) => p(t, u.oldValue),
                                             oldTagHook: (e, t) =>
-                                                (0, l.jsx)(I.Ay, { tag: s, size: I.Ay.Sizes.SMALL }, t),
+                                                (0, l.jsx)(T.Ay, { tag: s, size: T.Ay.Sizes.SMALL }, t),
                                             newTagHook: (e, t) =>
-                                                (0, l.jsx)(I.Ay, { tag: E, size: I.Ay.Sizes.SMALL }, t),
-                                            oldEmojiHook: (e, t) => (0, l.jsx)(A.A, { emojiId: s }, t),
-                                            newEmojiHook: (e, t) => (0, l.jsx)(A.A, { emojiId: E }, t),
+                                                (0, l.jsx)(T.Ay, { tag: E, size: T.Ay.Sizes.SMALL }, t),
+                                            oldEmojiHook: (e, t) => (0, l.jsx)(x, { emojiId: s }, t),
+                                            newEmojiHook: (e, t) => (0, l.jsx)(x, { emojiId: E }, t),
                                             applicationHook: (e, t) =>
                                                 (0, l.jsx)(
-                                                    U,
+                                                    f,
                                                     { applicationId: s?.application_id ?? E?.application_id },
                                                     t,
                                                 ),
-                                            oldApplicationHook: (e, t) => (0, l.jsx)(U, { applicationId: s }, t),
-                                            newApplicationHook: (e, t) => (0, l.jsx)(U, { applicationId: E }, t),
+                                            oldApplicationHook: (e, t) => (0, l.jsx)(f, { applicationId: s }, t),
+                                            newApplicationHook: (e, t) => (0, l.jsx)(f, { applicationId: E }, t),
                                         });
                                         return null == o
                                             ? null
                                             : (0, l.jsxs)(
                                                   "div",
                                                   {
-                                                      className: C.detail,
+                                                      className: M.detail,
                                                       style: { position: "relative", top: 1 },
                                                       children: [
                                                           (0, l.jsxs)(_.E, {
-                                                              className: C.prefix,
+                                                              className: M.prefix,
                                                               variant: "mono-md/bold",
                                                               color: (function (e) {
                                                                   switch (e) {
-                                                                      case L.RWi.CREATE:
+                                                                      case h.RWi.CREATE:
                                                                           return "text-feedback-positive";
-                                                                      case L.RWi.DELETE:
+                                                                      case h.RWi.DELETE:
                                                                           return "text-feedback-critical";
                                                                       default:
                                                                           return "text-feedback-warning";
@@ -775,16 +781,16 @@ n.d(
                                                               children: [
                                                                   a < 10 ? `0${a}` : a,
                                                                   (0, l.jsx)("span", {
-                                                                      className: C.dash,
+                                                                      className: M.dash,
                                                                       children: "\u2014",
                                                                   }),
                                                               ],
                                                           }),
                                                           (0, l.jsxs)("div", {
-                                                              className: C.change,
+                                                              className: M.change,
                                                               children: [
                                                                   (0, l.jsx)("div", {
-                                                                      className: C.changeStr,
+                                                                      className: M.changeStr,
                                                                       children: o,
                                                                   }),
                                                                   null != n ? (0, l.jsx)("div", { children: n }) : null,
@@ -795,7 +801,7 @@ n.d(
                                                   a,
                                               );
                                     })({
-                                        changeItem: "function" == typeof g ? g(a) : g,
+                                        changeItem: "function" == typeof A ? A(a) : A,
                                         subChanges: d,
                                         changeNumber: ++u,
                                         log: t,
@@ -804,12 +810,12 @@ n.d(
                                         change: a,
                                     });
                                 })
-                                .filter(S.Vq);
-                        return (0, l.jsx)(d.D, { onClick: a, className: i()(C.changeDetails, s), children: g });
+                                .filter(m.Vq);
+                        return (0, l.jsx)(d.D, { onClick: a, className: i()(M.changeDetails, s), children: A });
                     },
                     [t, n, a, s],
                 );
-            return r.useMemo(() => u(R.getChangeStrings(t)), [u, t]);
+            return r.useMemo(() => u(L.getChangeStrings(t)), [u, t]);
         },
     },
 );
