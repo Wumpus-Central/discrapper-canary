@@ -17,8 +17,8 @@ var i = n(477900),
     S = n(403992),
     x = n(503698),
     N = n.n(x),
-    f = n(165862),
-    v = n(477782),
+    v = n(165862),
+    f = n(477782),
     j = n(28863),
     I = n(954040),
     _ = n(975807),
@@ -26,8 +26,8 @@ var i = n(477900),
     P = n(975571);
 n(321073);
 var y = n(481613),
-    T = n.n(y),
-    b = n(939249),
+    b = n.n(y),
+    T = n(939249),
     O = n(140735),
     R = n(77729),
     D = n(521502),
@@ -40,16 +40,16 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "700527",
-        r = "93f759df13fe1c4ed5c21079e37c87e16f7ea320".substring(0, 7),
+        n = "700530",
+        r = "028b115af97e120b6f204ab72967464962e68d02".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797976976831", !1) : null,
+        d = null != c ? (0, L.A)("1797977603134", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
-            let e = T()?.os?.toString();
+            let e = b()?.os?.toString();
             if (null == e || null == R.A) return null;
             let t = R.A.os.release,
                 [n, i, r] = G.Ay.parsedOSRelease;
@@ -72,7 +72,7 @@ function M() {
                     "aria-label": !1,
                     dataMeticulousIgnore: "true",
                     children: (d) =>
-                        (0, i.jsxs)(b.D, {
+                        (0, i.jsxs)(T.D, {
                             ...d,
                             "aria-describedby": e,
                             className: N()(U.vk, U.oE),
@@ -132,21 +132,21 @@ var F = n(652215),
     z = n(370658);
 function H(e) {
     let { onClose: t } = e;
-    return (0, i.jsx)(f.W, {
+    return (0, i.jsx)(v.W, {
         "data-menu-migrated-auto": !0,
         navId: "settings-footer-more-menu",
         onClose: t,
         onSelect: () => {},
         "aria-label": B.intl.string(B.t["6Ic4Ev"]),
-        children: (0, i.jsxs)(v.rX, {
+        children: (0, i.jsxs)(f.rX, {
             children: [
-                (0, i.jsx)(v.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
-                (0, i.jsx)(v.Dr, {
+                (0, i.jsx)(f.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
+                (0, i.jsx)(f.Dr, {
                     id: "acknowledgements",
                     label: B.intl.string(B.t["0nUKy3"]),
                     action: () => (0, _.A)(F.X7G.ACKNOWLEDGEMENTS),
                 }),
-                (0, i.jsx)(v.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
+                (0, i.jsx)(f.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
             ],
         }),
     });
