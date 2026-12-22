@@ -170,8 +170,8 @@ var eZ = t(110384),
     e2 = t(964486),
     e6 = t(865116),
     e7 = t(263775),
-    e3 = t(928658),
-    e1 = t(400528),
+    e1 = t(928658),
+    e3 = t(400528),
     e4 = t(374710),
     e9 = t(715757),
     e5 = t(967198),
@@ -316,8 +316,8 @@ function nq(e) {
             message: n2,
             channel: n6,
             mediaItem: n7,
-            textSelection: n3,
-            favoriteableType: n1,
+            textSelection: n1,
+            favoriteableType: n3,
             favoriteableId: n4,
             favoriteableName: n9,
             itemHref: n5,
@@ -396,8 +396,8 @@ function nq(e) {
                       ),
                   })
                 : null),
-        tf = (0, p.A)(n3),
-        tp = (0, I.A)(n3),
+        tf = (0, p.A)(n1),
+        tp = (0, I.A)(n1),
         ty = (function (e, n) {
             let { reducedMotion: t } = a.useContext(J.C),
                 i = (0, ei.Id)(n),
@@ -1313,7 +1313,7 @@ function nq(e) {
                                   t.e(396325),
                                   t.e(662829),
                                   t.e(288688),
-                                  t.e(662533),
+                                  t.e(602016),
                                   t.e(339325),
                                   t.e(482511),
                                   t.e(795752),
@@ -1492,7 +1492,7 @@ function nq(e) {
                                   guildId: n6.guild_id,
                                   channelId: n6.id,
                                   messageId: n2?.id,
-                                  quote: null != n3 && "" !== n3.trim() ? n3 : n2?.content,
+                                  quote: null != n1 && "" !== n1.trim() ? n1 : n2?.content,
                               });
                           },
                       }),
@@ -1718,7 +1718,7 @@ function nq(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "report",
                       label: nV ? M.intl.string(M.t.n5EBAJ) : M.intl.string(M.t.GwbdGe),
-                      action: () => (0, e3.V2)(n2, "web_message_context_menu"),
+                      action: () => (0, e1.V2)(n2, "web_message_context_menu"),
                       icon: nV ? e0.ClydeIcon : e8.FlagIcon,
                       leadingAccessory: { type: "icon", icon: nV ? e0.ClydeIcon : e8.FlagIcon },
                       color: "danger",
@@ -1731,14 +1731,14 @@ function nq(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "staff-test-message-report",
                       label: "[STAFF] Test Message Report",
-                      action: () => (0, e3.Rj)(n2, "web_message_context_menu"),
+                      action: () => (0, e1.Rj)(n2, "web_message_context_menu"),
                       icon: e8.FlagIcon,
                       leadingAccessory: { type: "icon", icon: e8.FlagIcon },
                       color: "danger",
                   })
                 : null),
         tH = (function (e) {
-            let n = (0, _.bG)([e1.A], () => e1.A.hasReportedMessage(e.channel_id, e.id)),
+            let n = (0, _.bG)([e3.A], () => e3.A.hasReportedMessage(e.channel_id, e.id)),
                 t = (0, e4.KB)(e),
                 i = t ? [eQ.M.REPORT_TO_MOD_NEW_TAG] : [],
                 [a, o] = (0, e7.kn)(i);
@@ -1750,7 +1750,7 @@ function nq(e) {
                       id: "report-to-mod",
                       label: n ? M.intl.string(ni.default["8wsdng"]) : M.intl.string(ni.default["1D+vqy"]),
                       action: () => {
-                          (o(nt.i.USER_DISMISS), (0, e3.dy)(e));
+                          (o(nt.i.USER_DISMISS), (0, e1.dy)(e));
                       },
                       icon: e8.FlagIcon,
                       disabled: n,
@@ -1760,7 +1760,7 @@ function nq(e) {
                   })
                 : null;
         })(n2),
-        tq = (0, eG.A)({ type: n1, id: n4, name: n9 }),
+        tq = (0, eG.A)({ type: n3, id: n4, name: n9 }),
         tK = (function (e, n, t, i) {
             let l = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "",
                 o = a.useMemo(
@@ -1769,7 +1769,7 @@ function nq(e) {
                 ),
                 r = null != o && (0, ev.q)("MessageContextMenu");
             return (0, eC.A)(r ? o : null);
-        })(n7, n2, tn ?? te, n5, n3),
+        })(n7, n2, tn ?? te, n5, n1),
         tz = (function (e, n) {
             let { perGuildMaxCount: t } = w.i$[q],
                 { isLoading: i, saveRule: o, errorMessage: s } = (0, O.S)(),
@@ -1883,7 +1883,7 @@ function nq(e) {
                     children: j,
                 })
             );
-        })(n3, n6.getGuildId()),
+        })(n1, n6.getGuildId()),
         tV = (0, y.A)(tt, n2, {
             shouldHideMediaOptions: tu,
             contentType: n7?.contentType,
@@ -2007,7 +2007,7 @@ function nq(e) {
                         }),
                 ],
             });
-        })({ messageId: n2.id, itemId: n4, type: n1, imageSrc: te }),
+        })({ messageId: n2.id, itemId: n4, type: n3, imageSrc: te }),
         t8 = (0, l.jsxs)(r.rX, { children: [t0 ?? tY, tQ] }),
         t2 = (0, l.jsxs)(r.rX, { children: [tq, tK, tz, tV, tJ, tW, tZ] });
     return (0, l.jsxs)(s.W, {
@@ -2019,7 +2019,7 @@ function nq(e) {
         children: [
             (0, l.jsx)(r.rX, { children: tf }),
             (0, l.jsx)(r.rX, { children: tp }),
-            (0, l.jsxs)(r.rX, { children: ["" === n3 ? tm : null, ty, tw] }),
+            (0, l.jsxs)(r.rX, { children: ["" === n1 ? tm : null, ty, tw] }),
             (0, l.jsxs)(r.rX, { children: [th, tI, tE, tb] }),
             tL,
             (0, l.jsxs)(r.rX, { children: [t_, tj, tS, tx, tM, tD, tv, tC, tT, tG, tN, tR, tO, tk] }),
