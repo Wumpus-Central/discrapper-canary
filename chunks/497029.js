@@ -214,7 +214,7 @@ ${R}`;
     })()}
 
     Metadata:
-    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "700870", versionHash: "16445df5c510f76e92a9f8dec53bb68790ac4815" }, void 0, 2)}
+    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "700872", versionHash: "e8eb6322200dc8e222d8a851e3df65c7b9a2c55c" }, void 0, 2)}
 
     ChannelStore:
     ${JSON.stringify(A.A.getDebugInfo(), void 0, 2)}

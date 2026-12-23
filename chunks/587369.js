@@ -1,212 +1,202 @@
-n.d(i, { default: () => en });
+n.d(i, { default: () => $ });
 var t = n(477900),
-    l = n(284009),
-    s = n.n(l),
-    r = n(855986),
-    a = n(192308),
-    d = n(165862),
-    o = n(477782),
-    c = n(442433),
-    u = n(793574),
-    g = n(688810),
-    A = n(359047),
-    E = n(36942),
-    b = n(648787),
-    f = n(260509),
-    h = n(46653),
-    _ = n(287809),
-    S = n(346247),
-    x = n(810263),
-    L = n(911612),
-    N = n(664967);
+    l = n(192308),
+    s = n(165862),
+    r = n(477782),
+    a = n(442433),
+    d = n(793574),
+    o = n(688810),
+    c = n(359047),
+    u = n(36942),
+    g = n(648787),
+    A = n(46653),
+    E = n(813533),
+    b = n(346247),
+    h = n(810263),
+    f = n(911612),
+    _ = n(664967);
 n(582128);
-var p = n(458294),
-    j = n(567035),
-    m = n(146587),
-    I = n(711014),
-    M = n(263715),
-    y = n(36412),
-    D = n(727479),
-    G = n(507238),
-    O = n(832712),
-    T = n(568873),
-    v = n(769591),
-    X = n(393432),
-    R = n(543465),
-    U = n(477427),
-    P = n(652215),
-    B = n(790782),
-    C = n(355097);
-function Y(e) {
+var S = n(855986),
+    L = n(458294),
+    x = n(567035),
+    N = n(146587),
+    p = n(711014),
+    j = n(263715),
+    m = n(36412),
+    I = n(727479),
+    M = n(507238),
+    y = n(832712),
+    D = n(568873),
+    G = n(769591),
+    O = n(393432),
+    T = n(543465),
+    v = n(477427),
+    X = n(652215),
+    R = n(790782),
+    U = n(355097);
+function P(e) {
     return [
-        { setting: P.orn.ALL_MESSAGES, label: m.intl.string(m.t["n/bTaY"]) },
-        ...(e ? [{ setting: P.orn.ONLY_MENTIONS, label: m.intl.string(m.t.JzbSEY), allUnreads: !0 }] : []),
-        { setting: P.orn.ONLY_MENTIONS, label: m.intl.format(m.t.L2hmYy, {}) },
-        { setting: P.orn.NO_MESSAGES, label: m.intl.string(m.t.CtVGyQ) },
+        { setting: X.orn.ALL_MESSAGES, label: N.intl.string(N.t["n/bTaY"]) },
+        ...(e ? [{ setting: X.orn.ONLY_MENTIONS, label: N.intl.string(N.t.JzbSEY), allUnreads: !0 }] : []),
+        { setting: X.orn.ONLY_MENTIONS, label: N.intl.format(N.t.L2hmYy, {}) },
+        { setting: X.orn.NO_MESSAGES, label: N.intl.string(N.t.CtVGyQ) },
     ];
 }
-var k = n(121210),
-    w = n(811893),
-    F = n(837057),
-    H = n(310419),
-    W = n(727419),
-    J = n(576705),
-    V = n(602881),
-    z = n(887501),
-    Q = n(684407),
-    K = n(422268),
-    q = n(267102),
-    Z = n(488995),
-    $ = n(153594),
-    ee = n(531335);
-function ei(e) {
+var B = n(121210),
+    C = n(811893),
+    Y = n(837057),
+    k = n(310419),
+    w = n(727419),
+    F = n(576705),
+    H = n(602881),
+    W = n(887501),
+    J = n(684407),
+    V = n(422268),
+    z = n(267102),
+    Q = n(488995),
+    q = n(153594),
+    K = n(531335);
+function Z(e) {
     var i;
-    let l,
-        g,
-        { guild: ei, onSelect: en, hideSettings: et } = e,
-        el = ei.id,
-        es = (0, r.bG)(
-            [_.default],
-            () => {
-                let e = _.default.getCurrentUser();
-                return (s()(null != e, "GuildContextMenu: user cannot be undefined"), (0, f.bM)(ei, e));
-            },
-            [ei],
-        ),
-        er = (0, ee.A)({ guild: ei, source: P.PE1.GUILD_CONTEXT_MENU, channel: null }),
-        ea = (0, $.A)(el),
-        ed = (0, G.A)(ei),
-        eo = (function (e) {
+    let o,
+        Z,
+        { guild: $, onSelect: ee, hideSettings: ei } = e,
+        en = $.id,
+        et = (0, E.A)($, { requireUser: !0 }),
+        el = (0, K.A)({ guild: $, source: X.PE1.GUILD_CONTEXT_MENU, channel: null }),
+        es = (0, q.A)(en),
+        er = (0, M.A)($),
+        ea = (function (e) {
             let i = (function (e) {
-                    let i = (0, v.os)("GuildNotificationItems"),
+                    let i = (0, G.os)("GuildNotificationItems"),
                         {
                             suppressEveryone: n,
                             suppressRoles: l,
                             mobilePush: s,
                             messageNotifications: a,
                             notifyHighlights: d,
-                            unreadSetting: c,
-                        } = (0, r.cf)(
-                            [R.Ay],
+                            unreadSetting: o,
+                        } = (0, S.cf)(
+                            [T.Ay],
                             () => ({
-                                suppressEveryone: R.Ay.isSuppressEveryoneEnabled(e.id),
-                                suppressRoles: R.Ay.isSuppressRolesEnabled(e.id),
-                                mobilePush: R.Ay.isMobilePushEnabled(e.id),
-                                messageNotifications: R.Ay.getMessageNotifications(e.id),
-                                notifyHighlights: R.Ay.getNotifyHighlights(e.id),
-                                unreadSetting: R.Ay.getGuildUnreadSetting(e.id),
+                                suppressEveryone: T.Ay.isSuppressEveryoneEnabled(e.id),
+                                suppressRoles: T.Ay.isSuppressRolesEnabled(e.id),
+                                mobilePush: T.Ay.isMobilePushEnabled(e.id),
+                                messageNotifications: T.Ay.getMessageNotifications(e.id),
+                                notifyHighlights: T.Ay.getNotifyHighlights(e.id),
+                                unreadSetting: T.Ay.getGuildUnreadSetting(e.id),
                             }),
                             [e.id],
                         ),
-                        u = d === P.guM.DISABLED,
-                        g = (0, T.A)(e.id);
-                    function A(i, n) {
-                        O.A.updateGuildNotificationSettings(e.id, i, n);
+                        c = d === X.guM.DISABLED,
+                        u = (0, D.A)(e.id);
+                    function g(i, n) {
+                        y.A.updateGuildNotificationSettings(e.id, i, n);
                     }
                     return (0, t.jsxs)(t.Fragment, {
                         children: [
-                            (0, t.jsx)(o.rX, {
-                                children: Y(i).map((n) => {
-                                    let { setting: l, label: s, allUnreads: r } = n,
-                                        d = `${l}-${!0 === r}`;
+                            (0, t.jsx)(r.rX, {
+                                children: P(i).map((n) => {
+                                    let { setting: l, label: s, allUnreads: d } = n,
+                                        c = `${l}-${!0 === d}`;
                                     return (0, t.jsx)(
-                                        o.iD,
+                                        r.iD,
                                         {
                                             group: "guild-notifications",
-                                            id: d,
+                                            id: c,
                                             label: s,
                                             action: () =>
                                                 (function (n, t) {
                                                     if (!i)
-                                                        return void A(
+                                                        return void g(
                                                             { message_notifications: n },
-                                                            U.G_.notifications(n),
+                                                            v.G_.notifications(n),
                                                         );
                                                     let l =
-                                                        t || n === P.orn.ALL_MESSAGES
-                                                            ? C.n3.UNREADS_ALL_MESSAGES
-                                                            : C.n3.UNREADS_ONLY_MENTIONS;
-                                                    A(
+                                                        t || n === X.orn.ALL_MESSAGES
+                                                            ? U.n3.UNREADS_ALL_MESSAGES
+                                                            : U.n3.UNREADS_ONLY_MENTIONS;
+                                                    g(
                                                         {
                                                             message_notifications: n,
-                                                            flags: (0, X.md)(R.Ay.getGuildFlags(e.id), l),
+                                                            flags: (0, O.md)(T.Ay.getGuildFlags(e.id), l),
                                                         },
-                                                        U.G_.notifications(n),
+                                                        v.G_.notifications(n),
                                                     );
-                                                })(l, !0 === r),
+                                                })(l, !0 === d),
                                             checked:
                                                 !0 === n.allUnreads
-                                                    ? a === P.orn.ONLY_MENTIONS && c === B.e.ALL_MESSAGES
-                                                    : i && n.setting === P.orn.ONLY_MENTIONS
-                                                      ? a === P.orn.ONLY_MENTIONS && c !== B.e.ALL_MESSAGES
+                                                    ? a === X.orn.ONLY_MENTIONS && o === R.e.ALL_MESSAGES
+                                                    : i && n.setting === X.orn.ONLY_MENTIONS
+                                                      ? a === X.orn.ONLY_MENTIONS && o !== R.e.ALL_MESSAGES
                                                       : n.setting === a,
                                         },
-                                        d,
+                                        c,
                                     );
                                 }),
                             }),
-                            (0, t.jsxs)(o.rX, {
+                            (0, t.jsxs)(r.rX, {
                                 children: [
-                                    (0, t.jsx)(o.sL, {
+                                    (0, t.jsx)(r.sL, {
                                         id: "suppress-everyone",
-                                        label: m.intl.format(m.t.OWiWAp, {}),
-                                        action: () => A({ suppress_everyone: !n }, U.G_.suppressEveryone(!n)),
+                                        label: N.intl.format(N.t.OWiWAp, {}),
+                                        action: () => g({ suppress_everyone: !n }, v.G_.suppressEveryone(!n)),
                                         checked: n,
                                     }),
-                                    (0, t.jsx)(o.sL, {
+                                    (0, t.jsx)(r.sL, {
                                         id: "suppress-roles",
-                                        label: m.intl.string(m.t["O/QdoD"]),
-                                        action: () => A({ suppress_roles: !l }, U.G_.suppressRoles(!l)),
+                                        label: N.intl.string(N.t["O/QdoD"]),
+                                        action: () => g({ suppress_roles: !l }, v.G_.suppressRoles(!l)),
                                         checked: l,
                                     }),
-                                    (0, t.jsx)(o.sL, {
+                                    (0, t.jsx)(r.sL, {
                                         id: "suppress-highlights",
-                                        label: m.intl.string(m.t.gPuteJ),
+                                        label: N.intl.string(N.t.gPuteJ),
                                         action: () => {
-                                            A(
-                                                { notify_highlights: u ? P.guM.ENABLED : P.guM.DISABLED },
-                                                U.G_.highlights(u),
+                                            g(
+                                                { notify_highlights: c ? X.guM.ENABLED : X.guM.DISABLED },
+                                                v.G_.highlights(c),
                                             );
                                         },
-                                        checked: u,
+                                        checked: c,
                                     }),
-                                    g,
+                                    u,
                                 ],
                             }),
-                            (0, t.jsx)(o.rX, {
-                                children: (0, t.jsx)(o.sL, {
+                            (0, t.jsx)(r.rX, {
+                                children: (0, t.jsx)(r.sL, {
                                     id: "mobile-push",
-                                    label: m.intl.string(m.t.h1DL66),
-                                    action: () => A({ mobile_push: !s }, U.G_.mobilePush(!s)),
+                                    label: N.intl.string(N.t.h1DL66),
+                                    action: () => g({ mobile_push: !s }, v.G_.mobilePush(!s)),
                                     checked: s,
                                 }),
                             }),
                         ],
                     });
                 })(e),
-                l = (0, v.os)("GuildNotificationItems"),
-                { messageNotifications: s, unreadSetting: d } = (0, r.cf)(
-                    [R.Ay],
+                s = (0, G.os)("GuildNotificationItems"),
+                { messageNotifications: a, unreadSetting: d } = (0, S.cf)(
+                    [T.Ay],
                     () => ({
-                        messageNotifications: R.Ay.getMessageNotifications(e.id),
-                        unreadSetting: R.Ay.getGuildUnreadSetting(e.id),
+                        messageNotifications: T.Ay.getMessageNotifications(e.id),
+                        unreadSetting: T.Ay.getGuildUnreadSetting(e.id),
                     }),
                     [e.id],
                 ),
-                c =
-                    l && s === P.orn.ONLY_MENTIONS && d === B.e.ALL_MESSAGES
-                        ? m.intl.string(m.t.JzbSEY)
-                        : Y(!1).find((e) => {
+                o =
+                    s && a === X.orn.ONLY_MENTIONS && d === R.e.ALL_MESSAGES
+                        ? N.intl.string(N.t.JzbSEY)
+                        : P(!1).find((e) => {
                               let { setting: i } = e;
-                              return i === s;
+                              return i === a;
                           })?.label;
             return null != i
-                ? (0, t.jsx)(o.Dr, {
+                ? (0, t.jsx)(r.Dr, {
                       id: "guild-notifications",
-                      label: m.intl.string(m.t.h850Ss),
-                      subtext: c,
+                      label: N.intl.string(N.t.h850Ss),
+                      subtext: o,
                       action: () =>
-                          (0, a.mM)(async () => {
+                          (0, l.mM)(async () => {
                               let { default: i } = await Promise.all([n.e(534266), n.e(956814), n.e(652748)]).then(
                                   n.bind(n, 131527),
                               );
@@ -215,53 +205,53 @@ function ei(e) {
                       children: i,
                   })
                 : null;
-        })(ei),
-        ec = (function (e) {
+        })($),
+        ed = (function (e) {
             let i,
                 n,
-                l = (0, q.aL)(),
-                s = (function (e) {
+                s = (0, z.aL)(),
+                a = (function (e) {
                     let {
                         canManageGuild: i,
                         canManageRoles: n,
                         canBanMembers: t,
                         canManageNicknames: l,
                         canCreateEmojisAndStickers: s,
-                        canManageEmojisAndStickers: a,
-                        canManageWebhooks: d,
-                        canViewAuditLog: o,
-                    } = (0, r.cf)(
-                        [J.A],
+                        canManageEmojisAndStickers: r,
+                        canManageWebhooks: a,
+                        canViewAuditLog: d,
+                    } = (0, S.cf)(
+                        [F.A],
                         () => ({
-                            canManageGuild: J.A.can(P.xBc.MANAGE_GUILD, e),
-                            canManageRoles: J.A.can(P.xBc.MANAGE_ROLES, e),
-                            canBanMembers: J.A.can(P.xBc.BAN_MEMBERS, e),
-                            canManageNicknames: J.A.can(P.xBc.MANAGE_NICKNAMES, e),
-                            canCreateEmojisAndStickers: J.A.can(P.xBc.CREATE_GUILD_EXPRESSIONS, e),
-                            canManageEmojisAndStickers: J.A.can(P.xBc.MANAGE_GUILD_EXPRESSIONS, e),
-                            canManageWebhooks: J.A.can(P.xBc.MANAGE_WEBHOOKS, e),
-                            canViewAuditLog: J.A.can(P.xBc.VIEW_AUDIT_LOG, e),
+                            canManageGuild: F.A.can(X.xBc.MANAGE_GUILD, e),
+                            canManageRoles: F.A.can(X.xBc.MANAGE_ROLES, e),
+                            canBanMembers: F.A.can(X.xBc.BAN_MEMBERS, e),
+                            canManageNicknames: F.A.can(X.xBc.MANAGE_NICKNAMES, e),
+                            canCreateEmojisAndStickers: F.A.can(X.xBc.CREATE_GUILD_EXPRESSIONS, e),
+                            canManageEmojisAndStickers: F.A.can(X.xBc.MANAGE_GUILD_EXPRESSIONS, e),
+                            canManageWebhooks: F.A.can(X.xBc.MANAGE_WEBHOOKS, e),
+                            canViewAuditLog: F.A.can(X.xBc.VIEW_AUDIT_LOG, e),
                         }),
                         [e],
                     );
-                    return i || n || t || l || s || a || d || o;
+                    return i || n || t || l || s || r || a || d;
                 })(e);
-            if (__OVERLAY__ || !s) return null;
+            if (__OVERLAY__ || !a) return null;
             function d(i) {
-                (W.A.open(e.id, i), l.dispatch(P.jej.POPOUT_CLOSE), (0, a.s7)());
+                (w.A.open(e.id, i), s.dispatch(X.jej.POPOUT_CLOSE), (0, l.s7)());
             }
-            return (0, t.jsx)(o.Dr, {
+            return (0, t.jsx)(r.Dr, {
                 id: "guild-settings",
-                label: m.intl.string(m.t["154/bL"]),
+                label: N.intl.string(N.t["154/bL"]),
                 action: () => d(),
-                children: ((i = J.A.getGuildPermissionProps(e)),
-                (n = (0, z.b)(e.id).length > 0),
-                K.Ay.generateSections({
+                children: ((i = F.A.getGuildPermissionProps(e)),
+                (n = (0, W.b)(e.id).length > 0),
+                V.Ay.generateSections({
                     showDirtyGuildTemplateIndicator: !1,
                     ...i,
                     canUnlinkChannels: n,
-                    welcomeScreenEmpty: Q.A.isEmpty(e.id),
-                    isLinkedGameOrganizationEnabled: (0, V.Dl)(e.id, "get-guild-settings-sections"),
+                    welcomeScreenEmpty: J.A.isEmpty(e.id),
+                    isLinkedGameOrganizationEnabled: (0, H.Dl)(e.id, "get-guild-settings-sections"),
                 })
                     .filter((e) => {
                         let { section: i } = e;
@@ -270,105 +260,105 @@ function ei(e) {
                     .filter((e) => null == e.predicate || e.predicate())).map((i) => {
                     let { section: n, label: l, ariaLabel: s } = i;
                     switch (n) {
-                        case P.BEX.DELETE:
+                        case X.BEX.DELETE:
                             return null;
-                        case P.BEX.COMMUNITY:
-                            return (0, t.jsx)(o.Dr, { id: n, action: () => d(n), label: m.intl.string(m.t.nRtNqn) }, n);
-                        case P.BEX.APP_DIRECTORY:
+                        case X.BEX.COMMUNITY:
+                            return (0, t.jsx)(r.Dr, { id: n, action: () => d(n), label: N.intl.string(N.t.nRtNqn) }, n);
+                        case X.BEX.APP_DIRECTORY:
                             return (0, t.jsx)(
-                                o.Dr,
+                                r.Dr,
                                 {
                                     id: n,
                                     action: () => {
-                                        (0, F.transitionToGlobalDiscovery)({
-                                            tab: Z.GlobalDiscoveryTab.APPS,
+                                        (0, Y.transitionToGlobalDiscovery)({
+                                            tab: Q.GlobalDiscoveryTab.APPS,
                                             newSessionState: {
                                                 guildId: e.id,
-                                                entrypoint: { name: H.sW.GUILD_HEADER_POPOUT },
+                                                entrypoint: { name: k.sW.GUILD_HEADER_POPOUT },
                                             },
                                         });
                                     },
-                                    trailingIndicator: { type: "icon", icon: w.WindowLaunchIcon },
-                                    icon: w.WindowLaunchIcon,
-                                    label: m.intl.string(m.t.AKcFUj),
+                                    trailingIndicator: { type: "icon", icon: C.WindowLaunchIcon },
+                                    icon: C.WindowLaunchIcon,
+                                    label: N.intl.string(N.t.AKcFUj),
                                 },
                                 n,
                             );
                         default:
-                            let r = "string" == typeof l ? l : s;
-                            if (null == r) return null;
-                            return (0, t.jsx)(o.Dr, { id: n, action: () => d(n), label: r }, n);
+                            let a = "string" == typeof l ? l : s;
+                            if (null == a) return null;
+                            return (0, t.jsx)(r.Dr, { id: n, action: () => d(n), label: a }, n);
                     }
                 }),
             });
-        })(ei),
-        eu = (0, S.A)({
-            guildId: ei.id,
-            userId: h.default.getId(),
+        })($),
+        eo = (0, b.A)({
+            guildId: $.id,
+            userId: A.default.getId(),
             analyticsLocation: {
-                page: P.liQ.GUILD_CHANNEL,
-                section: P.JJy.CHAT_USERNAME,
-                object: P.ZSU.CONTEXT_MENU_ITEM,
+                page: X.liQ.GUILD_CHANNEL,
+                section: X.JJy.CHAT_USERNAME,
+                object: X.ZSU.CONTEXT_MENU_ITEM,
             },
         }),
-        eg = (0, L.A)(ei),
-        eA = (0, A.A)(ei.id),
-        eE = (0, x.A)(ei),
-        eb =
-            ((i = { section: P.JJy.GUILD_LIST }),
-            (l = ei.id),
-            (g = (0, r.bG)([p.default], () => p.default.getGuildHasUnreadIgnoreMuted(l), [l])),
-            (0, t.jsx)(o.Dr, {
+        ec = (0, f.A)($),
+        eu = (0, c.A)($.id),
+        eg = (0, h.A)($),
+        eA =
+            ((i = { section: X.JJy.GUILD_LIST }),
+            (o = $.id),
+            (Z = (0, S.bG)([L.default], () => L.default.getGuildHasUnreadIgnoreMuted(o), [o])),
+            (0, t.jsx)(r.Dr, {
                 id: "mark-guild-read",
-                label: m.intl.string(m.t.e6RscS),
+                label: N.intl.string(N.t.e6RscS),
                 icon: void 0,
-                action: () => (0, j.A)([l], i.section),
-                disabled: !g,
+                action: () => (0, x.A)([o], i.section),
+                disabled: !Z,
             })),
-        ef = (0, E.A)(ei.id),
-        eh = (0, N.A)(ei),
-        e_ = (function (e) {
+        eE = (0, u.A)($.id),
+        eb = (0, _.A)($),
+        eh = (function (e) {
             let i = (function (e) {
-                let [i] = (0, r.yK)([I.Ay], () => {
-                        let e = I.Ay.getGuildsTree();
+                let [i] = (0, S.yK)([p.Ay], () => {
+                        let e = p.Ay.getGuildsTree();
                         return [e, e.version];
                     }),
                     n = i.getNode(e),
                     t = n?.parentId,
                     l = null != t ? i.getNode(t) : void 0,
                     s = l?.children ?? i.getRoots(),
-                    a = s.length > 1 ? { first: s[0], last: s[s.length - 1] } : null,
-                    d = i.getRoots().filter((e) => e.type === M.PJ.FOLDER);
-                return null == n || (0 === d.length && null == a)
+                    r = s.length > 1 ? { first: s[0], last: s[s.length - 1] } : null,
+                    a = i.getRoots().filter((e) => e.type === j.PJ.FOLDER);
+                return null == n || (0 === a.length && null == r)
                     ? null
                     : {
-                          label: m.intl.string(m.t.A95Fzm),
-                          destinationsLabel: m.intl.string(m.t.znwvG4),
+                          label: N.intl.string(N.t.A95Fzm),
+                          destinationsLabel: N.intl.string(N.t.znwvG4),
                           destinations:
-                              d.length > 0
+                              a.length > 0
                                   ? [
-                                        { folderId: null, label: m.intl.string(m.t.IfgLzT), disabled: null == t },
-                                        ...d.map((e) => ({ folderId: e.id, label: (0, y.M)(e), disabled: e.id === t })),
+                                        { folderId: null, label: N.intl.string(N.t.IfgLzT), disabled: null == t },
+                                        ...a.map((e) => ({ folderId: e.id, label: (0, m.M)(e), disabled: e.id === t })),
                                     ]
                                   : [],
                           placements:
-                              null != a
+                              null != r
                                   ? {
-                                        firstLabel: m.intl.string(null != l ? m.t["9qpRrY"] : m.t.IMqgs9),
-                                        lastLabel: m.intl.string(null != l ? m.t.ytlaCY : m.t["8fQe3x"]),
-                                        isFirst: a.first === n,
-                                        isLast: a.last === n,
-                                        moveFirst: () => (0, D.A)(e, a.first.id, !1),
-                                        moveLast: () => (0, D.A)(e, a.last.id, !0),
+                                        firstLabel: N.intl.string(null != l ? N.t["9qpRrY"] : N.t.IMqgs9),
+                                        lastLabel: N.intl.string(null != l ? N.t.ytlaCY : N.t["8fQe3x"]),
+                                        isFirst: r.first === n,
+                                        isLast: r.last === n,
+                                        moveFirst: () => (0, I.A)(e, r.first.id, !1),
+                                        moveLast: () => (0, I.A)(e, r.last.id, !0),
                                     }
                                   : null,
                           moveTo: function (i) {
                               if (null == i) {
                                   if (null == t) return;
-                                  (0, D.A)(e, t, !0);
+                                  (0, I.A)(e, t, !0);
                                   return;
                               }
-                              (0, D.A)(e, i, !0, !0);
+                              (0, I.A)(e, i, !0, !0);
                           },
                       };
             })(e);
@@ -376,20 +366,20 @@ function ei(e) {
             let n = i.destinations.find((e) => null == e.folderId),
                 l = i.destinations.filter((e) => null != e.folderId),
                 { placements: s } = i;
-            return (0, t.jsxs)(o.Dr, {
+            return (0, t.jsxs)(r.Dr, {
                 id: "move-to",
                 label: i.label,
                 children: [
-                    (0, t.jsx)(o.rX, {
+                    (0, t.jsx)(r.rX, {
                         children:
                             l.length > 0
-                                ? (0, t.jsxs)(o.Dr, {
+                                ? (0, t.jsxs)(r.Dr, {
                                       id: "move-to-folder",
                                       label: i.destinationsLabel,
                                       children: [
                                           null != n
-                                              ? (0, t.jsx)(o.rX, {
-                                                    children: (0, t.jsx)(o.Dr, {
+                                              ? (0, t.jsx)(r.rX, {
+                                                    children: (0, t.jsx)(r.Dr, {
                                                         id: "no-folder",
                                                         label: n.label,
                                                         disabled: n.disabled,
@@ -397,10 +387,10 @@ function ei(e) {
                                                     }),
                                                 })
                                               : null,
-                                          (0, t.jsx)(o.rX, {
+                                          (0, t.jsx)(r.rX, {
                                               children: l.map((e) =>
                                                   (0, t.jsx)(
-                                                      o.Dr,
+                                                      r.Dr,
                                                       {
                                                           id: String(e.folderId),
                                                           label: e.label,
@@ -415,18 +405,18 @@ function ei(e) {
                                   })
                                 : null,
                     }),
-                    (0, t.jsx)(o.rX, {
+                    (0, t.jsx)(r.rX, {
                         children:
                             null != s
                                 ? (0, t.jsxs)(t.Fragment, {
                                       children: [
-                                          (0, t.jsx)(o.Dr, {
+                                          (0, t.jsx)(r.Dr, {
                                               id: "move-to-first",
                                               label: s.firstLabel,
                                               disabled: s.isFirst,
                                               action: s.moveFirst,
                                           }),
-                                          (0, t.jsx)(o.Dr, {
+                                          (0, t.jsx)(r.Dr, {
                                               id: "move-to-last",
                                               label: s.lastLabel,
                                               disabled: s.isLast,
@@ -438,32 +428,32 @@ function ei(e) {
                     }),
                 ],
             });
-        })(el),
-        eS = ei.features.has(P.GuildFeatures.HUB),
-        ex = (0, k.E)(ei, u.A.CONTEXT_MENU, { isEligible: !(0, b.s8)(el) && el !== P.gNP }),
-        eL = (0, k.c)(ei);
-    function eN() {
-        (0, a.mM)(async () => {
+        })(en),
+        ef = $.features.has(X.GuildFeatures.HUB),
+        e_ = (0, B.E)($, d.A.CONTEXT_MENU, { isEligible: !(0, g.s8)(en) && en !== X.gNP }),
+        eS = (0, B.c)($);
+    function eL() {
+        (0, l.mM)(async () => {
             let { default: e } = await n.e(553485).then(n.bind(n, 20508));
-            return (i) => (0, t.jsx)(e, { ...i, guild: ei });
+            return (i) => (0, t.jsx)(e, { ...i, guild: $ });
         });
     }
-    return eS
-        ? (0, t.jsxs)(d.W, {
+    return ef
+        ? (0, t.jsxs)(s.W, {
               "data-menu-migrated": !0,
               navId: "guild-context",
-              onClose: c.Z_,
-              "aria-label": m.intl.string(m.t.HpQykc),
-              onSelect: en,
+              onClose: a.Z_,
+              "aria-label": N.intl.string(N.t.HpQykc),
+              onSelect: ee,
               children: [
-                  (0, t.jsxs)(o.rX, {
+                  (0, t.jsxs)(r.rX, {
                       children: [
-                          er,
-                          (0, t.jsx)(o.Dr, {
+                          el,
+                          (0, t.jsx)(r.Dr, {
                               id: "privacy",
-                              label: m.intl.string(m.t.IlFwwR),
+                              label: N.intl.string(N.t.IlFwwR),
                               action: () =>
-                                  (0, a.mM)(async () => {
+                                  (0, l.mM)(async () => {
                                       let { default: e } = await Promise.all([
                                           n.e(833298),
                                           n.e(759174),
@@ -476,48 +466,48 @@ function ei(e) {
                                           n.e(37599),
                                           n.e(855979),
                                       ]).then(n.bind(n, 632038));
-                                      return (i) => (0, t.jsx)(e, { ...i, guild: ei });
+                                      return (i) => (0, t.jsx)(e, { ...i, guild: $ });
                                   }),
                           }),
-                          eu,
+                          eo,
                       ],
                   }),
-                  es
+                  et
                       ? null
-                      : (0, t.jsxs)(o.rX, {
+                      : (0, t.jsxs)(r.rX, {
                             children: [
-                                ex,
-                                (0, t.jsx)(o.Dr, {
+                                e_,
+                                (0, t.jsx)(r.Dr, {
                                     id: "leave-guild",
-                                    label: m.intl.string(m.t.Dv8gFT),
-                                    action: eN,
+                                    label: N.intl.string(N.t.Dv8gFT),
+                                    action: eL,
                                     color: "danger",
                                 }),
                             ],
                         }),
-                  (0, t.jsx)(o.rX, { children: eE }),
+                  (0, t.jsx)(r.rX, { children: eg }),
               ],
           })
-        : (0, t.jsxs)(d.W, {
+        : (0, t.jsxs)(s.W, {
               "data-menu-migrated": !0,
               navId: "guild-context",
-              onClose: c.Z_,
-              "aria-label": m.intl.string(m.t.HpQykc),
-              onSelect: en,
+              onClose: a.Z_,
+              "aria-label": N.intl.string(N.t.HpQykc),
+              onSelect: ee,
               children: [
-                  (0, t.jsx)(o.rX, { children: eb }),
-                  (0, t.jsx)(o.rX, { children: er }),
-                  (0, t.jsxs)(o.rX, { children: [ed, __OVERLAY__ ? null : eo, ea, ef] }),
-                  (0, t.jsxs)(o.rX, {
+                  (0, t.jsx)(r.rX, { children: eA }),
+                  (0, t.jsx)(r.rX, { children: el }),
+                  (0, t.jsxs)(r.rX, { children: [er, __OVERLAY__ ? null : ea, es, eE] }),
+                  (0, t.jsxs)(r.rX, {
                       children: [
-                          et ? null : ec,
+                          ei ? null : ed,
                           __OVERLAY__
                               ? null
-                              : (0, t.jsx)(o.Dr, {
+                              : (0, t.jsx)(r.Dr, {
                                     id: "privacy",
-                                    label: m.intl.string(m.t.BayiAo),
+                                    label: N.intl.string(N.t.BayiAo),
                                     action: () =>
-                                        (0, a.mM)(async () => {
+                                        (0, l.mM)(async () => {
                                             let { default: e } = await Promise.all([
                                                 n.e(833298),
                                                 n.e(759174),
@@ -530,33 +520,33 @@ function ei(e) {
                                                 n.e(37599),
                                                 n.e(855979),
                                             ]).then(n.bind(n, 632038));
-                                            return (i) => (0, t.jsx)(e, { ...i, guild: ei });
+                                            return (i) => (0, t.jsx)(e, { ...i, guild: $ });
                                         }),
                                 }),
-                          eu,
+                          eo,
                       ],
                   }),
-                  (0, t.jsxs)(o.rX, { children: [eg, eA] }),
-                  (0, t.jsx)(o.rX, { children: e_ }),
-                  (0, t.jsxs)(o.rX, {
+                  (0, t.jsxs)(r.rX, { children: [ec, eu] }),
+                  (0, t.jsx)(r.rX, { children: eh }),
+                  (0, t.jsxs)(r.rX, {
                       children: [
-                          ex,
-                          eh,
-                          !es &&
-                              (0, t.jsx)(o.Dr, {
+                          e_,
+                          eb,
+                          !et &&
+                              (0, t.jsx)(r.Dr, {
                                   id: "leave-guild",
-                                  label: m.intl.string(m.t.J2TBi3),
-                                  action: eN,
+                                  label: N.intl.string(N.t.J2TBi3),
+                                  action: eL,
                                   color: "danger",
                               }),
                       ],
                   }),
-                  (0, t.jsx)(o.rX, { children: eL }),
-                  (0, t.jsx)(o.rX, { children: eE }),
+                  (0, t.jsx)(r.rX, { children: eS }),
+                  (0, t.jsx)(r.rX, { children: eg }),
               ],
           });
 }
-function en(e) {
-    let { analyticsLocations: i } = (0, g.Ay)(u.A.CONTEXT_MENU);
-    return (0, t.jsx)(g.f5, { value: i, children: (0, t.jsx)(ei, { ...e }) });
+function $(e) {
+    let { analyticsLocations: i } = (0, o.Ay)(d.A.CONTEXT_MENU);
+    return (0, t.jsx)(o.f5, { value: i, children: (0, t.jsx)(Z, { ...e }) });
 }

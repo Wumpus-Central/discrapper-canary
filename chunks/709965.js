@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700870, Version Hash: 16445df5c510f76e92a9f8dec53bb68790ac4815`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700872, Version Hash: e8eb6322200dc8e222d8a851e3df65c7b9a2c55c`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700870";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700872";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -13482,6 +13482,7 @@ let Ex =
                             n.e(954310),
                             n.e(409391),
                             n.e(501888),
+                            n.e(316494),
                             n.e(946051),
                             n.e(810262),
                             n.e(271203),
@@ -19179,7 +19180,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700870" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700872" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -21456,6 +21457,7 @@ function SP(e) {
                             n.e(343266),
                             n.e(309004),
                             n.e(544058),
+                            n.e(316494),
                             n.e(360536),
                             n.e(808540),
                             n.e(993720),
