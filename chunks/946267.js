@@ -1,10 +1,10 @@
 n.d(t, { A: () => O });
-var i = n(858899),
-    r = n(73153),
-    a = n(574172),
-    s = n(869146),
-    l = n(625180),
-    o = n(991690),
+var i = n(991690),
+    r = n(858899),
+    a = n(73153),
+    s = n(574172),
+    l = n(869146),
+    o = n(625180),
     d = n(439372),
     u = n(462972),
     c = n(308277),
@@ -44,8 +44,8 @@ class m extends d.A {
             let { guild: t } = e;
             if (!("unavailable" in t) || !0 !== t.unavailable)
                 for (let e of f.A.getAllFrames())
-                    e.surface.type !== o.U.MAIN &&
-                        e.surface.type !== o.U.OVERLAY &&
+                    e.surface.type !== i.U.MAIN &&
+                        e.surface.type !== i.U.OVERLAY &&
                         e.surface.guildId === t.id &&
                         (0, h.r)(e.id);
         },
@@ -54,13 +54,13 @@ class m extends d.A {
             for (let e of t)
                 if (!(0, _.Gw)(e.type))
                     for (let t of f.A.getFramesForChannel(e.id))
-                        t.surface.type !== o.U.MAIN && t.applicationId !== e.application_id && (0, h.r)(t.id);
+                        t.surface.type !== i.U.MAIN && t.applicationId !== e.application_id && (0, h.r)(t.id);
         },
     };
     handleVoiceChannelSelect = (e) => {
         let { channelId: t, currentVoiceChannelId: n } = e;
         if (null != n && n !== t)
-            for (let e of f.A.getFramesForSurface({ type: o.U.VOICE_CHANNEL, channelId: n })) (0, h.r)(e.id);
+            for (let e of f.A.getFramesForSurface({ type: i.U.VOICE_CHANNEL, channelId: n })) (0, h.r)(e.id);
     };
     handleRPCDisconnect = (e) => {
         let { reason: t } = e;
@@ -87,19 +87,19 @@ let N = !1,
         static displayName = "FramesWebManager";
         _initialize() {
             (super._initialize(),
-                s.A.addChangeListener(this.handlePopoutWindowUpdate),
-                r.h.subscribe("POPOUT_WINDOW_OPEN", this.handlePopoutWindowOpen),
-                r.h.subscribe("FRAME_LAUNCH", this.handleFrameLaunch),
-                r.h.subscribe("LOGOUT", this.handleLogout),
-                r.h.subscribe("FRAME_POP_IN", this.handlePopInFrame));
+                l.A.addChangeListener(this.handlePopoutWindowUpdate),
+                a.h.subscribe("POPOUT_WINDOW_OPEN", this.handlePopoutWindowOpen),
+                a.h.subscribe("FRAME_LAUNCH", this.handleFrameLaunch),
+                a.h.subscribe("LOGOUT", this.handleLogout),
+                a.h.subscribe("FRAME_POP_IN", this.handlePopInFrame));
         }
         _terminate() {
             (super._terminate(),
-                s.A.removeChangeListener(this.handlePopoutWindowUpdate),
-                r.h.unsubscribe("POPOUT_WINDOW_OPEN", this.handlePopoutWindowOpen),
-                r.h.unsubscribe("FRAME_LAUNCH", this.handleFrameLaunch),
-                r.h.unsubscribe("LOGOUT", this.handleLogout),
-                r.h.unsubscribe("FRAME_POP_IN", this.handlePopInFrame));
+                l.A.removeChangeListener(this.handlePopoutWindowUpdate),
+                a.h.unsubscribe("POPOUT_WINDOW_OPEN", this.handlePopoutWindowOpen),
+                a.h.unsubscribe("FRAME_LAUNCH", this.handleFrameLaunch),
+                a.h.unsubscribe("LOGOUT", this.handleLogout),
+                a.h.unsubscribe("FRAME_POP_IN", this.handlePopInFrame));
         }
         handlePopoutWindowOpen = (e) => {
             let { key: t } = e;
@@ -107,25 +107,25 @@ let N = !1,
         };
         handlePopoutWindowUpdate = () => {
             let e = N,
-                t = s.A.getWindowOpen(p.MLl.ACTIVITY_POPOUT);
-            if ((!e || t || C || l.A.clearMainFrameSlot(), (N = t), !s.A.getWindowOpen(T.f)))
+                t = l.A.getWindowOpen(p.MLl.ACTIVITY_POPOUT);
+            if ((!e || t || C || o.A.clearMainFrameSlot(), (N = t), !l.A.getWindowOpen(T.f)))
                 for (let e of f.A.getFramesForSurface(g.ZN)) (0, g.zB)(e) === T.f && (0, h.r)(e.id);
         };
         handleLogout = () => {
-            for (let e of f.A.getFramesForSurface(g.ZN)) (0, h.r)(e.id);
+            for (let e of f.A.getAllFrames()) e.surface.type === i.U.OVERLAY && (0, h.r)(e.id);
         };
         handleFrameLaunch = (e) => {
             let { frameId: t, hostWindowKey: n } = e;
-            n !== T.f || s.A.getWindowOpen(T.f) || (0, h.r)(t);
+            n !== T.f || l.A.getWindowOpen(T.f) || (0, h.r)(t);
         };
         handlePopInFrame = () => {
-            ((C = !0), a.close(p.MLl.ACTIVITY_POPOUT));
+            ((C = !0), s.close(p.MLl.ACTIVITY_POPOUT));
             let e = f.A.getMainFrame();
-            null != e && (e.intent === g.sV.MAIN ? l.A.resetFrameLayoutModes(e.id) : l.A.clearMainFrameSlot());
+            null != e && (e.intent === g.sV.MAIN ? o.A.resetFrameLayoutModes(e.id) : o.A.clearMainFrameSlot());
         };
         showRPCDisconnectErrorUI(e) {
             let { code: t, message: n } = e,
-                r = `${S.intl.formatToPlainString(S.t.hbiAO6, { code: t })}: ${n}`;
-            (0, i.P0)({ text: r, variant: "critical" });
+                i = `${S.intl.formatToPlainString(S.t.hbiAO6, { code: t })}: ${n}`;
+            (0, r.P0)({ text: i, variant: "critical" });
         }
     })();

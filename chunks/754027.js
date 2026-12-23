@@ -40,11 +40,10 @@ n.d(
             );
         },
         Th: function (e) {
-            let t = r.A.getFrame((0, s.VA)(e, s.ZN));
-            return null != t && null == (0, s.zB)(t) ? t : void 0;
+            return r.A.getFrame((0, s.VA)(e, o));
         },
         UT: function (e) {
-            return e.surface.type === i.U.OVERLAY && null == (0, s.zB)(e);
+            return e.surface.type === i.U.OVERLAY && "0" === e.surface.ticketChannelId;
         },
         Vt: function (e) {
             return _.get(e);

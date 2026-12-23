@@ -39,7 +39,7 @@ n.d(
                 case l.U.VOICE_CHANNEL:
                     return E(`voice-channel:${e}:${t.channelId}`, t.instanceKey);
                 case l.U.OVERLAY:
-                    return `overlay:${e}`;
+                    return E(`overlay:${e}`, t.ticketChannelId);
                 case l.U.INTERACTION_MODAL:
                     s()(!1, "A Frame cannot be launched at an INTERACTION_MODAL surface");
             }

@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700745, Version Hash: a8a08e0df686aa8e450b5e4721c7bed0309a70f3`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 700769, Version Hash: aa8e0db4e3050f0d6b55dc126c6bd4deb6f369d1`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700745";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "700769";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -19171,7 +19171,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700745" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "700769" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -37652,7 +37652,7 @@ var bi = n(493490),
     ba = n(681971),
     bs = n(207228);
 function bl(e) {
-    if ((0, br.fX)(e.applicationId)) return "ready";
+    if ((0, Cr.UT)(e)) return (0, br.fX)(e.applicationId) ? "ready" : "no_game";
     let { state: t } = (0, L6.Cp)(e.applicationId, "screen_capture");
     return "unsupported" === t || e.surface.type !== y9.U.OVERLAY
         ? "unsupported"
@@ -37669,7 +37669,7 @@ function bl(e) {
               : "unsupported";
 }
 function bo(e) {
-    e.surface.type === y9.U.OVERLAY &&
+    !(e.surface.type !== y9.U.OVERLAY || (0, Cr.UT)(e)) &&
         (0, L3.yG)("screen_capture") &&
         G.h.dispatch({ type: "CONJURE_SNAPSHOT_REQUESTED", applicationId: e.applicationId });
 }
@@ -43540,6 +43540,7 @@ let PH = { [No.sm.ANY]: [No.W_, No.VH] },
             handler(e) {
                 let { socket: t, args: n } = e,
                     { frame: i } = (0, yK.Ay)(t);
+                if ((0, Cr.UT)(i)) return { status: "no_game" };
                 bo(i);
                 let r = bl(i);
                 if ("unsupported" === r || "permission_required" === r || "permission_denied" === r)
