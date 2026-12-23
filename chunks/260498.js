@@ -21,22 +21,26 @@ let d = new Map(),
     p = !1,
     m = null,
     g = 0,
-    T = new Map();
-function S(e, t) {
+    T = new Map(),
+    S = new Map();
+function N(e, t) {
     return null != t && t < (T.get(e) ?? 0);
 }
-let N = 0,
-    C = !1,
-    O = null,
+function C(e, t) {
+    return null != t && t < (S.get(e) ?? 0);
+}
+let O = 0,
     R = !1,
     y = null,
-    L = new Set(),
-    b = new Map(),
-    D = "unattempted";
-function v(e) {
+    L = !1,
+    b = null,
+    D = new Set(),
+    v = new Map(),
+    P = "unattempted";
+function M(e) {
     return l(e) || h.has(e.id);
 }
-class P extends i.Ay.Store {
+class U extends i.Ay.Store {
     initialize() {
         this.waitFor(a.default);
     }
@@ -44,10 +48,10 @@ class P extends i.Ay.Store {
         return Array.from(d.values()).filter(l);
     }
     getRailProjects() {
-        return Array.from(d.values()).filter(v);
+        return Array.from(d.values()).filter(M);
     }
     isRailProject(e) {
-        return v(e);
+        return M(e);
     }
     getUnloadedParticipatingProjectIds() {
         return Array.from(h).filter((e) => !d.has(e));
@@ -56,13 +60,13 @@ class P extends i.Ay.Store {
         return I.has(e);
     }
     hasFetchedOwnedProjects() {
-        return C;
+        return R;
     }
     isReconnectListPending() {
         return p;
     }
     getSessionGeneration() {
-        return N;
+        return O;
     }
     getSavesCompleted() {
         return g;
@@ -71,10 +75,10 @@ class P extends i.Ay.Store {
         return m;
     }
     getMaxProjects() {
-        return O;
+        return y;
     }
     hasFetchedProjectLimit() {
-        return R;
+        return L;
     }
     getProject(e) {
         return d.get(e) ?? null;
@@ -110,25 +114,25 @@ class P extends i.Ay.Store {
         return E.get(e) ?? null;
     }
     getProjectsFetchState() {
-        return y;
+        return b;
     }
     hasFetchedGuildProjects(e) {
-        return L.has(e);
+        return D.has(e);
     }
     getGuildProjectsFetchState(e) {
-        return b.get(e) ?? "unattempted";
+        return v.get(e) ?? "unattempted";
     }
     getOwnedProjectsFetchState() {
-        return D;
+        return P;
     }
     isConjureProjectApplication(e) {
         return null != e && null != this.findProjectByApplicationId(e);
     }
 }
-let M = new P(r.h, {
+let w = new U(r.h, {
     LOGOUT: function () {
         if (
-            (N++,
+            (O++,
             0 === d.size &&
                 0 === u.size &&
                 0 === c.size &&
@@ -139,11 +143,12 @@ let M = new P(r.h, {
                 0 === I.size &&
                 !p &&
                 null == m &&
-                0 === L.size &&
+                0 === D.size &&
+                null == b &&
                 null == y &&
-                null == O &&
-                !R &&
-                0 === T.size)
+                !L &&
+                0 === T.size &&
+                0 === S.size)
         )
             return !1;
         (d.clear(),
@@ -157,25 +162,26 @@ let M = new P(r.h, {
             I.clear(),
             (p = !1),
             (m = null),
-            L.clear(),
-            b.clear(),
-            (y = null),
-            (C = !1),
-            (D = "unattempted"),
-            (O = null),
+            D.clear(),
+            v.clear(),
+            (b = null),
             (R = !1),
-            T.clear());
+            (P = "unattempted"),
+            (y = null),
+            (L = !1),
+            T.clear(),
+            S.clear());
     },
     CONJURE_PROJECTS_FETCH_START: function (e) {
         let { guildId: t } = e;
-        null != t ? b.set(t, "loading") : ((D = "loading"), (p = !1), (y = { type: "loading" }));
+        null != t ? v.set(t, "loading") : ((P = "loading"), (p = !1), (b = { type: "loading" }));
     },
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
         let { projects: t, guildId: n, savesCompletedAtRequest: i } = e,
             r = new Set(t.map((e) => e.id));
         for (let [e, t] of d)
             !(r.has(e) || A.has(e)) && (l(t) || (null != n && t.guild_id === n)) && (d.delete(e), I.delete(e));
-        for (let e of t) ((null != d.get(e.id) && S(e.id, i)) || d.set(e.id, e), A.delete(e.id));
+        for (let e of t) C(e.id, i) || ((null != d.get(e.id) && N(e.id, i)) || d.set(e.id, e), A.delete(e.id));
         for (let e of ((function (e) {
             for (let t of e) !0 === t.running ? I.add(t.id) : I.delete(t.id);
         })(t),
@@ -183,14 +189,14 @@ let M = new P(r.h, {
             d.has(e) || u.delete(e);
         for (let [e, t] of c) d.has(t) || c.delete(e);
         if (null != n) {
-            (L.add(n), b.set(n, "success"));
+            (D.add(n), v.set(n, "success"));
             return;
         }
-        ((C = !0), (D = "success"), (y = { type: "success", fetchedAt: Date.now() }));
+        ((R = !0), (P = "success"), (b = { type: "success", fetchedAt: Date.now() }));
     },
     CONJURE_PROJECTS_FETCH_FAIL: function (e) {
         let { guildId: t } = e;
-        null != t ? b.set(t, "error") : ((D = "error"), (y = { type: "error", fetchedAt: Date.now() }));
+        null != t ? v.set(t, "error") : ((P = "error"), (b = { type: "error", fetchedAt: Date.now() }));
     },
     CONJURE_PARTICIPATING_PROJECTS_MARK: function (e) {
         let { projectIds: t } = e,
@@ -220,19 +226,19 @@ let M = new P(r.h, {
     },
     CONNECTION_OPEN: function () {
         if (0 === I.size) return !1;
-        (I.clear(), C && (p = !0));
+        (I.clear(), R && (p = !0));
     },
     CONJURE_PROJECT_LIMIT_FETCH_SETTLE: function (e) {
         let { maxProjects: t } = e;
-        ((O = t), (R = !0));
+        ((y = t), (L = !0));
     },
     CONJURE_PROJECT_CREATE_SUCCESS: function (e) {
         let { project: t } = e;
-        (d.set(t.id, t), A.add(t.id));
+        (S.delete(t.id), d.set(t.id, t), A.add(t.id));
     },
     CONJURE_PROJECT_UPDATE_SUCCESS: function (e) {
         let { project: t, saved: n, savesCompletedAtRequest: i } = e;
-        if (S(t.id, i)) return !1;
+        if (C(t.id, i) || N(t.id, i)) return !1;
         (d.set(t.id, t), !0 === n && T.set(t.id, ++g));
     },
     CONJURE_PROJECT_INTEGRATION_STATUS_UPDATE: function (e) {
@@ -244,8 +250,9 @@ let M = new P(r.h, {
         f.add(t);
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
-        let { projectId: t } = e;
-        for (let [e, n] of (f.delete(t), d.delete(t), A.delete(t), u.delete(t), c)) n === t && c.delete(e);
+        let { projectId: t, forgotten: n } = e;
+        for (let [e, i] of (!0 !== n && S.set(t, ++g), f.delete(t), d.delete(t), A.delete(t), u.delete(t), c))
+            i === t && c.delete(e);
         (_ === t && (_ = null), E.delete(t), h.delete(t), I.delete(t));
     },
     CONJURE_PROJECT_DELETE_FAIL: function (e) {
@@ -283,7 +290,7 @@ n.d(
     t,
     {},
     {
-        Ay: M,
+        Ay: w,
         H_: function (e) {
             return !(0, s.Um)(e) && (l(e) || o(e) || (0, s.XE)(e));
         },

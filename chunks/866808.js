@@ -11,7 +11,7 @@ var i = n(73153),
     E = n(652215),
     f = n(165610);
 class A extends a.A {
-    actions = { GUILD_DELETE: m, CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS: g };
+    actions = { GUILD_DELETE: m, CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS: g, CONJURE_PROJECT_DELETE_SUCCESS: T };
 }
 let h = new A();
 function I(e) {
@@ -52,5 +52,15 @@ function g(e) {
             );
         }),
     );
+}
+function T(e) {
+    let { projectId: t, forgotten: n } = e;
+    !0 === n ||
+        p(
+            I((e) => {
+                let { meta: n } = e;
+                return n.projectId === t;
+            }),
+        );
 }
 n.d(t, {}, { A: h });

@@ -77,7 +77,7 @@ let a = {
     ConjureProjectReconnectManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(10341).A },
     ConjureProjectRemovalManager: { actions: ["CONJURE_PROJECT_UPDATE"], inlineRequire: () => n(316628).A },
     ConjureServerOverlayWidgetsManager: {
-        actions: ["CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS", "GUILD_DELETE"],
+        actions: ["CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS", "GUILD_DELETE", "CONJURE_PROJECT_DELETE_SUCCESS"],
         inlineRequire: () => n(866808).A,
     },
     ConjureTurnNotificationManager: {

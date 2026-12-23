@@ -1,7 +1,7 @@
 var i = n(158390),
     s = n(73153),
-    l = n(688954),
-    r = n(513845),
+    r = n(688954),
+    l = n(513845),
     a = n(442331),
     u = n(661095),
     c = n(934375);
@@ -15,7 +15,7 @@ async function h(e, t) {
     try {
         await (async function (e) {
             let t = o.get(e) ?? 0,
-                n = await (0, l.h)(e, "/agent/settings");
+                n = await (0, r.h)(e, "/agent/settings");
             if (!n.ok) throw Error(`settings fetch failed (${n.status})`);
             let i = await n.json();
             if ((o.get(e) ?? 0) === t || null == a.A.getSettings(e)) {
@@ -54,18 +54,18 @@ function g(e) {
             t);
     if (n.inFlight || n.backoff.pending || null != n.deferred) return;
     (s.h.dispatch({ type: "CONJURE_SETTINGS_LOAD_STATE_SET", projectId: e, state: "loading" }), (n.retries = 0));
-    let l = n.lastFetchAt + 5e3 - Date.now();
-    if (l > 0) {
+    let r = n.lastFetchAt + 5e3 - Date.now();
+    if (r > 0) {
         n.deferred = setTimeout(() => {
             ((n.deferred = null), h(e, n));
-        }, l);
+        }, r);
         return;
     }
     h(e, n);
 }
 n.d(
     t,
-    {},
+    { go: () => c.go },
     {
         WO: {
             settings(e, t) {
@@ -81,7 +81,7 @@ n.d(
                             connections: e.connections,
                         },
                     }),
-                    !0 === e.values_changed && (0, r.BD)(n));
+                    !0 === e.values_changed && (0, l.BD)(n));
             },
         },
         fD: g,
@@ -89,7 +89,7 @@ n.d(
             for (let t of e) "failed" === a.A.getLoadState(t) && g(t);
         },
         nU: async function (e, t) {
-            let n = await (0, l.h)(e, "/agent/settings", { method: "PUT", json: t });
+            let n = await (0, r.h)(e, "/agent/settings", { method: "PUT", json: t });
             if (!n.ok) {
                 let e = null;
                 if (400 === n.status || 409 === n.status)
@@ -104,14 +104,14 @@ n.d(
                 i = await n.json();
             } catch {}
             f(e);
-            let r = a.A.getSettings(e);
+            let l = a.A.getSettings(e);
             return (
-                null != r &&
+                null != l &&
                     null != t.values &&
                     s.h.dispatch({
                         type: "CONJURE_SETTINGS_SET",
                         projectId: e,
-                        settings: { ...r, values: (0, u.yj)(r.values, t.values) },
+                        settings: { ...l, values: (0, u.yj)(l.values, t.values) },
                     }),
                 { rebuildRequired: i?.rebuild_required === !0 }
             );
@@ -119,7 +119,7 @@ n.d(
         ss: function (e) {
             !(async function () {
                 try {
-                    let t = await (0, l.h)(e, "/agent/rebuild", { method: "POST" });
+                    let t = await (0, r.h)(e, "/agent/rebuild", { method: "POST" });
                     t.ok || console.warn("[conjure] settings rebuild request failed", e, t.status);
                 } catch (t) {
                     console.warn("[conjure] settings rebuild request failed", e, t);

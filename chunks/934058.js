@@ -11,17 +11,18 @@ let u = [],
     E = u,
     f = !1,
     A = 0,
-    h = 0;
-function I() {
+    h = 0,
+    I = new Set();
+function p() {
     let e = new Set(E.map((e) => e.application_id));
     return s.Ay.getOwnedProjects().filter((t) => (0, l.j)(t) && !e.has(t.application_id));
 }
-function p(e, t) {
+function m(e, t) {
     return e.length === t.length && e.every((e, n) => e === t[n]);
 }
-function m() {
+function g() {
     let e = s.Ay.getOwnedProjects().filter(l.o);
-    p(e, _) || (_ = 0 === e.length ? u : e);
+    m(e, _) || (_ = 0 === e.length ? u : e);
     let t = new Set(_.map((e) => e.application_id)),
         n = (function () {
             let e = new Set();
@@ -31,26 +32,26 @@ function m() {
             }
             return e;
         })(),
-        i = [..._, ...[...E, ...I()].filter((e) => !t.has(e.application_id) && n.has(e.application_id))];
-    p(i, c) || (c = 0 === i.length ? u : i);
+        i = [..._, ...[...E, ...p()].filter((e) => !t.has(e.application_id) && n.has(e.application_id))];
+    m(i, c) || (c = 0 === i.length ? u : i);
 }
-function g() {
+function T() {
     let e = c;
-    return (m(), c !== e);
+    return (g(), c !== e);
 }
-function T(e) {
+function S(e) {
     let { guildId: t } = e;
-    if (![...E, ...I()].some((e) => e.guild_id === t)) return !1;
+    if (![...E, ...p()].some((e) => e.guild_id === t)) return !1;
     h++;
 }
-class S extends i.Ay.Store {
+class N extends i.Ay.Store {
     static displayName = "ConjureOverlayWidgetsStore";
     initialize() {
         (this.waitFor(s.Ay, a.A),
             a.A.initializeIfNeeded(),
-            m(),
-            this.syncWith([s.Ay], () => (m(), !0)),
-            this.syncWith([a.A], g));
+            g(),
+            this.syncWith([s.Ay], () => (g(), !0)),
+            this.syncWith([a.A], T));
     }
     getProjects() {
         return c;
@@ -80,29 +81,37 @@ class S extends i.Ay.Store {
         return A;
     }
 }
-let N = new S(r.h, {
+let C = new N(r.h, {
     CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS: function (e) {
         let { projects: t, projectIds: n } = e,
             i = null != n ? new Set([...n, ...t.map((e) => e.id)]) : null,
-            r = [...(null != i ? E.filter((e) => !i.has(e.id)) : []), ...t.filter(l.j)];
-        ((E = 0 === r.length ? u : r), (f = !0), (A = 0), m());
+            r = [...(null != i ? E.filter((e) => !i.has(e.id)) : []), ...t.filter((e) => !I.has(e.id) && (0, l.j)(e))];
+        ((E = 0 === r.length ? u : r), (f = !0), (A = 0), g());
     },
     CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_FAIL: function () {
         A++;
     },
-    INTEGRATION_DELETE: T,
-    GUILD_INTEGRATIONS_UPDATE: T,
+    INTEGRATION_DELETE: S,
+    GUILD_INTEGRATIONS_UPDATE: S,
     CONJURE_SERVER_OVERLAY_WIDGETS_GUILD_REMOVE: function (e) {
         let { guildId: t } = e,
             n = E.filter((e) => e.guild_id !== t);
         if (n.length === E.length) return !1;
-        ((E = 0 === n.length ? u : n), m());
+        ((E = 0 === n.length ? u : n), g());
+    },
+    CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
+        let { projectId: t, forgotten: n } = e;
+        if (!0 === n) return !1;
+        I.add(t);
+        let i = E.filter((e) => e.id !== t);
+        if (i.length === E.length) return !1;
+        ((E = 0 === i.length ? u : i), g());
     },
     CONNECTION_OPEN: function () {
-        ((f = !1), (A = 0), h++, m());
+        ((f = !1), (A = 0), h++, g());
     },
     LOGOUT: function () {
-        ((c = u), (_ = u), (E = u), (f = !1), (A = 0), h++);
+        ((c = u), (_ = u), (E = u), (f = !1), (A = 0), h++, I.clear());
     },
 });
-n.d(t, {}, { A: N });
+n.d(t, {}, { A: C });

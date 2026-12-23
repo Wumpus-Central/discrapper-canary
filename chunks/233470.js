@@ -175,7 +175,7 @@ function j(e) {
     return e.generation === D.Ay.getSessionGeneration() && e.userId === (I.default.getCurrentUser()?.id ?? null);
 }
 function W(e) {
-    d.h.dispatch({ type: "CONJURE_PROJECT_DELETE_SUCCESS", projectId: e });
+    d.h.dispatch({ type: "CONJURE_PROJECT_DELETE_SUCCESS", projectId: e, forgotten: !0 });
 }
 let Y = new i.A(3e4, 3e5),
     K = null,

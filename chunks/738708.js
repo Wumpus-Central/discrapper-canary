@@ -1,0 +1,18 @@
+e.exports = {
+    Nr: "card_OjQA3T",
+    MY: "cardHeader_OjQA3T",
+    Z2: "appIcon_OjQA3T",
+    ZF: "cardSwitch_OjQA3T",
+    PP: "creatorRow_OjQA3T",
+    zl: "creatorTrigger_OjQA3T",
+    UX: "cardFooter_OjQA3T",
+    gH: "gamesSummary_OjQA3T",
+    dM: "gamesIcon_OjQA3T",
+    tN: "gameList_OjQA3T",
+    H5: "gameTag_OjQA3T",
+    eB: "cardActions_OjQA3T",
+    fN: "gamesEditor_OjQA3T",
+    QJ: "gamesEditorActions_OjQA3T",
+    oH: "serverHeading_OjQA3T",
+    bQ: "serverIcon_OjQA3T",
+};
