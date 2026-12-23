@@ -700,16 +700,11 @@
     display: flex;
     flex: 0 0 auto;
     gap: var(--space-8);
-    margin-block-end: var(--space-8);
     padding-block: var(--space-6);
     padding-inline: var(--space-12)
 }
 
-.barWithActions__a4uat {
-    padding-block: var(--space-4);
-    padding-inline-end: var(--space-4)
-}
-
+.bar__a4uat,
 .notice__a4uat {
     margin-block-end: var(--space-8)
 }
@@ -731,13 +726,6 @@
     flex-wrap: wrap;
     min-width: 0;
     row-gap: var(--space-4)
-}
-
-.actions__a4uat {
-    align-items: center;
-    display: flex;
-    flex: 0 0 auto;
-    gap: var(--space-4)
 }
 
 .card_IL4opx {
@@ -1114,4 +1102,4 @@
     padding: 0
 }
 
-/*# sourceMappingURL=2b0e27185cb25262.css.map*/
+/*# sourceMappingURL=55cdceb92ab79e7a.css.map*/

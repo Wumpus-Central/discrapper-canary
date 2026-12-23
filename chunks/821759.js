@@ -41,10 +41,6 @@ n.d(
                 let { projectId: n } = t;
                 r.h.dispatch({ type: "CONJURE_DOWNSTREAM_UPDATES_SET", projectId: n, event: e });
             },
-            upstream_update(e, t) {
-                let { projectId: n } = t;
-                r.h.dispatch({ type: "CONJURE_UPSTREAM_UPDATE_SET", projectId: n, event: e });
-            },
         },
     },
 );
