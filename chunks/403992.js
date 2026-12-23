@@ -14046,7 +14046,7 @@ let fR = (0, ic.mj)({
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-var fL = n(576100),
+var fL = n(353719),
     fU = n(818946),
     fG = n(778705),
     fM = n(832946),
