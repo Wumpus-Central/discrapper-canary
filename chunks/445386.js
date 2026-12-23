@@ -3,39 +3,41 @@ var l,
     i = n(582128),
     a = n(855986),
     r = n(737992),
-    o = n(127334),
-    u = n(892414),
-    d = n(908744),
-    c = n(918243),
-    m = n(348049),
-    h = n(348279),
-    x = n(132977);
-function p(e) {
+    o = n(267102),
+    u = n(127334),
+    d = n(892414),
+    c = n(908744),
+    m = n(918243),
+    h = n(348049),
+    x = n(348279),
+    p = n(652215),
+    C = n(132977);
+function f(e) {
     let {
             id: t,
-            messageId: u,
-            channelId: m,
+            messageId: o,
+            channelId: d,
             width: h,
-            height: p,
-            source: C,
+            height: x,
+            source: p,
             onContextMenu: f,
             children: g,
             kind: I,
         } = e,
         A = i.useRef(null),
         j = (l || (l = n.t(i, 2))).useContext(r.W)?.ref,
-        _ = (0, a.bG)([d.A], () => d.A.getSession(t)?.layout, [t]),
-        { kind: E, key: y } = C;
+        _ = (0, a.bG)([c.A], () => c.A.getSession(t)?.layout, [t]),
+        { kind: E, key: y } = p;
     return (
         i.useLayoutEffect(() => {
             let e = A.current;
             null != e &&
-                (0, o.MV)({
+                (0, u.MV)({
                     id: t,
-                    messageId: u,
-                    channelId: m,
+                    messageId: o,
+                    channelId: d,
                     width: h,
-                    height: p,
+                    height: x,
                     target: e,
                     content: g,
                     kind: I,
@@ -43,18 +45,18 @@ function p(e) {
                     source: { kind: E, key: y },
                     onContextMenu: f,
                 });
-        }, [t, u, m, h, p, E, y, f, g, I, j]),
+        }, [t, o, d, h, x, E, y, f, g, I, j]),
         i.useLayoutEffect(() => {
             let e = A.current;
             return () => {
-                null != e && (0, o.Cb)(t, e);
+                null != e && (0, u.Cb)(t, e);
             };
         }, [t]),
         (0, s.jsx)("div", {
             ref: A,
-            className: x.aC,
+            className: C.aC,
             "data-media-slot-reserved": null != _,
-            style: (0, c.ce)(_, "embed" === E),
+            style: (0, m.ce)(_, "embed" === E),
         })
     );
 }
@@ -63,13 +65,18 @@ n.d(
     {},
     {
         A: function (e) {
-            let t = (0, h.iL)(),
-                n = i.useContext(u.zR),
-                l = i.useContext(u.Qc),
-                a = "iframe" === e.kind && !("moveBefore" in Element.prototype);
-            return !t || null != n || null == l || e.disabled || a
-                ? e.children
-                : (0, s.jsx)(p, { ...e, id: (0, m.Am)(l, e.id) });
+            let t = (0, x.iL)(),
+                n = (0, o.Us)(),
+                l = i.useContext(d.zR),
+                a = i.useContext(d.Qc);
+            return ("iframe" !== e.kind || "moveBefore" in Element.prototype) &&
+                t &&
+                n === p.BRT.APP &&
+                null == l &&
+                null != a &&
+                !e.disabled
+                ? (0, s.jsx)(f, { ...e, id: (0, h.Am)(a, e.id) })
+                : e.children;
         },
     },
 );

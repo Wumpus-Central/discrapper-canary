@@ -1,52 +1,56 @@
 var i = n(855986),
     l = n(73153),
-    s = n(155718),
-    r = n(734057),
-    a = n(446146),
-    o = n(972150);
-function u(e) {
+    r = n(155718),
+    s = n(293432),
+    a = n(734057),
+    o = n(309010),
+    u = n(446146),
+    h = n(972150),
+    d = n(652215);
+function c(e) {
     null != e.stop ? e.stop() : e.media?.pause();
 }
-let h = new Map();
-function d(e) {
-    let t = h.get(e);
-    (h.delete(e), null != t && u(t));
-}
-function c(e) {
-    null == e.target ? d(e.id) : (h.set(e.id, { ...e, playing: !1, retained: !1 }), u(e));
-}
-function m() {
-    if (0 === h.size) return !1;
-    for (let e of h.keys()) d(e);
-}
+let m = new Map();
 function E(e) {
-    let t = !1;
-    for (let n of h.values()) e(n) && (d(n.id), (t = !0));
-    return t;
+    let t = m.get(e);
+    (m.delete(e), null != t && c(t));
 }
 function f(e) {
-    let { channel: t } = e;
-    return E((e) => e.channelId === t.id || e.parentId === t.id);
+    null == e.target ? E(e.id) : (m.set(e.id, { ...e, playing: !1, retained: !1 }), c(e));
 }
-class p extends i.Ay.Store {
+function p() {
+    if (0 === m.size) return !1;
+    for (let e of m.keys()) E(e);
+}
+function S(e) {
+    let t = !1;
+    for (let n of m.values()) e(n) && (E(n.id), (t = !0));
+    return t;
+}
+function g(e) {
+    let { channel: t } = e;
+    return S((e) => e.channelId === t.id || e.parentId === t.id);
+}
+class _ extends i.Ay.Store {
     initialize() {
-        this.waitFor(r.A);
+        this.waitFor(a.A, s.A, o.Ay);
     }
     static displayName = "AttachmentMediaHostStore";
     getSession(e) {
-        return h.get(e);
+        return m.get(e);
     }
     getSessionIds() {
-        return [...h.keys()];
+        return [...m.keys()];
     }
 }
-let S = new p(l.h, {
+let I = new _(l.h, {
     MEDIA_PIP_SESSION_REGISTER: function (e) {
-        let { session: t } = e,
-            n = h.get(t.id),
-            i = n?.node ?? new a.M(),
-            l = null == n ? r.A.getChannel(t.channelId) : null;
-        h.set(t.id, {
+        let { session: t } = e;
+        if (null != t.target && t.target.ownerDocument !== document) return !1;
+        let n = m.get(t.id),
+            i = n?.node ?? new u.M(),
+            l = null == n ? a.A.getChannel(t.channelId) : null;
+        m.set(t.id, {
             ...n,
             playing: n?.playing ?? !1,
             node: i,
@@ -56,65 +60,70 @@ let S = new p(l.h, {
     },
     MEDIA_PIP_SESSION_DETACH: function (e) {
         let { id: t, target: n } = e,
-            i = h.get(t);
+            i = m.get(t);
         if (i?.target !== n) return !1;
+        if (s.A.getWindowOpen(d.MLl.CHANNEL_CALL_POPOUT)) {
+            let e = o.Ay.getVoiceChannelId(),
+                n = null != e ? a.A.getChannel(e) : null;
+            if (n?.guild_id != null && t.startsWith(`chat:${n.id}:`)) return void E(t);
+        }
         if (i.playing || i.retained) {
-            let e = o.BC.isFrozen(i.node.element);
+            let e = h.BC.isFrozen(i.node.element);
             (!e && n.contains(i.node.element) && i.node.park(),
-                h.set(t, { ...i, target: null, retained: i.retained || e }));
-        } else d(t);
+                m.set(t, { ...i, target: null, retained: i.retained || e }));
+        } else E(t);
     },
     MEDIA_PIP_SESSION_RETAIN: function (e) {
         let { id: t } = e,
-            n = h.get(t);
+            n = m.get(t);
         if (null == n) return !1;
-        for (let e of h.values())
-            e.id !== t && e.retained && (null == e.target ? d(e.id) : h.set(e.id, { ...e, retained: !1 }));
-        h.set(t, { ...n, retained: !0 });
+        for (let e of m.values())
+            e.id !== t && e.retained && (null == e.target ? E(e.id) : m.set(e.id, { ...e, retained: !1 }));
+        m.set(t, { ...n, retained: !0 });
     },
     MEDIA_PIP_SESSION_RESEAT: function (e) {
         let { id: t } = e,
-            n = h.get(t);
+            n = m.get(t);
         if (!n?.retained) return !1;
-        h.set(t, { ...n, retained: !1 });
+        m.set(t, { ...n, retained: !1 });
     },
     MEDIA_PIP_SESSION_CLOSE: function (e) {
         let { id: t } = e,
-            n = h.get(t);
+            n = m.get(t);
         if (null == n) return !1;
-        c(n);
+        f(n);
     },
     MEDIA_PIP_SESSION_LAYOUT_UPDATE: function (e) {
         let { id: t, layout: n } = e,
-            i = h.get(t);
+            i = m.get(t);
         if (null == i) return !1;
-        h.set(t, { ...i, layout: n });
+        m.set(t, { ...i, layout: n });
     },
     MEDIA_PIP_SESSION_STOP_UPDATE: function (e) {
         let { id: t, stop: n } = e,
-            i = h.get(t);
+            i = m.get(t);
         return (null != i && (i.stop = n), !1);
     },
     MEDIA_PIP_SESSION_PLAYBACK_UPDATE: function (e) {
         let { id: t, media: n, playing: i } = e,
-            l = h.get(t);
+            l = m.get(t);
         if (null == l) return !1;
-        if ((h.set(t, { ...l, media: n, playing: i }), i))
-            for (let e of h.values()) e.id !== t && (e.playing || e.retained) && c(e);
-        else null != l.target || l.retained || d(t);
+        if ((m.set(t, { ...l, media: n, playing: i }), i))
+            for (let e of m.values()) e.id !== t && (e.playing || e.retained) && f(e);
+        else null != l.target || l.retained || E(t);
     },
-    MEDIA_PIP_SESSIONS_CLEAR: m,
+    MEDIA_PIP_SESSIONS_CLEAR: p,
     MESSAGE_DELETE: function (e) {
         let { id: t } = e;
-        return E((e) => e.messageId === t);
+        return S((e) => e.messageId === t);
     },
     MESSAGE_DELETE_BULK: function (e) {
         let { ids: t } = e;
-        return E((e) => t.includes(e.messageId));
+        return S((e) => t.includes(e.messageId));
     },
     MESSAGE_UPDATE: function (e) {
         let { message: t } = e;
-        return E(
+        return S(
             (e) =>
                 e.messageId === t.id &&
                 (function (e, t) {
@@ -130,7 +139,7 @@ let S = new p(l.h, {
                                 !(function e(t, n) {
                                     return t.some(
                                         (t) =>
-                                            (t.type === s.I5.MEDIA_GALLERY && t.items.some((e) => e.media.url === n)) ||
+                                            (t.type === r.I5.MEDIA_GALLERY && t.items.some((e) => e.media.url === n)) ||
                                             ("components" in t && Array.isArray(t.components) && e(t.components, n)),
                                     );
                                 })(t.components, i)
@@ -139,12 +148,18 @@ let S = new p(l.h, {
                 })(e.source, t),
         );
     },
-    CHANNEL_DELETE: f,
-    THREAD_DELETE: f,
+    CHANNEL_CALL_POPOUT_WINDOW_OPEN: function (e) {
+        let { channel: t } = e,
+            n = !1;
+        for (let e of m.values()) e.id.startsWith(`chat:${t.id}:`) && null == e.target && (f(e), (n = !0));
+        return n;
+    },
+    CHANNEL_DELETE: g,
+    THREAD_DELETE: g,
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        return (!("unavailable" in t) || !0 !== t.unavailable) && E((e) => e.guildId === t.id);
+        return (!("unavailable" in t) || !0 !== t.unavailable) && S((e) => e.guildId === t.id);
     },
-    LOGOUT: m,
+    LOGOUT: p,
 });
-n.d(t, {}, { A: S });
+n.d(t, {}, { A: I });
