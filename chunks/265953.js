@@ -1,6 +1,6 @@
 (r(323874), r(14289), r(35956));
 let p = new URL(r(15430), r.b).href,
-    n = {
+    f = {
         c: new URL(r(567310), r.b).href,
         "c-sharp": new URL(r(965225), r.b).href,
         cpp: new URL(r(410390), r.b).href,
@@ -14,6 +14,7 @@ let p = new URL(r(15430), r.b).href,
         html: new URL(r(735506), r.b).href,
         java: new URL(r(8553), r.b).href,
         javascript: new URL(r(36008), r.b).href,
+        jinja2: new URL(r(829079), r.b).href,
         json: new URL(r(552643), r.b).href,
         kotlin: new URL(r(60226), r.b).href,
         lua: new URL(r(852087), r.b).href,
@@ -21,7 +22,9 @@ let p = new URL(r(15430), r.b).href,
         markdown: new URL(r(889270), r.b).href,
         markdown_inline: new URL(r(873964), r.b).href,
         objc: new URL(r(881435), r.b).href,
+        php: new URL(r(676673), r.b).href,
         python: new URL(r(223395), r.b).href,
+        ruby: new URL(r(628033), r.b).href,
         rust: new URL(r(801575), r.b).href,
         scala: new URL(r(14207), r.b).href,
         scss: new URL(r(184309), r.b).href,
@@ -31,4 +34,4 @@ let p = new URL(r(15430), r.b).href,
         typescript: new URL(r(337768), r.b).href,
         vue: new URL(r(840017), r.b).href,
     };
-r.d(b, {}, { grammarUrls: n, runtimeUrl: p });
+r.d(b, {}, { grammarUrls: f, runtimeUrl: p });
