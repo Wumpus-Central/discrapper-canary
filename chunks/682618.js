@@ -100,20 +100,21 @@ async function p(e, t) {
                     n = e ?? o.default.getCurrentUser()?.id;
                 if (null == n) return Promise.resolve();
                 if (!0 !== t.isAutomatic) return I(n, t);
-                let i = _.get(n)?.request;
-                if (null != i) return i;
+                let i = _.get(n);
+                if (null != i && (null == t.startedAfter || i.startedAt > t.startedAfter)) return i.request;
                 let r = E.get(n)?.gateUntil ?? 0;
-                if (Date.now() < r)
+                if (!0 !== t.ignoreBackoff && Date.now() < r)
                     return (s.h.dispatch({ type: "BADGE_DIRECTORY_FETCH_FAILURE", userId: n }), Promise.resolve());
                 let a = Symbol(),
-                    l = (async () => {
+                    l = Date.now(),
+                    d = (async () => {
                         try {
                             await I(n, t);
                         } finally {
                             _.get(n)?.token === a && _.delete(n);
                         }
                     })();
-                return (_.set(n, { request: l, token: a }), l);
+                return (_.set(n, { request: d, token: a, startedAt: l }), d);
             },
             o0: p,
             zd: async function (e) {
