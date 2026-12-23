@@ -1679,10 +1679,10 @@ function iP(e) {
                             n.e(900361),
                             n.e(811310),
                             n.e(21921),
+                            n.e(763096),
                             n.e(942724),
                             n.e(161275),
                             n.e(761253),
-                            n.e(763096),
                             n.e(940258),
                             n.e(858164),
                             n.e(362274),
@@ -5009,10 +5009,10 @@ function aM(e) {
                     n.e(391763),
                     n.e(21921),
                     n.e(844780),
+                    n.e(763096),
                     n.e(942724),
                     n.e(161275),
                     n.e(761253),
-                    n.e(763096),
                     n.e(940258),
                     n.e(858164),
                     n.e(362274),
@@ -5128,10 +5128,10 @@ function aM(e) {
                     n.e(531741),
                     n.e(858337),
                     n.e(652212),
-                    n.e(356664),
                     n.e(465157),
                     n.e(660249),
                     n.e(612287),
+                    n.e(356664),
                     n.e(720064),
                     n.e(733416),
                     n.e(97210),
@@ -5216,7 +5216,6 @@ function aM(e) {
                     n.e(583518),
                     n.e(836150),
                     n.e(472789),
-                    n.e(967874),
                     n.e(431714),
                     n.e(888782),
                     n.e(803191),
@@ -5225,6 +5224,7 @@ function aM(e) {
                     n.e(940248),
                     n.e(365074),
                     n.e(294607),
+                    n.e(967874),
                     n.e(137937),
                     n.e(100126),
                     n.e(91145),
@@ -5255,7 +5255,6 @@ function aM(e) {
                     n.e(70008),
                     n.e(74855),
                     n.e(277016),
-                    n.e(899202),
                     n.e(512162),
                     n.e(884601),
                     n.e(866008),
@@ -5274,11 +5273,11 @@ function aM(e) {
                     n.e(961531),
                     n.e(643104),
                     n.e(710014),
-                    n.e(736621),
                     n.e(561622),
                     n.e(517583),
                     n.e(508263),
                     n.e(66580),
+                    n.e(899202),
                     n.e(655602),
                     n.e(466147),
                     n.e(462984),
@@ -5288,6 +5287,7 @@ function aM(e) {
                     n.e(180149),
                     n.e(10622),
                     n.e(717460),
+                    n.e(736621),
                     n.e(461437),
                     n.e(143302),
                     n.e(256373),
@@ -5970,9 +5970,14 @@ function oL() {
             (e({ action: "PRESS_ADD_WIDGET" }),
                 (0, t4.mM)(
                     async () => {
-                        let { default: t } = await Promise.all([n.e(546547), n.e(487697), n.e(714334)]).then(
-                            n.bind(n, 715693),
-                        );
+                        let { default: t } = await Promise.all([
+                            n.e(546547),
+                            n.e(487697),
+                            n.e(763096),
+                            n.e(127671),
+                            n.e(336324),
+                            n.e(714334),
+                        ]).then(n.bind(n, 715693));
                         return (n) => (0, i.jsx)(t, { ...n, trackUserProfileEditAction: e });
                     },
                     { stackingBehavior: "stack" },
@@ -5998,7 +6003,7 @@ function oL() {
                         disabled: t,
                         onClick: r,
                     }),
-                    (0, i.jsx)(oR.A, { guildId: null, location: "UserProfileWidgetEditingHeader", closeSurface: lu.H }),
+                    (0, i.jsx)(oR.A, { guildId: null, location: "UserProfileWidgetEditingHeader" }),
                 ],
             }),
             t &&
@@ -6926,9 +6931,14 @@ function dZ(e) {
             (t({ action: "PRESS_ADD_WIDGET" }),
                 (0, t4.mM)(
                     async () => {
-                        let { default: e } = await Promise.all([n.e(546547), n.e(487697), n.e(714334)]).then(
-                            n.bind(n, 715693),
-                        );
+                        let { default: e } = await Promise.all([
+                            n.e(546547),
+                            n.e(487697),
+                            n.e(763096),
+                            n.e(127671),
+                            n.e(336324),
+                            n.e(714334),
+                        ]).then(n.bind(n, 715693));
                         return (n) => (0, i.jsx)(e, { ...n, trackUserProfileEditAction: t });
                     },
                     { stackingBehavior: "stack" },
@@ -8585,9 +8595,9 @@ function cv() {
         v = 0 === n.length && null == c;
     if (v && !o) return null;
     function b(e) {
-        ((0, cs.K)(cI, (0, cm.d)(!0)),
+        ((0, cs.K)(cI, (0, cm.df)(!0)),
             e(),
-            (0, cm.A)(!0, () => {
+            (0, cm.Ay)(!0, () => {
                 ((0, lu.M)(), (0, cg.default)(), (0, cc.A)(r, j.A.USER_PROFILE_GUILD_TAG_CREATE_UPSELL));
             }));
     }
@@ -9508,11 +9518,11 @@ function cQ(e) {
             themeContainerClassName: $,
         } = e,
         ei = r.id === d.id,
-        el = l.useCallback(() => (0, cm.A)(ei, V), [ei, V]),
+        el = l.useCallback(() => (0, cm.Ay)(ei, V), [ei, V]),
         er = l.useCallback(
             (e, t) => {
-                (t((0, cm.d)(ei)),
-                    (0, cm.A)(ei, () => {
+                (t((0, cm.df)(ei)),
+                    (0, cm.Ay)(ei, () => {
                         (V(), e());
                     }));
             },

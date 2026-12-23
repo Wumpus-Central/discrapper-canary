@@ -1,22 +1,22 @@
-var e = a(477900),
-    i = a(582128),
-    n = a(998194),
-    c = a(325137),
-    r = a(964349),
-    u = a(215380),
-    l = a(146587);
-a.d(
-    s,
+var a = s(477900),
+    e = s(582128),
+    i = s(872587),
+    l = s(325137),
+    u = s(964349),
+    c = s(215380),
+    r = s(146587);
+s.d(
+    n,
     {},
     {
         A: function (t) {
-            let { guildId: s, location: a, size: d, closeSurface: p } = t,
-                k = (0, c.A)(s, a),
-                h = i.useCallback(() => {
-                    p(() => (0, n.A)(s));
-                }, [p, s]);
+            let { guildId: n, location: s, size: d, closeSurface: p } = t,
+                k = (0, l.A)(n, s),
+                h = e.useCallback(() => {
+                    null == p ? (0, i.A)(n) : p(() => (0, i.A)(n));
+                }, [p, n]);
             return k
-                ? (0, e.jsx)(r.A, { text: l.intl.string(u.default.ewjRj6), variant: "secondary", size: d, onClick: h })
+                ? (0, a.jsx)(u.A, { text: r.intl.string(c.default.ewjRj6), variant: "secondary", size: d, onClick: h })
                 : null;
         },
     },

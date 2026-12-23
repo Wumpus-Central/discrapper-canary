@@ -1,12 +1,12 @@
-n(321073);
-var r = n(582128),
-    l = n(36491),
-    s = n(998218);
+l(321073);
+var n = l(582128),
+    u = l(36491),
+    r = l(998218);
 let i = new Map(),
     a = new Set(),
     o = new Set([".", ",", ";", ":", "'", '"']),
-    d = { ")": "(", "]": "[", "}": "{" };
-function u(e) {
+    s = { ")": "(", "]": "[", "}": "{" };
+function c(e) {
     return e.includes("http")
         ? [
               ...new Set(
@@ -15,90 +15,90 @@ function u(e) {
                           .replace(/```[\s\S]*?```/g, " ")
                           .replace(/\\`|``[^`\n]*``|`[^`\n]*`/g, " ")
                           .replace(/[<>`]/g, " ")
-                          .match(s.A.URL_REGEX) ?? []
+                          .match(r.A.URL_REGEX) ?? []
                   )
                       .filter((e) => /^https?:\/\//i.test(e))
-                      .map(c),
+                      .map(p),
               ),
           ].slice(0, 4)
         : [];
 }
-function c(e) {
+function p(e) {
     let t = { "(": 0, ")": 0, "[": 0, "]": 0, "{": 0, "}": 0 };
-    for (let n = 0; n < e.length; n++) {
-        let r = e[n];
-        r in t && t[r]++;
+    for (let l = 0; l < e.length; l++) {
+        let n = e[l];
+        n in t && t[n]++;
     }
-    let n = e.length;
-    for (; n > 0;) {
-        let r = e[n - 1];
-        if (o.has(r)) {
-            n--;
+    let l = e.length;
+    for (; l > 0;) {
+        let n = e[l - 1];
+        if (o.has(n)) {
+            l--;
             continue;
         }
-        let l = d[r];
-        if (null != l && t[r] > t[l]) {
-            (t[r]--, n--);
+        let u = s[n];
+        if (null != u && t[n] > t[u]) {
+            (t[n]--, l--);
             continue;
         }
         break;
     }
-    return n === e.length ? e : e.slice(0, n);
+    return l === e.length ? e : e.slice(0, l);
 }
-n.d(
+l.d(
     t,
     {},
     {
         N$: function (e) {
-            r.useEffect(() => {
-                if (0 === u(e).length) return;
+            n.useEffect(() => {
+                if (0 === c(e).length) return;
                 let t = setTimeout(async () => {
                     await (async function (e) {
-                        let t = u(e),
-                            n = t.join(" ");
-                        if (!(0 === t.length || i.has(n) || a.has(n))) {
-                            a.add(n);
+                        let t = c(e),
+                            l = t.join(" ");
+                        if (!(0 === t.length || i.has(l) || a.has(l))) {
+                            a.add(l);
                             try {
                                 let e = new Map();
-                                for (let n of (await (0, l.L4)(t)).embeds ?? [])
-                                    null != n.url && e.set(n.url, [...(e.get(n.url) ?? []), n]);
+                                for (let l of (await (0, u.L4)(t)).embeds ?? [])
+                                    null != l.url && e.set(l.url, [...(e.get(l.url) ?? []), l]);
                                 (i.size >= 100 && i.delete(i.keys().next().value ?? ""),
                                     i.set(
-                                        n,
+                                        l,
                                         [...e].flatMap((e) => {
-                                            let [t, n] = e;
+                                            let [t, l] = e;
                                             return (
                                                 (function (e, t) {
-                                                    let [n] = t,
-                                                        r = [];
+                                                    let [l] = t,
+                                                        n = [];
                                                     for (let e of t.flatMap((e) => [e.image, e.thumbnail]))
                                                         e?.url == null ||
-                                                            r.some((t) => t.url === e.url) ||
-                                                            r.push(
+                                                            n.some((t) => t.url === e.url) ||
+                                                            n.push(
                                                                 null != e.proxy_url
                                                                     ? { url: e.url, proxy_url: e.proxy_url }
                                                                     : { url: e.url },
                                                             );
-                                                    let l = { url: e },
-                                                        s = n.provider?.name ?? n.footer?.text;
+                                                    let u = { url: e },
+                                                        r = l.provider?.name ?? l.footer?.text;
                                                     return (
-                                                        null != n.title && (l.title = n.title),
-                                                        null != n.description && (l.description = n.description),
-                                                        null != s && (l.site = s),
-                                                        n.author?.name != null && (l.author = n.author.name),
-                                                        r.length > 0 && (l.images = r),
-                                                        t.some((e) => null != e.video) && (l.video = !0),
-                                                        null != l.title || null != l.description || null != l.images
-                                                            ? l
+                                                        null != l.title && (u.title = l.title),
+                                                        null != l.description && (u.description = l.description),
+                                                        null != r && (u.site = r),
+                                                        l.author?.name != null && (u.author = l.author.name),
+                                                        n.length > 0 && (u.images = n),
+                                                        t.some((e) => null != e.video) && (u.video = !0),
+                                                        null != u.title || null != u.description || null != u.images
+                                                            ? u
                                                             : null
                                                     );
-                                                })(t, n) ?? []
+                                                })(t, l) ?? []
                                             );
                                         }),
                                     ));
                             } catch {
                             } finally {
-                                a.delete(n);
+                                a.delete(l);
                             }
                         }
                     })(e);
@@ -106,8 +106,9 @@ n.d(
                 return () => clearTimeout(t);
             }, [e]);
         },
+        VO: c,
         aN: function (e) {
-            let t = i.get(u(e).join(" "));
+            let t = i.get(c(e).join(" "));
             return null != t && t.length > 0 ? t : void 0;
         },
     },

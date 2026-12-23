@@ -1,40 +1,42 @@
-a.d(e, { default: () => N });
+a.d(e, { default: () => B });
 var r = a(477900),
     l = a(582128),
-    s = a(234103),
-    i = a(315629),
-    n = a(20742),
-    d = a(95362),
-    o = a(707554),
-    u = a(534514),
+    s = a(192308),
+    i = a(234103),
+    n = a(315629),
+    d = a(20742),
+    o = a(95362),
+    u = a(707554),
+    f = a(534514),
     g = a(834730),
-    f = a(770178),
-    p = a(186209),
-    m = a(331322),
-    c = a(43990),
-    h = a(215380),
-    v = a(146587);
-function y(t) {
+    p = a(770178),
+    m = a(526767),
+    c = a(186209),
+    h = a(331322),
+    v = a(43990),
+    y = a(215380),
+    P = a(146587);
+function b(t) {
     let { onMakePersonalApp: e } = t;
-    return (0, r.jsxs)(m.B, {
+    return (0, r.jsxs)(h.B, {
         gap: 12,
         align: "start",
         children: [
             (0, r.jsx)(g.E, {
                 variant: "body-md/normal",
                 color: "text-default",
-                children: v.intl.string(h.default["+aodaP"]),
+                children: P.intl.string(y.default["+aodaP"]),
             }),
-            (0, r.jsx)(c.$, { variant: "primary", text: v.intl.string(h.default.q5uYqG), onClick: e }),
+            (0, r.jsx)(v.$, { variant: "primary", text: P.intl.string(y.default.q5uYqG), onClick: e }),
         ],
     });
 }
-var P = a(230580),
-    b = a(655819),
-    x = a(11260),
-    w = a(942393),
-    j = a(381991);
-let A = {
+var x = a(230580),
+    w = a(655819),
+    j = a(11260),
+    A = a(942393),
+    k = a(381991);
+let S = {
     "raid-calendar": "/assets/0da80174cfb077d1.svg",
     "living-room": "/assets/223526fa2aba438e.svg",
     "trade-board": "/assets/5376689c2c66db14.svg",
@@ -48,190 +50,190 @@ let A = {
     countdown: "/assets/d2e8eff3436bb13f.svg",
     "about-me": "/assets/21730c60a9ff2770.svg",
 };
-var k = a(430775);
-let S = {
+var N = a(430775);
+let _ = {
     server: {
-        title: h.default.G0N35R,
-        body: h.default.JMKCxT,
-        placeholder: h.default["8NeF2H"],
-        featured: h.default.vmpPbl,
+        title: y.default.G0N35R,
+        body: y.default.JMKCxT,
+        placeholder: y.default["8NeF2H"],
+        featured: y.default.vmpPbl,
     },
     profile: {
-        title: h.default.KSdl8e,
-        body: h.default["16yJd1"],
-        placeholder: h.default.EHIeGB,
-        featured: h.default.ITrkmL,
+        title: y.default.KSdl8e,
+        body: y.default["16yJd1"],
+        placeholder: y.default.EHIeGB,
+        featured: y.default.ITrkmL,
     },
 };
-function N(t) {
-    let { transitionState: e, onClose: a, target: m } = t,
-        c = S[m.type],
-        N = v.intl.string(c.title),
-        _ = l.useMemo(
+function B(t) {
+    let { transitionState: e, onClose: a, target: h } = t,
+        v = _[h.type],
+        B = P.intl.string(v.title),
+        C = l.useMemo(
             () =>
-                ("server" === m.type
+                ("server" === h.type
                     ? [
                           {
                               id: "raid-calendar",
                               category: "apps",
-                              name: v.intl.string(h.default.mOE912),
-                              shortPrompt: v.intl.string(h.default.OfEy3v),
-                              fullPrompt: v.intl.string(h.default.xsTuCw),
+                              name: P.intl.string(y.default.mOE912),
+                              shortPrompt: P.intl.string(y.default.OfEy3v),
+                              fullPrompt: P.intl.string(y.default.xsTuCw),
                           },
                           {
                               id: "living-room",
                               category: "games",
-                              name: v.intl.string(h.default.UfzXr8),
-                              shortPrompt: v.intl.string(h.default.EZpPEJ),
-                              fullPrompt: v.intl.string(h.default.f0YB6D),
+                              name: P.intl.string(y.default.UfzXr8),
+                              shortPrompt: P.intl.string(y.default.EZpPEJ),
+                              fullPrompt: P.intl.string(y.default.f0YB6D),
                           },
                           {
                               id: "trade-board",
                               category: "apps",
-                              name: v.intl.string(h.default.SxwHc1),
-                              shortPrompt: v.intl.string(h.default.qlejzt),
-                              fullPrompt: v.intl.string(h.default["BpkAF+"]),
+                              name: P.intl.string(y.default.SxwHc1),
+                              shortPrompt: P.intl.string(y.default.qlejzt),
+                              fullPrompt: P.intl.string(y.default["BpkAF+"]),
                           },
                           {
                               id: "whiteboard",
                               category: "apps",
-                              name: v.intl.string(h.default.GFRkzJ),
-                              shortPrompt: v.intl.string(h.default["58LkUN"]),
-                              fullPrompt: v.intl.string(h.default["uck/aT"]),
+                              name: P.intl.string(y.default.GFRkzJ),
+                              shortPrompt: P.intl.string(y.default["58LkUN"]),
+                              fullPrompt: P.intl.string(y.default["uck/aT"]),
                           },
                           {
                               id: "trivia-night",
                               category: "games",
-                              name: v.intl.string(h.default["ByPV+N"]),
-                              shortPrompt: v.intl.string(h.default["3UWUhJ"]),
-                              fullPrompt: v.intl.string(h.default.rrVzne),
+                              name: P.intl.string(y.default["ByPV+N"]),
+                              shortPrompt: P.intl.string(y.default["3UWUhJ"]),
+                              fullPrompt: P.intl.string(y.default.rrVzne),
                           },
                           {
                               id: "welcome-bot",
                               category: "chat_bot",
-                              name: v.intl.string(h.default.v4tL2t),
-                              shortPrompt: v.intl.string(h.default.jECaHi),
-                              fullPrompt: v.intl.string(h.default.wceBjN),
+                              name: P.intl.string(y.default.v4tL2t),
+                              shortPrompt: P.intl.string(y.default.jECaHi),
+                              fullPrompt: P.intl.string(y.default.wceBjN),
                           },
                       ]
                     : [
                           {
                               id: "aram-stats",
                               category: "profile_widget",
-                              name: v.intl.string(h.default.XGQDYL),
-                              shortPrompt: v.intl.string(h.default.OBVYt5),
-                              fullPrompt: v.intl.string(h.default.ulVD6M),
+                              name: P.intl.string(y.default.XGQDYL),
+                              shortPrompt: P.intl.string(y.default.OBVYt5),
+                              fullPrompt: P.intl.string(y.default.ulVD6M),
                           },
                           {
                               id: "now-playing",
                               category: "profile_widget",
-                              name: v.intl.string(h.default.RYM9QN),
-                              shortPrompt: v.intl.string(h.default.noKieE),
-                              fullPrompt: v.intl.string(h.default.gWrGNN),
+                              name: P.intl.string(y.default.RYM9QN),
+                              shortPrompt: P.intl.string(y.default.noKieE),
+                              fullPrompt: P.intl.string(y.default.gWrGNN),
                           },
                           {
                               id: "game-shelf",
                               category: "profile_widget",
-                              name: v.intl.string(h.default.Iuyc6n),
-                              shortPrompt: v.intl.string(h.default.f37V39),
-                              fullPrompt: v.intl.string(h.default["04ZHMv"]),
+                              name: P.intl.string(y.default.Iuyc6n),
+                              shortPrompt: P.intl.string(y.default.f37V39),
+                              fullPrompt: P.intl.string(y.default["04ZHMv"]),
                           },
                           {
                               id: "pixel-pet",
                               category: "profile_widget",
-                              name: v.intl.string(h.default["uz+ATH"]),
-                              shortPrompt: v.intl.string(h.default.kIXS3t),
-                              fullPrompt: v.intl.string(h.default.w8rxXq),
+                              name: P.intl.string(y.default["uz+ATH"]),
+                              shortPrompt: P.intl.string(y.default.kIXS3t),
+                              fullPrompt: P.intl.string(y.default.w8rxXq),
                           },
                           {
                               id: "countdown",
                               category: "profile_widget",
-                              name: v.intl.string(h.default["W+Cygn"]),
-                              shortPrompt: v.intl.string(h.default.N3kq6h),
-                              fullPrompt: v.intl.string(h.default.YGLACB),
+                              name: P.intl.string(y.default["W+Cygn"]),
+                              shortPrompt: P.intl.string(y.default.N3kq6h),
+                              fullPrompt: P.intl.string(y.default.YGLACB),
                           },
                           {
                               id: "about-me",
                               category: "profile_widget",
-                              name: v.intl.string(h.default.Pn5qu8),
-                              shortPrompt: v.intl.string(h.default.oaXmIL),
-                              fullPrompt: v.intl.string(h.default["s00jt/"]),
+                              name: P.intl.string(y.default.Pn5qu8),
+                              shortPrompt: P.intl.string(y.default.oaXmIL),
+                              fullPrompt: P.intl.string(y.default["s00jt/"]),
                           },
                       ]
-                ).map((t) => ({ ...t, image: A[t.id] })),
-            [m.type],
+                ).map((t) => ({ ...t, image: S[t.id] })),
+            [h.type],
         ),
         {
-            canCreate: B,
-            promptBoxProps: C,
-            importInput: E,
-            copyPrompt: H,
-        } = (0, x.A)("server" === m.type ? m.guildId : null, a),
-        X = l.useRef(null),
-        q = (0, w.A)(H, X),
-        [I, G] = l.useState(3),
-        M = l.useCallback((t) => {
+            canCreate: E,
+            promptBoxProps: q,
+            importInput: H,
+            copyPrompt: X,
+        } = (0, j.A)("server" === h.type ? h.guildId : null, s.s7, "profile" === h.type ? m.aq : void 0),
+        I = l.useRef(null),
+        G = (0, A.A)(X, I),
+        [M, L] = l.useState(3),
+        Y = l.useCallback((t) => {
             var e;
-            return G((e = t.contentRect.width) >= 692 ? 3 : e >= 456 ? 2 : 1);
+            return L((e = t.contentRect.width) >= 692 ? 3 : e >= 456 ? 2 : 1);
         }, []),
-        L = (0, f.w)(M),
-        Y = l.useCallback(async () => {
-            (await a(), (0, j.o)());
+        z = (0, p.w)(Y),
+        D = l.useCallback(async () => {
+            (await a(), (0, k.o)());
         }, [a]);
-    return (0, r.jsx)(s.d, {
+    return (0, r.jsx)(i.d, {
         transitionState: e,
         onClose: a,
-        "aria-label": N.replace("\n", " "),
+        "aria-label": B.replace("\n", " "),
         size: "xl",
         children: (0, r.jsxs)("div", {
-            className: k.DA,
+            className: N.DA,
             children: [
-                (0, r.jsx)(i.h, { color: "blue", className: k.D7, "aria-hidden": !0 }),
-                (0, r.jsx)("div", { className: k.XV, children: (0, r.jsx)(n.s_, { shouldColorMix: !0 }) }),
-                (0, r.jsx)(d.Ip, {
-                    ref: X,
-                    className: k.XG,
+                (0, r.jsx)(n.h, { color: "blue", className: N.D7, "aria-hidden": !0 }),
+                (0, r.jsx)("div", { className: N.XV, children: (0, r.jsx)(d.s_, { shouldColorMix: !0 }) }),
+                (0, r.jsx)(o.Ip, {
+                    ref: I,
+                    className: N.XG,
                     children: (0, r.jsx)("div", {
-                        ref: L,
-                        className: k.Qs,
-                        children: (0, r.jsxs)(o.F, {
+                        ref: z,
+                        className: N.Qs,
+                        children: (0, r.jsxs)(u.F, {
                             component: (0, r.jsxs)("div", {
-                                className: k.wx,
+                                className: N.wx,
                                 children: [
-                                    (0, r.jsx)(u.D, {
+                                    (0, r.jsx)(f.D, {
                                         variant: "nitro-md",
                                         color: "text-default",
-                                        className: k.DD,
-                                        children: N,
+                                        className: N.DD,
+                                        children: B,
                                     }),
                                     (0, r.jsx)(g.E, {
                                         variant: "body-md/normal",
                                         color: "text-strong",
-                                        className: k.h_,
-                                        children: v.intl.string(c.body),
+                                        className: N.h_,
+                                        children: P.intl.string(v.body),
                                     }),
                                 ],
                             }),
                             children: [
-                                B
+                                E
                                     ? (0, r.jsxs)("div", {
                                           children: [
-                                              (0, r.jsx)(P.A, {
-                                                  ...C,
+                                              (0, r.jsx)(x.A, {
+                                                  ...q,
                                                   variant: "serverHome",
-                                                  placeholder: v.intl.string(c.placeholder),
+                                                  placeholder: P.intl.string(v.placeholder),
                                                   autoFocus: !0,
                                               }),
-                                              E,
+                                              H,
                                           ],
                                       })
-                                    : (0, r.jsx)(y, { onMakePersonalApp: Y }),
-                                (0, r.jsx)(b.A, {
-                                    title: v.intl.string(c.featured),
-                                    children: (0, r.jsx)(p.A, {
-                                        inspirations: _,
-                                        onCopyPrompt: B ? q : void 0,
-                                        columns: I,
+                                    : (0, r.jsx)(b, { onMakePersonalApp: D }),
+                                (0, r.jsx)(w.A, {
+                                    title: P.intl.string(v.featured),
+                                    children: (0, r.jsx)(c.A, {
+                                        inspirations: C,
+                                        onCopyPrompt: E ? G : void 0,
+                                        columns: M,
                                     }),
                                 }),
                             ],

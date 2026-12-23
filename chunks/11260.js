@@ -55,21 +55,21 @@ N.h.subscribe("LOGOUT", function () {
     (O.getState().attachments.forEach(k), T([]));
 });
 let P = 0;
-function M(e, t) {
-    let n,
-        N,
+function M(e, t, n) {
+    let N,
         w,
-        A = (0, y.bG)([j.A], () => j.A.getDraft(x));
-    (0, c.N$)(A);
-    let [C, E] = r.useState(!1),
-        [I, k] = r.useState(null),
-        [M, U] = r.useState(null),
-        _ = r.useRef(null),
-        H =
-            ((n = O.useField("attachments")),
-            (N = (0, R.sm)(L)),
+        A,
+        C = (0, y.bG)([j.A], () => j.A.getDraft(x));
+    (0, c.N$)(C);
+    let [E, I] = r.useState(!1),
+        [k, M] = r.useState(null),
+        [U, _] = r.useState(null),
+        H = r.useRef(null),
+        D =
+            ((N = O.useField("attachments")),
+            (w = (0, R.sm)(L)),
             {
-                attachments: (w = r.useMemo(
+                attachments: (A = r.useMemo(
                     () =>
                         (function (e) {
                             if (e.length <= 10) return e;
@@ -79,18 +79,18 @@ function M(e, t) {
                                     ? e
                                     : { ...e, draft: { ...e.draft, status: "error", errorText: t } },
                             );
-                        })(n),
-                    [n],
+                        })(N),
+                    [N],
                 )),
                 addFiles: L,
-                pasteFiles: N,
+                pasteFiles: w,
                 removeAttachment: F,
-                hasErrors: w.some((e) => "error" === e.draft.status),
+                hasErrors: A.some((e) => "error" === e.draft.status),
             }),
-        { attachments: D, addFiles: z } = H,
-        q = (0, p.z9)("ConjureHomePage"),
-        B = null == e || q.some((t) => t.id === e),
-        X = (function (e) {
+        { attachments: z, addFiles: q } = D,
+        B = (0, p.z9)("ConjureHomePage"),
+        X = null == e || B.some((t) => t.id === e),
+        K = (function (e) {
             let { guildId: t, modelSettings: n, onOpenProject: o } = e,
                 [c, u] = r.useState(!1),
                 d = r.useRef(!1);
@@ -114,31 +114,31 @@ function M(e, t) {
                     [t, n, o],
                 ),
             };
-        })({ guildId: e, modelSettings: M, onOpenProject: t }),
-        K = C || X.importing,
-        J = "" !== A.trim() || D.length > 0,
-        V = K || !J || H.hasErrors,
-        W = (0, l.yN)(X.importArchive),
-        Q = r.useCallback((e) => z(Array.from(e)), [z]);
-    (0, b.p)(_);
-    let Y = r.useCallback((e) => {
-            ((0, o.I)(x, e), k(null));
+        })({ guildId: e, modelSettings: U, onOpenProject: t }),
+        J = E || K.importing,
+        V = "" !== C.trim() || z.length > 0,
+        W = J || !V || D.hasErrors,
+        Q = (0, l.yN)(K.importArchive),
+        Y = r.useCallback((e) => q(Array.from(e)), [q]);
+    (0, b.p)(H);
+    let $ = r.useCallback((e) => {
+            ((0, o.I)(x, e), M(null));
         }, []),
-        $ = r.useCallback(
+        Z = r.useCallback(
             (e, t) => {
-                Y(e);
-                let n = _.current;
+                $(e);
+                let n = H.current;
                 null != n && (n.focus(t), n.setSelectionRange(e.length, e.length));
             },
-            [Y],
+            [$],
         ),
-        Z = r.useRef(!1),
-        ee = r.useCallback(async () => {
-            let n = A.trim();
-            if (("" !== n || 0 !== D.length) && !Z.current) {
-                ((Z.current = !0), E(!0), k(null));
+        ee = r.useRef(!1),
+        et = r.useCallback(async () => {
+            let r = C.trim();
+            if (("" !== r || 0 !== z.length) && !ee.current) {
+                ((ee.current = !0), I(!0), M(null));
                 try {
-                    let r = await (async function (e, t) {
+                    let l = await (async function (e, t) {
                         let n = (function () {
                             let { attachments: e } = O.getState();
                             return (T([]), e);
@@ -157,7 +157,7 @@ function M(e, t) {
                                 t
                             );
                         }
-                    })(A, (t) =>
+                    })(C, (t) =>
                         (function (e) {
                             let { guildId: t, modelSettings: n, prompt: r, upload: l } = e;
                             return (0, h.A)({
@@ -179,8 +179,8 @@ function M(e, t) {
                             });
                         })({
                             guildId: e,
-                            modelSettings: M,
-                            prompt: n,
+                            modelSettings: U,
+                            prompt: n?.(r) ?? r,
                             upload:
                                 t.length > 0
                                     ? (e) =>
@@ -198,31 +198,31 @@ function M(e, t) {
                                     : void 0,
                         }),
                     );
-                    ((Z.current = !1), E(!1), t?.(), (0, i.A)(r, "create"));
+                    ((ee.current = !1), I(!1), t?.(), (0, i.A)(l, "create"));
                 } catch (e) {
-                    (k(e instanceof v ? g.intl.string(f.default["903H7m"]) : (0, m.mG)(e)), (Z.current = !1), E(!1));
+                    (M(e instanceof v ? g.intl.string(f.default["903H7m"]) : (0, m.mG)(e)), (ee.current = !1), I(!1));
                 }
             }
-        }, [A, M, e, D, t]);
+        }, [C, U, e, z, t, n]);
     return {
-        canCreate: B,
-        busy: K,
+        canCreate: X,
+        busy: J,
         promptBoxProps: {
-            idea: A,
-            inputRef: _,
-            onIdeaChange: Y,
-            onSubmit: ee,
-            submitting: K,
-            submitDisabled: V,
-            error: I,
-            modelSettings: M,
-            onModelSettingsChange: U,
-            attachments: H,
-            onImport: W.open,
+            idea: C,
+            inputRef: H,
+            onIdeaChange: $,
+            onSubmit: et,
+            submitting: J,
+            submitDisabled: W,
+            error: k,
+            modelSettings: U,
+            onModelSettingsChange: _,
+            attachments: D,
+            onImport: Q.open,
         },
-        importInput: W.input,
-        addDroppedFiles: Q,
-        copyPrompt: $,
+        importInput: Q.input,
+        addDroppedFiles: Y,
+        copyPrompt: Z,
     };
 }
 N.h.subscribe("LOGOUT", () => {

@@ -32,7 +32,7 @@ var l = t(477900),
     _ = t(881116),
     M = t(260498),
     S = t(95264),
-    W = t(998194),
+    W = t(872587),
     O = t(325137),
     G = t(964349),
     L = t(215380),
@@ -50,7 +50,7 @@ function F(e) {
             null != c && ((0, P.M)(), (0, S.A)(c, r));
         }, [c, r]),
         h = i.useCallback(() => {
-            (0, P.H)(() => (0, W.A)(null));
+            (0, W.A)(null);
         }, []);
     if (!a) return null;
     let j = null != s ? (0, l.jsx)(_.A, { profileWidget: !0, creator: s, guildId: r, color: "text-subtle" }) : null;

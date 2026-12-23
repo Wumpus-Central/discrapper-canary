@@ -1,20 +1,26 @@
-var i = l(855986),
-    n = l(945810),
-    r = l(71393),
-    a = l(246338);
-l.d(
+var o = i(855986),
+    r = i(945810),
+    d = i(71393),
+    h = i(120234),
+    u = i(246338);
+i.d(
     t,
     {},
     {
-        a: function (e) {
+        aq: function (e) {
             return [
-                "Build a profile card (an application profile widget) for my Discord profile.\nRead the data from the public source below \u2014 it must be reachable without a login.\nRecommend which fields the card should show and ask me to confirm or edit them before you build.\n",
+                "Build a profile widget for my Discord profile.",
+                ...((0, h.VO)(e).length > 0
+                    ? ["Read the data from the public source below \u2014 it must be reachable without a login."]
+                    : []),
+                "Recommend which fields the widget should show and ask me to confirm or edit them before you build.",
+                "",
                 e,
             ].join("\n");
         },
-        r: function (e) {
+        rH: function (e) {
             let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
-            return (0, i.bG)([r.A, n.Bt], () => t && (0, a.XF)(r.A.getGuildsArray(), e), [e, t]);
+            return (0, o.bG)([d.A, r.Bt], () => t && (0, u.XF)(d.A.getGuildsArray(), e), [e, t]);
         },
     },
 );

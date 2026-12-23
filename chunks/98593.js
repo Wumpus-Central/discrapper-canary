@@ -148,7 +148,7 @@ var ec = n(458350),
     eC = n(815021),
     eI = n(775602),
     eb = n(263775),
-    eN = n(998194),
+    eN = n(872587),
     eS = n(325137),
     e_ = n(964349),
     ef = n(49999),
@@ -277,7 +277,7 @@ function e3(e) {
             });
     }
 }
-function e9(e) {
+function e4(e) {
     var t;
     let { categoryId: n, channelType: i, isPrivate: a, ...s } = e,
         r =
@@ -292,7 +292,7 @@ function e9(e) {
             ));
     return eK.lo.has(i) ? (0, l.jsx)(e3, { ...s, isPrivate: a || r }) : null;
 }
-var e4 = n(976860),
+var e9 = n(976860),
     e2 = n(233993),
     e6 = n(284738),
     te = n(841811),
@@ -667,7 +667,7 @@ class tf extends a.PureComponent {
                 });
                 if (null == e || 201 !== e.status) return void this.setState({ submitting: !1 });
                 let l = e.body;
-                ((0, tt.ig)(N) && (0, e4.uh)(l.guild_id, l.id),
+                ((0, tt.ig)(N) && (0, e9.uh)(l.guild_id, l.id),
                     this.setState({ submitting: !1 }),
                     this.props.onChannelCreated?.(N),
                     d());
@@ -1062,7 +1062,7 @@ class tf extends a.PureComponent {
                                 (0, l.jsx)(th, { guildId: r, channelType: s, className: tC.wI }),
                                 s === e0.rbe.GUILD_STAGE_VOICE ? null : this.renderPrivacyOptions(),
                                 null == d
-                                    ? (0, l.jsx)(e9, {
+                                    ? (0, l.jsx)(e4, {
                                           guildId: r,
                                           categoryId: s !== e0.rbe.GUILD_ANNOUNCEMENT ? u : null,
                                           channelType: s,
