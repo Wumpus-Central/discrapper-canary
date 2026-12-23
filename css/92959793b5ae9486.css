@@ -243,23 +243,6 @@
     margin-bottom: 8px
 }
 
-.back_NKrv-e {
-    cursor: pointer;
-    margin-bottom: 32px
-}
-
-.backButton_NKrv-e {
-    align-items: center;
-    color: var(--interactive-text-default);
-    display: flex;
-    gap: 4px;
-    text-transform: none
-}
-
-.backButton_NKrv-e:hover {
-    text-decoration: underline
-}
-
 .divider_NKrv-e {
     background-color: var(--border-subtle);
     height: 1px;
@@ -360,4 +343,4 @@
     padding: 64px
 }
 
-/*# sourceMappingURL=3e388fc12e9644af.css.map*/
+/*# sourceMappingURL=92959793b5ae9486.css.map*/

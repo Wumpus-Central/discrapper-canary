@@ -285,33 +285,4 @@
     margin-top: var(--custom-app-top-bar-height)
 }
 
-.tabBarItemContainer_QdesSd {
-    align-items: center;
-    display: flex;
-    justify-content: space-between
-}
-
-.leadingIconRow_QdesSd {
-    align-items: center;
-    display: flex;
-    gap: var(--space-xs)
-}
-
-.leadingIcon_QdesSd {
-    flex-shrink: 0
-}
-
-.leadingIconBody_QdesSd {
-    flex: 1;
-    min-width: 0
-}
-
-.leadingIconLabel_QdesSd {
-    display: block;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap
-}
-
-/*# sourceMappingURL=722bac5317f1871c.css.map*/
+/*# sourceMappingURL=f9c36672b9fc510b.css.map*/

@@ -1,30 +1,30 @@
-let l, i, r, u, o, a, s, I, d, E;
-(t(321073), t(938796));
-var _ = t(435558),
-    T = t.n(_),
-    S = t(536637),
-    c = t.n(S),
-    G = t(855986),
-    f = t(620632),
-    D = t(506774),
-    L = t(73153),
-    U = t(867051),
-    A = t(837011),
-    g = t(95701),
-    N = t(260509),
-    h = t(671759),
-    C = t(619019),
-    p = t(71393),
-    y = t(287809),
-    O = t(537975),
-    R = t(661191),
-    P = t(794967),
-    b = t(162113),
-    m = t(310527),
-    v = t(595818),
-    F = t(652215);
-t(324580);
-var M = t(124759);
+let t, i, r, u, o, a, s, I, d, E;
+(l(321073), l(938796));
+var _ = l(435558),
+    T = l.n(_),
+    S = l(536637),
+    c = l.n(S),
+    G = l(855986),
+    f = l(620632),
+    L = l(506774),
+    D = l(73153),
+    U = l(867051),
+    A = l(837011),
+    g = l(95701),
+    N = l(260509),
+    h = l(671759),
+    C = l(619019),
+    p = l(71393),
+    y = l(287809),
+    O = l(537975),
+    R = l(661191),
+    P = l(794967),
+    b = l(162113),
+    m = l(310527),
+    v = l(595818),
+    F = l(652215);
+l(324580);
+var M = l(124759);
 let B = [
         "name",
         "description",
@@ -71,23 +71,24 @@ let B = [
         splash: "splashOriginalMd5",
         discoverySplash: "discoverySplashOriginalMd5",
     },
-    H = !1,
-    k = F.XlH.CLOSED,
-    X = {},
-    W = null,
-    x = !1,
+    H = null,
+    k = !1,
+    X = F.XlH.CLOSED,
+    W = {},
+    x = null,
     j = !1,
     J = !1,
-    Z = null,
+    Z = !1,
     q = null,
     z = null,
     K = null,
-    Q = {},
-    $ = null,
-    ee = 0,
-    en = F.EkJ.NONE,
+    Q = null,
+    $ = {},
+    ee = null,
+    en = 0,
+    el = F.EkJ.NONE,
     et = null,
-    el = {
+    ei = {
         primaryCategoryId: 0,
         secondaryCategoryIds: [],
         keywords: [],
@@ -100,83 +101,90 @@ let B = [
         socialLinks: [],
         about: "",
     },
-    ei = !1,
-    er = el,
-    eu = el,
-    eo = null,
-    ea = 0,
-    es = null,
+    er = !1,
+    eu = ei,
+    eo = ei,
+    ea = null,
+    es = 0,
     eI = null,
-    ed = null;
-function eE(e) {
+    ed = null,
+    eE = null;
+function e_(e) {
     if (null == o || null == u || u.id !== e) return !1;
     let n = p.A.getGuild(e);
     return null != n && (u === o ? (o = u = n) : (u = n), !0);
 }
-function e_(e) {
-    let { guildId: n, section: t, subsection: i, sectionParams: r } = e,
+function eT(e) {
+    let { guildId: n, section: l, subsection: i, sectionParams: r } = e,
         d = "GUILD_SETTINGS_INIT" === e.type ? e.location : void 0,
         _ = p.A.getGuild(n);
-    if (null == _) return eT();
+    if (null == _) return eS();
     let T = A.A.getProfile(n);
     ((u = o = _),
         (a = s = T),
-        (J = j),
-        (q = Z),
-        (z = K = _.guildSpaceSettings),
-        (k = F.XlH.OPEN),
-        (X = {}),
-        (W = null),
+        (Z = J),
+        (z = q),
+        (K = Q = _.guildSpaceSettings),
+        (X = F.XlH.OPEN),
+        (W = {}),
+        (x = null),
         (I = R.default.castGuildIdAsEveryoneGuildRoleId(n)),
-        (en = o.mfaLevel),
-        (eu = er),
+        (el = o.mfaLevel),
+        (eo = eu),
         (E = null),
-        (Q = {}),
+        ($ = {}),
         (et = d),
-        eS({ section: t ?? l ?? (0, v.x)(), subsection: i ?? null }));
+        (H = null),
+        ec({ section: l ?? t ?? (0, v.x)(), subsection: i ?? null }));
 }
-function eT() {
-    ((H = !1),
-        (k = F.XlH.CLOSED),
+function eS() {
+    ((k = !1),
+        (X = F.XlH.CLOSED),
         (u = o = null),
-        (x = !1),
-        (J = !1),
-        (q = null),
+        (j = !1),
+        (Z = !1),
         (z = null),
         (K = null),
-        ($ = null),
-        (ee = 0),
-        (eo = null),
-        (eI = null),
+        (Q = null),
+        (ee = null),
+        (en = 0),
+        (ea = null),
         (ed = null),
-        (l = null),
+        (eE = null),
+        (t = null),
         (i = null),
+        (H = null),
         (r = null),
-        (en = F.EkJ.NONE),
-        (Q = {}),
+        (el = F.EkJ.NONE),
+        ($ = {}),
         (d = void 0));
 }
-function eS(e) {
+function ec(e) {
     if (null == o) return !1;
-    let n = l;
-    if (((l = e.section), (i = e.subsection), l === F.BEX.INSTANT_INVITES || l === F.BEX.INVITES))
+    let n = t;
+    if (
+        ((t = e.section),
+        (i = e.subsection),
+        (H = e.options ?? null),
+        t === F.BEX.INSTANT_INVITES || t === F.BEX.INVITES)
+    )
         f.Bo.get({ url: F.Rsh.GUILD_INSTANT_INVITES(o.id), oldFormErrors: !0, rejectWithError: !0 }).then((e) => {
-            L.h.dispatch({ type: "GUILD_SETTINGS_LOADED_INVITES", invites: e.body });
+            D.h.dispatch({ type: "GUILD_SETTINGS_LOADED_INVITES", invites: e.body });
         });
-    else if (l === F.BEX.INTEGRATIONS || l === F.BEX.INTEGRATION_APPLICATION || l === F.BEX.ROLES) {
-        if (((I = null), n !== e.section)) return eG(e);
+    else if (t === F.BEX.INTEGRATIONS || t === F.BEX.INTEGRATION_APPLICATION || t === F.BEX.ROLES) {
+        if (((I = null), n !== e.section)) return ef(e);
     } else
-        l === F.BEX.MEMBERS
+        t === F.BEX.MEMBERS
             ? (I = (0, N.af)(o))
-            : l === F.BEX.VANITY_URL
+            : t === F.BEX.VANITY_URL
               ? (0, m.Je)(o.id)
-              : l === F.BEX.SAFETY &&
-                L.h.dispatch({
+              : t === F.BEX.SAFETY &&
+                D.h.dispatch({
                     type: "GUILD_SETTINGS_SAFETY_SET_SUBSECTION",
                     subsection: null == i ? F.nd0.SAFETY_OVERVIEW : i,
                 });
 }
-function ec(e) {
+function eG(e) {
     return new h.A({
         code: e.code,
         temporary: e.temporary,
@@ -192,51 +200,54 @@ function ec(e) {
         roles: e.roles,
     });
 }
-function eG(e) {
-    if (null == o || k !== F.XlH.OPEN || ("GUILD_INTEGRATIONS_UPDATE" === e.type && e.guildId !== o.id)) return !1;
+function ef(e) {
+    if (null == o || X !== F.XlH.OPEN || ("GUILD_INTEGRATIONS_UPDATE" === e.type && e.guildId !== o.id)) return !1;
     (0, P.c)(o.id);
 }
-function ef(e) {
+function eL(e) {
     let { guildId: n } = e;
     if (null == o || o.id !== n) return !1;
-    W = null;
+    x = null;
 }
 function eD(e) {
-    let { guildId: n, error: t } = e;
+    let { guildId: n, error: l } = e;
     if (null == o || o.id !== n) return !1;
-    W = t;
+    x = l;
 }
-class eL extends G.Ay.Store {
+class eU extends G.Ay.Store {
     static displayName = "GuildSettingsStore";
     initialize() {
         this.waitFor(p.A, A.A, y.default);
     }
     getMetadata() {
-        return eu;
+        return eo;
     }
     widgetHasChanges() {
-        return !1 !== x && (J !== j || q !== Z);
+        return !1 !== j && (Z !== J || z !== q);
     }
     guildSpaceSettingsHasChanges() {
-        return K?.enabled !== z?.enabled;
+        return Q?.enabled !== K?.enabled;
     }
     hasChanges() {
         return (
             !T().isEqual(o, u) ||
-            !T().isEqual(eu, er) ||
+            !T().isEqual(eo, eu) ||
             !T().isEqual(s, a) ||
             this.widgetHasChanges() ||
             this.guildSpaceSettingsHasChanges()
         );
     }
     isOpen() {
-        return H;
+        return k;
     }
     getSavedRouteState() {
         return d;
     }
+    getReturnToOptions() {
+        return H;
+    }
     getSection() {
-        return l;
+        return t;
     }
     showNotice() {
         return this.hasChanges();
@@ -245,37 +256,37 @@ class eL extends G.Ay.Store {
         return null != o ? o.id : null;
     }
     showPublicSuccessModal() {
-        return !D.w.get(M.wX);
+        return !L.w.get(M.wX);
     }
     getGuild() {
         return o;
     }
     getPendingOriginalMd5s() {
-        return Q;
+        return $;
     }
     getGuildProfile() {
         return s;
     }
     getWidget() {
-        return { enabled: J, channelId: q };
+        return { enabled: Z, channelId: z };
     }
     getGuildSpaceSettings() {
-        return K;
+        return Q;
     }
     isSubmitting() {
-        return k === F.XlH.SUBMITTING;
+        return X === F.XlH.SUBMITTING;
     }
     isGuildMetadataLoaded() {
-        return ei;
+        return er;
     }
     getErrors() {
-        return X;
+        return W;
     }
     getError(e) {
-        return X[e] ?? null;
+        return W[e] ?? null;
     }
     getProfileError() {
-        return W;
+        return x;
     }
     getSelectedRoleId() {
         return I;
@@ -284,48 +295,48 @@ class eL extends G.Ay.Store {
         return E;
     }
     getBans() {
-        return [eo, ea];
+        return [ea, es];
     }
     getProps() {
         return {
             submitting: this.isSubmitting(),
-            integrations: ed,
-            section: l,
+            integrations: eE,
+            section: t,
             subsection: i,
-            errors: X,
+            errors: W,
             guild: o,
-            bans: eo,
-            bansVersion: ea,
-            invites: eI,
+            bans: ea,
+            bansVersion: es,
+            invites: ed,
             selectedRoleId: I,
-            fetchedEmbed: x,
-            embedEnabled: J,
-            embedChannelId: q,
-            guildSpaceSettings: K,
-            mfaLevel: en,
+            fetchedEmbed: j,
+            embedEnabled: Z,
+            embedChannelId: z,
+            guildSpaceSettings: Q,
+            mfaLevel: el,
             searchQuery: r,
-            vanityURLCode: $,
-            vanityURLUses: ee,
+            vanityURLCode: ee,
+            vanityURLUses: en,
             originalGuild: u,
             hasChanges: this.hasChanges(),
-            guildMetadata: eu,
+            guildMetadata: eo,
             analyticsLocation: et,
-            isGuildMetadataLoaded: ei,
+            isGuildMetadataLoaded: er,
             originalProfile: a,
             profile: s,
         };
     }
 }
-let eU = new eL(
-    L.h,
+let eA = new eU(
+    D.h,
     __OVERLAY__
         ? {}
         : {
-              GUILD_SETTINGS_INIT: e_,
+              GUILD_SETTINGS_INIT: eT,
               GUILD_SETTINGS_OPEN: function (e) {
-                  ((H = !0), e_(e));
+                  ((k = !0), eT(e));
               },
-              GUILD_SETTINGS_CLOSE: eT,
+              GUILD_SETTINGS_CLOSE: eS,
               GUILD_SETTINGS_UPDATE: function (e) {
                   let n;
                   if (null == o) return !1;
@@ -334,8 +345,8 @@ let eU = new eL(
                   }),
                   Object.keys(w))) {
                       if (!e.hasOwnProperty(n)) continue;
-                      let t = e[w[n]];
-                      null != t ? (Q[n] = t) : delete Q[n];
+                      let l = e[w[n]];
+                      null != l ? ($[n] = l) : delete $[n];
                   }
                   null == (n = o) || B.some((e) => n[e] !== u[e]) || (o = u);
               },
@@ -344,68 +355,72 @@ let eU = new eL(
                   if (null == s || null == o || o.id !== n) return !1;
                   V.forEach((n) => {
                       if (null != s && e.hasOwnProperty(n)) {
-                          let t = e[n];
-                          void 0 !== t && (s = { ...s, [n]: t });
+                          let l = e[n];
+                          void 0 !== l && (s = { ...s, [n]: l });
                       }
                   });
               },
               GUILD_SETTINGS_CANCEL_CHANGES: function (e) {
                   let { guildId: n } = e;
-                  ((X = {}), (Q = {}));
-                  let t = p.A.getGuild(n);
-                  null != t && ((u = o = t), (K = z));
+                  ((W = {}), ($ = {}));
+                  let l = p.A.getGuild(n);
+                  null != l && ((u = o = l), (Q = K));
               },
               GUILD_SETTINGS_SAVE_ROUTE_STACK: function (e) {
                   let { state: n } = e;
                   return ((d = n), !1);
               },
               GUILD_SETTINGS_SUBMIT: function () {
-                  ((k = F.XlH.SUBMITTING), (X = {}));
+                  ((X = F.XlH.SUBMITTING), (W = {}));
               },
               GUILD_SETTINGS_SUBMIT_SUCCESS: function (e) {
-                  ((k = F.XlH.OPEN),
-                      (Q = {}),
+                  ((X = F.XlH.OPEN),
+                      ($ = {}),
                       null != e.guild && null != o && o.id === e.guild.id && (u = o = (0, O.Y1)(e.guild, u)));
               },
               GUILD_SETTINGS_SUBMIT_FAILURE: function (e) {
-                  ((k = F.XlH.OPEN), (l = l ?? (0, v.x)()), (i = null), (X = e.errors ?? {}));
+                  ((X = F.XlH.OPEN), (t = t ?? (0, v.x)()), (i = null), (W = e.errors ?? {}));
               },
-              GUILD_SETTINGS_SET_SECTION: eS,
+              GUILD_SETTINGS_SET_SECTION: ec,
+              GUILD_SETTINGS_CLEAR_RETURN_TO: function (e) {
+                  if (null == H) return !1;
+                  H = null;
+              },
               GUILD_SETTINGS_SET_SEARCH_QUERY: function (e) {
                   r = e.searchQuery;
               },
               GUILD_SETTINGS_LOADED_BANS: function (e) {
-                  ((eo = e.bans.reduce(
+                  ((ea = e.bans.reduce(
                       (e, n) => (null != n.user && null != n.user.id && e.set(n.user.id, n), e),
                       new Map(),
                   )),
-                      ea++);
+                      es++);
               },
               GUILD_SETTINGS_LOADED_BANS_BATCH: function (e) {
-                  let { bans: n, guildId: t } = e;
-                  ((es !== t || null == eo) && ((es = t), (eo = new Map())),
-                      (eo = n.reduce((e, n) => (null != n.user && null != n.user.id && e.set(n.user.id, n), e), eo)),
-                      ea++);
+                  let { bans: n, guildId: l } = e;
+                  ((eI !== l || null == ea) && ((eI = l), (ea = new Map())),
+                      (ea = n.reduce((e, n) => (null != n.user && null != n.user.id && e.set(n.user.id, n), e), ea)),
+                      es++);
               },
               GUILD_SETTINGS_LOADED_INVITES: function (e) {
-                  eI = e.invites.reduce((e, n) => ((e[n.code] = ec(n)), e), {});
+                  ed = e.invites.reduce((e, n) => ((e[n.code] = eG(n)), e), {});
               },
               GUILD_SETTINGS_SET_WIDGET: function (e) {
-                  ((x = !0), (j = J = e.enabled), (Z = q = e.channelId));
+                  ((j = !0), (J = Z = e.enabled), (q = z = e.channelId));
               },
               GUILD_SETTINGS_SET_VANITY_URL: function (e) {
-                  (($ = e.code ?? null), (ee = e.uses));
+                  ((ee = e.code ?? null), (en = e.uses));
               },
               GUILD_SETTINGS_SET_MFA_SUCCESS: function (e) {
                   let { level: n } = e;
-                  en = n;
+                  el = n;
               },
               GUILD_SETTINGS_ROLE_SELECT: function (e) {
                   let { roleId: n } = e;
                   I = n ?? null;
               },
               GUILD_SETTINGS_LOADED_INTEGRATIONS: function (e) {
-                  ed = e.integrations;
+                  eE = e.integrations;
               },
               GUILD_SETTINGS_PIN_PERMISSION_MIGRATED: function (e) {
                   let { guildId: n } = e;
@@ -426,27 +441,27 @@ let eU = new eL(
                   );
               },
               GUILD_BAN_ADD: function (e) {
-                  let { user: n, guildId: t } = e;
-                  if (null == eo || null == o || o.id !== t) return !1;
-                  (eo.set(n.id, { user: n, reason: null }), ea++);
+                  let { user: n, guildId: l } = e;
+                  if (null == ea || null == o || o.id !== l) return !1;
+                  (ea.set(n.id, { user: n, reason: null }), es++);
               },
               GUILD_BAN_REMOVE: function (e) {
-                  let { user: n, guildId: t } = e;
-                  if (null == eo || null == o || o.id !== t) return !1;
-                  (eo.delete(n.id), ea++);
+                  let { user: n, guildId: l } = e;
+                  if (null == ea || null == o || o.id !== l) return !1;
+                  (ea.delete(n.id), es++);
               },
               GUILD_ROLE_CREATE: function (e) {
                   let { guildId: n } = e;
-                  if (!eE(n)) return !1;
+                  if (!e_(n)) return !1;
               },
               GUILD_ROLE_UPDATE: function (e) {
                   let { guildId: n } = e;
-                  if (!eE(n)) return !1;
+                  if (!e_(n)) return !1;
               },
               GUILD_ROLE_DELETE: function (e) {
-                  let { guildId: n, roleId: t } = e;
-                  if (!eE(n)) return !1;
-                  I === t && (I = null);
+                  let { guildId: n, roleId: l } = e;
+                  if (!e_(n)) return !1;
+                  I === l && (I = null);
               },
               GUILD_UPDATE: function (e) {
                   if (null == o || o.id !== e.guild.id) return !1;
@@ -455,25 +470,25 @@ let eU = new eL(
                       if (null == e) return !1;
                       if (
                           ((a = A.A.getProfile(o.id)),
-                          l === F.BEX.PROFILE || l === F.BEX.TAG || (0, b.HU)(s, a) || (s = a),
-                          l === F.BEX.PROFILE)
+                          t === F.BEX.PROFILE || t === F.BEX.TAG || (0, b.HU)(s, a) || (s = a),
+                          t === F.BEX.PROFILE)
                       ) {
                           ((u = e), (o = e));
                           return;
                       }
                       let n = (u = e),
-                          t = { ...o };
-                      (B.forEach((l) => {
+                          l = { ...o };
+                      (B.forEach((t) => {
                           if (
-                              !Y.has(l) &&
-                              (("rulesChannelId" !== l && "publicUpdatesChannelId" !== l) || "1" !== t[l]) &&
-                              "features" !== l
+                              !Y.has(t) &&
+                              (("rulesChannelId" !== t && "publicUpdatesChannelId" !== t) || "1" !== l[t]) &&
+                              "features" !== t
                           ) {
-                              if ("ownerConfiguredContentLevel" === l) {
-                                  n = (0, U.hZ)(n, l, e[l]);
+                              if ("ownerConfiguredContentLevel" === t) {
+                                  n = (0, U.hZ)(n, t, e[t]);
                                   return;
                               }
-                              n = (0, U.hZ)(n, l, t[l]);
+                              n = (0, U.hZ)(n, t, l[t]);
                           }
                       }),
                           (o = n));
@@ -481,85 +496,85 @@ let eU = new eL(
               },
               GUILD_DELETE: function (e) {
                   if (null == o || o.id !== e.guild.id) return !1;
-                  eT();
+                  eS();
               },
               GUILD_PROFILE_FETCH_SUCCESS: function (e) {
                   let { profile: n } = e;
                   if (n.id !== o?.id || (0, b.HU)(s, a)) return !1;
                   a = s = n;
               },
-              GUILD_PROFILE_UPDATE: ef,
+              GUILD_PROFILE_UPDATE: eL,
               GUILD_PROFILE_UPDATE_SUCCESS: function (e) {
                   let { profile: n } = e;
-                  if (s?.id == null || !eE(s.id)) return !1;
-                  n.id === o?.id && ((a = s = n), (W = null));
+                  if (s?.id == null || !e_(s.id)) return !1;
+                  n.id === o?.id && ((a = s = n), (x = null));
               },
               GUILD_PROFILE_UPDATE_FAILURE: eD,
-              GUILD_PROFILE_UPDATE_VISIBILITY: ef,
+              GUILD_PROFILE_UPDATE_VISIBILITY: eL,
               GUILD_PROFILE_UPDATE_VISIBILITY_SUCCESS: function (e) {
                   let { guildId: n } = e;
-                  if (s?.id == null || !eE(s.id)) return !1;
-                  n === o?.id && ((a = s = A.A.getProfile(n)), (W = null));
+                  if (s?.id == null || !e_(s.id)) return !1;
+                  n === o?.id && ((a = s = A.A.getProfile(n)), (x = null));
               },
               GUILD_PROFILE_UPDATE_VISIBILITY_FAILURE: eD,
-              USER_CONNECTIONS_UPDATE: eG,
-              GUILD_INTEGRATIONS_UPDATE: eG,
+              USER_CONNECTIONS_UPDATE: ef,
+              GUILD_INTEGRATIONS_UPDATE: ef,
               INSTANT_INVITE_REVOKE_SUCCESS: function (e) {
-                  ((eI = { ...eI }), delete eI[e.code]);
+                  ((ed = { ...ed }), delete ed[e.code]);
               },
               INSTANT_INVITE_CREATE_SUCCESS: function (e) {
-                  eI = { ...eI, [e.invite.code]: ec(e.invite) };
+                  ed = { ...ed, [e.invite.code]: eG(e.invite) };
               },
               GUILD_UPDATE_DISCOVERY_METADATA_FROM_SERVER: function (e) {
-                  let { guildId: n, metadata: t } = e;
+                  let { guildId: n, metadata: l } = e;
                   null != o &&
                       n === o.id &&
-                      (!1 === ei && (ei = !0),
-                      (eu = er =
+                      (!1 === er && (er = !0),
+                      (eo = eu =
                           {
-                              primaryCategoryId: t.primaryCategoryId ?? 0,
-                              secondaryCategoryIds: t.secondaryCategoryIds ?? [],
-                              keywords: t.keywords ?? [],
-                              emojiDiscoverabilityEnabled: t.emojiDiscoverabilityEnabled ?? !0,
-                              partnerActionedTimestamp: t.partnerActionedTimestamp ?? null,
-                              partnerApplicationTimestamp: t.partnerApplicationTimestamp ?? null,
-                              isPublished: t.isPublished ?? !1,
-                              automaticPages: t.automaticPages ?? !1,
-                              reasonsToJoin: t.reasonsToJoin ?? [],
-                              socialLinks: t.socialLinks ?? [],
-                              about: t.about ?? "",
+                              primaryCategoryId: l.primaryCategoryId ?? 0,
+                              secondaryCategoryIds: l.secondaryCategoryIds ?? [],
+                              keywords: l.keywords ?? [],
+                              emojiDiscoverabilityEnabled: l.emojiDiscoverabilityEnabled ?? !0,
+                              partnerActionedTimestamp: l.partnerActionedTimestamp ?? null,
+                              partnerApplicationTimestamp: l.partnerApplicationTimestamp ?? null,
+                              isPublished: l.isPublished ?? !1,
+                              automaticPages: l.automaticPages ?? !1,
+                              reasonsToJoin: l.reasonsToJoin ?? [],
+                              socialLinks: l.socialLinks ?? [],
+                              about: l.about ?? "",
                           }),
-                      (X = {}));
+                      (W = {}));
               },
               GUILD_DISCOVERY_METADATA_FETCH_FAIL: function () {
-                  er = eu = el;
+                  eu = eo = ei;
               },
               GUILD_DISCOVERY_CATEGORY_ADD: function (e) {
-                  let { guildId: n, categoryId: t } = e;
+                  let { guildId: n, categoryId: l } = e;
                   null != o &&
                       n === o.id &&
-                      ((eu = { ...eu, secondaryCategoryIds: [...eu.secondaryCategoryIds, t] }),
-                      (er = { ...er, secondaryCategoryIds: [...er.secondaryCategoryIds, t] }));
+                      ((eo = { ...eo, secondaryCategoryIds: [...eo.secondaryCategoryIds, l] }),
+                      (eu = { ...eu, secondaryCategoryIds: [...eu.secondaryCategoryIds, l] }));
               },
               GUILD_DISCOVERY_CATEGORY_DELETE: function (e) {
                   let n,
-                      { guildId: t, categoryId: l } = e;
-                  if (null == o || t !== o.id) return;
-                  let i = eu.secondaryCategoryIds.indexOf(l);
+                      { guildId: l, categoryId: t } = e;
+                  if (null == o || l !== o.id) return;
+                  let i = eo.secondaryCategoryIds.indexOf(t);
                   (-1 !== i &&
-                      ((n = [...eu.secondaryCategoryIds]).splice(i, 1), (eu = { ...eu, secondaryCategoryIds: n })),
-                      -1 !== (i = er.secondaryCategoryIds.indexOf(l)) &&
-                          ((n = [...er.secondaryCategoryIds]).splice(i, 1), (er = { ...er, secondaryCategoryIds: n })));
+                      ((n = [...eo.secondaryCategoryIds]).splice(i, 1), (eo = { ...eo, secondaryCategoryIds: n })),
+                      -1 !== (i = eu.secondaryCategoryIds.indexOf(t)) &&
+                          ((n = [...eu.secondaryCategoryIds]).splice(i, 1), (eu = { ...eu, secondaryCategoryIds: n })));
               },
               GUILD_DISCOVERY_CATEGORY_UPDATE_FAIL: function (e) {
-                  let { guildId: n, errors: t } = e;
-                  null != o && n === o.id && (X = t ?? {});
+                  let { guildId: n, errors: l } = e;
+                  null != o && n === o.id && (W = l ?? {});
               },
               GUILD_UPDATE_DISCOVERY_METADATA: function (e) {
                   let {
                       guildId: n,
-                      primaryCategoryId: t,
-                      keywords: l,
+                      primaryCategoryId: l,
+                      keywords: t,
                       emojiDiscoverabilityEnabled: i,
                       isPublished: r,
                       reasonsToJoin: u,
@@ -568,20 +583,20 @@ let eU = new eL(
                   } = e;
                   null != o &&
                       n === o.id &&
-                      (eu = {
-                          ...eu,
-                          primaryCategoryId: null != t ? t : eu.primaryCategoryId,
-                          keywords: null != l ? l : eu.keywords,
-                          emojiDiscoverabilityEnabled: i ?? eu.emojiDiscoverabilityEnabled,
-                          isPublished: r ?? eu.isPublished,
-                          reasonsToJoin: null != u ? u : eu.reasonsToJoin,
-                          socialLinks: null != a ? a : eu.socialLinks,
-                          about: null != s ? s : eu.about,
+                      (eo = {
+                          ...eo,
+                          primaryCategoryId: null != l ? l : eo.primaryCategoryId,
+                          keywords: null != t ? t : eo.keywords,
+                          emojiDiscoverabilityEnabled: i ?? eo.emojiDiscoverabilityEnabled,
+                          isPublished: r ?? eo.isPublished,
+                          reasonsToJoin: null != u ? u : eo.reasonsToJoin,
+                          socialLinks: null != a ? a : eo.socialLinks,
+                          about: null != s ? s : eo.about,
                       });
               },
               GUILD_UPDATE_DISCOVERY_METADATA_FAIL: function (e) {
-                  let { guildId: n, errors: t } = e;
-                  null != o && n === o.id && (X = t ?? {});
+                  let { guildId: n, errors: l } = e;
+                  null != o && n === o.id && (W = l ?? {});
               },
               GUILD_DISCOVERY_SLUG_FETCH_SUCCESS: function (e) {
                   let { slug: n } = e;
@@ -592,20 +607,20 @@ let eU = new eL(
                   E = null;
               },
               GUILD_SETTINGS_WIDGET_UPDATE: function (e) {
-                  let { guildId: n, enabled: t, channelId: l } = e;
+                  let { guildId: n, enabled: l, channelId: t } = e;
                   if (null == o || o.id !== n) return !1;
-                  ((J = t), (q = l));
+                  ((Z = l), (z = t));
               },
               GUILD_SETTINGS_GUILD_SPACE_SETTINGS_UPDATE: function (e) {
-                  let { guildId: n, settings: t } = e;
-                  if (null == o || o.id !== n || null == K) return !1;
-                  K = { ...K, ...t };
+                  let { guildId: n, settings: l } = e;
+                  if (null == o || o.id !== n || null == Q) return !1;
+                  Q = { ...Q, ...l };
               },
               GUILD_SETTINGS_SET_GUILD_SPACE_SETTINGS: function (e) {
-                  let { guildId: n, settings: t } = e;
+                  let { guildId: n, settings: l } = e;
                   if (null == o || o.id !== n) return !1;
-                  z = K = t;
+                  K = Q = l;
               },
           },
 );
-t.d(n, {}, { A: eU });
+l.d(n, {}, { A: eA });

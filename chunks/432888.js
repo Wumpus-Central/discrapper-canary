@@ -1,7 +1,5 @@
 e.exports = {
     wx: "header_NKrv-e",
-    aX: "back_NKrv-e",
-    Gv: "backButton_NKrv-e",
     D5: "itemWrapper_NKrv-e",
     ph: "simpleItemWrapper_NKrv-e itemWrapper_NKrv-e",
     r9: "disabled_NKrv-e",
