@@ -1,14 +1,15 @@
-i.d(e, { A: () => h });
+i.d(e, { A: () => w });
 var a = i(765178),
-    n = i(235876),
-    r = i(129230),
+    r = i(235876),
+    n = i(129230),
     o = i(404598),
     s = i(933681),
     d = i(308528),
     c = i(966608),
     u = i(181658),
-    l = i(499785);
-class _ extends Error {
+    l = i(101440),
+    _ = i(499785);
+class E extends Error {
     step;
     statusCode;
     errorCode;
@@ -21,15 +22,15 @@ class _ extends Error {
             (this.cause = e));
     }
 }
-var E = i(673383),
-    I = i(652215),
-    g = i(381941);
-let p = {
+var I = i(673383),
+    g = i(652215),
+    p = i(381941);
+let N = {
     async createInvite(t, e, i, a) {
-        let { source: n, linkedGuildId: r } = a;
+        let { source: r, linkedGuildId: n } = a;
         try {
-            let { body: a } = await l.A.post({
-                url: I.Rsh.GAME_ORGANIZATION_INVITES(t, e),
+            let { body: a } = await _.A.post({
+                url: g.Rsh.GAME_ORGANIZATION_INVITES(t, e),
                 body: { target_user_id: i },
                 rejectWithError: !0,
                 trackedActionData: {
@@ -38,12 +39,13 @@ let p = {
                         (0, s.e0)({
                             invite_code: a.ok ? a.body.code : void 0,
                             target_user_id: i,
-                            source: n,
+                            source: r,
                             max_uses: a.ok ? a.body.max_uses : void 0,
                             expires_at: a.ok ? a.body.expires_at : void 0,
                             application_id: t,
                             game_organization_id: e,
-                            linked_guild_id: r,
+                            linked_guild_id: n,
+                            character_mode: (0, l.A)(t),
                         }),
                 },
             });
@@ -57,7 +59,7 @@ let p = {
         try {
             i = await d.default.getOrEnsurePrivateChannel(t);
         } catch (t) {
-            throw new _(E.aJ.DM_CHANNEL, t);
+            throw new E(I.aJ.DM_CHANNEL, t);
         }
         try {
             await c.A.sendMessage(
@@ -69,23 +71,23 @@ let p = {
                     validNonShortcutEmojis: [],
                 },
                 !1,
-                { location: g.Hx.GAME_ORGANIZATION_INVITE },
+                { location: p.Hx.GAME_ORGANIZATION_INVITE },
             );
         } catch (t) {
-            throw new _(E.aJ.MESSAGE, t);
+            throw new E(I.aJ.MESSAGE, t);
         }
     },
 };
-var N = i(172799),
-    A = i(146587);
-let v = new Map();
-async function h(t, e, i, o, s) {
-    ((0, n.Q)(t, i.id, N.iu.SENDING), a.O.announce(A.intl.string(A.t.kC3ZRG)));
+var A = i(172799),
+    v = i(146587);
+let h = new Map();
+async function w(t, e, i, o, s) {
+    ((0, r.Q)(t, i.id, A.iu.SENDING), a.O.announce(v.intl.string(v.t.kC3ZRG)));
     try {
         let o = `${t}:${i.id}`,
-            d = v.get(o),
+            d = h.get(o),
             c = null != d;
-        null == d && ((d = await p.createInvite(e.applicationId, e.gameOrganizationId, i.id, s)), v.set(o, d));
+        null == d && ((d = await N.createInvite(e.applicationId, e.gameOrganizationId, i.id, s)), h.set(o, d));
         let u = {
             invite_code: d,
             target_user_id: i.id,
@@ -96,24 +98,24 @@ async function h(t, e, i, o, s) {
             is_retry: c,
         };
         try {
-            await p.sendInvite(i.id, d);
+            await N.sendInvite(i.id, d);
         } catch (t) {
             throw (
-                r.default.track(I.HAw.GAME_ORGANIZATION_INVITE_SEND, {
+                n.default.track(g.HAw.GAME_ORGANIZATION_INVITE_SEND, {
                     ...u,
                     success: !1,
-                    ...(t instanceof _
+                    ...(t instanceof E
                         ? { failure_step: t.step, status_code: t.statusCode, error_code: t.errorCode }
                         : {}),
                 }),
                 t
             );
         }
-        (r.default.track(I.HAw.GAME_ORGANIZATION_INVITE_SEND, { ...u, success: !0 }),
-            v.delete(o),
-            (0, n.Q)(t, i.id, N.iu.SENT),
-            a.O.announce(A.intl.string(A.t.PuLLzP)));
+        (n.default.track(g.HAw.GAME_ORGANIZATION_INVITE_SEND, { ...u, success: !0 }),
+            h.delete(o),
+            (0, r.Q)(t, i.id, A.iu.SENT),
+            a.O.announce(v.intl.string(v.t.PuLLzP)));
     } catch {
-        ((0, n.Q)(t, i.id, N.iu.ERROR), a.O.announce(A.intl.string(A.t.fEptJP)), o());
+        ((0, r.Q)(t, i.id, A.iu.ERROR), a.O.announce(v.intl.string(v.t.fEptJP)), o());
     }
 }

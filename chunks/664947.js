@@ -3,7 +3,7 @@ var i = n(404598),
     a = n(933681),
     s = n(73153),
     l = n(181658),
-    o = n(993304),
+    o = n(101440),
     d = n(499785),
     u = n(85506),
     c = n(580583),
@@ -64,8 +64,7 @@ let f = {
                             (0, a.e0)({
                                 invite_code: e,
                                 inviter_id: i?.inviterId,
-                                character_mode:
-                                    null != i ? _.Wy[o.A.getConfig(i.application.id).characterMode] : void 0,
+                                character_mode: (0, o.A)(i?.application.id),
                                 eligible_characters: u.A.getCharacters(e)?.filter((e) => e.eligible).length,
                                 join_status: null != r ? _.Ti[r.game_organization_join_status] : void 0,
                                 join_failure_reason: null != s ? _.z1[s] : void 0,

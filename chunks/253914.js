@@ -268,7 +268,7 @@ function G(t) {
                       isWaitingForGuild: D,
                   };
         })(e, l, A);
-    if (((0, R.A)({ invite: h, step: I.HU.OUTCOME, type: r.ImpressionTypes.MODAL }), null == h)) return null;
+    if (((0, R.A)({ invite: h, step: I.HU.OUTCOME, type: r.ImpressionTypes.MODAL, result: l }), null == h)) return null;
     let _ = [{ text: P.text, variant: "primary", loading: x, onClick: P.action }];
     return l.joinStatus === I.Ti.JOINED
         ? (0, i.jsx)(u.k, {

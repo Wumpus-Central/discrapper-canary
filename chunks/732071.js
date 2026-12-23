@@ -118,7 +118,10 @@ class f extends l.A {
                                 linked_guild_id: e.linkedGuildId,
                                 is_inviter: e.isInviter,
                                 cta_state: e.ctaState,
+                                character_mode: e.characterMode,
                                 error_state: e.errorState,
+                                error_code: e.errorCode,
+                                status_code: e.statusCode,
                                 location_stack: [o.A.GAME_ORGANIZATION_INVITE_EMBED],
                             },
                         };
