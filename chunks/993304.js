@@ -14,8 +14,15 @@ function d(e) {
     let { gameOrganization: t, applicationConfig: n } = e;
     return o(t.applicationId, n);
 }
-class u extends i.Ay.Store {
+class u extends i.Ay.OfflineCacheStore {
     static displayName = "GameOrganizationApplicationConfigStore";
+    static persistKey = "GameOrganizationApplicationConfigStore";
+    initialize(e) {
+        l = new Map(Object.entries(e ?? {}));
+    }
+    getUserAgnosticState() {
+        return Object.fromEntries(l);
+    }
     getConfigs() {
         return l;
     }
