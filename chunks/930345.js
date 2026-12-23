@@ -12,8 +12,8 @@ var l = n(477900),
     h = n(890497),
     x = n(103557);
 n(374084);
-var v = n(696451),
-    b = n(71393),
+var b = n(696451),
+    v = n(71393),
     f = n(287809),
     C = n(569944),
     k = n(721228),
@@ -24,14 +24,14 @@ n.d(
     {},
     {
         default: function (e) {
-            let { transitionState: t, onClose: n, guildId: a, welcomeMessage: p, onSave: L } = e,
-                [S, y] = s.useState({ ...p }),
-                E = (0, i.bG)([b.A], () => b.A.getGuild(a)),
+            let { transitionState: t, returnRef: n, onClose: a, guildId: p, welcomeMessage: L, onSave: S } = e,
+                [y, Q] = s.useState({ ...L }),
+                E = (0, i.bG)([v.A], () => v.A.getGuild(p)),
                 H = s.useCallback(
                     (e) => {
                         let t = {};
                         return Promise.resolve(
-                            v.Ay.getMembers(a)
+                            b.Ay.getMembers(p)
                                 .filter((n) => {
                                     let l = f.default.getUser(n.userId);
                                     if ((null != l && (t[n.userId] = l), null == E || null == l || !(0, C.c)(E, l)))
@@ -47,57 +47,58 @@ n.d(
                                         null != t[e.userId]
                                             ? (0, l.jsx)(u.Js, {
                                                   size: d._3.SIZE_20,
-                                                  src: t[e.userId].getAvatarURL(a, 20),
+                                                  src: t[e.userId].getAvatarURL(p, 20),
                                                   "aria-hidden": !0,
                                               })
                                             : void 0,
                                 })),
                         );
                     },
-                    [a, E],
+                    [p, E],
+                ),
+                N = s.useCallback(
+                    (e) => {
+                        Q((t) => ({ ...t, authorIds: null != e ? [e] : [] }));
+                    },
+                    [Q],
                 ),
                 w = s.useCallback(
                     (e) => {
-                        y((t) => ({ ...t, authorIds: null != e ? [e] : [] }));
+                        Q((t) => ({ ...t, message: e ?? "" }));
                     },
-                    [y],
+                    [Q],
                 ),
-                A = s.useCallback(
-                    (e) => {
-                        y((t) => ({ ...t, message: e ?? "" }));
-                    },
-                    [y],
-                ),
-                N = s.useCallback(() => {
-                    (L(S), n());
-                }, [n, L, S]),
+                A = s.useCallback(() => {
+                    (S(y), a());
+                }, [a, S, y]),
                 P = s.useCallback(() => {
-                    (L(null), n());
-                }, [L, n]),
-                Q = S.authorIds[0] ?? "",
-                M = (function (e) {
+                    (S(null), a());
+                }, [S, a]),
+                M = y.authorIds[0] ?? "",
+                R = (function (e) {
                     if (null == e.message || 0 === e.message.length) return null;
                     if (null == e.authorIds || 0 === e.authorIds.length)
                         if (e.message.length < 7) return j.intl.formatToPlainString(j.t.Lj831L, { minLength: 7 });
                         else return j.intl.string(j.t["4m7gtn"]);
                     return e.message.length < 7 ? j.intl.formatToPlainString(j.t.TJGHXt, { minLength: 7 }) : null;
-                })(S),
+                })(y),
                 T = s.useMemo(
                     () => [
-                        { text: j.intl.string(j.t["ETE/oC"]), onClick: n, variant: "secondary" },
+                        { text: j.intl.string(j.t["ETE/oC"]), onClick: a, variant: "secondary" },
                         {
                             text: j.intl.string(j.t["R3BPH+"]),
-                            onClick: N,
+                            onClick: A,
                             variant: "primary",
-                            disabled: 0 === S.message.length || null != M,
+                            disabled: 0 === y.message.length || null != R,
                         },
                     ],
-                    [M, N, n, S.message.length],
+                    [R, A, a, y.message.length],
                 );
             return (0, l.jsxs)(o.a, {
                 title: j.intl.string(j.t.UnLrit),
                 transitionState: t,
-                onClose: n,
+                returnRef: n,
+                onClose: a,
                 actions: T,
                 actionBarInput: (0, l.jsx)(c.Q, { text: j.intl.string(j.t.N86XcP), onClick: P, variant: "critical" }),
                 children: [
@@ -115,10 +116,12 @@ n.d(
                                 children: j.intl.string(j.t.mQHK2S),
                             }),
                             (0, l.jsx)(h.Z, {
+                                label: j.intl.string(j.t.zNQfQy),
+                                hideLabel: !0,
                                 selectionMode: "single",
-                                value: Q ?? void 0,
+                                value: M ?? void 0,
                                 options: H,
-                                onSelectionChange: w,
+                                onSelectionChange: N,
                             }),
                         ],
                     }),
@@ -138,16 +141,16 @@ n.d(
                             }),
                             (0, l.jsx)(x.f, {
                                 placeholder: j.intl.string(j.t["kX/Sbx"]),
-                                value: S.message,
-                                onChange: A,
+                                value: y.message,
+                                onChange: w,
                                 maxLength: 300,
                             }),
-                            null != M
+                            null != R
                                 ? (0, l.jsx)(m.E, {
                                       variant: "body-xs/normal",
                                       color: "text-feedback-critical",
                                       role: "alert",
-                                      children: M,
+                                      children: R,
                                   })
                                 : null,
                         ],

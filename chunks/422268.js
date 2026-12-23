@@ -16068,12 +16068,13 @@ let gJ = function (e) {
                         }),
                         (0, p.jsx)(eA.m, {
                             text: ev.intl.string(ev.t.bt75uw),
+                            ariaHidden: !0,
                             children: (0, p.jsx)(ep.K, {
                                 icon: rK.PencilIcon,
                                 size: "sm",
                                 variant: "primary",
                                 onClick: v,
-                                "aria-label": ev.intl.string(ev.t.bt75uw),
+                                "aria-label": ev.intl.formatToPlainString(ev.t.KMjokq, { channelName: g }),
                                 "aria-describedby": null != A ? N : void 0,
                             }),
                         }),
@@ -16394,16 +16395,17 @@ let g8 = function (e) {
         let { guildId: t, resourceChannel: i, index: l, onDragComplete: s, onDragStart: r, onDragReset: a } = e,
             { title: o, channelId: d, description: c } = i,
             u = tw.A.getChannel(d),
-            m = R.useId(),
-            g = null;
-        (null != u && (0, gK.Yt)(u)) || (g = ev.intl.string(ev.t.kTdL8X));
-        let h = null == c || 0 === c.length,
-            x = nr.Ay.getResourceChannelIconURL({ channelId: i.channelId, icon: i.icon }),
+            m = (0, el.Ay)(u),
+            g = R.useId(),
+            h = null;
+        (null != u && (0, gK.Yt)(u)) || (h = ev.intl.string(ev.t.kTdL8X));
+        let x = null == c || 0 === c.length,
+            E = nr.Ay.getResourceChannelIconURL({ channelId: i.channelId, icon: i.icon }),
             {
-                drag: E,
-                dragSourcePosition: j,
-                drop: f,
-                setIsDraggable: N,
+                drag: j,
+                dragSourcePosition: f,
+                drop: N,
+                setIsDraggable: A,
             } = (0, gb.A)({
                 type: "RESOURCE_CHANNEL",
                 optionId: i.channelId,
@@ -16412,13 +16414,13 @@ let g8 = function (e) {
                 onDragComplete: s,
                 onDragReset: a,
             }),
-            A = R.useCallback(
+            I = R.useCallback(
                 (e) => {
                     (0, mJ.z4)(i.channelId, e);
                 },
                 [i.channelId],
             ),
-            I = R.useCallback(
+            b = R.useCallback(
                 (e, n) => {
                     let l = mx.A.getSettings();
                     null != l &&
@@ -16429,7 +16431,7 @@ let g8 = function (e) {
                 },
                 [t, i],
             ),
-            b = R.useCallback(
+            S = R.useCallback(
                 () =>
                     (0, C.mM)(async () => {
                         let { default: e } = await Promise.all([n.e(266281), n.e(813949), n.e(936354)]).then(
@@ -16440,12 +16442,12 @@ let g8 = function (e) {
                                 ...n,
                                 guildId: t,
                                 resourceChannel: i,
-                                onSave: A,
+                                onSave: I,
                                 onDelete: () => (0, mJ.XD)(i.channelId),
-                                onIconUpload: I,
+                                onIconUpload: b,
                             });
                     }),
-                [t, i, A, I],
+                [t, i, I, b],
             );
         return null == u
             ? null
@@ -16454,29 +16456,29 @@ let g8 = function (e) {
                   children: [
                       (0, p.jsxs)("div", {
                           className: $()(gq.Km, {
-                              [gq.A]: null != j && l < j,
-                              [gq.Ze]: null != j && l > j,
-                              [gq._t]: null != g,
+                              [gq.A]: null != f && l < f,
+                              [gq.Ze]: null != f && l > f,
+                              [gq._t]: null != h,
                           }),
                           ref: (e) => {
-                              E(f(e));
+                              j(N(e));
                           },
                           children: [
                               (0, p.jsx)("div", {
                                   className: gq.cK,
-                                  onMouseEnter: () => N(!0),
-                                  onMouseLeave: () => N(!1),
+                                  onMouseEnter: () => A(!0),
+                                  onMouseLeave: () => A(!1),
                                   children: (0, p.jsx)(ay.DragIcon, {
                                       size: "xs",
                                       color: "currentColor",
                                       className: gq.co,
                                   }),
                               }),
-                              null != x &&
+                              null != E &&
                                   (0, p.jsx)("div", {
                                       className: gq.P0,
                                       children: (0, p.jsx)("img", {
-                                          src: x,
+                                          src: E,
                                           className: gq.Kk,
                                           width: 32,
                                           height: 32,
@@ -16493,7 +16495,7 @@ let g8 = function (e) {
                                           color: "text-strong",
                                           children: o,
                                       }),
-                                      !h &&
+                                      !x &&
                                           (0, p.jsx)(L.E, {
                                               className: gq.ur,
                                               variant: "body-xs/medium",
@@ -16505,23 +16507,24 @@ let g8 = function (e) {
                               }),
                               (0, p.jsx)(eA.m, {
                                   text: ev.intl.string(ev.t.bt75uw),
+                                  ariaHidden: !0,
                                   children: (0, p.jsx)(ep.K, {
                                       icon: rK.PencilIcon,
                                       size: "sm",
                                       variant: "primary",
-                                      onClick: b,
-                                      "aria-label": ev.intl.string(ev.t.bt75uw),
-                                      "aria-describedby": null != g ? m : void 0,
+                                      onClick: S,
+                                      "aria-label": ev.intl.formatToPlainString(ev.t.phA2kI, { channelName: m }),
+                                      "aria-describedby": null != h ? g : void 0,
                                   }),
                               }),
                           ],
                       }),
-                      null != g &&
+                      null != h &&
                           (0, p.jsx)(L.E, {
-                              id: m,
+                              id: g,
                               variant: "body-xs/medium",
                               color: "text-feedback-critical",
-                              children: g,
+                              children: h,
                           }),
                   ],
               });
@@ -16597,6 +16600,7 @@ let g8 = function (e) {
                             variant: "primary",
                             onClick: l,
                             text: ev.intl.string(ev.t.OYkgVk),
+                            "aria-label": ev.intl.formatToPlainString(ev.t["zE7L/u"], { channelName: i }),
                         }),
                     ],
                 }),
@@ -16685,31 +16689,40 @@ var hr = n(913423),
 let ho = { authorIds: [], message: "" },
     hd = function (e) {
         let { guildId: t } = e,
-            i = (0, i8.cf)([mx.A], () => mx.A.getSettings().welcomeMessage ?? ho),
-            l = R.useCallback(
+            i = R.useRef(null),
+            l = (0, i8.cf)([mx.A], () => mx.A.getSettings().welcomeMessage ?? ho),
+            s = R.useCallback(
                 () =>
                     (0, C.mM)(async () => {
                         let { default: e } = await Promise.all([n.e(266281), n.e(813949), n.e(394194)]).then(
                             n.bind(n, 930345),
                         );
                         return (n) =>
-                            (0, p.jsx)(e, { ...n, guildId: t, welcomeMessage: i, onSave: (e) => (0, mJ.hL)(e) });
+                            (0, p.jsx)(e, {
+                                ...n,
+                                returnRef: i,
+                                guildId: t,
+                                welcomeMessage: l,
+                                onSave: (e) => (0, mJ.hL)(e),
+                            });
                     }),
-                [t, i],
+                [t, l],
             ),
-            s = (0, i8.bG)([ha.default], () => ha.default.getId());
-        return (0, gK.Fn)(i)
-            ? (0, p.jsx)(D.$, { variant: "primary", size: "sm", text: ev.intl.string(ev.t["9Z+aEP"]), onClick: l })
+            r = (0, i8.bG)([ha.default], () => ha.default.getId());
+        return (0, gK.Fn)(l)
+            ? (0, p.jsx)(D.$, { variant: "primary", size: "sm", text: ev.intl.string(ev.t["9Z+aEP"]), onClick: s })
             : (0, p.jsxs)(ee.D, {
+                  innerRef: i,
                   className: gq.ab,
-                  onClick: l,
+                  onClick: s,
                   children: [
                       (0, p.jsx)(hr.A, {
                           guildId: t,
-                          welcomeMessage: { authorIds: i.authorIds.length > 0 ? i.authorIds : [s], message: i.message },
+                          welcomeMessage: { authorIds: l.authorIds.length > 0 ? l.authorIds : [r], message: l.message },
                       }),
                       (0, p.jsx)(eA.m, {
                           text: ev.intl.string(ev.t.bt75uw),
+                          ariaHidden: !0,
                           children: (0, p.jsxs)("div", {
                               className: $()(gq.Md, gq.Tu),
                               children: [
