@@ -93,7 +93,7 @@ n.d(
                     isDraft: M = !1,
                 } = e,
                 P = (0, g.Ld)(),
-                D = (0, i.jsxs)(i.Fragment, {
+                O = (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)(E, {
                             showDraftBadge: M,
@@ -162,7 +162,7 @@ n.d(
                     ],
                 });
             return null == j
-                ? (0, i.jsx)("article", { className: s()(I.Um, y ? I.sG : I.Wi), "aria-labelledby": P, children: D })
+                ? (0, i.jsx)("article", { className: s()(I.Um, y ? I.sG : I.Wi), "aria-labelledby": P, children: O })
                 : (0, i.jsx)("div", {
                       style: { width: S, height: R },
                       children: (0, i.jsx)(h.s, {
@@ -170,7 +170,7 @@ n.d(
                           "aria-label": x.intl.formatToPlainString(x.t["e+TmJa"], { productName: n }),
                           className: s()(I.Um, y ? I.sG : I.Wi, I.GA),
                           onClick: j,
-                          children: D,
+                          children: O,
                       }),
                   });
         },

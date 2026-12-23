@@ -83,8 +83,8 @@ n.d(
                 [C, k] = l.useState(1),
                 L = (0, m.A)("(max-width: 1439px)"),
                 { selectedTab: M, isPhantomPreview: P } = (0, j.k)(),
-                D = M === N.B.GUILD_PRODUCTS_PREVIEW ? b.intl.string(b.t["LvXy/H"]) : b.intl.string(b.t.XyqKh8),
-                O = E
+                O = M === N.B.GUILD_PRODUCTS_PREVIEW ? b.intl.string(b.t["LvXy/H"]) : b.intl.string(b.t.XyqKh8),
+                D = E
                     ? (0, i.jsxs)(i.Fragment, {
                           children: [
                               (0, i.jsx)(f, {
@@ -111,7 +111,7 @@ n.d(
                     : (0, i.jsx)(d.E, {
                           variant: "body-sm/normal",
                           color: "text-default",
-                          children: P ? D : b.intl.string(b.t["NY/FIW"]),
+                          children: P ? O : b.intl.string(b.t["NY/FIW"]),
                       });
             return (0, i.jsxs)("div", {
                 className: T.kL,
@@ -157,7 +157,7 @@ n.d(
                                         }),
                                     }),
                                     (0, i.jsx)(c.h, { size: 9 }),
-                                    O,
+                                    D,
                                 ],
                             }),
                         ],

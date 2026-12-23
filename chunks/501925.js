@@ -13,7 +13,7 @@ var l = t(477900),
 function f() {
     u.default.track(m.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "profile_bio", target: c.Do });
 }
-function x() {
+function h() {
     return (0, l.jsxs)(l.Fragment, {
         children: [
             (0, l.jsx)("span", { children: g.intl.string(g.t.OJmNR9) }),
@@ -32,10 +32,10 @@ function x() {
         ],
     });
 }
-var h = t(311016),
+var x = t(311016),
     p = t(692051),
-    b = t(713804),
-    A = t(967198),
+    A = t(713804),
+    b = t(967198),
     v = t(900179),
     y = t(165668),
     j = t(165648);
@@ -51,15 +51,15 @@ function N(e) {
             userId: g,
             guildId: f,
         } = e,
-        v = (0, s.bG)([A.A], () => A.A.getGuildId()),
+        v = (0, s.bG)([b.A], () => b.A.getGuildId()),
         N = f ?? v,
         I = a.useMemo(
             () =>
-                (0, h.A)(g)
-                    ? (0, l.jsx)(x, {})
+                (0, x.A)(g)
+                    ? (0, l.jsx)(h, {})
                     : null == n || "" === n
                       ? null
-                      : (0, b.parseBioReact)(n, void 0, { guildId: N }),
+                      : (0, A.parseBioReact)(n, void 0, { guildId: N }),
             [g, n, N],
         ),
         C = r && !d,
@@ -79,7 +79,7 @@ function N(e) {
 }
 function I(e) {
     let { userBio: n, userId: t } = e;
-    return (0, h.A)(t) || (null != n && "" !== n)
+    return (0, x.A)(t) || (null != n && "" !== n)
         ? (0, l.jsx)(v.A, { heading: g.intl.string(g.t.ZzAR2Y), hideHeading: !0, children: (0, l.jsx)(N, { ...e }) })
         : null;
 }

@@ -36,8 +36,8 @@ function I(e) {
         L = (0, A.z)(t),
         M = (0, m.BB)(S),
         { shouldHideGuildPurchaseEntryPoints: P } = (0, o.MH)(I),
-        D = (0, A.X)(t),
-        O = (0, x.A)({ guildId: I, guildProductListingId: t.id, sourceAnalyticsLocations: E });
+        O = (0, A.X)(t),
+        D = (0, x.A)({ guildId: I, guildProductListingId: t.id, sourceAnalyticsLocations: E });
     if (null == S || P) return null;
     function G() {
         var e;
@@ -91,9 +91,9 @@ function I(e) {
             imageUrl: k,
             name: t.name,
             description: t.description,
-            formattedPrice: D,
+            formattedPrice: O,
             role: R,
-            ctaComponent: (0, i.jsx)(s.$, { ...O }),
+            ctaComponent: (0, i.jsx)(s.$, { ...D }),
             productType: L,
             shouldShowFullDescriptionButton: v,
             onShowFullDescription: G,

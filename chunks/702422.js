@@ -31,8 +31,8 @@ var i = n(477900),
     L = n(317097),
     M = n(646514),
     P = n(602853),
-    D = n(654107),
-    O = n(450373),
+    O = n(654107),
+    D = n(450373),
     G = n(531685),
     U = n(486020),
     w = n(837529),
@@ -50,8 +50,8 @@ function V(e) {
         E = (0, P.r)(M.A.unsafe_rawColors.PRIMARY_800).hex(),
         v = null != n ? n.guildId : s,
         C = t.getAvatarURL(v ?? void 0, (0, a.FT)(d)),
-        _ = (0, L.LX)((0, D.Ay)(C, E, !1)),
-        j = (0, O.A)(n?.primaryColor ?? _).hex,
+        _ = (0, L.LX)((0, O.Ay)(C, E, !1)),
+        j = (0, D.A)(n?.primaryColor ?? _).hex,
         { size: N, stroke: y } = (0, a.Kj)(d),
         b = (0, F.A)(d);
     return (0, i.jsx)(H.A, {
@@ -140,8 +140,8 @@ function ed(e) {
         L = null != y ? y.guildId : n,
         M = f.Ay.useName(L, a, t),
         { analyticsLocations: P } = (0, c.Ay)(d.A.USER_PROFILE_EMBED),
-        D = (0, x.pb)({ layout: "EMBED", userId: t.id, guildId: n, channelId: a, messageId: A }),
-        O = (0, m.A)(y?.profileFrame?.skuId),
+        O = (0, x.pb)({ layout: "EMBED", userId: t.id, guildId: n, channelId: a, messageId: A }),
+        D = (0, m.A)(y?.profileFrame?.skuId),
         G = y?.private === !0,
         U = (0, l.useRef)(null),
         [w, B] = (0, v.A)(),
@@ -163,7 +163,7 @@ function ed(e) {
     return (0, i.jsx)(c.f5, {
         value: P,
         children: (0, i.jsx)(x.of, {
-            value: D,
+            value: O,
             fetchStartedAt: y?.fetchStartedAt,
             fetchEndedAt: y?.fetchEndedAt,
             isLoaded: y?.isLoaded === !0 && w,
@@ -177,7 +177,7 @@ function ed(e) {
                 headingText: ee.intl.formatToPlainString(ee.t["8yRya1"], { name: M }),
                 profileEffect:
                     null != W ? (0, i.jsx)(u.A, { skuId: W, autoPlay: z, isHovering: F, useOpacityOnHover: !Y }) : null,
-                profileFrame: null != O ? (0, i.jsx)(h.A, { frame: O, fadeIn: !1 }) : null,
+                profileFrame: null != D ? (0, i.jsx)(h.A, { frame: D, fadeIn: !1 }) : null,
                 children: [
                     G && (0, i.jsx)(b.A, { className: el.i9 }),
                     (0, i.jsx)(V, {

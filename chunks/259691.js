@@ -1,52 +1,52 @@
-var n = l(477900),
-    r = l(582128),
-    i = l(503698),
-    a = l.n(i),
-    s = l(939249),
-    u = l(256905),
-    o = l(666476),
-    d = l(989145),
-    c = l(932111),
-    f = l(161431),
-    h = l(407653),
-    g = l(800284),
-    m = l(215380),
-    p = l(146587),
-    v = l(587041);
-l.d(
+var l = n(477900),
+    r = n(582128),
+    i = n(503698),
+    a = n.n(i),
+    u = n(939249),
+    s = n(256905),
+    o = n(666476),
+    c = n(989145),
+    d = n(932111),
+    f = n(161431),
+    h = n(407653),
+    p = n(800284),
+    g = n(215380),
+    m = n(146587),
+    b = n(587041);
+n.d(
     t,
     {},
     {
         A: function (e) {
             let { attachmentId: t } = e,
-                l = r.useContext(c.Fu),
-                i = (0, f.Od)(l, t),
-                b = i?.name ?? p.intl.string(m.default.ff9Q4C),
-                x = (0, n.jsxs)(n.Fragment, {
-                    children: [(0, n.jsx)(h.A, { projectId: l, file: i, className: v.xn }), b],
+                n = r.useContext(d.Fu),
+                i = (0, f.Od)(n, t),
+                v = i?.name ?? m.intl.string(g.default.ff9Q4C),
+                A = (0, l.jsxs)(l.Fragment, {
+                    children: [(0, l.jsx)(h.A, { projectId: n, file: i, className: b.xn }), v],
                 });
-            return null != l && null != i && o.XB.has(i.content_type)
-                ? (0, n.jsx)(s.D, {
+            return null != n && null != i && o.XB.has(i.content_type)
+                ? (0, l.jsx)(u.D, {
                       tag: "span",
-                      className: a()(v.Pq, v.Td),
+                      className: a()(b.Pq, b.Td),
                       onClick: async () => {
                           let e;
                           try {
-                              e = await (0, d.PK)(l, i.id);
+                              e = await (0, c.PK)(n, i.id);
                           } catch {
                               return;
                           }
-                          (0, u.R)({
-                              items: [{ type: "IMAGE", url: e, alt: i.name, onDownload: (0, g.B)(l, i.id) }],
+                          (0, s.R)({
+                              items: [{ type: "IMAGE", url: e, alt: i.name, onDownload: (0, p.B)(n, i.id) }],
                               startingIndex: 0,
                               shouldHideMediaOptions: !0,
                               location: "ConjureChat",
                           });
                       },
-                      "aria-label": p.intl.formatToPlainString(m.default.GtNukg, { name: i.name }),
-                      children: x,
+                      "aria-label": m.intl.formatToPlainString(g.default.GtNukg, { name: i.name }),
+                      children: A,
                   })
-                : (0, n.jsx)("span", { className: v.Pq, children: x });
+                : (0, l.jsx)("span", { className: b.Pq, children: A });
         },
     },
 );

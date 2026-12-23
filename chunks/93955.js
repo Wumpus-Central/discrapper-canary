@@ -63,13 +63,13 @@ let T = function (e) {
 };
 var R = n(43990),
     D = n(450481),
-    w = n(146587),
-    M = n(634293);
+    M = n(146587),
+    w = n(634293);
 function P(e) {
     let { product: t, onUseNowClick: n, useNowButtonVariant: r = "overlay-secondary" } = e,
         { handleUseNow: s, isApplying: a } = (0, D.p)({ product: t });
     return (0, l.jsx)("div", {
-        className: M.l,
+        className: w.l,
         children: (0, l.jsx)(R.$, {
             variant: r,
             onClick: () => {
@@ -79,7 +79,7 @@ function P(e) {
             fullWidth: !0,
             minWidth: 96,
             loading: a,
-            text: w.intl.string(w.t.MAS7uK),
+            text: M.intl.string(M.t.MAS7uK),
         }),
     });
 }
@@ -97,9 +97,9 @@ let B = function (e) {
         ? (0, l.jsx)(P, { product: n, onUseNowClick: o, useNowButtonVariant: s })
         : t === x.GM.EARNED
           ? (0, l.jsx)("div", {
-                className: M.l,
+                className: w.l,
                 children: (0, l.jsx)(R.$, {
-                    text: w.intl.string(w.t.pVBlCH),
+                    text: M.intl.string(M.t.pVBlCH),
                     variant: r,
                     fullWidth: !0,
                     minWidth: 96,
@@ -197,11 +197,11 @@ function q(e) {
             isClaiming: R,
             onClaim: D,
         } = e,
-        M = null != O && "" !== O ? y.A.getArticleURL(O) : null,
+        w = null != O && "" !== O ? y.A.getArticleURL(O) : null,
         { handleInlineHelpTextClick: P, handleClaim: H, handleUseNowClick: U } = z(t, n, D),
         G = r.useCallback(() => {
-            null != M && ((0, _.l)(t, n, F.Z.INFO_BUTTON_CLICKED), (0, f.A)(M));
-        }, [t, n, M]);
+            null != w && ((0, _.l)(t, n, F.Z.INFO_BUTTON_CLICKED), (0, f.A)(w));
+        }, [t, n, w]);
     return (0, l.jsxs)(o.B, {
         direction: "horizontal",
         gap: 16,
@@ -264,12 +264,12 @@ function q(e) {
                         onUseNowClick: U,
                     }),
                     t.rewardStatus !== x.GM.EARNED &&
-                        null != M &&
+                        null != w &&
                         (0, l.jsx)(m.m, {
-                            text: w.intl.string(w.t.FdGl5A),
+                            text: M.intl.string(M.t.FdGl5A),
                             ariaHidden: !0,
                             children: (0, l.jsx)(g.K, {
-                                "aria-label": w.intl.string(w.t.FdGl5A),
+                                "aria-label": M.intl.string(M.t.FdGl5A),
                                 icon: h.CircleInformationIcon,
                                 variant: "overlay-secondary",
                                 size: "md",

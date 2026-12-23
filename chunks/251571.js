@@ -39,8 +39,8 @@ var v = n(70283),
     T = n(980376),
     R = n(537023),
     D = n(198399),
-    w = n(652215),
-    M = n(125090);
+    M = n(652215),
+    w = n(125090);
 function P() {
     return { clicks: 0, opening: !1, heard: !1, configRead: !1, enabled: !1, preview: null };
 }
@@ -100,12 +100,12 @@ function B(e) {
     s)
         ? (0, l.jsx)("div", {
               ref: a,
-              className: M.q,
+              className: w.q,
               "aria-hidden": !0,
               children: (0, l.jsx)("button", {
                   ref: i,
                   type: "button",
-                  className: M.k,
+                  className: w.k,
                   "aria-hidden": !0,
                   tabIndex: -1,
                   onMouseDown: (e) => e.preventDefault(),
@@ -235,7 +235,7 @@ function B(e) {
                                   await (0, D.i)({
                                       entrypoint: "orb_shop",
                                       analyticsLocation: {
-                                          pageType: w.liQ.SHOP_ORBS_TAB,
+                                          pageType: M.liQ.SHOP_ORBS_TAB,
                                           sectionType: E.A.ORB_VOID,
                                           ctaObject: E.A.ORB_VOID_SHOP,
                                       },
@@ -339,7 +339,7 @@ let eg = (e) => {
             T = (0, c.bG)([G.default], () => G.default.locale),
             R = (0, V.uM)(),
             { analyticsLocations: D } = (0, p.Ay)(E.A.COLLECTIBLES_SHOP_HERO),
-            M = (0, z.ST)(),
+            w = (0, z.ST)(),
             P = r.useMemo(
                 () =>
                     null != A
@@ -362,15 +362,15 @@ let eg = (e) => {
                             },
                 [A, v],
             ),
-            W = r.useMemo(() => (0, Y.HF)(M, P), [M, P]),
+            W = r.useMemo(() => (0, Y.HF)(w, P), [w, P]),
             J = W?.subtype === U.h5.TAKEOVER,
             el = W?.subtype === U.h5.BASIC,
-            er = J && M?.endsAt != null && null == (0, X.X)(M.endsAt) && C === eo.G2.HOME,
+            er = J && w?.endsAt != null && null == (0, X.X)(w.endsAt) && C === eo.G2.HOME,
             es = J && !er,
             ea = (es || el) && C === eo.G2.COLLECTION_INDEX,
             eg = r.useMemo(
-                () => (null != P.foregroundBlock || null == M || er ? P : (0, Y.O8)(M, P, C, T)),
-                [M, P, er, C, T],
+                () => (null != P.foregroundBlock || null == w || er ? P : (0, Y.O8)(w, P, C, T)),
+                [w, P, er, C, T],
             ),
             {
                 bannerDisplayConfig: eh,
@@ -404,9 +404,9 @@ let eg = (e) => {
         function eS() {
             ey
                 ? ((0, F.Y)({
-                      pageType: w.liQ.SHOP_ORBS_TAB,
-                      sectionType: w.JJy.ORBS_SHOP_HERO_BLOCK,
-                      ctaObject: w.ZSU.CTA_TO_QUEST_HOME,
+                      pageType: M.liQ.SHOP_ORBS_TAB,
+                      sectionType: M.JJy.ORBS_SHOP_HERO_BLOCK,
+                      ctaObject: M.ZSU.CTA_TO_QUEST_HOME,
                   }),
                   (0, H.mA)({ fromContent: o.u.ORBS_SHOP_HERO_CTA }))
                 : (s?.({
@@ -415,7 +415,7 @@ let eg = (e) => {
                       isInternalShopDeeplink: !0,
                       isOrbsExclusive: eL,
                   }),
-                  $.default.track(w.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
+                  $.default.track(M.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                       collectibles_shop_session_id: R?.sessionId,
                       sku_id: eg.categorySkuId,
                       page_type: C,
@@ -509,8 +509,8 @@ let eg = (e) => {
                                                                       "" !== eg.summary &&
                                                                       (0, l.jsx)(g.B, {
                                                                           onClick:
-                                                                              null != M && es
-                                                                                  ? (e) => (0, q.h)(e, M, e_)
+                                                                              null != w && es
+                                                                                  ? (e) => (0, q.h)(e, w, e_)
                                                                                   : void 0,
                                                                           children: (0, l.jsx)(h.E, {
                                                                               variant: es
@@ -527,7 +527,7 @@ let eg = (e) => {
                                                                       }),
                                                               ],
                                                           }),
-                                                          null != M &&
+                                                          null != w &&
                                                               ea &&
                                                               (0, l.jsx)("div", {
                                                                   className: ec.Zz,

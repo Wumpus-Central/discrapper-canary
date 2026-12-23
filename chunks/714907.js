@@ -21,8 +21,8 @@ let g = (0, i.E2)(s.WebUserSettings.APPEARANCE_CLIENT_THEMES, {
 });
 var m = n(582128),
     A = n(503698),
-    E = n.n(A),
-    h = n(404598),
+    h = n.n(A),
+    E = n(404598),
     S = n(43990),
     f = n(534514),
     p = n(834730),
@@ -39,13 +39,13 @@ function j(e) {
     let { className: t } = e,
         { analyticsLocations: n } = (0, b.Ay)();
     (0, x.A)({
-        name: h.ImpressionNames.CUSTOM_THEMES_APPEARANCE_SETTINGS_BANNER,
-        type: h.ImpressionTypes.VIEW,
+        name: E.ImpressionNames.CUSTOM_THEMES_APPEARANCE_SETTINGS_BANNER,
+        type: E.ImpressionTypes.VIEW,
         properties: { location_stack: n },
     });
     let i = (0, I.X)({ "en-US": N.default["f/cLEi"], "en-GB": N.default["f/cLEi"] }, N.default.CARxAC);
     return (0, l.jsxs)("div", {
-        className: E()(C.kL, t),
+        className: h()(C.kL, t),
         children: [
             (0, l.jsx)("div", { className: C.zc, children: (0, l.jsx)("img", { src: v.A, className: C._e, alt: "" }) }),
             (0, l.jsxs)("div", {
@@ -178,9 +178,9 @@ function er() {
         c = (0, Q.Lz)(es.vB.CLIENT_THEME, "DualThemeSelector"),
         g = (0, r.bG)([ee.default], () => ee.default.getCurrentUser()?.premiumType),
         A = (0, J.YY)(es.vB.CLIENT_THEME, g),
-        E = (0, J.oB)(a),
-        h = c === es.S9.SELECTABLE || (c === es.S9.HIDDEN && E && !A),
-        S = h && E,
+        h = (0, J.oB)(a),
+        E = c === es.S9.SELECTABLE || (c === es.S9.HIDDEN && h && !A),
+        S = E && h,
         [p, x] = m.useState(!1),
         T = m.useRef(!1);
     function I(e, n, i) {
@@ -251,13 +251,13 @@ function er() {
                                     {
                                         theme: e,
                                         size: W.ni.SIZE_48,
-                                        isSelected: ((u && !S) || null == a || (E && A)) && i === e,
+                                        isSelected: ((u && !S) || null == a || (h && A)) && i === e,
                                         onSelect: () => I(en.Fc.DARK, e, void 0),
                                     },
                                     e,
                                 ),
                             ),
-                            h &&
+                            E &&
                                 (0, l.jsx)(q.MX, {
                                     preset: W.eJ,
                                     size: W.ni.SIZE_48,

@@ -1,6 +1,6 @@
 var a = i(477900),
-    n = i(582128),
-    r = i(43990),
+    r = i(582128),
+    n = i(43990),
     o = i(172799),
     s = i(146587);
 i.d(
@@ -9,8 +9,8 @@ i.d(
     {
         A: function (t) {
             let { sendState: e, onInvite: i, nameId: d } = t,
-                c = n.useId();
-            return (0, a.jsx)(r.$, {
+                c = r.useId();
+            return (0, a.jsx)(n.$, {
                 id: c,
                 variant: "secondary",
                 size: "sm",

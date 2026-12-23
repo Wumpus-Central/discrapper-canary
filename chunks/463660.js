@@ -1,19 +1,19 @@
 (n(323874), n(14289), n(35956));
 var r = n(73153),
-    s = n(201718),
-    l = n(287809),
+    l = n(201718),
+    s = n(287809),
     i = n(940874),
     a = n(649121),
     o = n(975189),
     d = n(688954),
-    u = n(233470),
-    c = n(260498),
+    c = n(233470),
+    u = n(260498),
     p = n(664619),
     _ = n(519325),
     h = n(513845),
     f = n(392739),
-    E = n(573083),
-    g = n(855859),
+    g = n(573083),
+    E = n(855859),
     T = n(869018);
 let S = new Map();
 function C(e, t) {
@@ -42,13 +42,13 @@ n.d(
                 (!0 !== e.probe && e.spec?.mode !== "widget" && (0, h.T5)(n),
                     (async function (e, t, n) {
                         let r,
-                            s = Date.now();
+                            l = Date.now();
                         (console.debug("[conjure] capture request received", {
                             id: n.id,
                             build: n.build,
                             probe: n.probe,
                         }),
-                            !0 !== n.probe && n.spec?.mode === "widget" && (0, g.b)(e, "widget"));
+                            !0 !== n.probe && n.spec?.mode === "widget" && (0, E.b)(e, "widget"));
                         try {
                             r = await _.A.relayPreviewCapture(e, n.id, {
                                 probe: n.probe,
@@ -68,7 +68,7 @@ n.d(
                             id: n.id,
                             status: r.status,
                             code: r.code,
-                            ms: Date.now() - s,
+                            ms: Date.now() - l,
                         }),
                             t.sendCaptureAck(n.id, r.status, r.code, r.message));
                     })(n, r, e).catch(() => {}));
@@ -84,7 +84,7 @@ n.d(
                             steps: n.request?.steps?.length,
                         });
                         try {
-                            let s = await _.A.relayPreviewControl(
+                            let l = await _.A.relayPreviewControl(
                                 e,
                                 n.id,
                                 n.request,
@@ -92,13 +92,13 @@ n.d(
                             );
                             (console.debug("[conjure] control relay answered", {
                                 id: n.id,
-                                status: s.status,
+                                status: l.status,
                                 ms: Date.now() - r,
                             }),
-                                "completed" === s.status
-                                    ? t.sendControlAck(n.id, "completed", s.response)
-                                    : "failed" === s.status
-                                      ? t.sendControlAck(n.id, "failed", void 0, s.message)
+                                "completed" === l.status
+                                    ? t.sendControlAck(n.id, "completed", l.response)
+                                    : "failed" === l.status
+                                      ? t.sendControlAck(n.id, "failed", void 0, l.message)
                                       : t.sendControlAck(n.id, "unavailable"));
                         } catch (e) {
                             (console.error("[conjure] preview control relay failed", e),
@@ -126,15 +126,15 @@ n.d(
             preview_operation(e, t) {
                 let { projectId: n } = t;
                 "begin" === e.phase
-                    ? ((0, h.T5)(n), (0, E.pF)(n, "tuning" === e.mode), _.A.beginPreviewOperation(n))
-                    : ((0, E.pF)(n, !1), _.A.endPreviewOperation(n));
+                    ? ((0, h.T5)(n), (0, g.pF)(n, "tuning" === e.mode), _.A.beginPreviewOperation(n))
+                    : ((0, g.pF)(n, !1), _.A.endPreviewOperation(n));
             },
             widget_refreshed() {
                 !(async function () {
-                    let e = l.default.getCurrentUser()?.id;
+                    let e = s.default.getCurrentUser()?.id;
                     if (null != e)
                         try {
-                            await s.A.fetchUserApplicationIdentitiesWithProfiles(e);
+                            await l.A.fetchUserApplicationIdentitiesWithProfiles(e);
                         } catch {}
                 })();
             },
@@ -168,8 +168,8 @@ n.d(
         },
         aF: async function (e, t) {
             let { ticket: n, baseUrl: r } = await (0, a.BK)(e),
-                s = new URLSearchParams({ ticket: n });
-            return `${r}/agent/screenshots/${encodeURIComponent(t)}?${s}`;
+                l = new URLSearchParams({ ticket: n });
+            return `${r}/agent/screenshots/${encodeURIComponent(t)}?${l}`;
         },
         jb: function (e) {
             let t = (0, o.KY)(e);
@@ -178,8 +178,8 @@ n.d(
                 : (C(e, null),
                   new Promise((n) => {
                       let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                          s = setTimeout(() => C(e, null), 45e3);
-                      S.set(e, { nonce: r, resolve: n, timeout: s });
+                          l = setTimeout(() => C(e, null), 45e3);
+                      S.set(e, { nonce: r, resolve: n, timeout: l });
                       try {
                           t.sendCaptureCover(r);
                       } catch {
@@ -194,7 +194,7 @@ n.d(
             },
             preview_app_published(e, t) {
                 let { projectId: n } = t,
-                    r = c.Ay.getProject(n)?.preview_application_id;
+                    r = u.Ay.getProject(n)?.preview_application_id;
                 null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, T.V)(n, { known: !0 }));
             },
             preview_ready(e, t) {
@@ -204,7 +204,7 @@ n.d(
                         null != e.bot_permissions_changed &&
                         null != e.project &&
                         null != e.has_activity &&
-                        (0, u.Ni)(n, {
+                        (0, c.Ni)(n, {
                             integrationInstalled: e.integration_installed,
                             botPermissionsChanged: e.bot_permissions_changed,
                             project: e.project,

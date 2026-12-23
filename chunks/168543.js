@@ -1,16 +1,16 @@
-var l = n(855986),
-    r = n(945810),
-    i = n(71393),
-    a = n(499466);
-n.d(
+var n = i(855986),
+    p = i(945810),
+    s = i(71393),
+    c = i(499466);
+i.d(
     t,
     {},
     {
-        A: function (e, t) {
-            return (0, l.bG)(
-                [i.A, r.Bt],
-                () => null != e && null != i.A.getGuild(e) && (0, a.L0)({ guildId: e, location: t }),
-                [e, t],
+        A: function (u, t) {
+            return (0, n.bG)(
+                [s.A, p.Bt],
+                () => null != u && null != s.A.getGuild(u) && (0, c.L0)({ guildId: u, location: t }),
+                [u, t],
             );
         },
     },

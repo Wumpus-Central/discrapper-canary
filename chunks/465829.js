@@ -11,12 +11,12 @@ var a = t(503698),
     m = t(709066),
     g = t(609425),
     f = t(922301),
-    x = t(16371),
-    h = t(534400);
+    h = t(16371),
+    x = t(534400);
 t(518477);
 var p = t(146587),
-    b = t(956495);
-let A = { sm: "heading-lg/semibold", lg: "heading-xl/semibold" };
+    A = t(956495);
+let b = { sm: "heading-lg/semibold", lg: "heading-xl/semibold" };
 function v(e) {
     let {
             user: n,
@@ -29,16 +29,16 @@ function v(e) {
             className: c,
         } = e,
         m = (0, g.A)({ userId: n.id, guildId: t, pendingDisplayNameStyles: o }),
-        h = A[s];
+        x = b[s];
     return null != m
         ? (0, l.jsx)(i.E, {
-              variant: h,
+              variant: x,
               className: c,
-              children: (0, l.jsx)(x.A, {
+              children: (0, l.jsx)(h.A, {
                   userName: a,
                   displayNameStyles: m,
                   effectDisplayType: f.G.ANIMATED,
-                  textClassName: b.QC,
+                  textClassName: A.QC,
                   shouldWrap: !0,
                   loop: !0,
                   inProfile: !0,
@@ -46,7 +46,7 @@ function v(e) {
                   appendedInlineContent: null != u ? (0, l.jsxs)(l.Fragment, { children: [" ", u] }) : null,
               }),
           })
-        : (0, l.jsxs)(i.E, { className: r()(b.QC, b.O2, c), variant: h, children: [a, " ", u] });
+        : (0, l.jsxs)(i.E, { className: r()(A.QC, A.O2, c), variant: x, children: [a, " ", u] });
 }
 function y(e) {
     let {
@@ -59,8 +59,8 @@ function y(e) {
             onClickDisplayName: u,
         } = e,
         g = (0, c.r)(n),
-        f = null != g ? (0, l.jsx)(m.A, { type: g, verified: n.isVerifiedBot(), className: b.AO }) : null,
-        x = (0, l.jsx)(v, {
+        f = null != g ? (0, l.jsx)(m.A, { type: g, verified: n.isVerifiedBot(), className: A.AO }) : null,
+        h = (0, l.jsx)(v, {
             user: n,
             guildId: t,
             displayName: a,
@@ -70,17 +70,17 @@ function y(e) {
             displayNameTrailing: f,
         });
     return (0, l.jsxs)("div", {
-        className: r()(b.K$, "lg" === o && b.lg),
+        className: r()(A.K$, "lg" === o && A.lg),
         children: [
-            null != u ? (0, l.jsx)(s.D, { onClick: u, className: b.vk, children: x }) : x,
-            null != i && !1 !== i && (0, l.jsx)("div", { className: b.MU, children: i }),
+            null != u ? (0, l.jsx)(s.D, { onClick: u, className: A.vk, children: h }) : h,
+            null != i && !1 !== i && (0, l.jsx)("div", { className: A.MU, children: i }),
         ],
     });
 }
 function j(e) {
     let { pronouns: n, className: t } = e;
     return (0, l.jsxs)(i.E, {
-        className: r()(b.hI, t),
+        className: r()(A.hI, t),
         variant: "body-sm/normal",
         color: "text-strong",
         children: [
@@ -90,7 +90,7 @@ function j(e) {
     });
 }
 function N() {
-    return (0, l.jsx)("div", { "aria-hidden": "true", className: b.SC });
+    return (0, l.jsx)("div", { "aria-hidden": "true", className: A.SC });
 }
 function I(e) {
     let {
@@ -102,9 +102,9 @@ function I(e) {
             contextGuildId: m,
             trailing: g,
             onClose: f,
-            onCreateTag: x,
+            onCreateTag: h,
         } = e,
-        A = null != i && i.length > 0,
+        b = null != i && i.length > 0,
         v = (0, c.r)(n),
         y = n.isProvisional
             ? null
@@ -112,16 +112,16 @@ function I(e) {
                   user: n,
                   usernameIcon: t,
                   forceUsername: !0,
-                  className: b.a1,
-                  usernameClass: b.eb,
-                  discriminatorClass: b.sw,
+                  className: A.a1,
+                  usernameClass: A.eb,
+                  discriminatorClass: A.sw,
                   hideBotTag: !0,
               });
     return (0, l.jsxs)("div", {
-        className: r()(b.AK, { [b.j6]: A, [b.w2]: null != v }),
+        className: r()(A.AK, { [A.j6]: b, [A.w2]: null != v }),
         children: [
-            null != y && null != a ? (0, l.jsx)(s.D, { onClick: a, className: r()(b.qp, b.vk), children: y }) : y,
-            A &&
+            null != y && null != a ? (0, l.jsx)(s.D, { onClick: a, className: r()(A.qp, A.vk), children: y }) : y,
+            b &&
                 (0, l.jsxs)(l.Fragment, {
                     children: [
                         (0, l.jsx)(N, {}),
@@ -129,18 +129,18 @@ function I(e) {
                             text: p.intl.string(p.t.GI2A8C),
                             delay: 300,
                             ariaHidden: !0,
-                            children: (0, l.jsx)("span", { className: b.Ez, children: (0, l.jsx)(j, { pronouns: i }) }),
+                            children: (0, l.jsx)("span", { className: A.Ez, children: (0, l.jsx)(j, { pronouns: i }) }),
                         }),
                     ],
                 }),
-            (0, l.jsx)(h.Ay, {
+            (0, l.jsx)(x.Ay, {
                 primaryGuild: o,
                 userId: n.id,
                 contextGuildId: m,
                 onClose: f,
-                onCreateTag: x,
+                onCreateTag: h,
                 textVariant: "body-xs/normal",
-                className: b.Bb,
+                className: A.Bb,
             }),
             g,
         ],
@@ -165,8 +165,8 @@ t.d(
                 primaryGuild: m,
                 contextGuildId: g,
                 trailing: f,
-                onClose: x,
-                onCreateTag: h,
+                onClose: h,
+                onCreateTag: x,
             } = e;
             return (0, l.jsxs)("div", {
                 className: a,
@@ -187,8 +187,8 @@ t.d(
                         primaryGuild: m,
                         contextGuildId: g,
                         onClickUsername: r,
-                        onClose: x,
-                        onCreateTag: h,
+                        onClose: h,
+                        onCreateTag: x,
                         trailing: f,
                     }),
                 ],
@@ -196,7 +196,7 @@ t.d(
         },
         Ce: N,
         c$: v,
-        gU: A,
+        gU: b,
         n2: j,
     },
 );

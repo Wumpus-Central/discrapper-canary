@@ -20,9 +20,9 @@ t.d(
                     onInteractionEnd: m,
                     className: g,
                     fillClassName: f,
-                    overlay: x,
+                    overlay: h,
                 } = e,
-                h = {
+                x = {
                     "--custom-cutout-radius": `${u.radius}px`,
                     "--custom-cutout-x": "center" === u.align ? "50%" : `${u.insetStart + u.radius}px`,
                     "--custom-cutout-y": `calc(100% - ${u.insetBottom}px)`,
@@ -32,10 +32,10 @@ t.d(
                 style: { height: o, width: d ?? "100%" },
                 children: (0, l.jsxs)("div", {
                     className: r()(s.GS, f),
-                    style: { ...h, backgroundImage: null != n && "" !== n ? `url(${n})` : void 0, backgroundColor: t },
+                    style: { ...x, backgroundImage: null != n && "" !== n ? `url(${n})` : void 0, backgroundColor: t },
                     onMouseMove: c,
                     onMouseLeave: m,
-                    children: [a && (0, l.jsx)(i.A, { className: s.pH }), x],
+                    children: [a && (0, l.jsx)(i.A, { className: s.pH }), h],
                 }),
             });
         },

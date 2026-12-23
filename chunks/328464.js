@@ -12,11 +12,11 @@ var a = t(503698),
     m = t(280336),
     g = t(747556),
     f = t(160733),
-    x = t(710778),
-    h = t(140735),
+    h = t(710778),
+    x = t(140735),
     p = t(260981),
-    b = t(540418),
-    A = t(907085),
+    A = t(540418),
+    b = t(907085),
     v = t(179820),
     y = t(146587),
     j = t(381134);
@@ -27,9 +27,9 @@ function N(e) {
                 case i.x.COMMON:
                     return { Icon: p.ExperimentalCommonIcon, className: j.e8, label: y.intl.string(y.t.L0K5ci) };
                 case i.x.RARE:
-                    return { Icon: b.ExperimentalRareIcon, className: j.D3, label: y.intl.string(y.t["sTx/5z"]) };
+                    return { Icon: A.ExperimentalRareIcon, className: j.D3, label: y.intl.string(y.t["sTx/5z"]) };
                 case i.x.EPIC:
-                    return { Icon: A.ExperimentalEpicIcon, className: j.mk, label: y.intl.string(y.t.RD8RiN) };
+                    return { Icon: b.ExperimentalEpicIcon, className: j.mk, label: y.intl.string(y.t.RD8RiN) };
                 case i.x.MYTHIC:
                     return { Icon: v.ExperimentalMythicIcon, className: j.nM, label: y.intl.string(y.t.vqc1ol) };
                 default:
@@ -54,8 +54,8 @@ function _(e) {
             title: t,
             eyebrow: a,
             body: p,
-            screenReaderBody: b = p,
-            variant: A = "default",
+            screenReaderBody: A = p,
+            variant: b = "default",
             badgeImage: v,
             badgeName: y,
             progressCircle: j,
@@ -115,7 +115,7 @@ function _(e) {
                             (0, l.jsx)(u.D, {
                                 variant: "display-sm",
                                 color: "text-strong",
-                                className: r()(C.DD, { [C.x$]: "nitro" === A }, U),
+                                className: r()(C.DD, { [C.x$]: "nitro" === b }, U),
                                 children: t,
                             }),
                             null != p &&
@@ -152,8 +152,8 @@ function _(e) {
             },
             S?.id,
         ),
-        H = null != b ? `${y}. ${b}` : y,
-        V = (0, m.j)({ shouldShow: k })((e, n) =>
+        H = null != A ? `${y}. ${A}` : y,
+        F = (0, m.j)({ shouldShow: k })((e, n) =>
             n
                 ? (0, l.jsx)(g.Bc, {
                       isRichTooltip: !0,
@@ -165,11 +165,11 @@ function _(e) {
                           position: B,
                           align: "center",
                           animationStyle: e,
-                          positionKey: (0, x.Xj)(t),
+                          positionKey: (0, h.Xj)(t),
                       }),
                   })
                 : null,
         );
-    return (0, l.jsxs)(l.Fragment, { children: [M, (0, l.jsx)(h.A, { id: w, children: H }), V] });
+    return (0, l.jsxs)(l.Fragment, { children: [M, (0, l.jsx)(x.A, { id: w, children: H }), F] });
 }
 let E = _;

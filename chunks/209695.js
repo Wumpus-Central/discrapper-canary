@@ -1,7 +1,7 @@
-n.d(t, { A: () => g });
+n.d(t, { A: () => E });
 var r = n(855986),
-    s = n(73153);
-class l {
+    l = n(73153);
+class s {
     seqOf;
     items = [];
     cached = null;
@@ -13,9 +13,9 @@ class l {
             n = this.items.length - 1;
         for (; t <= n;) {
             let r = (t + n) >> 1,
-                s = this.keyOf(this.items[r]);
-            if (s === e) return r;
-            s < e ? (t = r + 1) : (n = r - 1);
+                l = this.keyOf(this.items[r]);
+            if (l === e) return r;
+            l < e ? (t = r + 1) : (n = r - 1);
         }
         return -1;
     }
@@ -39,42 +39,42 @@ let i = [],
     a = new Map(),
     o = 0,
     d = { status: "idle", truncated: !1, count: 0 },
-    u = new Map();
-class c extends r.Ay.Store {
+    c = new Map();
+class u extends r.Ay.Store {
     getLogs(e) {
         return a.get(e)?.snapshot() ?? i;
     }
     getHistoryState(e, t) {
-        return u.get(e)?.get(t) ?? d;
+        return c.get(e)?.get(t) ?? d;
     }
 }
 function p(e) {
     return e.log.seq;
 }
 function _(e, t, n) {
-    let r = u.get(e);
-    (null == r && ((r = new Map()), u.set(e, r)), r.set(t, n));
+    let r = c.get(e);
+    (null == r && ((r = new Map()), c.set(e, r)), r.set(t, n));
 }
 function h(e) {
     let t,
         { projectId: n, log: r } = e,
-        s = (null == (t = a.get(n)) && ((t = new l(p)), a.set(n, t)), t);
-    if (null != r.seq && -1 !== s.indexOfSeq(r.seq)) return !1;
-    (s.insert({ key: ++o, log: r }), s.trim(500));
+        l = (null == (t = a.get(n)) && ((t = new s(p)), a.set(n, t)), t);
+    if (null != r.seq && -1 !== l.indexOfSeq(r.seq)) return !1;
+    (l.insert({ key: ++o, log: r }), l.trim(500));
 }
 function f(e) {
-    let { projectId: t, scope: n, status: r, count: s, truncated: l } = e;
+    let { projectId: t, scope: n, status: r, count: l, truncated: s } = e;
     if ("failed" === r) {
-        let e = u.get(t)?.get(n);
+        let e = c.get(t)?.get(n);
         _(t, n, { status: "failed", truncated: e?.truncated ?? !1, count: e?.count ?? 0 });
         return;
     }
-    _(t, n, { status: "loaded", truncated: l, count: s });
+    _(t, n, { status: "loaded", truncated: s, count: l });
 }
-let E = new c(s.h, {
+let g = new u(l.h, {
         LOGOUT: function () {
-            if (0 === a.size && 0 === u.size) return !1;
-            (a.clear(), u.clear());
+            if (0 === a.size && 0 === c.size) return !1;
+            (a.clear(), c.clear());
         },
         CONJURE_HISTORY_LOAD_SETTLE: f,
         CONJURE_DEBUG_BACKLOG: function (e) {
@@ -93,7 +93,7 @@ let E = new c(s.h, {
         CONJURE_LOG_APPEND: h,
         CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
             let { projectId: t } = e;
-            (a.delete(t), u.delete(t));
+            (a.delete(t), c.delete(t));
         },
     }),
-    g = 221552 == n.j ? E : null;
+    E = 221552 == n.j ? g : null;

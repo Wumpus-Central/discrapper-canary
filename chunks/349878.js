@@ -1,4 +1,4 @@
-n.d(t, { A: () => eg });
+n.d(t, { A: () => ef });
 var l = n(477900),
     s = n(582128),
     i = n(503698),
@@ -13,17 +13,17 @@ var l = n(477900),
     x = n(28863),
     p = n(793574),
     C = n(87719),
-    g = n(805573),
-    f = n(49999),
+    f = n(805573),
+    g = n(49999),
     I = n(682901),
-    j = n(984951),
-    A = n(146587),
+    A = n(984951),
+    j = n(146587),
     _ = n(821939);
 function E(e) {
     let { markAsDismissed: t } = e,
-        { trackViewed: n, trackInteracted: i } = (0, g.r)(I.e.AUTOCLIPS_EA_CHAT_UPSELL, p.A.CLIPS_EA_CHAT_UPSELL);
+        { trackViewed: n, trackInteracted: i } = (0, f.r)(I.e.AUTOCLIPS_EA_CHAT_UPSELL, p.A.CLIPS_EA_CHAT_UPSELL);
     function a() {
-        (t(f.i.TAKE_ACTION), i("nitro_home", "nitro_home"), (0, C.x)());
+        (t(g.i.TAKE_ACTION), i("nitro_home", "nitro_home"), (0, C.x)());
     }
     return (
         s.useEffect(() => n(), [n]),
@@ -34,7 +34,7 @@ function E(e) {
                 (0, l.jsx)(h.E, {
                     variant: "body-sm/medium",
                     color: "text-default",
-                    children: A.intl.format(j.default["0AhA1F"], {
+                    children: j.intl.format(A.default["0AhA1F"], {
                         nitroHook: (e, t) => (0, l.jsx)(x.Anchor, { onClick: a, children: e }, t),
                     }),
                 }),
@@ -44,14 +44,14 @@ function E(e) {
 }
 var y = n(38021),
     N = n(650684),
-    v = n(954040),
-    S = n(900797),
+    S = n(954040),
+    v = n(900797),
     L = n(847374),
     P = n(939249),
     M = n(789645),
     T = n(267102),
-    O = n(129230),
-    b = n(818349),
+    b = n(129230),
+    O = n(818349),
     U = n(419490),
     w = n(652215),
     R = n(204915);
@@ -92,15 +92,15 @@ function k(e) {
                             (0, l.jsx)(h.E, {
                                 variant: "body-sm/medium",
                                 color: "text-default",
-                                children: A.intl.string(j.default.Lym9gZ),
+                                children: j.intl.string(A.default.Lym9gZ),
                             }),
-                            (0, l.jsx)(v.Q, {
+                            (0, l.jsx)(S.Q, {
                                 targetElementRef: a,
                                 renderPopout: u,
                                 position: "top",
                                 align: "center",
                                 onRequestOpen: () => {
-                                    (O.default.track(w.HAw.OPEN_POPOUT, {
+                                    (b.default.track(w.HAw.OPEN_POPOUT, {
                                         type: "Clips Capture Mode Menu",
                                         location: p.A.CLIPS_EA_MANUAL_CLIP_SENT_NUDGE,
                                     }),
@@ -108,13 +108,13 @@ function k(e) {
                                 },
                                 onRequestClose: () => {
                                     let { clipsSettings: e } = U.Ay.getState();
-                                    ("auto" === (0, b.r)(e.clipsEnabled, U.Ay.getEnableAutoclipping()) &&
-                                        t(f.i.TAKE_ACTION),
+                                    ("auto" === (0, O.r)(e.clipsEnabled, U.Ay.getEnableAutoclipping()) &&
+                                        t(g.i.TAKE_ACTION),
                                         i(!1));
                                 },
                                 children: (e, t) => {
                                     let { isShown: n } = t,
-                                        s = n ? S.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
+                                        s = n ? v.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
                                     return (0, l.jsxs)(P.D, {
                                         ...e,
                                         className: R.lO,
@@ -124,7 +124,7 @@ function k(e) {
                                                 variant: "body-sm/medium",
                                                 color: "none",
                                                 className: R.hk,
-                                                children: A.intl.string(j.default.iHA2eT),
+                                                children: j.intl.string(A.default.iHA2eT),
                                             }),
                                             (0, l.jsx)(s, { size: "xs", color: "currentColor" }),
                                         ],
@@ -137,8 +137,8 @@ function k(e) {
             }),
             (0, l.jsx)(P.D, {
                 className: R.VN,
-                "aria-label": A.intl.string(A.t.cpT0Cq),
-                onClick: () => t(f.i.USER_DISMISS),
+                "aria-label": j.intl.string(j.t.cpT0Cq),
+                onClick: () => t(g.i.USER_DISMISS),
                 children: (0, l.jsx)(M.XSmallIcon, { size: "xs", color: "currentColor" }),
             }),
         ],
@@ -182,26 +182,26 @@ function D(e) {
                             (0, l.jsx)(h.E, {
                                 variant: "body-sm/medium",
                                 color: "text-default",
-                                children: A.intl.string(j.default["G+P4p/"]),
+                                children: j.intl.string(A.default["G+P4p/"]),
                             }),
-                            (0, l.jsx)(v.Q, {
+                            (0, l.jsx)(S.Q, {
                                 targetElementRef: a,
                                 renderPopout: u,
                                 position: "top",
                                 align: "center",
                                 onRequestOpen: () => {
-                                    (O.default.track(w.HAw.OPEN_POPOUT, {
+                                    (b.default.track(w.HAw.OPEN_POPOUT, {
                                         type: "Clips Capture Mode Menu",
                                         location: p.A.CLIPS_EA_RECEIVED_CLIP_NUDGE,
                                     }),
                                         i(!0));
                                 },
                                 onRequestClose: () => {
-                                    (U.Ay.getState().clipsSettings.clipsEnabled && t(f.i.TAKE_ACTION), i(!1));
+                                    (U.Ay.getState().clipsSettings.clipsEnabled && t(g.i.TAKE_ACTION), i(!1));
                                 },
                                 children: (e, t) => {
                                     let { isShown: n } = t,
-                                        s = n ? S.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
+                                        s = n ? v.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
                                     return (0, l.jsxs)(P.D, {
                                         ...e,
                                         className: R.lO,
@@ -211,7 +211,7 @@ function D(e) {
                                                 variant: "body-sm/medium",
                                                 color: "none",
                                                 className: R.hk,
-                                                children: A.intl.string(j.default.vxs365),
+                                                children: j.intl.string(A.default.vxs365),
                                             }),
                                             (0, l.jsx)(s, { size: "xs", color: "currentColor" }),
                                         ],
@@ -224,8 +224,8 @@ function D(e) {
             }),
             (0, l.jsx)(P.D, {
                 className: R.VN,
-                "aria-label": A.intl.string(A.t.cpT0Cq),
-                onClick: () => t(f.i.USER_DISMISS),
+                "aria-label": j.intl.string(j.t.cpT0Cq),
+                onClick: () => t(g.i.USER_DISMISS),
                 children: (0, l.jsx)(M.XSmallIcon, { size: "xs", color: "currentColor" }),
             }),
         ],
@@ -238,14 +238,14 @@ var W = n(607399),
     q = n(734066),
     z = n(424739);
 n(938796);
-var X = n(665260),
-    B = n(33358),
-    Q = n(294520),
-    Y = n(288254),
-    K = n(734057),
-    $ = n(464132);
+var $ = n(665260),
+    X = n(33358),
+    B = n(294520),
+    Q = n(288254),
+    Y = n(734057),
+    K = n(464132);
 function Z(e) {
-    return (0, X.Lt)(e.flags ?? 0, w.sbO.IS_CLIP);
+    return (0, $.Lt)(e.flags ?? 0, w.sbO.IS_CLIP);
 }
 function J(e) {
     return e.attachments.some(Z);
@@ -258,11 +258,11 @@ function et(e, t) {
     return (ee.set(e, { currentUserId: t, messageId: l }), l);
 }
 function en(e) {
-    let t = (0, B.P)(e),
+    let t = (0, X.P)(e),
         n = e.channel_id,
-        l = (0, G.bG)([K.A], () => K.A.getChannel(n), [n]);
+        l = (0, G.bG)([Y.A], () => Y.A.getChannel(n), [n]);
     return e.attachments.some(
-        (e) => Z(e) && null == (0, Q.iW)(e, t, (0, X.Lt)(e.flags ?? 0, w.sbO.IS_SPOILER) || (0, Y.BV)(l)),
+        (e) => Z(e) && null == (0, B.iW)(e, t, (0, $.Lt)(e.flags ?? 0, w.sbO.IS_SPOILER) || (0, Q.BV)(l)),
     );
 }
 let el = [
@@ -293,33 +293,33 @@ function es(e) {
                 x,
                 p,
                 C,
-                g,
                 f,
+                g,
                 I,
-                j,
                 A,
+                j,
                 _,
                 E,
                 y,
                 N,
-                v,
                 S,
+                v,
                 L,
                 P,
                 M,
-                O,
                 b,
+                O,
                 U,
                 R,
                 k,
                 H = s.useId(),
-                [D, X] = s.useState(null),
-                B = {
+                [D, $] = s.useState(null),
+                X = {
                     received:
                         ((t = "received" === D),
                         (l = (0, T.Us)()),
                         (i = (0, q.Vl)()),
-                        (a = "off" === (0, $.U)().value),
+                        (a = "off" === (0, K.U)().value),
                         (r = en(e)),
                         (o = e.channel_id),
                         (u = e.id),
@@ -333,52 +333,52 @@ function es(e) {
                             u,
                             m,
                         ])),
-                        (g = h && (C || "self" === p) && r),
-                        (f = (0, z.H)("autoclips_ea:received_clip_nudge", g)),
-                        g && f),
+                        (f = h && (C || "self" === p) && r),
+                        (g = (0, z.H)("autoclips_ea:received_clip_nudge", f)),
+                        f && g),
                     manual_sent:
                         ((n = "manual_sent" === D),
                         (I = (0, T.Us)()),
-                        (j = "auto" === (0, $.U)().value),
-                        (A = (0, c._C)("manual_sent") === e.id),
+                        (A = "auto" === (0, K.U)().value),
+                        (j = (0, c._C)("manual_sent") === e.id),
                         (_ = (0, c._C)("manual_sent_instance")),
                         (E = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
-                        (y = A && (null == _ || _ === H) && e.author.id === E && (!j || n) && !W.Fr && I === w.BRT.APP),
+                        (y = j && (null == _ || _ === H) && e.author.id === E && (!A || n) && !W.Fr && I === w.BRT.APP),
                         (N = (0, z.H)("autoclips_ea:manual_clip_sent_nudge", y)),
                         y && N),
                     chat_upsell:
-                        ((v = (0, T.Us)()),
-                        (S = en(e)),
+                        ((S = (0, T.Us)()),
+                        (v = en(e)),
                         (L = (0, c._C)("chat_upsell")),
                         (P = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
                         (M = (0, q.Vl)()),
-                        (O = e.author.id !== P && !M && !W.Fr && v === w.BRT.APP && J(e)),
-                        (b = e.channel_id),
+                        (b = e.author.id !== P && !M && !W.Fr && S === w.BRT.APP && J(e)),
+                        (O = e.channel_id),
                         (U = e.id),
-                        (R = (0, G.bG)([F.A], () => O && null == L && et(F.A.getMessages(b), P) === U, [
-                            O,
-                            L,
+                        (R = (0, G.bG)([F.A], () => b && null == L && et(F.A.getMessages(O), P) === U, [
                             b,
+                            L,
+                            O,
                             U,
                             P,
                         ])),
-                        (k = O && (R || L === H) && S),
+                        (k = b && (R || L === H) && v),
                         (0, z.H)("autoclips_ea:chat_upsell", k)),
                 },
-                Q = (0, c.wc)(e.id),
-                Y = el.filter((e) => {
+                B = (0, c.wc)(e.id),
+                Q = el.filter((e) => {
                     let { id: t } = e;
-                    return B[t] && (null == Q || Q === t);
+                    return X[t] && (null == B || B === t);
                 }),
-                K = (0, c.Jk)(),
-                Z = Y.map((e) => {
+                Y = (0, c.Jk)(),
+                Z = Q.map((e) => {
                     let { claim: t } = e;
                     return t;
                 }).join(" ");
             (s.useLayoutEffect(() => {
                 let e = Z.split(" ");
                 for (let { claim: t } of el) e.includes(t) ? (0, c.K)(t, H) : (0, c.Rx)(t, H);
-            }, [Z, K, H]),
+            }, [Z, Y, H]),
                 s.useLayoutEffect(
                     () => () =>
                         el.forEach((e) => {
@@ -387,9 +387,9 @@ function es(e) {
                         }),
                     [H],
                 ));
-            let ee = Y.filter((e) => {
+            let ee = Q.filter((e) => {
                     let { claim: t } = e;
-                    return K[t] === H;
+                    return Y[t] === H;
                 }),
                 [es, ei] = (0, d.kn)(
                     ee.map((e) => {
@@ -411,7 +411,7 @@ function es(e) {
                     notice: ea,
                     markAsDismissed: ei,
                     onMenuOpenChange: function (e) {
-                        X(e ? ea : null);
+                        $(e ? ea : null);
                     },
                 }
             );
@@ -553,7 +553,7 @@ function eC(e) {
         };
     return (0, l.jsx)(ei.G.Provider, { value: s.gifFavoriteButton, children: (0, l.jsx)(er.Ay, { ...m }) });
 }
-let eg = function (e) {
+let ef = function (e) {
     var t;
     let { items: n, isInAppComponentsV2: i = !1, hideClipMessageNotice: r = !1 } = e,
         { visualMediaItems: u, nonVisualMediaItems: d } =

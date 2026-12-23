@@ -1,28 +1,28 @@
-l.d(t, { pl: () => m, mU: () => h, ON: () => g });
-var n = l(478676),
-    r = l.n(n);
+n.d(t, { pl: () => g, mU: () => h, ON: () => p });
+var l = n(478676),
+    r = n.n(l);
 let i = "conjure://",
     a = /^\d{17,20}$/,
-    s = /^[1-9]\d*$/,
-    u =
+    u = /^[1-9]\d*$/,
+    s =
         "\\[((?:[^\\[\\]\\n]|\\[[^\\[\\]\\n]*\\])+)\\]\\((conjure:\\/\\/[^\\s)]+)\\)|<(conjure:\\/\\/[A-Za-z0-9][^\\s`>)]*)>|(conjure:\\/\\/[A-Za-z0-9](?:[^\\s<>()[\\]`\"']*[^\\s<>()[\\]`\"'.,!?;:])?)",
-    o = new RegExp(u),
-    d = RegExp(u, "g"),
-    c = RegExp(`^(?:${u})`);
+    o = new RegExp(s),
+    c = RegExp(s, "g"),
+    d = RegExp(`^(?:${s})`);
 function f(e) {
     return (e.slice(i.length).split(/[/?#]/, 1)[0] ?? "").replace(/[_-]+/g, " ").trim();
 }
 function h(e) {
     return e.includes(i) && o.test(e);
 }
-function g(e) {
-    return e.includes(i) ? e.replace(d, (e, t, l, n, r) => (null != t ? t : f(n ?? r ?? ""))) : e;
+function p(e) {
+    return e.includes(i) ? e.replace(c, (e, t, n, l, r) => (null != t ? t : f(l ?? r ?? ""))) : e;
 }
-function m(e) {
+function g(e) {
     return {
         order: r().defaultRules.autolink.order - 0.5,
         requiredFirstCharacters: ["[", "<", "c"],
-        match: (e) => c.exec(e),
+        match: (e) => d.exec(e),
         parse: (e) =>
             null != e[1] && null != e[2]
                 ? {
@@ -48,23 +48,23 @@ function m(e) {
                               case "settings":
                                   return { type: "settings" };
                           }
-                          let l = t.indexOf("/");
-                          if (-1 === l) return null;
-                          let n = t.slice(0, l),
-                              r = t.slice(l + 1);
-                          return "app_channel" === n && a.test(r)
+                          let n = t.indexOf("/");
+                          if (-1 === n) return null;
+                          let l = t.slice(0, n),
+                              r = t.slice(n + 1);
+                          return "app_channel" === l && a.test(r)
                               ? { type: "app_channel", channelId: r }
-                              : "voice_channel" === n && a.test(r)
+                              : "voice_channel" === l && a.test(r)
                                 ? { type: "voice_channel", channelId: r }
-                                : "patch_notes" === n && s.test(r)
+                                : "patch_notes" === l && u.test(r)
                                   ? { type: "patch_notes", revision: Number(r) }
                                   : null;
                       })(e[2]),
                   }
                 : { label: f(e[3] ?? e[4] ?? ""), target: null },
-        react: (t, l, n) => {
+        react: (t, n, l) => {
             let { label: r, target: i } = t;
-            return null == i || !0 === n.formatInline || !1 === n.allowLinks ? r : e(i, r, n.key);
+            return null == i || !0 === l.formatInline || !1 === l.allowLinks ? r : e(i, r, l.key);
         },
     };
 }

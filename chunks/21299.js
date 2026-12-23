@@ -4,9 +4,9 @@
     Yq: () => G,
     T0: () => L,
     ri: () => F,
-    Jo: () => D,
+    Jo: () => O,
     m: () => R,
-    Ge: () => O,
+    Ge: () => D,
     H9: () => k,
     Ck: () => K,
     VL: () => U,
@@ -84,10 +84,10 @@ function P(e) {
         [e],
     );
 }
-function D(e, t) {
+function O(e, t) {
     return P(T("avatarProfile", e, t));
 }
-function O(e, t) {
+function D(e, t) {
     return P(T("referencedAvatarProfile", e, t));
 }
 function G(e, t) {

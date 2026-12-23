@@ -6,19 +6,19 @@ let l = (0, n(945810).mj)({
     defaultConfig: { available: !1 },
     variations: { 1: { available: !0 } },
 });
-var s = n(365951);
-function r(e) {
+var r = n(365951);
+function s(e) {
     let t = "function" == typeof Element.prototype.moveBefore,
         { available: n } = l.useConfig({ location: "media_pip" }, { autoTrackExposure: e && t });
     return t && n;
 }
 function a(e) {
-    let t = r(e),
-        n = (0, i.bG)([s.A], () => s.A.isEnabled());
+    let t = s(e),
+        n = (0, i.bG)([r.A], () => r.A.isEnabled());
     return t && n;
 }
 function o() {
-    return r(!0);
+    return s(!0);
 }
 function u() {
     return a(!0);

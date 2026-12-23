@@ -26,7 +26,7 @@ t.d(
                 j = r.useId(),
                 C = x ?? v,
                 I = null != p ? j : void 0,
-                [y, N] = r.useState(void 0),
+                [N, y] = r.useState(void 0),
                 [A, E] = r.useState(void 0),
                 b = void 0 !== A;
             return (0, l.jsx)("div", {
@@ -38,8 +38,8 @@ t.d(
                     titleId: C,
                     errorId: I,
                     error: p ?? void 0,
-                    isFocused: y,
-                    setIsFocused: N,
+                    isFocused: N,
+                    setIsFocused: y,
                     hasValue: A,
                     setHasValue: E,
                     children: (0, l.jsxs)("div", {

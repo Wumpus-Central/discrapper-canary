@@ -1,20 +1,20 @@
-var n = l(477900);
-l(582128);
-var r = l(834730),
-    i = l(383668),
-    a = l(215380),
-    s = l(146587),
-    u = l(391284);
+var n = t(477900);
+t(582128);
+var r = t(834730),
+    i = t(383668),
+    a = t(215380),
+    s = t(146587),
+    u = t(391284);
 function o(e) {
     return { labelId: `${e}-label`, markId: `${e}-mark`, helpId: `${e}-help` };
 }
-l.d(
-    t,
+t.d(
+    l,
     {},
     {
         A: function (e) {
-            let { fieldId: t, label: l, help: d, labelsInput: c = !0, optional: f = !1, status: h } = e,
-                { labelId: g, markId: m, helpId: p } = o(t);
+            let { fieldId: l, label: t, help: d, labelsInput: c = !0, optional: f = !1, status: m } = e,
+                { labelId: g, markId: h, helpId: v } = o(l);
             return (0, n.jsxs)("div", {
                 className: u.R_,
                 children: [
@@ -23,27 +23,27 @@ l.d(
                         children: [
                             (0, n.jsx)(r.E, {
                                 tag: c ? "label" : "span",
-                                htmlFor: c ? t : void 0,
+                                htmlFor: c ? l : void 0,
                                 id: g,
                                 variant: "body-sm/semibold",
                                 color: "text-strong",
-                                children: l,
+                                children: t,
                             }),
                             f
                                 ? (0, n.jsx)(r.E, {
                                       tag: "span",
-                                      id: m,
+                                      id: h,
                                       variant: "body-xs/normal",
                                       color: "text-muted",
                                       children: s.intl.string(a.default["3q5CYS"]),
                                   })
                                 : null,
-                            null != h ? (0, n.jsx)("span", { className: u.h5, children: h }) : null,
+                            null != m ? (0, n.jsx)("span", { className: u.h5, children: m }) : null,
                         ],
                     }),
                     null != d && "" !== d
                         ? (0, n.jsx)("div", {
-                              id: p,
+                              id: v,
                               children: (0, n.jsx)(i.A, {
                                   text: d,
                                   variant: "body-sm/normal",

@@ -98,8 +98,8 @@ function y(e) {
             },
             [L, j, O],
         ),
-        w = (0, l.jsx)(c.E, { variant: "body-md/medium", color: "none", children: n.text }),
-        M = (0, l.jsx)(m.ChevronSmallDownIcon, {
+        M = (0, l.jsx)(c.E, { variant: "body-md/medium", color: "none", children: n.text }),
+        w = (0, l.jsx)(m.ChevronSmallDownIcon, {
             size: "sm",
             color: "currentColor",
             className: a()(x.OW, { [x.g3]: L }),
@@ -165,7 +165,7 @@ function y(e) {
                                   "aria-current": n.key === s ? "page" : void 0,
                                   focusProps: { offset: { top: -2, bottom: -2 } },
                                   className: a()(x.LA, x.tH),
-                                  children: w,
+                                  children: M,
                               }),
                               (0, l.jsx)(u.D, {
                                   ...e,
@@ -179,7 +179,7 @@ function y(e) {
                                   onMouseLeave: S,
                                   focusProps: { offset: { top: -2, bottom: -2 } },
                                   className: a()(x.LA, x.nE),
-                                  children: M,
+                                  children: w,
                               }),
                           ],
                       })
@@ -193,7 +193,7 @@ function y(e) {
                           onMouseEnter: N,
                           onMouseLeave: S,
                           className: a()(x.ie, x.LA, { [x.wH]: A }),
-                          children: [w, M],
+                          children: [M, w],
                       }),
         }),
     });

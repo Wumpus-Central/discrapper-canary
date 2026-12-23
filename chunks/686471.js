@@ -35,8 +35,8 @@ var _ = n(815280),
     T = n(396583),
     R = n(568631),
     D = n(146587),
-    w = n(868102);
-let M = r.memo((e) => {
+    M = n(868102);
+let w = r.memo((e) => {
         let { endsAt: t, onCountdownEnd: n } = e,
             s = (0, O.A)(),
             [a, i] = r.useState(!0),
@@ -55,7 +55,7 @@ let M = r.memo((e) => {
             }, [h, n]),
             (0, l.jsxs)("div", {
                 ref: m,
-                className: w.qW,
+                className: M.qW,
                 role: "timer",
                 children: [
                     (0, R.z0)(g).map((e, t) =>
@@ -63,9 +63,9 @@ let M = r.memo((e) => {
                             r.Fragment,
                             {
                                 children: [
-                                    t > 0 && (0, l.jsx)("div", { className: w.kx, "aria-hidden": !0 }),
+                                    t > 0 && (0, l.jsx)("div", { className: M.kx, "aria-hidden": !0 }),
                                     (0, l.jsx)("div", {
-                                        className: w.t8,
+                                        className: M.t8,
                                         "aria-hidden": !0,
                                         children: e
                                             .split("")
@@ -76,7 +76,7 @@ let M = r.memo((e) => {
                                                         tag: "span",
                                                         variant: "heading-xl/semibold",
                                                         color: "currentColor",
-                                                        className: w.m3,
+                                                        className: M.m3,
                                                         children: e,
                                                     },
                                                     t,
@@ -119,30 +119,30 @@ let M = r.memo((e) => {
             })(n, t, (0, k.s)("collection_promotion_countdown_banner"));
         return (0, l.jsxs)("div", {
             className: a()(
-                w.kL,
+                M.kL,
                 (function (e) {
                     switch (e) {
                         case I.i.LIGHT:
-                            return w.BB;
+                            return M.BB;
                         case I.i.DARK:
-                            return w.XT;
+                            return M.XT;
                         case I.i.GRADIENT_V1:
-                            return w.eg;
+                            return M.eg;
                         case I.i.TRANSPARENT:
-                            return w.JO;
+                            return M.JO;
                         default:
-                            return w.XT;
+                            return M.XT;
                     }
                 })(n.countdownStyle),
-                { [w.CT]: n.countdownPosition === i.l.LEFT },
+                { [M.CT]: n.countdownPosition === i.l.LEFT },
             ),
             children: [
-                (0, l.jsx)(M, { endsAt: n.endsAt, onCountdownEnd: o }, n.endsAt.getTime()),
-                (0, l.jsx)(d.E, { variant: "body-md/semibold", color: "currentColor", className: w.fn, children: u }),
+                (0, l.jsx)(w, { endsAt: n.endsAt, onCountdownEnd: o }, n.endsAt.getTime()),
+                (0, l.jsx)(d.E, { variant: "body-md/semibold", color: "currentColor", className: M.fn, children: u }),
                 n.showCountdownCta &&
                     !r &&
                     (0, l.jsx)("div", {
-                        className: w.lO,
+                        className: M.lO,
                         children: (0, l.jsx)(S.$, { variant: "overlay-primary", fullWidth: !0, onClick: s, text: c }),
                     }),
             ],
@@ -253,8 +253,8 @@ let z = (e) => {
         { analyticsLocations: j } = (0, g.Ay)(m.A.COLLECTIBLES_SHOP_HERO),
         O = (0, v.Kk)(t),
         { bannerDisplayConfig: T, logoDisplayConfig: R } = O,
-        w = L(O.heroLogo),
-        M = L(O.heroBannerStatic),
+        M = L(O.heroLogo),
+        w = L(O.heroBannerStatic),
         H = L(O.heroBannerAnimated),
         U = L(O.heroBannerRive),
         {
@@ -317,7 +317,7 @@ let z = (e) => {
                     className: a()(W.vK, { [W.cN]: F, [W.no]: Y }),
                     style: null != q ? { background: q } : void 0,
                     children: [
-                        !F && null != M && (0, l.jsx)(_.A, { bannerStatic: M, bannerAnimated: H, isResponsive: Y }),
+                        !F && null != w && (0, l.jsx)(_.A, { bannerStatic: w, bannerAnimated: H, isResponsive: Y }),
                         G && null != U && (0, l.jsx)($, { src: U, isVisible: F, eventTargetRef: S, onFirstFrame: z }),
                     ],
                 }),
@@ -344,11 +344,11 @@ let z = (e) => {
                                         (0, l.jsxs)("div", {
                                             className: W.Wq,
                                             children: [
-                                                null != w &&
+                                                null != M &&
                                                     (0, l.jsx)("img", {
                                                         className: W.rm,
                                                         draggable: !1,
-                                                        src: w,
+                                                        src: M,
                                                         alt: t.name,
                                                         style: R?.toDesktopStyles(),
                                                     }),

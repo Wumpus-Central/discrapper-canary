@@ -11,8 +11,8 @@ var i = n(477900),
     g = n(825484),
     m = n(43990),
     A = n(403581),
-    E = n(834730),
-    h = n(73825),
+    h = n(834730),
+    E = n(73825),
     S = n(803306),
     f = n(793574),
     p = n(688810),
@@ -37,7 +37,7 @@ function M(e) {
     let { subscription: t, rowState: l, recipientTag: r } = e,
         { analyticsLocations: a } = (0, p.Ay)(),
         [o, u] = s.useState(!1),
-        { id: A, currentPeriodEnd: E, planId: S } = t,
+        { id: A, currentPeriodEnd: h, planId: S } = t,
         f = s.useCallback(() => {
             (N.default.track(D.HAw.GIFTED_SUBSCRIPTION_CANCEL_CLICKED, {
                 subscription_id: A,
@@ -50,7 +50,7 @@ function M(e) {
                     subtitle:
                         "pending" === l.kind || null == r
                             ? R.intl.string(P.default["1T/Qjw"])
-                            : R.intl.formatToPlainString(P.default.VPktVS, { endDate: E, username: r }),
+                            : R.intl.formatToPlainString(P.default.VPktVS, { endDate: h, username: r }),
                     confirmText: R.intl.string(R.t["cY+Oob"]),
                     cancelText: R.intl.string(P.default["3T+pGu"]),
                     variant: "critical",
@@ -67,12 +67,12 @@ function M(e) {
                         }
                     },
                 }));
-        }, [l.kind, A, S, E, r, a]),
+        }, [l.kind, A, S, h, r, a]),
         b = s.useCallback(async () => {
             u(!0);
             try {
                 (await (async function () {
-                    _.A.isLoadedForSKU(O.V4) || (await (0, h.ur)(O.V4));
+                    _.A.isLoadedForSKU(O.V4) || (await (0, E.ur)(O.V4));
                 })(),
                     await x.QP(t, a));
             } catch (e) {
@@ -136,21 +136,21 @@ function w(e) {
             }, [t]),
             null != l ? r : null),
         m = null != g ? R.intl.formatToPlainString(P.default.kVUGot, { username: g }) : null,
-        h = [],
+        E = [],
         f = null;
     switch (d.kind) {
         case "pending":
-            ((h = [R.intl.formatToPlainString(R.t.nZBvUR, { hours: Math.max(0, (0, a.A)(d.expiresAt, new Date())) })]),
+            ((E = [R.intl.formatToPlainString(R.t.nZBvUR, { hours: Math.max(0, (0, a.A)(d.expiresAt, new Date())) })]),
                 d.isCanceled && (f = R.intl.string(P.default.bWW0Gp)));
             break;
         case "active":
-            h = [m, R.intl.formatToPlainString(L.default.MR4VnX, { renewalDate: d.renewsAt })];
+            E = [m, R.intl.formatToPlainString(L.default.MR4VnX, { renewalDate: d.renewsAt })];
             break;
         case "canceled":
         case "payment_failed":
-            ((h = [m]), (f = R.intl.string("canceled" === d.kind ? P.default.bWW0Gp : P.default.nZIlOV)));
+            ((E = [m]), (f = R.intl.string("canceled" === d.kind ? P.default.bWW0Gp : P.default.nZIlOV)));
     }
-    let p = h.filter((e) => null != e);
+    let p = E.filter((e) => null != e);
     return (0, i.jsxs)("div", {
         className: U.nM,
         children: [
@@ -165,7 +165,7 @@ function w(e) {
                     (0, i.jsxs)("div", {
                         className: U.zH,
                         children: [
-                            (0, i.jsx)(E.E, {
+                            (0, i.jsx)(h.E, {
                                 variant: "body-md/semibold",
                                 color: "text-default",
                                 tag: "span",
@@ -180,7 +180,7 @@ function w(e) {
                                           )),
                             }),
                             p.length > 0 &&
-                                (0, i.jsx)(E.E, {
+                                (0, i.jsx)(h.E, {
                                     variant: "body-sm/medium",
                                     color: "text-muted",
                                     tag: "span",
@@ -206,7 +206,7 @@ function w(e) {
                 className: U.Rd,
                 children: [
                     null != f &&
-                        (0, i.jsx)(E.E, {
+                        (0, i.jsx)(h.E, {
                             variant: "body-md/medium",
                             color: "text-feedback-warning",
                             tag: "span",
@@ -266,7 +266,7 @@ function k(e) {
             children: (0, i.jsxs)("div", {
                 className: r()(U.uW, n),
                 children: [
-                    (0, i.jsx)(E.E, {
+                    (0, i.jsx)(h.E, {
                         variant: "body-lg/medium",
                         color: "text-strong",
                         children: R.intl.string(P.default.HLHZSh),

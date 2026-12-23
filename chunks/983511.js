@@ -10,8 +10,8 @@ var i = n(477900),
     g = n(123292),
     m = n(289873),
     A = n(683071),
-    E = n(559201),
-    h = n(793574),
+    h = n(559201),
+    E = n(793574),
     S = n(688810),
     f = n(669815),
     p = n(531260),
@@ -108,7 +108,7 @@ function V(e) {
             currency: t.currency,
             paymentSourceId: t.paymentSourceId,
             analyticsLocations: H,
-            analyticsLocation: h.A.GUILD_BOOST_SLOT_CANCELLATION_MODAL_CURRENT_INVOICE_PREVIEW,
+            analyticsLocation: E.A.GUILD_BOOST_SLOT_CANCELLATION_MODAL_CURRENT_INVOICE_PREVIEW,
         }),
         K = null != z ? (0, O.Om)(t, k[0]?.quantity ?? 0, z.id) : null,
         [q] = (0, T.YV)({
@@ -116,7 +116,7 @@ function V(e) {
             items: K,
             renewal: !0,
             analyticsLocations: H,
-            analyticsLocation: h.A.GUILD_BOOST_SLOT_CANCELLATION_MODAL_RENEWAL_INVOICE_PREVIEW,
+            analyticsLocation: E.A.GUILD_BOOST_SLOT_CANCELLATION_MODAL_RENEWAL_INVOICE_PREVIEW,
         });
     if (null == q || null == B || null == z || null == Y)
         return (0, i.jsxs)(u.d, {
@@ -218,7 +218,7 @@ function V(e) {
                                                           null != l ? l.id : null);
                                             if (null == a) throw Error("No slot to cancel");
                                             let o = (0, O.aE)(e, t);
-                                            (await (0, E.HJ)(a),
+                                            (await (0, h.HJ)(a),
                                                 await (0, f.nV)(
                                                     e,
                                                     { items: o },
@@ -273,7 +273,7 @@ n.d(
             let o = (0, a.bG)([v.A], () => v.A.getPremiumTypeSubscription()),
                 d = (0, p.A)(),
                 [g, A] = s.useState(1),
-                { analyticsLocations: E } = (0, S.Ay)(h.A.GUILD_BOOST_CANCELLATION_MODAL);
+                { analyticsLocations: h } = (0, S.Ay)(E.A.GUILD_BOOST_CANCELLATION_MODAL);
             if (null == o)
                 t = (0, i.jsxs)(u.d, {
                     transitionState: l,
@@ -321,7 +321,7 @@ n.d(
                         t = (0, i.jsx)(F, { step: g });
                 }
             return (0, i.jsx)(S.f5, {
-                value: E,
+                value: h,
                 children: (0, i.jsx)(R.d, { errorHandlingBehavior: "close-and-alert", guildBoostSlot: n, children: t }),
             });
         },

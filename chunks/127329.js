@@ -245,8 +245,8 @@ let k = (e) => {
                 hintAssetUrl: k,
                 idleAnimationUrl: R,
                 revealAnimationUrl: D,
-                tilePosition: w,
-                revealDate: M = null,
+                tilePosition: M,
+                revealDate: w = null,
                 aspectRatio: P,
                 className: B,
                 style: H,
@@ -330,7 +330,7 @@ let k = (e) => {
         let ei = m === i.G.LARGE_SQUARE;
         switch (c) {
             case v.k$.REVEALED:
-                t = (0, l.jsx)(N, { skuId: L, tilePosition: w, listItemProps: G });
+                t = (0, l.jsx)(N, { skuId: L, tilePosition: M, listItemProps: G });
                 break;
             case v.k$.OPENABLE:
                 t = (0, l.jsx)(j, {
@@ -350,7 +350,7 @@ let k = (e) => {
             case v.k$.LOCKED:
                 t = (0, l.jsx)(O, {
                     day: n,
-                    revealDate: M,
+                    revealDate: w,
                     lockedAssetUrl: V,
                     hintAssetUrl: c === v.k$.HINT ? W : null,
                     onLockedAssetError: K,

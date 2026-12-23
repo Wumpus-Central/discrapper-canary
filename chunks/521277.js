@@ -1,52 +1,52 @@
-var n,
-    r = l(582128),
-    i = l(855986),
-    a = l(976860),
-    s = l(260498),
-    u = l(722701),
-    o = l(738604),
-    d = l(652215);
-l.d(
+var l,
+    r = n(582128),
+    i = n(855986),
+    a = n(976860),
+    u = n(260498),
+    s = n(722701),
+    o = n(738604),
+    c = n(652215);
+n.d(
     t,
     {},
     {
         Ay: function (e, t) {
-            let a = (n || (n = l.t(r, 2))).useContext(o.bI)?.guildId ?? null,
-                d = t.published_revision ?? null,
-                { sent: c, canOffer: f } = (0, i.cf)(
-                    [u.A, s.Ay],
+            let a = (l || (l = n.t(r, 2))).useContext(o.bI)?.guildId ?? null,
+                c = t.published_revision ?? null,
+                { sent: d, canOffer: f } = (0, i.cf)(
+                    [s.A, u.Ay],
                     () => {
-                        let l = u.A.getPublishStatus(e),
-                            n = s.Ay.getProject(e);
+                        let n = s.A.getPublishStatus(e),
+                            l = u.Ay.getProject(e);
                         return {
                             sent:
-                                null == d ? null : (l?.patchNotesSent?.find((e) => e.publishedRevision === d) ?? null),
+                                null == c ? null : (n?.patchNotesSent?.find((e) => e.publishedRevision === c) ?? null),
                             canOffer:
-                                null != d &&
+                                null != c &&
                                 t.update &&
-                                d === l?.publishedRevision &&
+                                c === n?.publishedRevision &&
                                 null != a &&
-                                null != n &&
-                                "guild" === n.install_scope &&
-                                (0, s.jf)(n),
+                                null != l &&
+                                "guild" === l.install_scope &&
+                                (0, u.jf)(l),
                         };
                     },
-                    [e, d, t.update, a],
+                    [e, c, t.update, a],
                 );
-            return null != c
-                ? { state: "sent", sent: c }
-                : f && null != d && null != a
-                  ? { state: "offer", publishedRevision: d, fallbackGuildId: a }
+            return null != d
+                ? { state: "sent", sent: d }
+                : f && null != c && null != a
+                  ? { state: "offer", publishedRevision: c, fallbackGuildId: a }
                   : null;
         },
         Y0: function (e) {
-            let { guildId: t, channelId: l, messageId: n } = e;
-            (0, a.pX)(d.BVt.CHANNEL(t, l, n));
+            let { guildId: t, channelId: n, messageId: l } = e;
+            (0, a.pX)(c.BVt.CHANNEL(t, n, l));
         },
         tA: function (e, t) {
-            let { publishedRevision: l, fallbackGuildId: n } = t,
-                r = s.Ay.getProject(e),
-                i = null == r ? null : (0, o.KL)(r, n);
+            let { publishedRevision: n, fallbackGuildId: l } = t,
+                r = u.Ay.getProject(e),
+                i = null == r ? null : (0, o.KL)(r, l);
             return null == r || null == i
                 ? null
                 : {
@@ -54,7 +54,7 @@ l.d(
                       guildId: i,
                       applicationId: r.application_id,
                       projectName: r.name,
-                      publishedRevision: l,
+                      publishedRevision: n,
                   };
         },
     },

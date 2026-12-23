@@ -1,105 +1,105 @@
-var n = l(582128),
-    r = l(136722),
-    i = l(855986),
-    a = l(778858),
-    s = l(587895);
-l(47167);
-var u = l(734057);
-l(808728);
-var o = l(696451),
-    d = l(317525),
-    c = l(71393);
-(l(576705), l(994500), l(351906));
-var f = l(287809);
-l(562153);
-var h = l(488926);
-l(644968);
-var g = l(260498),
-    m = l(246338),
-    p = l(652215),
-    v = l(215380),
-    b = l(146587);
-let x = r.kg(p.xBc.VIEW_CHANNEL, p.xBc.SEND_MESSAGES);
+var l = n(582128),
+    r = n(136722),
+    i = n(855986),
+    a = n(778858),
+    u = n(587895);
+n(47167);
+var s = n(734057);
+n(808728);
+var o = n(696451),
+    c = n(317525),
+    d = n(71393);
+(n(576705), n(994500), n(351906));
+var f = n(287809);
+n(562153);
+var h = n(488926);
+n(644968);
+var p = n(260498),
+    g = n(246338),
+    m = n(652215),
+    b = n(215380),
+    v = n(146587);
+let A = r.kg(m.xBc.VIEW_CHANNEL, m.xBc.SEND_MESSAGES);
 function y(e) {
     return Array.isArray(e) ? e : "string" == typeof e && "" !== e ? [e] : [];
 }
-l.d(
+n.d(
     t,
     {},
     {
-        Q_: function (e, t, l, m) {
+        Q_: function (e, t, n, g) {
             let y,
-                j = (0, i.bG)(
-                    [g.Ay, s.A],
+                x = (0, i.bG)(
+                    [p.Ay, u.A],
                     () => {
-                        let t = g.Ay.getProject(e);
+                        let t = p.Ay.getProject(e);
                         if (null == t) return null;
-                        let n = (l ? t.preview_application_id : null) ?? t.application_id;
-                        return s.A.getApplication(n)?.bot?.id ?? n;
+                        let l = (n ? t.preview_application_id : null) ?? t.application_id;
+                        return u.A.getApplication(l)?.bot?.id ?? l;
                     },
-                    [l, e],
+                    [n, e],
                 ),
-                k = m.length > 0;
-            n.useEffect(() => {
-                k && null != t && null != j && !o.Ay.isMember(t, j) && a.A.requestMembersById(t, [j]);
-            }, [j, t, k]);
-            let A = (0, i.bG)(
-                    [u.A, o.Ay, d.A, c.A],
+                _ = g.length > 0;
+            l.useEffect(() => {
+                _ && null != t && null != x && !o.Ay.isMember(t, x) && a.A.requestMembersById(t, [x]);
+            }, [x, t, _]);
+            let j = (0, i.bG)(
+                    [s.A, o.Ay, c.A, d.A],
                     () => {
-                        if (null == t || 0 === m.length) return !1;
-                        (c.A.getGuild(t), d.A.getSortedRoles(t));
-                        let e = null != j && o.Ay.isMember(t, j);
-                        return m.some((l) => {
-                            let n = u.A.getChannel(l);
+                        if (null == t || 0 === g.length) return !1;
+                        (d.A.getGuild(t), c.A.getSortedRoles(t));
+                        let e = null != x && o.Ay.isMember(t, x);
+                        return g.some((n) => {
+                            let l = s.A.getChannel(n);
                             return (
-                                null != n &&
-                                !(function (e, t, l, n) {
+                                null != l &&
+                                !(function (e, t, n, l) {
                                     let i =
-                                        e.type === p.rbe.GUILD_VOICE ||
-                                        e.type === p.rbe.GUILD_STAGE_VOICE ||
-                                        e.type === p.rbe.GUILD_CATEGORY
-                                            ? p.xBc.VIEW_CHANNEL
-                                            : x;
-                                    if (null != l && n) return h.$3({ permission: i, user: l, context: e });
+                                        e.type === m.rbe.GUILD_VOICE ||
+                                        e.type === m.rbe.GUILD_STAGE_VOICE ||
+                                        e.type === m.rbe.GUILD_CATEGORY
+                                            ? m.xBc.VIEW_CHANNEL
+                                            : A;
+                                    if (null != n && l) return h.$3({ permission: i, user: n, context: e });
                                     let a = e.permissionOverwrites[t]?.deny ?? r.BY;
                                     return !r.X8(a, i);
-                                })(n, t, j, e)
+                                })(l, t, x, e)
                             );
                         });
                     },
-                    [j, m, t],
+                    [x, g, t],
                 ),
-                w = (0, i.bG)(
-                    [g.Ay, s.A, f.default],
+                k = (0, i.bG)(
+                    [p.Ay, u.A, f.default],
                     () => {
-                        if (!A) return null;
-                        let t = g.Ay.getProject(e);
+                        if (!j) return null;
+                        let t = p.Ay.getProject(e);
                         if (null == t) return null;
-                        let n = l ? t.preview_application_id : null,
-                            r = n ?? t.application_id,
-                            i = s.A.getApplication(r),
-                            a = null != j ? f.default.getUser(j) : null,
-                            u = t.name.trim(),
-                            o = "" !== u ? (null != n && n !== t.application_id ? `${u} (Preview)` : u) : null;
+                        let l = n ? t.preview_application_id : null,
+                            r = l ?? t.application_id,
+                            i = u.A.getApplication(r),
+                            a = null != x ? f.default.getUser(x) : null,
+                            s = t.name.trim(),
+                            o = "" !== s ? (null != l && l !== t.application_id ? `${s} (Preview)` : s) : null;
                         return a?.username ?? i?.bot?.username ?? i?.name ?? o;
                     },
-                    [j, l, A, e],
+                    [x, n, j, e],
                 );
-            return A
-                ? null != (y = w?.trim()) && "" !== y
-                    ? b.intl.formatToPlainString(v.default["6u+3yl"], { botName: y })
-                    : b.intl.string(v.default.BudgU2)
+            return j
+                ? null != (y = k?.trim()) && "" !== y
+                    ? v.intl.formatToPlainString(b.default["6u+3yl"], { botName: y })
+                    : v.intl.string(b.default.BudgU2)
                 : void 0;
         },
-        Sj: function (e, t, l) {
-            let n = y(t);
-            return 0 === n.length
+        Sj: function (e, t, n) {
+            let l = y(t);
+            return 0 === l.length
                 ? [...e]
-                : [...n.map((t) => e.find((e) => e.id === t) ?? l(t)), ...e.filter((e) => !n.includes(e.id))];
+                : [...l.map((t) => e.find((e) => e.id === t) ?? n(t)), ...e.filter((e) => !l.includes(e.id))];
         },
         TN: y,
         Tj: function (e, t) {
-            return (0, i.bG)([g.Ay], () => (0, m.Ux)(g.Ay.getProject(e), t), [t, e]);
+            return (0, i.bG)([p.Ay], () => (0, g.Ux)(p.Ay.getProject(e), t), [t, e]);
         },
         U5: function (e, t) {
             return t.length < 25 ? [...e] : e.map((e) => (t.includes(e.id) ? e : { ...e, disabled: !0 }));

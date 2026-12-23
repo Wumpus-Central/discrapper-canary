@@ -1,7 +1,7 @@
 (n(323874), n(14289), n(35956));
 var r = n(73153),
-    s = n(273431),
-    l = n(209489),
+    l = n(273431),
+    s = n(209489),
     i = n(382541),
     a = n(975189);
 n.d(
@@ -16,9 +16,9 @@ n.d(
                 r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                 [a, o] = await Promise.all([e, (0, i.dv)(t)]),
                 d = new URLSearchParams({ ticket: a.ticket }),
-                u = 0;
+                c = 0;
             try {
-                n = await (0, s.A)(
+                n = await (0, l.A)(
                     async () => {
                         let e = await fetch(`${a.baseUrl}/agent/fork?${d}`, {
                             method: "POST",
@@ -33,11 +33,11 @@ n.d(
                     },
                     {
                         maxAttempts: 3,
-                        delayMs: () => 1e3 * !!l.A.isOnline(),
+                        delayMs: () => 1e3 * !!s.A.isOnline(),
                         onRetry: () => {
-                            u = Date.now() + 1e3;
+                            c = Date.now() + 1e3;
                         },
-                        onlineTimeoutMs: () => Math.max(0, u - Date.now()),
+                        onlineTimeoutMs: () => Math.max(0, c - Date.now()),
                         onUserChange: "ignore",
                     },
                 );
