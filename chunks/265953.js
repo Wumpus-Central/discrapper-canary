@@ -1,6 +1,9 @@
 (r(323874), r(14289), r(35956));
-let n = new URL(r(15430), r.b).href,
-    p = {
+let p = new URL(r(15430), r.b).href,
+    f = {
+        awk: new URL(r(927978), r.b).href,
+        bash: new URL(r(16871), r.b).href,
+        batch: new URL(r(489385), r.b).href,
         c: new URL(r(567310), r.b).href,
         "c-sharp": new URL(r(965225), r.b).href,
         caddy: new URL(r(134504), r.b).href,
@@ -11,6 +14,7 @@ let n = new URL(r(15430), r.b).href,
         dockerfile: new URL(r(717859), r.b).href,
         elixir: new URL(r(378264), r.b).href,
         erlang: new URL(r(106788), r.b).href,
+        fish: new URL(r(93587), r.b).href,
         gleam: new URL(r(595941), r.b).href,
         go: new URL(r(132311), r.b).href,
         groovy: new URL(r(192563), r.b).href,
@@ -30,7 +34,9 @@ let n = new URL(r(15430), r.b).href,
         ninja: new URL(r(353557), r.b).href,
         nix: new URL(r(712680), r.b).href,
         objc: new URL(r(881435), r.b).href,
+        perl: new URL(r(590958), r.b).href,
         php: new URL(r(676673), r.b).href,
+        powershell: new URL(r(44650), r.b).href,
         python: new URL(r(223395), r.b).href,
         ruby: new URL(r(628033), r.b).href,
         rust: new URL(r(801575), r.b).href,
@@ -45,5 +51,6 @@ let n = new URL(r(15430), r.b).href,
         typescript: new URL(r(337768), r.b).href,
         vue: new URL(r(840017), r.b).href,
         yaml: new URL(r(278140), r.b).href,
+        zsh: new URL(r(419405), r.b).href,
     };
-r.d(b, {}, { grammarUrls: p, runtimeUrl: n });
+r.d(b, {}, { grammarUrls: f, runtimeUrl: p });
