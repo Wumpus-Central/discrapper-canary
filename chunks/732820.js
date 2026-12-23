@@ -5555,7 +5555,7 @@ function ol(e) {
 }
 function or(e, t) {
     let n = (0, aZ.A)(e, t);
-    return l.useMemo(() => ({ ...n, isLoading: !1, hasIdentity: !0 }), [n]);
+    return l.useMemo(() => ({ ...n, isLoading: !1, hasIdentity: !0, showPlaceholders: !0 }), [n]);
 }
 var os = n(463930),
     oa = n(967144),

@@ -7947,45 +7947,47 @@ function uJ(e) {
                                   let i = s_.uW.safeParse(r);
                                   if (!i.success) return null;
                                   let a = i.data;
-                                  return (0, sR.n7)(a)
-                                      ? {
-                                            locale: l,
-                                            surfaceConfigs: a,
-                                            isLoading: !1,
-                                            hasIdentity: !0,
-                                            resolutionContext: {
-                                                data: (function (e, t, n) {
-                                                    let l = (function (e) {
-                                                            let t = new Map();
-                                                            for (let n of Object.values(e.surfaces))
-                                                                for (let e of Object.values(n?.components ?? {}))
-                                                                    for (let n of Object.values(e.fields))
-                                                                        "data" !== n.value_type ||
-                                                                            t.has(n.value) ||
-                                                                            t.set(n.value, n.presentation_type);
-                                                            return t;
-                                                        })(e),
-                                                        r = {};
-                                                    for (let [e, i] of Object.entries(t.sample_data ?? {}))
-                                                        if ("image" === l.get(e)) {
-                                                            let t = n[String(i)];
-                                                            null != t &&
-                                                                (r[e] = {
-                                                                    type: s_.oG.MEDIA,
-                                                                    media: { url: t, width: 256, height: 256 },
-                                                                });
-                                                        } else
-                                                            "number" == typeof i
-                                                                ? (r[e] = { type: s_.oG.NUMBER, value: i })
-                                                                : (r[e] = { type: s_.oG.STRING, value: i });
-                                                    return r;
-                                                })(e, t, n),
-                                                applicationAssets: Object.keys(n).map(sF),
-                                                getApplicationAssetUrl: (e) => n[e.key] ?? "",
-                                                localizedStrings: sL,
-                                            },
-                                        }
-                                      : null;
+                                  if (!(0, sR.n7)(a)) return null;
+                                  let s = Object.keys(t.sample_data ?? {}).length > 0,
+                                      u = Object.keys(t.images ?? {}).some((e) => null == n[e]);
+                                  return {
+                                      locale: l,
+                                      surfaceConfigs: a,
+                                      isLoading: !1,
+                                      hasIdentity: !0,
+                                      showPlaceholders: !s || u,
+                                      resolutionContext: {
+                                          data: (function (e, t, n) {
+                                              let l = (function (e) {
+                                                      let t = new Map();
+                                                      for (let n of Object.values(e.surfaces))
+                                                          for (let e of Object.values(n?.components ?? {}))
+                                                              for (let n of Object.values(e.fields))
+                                                                  "data" !== n.value_type ||
+                                                                      t.has(n.value) ||
+                                                                      t.set(n.value, n.presentation_type);
+                                                      return t;
+                                                  })(e),
+                                                  r = {};
+                                              for (let [e, i] of Object.entries(t.sample_data ?? {}))
+                                                  if ("image" === l.get(e)) {
+                                                      let t = n[String(i)];
+                                                      null != t &&
+                                                          (r[e] = {
+                                                              type: s_.oG.MEDIA,
+                                                              media: { url: t, width: 256, height: 256 },
+                                                          });
+                                                  } else
+                                                      "number" == typeof i
+                                                          ? (r[e] = { type: s_.oG.NUMBER, value: i })
+                                                          : (r[e] = { type: s_.oG.STRING, value: i });
+                                              return r;
+                                          })(e, t, n),
+                                          applicationAssets: Object.keys(n).map(sF),
+                                          getApplicationAssetUrl: (e) => n[e.key] ?? "",
+                                          localizedStrings: sL,
+                                      },
+                                  };
                               })(n, l, a, r),
                     [n, l, a, r],
                 );
