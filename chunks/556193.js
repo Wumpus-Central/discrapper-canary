@@ -17,9 +17,9 @@ class _ extends a.A {
             let t = await r.A.fetchChangelogConfig(),
                 n = t.body,
                 a =
-                    ((e = parseInt("700839")),
+                    ((e = parseInt("700848")),
                     Number.isNaN(e) &&
-                        (u.A.captureMessage("Trying to open a changelog for an invalid build number 700839"), (e = 0)),
+                        (u.A.captureMessage("Trying to open a changelog for an invalid build number 700848"), (e = 0)),
                     e),
                 _ = (function (e, t) {
                     let n = 0,
