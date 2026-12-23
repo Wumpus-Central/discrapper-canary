@@ -1,32 +1,33 @@
-(n.d(t, { kJ: () => h, lg: () => A, Ay: () => I }), n(938796));
+(n.d(t, { kJ: () => I, lg: () => h, Ay: () => p }), n(938796));
 var i,
     r = (((i = {})[(i.DEFAULT = 0)] = "DEFAULT"), (i[(i.OUT_OF_PROCESS = 1)] = "OUT_OF_PROCESS"), i),
     a = n(136722),
-    s = n(315069),
-    l = n(878014),
-    o = n(486020),
-    d = n(661191);
-class u extends s.A {
+    s = n(155718),
+    l = n(315069),
+    o = n(878014),
+    d = n(486020),
+    u = n(661191);
+class c extends l.A {
     id;
     name;
     static createFromServer(e) {
-        return new u(e);
+        return new c(e);
     }
     constructor(e) {
         (super(), (this.id = e.id), (this.name = e.name));
     }
 }
-var c = n(619019),
-    _ = n(487887),
-    E = n(705751);
-let f = { [_.I4]: 7, [_.qA]: 12 };
-function A(e) {
+var _ = n(619019),
+    E = n(487887),
+    f = n(705751);
+let A = { [E.I4]: 7, [E.qA]: 12 };
+function h(e) {
     let t = { os: e.os, name: e.name };
     null != e.arguments && (t.arguments = e.arguments);
     let n = e.is_launcher ?? e.isLauncher;
     return (null != n && (t.isLauncher = n), t);
 }
-class h extends s.A {
+class I extends l.A {
     id;
     name;
     icon;
@@ -44,11 +45,11 @@ class h extends s.A {
     contentClassification;
     flags;
     static createFromServer(e) {
-        return new h({
+        return new I({
             ...e,
             coverImage: e.cover_image,
             primarySkuId: e.primary_sku_id,
-            bot: null != e.bot ? new c.A(e.bot) : null,
+            bot: null != e.bot ? new _.A(e.bot) : null,
             roleConnectionsVerificationUrl: e.role_connections_verification_url,
             parentId: e.parent_id,
             _connectionEntrypointUrl: e.connection_entrypoint_url,
@@ -84,23 +85,23 @@ class h extends s.A {
             : this._connectionEntrypointUrl;
     }
     getIconURL(e, t) {
-        return null != this.icon ? o.Ay.getGameAssetURL({ id: this.id, hash: this.icon, size: e, format: t }) : null;
+        return null != this.icon ? d.Ay.getGameAssetURL({ id: this.id, hash: this.icon, size: e, format: t }) : null;
     }
     getIconSource(e, t) {
-        return null != this.icon ? o.Ay.getGameAssetSource({ id: this.id, hash: this.icon, size: e, format: t }) : null;
+        return null != this.icon ? d.Ay.getGameAssetSource({ id: this.id, hash: this.icon, size: e, format: t }) : null;
     }
     getSplashURL(e, t) {
         return null != this.splash
-            ? o.Ay.getGameAssetURL({ id: this.id, hash: this.splash, size: e, keepAspectRatio: !0, format: t })
+            ? d.Ay.getGameAssetURL({ id: this.id, hash: this.splash, size: e, keepAspectRatio: !0, format: t })
             : null;
     }
     getCoverImageURL(e) {
         return null != this.coverImage
-            ? o.Ay.getApplicationIconURL({ id: this.id, icon: this.coverImage, size: e, keepAspectRatio: !0 })
+            ? d.Ay.getApplicationIconURL({ id: this.id, icon: this.coverImage, size: e, keepAspectRatio: !0 })
             : null;
     }
 }
-class I extends h {
+class p extends I {
     overlay;
     overlayWarn;
     overlayCompatibilityHook;
@@ -134,11 +135,11 @@ class I extends h {
     applicationAccountLinkBenefitConfig;
     conjureProjectId;
     static createFromServer(e) {
-        return new I({
+        return new p({
             ...e,
             coverImage: e.cover_image,
             primarySkuId: e.primary_sku_id,
-            bot: null != e.bot ? new c.A(e.bot) : null,
+            bot: null != e.bot ? new _.A(e.bot) : null,
             roleConnectionsVerificationUrl: e.role_connections_verification_url,
             overlayWarn: e.overlay_warn,
             overlayCompatibilityHook: e.overlay_compatibility_hook,
@@ -147,8 +148,8 @@ class I extends h {
             storeListingSkuId: e.store_listing_sku_id,
             guildId: e.guild_id,
             guild: e.guild,
-            publishers: null != e.publishers ? e.publishers.map(u.createFromServer) : [],
-            developers: null != e.developers ? e.developers.map(u.createFromServer) : [],
+            publishers: null != e.publishers ? e.publishers.map(c.createFromServer) : [],
+            developers: null != e.developers ? e.developers.map(c.createFromServer) : [],
             eulaId: e.eula_id,
             slug: e.slug,
             flags: a.iu(e.flags_new ?? e.flags ?? 0),
@@ -172,7 +173,7 @@ class I extends h {
             categories: e.categories,
             linkedGames: e.linked_games?.map((e) => ({
                 ...e,
-                application: null != e.application ? I.createFromServer(e.application) : void 0,
+                application: null != e.application ? p.createFromServer(e.application) : void 0,
             })),
             deepLinkUri: e.deeplink_uri,
             applicationAccountLinkBenefitConfig: e.application_account_link_benefit_config,
@@ -213,7 +214,7 @@ class I extends h {
             (this.linkedGames =
                 e.linked_games?.map((e) => ({
                     ...e,
-                    application: null != e.application ? I.createFromServer(e.application) : void 0,
+                    application: null != e.application ? p.createFromServer(e.application) : void 0,
                 })) ?? e.linkedGames),
             (this.deepLinkUri = e.deepLinkUri ?? e.deeplink_uri),
             (this.applicationAccountLinkBenefitConfig =
@@ -222,13 +223,16 @@ class I extends h {
             (this.parentId = e.parentId ?? e.parent_id));
     }
     getCanonicalGameId() {
-        return this.type === E.S7.GAME
-            ? d.default.cast(this.id)
-            : (this.linkedGames?.find((e) => e.application?.type === E.S7.GAME)?.id ?? null);
+        return this.type === f.S7.GAME
+            ? u.default.cast(this.id)
+            : (this.linkedGames?.find((e) => e.application?.type === f.S7.GAME)?.id ?? null);
+    }
+    get hasOfficialGameLink() {
+        return this.linkedGames?.some((e) => e.type === s.Mh.OFFICIAL) ?? !1;
     }
     mergeFromApplicationUpdate(e) {
         var t, n;
-        return new I({
+        return new p({
             id: e.id ?? this.id,
             name: e.name ?? this.name,
             icon: void 0 !== e.icon ? e.icon : this.icon,
@@ -296,13 +300,13 @@ class I extends h {
         });
     }
     getMaxParticipants() {
-        return this.maxParticipants ?? f[this.id] ?? 0;
+        return this.maxParticipants ?? A[this.id] ?? 0;
     }
     get isEmbedded() {
-        return (0, l.D)(this);
+        return (0, o.D)(this);
     }
     supportsEmbeddedSurface(e) {
-        return (0, l.W)(this, e);
+        return (0, o.W)(this, e);
     }
     supportsIntegrationTypes() {
         for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
@@ -313,7 +317,7 @@ class I extends h {
         return null != this.storeListingSkuId ? this.storeListingSkuId : this.primarySkuId;
     }
     get supportsOutOfProcessOverlay() {
-        return I.supportsOutOfProcessOverlay(this.overlayMethods);
+        return p.supportsOutOfProcessOverlay(this.overlayMethods);
     }
     static supportsOutOfProcessOverlay(e) {
         let t = r.OUT_OF_PROCESS;
