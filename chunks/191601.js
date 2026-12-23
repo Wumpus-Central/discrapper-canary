@@ -2,23 +2,25 @@ var i = n(435558),
     r = n(855986),
     a = n(73153),
     s = n(218189);
-let l = {},
-    o = new Set();
-function d() {
-    ((l = {}), o.clear());
+let l = {};
+function o() {
+    l = {};
 }
-class u extends r.Ay.Store {
+class d extends r.Ay.Store {
     static displayName = "CallTransferStore";
     getDeviceInfo(e) {
-        return l[e];
+        return l[e]?.info;
     }
     supportsRemoteControls(e) {
-        return o.has(e);
+        return l[e]?.remoteControls ?? !1;
+    }
+    isMicUnavailable(e) {
+        return l[e]?.micUnavailable ?? !1;
     }
 }
-let c = new u(a.h, {
-    CONNECTION_OPEN: d,
-    LOGOUT: d,
+let u = new d(a.h, {
+    CONNECTION_OPEN: o,
+    LOGOUT: o,
     REMOTE_COMMAND_RECEIVED: function (e) {
         let { payload: t } = e,
             n = t.from_session_id;
@@ -35,10 +37,9 @@ let c = new u(a.h, {
                 : null;
         })(t);
         if (null == r) return !1;
-        let a = !0 === t.remote_controls,
-            d = !(0, i.isEqual)(l[n], r);
-        if (!d && o.has(n) === a) return !1;
-        (d && (l = { ...l, [n]: r }), a ? o.add(n) : o.delete(n));
+        let a = { info: r, remoteControls: !0 === t.remote_controls, micUnavailable: !0 === t.mic_unavailable };
+        if ((0, i.isEqual)(l[n], a)) return !1;
+        l = { ...l, [n]: a };
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

@@ -606,7 +606,7 @@ eN(
     (o = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == l.release_channel || "" === l.release_channel) &&
         (l.release_channel = o.split("-")[0]),
-    isNaN((d = parseInt("701116", 10))) || (l.client_build_number = d),
+    isNaN((d = parseInt("701126", 10))) || (l.client_build_number = d),
     null == (u = eA?.app.getBuildNumber()) || isNaN(u) || (l.native_build_number = u),
     (l.client_event_source = (function () {
         try {

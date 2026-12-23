@@ -33,8 +33,16 @@ n.d(
             c(e, { type: d.ym.WATCHED_STREAM_STATE, stream_key: t });
         },
         rY: function (e, t, n) {
-            let { platform: i, formFactor: r, name: a } = t;
-            c(e, { type: d.ym.DEVICE_INFO_STATE, platform: i, form_factor: r, name: a, remote_controls: n });
+            let { platform: i, formFactor: r, name: a } = t,
+                { remoteControls: s, micUnavailable: l } = n;
+            c(e, {
+                type: d.ym.DEVICE_INFO_STATE,
+                platform: i,
+                form_factor: r,
+                name: a,
+                remote_controls: s,
+                mic_unavailable: l,
+            });
         },
     },
 );

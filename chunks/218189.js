@@ -6,6 +6,7 @@ var i,
         (i.DEVICE_INFO_STATE = "DEVICE_INFO_STATE"),
         (i.VOICE_STATE_UPDATE = "VOICE_STATE_UPDATE"),
         (i.DISCONNECT = "DISCONNECT"),
+        (i.SOUNDBOARD_PLAY = "SOUNDBOARD_PLAY"),
         i);
 n.d(
     t,
