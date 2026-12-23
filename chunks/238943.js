@@ -95,14 +95,14 @@ function $(e) {
             __unsupportedReactNodeAsText: (0, l.jsxs)("div", {
                 className: G.fX,
                 children: [
-                    (0, l.jsx)(m.A, { user: s, animate: !0, size: c._3.SIZE_16, className: G.my }),
+                    (0, l.jsx)(m.A, { user: s, animate: !0, size: c._3.SIZE_16, className: G.my, "aria-hidden": !0 }),
                     F.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
                     (0, l.jsx)("span", { className: G.D2, children: e }),
                 ],
             }),
             delay: 750,
             position: "top",
-            "aria-label": F.Ay.getUserTag(s, { decoration: "never" }),
+            ariaHidden: !0,
             asContainer: !0,
             children: (0, l.jsx)(O.A, {
                 targetElementRef: d,
