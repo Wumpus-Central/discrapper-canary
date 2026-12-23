@@ -1,4 +1,4 @@
-(i.d(t, { Nj: () => E, UB: () => H, Cr: () => M, R6: () => P, I1: () => T, SX: () => V }), i(938796));
+(i.d(t, { Nj: () => z, UB: () => N, Cr: () => T, R6: () => H, I1: () => j, SX: () => O }), i(938796));
 var a = i(477900),
     n = i(582128),
     l = i(665260),
@@ -7,35 +7,36 @@ var a = i(477900),
     o = i(713021),
     d = i(892414),
     m = i(445386),
-    c = i(925056),
-    u = i(889767),
-    h = i(608628),
-    g = i(777501),
-    p = i(129230),
-    _ = i(652215),
-    I = i(644447),
-    A = i(515718),
-    x = i(587481),
-    f = i(998218),
-    S = i(465856);
+    c = i(348049),
+    u = i(925056),
+    h = i(889767),
+    g = i(608628),
+    p = i(777501),
+    _ = i(129230),
+    I = i(652215),
+    A = i(644447),
+    x = i(515718),
+    f = i(587481),
+    S = i(998218),
+    y = i(465856);
 i(876230);
-var y = i(383055),
-    v = i(447991);
+var v = i(383055),
+    C = i(447991);
 i(838541);
-var C = i(739034),
-    w = i(146587);
-function M(e) {
+var w = i(739034),
+    M = i(146587);
+function T(e) {
     let t = e.item.originalItem;
-    return (0, y.LL)({
+    return (0, v.LL)({
         ...e,
         alt: t.description,
-        src: (0, I.E)({ proxyURL: t.proxy_url, url: t.url }),
+        src: (0, A.E)({ proxyURL: t.proxy_url, url: t.url }),
         original: t.url,
         placeholder: t.placeholder,
         placeholderVersion: t.placeholder_version,
         contentType: t.content_type,
         originalContentType: t.original_content_type,
-        srcIsAnimated: (0, l.Lt)(t.flags ?? 0, _.sbO.IS_ANIMATED),
+        srcIsAnimated: (0, l.Lt)(t.flags ?? 0, I.sbO.IS_ANIMATED),
         sourceMetadata: {
             message: e.message,
             identifier: { type: "attachment", attachmentId: t.id, filename: t.filename, title: t.title, size: t.size },
@@ -43,23 +44,23 @@ function M(e) {
         analyticsSource: "ImageComponentForMessageAttachment",
     });
 }
-function T(e) {
+function j(e) {
     return (0, a.jsx)(m.A, {
-        id: `attachment:${e.message.channel_id}:${e.message.id}:${e.item.originalItem.id}`,
+        id: (0, c.d$)(e.message.channel_id, e.message.id, e.item.originalItem.id),
         messageId: e.message.id,
         channelId: e.message.channel_id,
         source: { kind: "attachment", key: e.item.originalItem.id },
         disabled: !1 === e.playable,
         width: e.width,
         height: e.height,
-        children: (0, a.jsx)(j, { ...e }),
+        children: (0, a.jsx)(b, { ...e }),
     });
 }
-function j(e) {
+function b(e) {
     let t = (0, d.VT)(e),
         i = t.item.originalItem,
-        n = (0, l.Lt)(i.flags ?? 0, _.sbO.IS_CLIP),
-        s = f.A.toURLSafe(i.proxy_url);
+        n = (0, l.Lt)(i.flags ?? 0, I.sbO.IS_CLIP),
+        s = S.A.toURLSafe(i.proxy_url);
     return null == s
         ? null
         : (s.searchParams.append("format", "webp"), n)
@@ -72,8 +73,8 @@ function j(e) {
                         channelId: t.message.channel_id,
                         className: t.className,
                         embed: !0,
-                        volume: (0, x.GD)(),
-                        autoMute: (0, x.uj)(),
+                        volume: (0, f.GD)(),
+                        autoMute: (0, f.uj)(),
                         messageId: t.message.id,
                         fillContainer: !t.isSingleMosaicItem,
                         onClick: t.onClick ?? void 0,
@@ -84,52 +85,52 @@ function j(e) {
                         showParticipants: t.isSingleMosaicItem,
                         allowFullScreen: t.allowFullScreen,
                         onPlay: t.onPlay ?? void 0,
-                        onVolumeChange: x.oc,
-                        onMutedChange: x.y5,
+                        onVolumeChange: f.oc,
+                        onMutedChange: f.y5,
                     }),
                     t.renderAdjacentContent?.(),
                 ],
             })
-          : (0, C.T)(t.naturalWidth, t.naturalHeight)
-            ? (0, a.jsx)(k, { attachmentProps: t, posterUrl: s.toString() })
-            : b(t, s.toString());
+          : (0, w.T)(t.naturalWidth, t.naturalHeight)
+            ? (0, a.jsx)(E, { attachmentProps: t, posterUrl: s.toString() })
+            : k(t, s.toString());
 }
-function b(e, t) {
+function k(e, t) {
     let { onOpenInMediaViewer: i, onPlay: a, ...n } = e,
         r = n.item.originalItem;
-    return (0, y.$o)({
+    return (0, v.$o)({
         ...n,
         onFirstFrame: a,
         alt: r.description,
         poster: t,
         fileSize: r.size,
-        fileName: (0, S.A)(r),
+        fileName: (0, y.A)(r),
         src: r.url,
         placeholder: r.placeholder,
         placeholderVersion: r.placeholder_version,
-        srcIsAnimated: (0, l.Lt)(r.flags ?? 0, _.sbO.IS_ANIMATED),
+        srcIsAnimated: (0, l.Lt)(r.flags ?? 0, I.sbO.IS_ANIMATED),
         sourceMetadata: {
             message: n.message,
             identifier: { type: "attachment", attachmentId: r.id, filename: r.filename, size: r.size },
         },
     });
 }
-function k(e) {
+function E(e) {
     let { attachmentProps: t, posterUrl: i } = e,
         l = t.item.originalItem,
-        { useDiscordVideoPlayer: r } = (0, g.r)({ location: "VideoComponentForMessageAttachment" }),
+        { useDiscordVideoPlayer: r } = (0, p.r)({ location: "VideoComponentForMessageAttachment" }),
         o = n.useContext(d.wH);
     if (r) {
         let e,
             n,
             r = null != l.width && null != l.height && l.height > l.width ? "portrait" : "landscape",
             d = !0 === t.isSingleMosaicItem,
-            m = null != l.description && "" !== l.description ? l.description : w.intl.string(w.t.FlNoSV),
-            { width: g, height: p } = (function (e) {
+            m = null != l.description && "" !== l.description ? l.description : M.intl.string(M.t.FlNoSV),
+            { width: c, height: p } = (function (e) {
                 let { width: t, height: i, maxWidth: a, maxHeight: n, fillTile: l } = e;
                 if (l) return { width: a, height: n };
                 let r = a >= 240 && n >= 180;
-                return (0, A.Uj)({
+                return (0, x.Uj)({
                     width: t,
                     height: i,
                     maxWidth: a,
@@ -147,22 +148,22 @@ function k(e) {
             _ =
                 ((e = t.width ?? 0),
                 (n = t.height ?? 0),
-                e <= 0 || n <= 0 || g <= 0 || p <= 0
+                e <= 0 || n <= 0 || c <= 0 || p <= 0
                     ? i
                     : (0, s.AE)({
                           src: i,
                           width: e,
                           height: n,
-                          ratio: (t.isSingleMosaicItem ? A.U8 : A.V)({
+                          ratio: (t.isSingleMosaicItem ? x.U8 : x.V)({
                               width: e,
                               height: n,
-                              maxWidth: g,
+                              maxWidth: c,
                               maxHeight: p,
                           }),
-                          maxWidth: g,
+                          maxWidth: c,
                           maxHeight: p,
                       })),
-            I = (0, y.Ir)({
+            I = (0, v.Ir)({
                 alt: l.description,
                 disableAltTextDisplay: t.disableAltTextDisplay,
                 hiddenSpoilers: t.hiddenSpoilers,
@@ -174,20 +175,20 @@ function k(e) {
                 (0, a.jsxs)("div", {
                     className: t.className ?? void 0,
                     style: {
-                        width: o ? "100%" : d ? g : "100%",
+                        width: o ? "100%" : d ? c : "100%",
                         maxWidth: "100%",
                         minWidth: 0,
                         minHeight: 0,
                         height: o ? "100%" : d ? "auto" : "100%",
                         maxHeight: o ? void 0 : d ? (!0 === t.useFullWidth ? (t.maxHeight ?? 350) : void 0) : "inherit",
-                        aspectRatio: o ? void 0 : `${g} / ${p}`,
+                        aspectRatio: o ? void 0 : `${c} / ${p}`,
                         position: "relative",
                         display: "flex",
                         "--custom-top-start-overlay-top": I,
                     },
                     onContextMenu: t.onContextMenu ?? void 0,
                     children: [
-                        (0, a.jsx)(v.A, {
+                        (0, a.jsx)(C.A, {
                             attachmentLayout: d ? "single" : "tile",
                             crossOrigin: null,
                             alt: m,
@@ -199,21 +200,21 @@ function k(e) {
                             preloadOnHover: !0,
                             playable: t.playable,
                             autoplay: t.autoPlay,
-                            initialVolume: (0, x.v1)(),
-                            initialMuted: (0, x.uj)(),
-                            getInitialVolume: x.v1,
-                            getInitialMuted: x.uj,
+                            initialVolume: (0, f.v1)(),
+                            initialMuted: (0, f.uj)(),
+                            getInitialVolume: f.v1,
+                            getInitialMuted: f.uj,
                             orientation: r,
                             parentTransitionState: null,
                             onPlay: t.onPlay ?? void 0,
-                            onVolumeChange: x.ls,
-                            onMutedChange: x.y5,
+                            onVolumeChange: f.ls,
+                            onMutedChange: f.y5,
                             onOpenInMediaViewer: t.onOpenInMediaViewer,
                             renderOverlay: t.renderOverlayContent ?? void 0,
                             hideFullScreenBtn: !(t.allowFullScreen ?? !0),
-                            renderTopStartOverlay: (0, h.PR)((0, u.o)(l, t.message), c.u.MOSAIC),
+                            renderTopStartOverlay: (0, g.PR)((0, h.o)(l, t.message), u.u.MOSAIC),
                         }),
-                        (0, a.jsx)(y._z, {
+                        (0, a.jsx)(v._z, {
                             alt: l.description,
                             disableAltTextDisplay: t.disableAltTextDisplay,
                             hiddenSpoilers: t.hiddenSpoilers,
@@ -225,38 +226,38 @@ function k(e) {
             ],
         });
     }
-    return b(t, i);
-}
-function E(e) {
-    return (0, a.jsx)(m.A, {
-        id: `attachment:${e.message.channel_id}:${e.message.id}:${e.item.originalItem.id}`,
-        messageId: e.message.id,
-        channelId: e.message.channel_id,
-        source: { kind: "attachment", key: e.item.originalItem.id },
-        disabled: !1 === e.playable,
-        width: 400,
-        height: 96,
-        children: (0, a.jsx)(z, { ...e }),
-    });
+    return k(t, i);
 }
 function z(e) {
-    let t = (0, d.VT)(e),
-        i = t.item.originalItem;
-    return (0, y.gL)({ ...t, fileSize: i.size, fileName: (0, S.A)(i), src: i.url });
-}
-function V(e) {
     return (0, a.jsx)(m.A, {
-        id: `attachment:${e.message.channel_id}:${e.message.id}:${e.item.originalItem.id}`,
+        id: (0, c.d$)(e.message.channel_id, e.message.id, e.item.originalItem.id),
         messageId: e.message.id,
         channelId: e.message.channel_id,
         source: { kind: "attachment", key: e.item.originalItem.id },
         disabled: !1 === e.playable,
         width: 400,
         height: 96,
-        children: (0, a.jsx)(O, { ...e }),
+        children: (0, a.jsx)(V, { ...e }),
     });
 }
+function V(e) {
+    let t = (0, d.VT)(e),
+        i = t.item.originalItem;
+    return (0, v.gL)({ ...t, fileSize: i.size, fileName: (0, y.A)(i), src: i.url });
+}
 function O(e) {
+    return (0, a.jsx)(m.A, {
+        id: (0, c.d$)(e.message.channel_id, e.message.id, e.item.originalItem.id),
+        messageId: e.message.id,
+        channelId: e.message.channel_id,
+        source: { kind: "attachment", key: e.item.originalItem.id },
+        disabled: !1 === e.playable,
+        width: 400,
+        height: 96,
+        children: (0, a.jsx)(P, { ...e }),
+    });
+}
+function P(e) {
     let t = (0, d.VT)(e),
         { message: i, item: a } = t,
         l = a.originalItem,
@@ -267,7 +268,7 @@ function O(e) {
                 ((n = i.id),
                     (r = l.duration_secs ?? null),
                     (s = i.author.id),
-                    p.default.track(_.HAw.VOICE_MESSAGE_PLAYBACK_STARTED, {
+                    _.default.track(I.HAw.VOICE_MESSAGE_PLAYBACK_STARTED, {
                         message_id: n,
                         total_duration_secs: r,
                         start_duration_secs: Math.min(r ?? t, t),
@@ -282,7 +283,7 @@ function O(e) {
                 ((a = i.id),
                     (n = l.duration_secs ?? null),
                     (r = i.author.id),
-                    p.default.track(_.HAw.VOICE_MESSAGE_PLAYBACK_ENDED, {
+                    _.default.track(I.HAw.VOICE_MESSAGE_PLAYBACK_ENDED, {
                         message_id: a,
                         total_duration_secs: n,
                         end_duration_secs: Math.min(n ?? e, e),
@@ -297,14 +298,14 @@ function O(e) {
                 var t, a;
                 ((t = i.id),
                     (a = e?.message ?? null),
-                    p.default.track(_.HAw.VOICE_MESSAGE_PLAYBACK_FAILED, { message_id: t, error_message: a }));
+                    _.default.track(I.HAw.VOICE_MESSAGE_PLAYBACK_FAILED, { message_id: t, error_message: a }));
             },
             [i],
         );
-    return (0, y.P$)({
+    return (0, v.P$)({
         ...t,
         fileSize: l.size,
-        fileName: (0, S.A)(l),
+        fileName: (0, y.A)(l),
         src: l.url,
         durationSecs: l.duration_secs,
         waveform: l.waveform,
@@ -314,11 +315,11 @@ function O(e) {
         playbackCacheKey: r,
     });
 }
-function P(e) {
-    let t = e.item.originalItem;
-    return (0, y._d)({ ...e, url: t.url, fileName: (0, S.A)(t), fileSize: t.size, contentType: t.content_type });
-}
 function H(e) {
     let t = e.item.originalItem;
-    return (0, y.Dk)({ ...e, url: t.url, fileName: (0, S.A)(t), fileSize: t.size });
+    return (0, v._d)({ ...e, url: t.url, fileName: (0, y.A)(t), fileSize: t.size, contentType: t.content_type });
+}
+function N(e) {
+    let t = e.item.originalItem;
+    return (0, v.Dk)({ ...e, url: t.url, fileName: (0, y.A)(t), fileSize: t.size });
 }

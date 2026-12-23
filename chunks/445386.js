@@ -7,51 +7,52 @@ var l,
     u = n(892414),
     d = n(908744),
     c = n(918243),
-    m = n(348279),
-    h = n(132977);
-function x(e) {
+    m = n(348049),
+    h = n(348279),
+    x = n(132977);
+function p(e) {
     let {
             id: t,
             messageId: u,
             channelId: m,
-            width: x,
+            width: h,
             height: p,
             source: C,
-            onContextMenu: g,
-            children: f,
+            onContextMenu: f,
+            children: g,
             kind: I,
         } = e,
-        j = i.useRef(null),
-        A = (l || (l = n.t(i, 2))).useContext(r.W)?.ref,
+        A = i.useRef(null),
+        j = (l || (l = n.t(i, 2))).useContext(r.W)?.ref,
         _ = (0, a.bG)([d.A], () => d.A.getSession(t)?.layout, [t]),
         { kind: E, key: y } = C;
     return (
         i.useLayoutEffect(() => {
-            let e = j.current;
+            let e = A.current;
             null != e &&
                 (0, o.MV)({
                     id: t,
                     messageId: u,
                     channelId: m,
-                    width: x,
+                    width: h,
                     height: p,
                     target: e,
-                    content: f,
+                    content: g,
                     kind: I,
-                    scrollerRef: A,
+                    scrollerRef: j,
                     source: { kind: E, key: y },
-                    onContextMenu: g,
+                    onContextMenu: f,
                 });
-        }, [t, u, m, x, p, E, y, g, f, I, A]),
+        }, [t, u, m, h, p, E, y, f, g, I, j]),
         i.useLayoutEffect(() => {
-            let e = j.current;
+            let e = A.current;
             return () => {
                 null != e && (0, o.Cb)(t, e);
             };
         }, [t]),
         (0, s.jsx)("div", {
-            ref: j,
-            className: h.aC,
+            ref: A,
+            className: x.aC,
             "data-media-slot-reserved": null != _,
             style: (0, c.ce)(_, "embed" === E),
         })
@@ -62,13 +63,13 @@ n.d(
     {},
     {
         A: function (e) {
-            let t = (0, m.iL)(),
+            let t = (0, h.iL)(),
                 n = i.useContext(u.zR),
                 l = i.useContext(u.Qc),
                 a = "iframe" === e.kind && !("moveBefore" in Element.prototype);
             return !t || null != n || null == l || e.disabled || a
                 ? e.children
-                : (0, s.jsx)(x, { ...e, id: `${l}:${e.id}` });
+                : (0, s.jsx)(p, { ...e, id: (0, m.Am)(l, e.id) });
         },
     },
 );
