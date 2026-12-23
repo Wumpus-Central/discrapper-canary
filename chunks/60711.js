@@ -92,7 +92,7 @@ function M(e, t) {
                   : j(n.children),
         );
 }
-var v = n(13746);
+var v = n(464866);
 let N = [
     "\\def",
     "\\gdef",

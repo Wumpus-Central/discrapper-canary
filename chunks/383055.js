@@ -188,7 +188,7 @@ var ef = n(540168),
     ex = n(564218),
     eC = n(810917);
 let eA = (0, er.Fe)({
-    createPromise: () => Promise.all([n.e(645304), n.e(759743), n.e(622114), n.e(636550)]).then(n.bind(n, 60711)),
+    createPromise: () => Promise.all([n.e(340828), n.e(759743), n.e(872730), n.e(636550)]).then(n.bind(n, 60711)),
     webpackId: 60711,
     name: "PlaintextFileMarkdownPreview",
     renderLoader: () => (0, s.jsx)(g.y, { className: eC.u1 }),

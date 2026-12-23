@@ -6768,7 +6768,8 @@ var rK = function (e, t) {
             var h = "Number of columns should be a positive integer",
                 u = t8(t[0], h);
             if (!/^[0-9]+$/.test(u) || 1 > Number(u)) throw new a(h, t[0]);
-            o = 2 * (s = Number(u));
+            if ((s = Number(u)) > 16) throw new a("Too many alignment pairs", t[0]);
+            o = 2 * s;
         }
         var c = !o;
         i.body.forEach(function (e) {
