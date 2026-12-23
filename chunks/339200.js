@@ -136,20 +136,16 @@ let T = {
     R = c.X(_),
     O = c.X(j),
     P = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
-    w = new (o())(P),
-    L = new (o())(P);
+    L = new (o())(P),
+    w = new (o())(P);
 function D(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
     o && S.warn(`Slate: parser bailed out past MAX_PARSE_DEPTH, rendering ${s.length} chars as plain text`);
     let u = o ? [s] : n.originalMatch;
-    switch ((i()(null != u, "Slate: originalMatch must be set " + JSON.stringify(n, void 0, 2)), a)) {
-        case "newline":
-        case "br":
-        case "paragraph":
-        case "text":
-        case "emoticon":
-            return F(e, t, s || "", l, r);
+    if ((i()(null != u, "Slate: originalMatch must be set " + JSON.stringify(n, void 0, 2)), E[a]?.type === "verbatim"))
+        return F(e, t, s || "", l, r);
+    switch (((l = G(t, l)), a)) {
         case "emoji":
         case "customEmoji":
             if ((t.startsWith(u[0], l) || (l = H(e, t, l, t.length)), t.startsWith(u[0], l)))
@@ -222,7 +218,6 @@ function D(e, t, n, l, r) {
         case "url":
         case "link":
         case "subtext": {
-            l = G(t, l);
             let { before: n, after: i } = (function (e, t) {
                     if ("inlineCode" === e) return { before: t[1], after: t[1] };
                     if ("em" === e && t[0].startsWith("_")) return { before: "_", after: "_" };
@@ -315,7 +310,7 @@ function W(e) {
 function B(e) {
     let { result: t, sourceText: n, text: l, originalStart: i, attributes: r, data: s } = e,
         a = G(n, i);
-    for (; "\n" === l.charAt(0) || " " === l.charAt(0);) l = l.substring(1);
+    l = l.trimStart();
     let o = n.indexOf(l, a);
     if ((o !== a ? (a = i = H(t, n, a, o)) : "\\" === l && "\\" === n.charAt(o + 1) && (o++, (i = ++a)), o !== a))
         return K(`Slate: Unable to find content in source text at start position ${a} for text position ${o}`, l, i);
@@ -324,7 +319,7 @@ function B(e) {
     return (t.push({ text: c, attributes: r.slice(), start: i, data: s }), u);
 }
 function G(e, t) {
-    for (; "\n" === e.charAt(t) || " " === e.charAt(t);) t++;
+    for (; /\s/.test(e.charAt(t));) t++;
     return t;
 }
 function K(e, t, n) {
@@ -596,7 +591,7 @@ let q = {
                             "" !== o &&
                                 (function (e, t, n) {
                                     let l = [],
-                                        i = n ? L : w,
+                                        i = n ? w : L,
                                         r = i.get(e);
                                     if (null != r) return r;
                                     let s =
