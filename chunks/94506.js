@@ -1,4 +1,4 @@
-n.d(t, { default: () => eP });
+n.d(t, { default: () => e_ });
 var l = n(477900),
     i = n(582128),
     r = n(234103),
@@ -8,12 +8,12 @@ var l = n(477900),
     o = n(858899),
     d = n(331322),
     c = n(452027),
-    g = n(103557),
-    f = n(866665),
-    p = n(559106),
-    m = n(885574),
-    y = n(143129),
-    h = n(95477),
+    f = n(103557),
+    g = n(866665),
+    m = n(559106),
+    p = n(885574),
+    h = n(143129),
+    y = n(95477),
     v = n(890497),
     A = n(976860),
     j = n(812081),
@@ -21,9 +21,9 @@ var l = n(477900),
     b = n(233470),
     w = n(260498),
     S = n(899434),
-    I = n(751841),
+    P = n(751841),
     C = n(951178),
-    P = n(845079),
+    I = n(845079),
     k = n(231483),
     _ = n(532076);
 function T(e) {
@@ -46,83 +46,98 @@ function T(e) {
         ),
     });
 }
-var E = n(947275),
-    L = n(736393),
-    N = n(782545),
-    G = n(661106),
-    U = n(215380),
+var E = n(736393),
+    L = n(782545),
+    N = n(661106),
+    G = n(215380),
     M = n(146587);
-let z = /[\uD800-\uDBFF]$/;
+let U = /[\uD800-\uDBFF]$/;
 function O(e) {
-    return M.intl.formatToPlainString(U.default.F6fHag, { projectName: e });
+    return M.intl.formatToPlainString(G.default.F6fHag, { projectName: e });
 }
-var W = n(596556);
-function R(e, t, n) {
+n(932967);
+var z = n(596556),
+    D = n(624048),
+    R = n(141227);
+function W(e, t) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "",
+        l = (e ?? "").trim(),
+        i = M.intl.formatToPlainString("added" === t ? G.default.nN91Bk : G.default.S7cmxq, {
+            projectName: "" !== l ? l : "this app",
+        }),
+        r = n.trim();
+    return "" === r
+        ? i
+        : `${i}
+
+${r}`;
+}
+function Z(e, t, n) {
     let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "";
-    return n && "" === l.trim() && !(0, G.Zz)(e, t);
+    return n && "" === l.trim() && !(0, N.Zz)(e, t);
 }
 n(321073);
-var D = n(945810),
-    F = n(71393),
-    H = n(576705),
-    Z = n(711014),
-    q = n(246338);
-let V = "library";
-var B = n(51906),
-    J = n(775602),
-    X = n(382483),
-    Q = n(46653),
-    Y = n(487159),
-    $ = n(894443),
-    K = n(383134),
-    ee = n(73153),
-    et = n(426035),
-    en = n(238490),
-    el = n(664619),
-    ei = n(814662),
-    er = n(962998),
-    ea = n(868193),
-    eu = n(738604),
-    es = n(485845),
-    eo = n(587895);
-function ed(e) {
+var F = n(945810),
+    H = n(71393),
+    q = n(576705),
+    V = n(711014),
+    B = n(246338);
+let J = "library";
+var X = n(51906),
+    Q = n(775602),
+    Y = n(382483),
+    $ = n(46653),
+    K = n(487159),
+    ee = n(894443),
+    et = n(383134),
+    en = n(73153),
+    el = n(426035),
+    ei = n(238490),
+    er = n(664619),
+    ea = n(814662),
+    eu = n(962998),
+    es = n(868193),
+    eo = n(738604),
+    ed = n(485845),
+    ec = n(587895);
+function ef(e) {
     let t = w.Ay.getProject(e);
     return null == t || (0, C.O8)(t) || null == t.guild_id ? null : t.application_id;
 }
-function ec(e) {
-    let t = ed(e);
+function eg(e) {
+    let t = ef(e);
     if (null == t) return w.Ay.getIntegrationStatus(e)?.approvable_bot_permissions ?? null;
-    let n = eo.A.isHydrated(t) ? eo.A.getApplication(t) : null;
+    let n = ec.A.isHydrated(t) ? ec.A.getApplication(t) : null;
     if (null == n) return null;
-    let l = n.integrationTypesConfig?.[es.b.GUILD_INSTALL]?.oauth2InstallParams ?? n.installParams,
+    let l = n.integrationTypesConfig?.[ed.b.GUILD_INSTALL]?.oauth2InstallParams ?? n.installParams,
         i = l?.permissions;
     return null != i && /^\d+$/.test(i) ? i : "0";
 }
-var eg = n(652215);
-function ef(e) {
+var em = n(652215);
+function ep(e) {
     let t = w.Ay.getIntegrationStatus(e);
-    return (0, en.Qg)({
+    return (0, ei.Qg)({
         installScope: w.Ay.getProject(e)?.install_scope ?? null,
         previewReady: t?.preview_ready === !0,
         integrationInstalled: t?.integration_installed ?? null,
         botPermissionsChanged: t?.bot_permissions_changed === !0,
     });
 }
-async function ep(e, t) {
+async function eh(e, t) {
     try {
         await (0, b.U1)(e);
-        let n = (0, ei.Zu)(w.Ay.getIntegrationStatus(e)),
-            l = ec(t),
-            i = null == n || null == l ? null : (0, ei.JV)(n, l);
+        let n = (0, ea.Zu)(w.Ay.getIntegrationStatus(e)),
+            l = eg(t),
+            i = null == n || null == l ? null : (0, ea.JV)(n, l);
         return (null != i && (await (0, b.rj)(e, i)), !0);
     } catch {
         return !1;
     }
 }
-function em(e, t) {
+function ey(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
         l = w.Ay.getProject(e),
-        i = null != t ? F.A.getGuild(t) : null;
+        i = null != t ? H.A.getGuild(t) : null;
     return (function (e) {
         let { project: t, guildId: n, appChannelId: l, canManageGuild: i = !1, canOpenOverlay: r = !1 } = e;
         if (null != n && null != l) return { type: "app_channel", guildId: n, channelId: l };
@@ -130,7 +145,7 @@ function em(e, t) {
         return null != t && a.includes(C.q7.PROFILE_WIDGET)
             ? { type: "profile_widget", ...(null != n ? { guildId: n } : {}), applicationId: t.application_id }
             : null != t && a.includes(C.q7.BOT)
-              ? { type: "bot_dm", botUserId: (0, et.Du)(t) }
+              ? { type: "bot_dm", botUserId: (0, el.Du)(t) }
               : null != n && a.includes(C.q7.AUTOMOD) && i
                 ? { type: "automod", guildId: n }
                 : r && null != t && a.includes(C.q7.OVERLAY)
@@ -140,73 +155,81 @@ function em(e, t) {
         project: l,
         guildId: t,
         appChannelId: n,
-        canManageGuild: null != i && H.A.can(eg.xBc.MANAGE_GUILD, i),
+        canManageGuild: null != i && q.A.can(em.xBc.MANAGE_GUILD, i),
         canOpenOverlay: (0, S.de)(),
     });
 }
-function ey(e, t) {
-    return "customize" === e
-        ? M.intl.string(U.default.nPHAZU)
-        : null != t
-          ? M.intl.formatToPlainString(U.default["4PdfX/"], { server: t })
-          : M.intl.string(U.default.JdEug0);
+function ev(e, t, n) {
+    return "convert" === e
+        ? null == t
+            ? M.intl.string(G.default["2TH5KD"])
+            : null != n
+              ? M.intl.formatToPlainString(G.default["ic4+9u"], { server: n })
+              : M.intl.string(G.default["5hZZcU"])
+        : "customize" === e
+          ? M.intl.string(G.default.nPHAZU)
+          : null != n
+            ? M.intl.formatToPlainString(G.default["4PdfX/"], { server: n })
+            : M.intl.string(G.default.JdEug0);
 }
-function eh(e, t, n) {
+function eA(e, t, n) {
     let l;
     return (
         (l =
-            "customize" === e
-                ? M.intl.string(U.default.f18FQe)
-                : null != t
-                  ? M.intl.formatToPlainString(U.default.kixDyu, { server: t })
-                  : M.intl.string(n ? U.default.FUZyEf : U.default["9oa9Om"])),
-        [M.intl.string(U.default.hnnqud), M.intl.string(U.default.b4zSWD), l]
+            "convert" === e
+                ? M.intl.string(G.default.OiqZcK)
+                : "customize" === e
+                  ? M.intl.string(G.default.f18FQe)
+                  : null != t
+                    ? M.intl.formatToPlainString(G.default.kixDyu, { server: t })
+                    : M.intl.string(n ? G.default.FUZyEf : G.default["9oa9Om"])),
+        [M.intl.string(G.default.hnnqud), M.intl.string(G.default.b4zSWD), l]
     );
 }
-var ev = n(627363),
-    eA = n(625180),
-    ej = n(457827),
-    ex = n(373677),
-    eb = n(754027),
-    ew = n(165610);
-function eS(e) {
+var ej = n(627363),
+    ex = n(625180),
+    eb = n(457827),
+    ew = n(373677),
+    eS = n(754027),
+    eP = n(165610);
+function eC(e) {
     let t = e.preview_application_id;
     if (null == t) return () => void 0;
-    let n = (0, ex.PH)(null, (0, ex.hR)(e.preview_supported_surfaces)),
-        l = (0, ex.hH)(null, n, e.remix_preview?.preview_app_channels ?? []),
-        i = (0, eb.Op)((0, eb.jS)(e), n, l);
+    let n = (0, ew.PH)(null, (0, ew.hR)(e.preview_supported_surfaces)),
+        l = (0, ew.hH)(null, n, e.remix_preview?.preview_app_channels ?? []),
+        i = (0, eS.Op)((0, eS.jS)(e), n, l);
     return (
-        eA.A.launchFrame({
+        ex.A.launchFrame({
             applicationId: t,
             surface: i,
             launch: null == l ? void 0 : { customId: l },
             showErrorModal: !1,
         }).catch(() => void 0),
-        () => (0, ej.r)((0, ew.VA)(t, i))
+        () => (0, eb.r)((0, eP.VA)(t, i))
     );
 }
 var eI = n(561580);
-function eC(e, t) {
-    (0, A.pX)(null != t ? (0, I.Oj)(t, e) : (0, I.hU)(e), { state: { conjureEntryPoint: "remix" } });
+function ek(e, t) {
+    (0, A.pX)(null != t ? (0, P.Oj)(t, e) : (0, P.hU)(e), { state: { conjureEntryPoint: "remix" } });
 }
-function eP(e) {
-    let { project: t, currentGuildId: n, shareTicket: A, transitionState: I, onClose: C } = e,
+function e_(e) {
+    let { project: t, currentGuildId: n, shareTicket: A, transitionState: P, onClose: C } = e,
         k = "guild" === t.install_scope,
         {
             guilds: _,
-            destination: et,
-            destinationGuild: en,
-            changesType: es,
-            setDestination: eg,
+            destination: el,
+            destinationGuild: ei,
+            changesType: ed,
+            setDestination: em,
         } = (function (e, t, n) {
             let [l, r] = i.useState(null),
                 a = (0, x.yK)(
-                    [Z.Ay, F.A, H.A, D.Bt],
+                    [V.Ay, H.A, q.A, F.Bt],
                     () => {
                         let e = [];
-                        for (let t of Z.Ay.getFlattenedGuildIds()) {
-                            let l = F.A.getGuild(t);
-                            null != l && (0, q.sM)(l, n) && e.push(l);
+                        for (let t of V.Ay.getFlattenedGuildIds()) {
+                            let l = H.A.getGuild(t);
+                            null != l && (0, B.sM)(l, n) && e.push(l);
                         }
                         return e;
                     },
@@ -214,31 +237,31 @@ function eP(e) {
                 ),
                 u = null != l ? a.find((e) => e.id === l) : void 0,
                 s = "guild" === e.install_scope ? (a.find((e) => e.id === t) ?? a[0] ?? null) : null,
-                o = l === V ? null : (u ?? s),
+                o = l === J ? null : (u ?? s),
                 d = o?.id ?? null;
             return {
                 guilds: a,
-                destination: d ?? V,
+                destination: d ?? J,
                 destinationGuild: o,
-                changesType: (0, G.Zz)(e, d),
+                changesType: (0, N.Zz)(e, d),
                 setDestination: r,
             };
         })(t, n, "ConjureRemixModal"),
-        eA = en?.id ?? null,
-        [ej, ex] = i.useState(""),
-        [eb, ew] = i.useState(!0),
-        [eP, ek] = i.useState(() => {
+        ex = ei?.id ?? null,
+        [eb, ew] = i.useState(""),
+        [eS, eP] = i.useState(!0),
+        [e_, eT] = i.useState(() => {
             var e;
             let n;
             return (
                 (e = t.name),
                 (n = Math.max(0, 128 - O("").length)),
-                e.length <= n ? O(e) : O(e.slice(0, n).replace(z, "").trimEnd())
+                e.length <= n ? O(e) : O(e.slice(0, n).replace(U, "").trimEnd())
             );
         }),
-        [e_, eT] = i.useState(!1),
-        { permissions: eE, loading: eL } = (function (e) {
-            let t = (0, x.bG)([w.Ay], () => ed(e), [e]),
+        [eE, eL] = i.useState(!1),
+        { permissions: eN, loading: eG } = (function (e) {
+            let t = (0, x.bG)([w.Ay], () => ef(e), [e]),
                 [n, l] = i.useState(null);
             i.useEffect(() => {
                 if (null == t) return;
@@ -246,7 +269,7 @@ function eP(e) {
                 return (
                     !(async function (t) {
                         try {
-                            await ev.Ay.fetchApplications([t], !1);
+                            await ej.Ay.fetchApplications([t], !1);
                         } catch {
                             e && l(t);
                         }
@@ -257,8 +280,8 @@ function eP(e) {
                 );
             }, [t]);
             let r = (0, x.bG)(
-                    [eo.A],
-                    () => null != t && t !== n && !eo.A.isHydrated(t) && !eo.A.didFetchingApplicationFail(t),
+                    [ec.A],
+                    () => null != t && t !== n && !ec.A.isHydrated(t) && !ec.A.didFetchingApplicationFail(t),
                     [t, n],
                 ),
                 a = (0, x.bG)(
@@ -283,17 +306,17 @@ function eP(e) {
                     }
                 );
             }, [e, a]);
-            let o = (0, x.bG)([w.Ay, eo.A], () => ec(e), [e]);
+            let o = (0, x.bG)([w.Ay, ec.A], () => eg(e), [e]);
             return {
-                permissions: i.useMemo(() => (null == o ? [] : (0, ei.PR)(o)), [o]),
+                permissions: i.useMemo(() => (null == o ? [] : (0, ea.PR)(o)), [o]),
                 loading: r || (a && u !== e),
             };
         })(t.id),
-        [eN, eG] = i.useState("details"),
-        [eU, eM] = i.useState(null),
-        ez = i.useRef(null),
-        eO = i.useMemo(() => (0, G.yG)(t, eS, A), [t, A]);
-    i.useEffect(() => () => eO.dismiss(), [eO]);
+        [eM, eU] = i.useState("details"),
+        [eO, ez] = i.useState(null),
+        eD = i.useRef(null),
+        eR = i.useMemo(() => (0, N.yG)(t, eC, A), [t, A]);
+    i.useEffect(() => () => eR.dismiss(), [eR]);
     let eW = (function (e) {
             let { remix: t, onComplete: n, handoffDelayMs: l } = e,
                 [r, a] = i.useState({ kind: "form" }),
@@ -320,120 +343,122 @@ function eP(e) {
                             let { source: n, serverId: i, name: r, changes: d, autoUpdates: c } = e;
                             if (s.current) return null;
                             s.current = !0;
-                            let g = Q.default.getId();
-                            function f() {
-                                return Q.default.getId() === g;
+                            let f = $.default.getId();
+                            function g() {
+                                return $.default.getId() === f;
                             }
                             try {
                                 let e = r.trim(),
-                                    s = R(n, i, c, d),
-                                    h = s ? "copy" : "customize",
-                                    v = "copy" === h && null == i && (0, K.k)(n),
-                                    A = null != i ? (F.A.getGuild(i)?.name ?? null) : null,
-                                    j = M.intl.formatToPlainString(U.default.lDV3VN, { projectName: e });
-                                function p(e) {
+                                    s = Z(n, i, c, d),
+                                    y = (0, N.Zz)(n, i),
+                                    v = s ? "copy" : y ? "convert" : "customize",
+                                    A = "copy" === v && null == i && (0, et.k)(n),
+                                    j = null != i ? (H.A.getGuild(i)?.name ?? null) : null,
+                                    x = M.intl.formatToPlainString(G.default.lDV3VN, { projectName: e });
+                                function m(e) {
                                     u.current && a(e);
                                 }
-                                function m(e, t, n) {
-                                    p({
+                                function p(e, t, n, l) {
+                                    m({
                                         kind: "running",
-                                        title: j,
-                                        subtitle: ey(h, t),
-                                        steps: (0, Y.h)(eh(h, t, v), e, n),
+                                        title: x,
+                                        subtitle: ev(v, t, n),
+                                        steps: (0, K.h)(eA(v, n, A), e, l),
                                     });
                                 }
-                                async function y(t, n, i, r) {
-                                    if ((m(3, i), !u.current || !f())) return;
-                                    let a = l ?? 260 * !J.Ay.useReducedMotion;
+                                async function h(t, n, i, r) {
+                                    if ((p(3, n, i), !u.current || !g())) return;
+                                    let a = l ?? 260 * !Q.Ay.useReducedMotion;
                                     (await (a <= 0
                                         ? Promise.resolve()
                                         : new Promise((e) => {
                                               setTimeout(e, a);
                                           })),
                                         u.current &&
-                                            f() &&
+                                            g() &&
                                             o.current({ projectId: t, name: e, guildId: n, destination: r }));
                                 }
-                                m(0, A);
-                                let x = await t.confirm(i, s ? { name: e, copy: !0 } : { name: e });
-                                if (!f()) return x;
-                                if (null == x) return (p({ kind: "form" }), null);
-                                if (!x.ok) return (p({ kind: "form" }), x);
-                                let { projectId: S, guildId: I } = x,
-                                    C = null != I ? (F.A.getGuild(I)?.name ?? null) : null;
-                                (!(function (e, t, n) {
-                                    let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "",
-                                        i = l.trim();
-                                    (0, G.Zz)(e, n)
-                                        ? (0, E.KA)(t, (0, E.Is)(null != n ? "added" : "removed", i))
-                                        : "" !== i && (0, W.dv)(t, i);
-                                })(n, S, i, d),
-                                    s || null == I || ep(S, n.id),
-                                    m(1, C));
-                                let P = await (function (e, t) {
+                                p(0, i, j);
+                                let S = await t.confirm(i, s ? { name: e, copy: !0 } : { name: e });
+                                if (!g()) return S;
+                                if (null == S) return (m({ kind: "form" }), null);
+                                if (!S.ok) return (m({ kind: "form" }), S);
+                                let { projectId: P, guildId: C } = S,
+                                    I = null != C ? (H.A.getGuild(C)?.name ?? null) : null,
+                                    k = (function (e, t, n) {
+                                        let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "",
+                                            i = l.trim();
+                                        return (0, N.Zz)(e, n)
+                                            ? ((0, D.u6)(t),
+                                              (0, R.cb)(t, i, W(e.name, null != n ? "added" : "removed", i)))
+                                            : ("" !== i && (0, z.dv)(t, i), Promise.resolve(!0));
+                                    })(n, P, i, d);
+                                (s || null == C || eh(P, n.id), p(1, C, I));
+                                let _ = await (function (e, t) {
                                     function n() {
-                                        let t = $.A.getFailure(e);
+                                        let t = ee.A.getFailure(e);
                                         return null != t
                                             ? { ok: !1, reason: t }
-                                            : $.A.isSetupCompleted(e) ||
-                                                (!($.A.isStarting(e) || null != $.A.getSetupStartedAt(e)) &&
+                                            : ee.A.isSetupCompleted(e) ||
+                                                (!(ee.A.isStarting(e) || null != ee.A.getSetupStartedAt(e)) &&
                                                     w.Ay.getIntegrationStatus(e)?.preview_ready === !0)
                                               ? { ok: !0 }
                                               : null;
                                     }
                                     let l = n();
                                     if (null != l) return Promise.resolve(l);
-                                    let i = $.A.getSetupStage(e);
+                                    let i = ee.A.getSetupStage(e);
                                     return (
                                         null != i && t(i),
                                         new Promise((l) => {
                                             let r = i,
-                                                a = null != $.A.getSetupStartedAt(e),
+                                                a = null != ee.A.getSetupStartedAt(e),
                                                 u = (e) => {
                                                     (clearTimeout(s),
-                                                        $.A.removeChangeListener(o),
+                                                        ee.A.removeChangeListener(o),
                                                         w.Ay.removeChangeListener(o),
                                                         l(e));
                                                 },
                                                 s = setTimeout(() => u({ ok: !0 }), a ? 45e3 : 3e4),
                                                 o = () => {
                                                     a ||
-                                                        null == $.A.getSetupStartedAt(e) ||
+                                                        null == ee.A.getSetupStartedAt(e) ||
                                                         ((a = !0),
                                                         clearTimeout(s),
                                                         (s = setTimeout(() => u({ ok: !0 }), 45e3)));
-                                                    let l = $.A.getSetupStage(e);
+                                                    let l = ee.A.getSetupStage(e);
                                                     null != l && l !== r && ((r = l), t(l));
                                                     let i = n();
                                                     null != i && u(i);
                                                 };
-                                            ($.A.addChangeListener(o), w.Ay.addChangeListener(o));
+                                            (ee.A.addChangeListener(o), w.Ay.addChangeListener(o));
                                         })
                                     );
-                                })(S, (e) => {
-                                    "preparing" === e && m(1, C, M.intl.string(U.default.rwUuys));
+                                })(P, (e) => {
+                                    "preparing" === e && p(1, C, I, M.intl.string(G.default.rwUuys));
                                 });
-                                if (!f()) return x;
-                                if (!P.ok)
+                                if (!g()) return S;
+                                if (!_.ok)
                                     return (
-                                        p({
+                                        y && (0, D.MX)(P),
+                                        m({
                                             kind: "failed",
-                                            projectId: S,
-                                            guildId: I,
-                                            title: j,
-                                            subtitle: ey(h, C),
-                                            steps: (0, Y.h)(eh(h, C, v), 1, void 0, 1),
-                                            error: M.intl.formatToPlainString(U.default.Up6Ssw, { reason: P.reason }),
+                                            projectId: P,
+                                            guildId: C,
+                                            title: x,
+                                            subtitle: ev(v, C, I),
+                                            steps: (0, K.h)(eA(v, I, A), 1, void 0, 1),
+                                            error: M.intl.formatToPlainString(G.default.Up6Ssw, { reason: _.reason }),
                                         }),
-                                        x
+                                        S
                                     );
-                                if ("customize" === h) return (await y(S, I, C, null), x);
-                                if ((m(2, C), null != I)) {
+                                if ((y && (0, D.E8)(P, k), "copy" !== v)) return (await h(P, C, I, null), S);
+                                if ((p(2, C, I), null != C)) {
                                     let e = await (async function (e, t, n, l) {
                                         let i,
-                                            r = Q.default.getId();
+                                            r = $.default.getId();
                                         function a() {
-                                            return Q.default.getId() === r;
+                                            return $.default.getId() === r;
                                         }
                                         if (w.Ay.getIntegrationStatus(e)?.preview_ready !== !0) {
                                             var u;
@@ -475,32 +500,32 @@ function eP(e) {
                                             if ((l?.onPreviewWaiting?.(!1), !t || !a())) return null;
                                         }
                                         if (
-                                            !(await ep(e, n)) ||
+                                            !(await eh(e, n)) ||
                                             !a() ||
-                                            null != (0, ei.Zu)(w.Ay.getIntegrationStatus(e))
+                                            null != (0, ea.Zu)(w.Ay.getIntegrationStatus(e))
                                         )
                                             return null;
-                                        if (!(0, ei.Qq)(w.Ay.getIntegrationStatus(e)) && ef(e)) {
+                                        if (!(0, ea.Qq)(w.Ay.getIntegrationStatus(e)) && ep(e)) {
                                             l?.onConsentWaiting?.(!0);
                                             try {
-                                                if ((await (0, eu.vL)(e, t)) !== "approved") return null;
+                                                if ((await (0, eo.vL)(e, t)) !== "approved") return null;
                                             } catch {
                                                 return null;
                                             } finally {
                                                 l?.onConsentWaiting?.(!1);
                                             }
-                                            if (!a() || ef(e)) return null;
+                                            if (!a() || ep(e)) return null;
                                         }
                                         try {
-                                            let t = await (0, er.TV)(e);
-                                            i = !0 === t.ok ? null : (0, ea.A)(t);
+                                            let t = await (0, eu.TV)(e);
+                                            i = !0 === t.ok ? null : (0, es.A)(t);
                                         } catch (e) {
-                                            i = e instanceof Error ? e.message : M.intl.string(U.default.gMWZeG);
+                                            i = e instanceof Error ? e.message : M.intl.string(G.default.gMWZeG);
                                         }
                                         if (!a()) return null;
                                         if (null != i)
                                             return (
-                                                ee.h.dispatch({
+                                                en.h.dispatch({
                                                     type: "CONJURE_PROJECT_PUBLISH_FAILED",
                                                     projectId: e,
                                                     message: i,
@@ -508,28 +533,29 @@ function eP(e) {
                                                 null
                                             );
                                         try {
-                                            await (0, el.tZ)(e, { isPreview: !1 });
+                                            await (0, er.tZ)(e, { isPreview: !1 });
                                         } catch {}
-                                        return { appChannelId: await (0, eu.T3)(e, t) };
-                                    })(S, I, n.id, {
+                                        return { appChannelId: await (0, eo.T3)(e, t) };
+                                    })(P, C, n.id, {
                                         onPreviewWaiting: (e) =>
-                                            m(e ? 1 : 2, C, e ? M.intl.string(U.default.rwUuys) : void 0),
-                                        onConsentWaiting: (e) => m(2, C, e ? M.intl.string(U.default.JZWWkt) : void 0),
+                                            p(e ? 1 : 2, C, I, e ? M.intl.string(G.default.rwUuys) : void 0),
+                                        onConsentWaiting: (e) =>
+                                            p(2, C, I, e ? M.intl.string(G.default.JZWWkt) : void 0),
                                     });
-                                    if (!f()) return x;
-                                    let t = null != e ? em(S, I, e.appChannelId) : null;
-                                    return (await y(S, I, C, t), x);
+                                    if (!g()) return S;
+                                    let t = null != e ? ey(P, C, e.appChannelId) : null;
+                                    return (await h(P, C, I, t), S);
                                 }
                                 if (
                                     (await (async function (e, t, n) {
                                         function l() {
-                                            return Q.default.getId() === n;
+                                            return $.default.getId() === n;
                                         }
                                         try {
                                             await (0, b.U1)(e);
                                         } catch {}
                                         if (!l()) return;
-                                        let i = (0, K.k)(t);
+                                        let i = (0, et.k)(t);
                                         if (!(i || (t.supported_surfaces?.length ?? 0) > 0)) return;
                                         let r = await (function (e, t) {
                                             function n() {
@@ -547,30 +573,30 @@ function eP(e) {
                                                       let l = (e) => {
                                                               (clearTimeout(r),
                                                                   w.Ay.removeChangeListener(i),
-                                                                  $.A.removeChangeListener(i),
+                                                                  ee.A.removeChangeListener(i),
                                                                   t(e));
                                                           },
                                                           i = () => {
-                                                              if (null != $.A.getFailure(e)) return void l(null);
+                                                              if (null != ee.A.getFailure(e)) return void l(null);
                                                               let t = n();
                                                               null != t && l(t);
                                                           },
                                                           r = setTimeout(() => l(w.Ay.getProject(e) ?? null), 15e3);
-                                                      (w.Ay.addChangeListener(i), $.A.addChangeListener(i));
+                                                      (w.Ay.addChangeListener(i), ee.A.addChangeListener(i));
                                                   });
                                         })(e, !0);
                                         l() &&
                                             i &&
                                             null != r &&
-                                            (0, K.k)(r) &&
-                                            (await (0, B.yO)((0, X.un)(r.application_id, { force: !0 })),
-                                            l() && (0, K.D)(r.application_id, !0));
-                                    })(S, n, g),
-                                    !f())
+                                            (0, et.k)(r) &&
+                                            (await (0, X.yO)((0, Y.un)(r.application_id, { force: !0 })),
+                                            l() && (0, et.D)(r.application_id, !0));
+                                    })(P, n, f),
+                                    !g())
                                 )
-                                    return x;
-                                let k = em(S, null);
-                                return (await y(S, null, null, k), x);
+                                    return S;
+                                let T = ey(P, null);
+                                return (await h(P, null, null, T), S);
                             } finally {
                                 s.current = !1;
                             }
@@ -580,10 +606,10 @@ function eP(e) {
                 }
             );
         })({
-            remix: eO,
+            remix: eR,
             onComplete: i.useCallback(
                 (e) => {
-                    let n = (0, j.Vd)(ez.current),
+                    let n = (0, j.Vd)(eD.current),
                         l = w.Ay.getProject(e.projectId) ?? t;
                     (C(),
                         (0, j.HW)({
@@ -594,20 +620,20 @@ function eP(e) {
                             onLanded: () => {
                                 null != e.destination
                                     ? (0, S.D5)(e.destination, { transitionToGuildFirst: !0 })
-                                    : eC(e.projectId, e.guildId);
+                                    : ek(e.projectId, e.guildId);
                             },
                         }));
                 },
                 [C, t],
             ),
         }),
-        { phase: eR } = eW,
-        eD = i.useMemo(
-            () => (0, N.A)({ value: V, label: M.intl.string(U.default["0Vceid"]), leading: u.AppsIcon }, _),
+        { phase: eZ } = eW,
+        eF = i.useMemo(
+            () => (0, L.A)({ value: J, label: M.intl.string(G.default["0Vceid"]), leading: u.AppsIcon }, _),
             [_],
         ),
-        eF = es
-            ? M.intl.format(k ? U.default["e4/NHU"] : U.default.Olyu9M, {
+        eH = ed
+            ? M.intl.format(k ? G.default["e4/NHU"] : G.default.Olyu9M, {
                   projectName: t.name,
                   warningHook: (e, t) =>
                       (0, l.jsx)(
@@ -617,10 +643,11 @@ function eP(e) {
                       ),
               })
             : void 0,
-        eH = "" !== ej.trim() || es,
-        eZ = R(t, eA, eb, ej),
-        eq = "running" === eR.kind,
-        eV =
+        eq = "" !== eb.trim(),
+        eV = eq || ed,
+        eB = Z(t, ex, eS, eb),
+        eJ = "running" === eZ.kind,
+        eX =
             0 ===
                 (i.useEffect(() => {
                     (0, b.b8)();
@@ -631,43 +658,50 @@ function eP(e) {
                         ? Math.max(0, e - w.Ay.getOwnedProjects().length)
                         : null;
                 })) &&
-            !eq &&
-            !e_,
-        eB = (0, G.$c)(eP) && !eV,
-        eJ = i.useMemo(() => (0, E.IS)(), []),
-        eX = i.useCallback(async () => {
-            if (!eB) return;
-            let e = await eW.start({ source: t, serverId: eA, name: eP, changes: ej, autoUpdates: eb });
-            e?.ok === !1 && (eT(e.kept), (0, o.P0)({ text: e.message, variant: "critical" }));
-        }, [eB, eW, t, eA, eP, ej, eb]);
-    if ("running" === eR.kind)
+            !eJ &&
+            !eE,
+        eQ = (0, N.$c)(e_) && !eX,
+        eY = i.useMemo(
+            () =>
+                (function () {
+                    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "";
+                    return 64e3 - Math.max(W(e, "added").length, W(e, "removed").length) - 2;
+                })(t.name),
+            [t.name],
+        ),
+        e$ = i.useCallback(async () => {
+            if (!eQ) return;
+            let e = await eW.start({ source: t, serverId: ex, name: e_, changes: eb, autoUpdates: eS });
+            e?.ok === !1 && (eL(e.kept), (0, o.P0)({ text: e.message, variant: "critical" }));
+        }, [eQ, eW, t, ex, e_, eb, eS]);
+    if ("running" === eZ.kind)
         return (0, l.jsx)(r.d, {
-            transitionState: I,
+            transitionState: P,
             onClose: C,
             size: "sm",
             paddingSize: "sm",
-            "aria-label": eR.title,
-            children: (0, l.jsx)(L.A, {
+            "aria-label": eZ.title,
+            children: (0, l.jsx)(E.A, {
                 project: t,
-                title: eR.title,
-                subtitle: eR.subtitle,
-                steps: eR.steps,
-                cardRef: ez,
+                title: eZ.title,
+                subtitle: eZ.subtitle,
+                steps: eZ.steps,
+                cardRef: eD,
             }),
         });
-    if ("failed" === eR.kind)
+    if ("failed" === eZ.kind)
         return (0, l.jsx)(r.d, {
-            transitionState: I,
+            transitionState: P,
             onClose: C,
             size: "sm",
             paddingSize: "sm",
-            "aria-label": eR.title,
-            children: (0, l.jsx)(L.A, {
+            "aria-label": eZ.title,
+            children: (0, l.jsx)(E.A, {
                 project: t,
-                title: eR.title,
-                subtitle: eR.subtitle,
-                steps: eR.steps,
-                error: eR.error,
+                title: eZ.title,
+                subtitle: eZ.subtitle,
+                steps: eZ.steps,
+                error: eZ.error,
                 actions: [
                     {
                         text: M.intl.string(M.t.cpT0Cq),
@@ -677,62 +711,70 @@ function eP(e) {
                         },
                     },
                     {
-                        text: M.intl.string(U.default["3PvN9Y"]),
+                        text: M.intl.string(G.default["3PvN9Y"]),
                         variant: "primary",
                         onClick: () => {
-                            (C(), eC(eR.projectId, eR.guildId));
+                            (C(), ek(eZ.projectId, eZ.guildId));
                         },
                     },
                 ],
             }),
         });
-    let eQ = null != eA && eE.length > 0,
-        eY = eQ && "permissions" === eN,
-        e$ = (e) => {
-            (eM("permissions" === e ? "forward" : "back"), eG(e));
+    let eK = null != ex && eN.length > 0,
+        e0 = eK && "permissions" === eM,
+        e1 = (e) => {
+            (ez("permissions" === e ? "forward" : "back"), eU(e));
         },
-        eK = M.intl.string(eZ ? (null != eA ? U.default.eayJhs : U.default.HC4Z7C) : U.default["xMU5+Y"]),
-        e0 = M.intl.string(U.default.LhVLqL),
-        e1 = M.intl.string(U.default["6qjRAz"]);
+        e3 = M.intl.string(
+            eB
+                ? null != ex
+                    ? G.default.eayJhs
+                    : G.default.HC4Z7C
+                : ed && !eq
+                  ? G.default["9GD0lR"]
+                  : G.default["xMU5+Y"],
+        ),
+        e4 = M.intl.string(G.default.LhVLqL),
+        e5 = M.intl.string(G.default["6qjRAz"]);
     return (0, l.jsx)(a.a, {
-        transitionState: I,
+        transitionState: P,
         onClose: C,
-        title: M.intl.string(U.default.XWgAfc),
+        title: M.intl.string(G.default.XWgAfc),
         size: "md",
-        notice: eV ? { message: M.intl.string(U.default["lh+h/p"]), type: "warning", role: "status" } : void 0,
+        notice: eX ? { message: M.intl.string(G.default["lh+h/p"]), type: "warning", role: "status" } : void 0,
         actions: [
-            eY
-                ? { text: M.intl.string(M.t["13/7kX"]), variant: "secondary", onClick: () => e$("details") }
+            e0
+                ? { text: M.intl.string(M.t["13/7kX"]), variant: "secondary", onClick: () => e1("details") }
                 : { text: M.intl.string(M.t["ETE/oC"]), variant: "secondary", onClick: C },
-            eQ && !eY
+            eK && !e0
                 ? {
                       text: M.intl.string(M.t.PDTjLN),
                       variant: "primary",
-                      onClick: () => e$("permissions"),
-                      disabled: !eB || eL,
+                      onClick: () => e1("permissions"),
+                      disabled: !eQ || eG,
                   }
-                : { text: eK, variant: "primary", onClick: eX, disabled: !eB || eL },
+                : { text: e3, variant: "primary", onClick: e$, disabled: !eQ || eG },
         ],
         children: (0, l.jsx)(
             "div",
             {
-                className: null == eU ? void 0 : "forward" === eU ? eI.sY : eI.aX,
+                className: null == eO ? void 0 : "forward" === eO ? eI.sY : eI.aX,
                 children:
-                    eY && null != en
+                    e0 && null != ei
                         ? (0, l.jsxs)(d.B, {
                               gap: 16,
                               children: [
                                   (0, l.jsx)(s.E, {
                                       variant: "body-md/normal",
                                       color: "text-subtle",
-                                      children: M.intl.formatToPlainString(U.default["j6ScA+"], {
-                                          projectName: eP.trim(),
-                                          server: en.name,
+                                      children: M.intl.formatToPlainString(G.default["j6ScA+"], {
+                                          projectName: e_.trim(),
+                                          server: ei.name,
                                       }),
                                   }),
                                   (0, l.jsx)(c.D, {
-                                      label: M.intl.string(U.default.BQlj3j),
-                                      children: (e) => (0, l.jsx)(T, { permissions: eE, "aria-labelledby": e.labelId }),
+                                      label: M.intl.string(G.default.BQlj3j),
+                                      children: (e) => (0, l.jsx)(T, { permissions: eN, "aria-labelledby": e.labelId }),
                                   }),
                               ],
                           })
@@ -742,7 +784,7 @@ function eP(e) {
                                   (0, l.jsx)(s.E, {
                                       variant: "body-md/normal",
                                       color: "text-subtle",
-                                      children: M.intl.format(U.default["aR/jb7"], {
+                                      children: M.intl.format(G.default["aR/jb7"], {
                                           projectName: t.name,
                                           projectHook: (e, n) =>
                                               (0, l.jsxs)(
@@ -750,7 +792,7 @@ function eP(e) {
                                                   {
                                                       className: eI.sP,
                                                       children: [
-                                                          (0, l.jsx)(P.A, {
+                                                          (0, l.jsx)(I.A, {
                                                               project: t,
                                                               size: "header",
                                                               className: eI.pI,
@@ -768,12 +810,12 @@ function eP(e) {
                                               ),
                                       }),
                                   }),
-                                  (0, l.jsx)(g.f, {
-                                      label: M.intl.string(U.default["deAv/Y"]),
-                                      placeholder: M.intl.string(U.default["vhUp/8"]),
-                                      value: ej,
-                                      onChange: ex,
-                                      maxLength: eJ,
+                                  (0, l.jsx)(f.f, {
+                                      label: M.intl.string(G.default["deAv/Y"]),
+                                      placeholder: M.intl.string(G.default["vhUp/8"]),
+                                      value: eb,
+                                      onChange: ew,
+                                      maxLength: eY,
                                       rows: 3,
                                   }),
                                   (0, l.jsxs)("div", {
@@ -786,19 +828,19 @@ function eP(e) {
                                                       variant: "body-md/medium",
                                                       color: "text-strong",
                                                       "aria-hidden": !0,
-                                                      children: e0,
+                                                      children: e4,
                                                   }),
-                                                  (0, l.jsx)(f.m, {
-                                                      text: e1,
+                                                  (0, l.jsx)(g.m, {
+                                                      text: e5,
                                                       asContainer: !0,
                                                       ariaHidden: !0,
-                                                      children: (0, l.jsx)(p.vN, {
+                                                      children: (0, l.jsx)(m.vN, {
                                                           children: (0, l.jsx)("span", {
                                                               className: eI.pq,
                                                               role: "img",
-                                                              "aria-label": e1,
+                                                              "aria-label": e5,
                                                               tabIndex: 0,
-                                                              children: (0, l.jsx)(m.CircleInformationIcon, {
+                                                              children: (0, l.jsx)(p.CircleInformationIcon, {
                                                                   size: "xxs",
                                                                   color: "currentColor",
                                                               }),
@@ -809,40 +851,40 @@ function eP(e) {
                                           }),
                                           (0, l.jsx)("div", {
                                               className: eI.gx,
-                                              children: (0, l.jsx)(y.d, {
-                                                  label: e0,
+                                              children: (0, l.jsx)(h.d, {
+                                                  label: e4,
                                                   hideLabel: !0,
-                                                  checked: eb && !eH,
-                                                  disabled: eH,
-                                                  onChange: ew,
+                                                  checked: eS && !eV,
+                                                  disabled: eV,
+                                                  onChange: eP,
                                               }),
                                           }),
                                       ],
                                   }),
-                                  (0, l.jsx)(h.k, {
-                                      label: M.intl.string(U.default["7gI+sw"]),
-                                      value: eP,
-                                      onChange: ek,
+                                  (0, l.jsx)(y.k, {
+                                      label: M.intl.string(G.default["7gI+sw"]),
+                                      value: e_,
+                                      onChange: eT,
                                       maxLength: 128,
                                       fullWidth: !0,
                                   }),
                                   (0, l.jsx)(v.Z, {
                                       selectionMode: "single",
-                                      label: M.intl.string(U.default["maL0+X"]),
+                                      label: M.intl.string(G.default["maL0+X"]),
                                       description: M.intl.formatToPlainString(
-                                          k ? U.default.y16i9W : U.default["NG/E0J"],
+                                          k ? G.default.y16i9W : G.default["NG/E0J"],
                                           { projectName: t.name },
                                       ),
-                                      helperText: eF,
-                                      options: eD,
-                                      value: et,
-                                      onSelectionChange: eg,
+                                      helperText: eH,
+                                      options: eF,
+                                      value: el,
+                                      onSelectionChange: em,
                                       fullWidth: !0,
                                   }),
                               ],
                           }),
             },
-            eY ? "permissions" : "details",
+            e0 ? "permissions" : "details",
         ),
     });
 }
