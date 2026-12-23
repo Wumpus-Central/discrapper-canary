@@ -25,10 +25,17 @@ function p(e) {
     let n = I(e);
     return t || n;
 }
-class m extends u.A {
+let m = 0;
+function g() {
+    (f.reset(), A.clear(), m++);
+}
+class T extends u.A {
     static displayName = "ChannelConversationsStore";
     initialize() {
         this.waitFor(s.A, l.Ay, c.A, _.A);
+    }
+    getCacheVersion() {
+        return m;
     }
     hasChannelData(e) {
         return f.has(e);
@@ -63,7 +70,7 @@ class m extends u.A {
         return f.peek(e)?.recentFeedbackRatingsByConversationId.get(t) ?? null;
     }
 }
-let g = new m(a.h, {
+let S = new T(a.h, {
     CHANNEL_CONVERSATIONS_FETCH_START: function (e) {
         let { channelId: t, guildId: n, requestKey: i, requestId: r, isJump: a } = e;
         a && A.delete(t);
@@ -144,8 +151,7 @@ let g = new m(a.h, {
             r = f.peek(t);
         return null != r && (r.recentFeedbackRatingsByConversationId.set(n, i), !0);
     },
-    LOGOUT: function () {
-        (f.reset(), A.clear());
-    },
+    CONNECTION_OPEN: g,
+    LOGOUT: g,
 });
-n.d(t, {}, { A: g });
+n.d(t, {}, { A: S });

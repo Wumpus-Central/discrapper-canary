@@ -6,9 +6,12 @@ let s = null,
     o = 0,
     d = null;
 function u() {
-    ((s = null), (o = l));
+    ((s = null), (o = l), (d = null));
 }
-class c extends a.A {
+function c() {
+    ((s = null), (l = 0), (o = 0), (d = null));
+}
+class _ extends a.A {
     static displayName = "SelectedConversationStore";
     initialize() {
         this.waitFor(r.A);
@@ -27,7 +30,7 @@ class c extends a.A {
         return ((o = l), e);
     }
 }
-let _ = new c(i.h, {
+let E = new _(i.h, {
     SET_SELECTED_CONVERSATION: function (e) {
         let { channelId: t, conversationId: n } = e;
         s = { channelId: t, conversationId: n };
@@ -56,8 +59,7 @@ let _ = new c(i.h, {
         let { messageId: t } = e;
         (l++, (d = { messageId: t ?? null }));
     },
-    LOGOUT: function () {
-        u();
-    },
+    CONNECTION_OPEN: c,
+    LOGOUT: c,
 });
-n.d(t, {}, { A: _ });
+n.d(t, {}, { A: E });

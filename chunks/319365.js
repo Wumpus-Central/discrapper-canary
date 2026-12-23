@@ -1,7 +1,8 @@
 var l = n(477900),
     i = n(582128),
-    s = n(727011);
-let a = i.createContext({
+    s = n(727011),
+    a = n(120570);
+let r = i.createContext({
     conversationFocus: null,
     setConversationFocus: () => {},
     dismissReason: null,
@@ -13,37 +14,43 @@ n.d(
     {},
     {
         D7: function () {
-            return i.useContext(a);
+            return i.useContext(r);
         },
         h1: function (e) {
             let { channelId: t, children: n } = e,
-                [r, o] = i.useState(null),
-                [c, d] = i.useState(null),
-                u = i.useCallback(() => d(null), []),
-                h = i.useCallback(
+                [o, c] = i.useState(null),
+                [d, u] = i.useState(null),
+                h = i.useCallback(() => u(null), []),
+                m = i.useCallback(
                     (e) => {
-                        null != r &&
+                        null != o &&
                             (s.X.trackFocusModeDismissed({
                                 channelId: t,
-                                conversationId: r.conversationId,
+                                conversationId: o.conversationId,
                                 dismissReason: e,
                             }),
-                            d(e),
-                            o(null));
+                            u(e),
+                            c(null));
                     },
-                    [t, r],
-                ),
-                m = i.useMemo(
-                    () => ({
-                        conversationFocus: r,
-                        setConversationFocus: o,
-                        dismissReason: c,
-                        clearDismissReason: u,
-                        dismissFocus: h,
-                    }),
-                    [r, c, u, h],
+                    [t, o],
                 );
-            return (0, l.jsx)(a.Provider, { value: m, children: n });
+            i.useEffect(() => {
+                function e() {
+                    null == a.A.getSelectedConversationId(t) && m("navigation");
+                }
+                return (a.A.addChangeListener(e), () => a.A.removeChangeListener(e));
+            }, [t, m]);
+            let g = i.useMemo(
+                () => ({
+                    conversationFocus: o,
+                    setConversationFocus: c,
+                    dismissReason: d,
+                    clearDismissReason: h,
+                    dismissFocus: m,
+                }),
+                [o, d, h, m],
+            );
+            return (0, l.jsx)(r.Provider, { value: g, children: n });
         },
     },
 );

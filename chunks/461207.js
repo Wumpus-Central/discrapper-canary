@@ -1,4 +1,4 @@
-n.d(t, { A: () => D });
+n.d(t, { A: () => v });
 var i = n(855986),
     r = n(73153),
     a = n(432005),
@@ -206,7 +206,10 @@ function L(e) {
     for (let [n, i] of A) e(i.channelId, i.guildId) && y(n) && (t = !0);
     return t;
 }
-class b extends i.Ay.Store {
+function b() {
+    (E.clear(), f.clear(), A.clear(), h.clear());
+}
+class D extends i.Ay.Store {
     static displayName = "ConversationStore";
     initialize() {
         this.waitFor(s.default, l.A, o.A, d.default);
@@ -247,7 +250,7 @@ class b extends i.Ay.Store {
         t && this.emitChange();
     }
 }
-let D = new b(r.h, {
+let v = new D(r.h, {
     CHANNEL_CONVERSATIONS_FETCH_SUCCESS: function (e) {
         let { rawConversations: t, fullyHydrated: n } = e,
             i = !1;
@@ -322,7 +325,6 @@ let D = new b(r.h, {
     RELATIONSHIP_ADD: O,
     RELATIONSHIP_UPDATE: O,
     RELATIONSHIP_REMOVE: O,
-    LOGOUT: function () {
-        (E.clear(), f.clear(), A.clear(), h.clear());
-    },
+    CONNECTION_OPEN: b,
+    LOGOUT: b,
 });

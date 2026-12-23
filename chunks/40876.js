@@ -1105,13 +1105,14 @@ let a = {
             "GUILD_DELETE",
             "LOGOUT",
         ],
-        inlineRequire: () => n(728664).A,
+        inlineRequire: () => n(98717).A,
         neverLoadBeforeConnectionOpen: !1,
     },
     ConversationsFetchManager: {
         actions: [
             "CHANNEL_SELECT",
             "CHANNEL_DELETE",
+            "LOAD_MESSAGES_SUCCESS",
             "CHANNEL_CONVERSATIONS_FETCH_FAILURE",
             "CHANNEL_CONVERSATIONS_FETCH_SUCCESS",
             "LOGOUT",
