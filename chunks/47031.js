@@ -1,62 +1,62 @@
-var a = l(477900),
-    t = l(582128),
-    i = l(901117),
-    s = l(323384),
-    u = l(866665),
-    r = l(559106),
-    o = l(34011);
-l(647193);
-var p = l(65051),
-    c = l(215380),
-    d = l(146587),
-    h = l(717821);
-l.d(
-    e,
+var n = a(477900),
+    s = a(582128),
+    d = a(901117),
+    i = a(323384),
+    r = a(866665),
+    t = a(559106),
+    o = a(34011);
+a(647193);
+var c = a(65051),
+    u = a(215380),
+    h = a(146587),
+    p = a(717821);
+a.d(
+    l,
     {},
     {
-        A: function (n) {
-            let { value: e, onChange: l, error: m, isPrivate: C, disabled: f } = n,
-                [g, v] = t.useState(null),
-                w = (0, p.A)(e.trim()),
-                A = "" === w ? e : w,
-                b = C ? i.AppsLockIcon : s.AppsIcon,
-                k = d.intl.string(c.default.xI4N6Q),
-                x = d.intl.string(c.default.RXXA5n);
-            return (0, a.jsx)(u.m, {
-                text: k,
+        A: function (e) {
+            let { value: l, onChange: a, error: m, isPrivate: x, disabled: b } = e,
+                [g, j] = s.useState(null),
+                k = (0, c.A)(l.trim()),
+                v = "" === k ? l : k,
+                f = x ? d.AppsLockIcon : i.AppsIcon,
+                I = h.intl.string(u.default.xI4N6Q),
+                A = h.intl.string(u.default.RXXA5n);
+            return (0, n.jsx)(r.m, {
+                text: I,
                 shouldShow: null == g,
-                children: (0, a.jsxs)("div", {
-                    className: h.Ix,
+                children: (0, n.jsxs)("div", {
+                    className: p.Ix,
                     children: [
-                        (0, a.jsx)(r.vN, {
-                            children: (0, a.jsx)("span", {
-                                className: h.Kk,
+                        (0, n.jsx)(t.vN, {
+                            children: (0, n.jsx)("span", {
+                                className: p.Kk,
                                 role: "img",
-                                "aria-label": k,
+                                "aria-label": I,
                                 tabIndex: 0,
-                                children: (0, a.jsx)(b, {
+                                children: (0, n.jsx)(f, {
                                     size: "refresh_sm",
                                     color: "currentColor",
                                     "aria-hidden": !0,
                                 }),
                             }),
                         }),
-                        (0, a.jsx)("div", {
-                            className: h.uE,
-                            children: (0, a.jsx)(o.w, {
-                                label: x,
+                        (0, n.jsx)("div", {
+                            className: p.uE,
+                            children: (0, n.jsx)(o.w, {
+                                label: A,
                                 hideLabel: !0,
                                 required: !0,
-                                value: g ?? A,
-                                onChange: (n) => {
-                                    (v(n), l(n));
+                                value: g ?? v,
+                                onChange: (e) => {
+                                    (j(e), a(e));
                                 },
-                                onFocus: () => v(A),
-                                onBlur: () => v(null),
-                                placeholder: x,
+                                onFocus: () => j(v),
+                                onBlur: () => j(null),
+                                placeholder: A,
                                 error: m ?? void 0,
                                 maxLength: 100,
-                                disabled: f,
+                                disabled: b,
                                 autoComplete: "off",
                                 paddingBlock: "md",
                                 paddingInline: "sm",

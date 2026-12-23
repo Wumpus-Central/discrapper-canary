@@ -25,11 +25,11 @@ function f(e, t, l) {
         f = [],
         j = t.tags?.guild_connections === null,
         N = e.verificationRoleId === t.id,
-        C = t.managed && !j,
-        v = null != t && (0, x.Oy)(t);
+        v = t.managed && !j,
+        C = null != t && (0, x.Oy)(t);
     s ||
-        C ||
         v ||
+        C ||
         null == l ||
         f.push(
             (0, i.jsx)(
@@ -49,7 +49,7 @@ function f(e, t, l) {
     let E = (0, p.A)(e, t);
     null != E && f.push(E);
     let I = (0, h.A)({ id: t.id, label: b.intl.string(b.t.sMsaLg) });
-    if ((null != I && f.push(I), !s && !C && !v)) {
+    if ((null != I && f.push(I), !s && !v && !C)) {
         async function T() {
             (j && (await (0, g.qK)(e.id, t.id, [])), m.A.deleteRole(e.id, t.id));
         }

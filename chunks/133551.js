@@ -18,15 +18,15 @@ var i,
     f = n(933832),
     j = n(88187),
     N = n(939249),
-    C = n(146587),
-    v = n(622061),
+    v = n(146587),
+    C = n(622061),
     E = (((i = {}).DENY = "DENY"), (i.PASSTHROUGH = "PASSTHROUGH"), (i.ALLOW = "ALLOW"), i);
 let I = Object.keys(E);
 function T(e) {
     let { value: t = "PASSTHROUGH", onChange: n, labelledBy: i, disabled: s = !1, id: a, permissionName: r } = e,
         { ref: o, ...c } = (0, p._u)({ orientation: "horizontal", isDisabled: s, labelledBy: i });
     return (0, l.jsx)("div", {
-        className: A()(v.Os, { [v.r9]: s }),
+        className: A()(C.Os, { [C.r9]: s }),
         ref: o,
         id: a,
         ...c,
@@ -53,18 +53,18 @@ function y(e) {
         { type: s, onSelect: a, isSelected: r, permissionName: o } = e;
     switch (s) {
         case "DENY":
-            ((i = C.intl.string(C.t["6639O5"])), (t = b.XSmallIcon), (n = v.Xg));
+            ((i = v.intl.string(v.t["6639O5"])), (t = b.XSmallIcon), (n = C.Xg));
             break;
         case "ALLOW":
-            ((i = C.intl.string(C.t.RzDfSk)), (t = f.CheckmarkLargeIcon), (n = v.cw));
+            ((i = v.intl.string(v.t.RzDfSk)), (t = f.CheckmarkLargeIcon), (n = C.cw));
             break;
         default:
-            ((i = C.intl.string(C.t.ujC3ZS)), (t = j.SlashIcon), (n = v.le));
+            ((i = v.intl.string(v.t.ujC3ZS)), (t = j.SlashIcon), (n = C.le));
     }
-    let c = null != o ? C.intl.formatToPlainString(C.t.KgPfJx, { permissionName: o, action: i }) : i,
+    let c = null != o ? v.intl.formatToPlainString(v.t.KgPfJx, { permissionName: o, action: i }) : i,
         d = (0, p.Gx)({ isSelected: r, label: c });
     return (0, l.jsx)(N.D, {
-        className: A()(v.AS, n, { [v.wH]: r }),
+        className: A()(C.AS, n, { [C.wH]: r }),
         onClick: () => a(s),
         ...d,
         children: (0, l.jsx)(t, { color: "currentColor", size: "xs" }),

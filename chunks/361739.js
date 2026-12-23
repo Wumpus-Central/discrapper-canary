@@ -1,38 +1,38 @@
 var i,
-    r = l(477900),
-    o = l(582128),
-    t = l(503698),
-    s = l.n(t),
-    c = l(534798),
-    a = l(359459),
-    d = l(607399),
-    u = l(628274),
-    m = l(475825),
-    h = l(559106),
-    x = l(866323),
-    C = l(871682),
-    b = l(516521),
-    f = l(761508),
-    j = l(821609),
-    R = l(475743),
-    p = l(723702),
-    S = l(684136),
-    v = l(187065);
-let N = o.createContext(null);
-class g extends o.PureComponent {
+    s = n(477900),
+    l = n(582128),
+    r = n(503698),
+    o = n.n(r),
+    a = n(534798),
+    c = n(359459),
+    d = n(607399),
+    u = n(628274),
+    h = n(475825),
+    m = n(559106),
+    p = n(866323),
+    b = n(871682),
+    S = n(516521),
+    f = n(761508),
+    x = n(821609),
+    j = n(475743),
+    v = n(723702),
+    C = n(684136),
+    N = n(187065);
+let g = l.createContext(null);
+class y extends l.PureComponent {
     static defaultProps = { paddingTop: 60, paddingBottom: 60 };
     renderContent() {
-        let { scrollerRef: e, ...n } = this.props;
-        return (0, r.jsx)("div", {
-            className: v.customContainer,
-            children: (0, r.jsx)(m.Ei, { ...n, className: s()(v.customScroller, v.contentRegionScroller), ref: e }),
+        let { scrollerRef: e, ...t } = this.props;
+        return (0, s.jsx)("div", {
+            className: N.customContainer,
+            children: (0, s.jsx)(h.Ei, { ...t, className: o()(N.customScroller, N.contentRegionScroller), ref: e }),
         });
     }
     render() {
-        return (0, r.jsx)("div", { className: v.customColumn, children: this.renderContent() });
+        return (0, s.jsx)("div", { className: N.customColumn, children: this.renderContent() });
     }
 }
-var F =
+var R =
     (((i = {}).MINIMAL = "minimal"),
     (i.CUSTOM = "custom"),
     (i.DEFAULT = "default"),
@@ -46,25 +46,25 @@ let E = Object.freeze({
     wide: "contentColumnWide",
     scrollableCustom: "contentColumnCustom",
 });
-function y(e) {
-    let { isMobile: n, mobileSidebarOpen: l, closeAction: i } = e,
-        t = o.useRef(null);
+function P(e) {
+    let { isMobile: t, mobileSidebarOpen: n, closeAction: i } = e,
+        r = l.useRef(null);
     return null == i
         ? null
-        : (0, r.jsx)("div", {
-              className: s()(v.toolsContainer, {
-                  [v.mobileToolsContainer]: n,
-                  [v.mobileSidebarTools]: n,
-                  [v.closeIconOnly]: !l,
-                  [v.isMobileAndroid]: !l && !0 === (0, p.Ct)(),
+        : (0, s.jsx)("div", {
+              className: o()(N.toolsContainer, {
+                  [N.mobileToolsContainer]: t,
+                  [N.mobileSidebarTools]: t,
+                  [N.closeIconOnly]: !n,
+                  [N.isMobileAndroid]: !n && !0 === (0, v.Ct)(),
               }),
-              ref: t,
-              children: (0, r.jsx)(h.xp, {
-                  containerRef: t,
-                  children: (0, r.jsx)("div", {
-                      className: v.tools,
-                      children: (0, r.jsx)(S.A, {
-                          className: s()({ [v.mobileToolsCloseIcon]: n }),
+              ref: r,
+              children: (0, s.jsx)(m.xp, {
+                  containerRef: r,
+                  children: (0, s.jsx)("div", {
+                      className: N.tools,
+                      children: (0, s.jsx)(C.A, {
+                          className: o()({ [N.mobileToolsCloseIcon]: t }),
                           closeAction: i,
                           keybind: "ESC",
                       }),
@@ -72,169 +72,169 @@ function y(e) {
               }),
           });
 }
-l.d(
-    n,
+n.d(
+    t,
     {},
     {
         Ay: function (e) {
             let {
-                    sidebar: n,
-                    content: l,
+                    sidebar: t,
+                    content: n,
                     notice: i,
-                    section: t,
-                    closeAction: m,
-                    sidebarTheme: p,
-                    contentType: S,
-                    scrollerRef: g,
-                    mobileSidebarOpen: F,
-                    toggleSidebar: A,
-                    hideSidebar: w = !1,
+                    section: r,
+                    closeAction: h,
+                    sidebarTheme: v,
+                    contentType: C,
+                    scrollerRef: y,
+                    mobileSidebarOpen: R,
+                    toggleSidebar: I,
+                    hideSidebar: _ = !1,
                 } = e,
-                T = o.useRef(null),
-                D = o.useRef(null),
-                I = (0, R.Ay)(t),
-                M = (0, x.p)(
-                    w,
+                A = l.useRef(null),
+                F = l.useRef(null),
+                T = (0, j.Ay)(r),
+                O = (0, p.p)(
+                    _,
                     {
                         from: { position: "absolute", opacity: 0 },
                         enter: { opacity: 1 },
-                        reverse: w,
-                        config: c.config.stiff,
+                        reverse: _,
+                        config: a.config.stiff,
                     },
                     "animate-always",
                 ),
-                H = o.useCallback(
+                M = l.useCallback(
                     (e) => {
-                        ((T.current = e), null != g && (g.current = e));
+                        ((A.current = e), null != y && (y.current = e));
                     },
-                    [g],
+                    [y],
                 );
-            o.useLayoutEffect(() => {
-                null != T.current && I !== t && T.current.scrollTo({ to: 0 });
-            }, [t, I, T]);
-            let O = (0, r.jsx)(y, { isMobile: d.Fr, mobileSidebarOpen: F, closeAction: m });
-            function k() {
-                return (0, r.jsx)(
+            l.useLayoutEffect(() => {
+                null != A.current && T !== r && A.current.scrollTo({ to: 0 });
+            }, [r, T, A]);
+            let U = (0, s.jsx)(P, { isMobile: d.Fr, mobileSidebarOpen: R, closeAction: h });
+            function w() {
+                return (0, s.jsx)(
                     u.F,
                     {
                         component: "div",
                         children:
                             null != i &&
-                            (0, r.jsx)(
-                                C.F,
-                                { className: s()(v.noticeRegion, { [v.noticeRegionHiddenSidebar]: w }), children: i },
-                                t,
+                            (0, s.jsx)(
+                                b.F,
+                                { className: o()(N.noticeRegion, { [N.noticeRegionHiddenSidebar]: _ }), children: i },
+                                r,
                             ),
                     },
                     "notice-transition-group",
                 );
             }
-            return (0, r.jsx)(r.Fragment, {
-                children: M((e, i) =>
-                    (0, r.jsxs)(c.animated.div, {
+            return (0, s.jsx)(s.Fragment, {
+                children: O((e, i) =>
+                    (0, s.jsxs)(a.animated.div, {
                         style: e,
-                        className: v.standardSidebarView,
+                        className: N.standardSidebarView,
                         children: [
                             !i &&
-                                (null == n
+                                (null == t
                                     ? null
-                                    : (0, r.jsx)(j.N, {
-                                          theme: p,
+                                    : (0, s.jsx)(x.N, {
+                                          theme: v,
                                           children: (e) =>
-                                              (0, r.jsx)("div", {
-                                                  className: s()(v.sidebarRegion, e, {
-                                                      [v.flexFullWidth]: d.Fr,
-                                                      [v.hidden]: d.Fr && !1 === F,
+                                              (0, s.jsx)("div", {
+                                                  className: o()(N.sidebarRegion, e, {
+                                                      [N.flexFullWidth]: d.Fr,
+                                                      [N.hidden]: d.Fr && !1 === R,
                                                   }),
-                                                  children: (0, r.jsx)(b.Ch, {
-                                                      className: v.sidebarRegionScroller,
+                                                  children: (0, s.jsx)(S.Ch, {
+                                                      className: N.sidebarRegionScroller,
                                                       fade: !0,
-                                                      children: (0, r.jsxs)("nav", {
-                                                          className: s()(v.sidebar, { [v.mobileSidebar]: d.Fr }),
+                                                      children: (0, s.jsxs)("nav", {
+                                                          className: o()(N.sidebar, { [N.mobileSidebar]: d.Fr }),
                                                           children: [
                                                               d.Fr &&
-                                                                  (0, r.jsx)("div", {
-                                                                      className: v.mobileSidebarHeader,
-                                                                      children: O,
+                                                                  (0, s.jsx)("div", {
+                                                                      className: N.mobileSidebarHeader,
+                                                                      children: U,
                                                                   }),
-                                                              n,
+                                                              t,
                                                           ],
                                                       }),
                                                   }),
                                               }),
                                       })),
                             (function () {
-                                let e = null != A && null != m && F,
-                                    n =
+                                let e = null != I && null != h && R,
+                                    t =
                                         d.Fr &&
-                                        (0, r.jsxs)("div", {
-                                            className: s()(v.mobileContentHeader, { [v.hideHamburger]: !e }),
-                                            children: [e && (0, r.jsx)(a._, { onClick: A }), O],
+                                        (0, s.jsxs)("div", {
+                                            className: o()(N.mobileContentHeader, { [N.hideHamburger]: !e }),
+                                            children: [e && (0, s.jsx)(c._, { onClick: I }), U],
                                         });
-                                if ("custom" === S)
-                                    return (0, r.jsxs)("div", {
-                                        className: v.contentRegion,
-                                        children: [n, l, !d.Fr && O, k()],
+                                if ("custom" === C)
+                                    return (0, s.jsxs)("div", {
+                                        className: N.contentRegion,
+                                        children: [t, n, !d.Fr && U, w()],
                                     });
-                                if ("scrollableCustom" === S)
-                                    return (0, r.jsxs)("div", {
-                                        className: v.contentRegion,
+                                if ("scrollableCustom" === C)
+                                    return (0, s.jsxs)("div", {
+                                        className: N.contentRegion,
                                         children: [
-                                            n,
-                                            (0, r.jsxs)(b.Gt, {
-                                                className: s()(
-                                                    v.contentRegionScroller,
-                                                    w ? v.contentRegionHiddenSidebar : v.contentRegionShownSidebar,
+                                            t,
+                                            (0, s.jsxs)(S.Gt, {
+                                                className: o()(
+                                                    N.contentRegionScroller,
+                                                    _ ? N.contentRegionHiddenSidebar : N.contentRegionShownSidebar,
                                                 ),
-                                                ref: H,
+                                                ref: M,
                                                 children: [
-                                                    (0, r.jsx)(N.Provider, {
-                                                        value: T.current,
-                                                        children: (0, r.jsx)("div", {
-                                                            ref: D,
-                                                            className: v.contentColumnScrollable,
-                                                            children: (0, r.jsx)(h.xp, {
-                                                                containerRef: D,
-                                                                children: l,
+                                                    (0, s.jsx)(g.Provider, {
+                                                        value: A.current,
+                                                        children: (0, s.jsx)("div", {
+                                                            ref: F,
+                                                            className: N.contentColumnScrollable,
+                                                            children: (0, s.jsx)(m.xp, {
+                                                                containerRef: F,
+                                                                children: n,
                                                             }),
                                                         }),
                                                     }),
-                                                    !d.Fr && O,
+                                                    !d.Fr && U,
                                                 ],
                                             }),
-                                            k(),
+                                            w(),
                                         ],
                                     });
-                                let i = E[S ?? "default"];
-                                return (0, r.jsxs)("div", {
-                                    className: s()(v.contentRegion, { [v.hidden]: d.Fr && !0 === F }),
+                                let i = E[C ?? "default"];
+                                return (0, s.jsxs)("div", {
+                                    className: o()(N.contentRegion, { [N.hidden]: d.Fr && !0 === R }),
                                     children: [
-                                        n,
-                                        (0, r.jsxs)(b.Gt, {
-                                            className: s()(
-                                                v.contentRegionScroller,
-                                                w ? v.contentRegionHiddenSidebar : v.contentRegionShownSidebar,
+                                        t,
+                                        (0, s.jsxs)(S.Gt, {
+                                            className: o()(
+                                                N.contentRegionScroller,
+                                                _ ? N.contentRegionHiddenSidebar : N.contentRegionShownSidebar,
                                             ),
-                                            ref: H,
+                                            ref: M,
                                             children: [
-                                                (0, r.jsx)(N.Provider, {
-                                                    value: T.current,
-                                                    children: (0, r.jsx)(f.V.Panel, {
-                                                        id: t,
-                                                        className: s()(v.contentColumn, v[i], {
-                                                            [v.mobileContent]: d.Fr,
+                                                (0, s.jsx)(g.Provider, {
+                                                    value: A.current,
+                                                    children: (0, s.jsx)(f.V.Panel, {
+                                                        id: r,
+                                                        className: o()(N.contentColumn, N[i], {
+                                                            [N.mobileContent]: d.Fr,
                                                         }),
-                                                        ref: D,
+                                                        ref: F,
                                                         style: d.Fr ? { maxWidth: window.innerWidth } : void 0,
-                                                        children: w
-                                                            ? l
-                                                            : (0, r.jsx)(h.xp, { containerRef: D, children: l }),
+                                                        children: _
+                                                            ? n
+                                                            : (0, s.jsx)(m.xp, { containerRef: F, children: n }),
                                                     }),
                                                 }),
-                                                !d.Fr && O,
+                                                !d.Fr && U,
                                             ],
                                         }),
-                                        k(),
+                                        w(),
                                     ],
                                 });
                             })(),
@@ -244,7 +244,7 @@ l.d(
             });
         },
         Fq: { HEADER: "HEADER", DIVIDER: "DIVIDER", CUSTOM: "CUSTOM" },
-        Py: F,
-        ic: g,
+        Py: R,
+        ic: y,
     },
 );

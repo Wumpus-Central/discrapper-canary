@@ -1,11 +1,11 @@
 var r = n(73153),
-    l = n(975189);
+    s = n(975189);
 n.d(
     t,
     {},
     {
         T: function (e) {
-            (0, l.KY)(e)?.sendRefreshBrowserSessions();
+            (0, s.KY)(e)?.sendRefreshBrowserSessions();
         },
         m: {
             browser_sessions(e, t) {

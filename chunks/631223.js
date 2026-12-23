@@ -21,8 +21,8 @@ var p = n(284009),
     f = n(855986),
     j = n(34457),
     N = n(696451),
-    C = n(317525),
-    v = n(71393),
+    v = n(317525),
+    C = n(71393),
     E = n(488926);
 function I(e) {
     let t = [e.username];
@@ -56,12 +56,12 @@ function y(e) {
 }
 function S(e) {
     let t = (function (e) {
-        let t = (0, f.bG)([v.A], () => v.A.getGuild(e));
+        let t = (0, f.bG)([C.A], () => C.A.getGuild(e));
         b()(null != t, "guild must be present to be editing its integration settings");
         let n = (0, f.bG)([d.A], () => d.A.getHighestRole(t)),
             l = (0, f.yK)([N.Ay], () => N.Ay.getMembers(e), [e]),
             s = (0, f.cf)([m.default], () => m.default.getUsers()),
-            a = (0, f.bG)([C.A], () => C.A.getSortedRoles(e), [e]),
+            a = (0, f.bG)([v.A], () => v.A.getSortedRoles(e), [e]),
             r = i.useMemo(() => {
                 let e = [];
                 for (let n of l) {
@@ -127,11 +127,11 @@ function k(e) {
             [b, A],
         ),
         N = i.useCallback((e, t) => (0, a.Eu)(e, t) in x, [x]),
-        C = i.useCallback(() => {
+        v = i.useCallback(() => {
             t(x, []);
         }, [t, x]);
     i.useEffect(() => () => clearTimeout(d), [d]);
-    let v = i.useCallback(
+    let C = i.useCallback(
         (e) => {
             (h(e),
                 s &&
@@ -152,11 +152,11 @@ function k(e) {
         {
             query: m,
             setQuery: h,
-            setSearchQuery: v,
+            setSearchQuery: C,
             filteredResults: f,
             onSelect: j,
             isSelected: N,
-            submit: C,
+            submit: v,
             newSelectedOverwriteCount: p,
             maximumPermissionsSelected: b,
         }

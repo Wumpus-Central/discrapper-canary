@@ -29,8 +29,8 @@ var l = n(477900),
     R = n(698279),
     O = n(682901),
     P = n(146587),
-    w = n(588484),
-    L = n(120052);
+    L = n(588484),
+    w = n(120052);
 let D = [8, 8, 8, 8],
     M = "soundboard_guild_",
     { itemIdForIndex: U } = (0, A.J)(M);
@@ -55,7 +55,7 @@ function V(e) {
         onClick: a,
         children: [
             (0, l.jsx)("div", {
-                className: L.a$,
+                className: w.a$,
                 children: (0, l.jsx)(I.A, { hovered: f, selected: r, size: "small" }),
             }),
             t,
@@ -65,15 +65,15 @@ function V(e) {
 function F(e) {
     let { icon: t, isSelected: n, onClick: i, listItemProps: r, isNitroSoundsHighlighted: a = !1, "aria-label": o } = e;
     return (0, l.jsxs)(V, {
-        className: s()(L.Yl, { [L.wH]: n, [L.ks]: a }),
+        className: s()(w.Yl, { [w.wH]: n, [w.ks]: a }),
         isSelected: n,
         listItemProps: r,
         onClick: i,
         "aria-label": a && null != o ? `${o}, ${P.intl.string(P.t.y2b7CA)}` : o,
         children: [
-            a ? (0, l.jsx)("span", { className: L.sU, "aria-hidden": !0 }) : null,
-            (0, l.jsx)(t, { className: L.xi, color: "currentColor" }),
-            a ? (0, l.jsx)(c.N, { className: L.Qh, size: "md", cutout: "base-lower" }) : null,
+            a ? (0, l.jsx)("span", { className: w.sU, "aria-hidden": !0 }) : null,
+            (0, l.jsx)(t, { className: w.xi, color: "currentColor" }),
+            a ? (0, l.jsx)(c.N, { className: w.Qh, size: "md", cutout: "base-lower" }) : null,
         ],
     });
 }
@@ -88,7 +88,7 @@ function W(e, t, n) {
             return (0, l.jsxs)(
                 V,
                 {
-                    className: L.L1,
+                    className: w.L1,
                     isSelected: i,
                     listItemProps: r,
                     onClick: t,
@@ -106,7 +106,7 @@ function W(e, t, n) {
                 F,
                 {
                     icon: m.NitroWheelIcon,
-                    "aria-label": P.intl.string(w.default.zzXrvT),
+                    "aria-label": P.intl.string(L.default.zzXrvT),
                     isNitroSoundsHighlighted: o,
                     onClick: t,
                     isSelected: i,
@@ -155,7 +155,7 @@ function B(e) {
                       case T.Cx.DEFAULTS:
                           return P.intl.string(P.t.Rtvk9X);
                       case T.Cx.NITRO_PREMIUM:
-                          return P.intl.string(w.default.zzXrvT);
+                          return P.intl.string(L.default.zzXrvT);
                       case T.Cx.TOP_SOUNDS:
                           return P.intl.formatToPlainString(P.t.GXs41w, { guildName: e.categoryInfo.guild.name });
                   }
@@ -248,7 +248,7 @@ n.d(
                 [c, a, E, h, p, g],
             );
             return (0, l.jsx)(A.A, {
-                className: s()(d ? L.HZ : L.jv),
+                className: s()(d ? w.HZ : w.jv),
                 categoryListRef: x,
                 expressionsListRef: t,
                 store: y.LW,

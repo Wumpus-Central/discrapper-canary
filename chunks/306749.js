@@ -55,8 +55,8 @@ function O(e, t, n) {
 function P(e) {
     return { type: "other", mergeable: !1, createdAt: Date.now(), value: I.VW.richValue(e), selection: e.selection };
 }
-var w = n(113001),
-    L = n(2368);
+var L = n(113001),
+    w = n(2368);
 function D(e, t, n) {
     let l = I.VW.getCurrentInline(e);
     if ("block" === t) return !0;
@@ -326,7 +326,7 @@ function B(e) {
             );
         })((g = t))),
         l.commands?.enabled && (g = (0, E.A)(g, s)),
-        (g = (0, L.Ay)(g, s.guild_id, s.id)),
+        (g = (0, w.Ay)(g, s.guild_id, s.id)),
         l.markdown?.disableBlockQuotes ||
             (g = (function (e) {
                 let { deleteBackward: t, deleteFragment: n, insertBreak: l, onChange: i } = e;
@@ -759,7 +759,7 @@ ${a.raw}
                             }),
                             e
                         );
-                    })((g = (0, w.A)(g)))),
+                    })((g = (0, L.A)(g)))),
                 )),
                 f,
                 m,

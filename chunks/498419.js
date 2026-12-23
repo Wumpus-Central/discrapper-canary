@@ -1,5 +1,6 @@
 !(function () {
     var e = function (t) {
+        "use strict";
         t = t || {};
         var e,
             n,
@@ -10,8 +11,8 @@
             s,
             l,
             c,
-            u,
             h,
+            u,
             f,
             p,
             d,
@@ -36,16 +37,16 @@
             (p.safari = Object.prototype.toString.call(window.HTMLElement).indexOf("Constructor") > 0),
             (p.supported = p.chrome || p.ff || p.opera));
         var y = [];
-        ((h = function () {}), (l = f = !1));
+        ((u = function () {}), (l = f = !1));
         var b = {};
         ((b.ready = function () {
-            ((l = !0), b.reset(), h());
+            ((l = !0), b.reset(), u());
         }),
             (b.reset = function () {
                 l &&
                     ((y = []),
                     (c = !1),
-                    (u = !1),
+                    (h = !1),
                     a.clearRect(0, 0, r, i),
                     a.drawImage(s, 0, 0, r, i),
                     E.setIcon(o),
@@ -53,12 +54,12 @@
                     window.clearTimeout(g));
             }),
             (b.start = function () {
-                if (l && !u) {
+                if (l && !h) {
                     var t = function () {
-                        ((c = y[0]), (u = !1), y.length > 0 && (y.shift(), b.start()));
+                        ((c = y[0]), (h = !1), y.length > 0 && (y.shift(), b.start()));
                     };
                     if (y.length > 0) {
-                        u = !0;
+                        h = !0;
                         var n = function () {
                             (["type", "animation", "bgColor", "textColor", "fontFamily", "fontStyle"].forEach(
                                 function (t) {
@@ -325,7 +326,7 @@
             {
                 badge: function (t, e) {
                     ((e = ("string" == typeof e ? { animation: e } : e) || {}),
-                        (h = function () {
+                        (u = function () {
                             try {
                                 if ("number" == typeof t ? t > 0 : "" !== t) {
                                     var n = { type: "badge", options: { n: t } };
@@ -350,10 +351,10 @@
                                 throw Error("Error setting badge. Message: " + t.message);
                             }
                         }),
-                        l && h());
+                        l && u());
                 },
                 video: function (t) {
-                    ((h = function () {
+                    ((u = function () {
                         try {
                             if ("stop" === t) {
                                 ((f = !0), b.reset(), (f = !1));
@@ -370,10 +371,10 @@
                             throw Error("Error setting video. Message: " + t.message);
                         }
                     }),
-                        l && h());
+                        l && u());
                 },
                 image: function (t) {
-                    ((h = function () {
+                    ((u = function () {
                         try {
                             var e = t.width,
                                 n = t.height,
@@ -390,7 +391,7 @@
                             throw Error("Error setting image. Message: " + t.message);
                         }
                     }),
-                        l && h());
+                        l && u());
                 },
                 webcam: function (t) {
                     if (
@@ -408,7 +409,7 @@
                             navigator.msGetUserMedia ||
                             navigator.mozGetUserMedia ||
                             navigator.webkitGetUserMedia),
-                            (h = function () {
+                            (u = function () {
                                 try {
                                     if ("stop" === t) {
                                         ((f = !0), b.reset(), (f = !1));
@@ -427,7 +428,7 @@
                                     throw Error("Error setting webcam. Message: " + t.message);
                                 }
                             }),
-                            l && h());
+                            l && u());
                     }
                 },
                 reset: b.reset,

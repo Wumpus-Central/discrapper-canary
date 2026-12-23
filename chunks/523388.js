@@ -18,8 +18,8 @@ var i = n(477900),
     f = n(69282),
     j = n(657048),
     N = n(427262),
-    C = n(855986),
-    v = n(168186),
+    v = n(855986),
+    C = n(168186),
     E = n(47167),
     I = n(734057),
     T = n(696451),
@@ -60,12 +60,12 @@ function _(e) {
             name: g,
             categoryName: h,
         } = (function (e, t, n) {
-            let i = t === (0, v.Ap)(e.id),
+            let i = t === (0, C.Ap)(e.id),
                 {
                     icon: l,
                     name: s,
                     categoryName: a,
-                } = (0, C.cf)(
+                } = (0, v.cf)(
                     [I.A, O.default, S.A],
                     () => {
                         if (i) return { icon: void 0, name: void 0, categoryName: void 0 };
@@ -113,7 +113,7 @@ function _(e) {
 function P(e) {
     var t;
     let { guild: s, id: r, isLocked: o, lockTooltipText: c } = e,
-        m = ((t = s.id), (0, C.bG)([y.A], () => y.A.getRole(t, r), [t, r])),
+        m = ((t = s.id), (0, v.bG)([y.A], () => y.A.getRole(t, r), [t, r])),
         g = (0, f.Xx)({ guildId: s.id, roleId: r, size: 24 }),
         h = l.useCallback(
             (e) => {
@@ -160,11 +160,11 @@ function G(e) {
             nick: u,
             showTag: h,
         } = ((t = l.id),
-        (n = (0, C.bG)([O.default], () => O.default.getUser(s), [s])),
+        (n = (0, v.bG)([O.default], () => O.default.getUser(s), [s])),
         {
             user: n,
-            nick: (0, C.bG)([T.Ay], () => T.Ay.getMember(t, s)?.nick, [t, s]),
-            showTag: !(0, C.bG)([k.A], () => k.A.hidePersonalInformation),
+            nick: (0, v.bG)([T.Ay], () => T.Ay.getMember(t, s)?.nick, [t, s]),
+            showTag: !(0, v.bG)([k.A], () => k.A.hidePersonalInformation),
         });
     return null == c
         ? null

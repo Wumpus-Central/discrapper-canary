@@ -1,6 +1,6 @@
 var r = n(73153),
-    l = n(975189),
-    s = n(233470),
+    s = n(975189),
+    l = n(233470),
     i = n(385081),
     a = n(187308),
     o = n(215380),
@@ -23,7 +23,7 @@ function h(e, t) {
     let { projectId: n } = t;
     (_(n, e),
         (0, i.Hy)(n, {
-            ...g[e.kind],
+            ...E[e.kind],
             message: e.message,
             details: "build_error" === e.kind ? e.stderr_tail : void 0,
             turnId: e.turn_id,
@@ -37,14 +37,14 @@ function f(e, t) {
             "voice_channel_pin" !== e.type &&
             "upstream_update_notice" !== e.type &&
             "staff_notice" !== e.type &&
-            (0, s.GO)(n));
+            (0, l.GO)(n));
 }
-let g = {
+let E = {
         build_error: { location: "build", code: i.xf.BUILD_FAILED },
         healthcheck_failed: { location: "healthcheck", code: i.xf.HEALTHCHECK_FAILED },
         error: { location: "agent", code: i.xf.AGENT_ERROR },
     },
-    E = { steered: !0, queued: !0, restarting: !0, answered: !0 };
+    g = { steered: !0, queued: !0, restarting: !0, answered: !0 };
 n.d(
     t,
     {},
@@ -53,12 +53,12 @@ n.d(
         NW: {
             message_disposition(e, t) {
                 var n;
-                let { projectId: l } = t;
+                let { projectId: s } = t;
                 ((n = e.disposition),
-                    Object.prototype.hasOwnProperty.call(E, n) &&
+                    Object.prototype.hasOwnProperty.call(g, n) &&
                         r.h.dispatch({
                             type: "CONJURE_CHAT_MESSAGE_DISPOSITION",
-                            projectId: l,
+                            projectId: s,
                             id: e.id,
                             activeTurnId: e.active_turn_id,
                             disposition: e.disposition,
@@ -118,38 +118,38 @@ n.d(
         Un: {
             reaction(e, t) {
                 let { projectId: n } = t,
-                    l = (0, a.xN)(e);
+                    s = (0, a.xN)(e);
                 null != e.message_id &&
-                    null != l &&
+                    null != s &&
                     r.h.dispatch({
                         type: "CONJURE_CHAT_MESSAGE_REACTION",
                         projectId: n,
                         id: e.message_id,
-                        reaction: l,
+                        reaction: s,
                     });
             },
             reply(e, t) {
                 let { projectId: n } = t,
-                    l = e.message ?? "";
-                "" !== l
+                    s = e.message ?? "";
+                "" !== s
                     ? r.h.dispatch({
                           type: "CONJURE_CHAT_TURN_PATCH",
                           projectId: n,
                           turnId: e.turn_id,
-                          patch: { content: l, kind: "message" },
+                          patch: { content: s, kind: "message" },
                       })
                     : p(n, d.intl.string(o.default["913RMa"]), c);
             },
             thinking_lifecycle(e, t) {
                 let { projectId: n } = t,
-                    { phase: l, session: s, seq: i, ticks: a, elapsed_ms: o, text: d } = e;
-                null != l &&
+                    { phase: s, session: l, seq: i, ticks: a, elapsed_ms: o, text: d } = e;
+                null != s &&
                     null != i &&
-                    null != s &&
+                    null != l &&
                     r.h.dispatch({
                         type: "CONJURE_CHAT_THINKING_SET",
                         projectId: n,
-                        activity: { phase: l, session: s, seq: i, ticks: a ?? 0, elapsedMs: o ?? 0, text: d ?? "" },
+                        activity: { phase: s, session: l, seq: i, ticks: a ?? 0, elapsedMs: o ?? 0, text: d ?? "" },
                     });
             },
             compaction(e, t) {
@@ -163,19 +163,19 @@ n.d(
             },
             retry(e, t) {
                 let { projectId: n } = t,
-                    { turn_id: l, seq: s } = e;
+                    { turn_id: s, seq: l } = e;
                 if ("start" === e.phase && null != e.attempt) {
                     let t = e.backoff_ms ?? 0;
                     r.h.dispatch({
                         type: "CONJURE_CHAT_RETRY_SET",
                         projectId: n,
-                        retry: { attempt: e.attempt, backoffMs: t, retryAt: performance.now() + t, turnId: l, seq: s },
-                        turnId: l,
-                        seq: s,
+                        retry: { attempt: e.attempt, backoffMs: t, retryAt: performance.now() + t, turnId: s, seq: l },
+                        turnId: s,
+                        seq: l,
                     });
                 } else
                     "end" === e.phase &&
-                        r.h.dispatch({ type: "CONJURE_CHAT_RETRY_SET", projectId: n, retry: null, turnId: l, seq: s });
+                        r.h.dispatch({ type: "CONJURE_CHAT_RETRY_SET", projectId: n, retry: null, turnId: s, seq: l });
             },
             saving(e, t) {
                 let { projectId: n } = t;
@@ -184,13 +184,13 @@ n.d(
             },
             todos(e, t) {
                 let { projectId: n } = t,
-                    l = e.items ?? [];
-                l.length > 0 &&
+                    s = e.items ?? [];
+                s.length > 0 &&
                     (r.h.dispatch({
                         type: "CONJURE_CHAT_TURN_PATCH",
                         projectId: n,
                         turnId: e.turn_id,
-                        patch: { todos: l },
+                        patch: { todos: s },
                     }),
                     _(n, e));
             },
@@ -280,8 +280,8 @@ n.d(
             },
             collect_secrets(e, t) {
                 let { projectId: n } = t,
-                    l = e.fields ?? [];
-                l.length > 0 &&
+                    s = e.fields ?? [];
+                s.length > 0 &&
                     r.h.dispatch({
                         type: "CONJURE_CHAT_TURN_PATCH",
                         projectId: n,
@@ -289,7 +289,7 @@ n.d(
                         patch: {
                             secretRequest: {
                                 request_id: e.request_id,
-                                fields: l,
+                                fields: s,
                                 note: e.note,
                                 copy_values: e.copy_values,
                             },
@@ -338,7 +338,7 @@ n.d(
         },
         tp: function (e, t, n) {
             try {
-                let r = (0, l.KY)(e);
+                let r = (0, s.KY)(e);
                 if (null == r) throw Error("Not connected");
                 r.sendQueuedMessageAction(n, t);
             } catch (e) {

@@ -1,13 +1,13 @@
-var r = a(477900),
-    n = a(43990),
-    i = a(152367);
-a.d(
-    t,
+var s = n(477900),
+    t = n(43990),
+    r = n(152367);
+n.d(
+    i,
     {},
     {
         A: function (e) {
-            let { text: t, variant: a = "expressive", size: s = "sm", onClick: c } = e;
-            return (0, r.jsx)(n.$, { variant: a, icon: i.MagicWandIcon, size: s, text: t, onClick: c });
+            let { text: i, variant: n = "expressive", size: c = "sm", onClick: p } = e;
+            return (0, s.jsx)(t.$, { variant: n, icon: r.MagicWandIcon, size: c, text: i, onClick: p });
         },
     },
 );

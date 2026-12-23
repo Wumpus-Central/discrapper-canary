@@ -37,7 +37,7 @@ n.d(
                         n
                     );
                 }, [l, e]),
-                C = (0, o.bG)(
+                v = (0, o.bG)(
                     [b.A],
                     () => {
                         if (null == n) return;
@@ -46,14 +46,14 @@ n.d(
                     },
                     [n],
                 ),
-                v = (0, o.bG)(
+                C = (0, o.bG)(
                     [b.A],
                     () => (null == n ? b.A.getEditedApplication() : b.A.getEditedCommand()?.permissions),
                     [n],
                 ),
                 E = n ?? t,
-                I = null != n ? C : a,
-                T = i.useMemo(() => v ?? { ...(I ?? {}) }, [v, I]),
+                I = null != n ? v : a,
+                T = i.useMemo(() => C ?? { ...(I ?? {}) }, [C, I]),
                 y = i.useMemo(() => Object.keys(T).length, [T]),
                 S = i.useMemo(() => (null == I || null == T ? null : !r().isEqual(I, T)), [I, T]);
             return (
@@ -62,7 +62,7 @@ n.d(
                 }, [t, S, E]),
                 {
                     originalApplicationPermissions: a,
-                    originalCommandPermissions: C,
+                    originalCommandPermissions: v,
                     editedTargetPermissions: (function (e, t) {
                         let n = (0, o.bG)([h.A], () => h.A.getGuild(e), [e]);
                         s()(null != n, "guild must be present to be editing its integration settings");
@@ -105,7 +105,7 @@ n.d(
                                     ),
                                 [c],
                             ),
-                            C = (0, o.cf)(
+                            v = (0, o.cf)(
                                 [g.A],
                                 () =>
                                     Object.fromEntries(
@@ -116,7 +116,7 @@ n.d(
                                     ),
                                 [b, e],
                             ),
-                            v = (0, o.cf)(
+                            C = (0, o.cf)(
                                 [A.default],
                                 () =>
                                     Object.fromEntries(
@@ -143,12 +143,12 @@ n.d(
                                     }
                                     case d.RA.ROLE: {
                                         let i = o.id === e,
-                                            s = C[o.id];
+                                            s = v[o.id];
                                         ((t = i || null != s), (c = r || i || x.A.isRoleHigher(n, l, s)));
                                         break;
                                     }
                                     case d.RA.USER: {
-                                        let e = v[o.id];
+                                        let e = C[o.id];
                                         ((t = null != e),
                                             (c =
                                                 null != e &&
@@ -161,7 +161,7 @@ n.d(
                                 s[a] = { ...o, canRead: t, canWrite: c };
                             }
                             return s;
-                        }, [N, n, l, r, t, C, v]);
+                        }, [N, n, l, r, t, v, C]);
                     })(e, T),
                     hasChanges: S,
                     selectedPermissionCount: y,

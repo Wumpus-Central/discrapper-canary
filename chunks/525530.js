@@ -1,7 +1,7 @@
 (n(323874), n(14289), n(35956));
 var r = n(73153),
-    l = n(273431),
-    s = n(209489),
+    s = n(273431),
+    l = n(209489),
     i = n(382541),
     a = n(975189);
 n.d(
@@ -18,7 +18,7 @@ n.d(
                 d = new URLSearchParams({ ticket: a.ticket }),
                 u = 0;
             try {
-                n = await (0, l.A)(
+                n = await (0, s.A)(
                     async () => {
                         let e = await fetch(`${a.baseUrl}/agent/fork?${d}`, {
                             method: "POST",
@@ -33,7 +33,7 @@ n.d(
                     },
                     {
                         maxAttempts: 3,
-                        delayMs: () => 1e3 * !!s.A.isOnline(),
+                        delayMs: () => 1e3 * !!l.A.isOnline(),
                         onRetry: () => {
                             u = Date.now() + 1e3;
                         },

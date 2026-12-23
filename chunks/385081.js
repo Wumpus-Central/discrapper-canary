@@ -4,35 +4,35 @@ var l = n(149468),
     u = n(260498),
     a = n(246338),
     o = n(652215);
-function r(t) {
-    return null == t || "" === t ? null : t.slice(0, 256);
+function r(e) {
+    return null == e || "" === e ? null : e.slice(0, 256);
 }
-function s(t) {
-    let e = u.Ay.getProject(t);
+function s(e) {
+    let t = u.Ay.getProject(e);
     return {
-        project_id: t,
-        project_name: r(e?.name),
-        application_id: e?.application_id ?? null,
-        preview_application_id: e?.preview_application_id ?? null,
-        install_scope: e?.install_scope ?? null,
+        project_id: e,
+        project_name: r(t?.name),
+        application_id: t?.application_id ?? null,
+        preview_application_id: t?.preview_application_id ?? null,
+        install_scope: t?.install_scope ?? null,
     };
 }
-function c(t, e) {
-    let n = u.Ay.getProject(t),
-        l = (e ? n?.preview_guild_id : n?.guild_id) ?? null,
-        i = (e ? n?.preview_application_id : n?.application_id) ?? null;
+function c(e, t) {
+    let n = u.Ay.getProject(e),
+        l = (t ? n?.preview_guild_id : n?.guild_id) ?? null,
+        i = (t ? n?.preview_application_id : n?.application_id) ?? null;
     return { guild_id: l, channel_id: null != l && null != i ? (0, a.i8)(l, i) : null };
 }
 n.d(
-    e,
+    t,
     {},
     {
-        Hy: function (t, e) {
-            let { location: n, code: i, message: _, details: u, isPreview: a = !0, turnId: p } = e;
+        Hy: function (e, t) {
+            let { location: n, code: i, message: _, details: u, isPreview: a = !0, turnId: p } = t;
             (0, l.zV)(o.HAw.CONJURE_ERRORED, {
-                ...s(t),
+                ...s(e),
                 is_preview: a,
-                ...c(t, a),
+                ...c(e, a),
                 turn_id: p ?? null,
                 error_location: n,
                 error_code: i,
@@ -40,18 +40,18 @@ n.d(
                 error_details: r(u),
             });
         },
-        hV: function (t, e) {
+        hV: function (e, t) {
             var n;
             (0, l.zV)(o.HAw.CONJURE_TURN_RESULTED, {
-                ...s(t),
-                ...c(t, !0),
-                turn_id: e.turn_id ?? null,
-                turn_result: e.result ?? null,
-                turn_summary: r(e.detail ?? e.summary),
-                turn_cost: e.cost_usd ?? null,
-                turn_duration_ms: e.duration_ms ?? null,
-                model_tier: e.model_tier ?? null,
-                ...(null == (n = e.tokens)
+                ...s(e),
+                ...c(e, !0),
+                turn_id: t.turn_id ?? null,
+                turn_result: t.result ?? null,
+                turn_summary: r(t.detail ?? t.summary),
+                turn_cost: t.cost_usd ?? null,
+                turn_duration_ms: t.duration_ms ?? null,
+                model_tier: t.model_tier ?? null,
+                ...(null == (n = t.tokens)
                     ? {
                           turn_input_tokens: null,
                           turn_output_tokens: null,
@@ -72,11 +72,11 @@ n.d(
                       }),
             });
         },
-        wQ: function (t, e) {
-            let n = u.Ay.getProject(t);
+        wQ: function (e, t) {
+            let n = u.Ay.getProject(e);
             i.default.track(o.HAw.CONJURE_BUILDER_OPENED, {
-                project_id: t,
-                entry_point: e,
+                project_id: e,
+                entry_point: t,
                 is_owner: null != n ? (0, u.PV)(n) : null,
                 install_scope: n?.install_scope ?? null,
                 client_platform: (0, _.m0)() ? "android" : (0, _.un)() ? "ios" : (0, _.xl)() ? "desktop" : "web",
@@ -92,13 +92,13 @@ n.d(
             RUNTIME_FRAME_ERROR: "RUNTIME_FRAME_ERROR",
             RUNTIME_WORKER_ERROR: "RUNTIME_WORKER_ERROR",
         },
-        yJ: function (t, e) {
-            let { entryPoint: n, publishState: i, surface: _, installScope: a } = e,
-                r = u.Ay.getProject(t);
+        yJ: function (e, t) {
+            let { entryPoint: n, publishState: i, surface: _, installScope: a } = t,
+                r = u.Ay.getProject(e);
             (0, l.zV)(o.HAw.CONJURE_PUBLISH_ACTION_CLICKED, {
-                project_id: t,
+                project_id: e,
                 application_id: r?.application_id ?? null,
-                ...("user" === a ? { guild_id: null, channel_id: null } : c(t, !1)),
+                ...("user" === a ? { guild_id: null, channel_id: null } : c(e, !1)),
                 entry_point: n,
                 publish_state:
                     null == i

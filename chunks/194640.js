@@ -30,12 +30,12 @@ var l = n(477900),
     R = n(652215),
     O = n(682901),
     P = n(146587),
-    w = n(38134);
-function L(e) {
+    L = n(38134);
+function w(e) {
     let { className: t, onLearnMore: n } = e,
         i = (0, j.A)({ location: "message_length_banner_cta", fallback: P.intl.string(P.t.pj0XBN) });
     return (0, l.jsx)("div", {
-        className: s()(w.v, t),
+        className: s()(L.v, t),
         children: (0, l.jsxs)(k.B, {
             direction: "horizontal",
             align: "center",
@@ -43,7 +43,7 @@ function L(e) {
             children: [
                 (0, l.jsx)(h.E, {
                     variant: "body-sm/normal",
-                    className: w.Q,
+                    className: L.Q,
                     children: P.intl.format(P.t.dDIU0a, { onLearnMore: n }),
                 }),
                 (0, l.jsx)(_.A, {
@@ -80,7 +80,7 @@ function U(e) {
             (0, I.sq)(R.U7l.PREMIUM_UPSELL_VIEWED, d, () => (0, b.uq)("longer messages inline")));
     }, [a, d]),
     r && !n)
-        ? (0, l.jsx)(L, { className: t, onLearnMore: M })
+        ? (0, l.jsx)(w, { className: t, onLearnMore: M })
         : n
           ? (0, l.jsx)(A.D, {
                 className: D.e7,
@@ -131,12 +131,12 @@ function W(e) {
                 : j > 0
                   ? P.intl.formatToPlainString(P.t.qH8uFW, { count: j })
                   : P.intl.string(P.t.YSRIqa),
-        { analyticsLocations: w } = (0, p.Ay)(m.A.CHARACTER_COUNT),
-        { isVisible: L } = (0, V.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
-    if (!L) return null;
+        { analyticsLocations: L } = (0, p.Ay)(m.A.CHARACTER_COUNT),
+        { isVisible: w } = (0, V.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
+    if (!w) return null;
     let D = j >= 0;
     return (0, l.jsx)(p.f5, {
-        value: w,
+        value: L,
         children: (0, l.jsxs)("div", {
             className: s()(y, F.Dq, { [F.N4]: C && _ && !R && !t.upsellLongMessages?.iconOnly }),
             children: [

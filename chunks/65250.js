@@ -34,7 +34,7 @@ var l,
     R = n(984951),
     O = n(429955);
 let P = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
-function w(e) {
+function L(e) {
     let { alt: t, spoiler: n, renderContent: l, size: s } = e,
         [o, u] = r.useState(!1);
     return (0, i.jsx)(b.Bs.Provider, {
@@ -70,7 +70,7 @@ function w(e) {
         }),
     });
 }
-function L(e) {
+function w(e) {
     let { file: t, alt: n, spoiler: l, size: s = _.L.MEDIUM, onMouseEnter: o } = e,
         [c, d] = r.useState(),
         [h, f] = r.useState({ width: 0, height: 0 }),
@@ -132,7 +132,7 @@ function L(e) {
             className: O.clickableMedia,
             "aria-label": S,
             tabIndex: -1,
-            children: (0, i.jsx)(w, { size: s, alt: n, spoiler: l, renderContent: p }),
+            children: (0, i.jsx)(L, { size: s, alt: n, spoiler: l, renderContent: p }),
         }),
     });
 }
@@ -164,7 +164,7 @@ function D(e) {
             onMouseEnter: o,
             className: O.mediaContainer,
             children: [
-                (0, i.jsx)(w, {
+                (0, i.jsx)(L, {
                     size: s,
                     alt: n,
                     spoiler: l,
@@ -205,7 +205,7 @@ function M(e) {
     return t.isPreparing
         ? (0, i.jsx)(c.E, { variant: "body-sm/normal", children: j.intl.string(j.t.jfKTes) })
         : t.isImage && t.item.platform === E.x.WEB
-          ? (0, i.jsx)(L, { file: t.item.file, alt: t.description, spoiler: t.spoiler, size: n, onMouseEnter: l })
+          ? (0, i.jsx)(w, { file: t.item.file, alt: t.description, spoiler: t.spoiler, size: n, onMouseEnter: l })
           : !u && t.isVideo && t.item.platform === E.x.WEB
             ? (0, i.jsx)(D, {
                   file: t.item.file,
@@ -246,8 +246,8 @@ function U(e) {
         } = e,
         T = null != b,
         P = S === _.L.SMALL,
-        w = (0, o.bG)([N.A], () => N.A.getChannel(t)?.guild_id);
-    function L() {
+        L = (0, o.bG)([N.A], () => N.A.getChannel(t)?.guild_id);
+    function w() {
         g.A.remove(t, s.id, l);
     }
     function D(e) {
@@ -289,7 +289,7 @@ function U(e) {
                       n.e(159776),
                       n.e(29621),
                   ]).then(n.bind(n, 723028));
-                  return (n) => (0, i.jsx)(e, { ...n, channelId: t, clipId: b.id, onEdit: L });
+                  return (n) => (0, i.jsx)(e, { ...n, channelId: t, clipId: b.id, onEdit: w });
               })
             : (0, d.mM)(async () => {
                   var e;
@@ -359,7 +359,7 @@ function U(e) {
                 (0, i.jsx)(k.A, {
                     className: a()({ [O.action]: P }),
                     tooltip: T ? j.intl.string(j.t.MskAXa) : j.intl.string(j.t.vN7REz),
-                    onClick: L,
+                    onClick: w,
                     dangerous: !0,
                     children: (0, i.jsx)(p.TrashIcon, {
                         size: "md",
@@ -377,7 +377,7 @@ function U(e) {
         size: S,
         className: a()({ [O.attachmentItemSmall]: P }),
         children: [
-            (0, i.jsx)(M, { upload: s, size: S, clip: b, guildId: w }),
+            (0, i.jsx)(M, { upload: s, size: S, clip: b, guildId: L }),
             !I &&
                 (0, i.jsx)("div", {
                     className: O.filenameContainer,

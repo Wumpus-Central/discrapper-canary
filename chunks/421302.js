@@ -30,8 +30,8 @@ var l = n(477900),
     R = n(776931),
     O = n(613173),
     P = n(232212),
-    w = n(148866),
-    L = n(253932),
+    L = n(148866),
+    w = n(253932),
     D = n(495867),
     M = n(977997),
     U = n(927578),
@@ -142,8 +142,8 @@ let eP = (0, eb.throttle)(
     300,
     { leading: !1, trailing: !0 },
 );
-var ew = n(698279),
-    eL = n(524177),
+var eL = n(698279),
+    ew = n(524177),
     eD = n(663183);
 let eM = (0, ed.xI)(ei.A.space.PX_8),
     eU = (0, ed.xI)(ei.A.space.PX_8),
@@ -188,7 +188,7 @@ let eQ = function (e) {
             ref: O,
         } = e,
         P = i.useRef(!1),
-        L = i.useRef(null),
+        w = i.useRef(null),
         [M, V, F] = p.LW.useStore(
             (e) => [
                 e.activeCategoryIndex,
@@ -204,7 +204,7 @@ let eQ = function (e) {
             isHeaderCollapsed: $,
             getSectionClassName: Y,
             getPreview: J,
-        } = (0, ep.Ay)({ listRef: L, collapsedSections: n, setCollapsedSections: r }),
+        } = (0, ep.Ay)({ listRef: w, collapsedSections: n, setCollapsedSections: r }),
         et = i.useMemo(() => t.map((e) => ({ isNitroLocked: (0, X.B)(e.categoryInfo, A, y) })), [t, A, y]),
         ei = i.useCallback((e) => et[e]?.isNitroLocked === !0, [et]),
         ea = i.useCallback((e) => !ei(e) && ei(e + 1), [ei]),
@@ -281,7 +281,7 @@ let eQ = function (e) {
         })({
             canShowUpsell: eS,
             analyticsLocation: _,
-            listRef: L,
+            listRef: w,
             searchQuery: z,
             nitroLockedSectionStates: et,
             sectionHeaderHeight: eB,
@@ -289,7 +289,7 @@ let eQ = function (e) {
             onNitroLinkClick: j,
         });
     i.useEffect(() => {
-        ey(L.current?.getScrollerNode()?.scrollTop ?? 0);
+        ey(w.current?.getScrollerNode()?.scrollTop ?? 0);
     }, [ey, u, R?.height]);
     let eb = i.useCallback(
             (e, n) => {
@@ -298,7 +298,7 @@ let eQ = function (e) {
                 let i = Q(ez(l), e);
                 (0, en.sj)({
                     location: { page: ej.liQ.SOUNDBOARD_POPOUT },
-                    tab: ew.kx.SOUNDBOARD,
+                    tab: eL.kx.SOUNDBOARD,
                     collapsed: !i,
                     section: (0, Z.A)(l.categoryInfo.type),
                     sectionIndex: e,
@@ -332,7 +332,7 @@ let eQ = function (e) {
                                         channel: E,
                                         interactive: C,
                                         forceSecondaryActions: !0,
-                                        analyticsLocations: (0, w.M)(b, t.category),
+                                        analyticsLocations: (0, L.M)(b, t.category),
                                         section: s.categoryInfo.type,
                                         lockStyle: "badge",
                                     },
@@ -364,7 +364,7 @@ let eQ = function (e) {
                 if (null == n) return null;
                 let { categoryInfo: i } = n,
                     r = ez(n);
-                if (i.type === I.Cx.SEARCH) return (0, l.jsx)(ef.Ay, { className: eL.ln, children: eI(i) }, r);
+                if (i.type === I.Cx.SEARCH) return (0, l.jsx)(ef.Ay, { className: ew.ln, children: eI(i) }, r);
                 let a = $(r),
                     o = J(r),
                     u = i.type === I.Cx.NITRO_PREMIUM,
@@ -372,7 +372,7 @@ let eQ = function (e) {
                 return (0, l.jsx)(
                     ef.Ay,
                     {
-                        className: s()(eL.ln, eO.bV),
+                        className: s()(ew.ln, eO.bV),
                         icon: (function (e) {
                             switch (e.type) {
                                 case I.Cx.FAVORITES:
@@ -384,7 +384,7 @@ let eQ = function (e) {
                                         guild: e.guild,
                                         size: eG,
                                         shouldAnimate: !1,
-                                        className: eL.I4,
+                                        className: ew.I4,
                                     });
                                 case I.Cx.TOP_SOUNDS:
                                     return (0, l.jsx)(H.TrophyIcon, { size: "xs", color: "currentColor" });
@@ -431,7 +431,7 @@ let eQ = function (e) {
                     {
                         role: "rowgroup",
                         [ep.uQ]: e,
-                        className: s()(eL.uW, null == i ? void 0 : Y(ez(i)), {
+                        className: s()(ew.uW, null == i ? void 0 : Y(ez(i)), {
                             [eO.ES]: r,
                             [eO.yW]: r && !ei(e - 1),
                             [eO.Mk]: ed(e),
@@ -446,7 +446,7 @@ let eQ = function (e) {
         eV = (0, S.Fk)({
             activeCategoryIndex: M,
             isScrolling: P,
-            listRef: L,
+            listRef: w,
             onActiveCategoryIndexChange: p.LW.setActiveCategoryIndex,
             scrollOffset: 20,
             searchQuery: z,
@@ -457,39 +457,39 @@ let eQ = function (e) {
             },
             [eV, ey],
         );
-    ((0, S.FV)({ searchQuery: z, activeCategoryIndex: M, listRef: L }),
+    ((0, S.FV)({ searchQuery: z, activeCategoryIndex: M, listRef: w }),
         i.useImperativeHandle(
             O,
             () => ({
                 scrollTo: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return L.current?.scrollTo(...t);
+                    return w.current?.scrollTo(...t);
                 },
                 scrollToSync: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return L.current?.scrollToSync(...t);
+                    return w.current?.scrollToSync(...t);
                 },
-                getRowDescriptors: () => L.current?.getRowDescriptors() ?? [],
-                getSectionDescriptors: () => L.current?.getSectionDescriptors() ?? [],
+                getRowDescriptors: () => w.current?.getRowDescriptors() ?? [],
+                getSectionDescriptors: () => w.current?.getSectionDescriptors() ?? [],
                 scrollToSectionTop: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return L.current?.scrollToSectionTop(...t);
+                    return w.current?.scrollToSectionTop(...t);
                 },
                 scrollRowIntoView: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return L.current?.scrollRowIntoView(...t);
+                    return w.current?.scrollRowIntoView(...t);
                 },
                 getScrollerNode: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return L.current?.getScrollerNode(...t);
+                    return w.current?.getScrollerNode(...t);
                 },
                 scrollIntoViewNode: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return L.current?.scrollIntoViewNode(...t);
+                    return w.current?.scrollIntoViewNode(...t);
                 },
                 getListDimensions: function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    return L.current?.getListDimensions(...t) ?? { height: -1, totalHeight: -1 };
+                    return w.current?.getListDimensions(...t) ?? { height: -1, totalHeight: -1 };
                 },
             }),
             [],
@@ -516,7 +516,7 @@ let eQ = function (e) {
                       stickyHeaders: !0,
                       renderListHeader: eQ,
                       listHeaderHeight: R?.height,
-                      ref: L,
+                      ref: w,
                   }),
                   (0, l.jsx)(eh.A, { children: eC }),
               ],
@@ -583,7 +583,7 @@ function e5(e) {
                 onClick: (e) => {
                     ((0, en.t_)(e, {
                         location: { page: ej.liQ.SOUNDBOARD_POPOUT },
-                        tab: ew.kx.SOUNDBOARD,
+                        tab: eL.kx.SOUNDBOARD,
                         section: (0, Z.A)(m.type),
                         categoryIndex: n,
                         numCategories: r.length,
@@ -830,7 +830,7 @@ function tb(e) {
             currentUser: Y,
             handleSelectItem: J,
             openPremiumUpsellForSound: ee,
-        } = (0, w.A)({
+        } = (0, L.A)({
             channel: n,
             onClose: d,
             onSelect: h,
@@ -870,12 +870,12 @@ function tb(e) {
     let eg = (0, _.Ip)(eu, ep, H),
         ex = i.useMemo(() => eg.filter((e) => e.items.length > 0), [eg]),
         eS = "" !== H,
-        eE = L.b0.useSetting(),
+        eE = w.b0.useSetting(),
         ey = i.useMemo(() => new Set(eE.filter((e) => e !== ty)), [eE]),
         eC = i.useCallback(
             (e) => {
                 let t = Array.from(e);
-                L.b0.updateSetting(eE.includes(ty) ? [...t, ty] : t);
+                w.b0.updateSetting(eE.includes(ty) ? [...t, ty] : t);
             },
             [eE],
         ),
@@ -909,8 +909,8 @@ function tb(e) {
             itemNodeMargin: eM,
         }),
         {
-            gridDispatch: ew,
-            getItemProps: eL,
+            gridDispatch: eL,
+            getItemProps: ew,
             getRowProps: eD,
             gridContainerProps: eW,
             handleGridContainerKeyDown: eB,
@@ -929,10 +929,10 @@ function tb(e) {
                 (e) => {
                     null != e &&
                         e.source !== x.t.GRID_NAVIGATOR_EVENT &&
-                        ew({ type: o.n.SET_FOCUSED_POSITION, x: e.columnIndex, y: e.rowIndex });
+                        eL({ type: o.n.SET_FOCUSED_POSITION, x: e.columnIndex, y: e.rowIndex });
                 },
             ),
-        [ew],
+        [eL],
     );
     let eG = (0, u.bG)([D.A], () => D.A.getMediaSessionId()),
         eK = i.useMemo(() => (0, N.A)(eu), [eu]);
@@ -1011,7 +1011,7 @@ function tb(e) {
                         expressionsGrid: ek,
                         rowCount: e_,
                         rowCountBySection: ej,
-                        getItemProps: eL,
+                        getItemProps: ew,
                         getRowProps: eD,
                         onSelectItem: J,
                         channel: n,

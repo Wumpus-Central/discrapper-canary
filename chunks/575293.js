@@ -55,7 +55,7 @@ function P(e) {
         defaultComponent: (0, l.jsx)(s, { className: j.p }),
     });
 }
-function w(e) {
+function L(e) {
     let { guildId: t, channel: n, className: r } = e,
         { channelAction: c, completed: x } = (0, N.j4)(t, n),
         S = (0, N.Lr)(t, c?.channelId),
@@ -64,18 +64,18 @@ function w(e) {
         C = (0, d.r)(h.A.colors.WHITE),
         v = R[(0, E.C)()],
         [T, k] = i.useState(!1),
-        [w] = i.useState(new a.A.Value(0)),
-        [L] = i.useState(new a.A.Value(0));
+        [L] = i.useState(new a.A.Value(0)),
+        [w] = i.useState(new a.A.Value(0));
     (i.useEffect(() => {
         x
-            ? a.A.timing(w, { toValue: 0, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !A }).start(() =>
+            ? a.A.timing(L, { toValue: 0, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !A }).start(() =>
                   k(!0),
               )
-            : a.A.timing(w, { toValue: 1, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
-    }, [x, w, A, y]),
+            : a.A.timing(L, { toValue: 1, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
+    }, [x, L, A, y]),
         i.useEffect(() => {
-            x && T && a.A.timing(L, { toValue: 1, duration: 350 * !y, easing: a.A.Easing.quad, delay: 400 }).start();
-        }, [x, L, T, y]));
+            x && T && a.A.timing(w, { toValue: 1, duration: 350 * !y, easing: a.A.Easing.quad, delay: 400 }).start();
+        }, [x, w, T, y]));
     let D = i.useCallback(() => {
         null != S && (0, I.qo)(t, S.channelId);
     }, [t, S]);
@@ -86,7 +86,7 @@ function w(e) {
               children:
                   T && null != S
                       ? (0, l.jsx)(a.A.div, {
-                            style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
+                            style: { marginBottom: w.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
                             children: (0, l.jsxs)(f.D, {
                                 className: s()(j.vK, j.vk, { [j.pJ]: n.isForumChannel() }),
                                 onClick: D,
@@ -120,7 +120,7 @@ function w(e) {
                         })
                       : (0, l.jsxs)(a.A.div, {
                             className: s()(j.vK, { [j.pJ]: n.isForumChannel() }),
-                            style: { marginBottom: w.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
+                            style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
                             children: [
                                 (0, l.jsx)(P, {
                                     channelId: c.channelId,
@@ -166,7 +166,7 @@ n.d(
                 s = (0, o.bG)([A.Ay], () => A.Ay.getSelfMember(t)?.isPending === !0),
                 a = (0, N.jY)(t),
                 u = (0, o.bG)([C.A], () => C.A.getGuild(t)?.features.has(k.GuildFeatures.GUILD_SERVER_GUIDE));
-            return a || s || !r || !u ? null : (0, l.jsx)(w, { guildId: t, channel: n, className: i });
+            return a || s || !r || !u ? null : (0, l.jsx)(L, { guildId: t, channel: n, className: i });
         },
     },
 );

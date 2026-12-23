@@ -1,4 +1,4 @@
-(n.d(t, { A: () => L }), n(321073));
+(n.d(t, { A: () => w }), n(321073));
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -52,7 +52,7 @@ function _(e) {
             },
             [p.length, _, n.name, t, j],
         ),
-        w = i.useCallback(
+        L = i.useCallback(
             (e) => {
                 u(!1);
                 let t = e.dataTransfer?.files[0];
@@ -66,14 +66,14 @@ function _(e) {
             null == c &&
                 (e?.addEventListener("dragover", R, !1),
                 e?.addEventListener("dragleave", O, !1),
-                e?.addEventListener("drop", w, !1)),
+                e?.addEventListener("drop", L, !1)),
             () => {
                 (e?.removeEventListener("dragover", R, !1),
                     e?.removeEventListener("dragleave", O, !1),
-                    e?.removeEventListener("drop", w, !1));
+                    e?.removeEventListener("drop", L, !1));
             }
         );
-    }, [c, R, O, w]),
+    }, [c, R, O, L]),
     null != c)
         ? (0, l.jsx)(N.A, {
               channelId: t,
@@ -140,7 +140,7 @@ var j = n(652215),
     R = n(714731),
     O = n(969490);
 let P = [];
-function w(e) {
+function L(e) {
     let { channelId: t, type: n, ignoreUploadId: r, smallAttachments: E = !1 } = e,
         y = (0, u.bG)([f.Ay], () => f.Ay.keyboardModeEnabled),
         A = (0, m.A)("attachments", o.Gl.HORIZONTAL),
@@ -156,7 +156,7 @@ function w(e) {
             return { isApplicationCommand: !0, commandOptions: e.options, commandOptionStates: n };
         }),
         T = i.useMemo(() => b?.filter((e) => e.type === h.n4.ATTACHMENT && v?.[e.name]?.hasValue) ?? [], [b, v]),
-        [k, w] = i.useState([]);
+        [k, L] = i.useState([]);
     i.useEffect(() => {
         function e() {
             d.A.clearAll(t, n.drafts.type);
@@ -166,10 +166,10 @@ function w(e) {
             () => c.h.unsubscribe("APPLICATION_COMMAND_SET_ACTIVE_COMMAND", e)
         );
     }, [t, n]);
-    let L = i.useCallback(() => {
+    let w = i.useCallback(() => {
         A.focusFirstVisibleItem();
     }, [A]);
-    (0, x.Vo)({ event: j.jej.FOCUS_ATTACHMENT_AREA, handler: L });
+    (0, x.Vo)({ event: j.jej.FOCUS_ATTACHMENT_AREA, handler: w });
     let D = { isApplicationCommand: I, previousUploadOptions: k, uploadOptions: T },
         M = i.useRef(D);
     (i.useEffect(() => {
@@ -185,7 +185,7 @@ function w(e) {
                     e.forEach((e) => {
                         d.A.remove(t, e.name, n.drafts.type);
                     }),
-                    w(i));
+                    L(i));
             }
         }, [t, T.length, n]));
     let U = C.filter((e) => e.id !== r);
@@ -221,7 +221,7 @@ function w(e) {
               }),
           });
 }
-let L = i.memo(function (e) {
+let w = i.memo(function (e) {
     let { channelId: t, type: n, canAttachFiles: i, ignoreUploadId: r, smallAttachments: s = !1 } = e;
-    return i ? (0, l.jsx)(w, { channelId: t, type: n, ignoreUploadId: r, smallAttachments: s }) : null;
+    return i ? (0, l.jsx)(L, { channelId: t, type: n, ignoreUploadId: r, smallAttachments: s }) : null;
 });

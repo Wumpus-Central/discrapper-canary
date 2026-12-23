@@ -1,48 +1,48 @@
-var l = n(855986),
-    r = n(73153),
-    i = n(811587),
-    a = n(505807);
-let s = { byProject: {} },
-    u = s;
+var l = t(855986),
+    i = t(73153),
+    a = t(811587),
+    r = t(505807);
+let u = { byProject: {} },
+    s = u;
 function o(e) {
-    if (null == u.byProject[e]) return !1;
-    let { [e]: t, ...n } = u.byProject;
-    return ((u = { byProject: n }), !0);
+    if (null == s.byProject[e]) return !1;
+    let { [e]: n, ...t } = s.byProject;
+    return ((s = { byProject: t }), !0);
 }
-class c extends l.Ay.PersistedStore {
+class d extends l.Ay.PersistedStore {
     static displayName = "ConjurePendingViewPlacementStore";
     static persistKey = "ConjurePendingViewPlacement";
     initialize() {
-        u = s;
+        s = u;
     }
     getState() {
-        return u;
+        return s;
     }
     getPending(e) {
-        return u.byProject[e] ?? null;
+        return s.byProject[e] ?? null;
     }
 }
-let d = new c(r.h, {
+let c = new d(i.h, {
     CONJURE_PENDING_VIEW_PLACEMENT_SET: function (e) {
-        let { projectId: t, placement: n } = e;
-        if (null == n) return o(t);
-        let l = u.byProject[t];
+        let { projectId: n, placement: t } = e;
+        if (null == t) return o(n);
+        let l = s.byProject[n];
         return (
-            (l?.activity !== n.activity || l.voiceChannel !== n.voiceChannel) &&
-            ((u = { byProject: { ...u.byProject, [t]: n } }), !0)
+            (l?.activity !== t.activity || l.voiceChannel !== t.voiceChannel) &&
+            ((s = { byProject: { ...s.byProject, [n]: t } }), !0)
         );
     },
     CONJURE_PROJECT_PUBLISH_STATUS_UPDATE: function (e) {
-        let { projectId: t, publishState: n, views: l } = e,
-            r = u.byProject[t];
-        if (null == r || null == l) return !1;
-        let s = (e) =>
+        let { projectId: n, publishState: t, views: l } = e,
+            i = s.byProject[n];
+        if (null == i || null == l) return !1;
+        let u = (e) =>
             null != e &&
-            !l.views.some((t) => {
-                let { id: n } = t;
-                return n === e;
+            !l.views.some((n) => {
+                let { id: t } = n;
+                return t === e;
             });
-        return s(r.activity) || s(r.voiceChannel) ? o(t) : !!(0, i.lE)(n) && !(0, a.T)(l, r) && o(t);
+        return u(i.activity) || u(i.voiceChannel) ? o(n) : !!(0, a.lE)(t) && !(0, r.T)(l, i) && o(n);
     },
 });
-n.d(t, {}, { A: d });
+t.d(n, {}, { A: c });

@@ -18,8 +18,8 @@ var i = n(477900),
     f = n(192308),
     j = n(534514),
     N = n(43990),
-    C = n(695366),
-    v = n(404778),
+    v = n(695366),
+    C = n(404778),
     E = n(289873),
     I = n(287912),
     T = n(579872),
@@ -438,7 +438,7 @@ function ec(e) {
                                     (0, i.jsxs)("div", {
                                         className: ei.TJ,
                                         children: [
-                                            (0, i.jsx)(C.CircleErrorIcon, {
+                                            (0, i.jsx)(v.CircleErrorIcon, {
                                                 size: "custom",
                                                 width: 20,
                                                 height: 20,
@@ -452,7 +452,7 @@ function ec(e) {
                                     }),
                             ],
                         }),
-                        (0, i.jsx)(v.c, { className: ei.zN }),
+                        (0, i.jsx)(C.c, { className: ei.zN }),
                     ],
                 });
             if (2 === t)

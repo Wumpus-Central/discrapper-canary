@@ -1,4 +1,4 @@
-(n.d(t, { i2: () => U, t3: () => k, R: () => H, Ay: () => Z }), n(321073));
+(n.d(t, { i2: () => U, t3: () => z, R: () => H, Ay: () => Z }), n(321073));
 var i = n(477900),
     r = n(582128),
     l = n(855986),
@@ -80,8 +80,8 @@ var R = n(652215),
     O = n(887995),
     M = n(146587),
     D = n(215380),
-    z = n(255324);
-let k = [
+    k = n(255324);
+let z = [
     R.uss.VOICE_V3,
     R.uss.QUICK_ACTIONS,
     R.uss.NOTIFICATIONS,
@@ -94,11 +94,11 @@ let k = [
 function P(e) {
     let { icon: t, label: n, description: r, checked: l, onChange: a } = e;
     return (0, i.jsxs)("div", {
-        className: z.nM,
+        className: k.nM,
         children: [
-            (0, i.jsx)("div", { className: z.aL, children: t }),
+            (0, i.jsx)("div", { className: k.aL, children: t }),
             (0, i.jsx)("div", {
-                className: z.L6,
+                className: k.L6,
                 children: (0, i.jsx)(s.d, { label: n, description: r, checked: l, onChange: a }),
             }),
         ],
@@ -117,7 +117,7 @@ function V(e) {
 }
 function L(e) {
     let { project: t } = e;
-    return (0, i.jsx)(v.A, { project: t, size: 32, className: z.Z2 });
+    return (0, i.jsx)(v.A, { project: t, size: 32, className: k.Z2 });
 }
 function G(e) {
     return (0, l.bG)([A.A], () => (0, y.$5)(e, A.A), [e]);
@@ -154,12 +154,12 @@ function F(e) {
                   })(t, e, { modalContextKey: n }),
           })
         : (0, i.jsxs)("div", {
-              className: z.nM,
+              className: k.nM,
               children: [
-                  (0, i.jsx)("div", { className: z.aL, children: (0, i.jsx)(L, { project: t }) }),
+                  (0, i.jsx)("div", { className: k.aL, children: (0, i.jsx)(L, { project: t }) }),
                   (0, i.jsxs)(a.B, {
                       gap: 0,
-                      className: z.L6,
+                      className: k.L6,
                       children: [
                           (0, i.jsx)(o.E, {
                               variant: "body-md/medium",
@@ -218,7 +218,7 @@ function Z(e) {
         { onClose: s } = e,
         d = r.useMemo(
             () =>
-                k.flatMap((e) => {
+                z.flatMap((e) => {
                     let t = I.A[e];
                     return t?.label != null &&
                         null != t.description &&
@@ -236,9 +236,9 @@ function Z(e) {
             { owned: t ? n : W, server: (0, l.bG)([p.A], () => p.A.getServerProjects()) }),
         A = M.intl.string(M.t.cpT0Cq);
     return (0, i.jsx)(E.A, {
-        className: z.nd,
+        className: k.nd,
         children: (0, i.jsxs)("section", {
-            className: z.SV,
+            className: k.SV,
             "aria-labelledby": "overlay-widgets-panel-title",
             "data-testid": "overlay-widgets-panel",
             children: [

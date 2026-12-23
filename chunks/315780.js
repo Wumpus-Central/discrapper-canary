@@ -1,13 +1,13 @@
 var r = n(855986),
-    l = n(73153);
-let s = [],
+    s = n(73153);
+let l = [],
     i = new Map();
 class a extends r.Ay.Store {
     getActiveUserIds(e) {
-        return i.get(e) ?? s;
+        return i.get(e) ?? l;
     }
 }
-let o = new a(l.h, {
+let o = new a(s.h, {
     CONJURE_ACTIVE_USERS_SET: function (e) {
         let { projectId: t, userIds: n } = e;
         i.set(t, n);

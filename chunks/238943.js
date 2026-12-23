@@ -31,8 +31,8 @@ var l = n(477900),
 n(209932);
 var O = n(342296),
     P = n(734057),
-    w = n(317525),
-    L = n(994500),
+    L = n(317525),
+    w = n(994500),
     D = n(351906),
     M = n(287809),
     U = n(147036),
@@ -119,7 +119,7 @@ function $(e) {
 }
 function Z(e) {
     let { id: t, guildId: n, channelId: r } = e,
-        s = (0, o.bG)([w.A], () => (null != n ? w.A.getRole(n, t) : void 0)),
+        s = (0, o.bG)([L.A], () => (null != n ? L.A.getRole(n, t) : void 0)),
         a = (0, k.A)(n, t),
         u = (0, o.bG)([p.Ay], () => p.Ay.roleStyle),
         c = (0, R.X_)(n, s, s?.colorStrings),
@@ -164,7 +164,7 @@ function X(e) {
         s = "text",
         a = !0;
     return (null != n &&
-        ((r = (0, y.nc)(n) ? (0, g.m1)(n, M.default, L.A) : B.intl.string(B.t["/YzI63"])),
+        ((r = (0, y.nc)(n) ? (0, g.m1)(n, M.default, w.A) : B.intl.string(B.t["/YzI63"])),
         (s = (0, y.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
         (a = (0, A.Y)(n.type))),
     a)
@@ -174,7 +174,7 @@ function X(e) {
 function Y(e) {
     let { id: t, itemId: n, guildId: i } = e,
         r = (0, C.Q)(t),
-        s = (0, o.bG)([w.A], () => (0, C.f)(w.A, t, n, i), [t, n, i]);
+        s = (0, o.bG)([L.A], () => (0, C.f)(L.A, t, n, i), [t, n, i]);
     return (0, l.jsxs)(N.A, { iconType: t, children: [r, null != s && (0, l.jsx)(v.A, {}), s] });
 }
 function J(e) {

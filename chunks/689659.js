@@ -1,4 +1,4 @@
-n.exports = {
+d.exports = {
     l8: "tabBarItemContainer_QdesSd",
     y0: "leadingIconRow_QdesSd",
     iE: "leadingIcon_QdesSd",

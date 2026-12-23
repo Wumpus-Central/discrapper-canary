@@ -18,8 +18,8 @@ var i = n(477900),
     f = n(576705),
     j = n(495273),
     N = n(317525),
-    C = n(146587);
-function v(e, t) {
+    v = n(146587);
+function C(e, t) {
     return (0, j.N8)(e, t) ? "@everyone" : (N.A.getRole(e, t)?.name ?? "role");
 }
 var E = n(542580),
@@ -72,7 +72,7 @@ function $(e) {
     let { isSelected: t, itemValue: n, onClick: l } = e,
         s = n ? Z.cw : Z.Xg,
         a = n ? q.CheckmarkLargeIcon : Q.XSmallIcon,
-        r = n ? C.intl.string(C.t.RzDfSk) : C.intl.string(C.t["6639O5"]),
+        r = n ? v.intl.string(v.t.RzDfSk) : v.intl.string(v.t["6639O5"]),
         o = (0, Y.Gx)({ isSelected: t, label: r });
     return (0, i.jsx)(w.D, {
         className: F()(Z.AS, s, { [Z.wH]: t }),
@@ -209,9 +209,9 @@ function en(e) {
                 s
                     ? n.canWrite ||
                       (n.type === x.RA.USER
-                          ? (t = n.id === U.default.getId() ? C.intl.string(C.t["1VF/0x"]) : C.intl.string(C.t.P1GnEd))
-                          : n.type === x.RA.ROLE && (t = C.intl.string(C.t.mcAijf)))
-                    : (t = null != l ? C.intl.string(C.t.tybdas) : C.intl.string(C.t["z2hjk/"])),
+                          ? (t = n.id === U.default.getId() ? v.intl.string(v.t["1VF/0x"]) : v.intl.string(v.t.P1GnEd))
+                          : n.type === x.RA.ROLE && (t = v.intl.string(v.t.mcAijf)))
+                    : (t = null != l ? v.intl.string(v.t.tybdas) : v.intl.string(v.t["z2hjk/"])),
                 { isRemovable: s && (null != l || !a), isUpdateRestricted: r, lockReason: t }
             );
         })({ overwrite: r, guildId: t.id, commandId: n, hasAccessToMutatePermissions: u }),
@@ -244,8 +244,8 @@ function en(e) {
         }),
         N = (0, i.jsx)(k.A, {
             targetElementRef: f,
-            title: C.intl.string(C.t.ufFDiC),
-            body: C.intl.format(C.t.pW4Crz, {
+            title: v.intl.string(v.t.ufFDiC),
+            body: v.intl.format(v.t.pW4Crz, {
                 botName: m,
                 link: "https://discord.com/blog/welcome-to-the-new-era-of-discord-apps/",
             }),
@@ -272,7 +272,7 @@ function en(e) {
                                   className: ee.ys,
                                   children: (0, i.jsx)(w.D, {
                                       className: ee.od,
-                                      "aria-label": C.intl.string(C.t.mT0CQM),
+                                      "aria-label": v.intl.string(v.t.mT0CQM),
                                       onClick: a,
                                       children: (0, i.jsx)(L.TrashIcon, {
                                           size: "md",
@@ -295,18 +295,18 @@ var ei = n(157559),
     el = n(975571);
 function es(e, t) {
     ei.A.show({
-        title: C.intl.string(C.t.vElC9b),
+        title: v.intl.string(v.t.vElC9b),
         body: (function (e, t) {
             switch (e) {
                 case 0:
-                    return C.intl.format(C.t["/S6f5y"], {});
+                    return v.intl.format(v.t["/S6f5y"], {});
                 case 1:
-                    return C.intl.format(C.t.EBhv4R, { name: t });
+                    return v.intl.format(v.t.EBhv4R, { name: t });
                 case 2:
-                    return C.intl.format(C.t["59Dbw0"], { name: t });
+                    return v.intl.format(v.t["59Dbw0"], { name: t });
             }
         })(e, t),
-        cancelText: C.intl.string(C.t.psXQHP),
+        cancelText: v.intl.string(v.t.psXQHP),
         onCancel() {
             window.open(el.A.getArticleURL(T.MVz.APPLICATION_COMMAND_PERMISSIONS_LOCKOUT));
         },
@@ -410,9 +410,9 @@ function eo(e) {
                                     let n = t[i[0]];
                                     return n.type === x.RA.USER
                                         ? { action: 0, name: null }
-                                        : { action: 1, name: v(e, n.id) };
+                                        : { action: 1, name: C(e, n.id) };
                                 }
-                                return { action: 2, name: v(e, Object.values(n)[0].id) };
+                                return { action: 2, name: C(e, Object.values(n)[0].id) };
                             })(i, s, e, n);
                             c(t, l);
                             return;
@@ -425,8 +425,8 @@ function eo(e) {
                 w = O >= 0,
                 L = null;
             u
-                ? w && (L = C.intl.string(C.t["XTwtW/"]))
-                : (L = null != n ? C.intl.string(C.t.tybdas) : C.intl.string(C.t["z2hjk/"]));
+                ? w && (L = v.intl.string(v.t["XTwtW/"]))
+                : (L = null != n ? v.intl.string(v.t.tybdas) : v.intl.string(v.t["z2hjk/"]));
             let R = d?.defaultMemberPermissions ?? null;
             return (
                 null != R && g.aI(R, A.Cq) && (R = T.xBc.ADMINISTRATOR),
@@ -461,11 +461,11 @@ function eo(e) {
                     (0, i.jsx)(t, {
                         editPermissions: R,
                         guildId: j,
-                        headerText: C.intl.string(C.t["i1c+kV"]),
+                        headerText: v.intl.string(v.t["i1c+kV"]),
                         hasMemberSearch: !1,
                         overwrittenKeys: e,
                         search: d.HB,
-                        searchPlaceholderText: C.intl.string(C.t["TLQo/i"]),
+                        searchPlaceholderText: v.intl.string(v.t["TLQo/i"]),
                         selectedPermissionCount: O,
                         ...n,
                     });
@@ -482,10 +482,10 @@ function eo(e) {
                         editPermissions: R,
                         guildId: j,
                         hasMemberSearch: !0,
-                        headerText: C.intl.string(C.t["56jRn8"]),
+                        headerText: v.intl.string(v.t["56jRn8"]),
                         overwrittenKeys: e,
                         search: d.oR,
-                        searchPlaceholderText: C.intl.string(C.t.wAfO5Y),
+                        searchPlaceholderText: v.intl.string(v.t.wAfO5Y),
                         selectedPermissionCount: O,
                         ...n,
                     });
@@ -501,17 +501,17 @@ function eo(e) {
         H = [
             {
                 buttonClick: B,
-                buttonText: C.intl.string(C.t["56jRn8"]),
-                noneSelectedText: C.intl.string(C.t.C0rYfq),
+                buttonText: v.intl.string(v.t["56jRn8"]),
+                noneSelectedText: v.intl.string(v.t.C0rYfq),
                 overwrites: L,
-                title: null == u ? C.intl.string(C.t["vPWe++"]) : C.intl.string(C.t["1jLVGB"]),
+                title: null == u ? v.intl.string(v.t["vPWe++"]) : v.intl.string(v.t["1jLVGB"]),
             },
             {
                 buttonClick: U,
-                buttonText: C.intl.string(C.t["i1c+kV"]),
-                noneSelectedText: C.intl.string(C.t["UBJhC/"]),
+                buttonText: v.intl.string(v.t["i1c+kV"]),
+                noneSelectedText: v.intl.string(v.t["UBJhC/"]),
                 overwrites: w,
-                title: null == u ? C.intl.string(C.t.OGiMXJ) : C.intl.string(C.t.Ujbaqm),
+                title: null == u ? v.intl.string(v.t.OGiMXJ) : v.intl.string(v.t.Ujbaqm),
             },
         ];
     return (0, i.jsxs)(l.Fragment, {
@@ -519,7 +519,7 @@ function eo(e) {
             _ > 0
                 ? (0, i.jsx)(a.w, {
                       type: "warning",
-                      message: C.intl.format(C.t["B/dFBH"], { removeCount: _ }),
+                      message: v.intl.format(v.t["B/dFBH"], { removeCount: _ }),
                       role: "status",
                   })
                 : null,
@@ -528,12 +528,12 @@ function eo(e) {
                       className: er.Yg,
                       children: [
                           (0, i.jsx)(r.CircleInformationIcon, { size: "sm", color: "currentColor", className: er.Kk }),
-                          (0, i.jsx)("span", { className: er.iU, children: C.intl.format(C.t["2889Gq"], {}) }),
+                          (0, i.jsx)("span", { className: er.iU, children: v.intl.format(v.t["2889Gq"], {}) }),
                           (0, i.jsx)(o.$, {
                               variant: "secondary",
                               size: "sm",
                               onClick: D,
-                              text: C.intl.string(C.t["HO/oXl"]),
+                              text: v.intl.string(v.t["HO/oXl"]),
                           }),
                       ],
                   })

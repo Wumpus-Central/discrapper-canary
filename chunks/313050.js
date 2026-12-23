@@ -30,8 +30,8 @@ var l = n(477900),
     R = n(576705),
     O = n(351906),
     P = n(287809),
-    w = n(31498),
-    L = n(116903),
+    L = n(31498),
+    w = n(116903),
     D = n(741918),
     M = n(267102),
     U = n(652215),
@@ -50,7 +50,7 @@ function G(e) {
         en = i.useRef(null),
         [el, ei, er] = (function (e, t, n) {
             let { channel: l, type: r } = e,
-                [s, a] = i.useState(() => (0, w.Ur)()),
+                [s, a] = i.useState(() => (0, L.Ur)()),
                 u = (0, N.A)(),
                 c = (0, o.bG)([j.Ay, P.default], () => {
                     let e = P.default.getCurrentUser();
@@ -96,7 +96,7 @@ function G(e) {
                             (u.setFocus(e.toString()), r?.(e));
                         }
                     }
-                    let u = (0, L.Ay)({
+                    let u = (0, w.Ay)({
                             id: t,
                             isEnabled: l.isVisible,
                             orientation: D.Gl.VERTICAL,
@@ -124,7 +124,7 @@ function G(e) {
                 x = e.editorRef.current?.getCurrentWord(),
                 S = e.editorRef.current?.getSlateEditor(),
                 E = null;
-            null != S && (E = _.VW.getSelectedParentOfType(S, w.mk)?.[0] ?? null);
+            null != S && (E = _.VW.getSelectedParentOfType(S, L.mk)?.[0] ?? null);
             let y = {
                     ...e,
                     navigator: g,
@@ -148,7 +148,7 @@ function G(e) {
                             ? (0, v.AA)({ [m.name]: e.editorRef.current?.getCurrentCommandOptionValue() ?? [] }, m.name)
                             : "",
                 },
-                [A] = i.useState(() => new w.Ay(y));
+                [A] = i.useState(() => new L.Ay(y));
             return (
                 i.useEffect(() => {
                     A.updateProps(y);

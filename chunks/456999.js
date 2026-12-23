@@ -32,12 +32,12 @@ var x = t(633075),
     R = t(627363),
     _ = t(587895),
     M = t(928658);
-function W(e, n, t) {
+function S(e, n, t) {
     t?.conjureProjectId != null ? (0, M.r3)({ application: t, entrypoint: "user_profile_widget" }) : (0, M.GJ)(e, n);
 }
-var O = t(146587),
-    G = t(216473);
-function S(e) {
+var W = t(146587),
+    O = t(216473);
+function G(e) {
     let { widget: n, userId: t, className: r, menuItems: s } = e,
         o = i.useRef(null);
     function d() {
@@ -45,9 +45,9 @@ function S(e) {
             if (!(n instanceof x.R)) return (0, M.GJ)(e, n);
             let { applicationId: t } = n;
             _.A.isHydrated(t)
-                ? W(e, n, _.A.getApplication(t))
+                ? S(e, n, _.A.getApplication(t))
                 : R.Ay.fetchApplication(t)
-                      .then(() => W(e, n, _.A.getApplication(t)))
+                      .then(() => S(e, n, _.A.getApplication(t)))
                       .catch(() => (0, M.GJ)(e, n));
         })(t, n);
     }
@@ -65,7 +65,7 @@ function S(e) {
                     ((0, w.Z_)(), n());
                 },
                 onSelect: () => {},
-                "aria-label": O.intl.string(O.t.xpSHSk),
+                "aria-label": W.intl.string(W.t.xpSHSk),
                 children: (0, l.jsxs)(k.rX, {
                     children: [
                         s,
@@ -73,7 +73,7 @@ function S(e) {
                             k.Dr,
                             {
                                 id: "flag-widget",
-                                label: O.intl.string(O.t.D4GvHE),
+                                label: W.intl.string(W.t.D4GvHE),
                                 action: d,
                                 color: "danger",
                                 icon: T.FlagIcon,
@@ -89,8 +89,8 @@ function S(e) {
             (0, l.jsx)(D.D, {
                 ...e,
                 innerRef: o,
-                "aria-label": O.intl.string(O.t.xpSHSk),
-                className: a()(G.x, r),
+                "aria-label": W.intl.string(W.t.xpSHSk),
+                className: a()(O.x, r),
                 children: (0, l.jsx)(P.MoreHorizontalIcon, { size: "sm", color: "currentColor" }),
             }),
     });
@@ -128,7 +128,7 @@ function H(e) {
                                 (0, l.jsx)(v.N, {
                                     variant: null != m ? "neutral" : "primary",
                                     className: L.Pf,
-                                    "aria-label": O.intl.string(O.t.ceMCll),
+                                    "aria-label": W.intl.string(W.t.ceMCll),
                                 }),
                         ],
                     }),
@@ -149,7 +149,7 @@ function U(e) {
           : s !== r
             ? (0, l.jsx)("div", {
                   className: L.o1,
-                  children: (0, l.jsx)(S, {
+                  children: (0, l.jsx)(G, {
                       widget: n,
                       userId: r,
                       className: L.AQ,
@@ -189,7 +189,7 @@ function K(e) {
     return (0, l.jsxs)("div", {
         ref: g,
         className: a()(B.wX, { [B.A]: b, [B.Ze]: A, [B.Id]: I }),
-        "aria-label": O.intl.formatToPlainString(O.t.YLczh4, { positionNumber: n + 1 }),
+        "aria-label": W.intl.formatToPlainString(W.t.YLczh4, { positionNumber: n + 1 }),
         children: [(0, l.jsx)(j.A, { buttonRef: u, widget: t, className: B.vn, additionalMenuItems: r }), s],
     });
 }

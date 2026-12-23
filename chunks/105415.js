@@ -69,13 +69,13 @@ function j(e) {
         k = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         _ = (0, i.bG)([d.default], () => d.default.getCurrentUser()),
         j = f.Ay.isPremium(_, b.PremiumTypes.TIER_2),
-        [R, O, P, w] = (0, i.yK)([m.A], () => [
+        [R, O, P, L] = (0, i.yK)([m.A], () => [
             m.A.getSounds(),
             m.A.getFavorites(),
             m.A.getFrequentlyUsedSoundIds(),
             m.A.isFetching(),
         ]),
-        L = (0, C.IJ)(),
+        w = (0, C.IJ)(),
         D = (0, A.Y)(e, !1),
         M = (0, i.yK)([o.A], () => {
             let e = [];
@@ -150,7 +150,7 @@ function j(e) {
               {
                   categories: i,
                   availableSounds: R.get("0") ?? I.pD,
-                  isFetching: w,
+                  isFetching: L,
                   soundCounts: { favoriteSoundCount: 0, unlockedCustomSoundCount: 0, lockedCustomSoundCount: 0 },
               })
             : (null != B &&
@@ -211,7 +211,7 @@ function j(e) {
                       currentGuildHasAddPermissions: F,
                       allSounds: R,
                       filterOutEmptyCurrentGuild: t,
-                      sortSoundsFn: L,
+                      sortSoundsFn: w,
                   }),
               U || T(i, R),
               !(function (e) {
@@ -226,7 +226,7 @@ function j(e) {
                               items: n,
                           });
                   }
-              })({ sections: i, guilds: M, currentGuildId: V?.id, allSounds: R, hasNitro: j, sortSoundsFn: L }),
+              })({ sections: i, guilds: M, currentGuildId: V?.id, allSounds: R, hasNitro: j, sortSoundsFn: w }),
               U && T(i, R),
               i.forEach((t) => {
                   t.categoryInfo.type === p.Cx.GUILD &&
@@ -235,10 +235,10 @@ function j(e) {
               {
                   categories: i,
                   availableSounds: Array.from(R.values()).flat(),
-                  isFetching: w,
+                  isFetching: L,
                   soundCounts: { favoriteSoundCount: O.size, unlockedCustomSoundCount: e, lockedCustomSoundCount: l },
               });
-    }, [D, R, O, !0, V, F, t, U, M, k, w, j, L, W, B, K, n]);
+    }, [D, R, O, !0, V, F, t, U, M, k, L, j, w, W, B, K, n]);
 }
 function R(e, t, n) {
     return l.useMemo(

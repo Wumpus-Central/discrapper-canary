@@ -130,8 +130,8 @@ let O = new R(I.h, {
     },
 });
 var P = n(173660),
-    w = n(24898),
-    L = n(994500),
+    L = n(24898),
+    w = n(994500),
     D = n(287809),
     M = n(977997),
     U = n(562153),
@@ -348,9 +348,9 @@ function ef(e) {
         f = (function (e) {
             let { playedByUserIds: t, guildId: n, channelId: l } = e,
                 i = t.size,
-                r = (0, u.yK)([D.default, L.A], () =>
+                r = (0, u.yK)([D.default, w.A], () =>
                     W()(Array.from(t))
-                        .reject((e) => L.A.isBlockedOrIgnored(e))
+                        .reject((e) => w.A.isBlockedOrIgnored(e))
                         .take(3)
                         .map((e) => {
                             let t = D.default.getUser(e);
@@ -557,8 +557,8 @@ function eA(e) {
             onDetailsMouseEnter: N,
             onDetailsMouseLeave: v,
         } = e,
-        { authorUser: T, mostRecentPlayedUser: k } = (0, u.cf)([D.default, L.A], () => {
-            let e = L.A.isBlockedOrIgnored(o ?? void 0);
+        { authorUser: T, mostRecentPlayedUser: k } = (0, u.cf)([D.default, w.A], () => {
+            let e = w.A.isBlockedOrIgnored(o ?? void 0);
             return {
                 authorUser: D.default.getUser(s),
                 mostRecentPlayedUser: e || s === o ? null : D.default.getUser(o),
@@ -587,7 +587,7 @@ function eA(e) {
                 });
             })({ guildId: t, channelId: n, echo: { sound: l, authorId: s, startedAt: I }, analyticsLocations: j });
     }, [j, s, T, n, P, t, l, I]);
-    let w = r.useCallback(() => {
+    let L = r.useCallback(() => {
             N(l.soundId);
         }, [N, l.soundId]),
         U = r.useCallback(() => {
@@ -619,7 +619,7 @@ function eA(e) {
                     let { setPopoutRef: r } = e;
                     return (0, i.jsx)("div", {
                         ref: r,
-                        onMouseEnter: w,
+                        onMouseEnter: L,
                         onMouseLeave: v,
                         children: (0, i.jsx)(ef, {
                             guildId: t,
@@ -635,7 +635,7 @@ function eA(e) {
                 children: () =>
                     (0, i.jsx)("div", {
                         ref: _,
-                        onMouseEnter: w,
+                        onMouseEnter: L,
                         onMouseLeave: v,
                         children: (0, i.jsx)(ey, { authorUser: T, mostRecentPlayedUser: k, guildId: t, channelId: n }),
                     }),
@@ -675,8 +675,8 @@ function eA(e) {
 function eC(e) {
     let { guildId: t, channelId: n } = e,
         { channel: l, isDeaf: s } = (0, u.cf)(
-            [b.A, w.Ay],
-            () => ({ channel: b.A.getChannel(n), isDeaf: w.Ay.isDeaf() }),
+            [b.A, L.Ay],
+            () => ({ channel: b.A.getChannel(n), isDeaf: L.Ay.isDeaf() }),
             [n],
         ),
         { mute: a, suppress: c } = (0, P.A)(l),

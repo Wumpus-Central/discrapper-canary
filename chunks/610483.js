@@ -71,8 +71,8 @@ var v = n(931664),
     R = n(841817),
     O = n(652215),
     P = n(522602),
-    w = n(287809),
-    L = n(927578),
+    L = n(287809),
+    w = n(927578),
     D = n(180039),
     M = n(530134),
     U = n(462180),
@@ -261,7 +261,7 @@ let J = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hove
             H = (0, d.dw)(),
             $ = [],
             Z = !x.isDM() || void 0 === x.recipients || x.recipients.length > 1,
-            Y = (0, s.bG)([w.default], () => (Z ? null : w.default.getUser(x.recipients[0]))),
+            Y = (0, s.bG)([L.default], () => (Z ? null : L.default.getUser(x.recipients[0]))),
             J = (function (e) {
                 let { channel: t, chatInputType: n } = e,
                     l = n.commands?.enabled ?? !1,
@@ -292,7 +292,7 @@ let J = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hove
             (p.gifts?.button != null &&
                 null == G &&
                 !H &&
-                (null == Y || L.Ay.isPremiumEligible(Y)) &&
+                (null == Y || w.Ay.isPremiumEligible(Y)) &&
                 $.push((0, l.jsx)(Q.A, { disabled: g, channel: x }, "gift")),
             p.gifs?.button != null &&
                 null == G &&

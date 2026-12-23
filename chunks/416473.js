@@ -1,9 +1,9 @@
 var r = n(975189),
-    l = n(303345);
-let s = new Map();
+    s = n(303345);
+let l = new Map();
 function i(e) {
-    let t = s.get(e);
-    null != t && (s.delete(e), clearTimeout(t.timeout), t.reject(Error("Publishing schedule response unavailable")));
+    let t = l.get(e);
+    null != t && (l.delete(e), clearTimeout(t.timeout), t.reject(Error("Publishing schedule response unavailable")));
 }
 n.d(
     t,
@@ -13,10 +13,10 @@ n.d(
             var n;
             return (
                 (n = { type: "set_publish_schedule", trigger: t, supports_errors: !0 }),
-                new Promise((t, l) => {
-                    if (s.has(e)) return void l(Error("Publishing schedule request already pending"));
+                new Promise((t, s) => {
+                    if (l.has(e)) return void s(Error("Publishing schedule request already pending"));
                     let a = setTimeout(() => i(e), 15e3);
-                    s.set(e, { resolve: t, reject: l, timeout: a });
+                    l.set(e, { resolve: t, reject: s, timeout: a });
                     try {
                         let t = (0, r.KY)(e);
                         if (null == t) throw Error("Not connected");
@@ -32,8 +32,8 @@ n.d(
             publish_schedule(e, t) {
                 let { schedule: n, error: r } = e,
                     { projectId: i } = t,
-                    a = s.get(i);
-                null != a && (s.delete(i), clearTimeout(a.timeout), null != r ? a.reject(new l.A(r)) : a.resolve(n));
+                    a = l.get(i);
+                null != a && (l.delete(i), clearTimeout(a.timeout), null != r ? a.reject(new s.A(r)) : a.resolve(n));
             },
         },
     },

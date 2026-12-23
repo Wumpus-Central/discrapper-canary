@@ -1,13 +1,13 @@
-var r = n(271434);
-((t.exports = function t(e, n, o) {
-    if ((r(n) || ((o = n || o), (n = [])), (o = o || {}), e instanceof RegExp)) {
+var i = n(271434);
+((t.exports = function t(e, n, r) {
+    if ((i(n) || ((r = n || r), (n = [])), (r = r || {}), e instanceof RegExp)) {
         var a,
-            u,
-            c = n,
-            p = e.source.match(/\((?!\?)/g);
-        if (p)
-            for (var f = 0; f < p.length; f++)
-                c.push({
+            s,
+            l = n,
+            u = e.source.match(/\((?!\?)/g);
+        if (u)
+            for (var f = 0; f < u.length; f++)
+                l.push({
                     name: f,
                     prefix: null,
                     delimiter: null,
@@ -17,154 +17,154 @@ var r = n(271434);
                     asterisk: !1,
                     pattern: null,
                 });
-        return ((e.keys = c), e);
+        return ((e.keys = l), e);
     }
-    if (r(e)) {
-        for (var v, h = n, d = o, m = [], y = 0; y < e.length; y++) m.push(t(e[y], h, d).source);
-        return (((v = RegExp("(?:" + m.join("|") + ")", s(d))).keys = h), v);
+    if (i(e)) {
+        for (var p, d = n, g = r, m = [], v = 0; v < e.length; v++) m.push(t(e[v], d, g).source);
+        return (((p = RegExp("(?:" + m.join("|") + ")", c(g))).keys = d), p);
     }
-    return ((a = n), l(i(e, (u = o)), a, u));
+    return ((a = n), h(o(e, (s = r)), a, s));
 }),
-    (t.exports.parse = i),
+    (t.exports.parse = o),
     (t.exports.compile = function (t, e) {
-        return u(i(t, e), e);
+        return s(o(t, e), e);
     }),
-    (t.exports.tokensToFunction = u),
-    (t.exports.tokensToRegExp = l));
-var o = RegExp(
+    (t.exports.tokensToFunction = s),
+    (t.exports.tokensToRegExp = h));
+var r = RegExp(
     "(\\\\.)|([\\/.])?(?:(?:\\:(\\w+)(?:\\(((?:\\\\.|[^\\\\()])+)\\))?|\\(((?:\\\\.|[^\\\\()])+)\\))([+*?])?|(\\*))",
     "g",
 );
-function i(t, e) {
-    for (var n, r = [], i = 0, a = 0, u = "", s = (e && e.delimiter) || "/"; null != (n = o.exec(t));) {
-        var l,
-            p,
+function o(t, e) {
+    for (var n, i = [], o = 0, a = 0, s = "", c = (e && e.delimiter) || "/"; null != (n = r.exec(t));) {
+        var h,
+            u,
             f = n[0],
-            v = n[1],
-            h = n.index;
-        if (((u += t.slice(a, h)), (a = h + f.length), v)) {
-            u += v[1];
+            p = n[1],
+            d = n.index;
+        if (((s += t.slice(a, d)), (a = d + f.length), p)) {
+            s += p[1];
             continue;
         }
-        var d = t[a],
+        var g = t[a],
             m = n[2],
-            y = n[3],
-            g = n[4],
-            x = n[5],
-            C = n[6],
-            _ = n[7];
-        u && (r.push(u), (u = ""));
-        var R = null != m && null != d && d !== m,
-            b = "+" === C || "*" === C,
-            E = "?" === C || "*" === C,
-            A = m || s,
-            w = g || x,
-            k = m || ("string" == typeof r[r.length - 1] ? r[r.length - 1] : "");
-        r.push({
-            name: y || i++,
+            v = n[3],
+            y = n[4],
+            b = n[5],
+            x = n[6],
+            w = n[7];
+        s && (i.push(s), (s = ""));
+        var _ = null != m && null != g && g !== m,
+            E = "+" === x || "*" === x,
+            S = "?" === x || "*" === x,
+            C = m || c,
+            T = y || b,
+            R = m || ("string" == typeof i[i.length - 1] ? i[i.length - 1] : "");
+        i.push({
+            name: v || o++,
             prefix: m || "",
-            delimiter: A,
-            optional: E,
-            repeat: b,
-            partial: R,
-            asterisk: !!_,
-            pattern: w
-                ? w.replace(/([=!:$\/()])/g, "\\$1")
-                : _
+            delimiter: C,
+            optional: S,
+            repeat: E,
+            partial: _,
+            asterisk: !!w,
+            pattern: T
+                ? T.replace(/([=!:$\/()])/g, "\\$1")
+                : w
                   ? ".*"
-                  : ((l = A),
-                    !(p = k) || p.indexOf(l) > -1
-                        ? "[^" + c(l) + "]+?"
-                        : c(p) + "|(?:(?!" + c(p) + ")[^" + c(l) + "])+?"),
+                  : ((h = C),
+                    !(u = R) || u.indexOf(h) > -1
+                        ? "[^" + l(h) + "]+?"
+                        : l(u) + "|(?:(?!" + l(u) + ")[^" + l(h) + "])+?"),
         });
     }
-    return (a < t.length && (u += t.substr(a)), u && r.push(u), r);
+    return (a < t.length && (s += t.substr(a)), s && i.push(s), i);
 }
 function a(t) {
     return encodeURI(t).replace(/[\/?#]/g, function (t) {
         return "%" + t.charCodeAt(0).toString(16).toUpperCase();
     });
 }
-function u(t, e) {
-    for (var n = Array(t.length), o = 0; o < t.length; o++)
-        "object" == typeof t[o] && (n[o] = RegExp("^(?:" + t[o].pattern + ")$", s(e)));
-    return function (e, o) {
-        for (var i = "", u = e || {}, c = (o || {}).pretty ? a : encodeURIComponent, s = 0; s < t.length; s++) {
-            var l,
-                p = t[s];
-            if ("string" == typeof p) {
-                i += p;
+function s(t, e) {
+    for (var n = Array(t.length), r = 0; r < t.length; r++)
+        "object" == typeof t[r] && (n[r] = RegExp("^(?:" + t[r].pattern + ")$", c(e)));
+    return function (e, r) {
+        for (var o = "", s = e || {}, l = (r || {}).pretty ? a : encodeURIComponent, c = 0; c < t.length; c++) {
+            var h,
+                u = t[c];
+            if ("string" == typeof u) {
+                o += u;
                 continue;
             }
-            var f = u[p.name];
+            var f = s[u.name];
             if (null == f)
-                if (p.optional) {
-                    p.partial && (i += p.prefix);
+                if (u.optional) {
+                    u.partial && (o += u.prefix);
                     continue;
-                } else throw TypeError('Expected "' + p.name + '" to be defined');
-            if (r(f)) {
-                if (!p.repeat)
+                } else throw TypeError('Expected "' + u.name + '" to be defined');
+            if (i(f)) {
+                if (!u.repeat)
                     throw TypeError(
-                        'Expected "' + p.name + '" to not repeat, but received `' + JSON.stringify(f) + "`",
+                        'Expected "' + u.name + '" to not repeat, but received `' + JSON.stringify(f) + "`",
                     );
                 if (0 === f.length)
-                    if (p.optional) continue;
-                    else throw TypeError('Expected "' + p.name + '" to not be empty');
-                for (var v = 0; v < f.length; v++) {
-                    if (((l = c(f[v])), !n[s].test(l)))
+                    if (u.optional) continue;
+                    else throw TypeError('Expected "' + u.name + '" to not be empty');
+                for (var p = 0; p < f.length; p++) {
+                    if (((h = l(f[p])), !n[c].test(h)))
                         throw TypeError(
                             'Expected all "' +
-                                p.name +
+                                u.name +
                                 '" to match "' +
-                                p.pattern +
+                                u.pattern +
                                 '", but received `' +
-                                JSON.stringify(l) +
+                                JSON.stringify(h) +
                                 "`",
                         );
-                    i += (0 === v ? p.prefix : p.delimiter) + l;
+                    o += (0 === p ? u.prefix : u.delimiter) + h;
                 }
                 continue;
             }
             if (
-                ((l = p.asterisk
+                ((h = u.asterisk
                     ? encodeURI(f).replace(/[?#]/g, function (t) {
                           return "%" + t.charCodeAt(0).toString(16).toUpperCase();
                       })
-                    : c(f)),
-                !n[s].test(l))
+                    : l(f)),
+                !n[c].test(h))
             )
-                throw TypeError('Expected "' + p.name + '" to match "' + p.pattern + '", but received "' + l + '"');
-            i += p.prefix + l;
+                throw TypeError('Expected "' + u.name + '" to match "' + u.pattern + '", but received "' + h + '"');
+            o += u.prefix + h;
         }
-        return i;
+        return o;
     };
 }
-function c(t) {
+function l(t) {
     return t.replace(/([.+*?=^!:${}()[\]|\/\\])/g, "\\$1");
 }
-function s(t) {
+function c(t) {
     return t && t.sensitive ? "" : "i";
 }
-function l(t, e, n) {
-    r(e) || ((n = e || n), (e = []));
-    for (var o, i = (n = n || {}).strict, a = !1 !== n.end, u = "", l = 0; l < t.length; l++) {
-        var p = t[l];
-        if ("string" == typeof p) u += c(p);
+function h(t, e, n) {
+    i(e) || ((n = e || n), (e = []));
+    for (var r, o = (n = n || {}).strict, a = !1 !== n.end, s = "", h = 0; h < t.length; h++) {
+        var u = t[h];
+        if ("string" == typeof u) s += l(u);
         else {
-            var f = c(p.prefix),
-                v = "(?:" + p.pattern + ")";
-            (e.push(p),
-                p.repeat && (v += "(?:" + f + v + ")*"),
-                (u += v =
-                    p.optional ? (p.partial ? f + "(" + v + ")?" : "(?:" + f + "(" + v + "))?") : f + "(" + v + ")"));
+            var f = l(u.prefix),
+                p = "(?:" + u.pattern + ")";
+            (e.push(u),
+                u.repeat && (p += "(?:" + f + p + ")*"),
+                (s += p =
+                    u.optional ? (u.partial ? f + "(" + p + ")?" : "(?:" + f + "(" + p + "))?") : f + "(" + p + ")"));
         }
     }
-    var h = c(n.delimiter || "/"),
-        d = u.slice(-h.length) === h;
+    var d = l(n.delimiter || "/"),
+        g = s.slice(-d.length) === d;
     return (
-        i || (u = (d ? u.slice(0, -h.length) : u) + "(?:" + h + "(?=$))?"),
-        a ? (u += "$") : (u += i && d ? "" : "(?=" + h + "|$)"),
-        ((o = RegExp("^" + u, s(n))).keys = e),
-        o
+        o || (s = (g ? s.slice(0, -d.length) : s) + "(?:" + d + "(?=$))?"),
+        a ? (s += "$") : (s += o && g ? "" : "(?=" + d + "|$)"),
+        ((r = RegExp("^" + s, c(n))).keys = e),
+        r
     );
 }

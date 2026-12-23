@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => v, Q9: () => M, W: () => L }), n(321073));
+(n.d(t, { Ay: () => v, Q9: () => M, W: () => w }), n(321073));
 var l = n(626551),
     i = n(635377),
     r = n.n(i),
@@ -182,7 +182,7 @@ function k(e, t) {
             if (null != i && "ansi" === (0, d.py)(i)) {
                 let t = (function (e, t) {
                     let n = a()(e),
-                        i = w.get(n);
+                        i = L.get(n);
                     if (null != i && i.length === t) return i;
                     let r = [[]],
                         s = 0;
@@ -204,7 +204,7 @@ function k(e, t) {
                         let n = (0, d.OT)(t);
                         (o(t.value, null != n ? [C.ansi] : [], n), (u = t.position + t.value.length));
                     }
-                    return (o(e.substring(u), [A.ansiControlSequence]), r.length !== t) ? null : (w.set(n, r), r);
+                    return (o(e.substring(u), [A.ansiControlSequence]), r.length !== t) ? null : (L.set(n, r), r);
                 })(e, n.length);
                 for (let e = 0; e < n.length; e++) n[e].hljsTypes = t?.[e] ?? [];
             } else
@@ -318,8 +318,8 @@ let _ = { max: 250, maxAge: +f.A.Millis.MINUTE, updateAgeOnGet: !0 },
 (0, h.cP)(() => {
     j.reset();
 });
-let w = new (r())(_);
-function L(e, t) {
+let L = new (r())(_);
+function w(e, t) {
     let n = (0, g.p0)(e);
     return null != n && null != (0, g.Sd)(e) ? (0, g.tA)(n, t) : D(e, t);
 }

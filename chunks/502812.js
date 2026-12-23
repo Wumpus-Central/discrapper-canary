@@ -31,8 +31,8 @@ var i = n(477900),
     O = n(412477),
     M = n(887287),
     D = n(243612),
-    z = n(534798),
-    k = n(778712),
+    k = n(534798),
+    z = n(778712),
     P = n(604121),
     V = n(97808),
     L = n(939249),
@@ -116,15 +116,15 @@ var el = n(534400),
 function ep(e) {
     switch (e) {
         case et.OSZ.LARGE:
-            return k._3.SIZE_32;
+            return z._3.SIZE_32;
         case et.OSZ.SMALL:
-            return k._3.SIZE_24;
+            return z._3.SIZE_24;
         default:
-            return k._3.SIZE_32;
+            return z._3.SIZE_32;
     }
 }
 function ef(e) {
-    return k.vC[e].size;
+    return z.vC[e].size;
 }
 function ex() {
     return n
@@ -187,8 +187,8 @@ let eI = r.memo(function (e) {
             { ref: p, width: f } = (0, H.Ay)(),
             x = (0, a.bG)([Z.Ay], () => Z.Ay.useReducedMotion),
             A = h ? "entering" : "exiting",
-            { width: E } = (0, z.useSpring)({ ...eA[A], width: c ? f : d }),
-            { opacity: S } = (0, z.useSpring)({
+            { width: E } = (0, k.useSpring)({ ...eA[A], width: c ? f : d }),
+            { opacity: S } = (0, k.useSpring)({
                 ...eE[A],
                 opacity: +!!c,
                 onRest: () => {
@@ -197,7 +197,7 @@ let eI = r.memo(function (e) {
             }),
             I = r.useMemo(() => (m || x ? "none" : "block"), [m, x]),
             v = !x && !(m && (0, q.lT)());
-        return (0, i.jsx)(z.animated.div, {
+        return (0, i.jsx)(k.animated.div, {
             className: s()(eg.rH, { [eg.pG]: u }),
             style: { width: E, opacity: S, display: I },
             children: (0, i.jsxs)("div", {
@@ -257,7 +257,7 @@ let eI = r.memo(function (e) {
                 ref: O,
             } = e,
             M = (0, a.bG)([S.default], () => S.default.getId() === d.id, [d.id]),
-            { ref: D, width: z } = (0, H.Ay)(),
+            { ref: D, width: k } = (0, H.Ay)(),
             { showConnectedAnimation: P } = eS(N, v),
             V = y?.sessionId,
             U = t.id,
@@ -400,14 +400,14 @@ let eI = r.memo(function (e) {
                                 nick: c,
                                 connectedOn: N,
                                 isSettingsPreview: v,
-                                voiceBackgroundWidth: z,
+                                voiceBackgroundWidth: k,
                                 rightAlign: !0,
                             }),
                         (0, i.jsx)(ej, {
                             className: s()(eg.my, { [eg.yS]: -1 / 0 === eb }),
                             size: eE,
                             src: eC,
-                            voiceStatus: (0, k.n$)(ee, en),
+                            voiceStatus: (0, z.n$)(ee, en),
                             voiceDb: eb,
                             speakingStylesConfig: {
                                 spreadDirection: B.O.INSET_ONLY,
@@ -431,7 +431,7 @@ let eI = r.memo(function (e) {
                             className: s()(eg.my, { [eg.yS]: -1 / 0 === eb }),
                             size: eE,
                             src: eC,
-                            voiceStatus: (0, k.n$)(ee, en),
+                            voiceStatus: (0, z.n$)(ee, en),
                             voiceDb: eb,
                             speakingStylesConfig: {
                                 spreadDirection: B.O.INSET_ONLY,
@@ -441,7 +441,7 @@ let eI = r.memo(function (e) {
                             "aria-hidden": !0,
                         }),
                         !M &&
-                            (0, i.jsx)(eI, { nick: c, connectedOn: N, isSettingsPreview: v, voiceBackgroundWidth: z }),
+                            (0, i.jsx)(eI, { nick: c, connectedOn: N, isSettingsPreview: v, voiceBackgroundWidth: k }),
                         eA && (h === et.pwA.NEVER || (!ee && h === et.pwA.ONLY_WHILE_SPEAKING))
                             ? null
                             : (0, i.jsx)(G.Y, {

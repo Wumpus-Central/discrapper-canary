@@ -39,7 +39,7 @@ function k(e, t) {
     null != n && (n.delete(t), 0 === n.size && S.delete(e));
 }
 function _() {
-    w.delay(!1);
+    L.delay(!1);
 }
 function j(e) {
     (E.get(e)?.cancel(), E.delete(e));
@@ -71,7 +71,7 @@ function P() {
     }
     (1 / 0 !== t && R(t), n && _());
 }
-let w = new r.J_(500, () => {
+let L = new r.J_(500, () => {
     var e;
     if (
         ((e = Date.now()),
@@ -125,7 +125,7 @@ let w = new r.J_(500, () => {
                 })(e, n.slice(t, t + 100));
         }
 });
-function L() {
+function w() {
     for (let { timeout: e } of g.values()) clearTimeout(e);
     (g.clear(), x.clear());
 }
@@ -172,14 +172,14 @@ function D() {
     }),
     s.h.subscribe("CONNECTION_OPEN", function () {
         for (let e of g.values()) for (let t of e.members.keys()) T(e.guildId, t);
-        for (let [e, t] of (L(), D(), S.clear(), m.clear(), y)) for (let n of t.keys()) T(e, n);
+        for (let [e, t] of (w(), D(), S.clear(), m.clear(), y)) for (let n of t.keys()) T(e, n);
         (y.clear(), O(), p.size > 0 && _());
     }),
     s.h.subscribe("CONNECTION_RESUMED", function () {
         p.size > 0 && _();
     }),
     s.h.subscribe("LOGOUT", function () {
-        (m.clear(), p.clear(), S.clear(), y.clear(), O(), L(), D(), w.cancel());
+        (m.clear(), p.clear(), S.clear(), y.clear(), O(), w(), D(), L.cancel());
     }),
     n.d(
         t,

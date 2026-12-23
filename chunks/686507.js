@@ -1,27 +1,27 @@
-var l = n(582128);
+var l = t(582128);
 let i = new Set(),
     a = null;
-n.d(
-    t,
+t.d(
+    n,
     {},
     {
         N: function (e) {
-            for (let t of ((a = e), [...i])) t(e);
+            for (let n of ((a = e), [...i])) n(e);
             return a !== e;
         },
-        z: function (e, t) {
-            let n = l.useRef(t);
+        z: function (e, n) {
+            let t = l.useRef(n);
             (l.useLayoutEffect(() => {
-                n.current = t;
+                t.current = n;
             }),
                 l.useEffect(() => {
                     if (null == e) return;
-                    function t() {
-                        a === e && ((a = null), n.current());
+                    function n() {
+                        a === e && ((a = null), t.current());
                     }
-                    t();
-                    let l = (n) => {
-                        n === e && t();
+                    n();
+                    let l = (t) => {
+                        t === e && n();
                     };
                     return (
                         i.add(l),

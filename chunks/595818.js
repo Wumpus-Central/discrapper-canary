@@ -1,10 +1,10 @@
-var l = t(652215);
-t.d(
+var t = l(652215);
+l.d(
     n,
     {},
     {
         x: function () {
-            return l.BEX.PROFILE;
+            return t.BEX.PROFILE;
         },
     },
 );
