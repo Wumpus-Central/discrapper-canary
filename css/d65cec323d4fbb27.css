@@ -718,14 +718,11 @@
 }
 
 .label__a4uat {
-    align-items: baseline;
-    -moz-column-gap: var(--space-8);
-    column-gap: var(--space-8);
+    align-items: flex-start;
     display: flex;
     flex: 1 1 auto;
-    flex-wrap: wrap;
-    min-width: 0;
-    row-gap: var(--space-4)
+    flex-direction: column;
+    min-width: 0
 }
 
 .card_IL4opx {
@@ -1102,4 +1099,4 @@
     padding: 0
 }
 
-/*# sourceMappingURL=55cdceb92ab79e7a.css.map*/
+/*# sourceMappingURL=d65cec323d4fbb27.css.map*/

@@ -192,6 +192,10 @@ s.d(
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(JSON.stringify({ type: "set_downstream_updates", enabled: e }));
             }
+            sendCheckCopySync() {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "check_copy_sync" }));
+            }
             sendHostAccess(e) {
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(JSON.stringify(e));

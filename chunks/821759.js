@@ -1,6 +1,7 @@
 var r = n(73153),
     l = n(975189),
     s = n(782068);
+let i = new Map();
 n.d(
     t,
     {},
@@ -28,14 +29,28 @@ n.d(
                   })
                 : Promise.resolve(!1);
         },
+        PO: function (e) {
+            if (!(0, l.b4)(e, "copy sync check", (e) => e.sendCheckCopySync())) return !1;
+            r.h.dispatch({ type: "CONJURE_COPY_SYNC_CHECK_REQUEST", projectId: e });
+            let t = i.get(e);
+            null != t && clearTimeout(t);
+            let n = setTimeout(() => {
+                (i.delete(e),
+                    s.A.isCheckingSync(e) &&
+                        r.h.dispatch({ type: "CONJURE_COPY_SYNC_CHECK_UNANSWERED", projectId: e }));
+            }, 9e4);
+            return (i.set(e, n), !0);
+        },
         jn: {
             copy_state(e, t) {
                 let { projectId: n } = t;
                 r.h.dispatch({ type: "CONJURE_COPY_STATE_SET", projectId: n, event: e });
             },
             copy_sync(e, t) {
-                let { projectId: n } = t;
-                r.h.dispatch({ type: "CONJURE_COPY_SYNC_SET", projectId: n, event: e });
+                let { projectId: n } = t,
+                    l = i.get(n);
+                (null != l && (clearTimeout(l), i.delete(n)),
+                    r.h.dispatch({ type: "CONJURE_COPY_SYNC_SET", projectId: n, event: e }));
             },
             downstream_updates(e, t) {
                 let { projectId: n } = t;
