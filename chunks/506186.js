@@ -11800,7 +11800,7 @@ function fg(e) {
     let [t, n] = o.useState({ usernameProfile: !1, avatarProfile: !1 }),
         l = o.useCallback((e) => n((t) => ({ ...t, ...e })), []),
         r = o.useCallback(() => n({ usernameProfile: !1, avatarProfile: !1 }), []),
-        i = (0, dH.m)(e, fo, t.usernameProfile, l),
+        i = (0, dH.m)(e, null, t.usernameProfile, l),
         a = (0, dH.Jo)(t.avatarProfile, l),
         s = (0, h.bG)([dQ.A], () => dQ.A.getGuildId()),
         c = (0, h.bG)([ek.default], () => ek.default.getCurrentUser()),

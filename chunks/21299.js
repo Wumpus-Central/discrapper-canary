@@ -55,14 +55,15 @@ function S(e, t, n) {
             if ((i.preventDefault(), i.stopPropagation(), !i.shiftKey)) return void n();
             let s = `@${j.Ay.getUserTag(l, { decoration: "never" })}`,
                 r = `<@${e}>`;
-            (C._.dispatchToLastSubscribed(p.jej.INSERT_TEXT, { plainText: s, rawText: r }), d.A.startTyping(t));
+            (C._.dispatchToLastSubscribed(p.jej.INSERT_TEXT, { plainText: s, rawText: r, addSpace: !0 }),
+                null != t && d.A.startTyping(t));
         },
         [e, t, n],
     );
 }
 function R(e, t, n, i) {
     let l = T("usernameProfile", n, i);
-    return S(e.author.id, t.id, l);
+    return S(e.author.id, t?.id, l);
 }
 function k(e, t, n, i) {
     let l = T("referencedUsernameProfile", n, i);
