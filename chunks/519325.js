@@ -1,4 +1,4 @@
-n.d(t, { A: () => Q });
+n.d(t, { A: () => Z });
 var i = n(991690),
     r = n(858899),
     a = n(264686),
@@ -9,25 +9,26 @@ var i = n(991690),
     u = n(119622),
     c = n(381991);
 n(884868);
-var _ = n(573083);
-function E(e, t) {
+var _ = n(573083),
+    E = n(416071);
+function f(e, t) {
     try {
         t();
     } catch (t) {
         console.error(`[conjure] preview native surfaces: ${e} failed`, t);
     }
 }
-var f = n(754027),
-    A = n(27184),
-    h = n(251363),
-    I = n(192888),
-    p = n(621466);
-let m = !1;
-(document.addEventListener("compositionstart", () => (m = !0), !0),
-    document.addEventListener("compositionend", () => (m = !1), !0));
-let g = null;
-function T(e) {
-    if ((0, p.vq)(e, HTMLInputElement) || (0, p.vq)(e, HTMLTextAreaElement)) {
+var A = n(754027),
+    h = n(27184),
+    I = n(251363),
+    p = n(192888),
+    m = n(621466);
+let g = !1;
+(document.addEventListener("compositionstart", () => (g = !0), !0),
+    document.addEventListener("compositionend", () => (g = !1), !0));
+let T = null;
+function S(e) {
+    if ((0, m.vq)(e, HTMLInputElement) || (0, m.vq)(e, HTMLTextAreaElement)) {
         let { selectionStart: t, selectionEnd: n, selectionDirection: i } = e;
         return null == t || null == n ? null : () => e.setSelectionRange(t, n, i ?? void 0);
     }
@@ -39,37 +40,38 @@ function T(e) {
           }
         : null;
 }
-function S(e) {
+function N(e) {
     (e.stop(),
-        g === e && (g = null),
+        T === e && (T = null),
         e.personActed ||
             (function e(t) {
                 let n = document.activeElement;
                 if (t.element.isConnected && n !== t.element && (n === t.iframe || n === document.body)) {
-                    if (m)
+                    if (g)
                         return void document.addEventListener("compositionend", () => e(t), { capture: !0, once: !0 });
                     (t.element.focus({ preventScroll: !0 }), t.restoreSelection?.());
                 }
             })(e));
 }
-function N() {
-    null != g && ((g.released = !0), 0 === g.active && S(g));
+function C() {
+    null != T && ((T.released = !0), 0 === T.active && N(T));
 }
-var C = n(853555);
+var O = n(853555);
 (n(323874), n(14289), n(35956));
-var O = n(539197),
-    R = n(873715),
-    y = n(580342);
-let L = null,
-    b = null,
-    D = new Map(),
-    v = null,
-    P = 0;
-function M() {
+var R = n(539197),
+    y = n(873715),
+    L = n(580342);
+let b = null,
+    D = null,
+    v = Promise.resolve(),
+    P = new Map(),
+    M = null,
+    U = 0;
+function w() {
     return window.DiscordNative?.frameDebugger ?? null;
 }
-async function U(e, t) {
-    let n = M(),
+async function G(e, t) {
+    let n = w(),
         i = (function (e) {
             try {
                 return new URL(e.src, window.location.href).origin;
@@ -78,41 +80,47 @@ async function U(e, t) {
             }
         })(t);
     if (null == n || null == i || t.ownerDocument !== document) return null;
-    if (L?.projectId === e && L.origin === i) return L;
-    if (null != b) {
-        let t = b,
+    if (b?.projectId === e && b.origin === i) return b;
+    if (null != D) {
+        let t = D,
             n = await t.result;
         return t.projectId === e && t.origin === i ? n : null;
     }
-    let r = { projectId: e, origin: i, cancelled: !1, result: Promise.resolve(null) };
-    function a() {
+    let r = { projectId: e, origin: i, cancelled: !1, cancel: () => {}, result: Promise.resolve(null) },
+        a = new Promise((e) => {
+            r.cancel = () => {
+                ((r.cancelled = !0), e("cancelled"));
+            };
+        });
+    function s() {
         return r.cancelled;
     }
-    ((r.result = (async () => {
-        let r;
+    let l = (async () => {
+        let a;
         try {
-            r = await n.attach(i);
+            if ((await v, s())) return "cancelled";
+            ((r.sent = n.attach(i)), (a = await r.sent));
         } catch {
             return null;
         }
         if (
-            (v !== n &&
-                ((v = n),
+            (M !== n &&
+                ((M = n),
                 n.onDetached((e) => {
-                    L?.id === e && ((0, O.nI)(L.projectId), (L = null));
+                    b?.id === e && ((0, R.nI)(b.projectId), (b = null));
                 }),
                 n.onInput?.((e, t) => {
-                    L?.id === e && (0, O.NL)(L.projectId, t);
+                    b?.id === e && (0, R.NL)(b.projectId, t);
                 })),
-            a())
+            s())
         )
-            return (n.detach().catch(() => {}), "cancelled");
-        let s = { id: r, projectId: e, origin: i, earlierEvents: [] };
+            return "cancelled";
+        let l = { id: a, projectId: e, origin: i, earlierEvents: [] };
         return (
-            (L = s),
-            (s.earlierEvents = await (async function (e) {
+            (b = l),
+            (l.earlierEvents = await (async function (e) {
                 let t = await Promise.race([
-                    (0, R.J)(e, `native-cdp-${Date.now()}-${++P}`, {
+                    (0, y.J)(e, `native-cdp-${Date.now()}-${++U}`, {
                         steps: [{ action: "cdp", calls: [{ method: "Runtime.releaseObjectGroup", params: {} }] }],
                         passive: !0,
                     }),
@@ -122,87 +130,103 @@ async function U(e, t) {
                 let n = t.response.results[0]?.value?.events;
                 return Array.isArray(n) ? n.slice(-200) : [];
             })(t).catch(() => [])),
-            a() ? "cancelled" : s
+            s() ? "cancelled" : l
         );
-    })()),
-        (b = r));
+    })();
+    ((r.result = Promise.race([l, a])), (D = r));
     try {
         return await r.result;
     } finally {
-        b === r && (b = null);
+        D === r && (D = null);
     }
 }
-function w(e, t) {
+function x(e, t) {
     return { status: "completed", response: { ok: e.ok, results: [e], ...("" === t ? {} : { build: t }) } };
 }
-function G(e) {
-    let t = M(),
-        n = D.get(e);
-    (null != n && ((n.cancelled = !0), D.delete(e)),
-        b?.projectId === e && (b.cancelled = !0),
-        (0, O.nI)(e),
-        null != t && L?.projectId === e && ((L = null), t.detach().catch(() => {})));
+function k(e) {
+    let t,
+        n = w(),
+        i = P.get(e);
+    (null != i && ((i.cancelled = !0), P.delete(e)),
+        D?.projectId === e && (({ sent: t } = D), D.cancel(), (D = null)),
+        (0, R.nI)(e));
+    let r = b?.projectId === e;
+    (r && (b = null),
+        null != t
+            ? (v = (async function (e) {
+                  let t,
+                      n = new Promise((e) => {
+                          t = setTimeout(e, 1e3);
+                      });
+                  (await Promise.race([Promise.allSettled([e]), n]),
+                      clearTimeout(t),
+                      w()
+                          ?.detach()
+                          .catch(() => {}));
+              })(t))
+            : r && n?.detach().catch(() => {}));
 }
-var x = n(965528),
-    k = n(485845),
-    F = n(179771),
-    B = n(136722),
-    V = n(803306);
-let H = [F.F.BOT, F.F.APPLICATIONS_COMMANDS],
-    j = new WeakMap();
-function W(e) {
+var F = n(965528),
+    B = n(485845),
+    V = n(179771),
+    H = n(136722),
+    j = n(803306);
+let W = [V.F.BOT, V.F.APPLICATIONS_COMMANDS],
+    Y = new WeakMap();
+function K(e) {
     return new Promise((t) => setTimeout(t, e));
 }
-function Y(e, t) {
+function $(e, t) {
     return e.width === t.width && e.height === t.height;
 }
-function K(e, t, n) {
+function z(e, t, n) {
     let i = t.width - e.width,
         r = t.height - e.height;
     return i >= -2 && r >= -2 && i <= n && r <= n;
 }
-async function $(e, t) {
-    let n = t,
-        i = j.get(n),
-        r = null;
-    for (let t = Date.now() + 1500; Date.now() < t; await W(50)) {
-        var a, s;
+async function X(e, t, n) {
+    let i = t,
+        r = Y.get(i),
+        a = null;
+    for (let t = Date.now() + 1500; Date.now() < t; await K(50)) {
+        var s, l;
+        if (n?.aborted === !0) break;
         let t =
-            (a = n = (0, C.UJ)(e) ?? n).isConnected && a.getClientRects().length > 0 && a.clientWidth > 0
-                ? { width: a.clientWidth, height: a.clientHeight }
+            (s = i = (0, O.UJ)(e) ?? i).isConnected && s.getClientRects().length > 0 && s.clientWidth > 0
+                ? { width: s.clientWidth, height: s.clientHeight }
                 : null;
         if (null == t) continue;
-        let l = await ((s = n),
-        (0, I.W)(s, "viewport", {}, { timeoutMs: 300 }).then(
+        let o = await ((l = i),
+        (0, p.W)(l, "viewport", {}, { timeoutMs: 300 }).then(
             (e) => {
                 let { width: t, height: n } = e;
                 return { width: t, height: n };
             },
             () => null,
         ));
-        if (null == l) {
-            await W(150);
+        if (null == o) {
+            await K(150);
             break;
         }
-        let o = l.width > 0 && l.height > 0,
-            d = null != i && Y(i.viewport, l),
-            u = d && null != i && Y(i.box, t),
-            c = !d && null != r && Y(r, l) && K(l, t, 32);
-        if (u || (o && (K(l, t, 2) || c))) {
-            j.set(n, { box: t, viewport: l });
+        let d = o.width > 0 && o.height > 0,
+            u = null != r && $(r.viewport, o),
+            c = u && null != r && $(r.box, t),
+            _ = !u && null != a && $(a, o) && z(o, t, 32);
+        if (c || (d && (z(o, t, 2) || _))) {
+            Y.set(i, { box: t, viewport: o });
             break;
         }
-        r = l;
+        a = o;
     }
-    return n;
+    return i;
 }
-var z = n(652215),
-    X = n(165610);
-let q = (function (e) {
+var q = n(652215),
+    Q = n(165610);
+let J = (function (e) {
     let t = new Map();
     function n(e) {
         let n = t.get(e);
-        (null != n && (t.delete(e), E("closing the operation session", () => n.end())), (0, _.YN)(e));
+        (null != n && (t.delete(e), f("closing the operation session", () => n.end())), (0, _.YN)(e));
     }
     return {
         begin: function (i) {
@@ -212,10 +236,10 @@ let q = (function (e) {
             let a = t.get(i);
             if (null != a) {
                 if (null != a.iframeId && a.iframeId === r.identity) return;
-                (t.delete(i), E("replacing a stale operation session", () => a.end()));
+                (t.delete(i), f("replacing a stale operation session", () => a.end()));
             }
-            (E("dismissing what was left standing", () => r.dismiss()),
-                E("opening the operation session", () => {
+            (f("dismissing what was left standing", () => r.dismiss()),
+                f("opening the operation session", () => {
                     let e = r.open(),
                         a = (0, _.W3)(() => {
                             (0, _.wK)(i) || n(i);
@@ -233,37 +257,37 @@ let q = (function (e) {
         drain: (e) => t.get(e)?.drain() ?? [],
     };
 })((e) => {
-    let t = (0, C.UJ)(e);
+    let t = (0, O.UJ)(e);
     return null == t
         ? null
-        : { identity: (0, x.B0)(t), dismiss: () => (0, x.op)(t), open: () => (0, x._q)(t, { beneathBatches: !0 }) };
+        : { identity: (0, F.B0)(t), dismiss: () => (0, F.op)(t), open: () => (0, F._q)(t, { beneathBatches: !0 }) };
 });
 (0, _.h2)((e) => {
-    (G(e), N());
-    let t = (0, C.UJ)(e);
+    (k(e), C());
+    let t = (0, O.UJ)(e);
     null != t &&
-        (0, I.W)(
+        (0, p.W)(
             t,
             "control-end",
             {},
             { timeoutMs: 2e3, retryMs: 400, sourceMatch: "origin", label: "control end" },
         ).catch(() => {});
 });
-let Q = {
+let Z = {
     openConjureAppInstallModal: async function (e) {
         let { onClose: t, ...i } = e,
             { openOAuth2Modal: r } = await Promise.resolve().then(n.bind(n, 610056)),
             a = (function (e) {
                 let { applicationId: t, application: n, guildId: i } = e,
-                    r = n?.integrationTypesConfig?.[k.b.GUILD_INSTALL]?.oauth2InstallParams ?? n?.installParams;
+                    r = n?.integrationTypesConfig?.[B.b.GUILD_INSTALL]?.oauth2InstallParams ?? n?.installParams;
                 return {
                     clientId: t,
                     guildId: i,
                     disableGuildSelect: !0,
-                    integrationType: k.b.GUILD_INSTALL,
-                    scopes: r?.scopes ?? H,
-                    permissions: r?.permissions != null ? B.iu(r.permissions) : void 0,
-                    callback: () => ((0, V.eO)(t, { withMutualGuilds: !0 }), !0),
+                    integrationType: B.b.GUILD_INSTALL,
+                    scopes: r?.scopes ?? W,
+                    permissions: r?.permissions != null ? H.iu(r.permissions) : void 0,
+                    callback: () => ((0, j.eO)(t, { withMutualGuilds: !0 }), !0),
                 };
             })(i),
             s = !1;
@@ -276,7 +300,7 @@ let Q = {
         return d.A.isFocused();
     },
     areTurnNotificationsDisabled: function () {
-        return o.A.getDesktopType() === z.nRU.NEVER;
+        return o.A.getDesktopType() === q.nRU.NEVER;
     },
     presentTurnNotification: function (e) {
         let { projectId: t, title: i, body: r, route: s, sound: l, volume: o } = e;
@@ -296,7 +320,7 @@ let Q = {
     },
     relayPreviewCapture: async function (e, t, i) {
         let { probe: r, spec: a, build: s, onAccepted: l, resolveUploadUrl: o } = i;
-        if (!0 === r) return { status: (0, C.rQ)(e) ? "accepted" : "unavailable" };
+        if (!0 === r) return { status: (0, O.rQ)(e) ? "accepted" : "unavailable" };
         if (a?.mode === "widget") {
             let { captureConjureProfileWidget: i } = await Promise.all([
                 n.e(275363),
@@ -359,14 +383,14 @@ let Q = {
         }
         let d = (0, _.Wg)(e);
         try {
-            let n = await (0, C.o$)(e, 6e3);
+            let n = await (0, O.o$)(e, 6e3);
             if (null == n) return { status: "unavailable" };
             let i = null == l ? { uploadToken: void 0 } : await l();
             if (null == i) return { status: "unavailable" };
-            let r = await $(e, n),
+            let r = await X(e, n),
                 d = new AbortController(),
                 c = { uploadStarted: !1 },
-                _ = (0, A.WI)(r, {
+                _ = (0, h.WI)(r, {
                     captureId: t,
                     spec: a,
                     build: s,
@@ -393,7 +417,7 @@ let Q = {
             let E = await u(3e3);
             if (null != E) return E;
             c.uploadStarted || d.abort();
-            let f = await (0, h.iU)(r, t, a, i.uploadToken);
+            let f = await (0, I.iU)(r, t, a, i.uploadToken);
             if ("accepted" === f.status || !c.uploadStarted) return f;
             return (await u(3e3)) ?? f;
         } finally {
@@ -401,30 +425,33 @@ let Q = {
         }
     },
     relayPreviewControl: async function (e, t, n, i) {
-        if (!(0, C.rQ)(e)) return { status: "unavailable" };
-        let r = (0, _.Wg)(e);
+        if (!(0, O.rQ)(e)) return { status: "unavailable" };
+        let r = (0, _.Wg)(e),
+            { signal: a, isStopped: s, finish: l } = (0, E.Yl)(t);
         try {
-            let r = await (0, C.o$)(e, 6e3);
+            let r = await (0, O.o$)(e, 6e3, a);
+            if (s()) return E.ev;
             if (null == r) return { status: "unavailable" };
-            let a = await i?.();
-            if (!1 === a) return { status: "unavailable" };
-            let s = await $(e, r),
-                l = (0, x._q)(s);
+            let l = await i?.();
+            if (!1 === l) return { status: "unavailable" };
+            let o = await X(e, r, a);
+            if (s()) return E.ev;
+            let d = (0, F._q)(o);
             try {
                 let i = !1,
                     r = await (async function (e, t) {
                         let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : () => null;
-                        null != g && g.iframe !== e && N();
+                        null != T && T.iframe !== e && C();
                         let i =
-                            g?.iframe === e
-                                ? g
+                            T?.iframe === e
+                                ? T
                                 : (function (e) {
                                       let t = document.activeElement;
-                                      if (!(0, p.vq)(t, HTMLElement) || t === e || t === document.body) return null;
+                                      if (!(0, m.vq)(t, HTMLElement) || t === e || t === document.body) return null;
                                       let n = {
                                           iframe: e,
                                           element: t,
-                                          restoreSelection: T(t),
+                                          restoreSelection: S(t),
                                           active: 0,
                                           personActed: !1,
                                           released: !1,
@@ -435,12 +462,12 @@ let Q = {
                                           },
                                       };
                                       function i(e) {
-                                          (0, p.vq)(e.target, Node) &&
+                                          (0, m.vq)(e.target, Node) &&
                                               n.element.contains(e.target) &&
-                                              (n.restoreSelection = T(n.element) ?? n.restoreSelection);
+                                              (n.restoreSelection = S(n.element) ?? n.restoreSelection);
                                       }
                                       function r() {
-                                          ((n.personActed = !0), 0 === n.active && S(n));
+                                          ((n.personActed = !0), 0 === n.active && N(n));
                                       }
                                       return (
                                           document.addEventListener("blur", i, !0),
@@ -449,21 +476,21 @@ let Q = {
                                       );
                                   })(e);
                         if (null == i) return await t();
-                        ((g = i), (i.active += 1));
+                        ((T = i), (i.active += 1));
                         try {
                             return await t();
                         } finally {
                             ((i.active -= 1), (i.holdRequested = n() ?? i.holdRequested));
                             let t = !i.personActed && !i.released && i.holdRequested && document.activeElement === e;
-                            0 !== i.active || t || S(i);
+                            0 !== i.active || t || N(i);
                         }
                     })(
-                        s,
+                        o,
                         async () => {
-                            let r = await (async function (e, t, n) {
-                                let i,
-                                    r = M(),
-                                    a = (function (e) {
+                            let r = await (async function (e, t, n, i) {
+                                let r,
+                                    a = w(),
+                                    s = (function (e) {
                                         if (!0 === e.passive || !0 === e.snapshot || 1 !== e.steps.length) return null;
                                         let t = e.steps[0],
                                             n = t.calls;
@@ -474,42 +501,36 @@ let Q = {
                                             ? null
                                             : n;
                                     })(n);
-                                if (null == r || null == a) return null;
-                                let s = await U(e, t);
-                                if (null == s) return null;
-                                if ("cancelled" === s)
-                                    return w(
-                                        {
-                                            action: "cdp",
-                                            ok: !1,
-                                            code: "blocked",
-                                            message: "stopped by the user",
-                                            ms: 0,
-                                        },
-                                        "",
-                                    );
-                                let l = Date.now(),
-                                    o = null != r.onInput;
-                                o && (0, O.W8)(e, t);
-                                let d = a.some(
+                                if (null == a || null == s) return null;
+                                let l = await G(e, t);
+                                if ("cancelled" === l || i?.aborted === !0) return E.ev;
+                                if (null == l) return null;
+                                let o = Date.now(),
+                                    d = null != a.onInput;
+                                d && (0, R.W8)(e, t);
+                                let u = s.some(
                                         (e) =>
                                             null != e &&
                                             "object" == typeof e &&
                                             "string" == typeof e.method &&
                                             e.method.startsWith("Accessibility."),
                                     )
-                                        ? (0, y.t)(t)
+                                        ? (0, L.t)(t)
                                         : null,
-                                    u = new Promise((e) => {
-                                        i = setTimeout(() => e("timeout"), 1e4);
+                                    c = new Promise((e) => {
+                                        r = setTimeout(() => e("timeout"), 1e4);
+                                    }),
+                                    _ = new Promise((e) => {
+                                        i?.addEventListener("abort", () => e("stopped"), { once: !0 });
                                     });
                                 try {
-                                    let t = await Promise.race([r.runBatch(a), u]),
-                                        n = Date.now() - l;
+                                    let t = await Promise.race([a.runBatch(s), c, _]);
+                                    if ("stopped" === t) return E.ev;
+                                    let n = Date.now() - o;
                                     if ("timeout" === t)
                                         return (
-                                            G(e),
-                                            w(
+                                            b === l && k(e),
+                                            x(
                                                 {
                                                     action: "cdp",
                                                     ok: !1,
@@ -521,7 +542,7 @@ let Q = {
                                             )
                                         );
                                     if (t.stopped)
-                                        return w(
+                                        return x(
                                             {
                                                 action: "cdp",
                                                 ok: !1,
@@ -531,28 +552,38 @@ let Q = {
                                             },
                                             t.build,
                                         );
-                                    let i = [...s.earlierEvents.splice(0), ...t.events],
-                                        o = {
+                                    let i = [...l.earlierEvents.splice(0), ...t.events],
+                                        r = {
                                             replies: t.replies,
                                             url: t.url,
                                             title: t.title,
                                             doc: t.doc,
                                             ...(i.length > 0 ? { events: i } : {}),
                                         };
-                                    return w({ action: "cdp", ok: !0, value: o, ms: n }, t.build);
+                                    return x({ action: "cdp", ok: !0, value: r, ms: n }, t.build);
                                 } catch (t) {
                                     return (
-                                        G(e),
+                                        b === l && k(e),
                                         {
                                             status: "failed",
                                             message: t instanceof Error ? t.message : "the preview debugger failed",
                                         }
                                     );
                                 } finally {
-                                    (clearTimeout(i), d?.(), o && (0, O.bq)(e));
+                                    (clearTimeout(r), u?.(), d && b === l && (0, R.bq)(e));
                                 }
-                            })(e, s, n);
-                            return null != r ? r : ((i = !0), await (0, R.J)(s, t, n));
+                            })(e, o, n, a);
+                            return null != r
+                                ? r
+                                : ((i = !0),
+                                  a.addEventListener(
+                                      "abort",
+                                      function () {
+                                          (0, p.W)(o, "control-abort", {}, { timeoutMs: 2e3 }).catch(() => {});
+                                      },
+                                      { once: !0 },
+                                  ),
+                                  await (0, y.J)(o, t, n, a));
                         },
                         () =>
                             i
@@ -560,43 +591,35 @@ let Q = {
                                 : null,
                     );
                 if ("completed" !== r.status) return r;
-                let a = [...q.drain(e), ...l.drain()];
-                if (0 === a.length) return r;
-                return { ...r, response: { ...r.response, native: a } };
+                let s = [...J.drain(e), ...d.drain()];
+                if (0 === s.length) return r;
+                return { ...r, response: { ...r.response, native: s } };
             } finally {
-                l.end();
+                d.end();
             }
         } finally {
-            r();
+            (l(), r());
         }
     },
-    abortPreviewControl: function (e) {
-        (G(e), N());
-        let t = (0, C.UJ)(e);
-        null != t &&
-            (0, I.W)(
-                t,
-                "control-abort",
-                {},
-                { timeoutMs: 2e3, retryMs: 400, sourceMatch: "origin", label: "control abort" },
-            ).catch(() => {});
+    abortPreviewControl: function (e, t) {
+        (0, E.lS)(t) && (k(e), C());
     },
     beginPreviewOperation: function (e) {
-        (q.begin(e),
+        (J.begin(e),
             (function (e) {
-                if (null == M() || D.has(e)) return;
+                if (null == w() || P.has(e)) return;
                 let t = { cancelled: !1 };
-                (D.set(e, t),
-                    (0, C.o$)(e, 6e3)
-                        .then((n) => (null == n || t.cancelled ? null : U(e, n)))
+                (P.set(e, t),
+                    (0, O.o$)(e, 6e3)
+                        .then((n) => (null == n || t.cancelled ? null : G(e, n)))
                         .catch(() => {})
                         .finally(() => {
-                            D.get(e) === t && D.delete(e);
+                            P.get(e) === t && P.delete(e);
                         }));
             })(e));
     },
     endPreviewOperation: function (e) {
-        (q.end(e), G(e), N());
+        (J.end(e), k(e), C());
     },
     releasePreviewControl: function (e) {
         (0, _.GU)(e);
@@ -606,10 +629,10 @@ let Q = {
         let n = t?.excludeLiveOverlay === !0,
             r = t?.refresh !== void 0 ? { refresh: t.refresh } : void 0;
         for (let t of l.A.getAllFrames())
-            !(0, X.x1)(t) ||
+            !(0, Q.x1)(t) ||
                 t.applicationId !== e ||
                 t.data.proxyTicketRefreshing ||
-                (n && t.surface.type === i.U.OVERLAY && !(0, f.UT)(t)) ||
+                (n && t.surface.type === i.U.OVERLAY && !(0, A.UT)(t)) ||
                 s.A.refreshProxyTicket(t.id, r);
     },
 };

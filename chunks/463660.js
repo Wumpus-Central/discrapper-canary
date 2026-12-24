@@ -12,13 +12,13 @@ var r = n(73153),
     _ = n(519325),
     h = n(513845),
     f = n(392739),
-    g = n(573083),
-    E = n(855859),
+    E = n(573083),
+    g = n(855859),
     T = n(869018);
-let S = new Map();
-function C(e, t) {
-    let n = S.get(e);
-    null != n && (S.delete(e), clearTimeout(n.timeout), n.resolve(t));
+let C = new Map();
+function S(e, t) {
+    let n = C.get(e);
+    null != n && (C.delete(e), clearTimeout(n.timeout), n.resolve(t));
 }
 n.d(
     t,
@@ -48,7 +48,7 @@ n.d(
                             build: n.build,
                             probe: n.probe,
                         }),
-                            !0 !== n.probe && n.spec?.mode === "widget" && (0, E.b)(e, "widget"));
+                            !0 !== n.probe && n.spec?.mode === "widget" && (0, g.b)(e, "widget"));
                         try {
                             r = await _.A.relayPreviewCapture(e, n.id, {
                                 probe: n.probe,
@@ -113,7 +113,7 @@ n.d(
             },
             control_abort(e, t) {
                 let { projectId: n } = t;
-                _.A.abortPreviewControl(n);
+                _.A.abortPreviewControl(n, e.id);
             },
             control_claim(e, t) {
                 let { projectId: n } = t;
@@ -126,8 +126,8 @@ n.d(
             preview_operation(e, t) {
                 let { projectId: n } = t;
                 "begin" === e.phase
-                    ? ((0, h.T5)(n), (0, g.pF)(n, "tuning" === e.mode), _.A.beginPreviewOperation(n))
-                    : ((0, g.pF)(n, !1), _.A.endPreviewOperation(n));
+                    ? ((0, h.T5)(n), (0, E.pF)(n, "tuning" === e.mode), _.A.beginPreviewOperation(n))
+                    : ((0, E.pF)(n, !1), _.A.endPreviewOperation(n));
             },
             widget_refreshed() {
                 !(async function () {
@@ -175,22 +175,22 @@ n.d(
             let t = (0, o.KY)(e);
             return null == t
                 ? Promise.resolve(null)
-                : (C(e, null),
+                : (S(e, null),
                   new Promise((n) => {
                       let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                          l = setTimeout(() => C(e, null), 45e3);
-                      S.set(e, { nonce: r, resolve: n, timeout: l });
+                          l = setTimeout(() => S(e, null), 45e3);
+                      C.set(e, { nonce: r, resolve: n, timeout: l });
                       try {
                           t.sendCaptureCover(r);
                       } catch {
-                          C(e, null);
+                          S(e, null);
                       }
                   }));
         },
         uk: {
             cover_capture(e, t) {
                 let { projectId: n } = t;
-                S.get(n)?.nonce === e.nonce && C(n, e.ok ? (e.screenshot_id ?? null) : null);
+                C.get(n)?.nonce === e.nonce && S(n, e.ok ? (e.screenshot_id ?? null) : null);
             },
             preview_app_published(e, t) {
                 let { projectId: n } = t,

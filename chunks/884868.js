@@ -19,5 +19,10 @@ n.d(
                 (super(`preview frame did not answer ${e} within ${t}ms`), (this.name = "PreviewFrameCallTimeout"));
             }
         },
+        r5: class extends Error {
+            constructor(e) {
+                (super(`${e} was stopped before the preview frame took it`), (this.name = "PreviewFrameCallStopped"));
+            }
+        },
     },
 );

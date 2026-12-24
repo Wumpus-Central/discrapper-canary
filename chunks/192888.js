@@ -7,6 +7,7 @@ n.d(
     {
         W: function (e, t, n, a) {
             let s = e.contentWindow;
+            if (a.signal?.aborted === !0) return Promise.reject(new i.r5(t));
             if (null == s) return Promise.reject(Error("preview frame not ready"));
             let l = (function (e) {
                 try {
@@ -21,35 +22,47 @@ n.d(
                 u = a.id ?? `${t}-${++r}-${Date.now()}`;
             return new Promise((r, c) => {
                 let _ = 0,
-                    E = s,
-                    f = window.setTimeout(() => {
-                        (I(), c(new i.fq(t, a.timeoutMs)));
+                    E = !1,
+                    f = s,
+                    A = window.setTimeout(() => {
+                        (p(), c(new i.fq(t, a.timeoutMs)));
                     }, a.timeoutMs),
-                    A = null != a.retryMs ? window.setInterval(p, a.retryMs) : null;
-                function h() {
-                    null != A && window.clearInterval(A);
-                }
+                    h = null != a.retryMs ? window.setInterval(g, a.retryMs) : null;
                 function I() {
-                    (window.clearTimeout(f), h(), window.removeEventListener("message", m));
+                    null != h && window.clearInterval(h);
                 }
                 function p() {
+                    (window.clearTimeout(A),
+                        I(),
+                        window.removeEventListener("message", T),
+                        a.signal?.removeEventListener("abort", m));
+                }
+                function m() {
+                    E || (p(), c(new i.r5(t)));
+                }
+                function g() {
                     for (let i of ((_ += 1) > 1 &&
                         console.debug("[conjure] re-offering call to the preview frame", {
                             call: a.label ?? t,
                             id: u,
                             attempt: _,
                         }),
-                    (E = e.contentWindow),
+                    (f = e.contentWindow),
                     o.requests)) {
                         let t = { type: i, id: u, ...n };
                         e.contentWindow?.postMessage(t, l);
                     }
                 }
-                function m(e) {
-                    ("window" === d ? e.source !== E : e.origin !== l) ||
-                        ((0, i.YX)(e.data, o.acks, u) ? h() : (0, i.YX)(e.data, o.results, u) && (I(), r(e.data)));
+                function T(e) {
+                    if ("window" === d ? e.source === f : e.origin === l) {
+                        if ((0, i.YX)(e.data, o.acks, u)) {
+                            ((E = !0), I());
+                            return;
+                        }
+                        (0, i.YX)(e.data, o.results, u) && (p(), r(e.data));
+                    }
                 }
-                (window.addEventListener("message", m), p());
+                (window.addEventListener("message", T), a.signal?.addEventListener("abort", m, { once: !0 }), g());
             });
         },
     },
