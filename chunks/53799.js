@@ -553,21 +553,16 @@ let eP = (0, z.L_)((e, t, n) => {
         },
         queryGuilds(e) {
             let { query: t, limit: n = 10, fuzzy: i = !0, allowSnowflake: r, filter: a = el, boosters: s = {} } = e,
-                l = "" === t ? "" : t.toLocaleLowerCase(),
-                o = {
-                    exactQuery: RegExp(`^${Z.A.escape(l)}`, "i"),
-                    containQuery: RegExp(Z.A.escape(l), "i"),
-                    queryLower: l,
-                },
-                d = [];
+                l = eL(t),
+                o = [];
             for (let e of F.A.getGuildsArray()) {
                 if (!a(e)) continue;
                 let n = e.name.toLocaleLowerCase(),
-                    l = r && t === e.id ? 10 : eg(n, o, i);
-                l > 0 &&
-                    d.push({ type: ei.rD.GUILD, record: e, score: eA(l, s[e.id]), comparator: e.name, sortable: n });
+                    d = r && t === e.id ? 10 : eD(n, [l], i, eO(e, n));
+                d > 0 &&
+                    o.push({ type: ei.rD.GUILD, record: e, score: eA(d, s[e.id]), comparator: e.name, sortable: n });
             }
-            return (d.sort(u.A), d.length > n && (d.length = n), d);
+            return (o.sort(u.A), o.length > n && (o.length = n), o);
         },
         queryDMChannels(e) {
             let { query: t, limit: n = 10, boosters: i = {} } = e,
@@ -681,21 +676,16 @@ let eP = (0, z.L_)((e, t, n) => {
         },
         queryApplications(e) {
             let { query: t, limit: n = 10, fuzzy: i = !0, filter: r = el } = e,
-                a = t.toLocaleLowerCase(),
-                s = {
-                    exactQuery: RegExp(`^${Z.A.escape(a)}`, "i"),
-                    containQuery: RegExp(Z.A.escape(a), "i"),
-                    queryLower: a,
-                },
-                l = ef(),
-                o = [];
-            for (let { application: e } of l) {
+                a = eL(t),
+                s = ef(),
+                l = [];
+            for (let { application: e } of s) {
                 if (!r(e)) continue;
                 let t = e.name.toLocaleLowerCase(),
-                    n = eg(t, s, i);
-                n > 0 && o.push({ type: ei.rD.APPLICATION, record: e, score: n, comparator: e.name, sortable: t });
+                    n = eD(t, [a], i, eO(e, t));
+                n > 0 && l.push({ type: ei.rD.APPLICATION, record: e, score: n, comparator: e.name, sortable: t });
             }
-            return (o.sort(u.A), o.length > n && (o.length = n), o);
+            return (l.sort(u.A), l.length > n && (l.length = n), l);
         },
         queryInAppNavigations(e) {
             let { query: t, limit: n = 10, fuzzy: i = !0 } = e,
