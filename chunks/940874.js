@@ -44,7 +44,7 @@ let g = {
         healthcheck_failed: { location: "healthcheck", code: i.xf.HEALTHCHECK_FAILED },
         error: { location: "agent", code: i.xf.AGENT_ERROR },
     },
-    E = { steered: !0, queued: !0, restarting: !0, answered: !0 };
+    E = { received: !0, steered: !0, queued: !0, restarting: !0, answered: !0 };
 n.d(
     t,
     {},
@@ -62,6 +62,7 @@ n.d(
                             id: e.id,
                             activeTurnId: e.active_turn_id,
                             disposition: e.disposition,
+                            ...(null != e.queue_reply ? { queueReply: e.queue_reply } : {}),
                         }));
             },
             setup_request_canceled(e, t) {

@@ -1,7 +1,8 @@
-(n(321073), n(134528), n(947204));
+(n(134528), n(947204), n(321073));
 var i = n(661191),
-    r = n(149987);
-function a(e, t) {
+    r = n(115982),
+    a = n(149987);
+function s(e, t) {
     let {
             ts: n,
             id: i,
@@ -10,10 +11,10 @@ function a(e, t) {
             turnId: s,
             inReplyTo: l,
         } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-        d = i ?? `m${++o}`;
+        o = i ?? `m${++d}`;
     return {
-        id: d,
-        render_id: d,
+        id: o,
+        render_id: o,
         role: e,
         content: t,
         ...(null != r ? { user_id: r } : {}),
@@ -24,15 +25,15 @@ function a(e, t) {
         attachments: a,
     };
 }
-function s(e) {
-    let t = a(e.role, e.content, {
+function l(e) {
+    let t = s(e.role, e.content, {
             ts: e.ts,
             id: e.id,
             userId: e.user_id,
             attachments: e.attachments,
             inReplyTo: e.in_reply_to,
         }),
-        n = d(e.id);
+        n = u(e.id);
     if (
         (null != n && ("assistant" === e.role || null == e.ts) && (t.created_at = n),
         "assistant" === e.role && null != e.ts)
@@ -56,7 +57,7 @@ function s(e) {
     null != e.source_sha && (t.sourceSha = e.source_sha),
     null == e.steps && null == e.events && null != e.todos && e.todos.length > 0 && (t.todos = e.todos),
     null != e.steps
-        ? (t.steps = (0, r.Zu)(e.steps))
+        ? (t.steps = (0, a.Zu)(e.steps))
         : null != e.events &&
           (t.steps = e.events.flatMap((e) =>
               "todos" === e.type ? [{ type: "step", kind: "todos", items: e.items }] : [],
@@ -72,10 +73,10 @@ function s(e) {
             "awaiting_user" === n.kind && "secrets" === n.action && (t.awaitingUser = { action: n.action }));
     return t;
 }
-let l = "turn:",
-    o = 0;
-function d(e) {
-    let t = e?.startsWith(l) === !0 ? e.slice(l.length) : e;
+let o = "turn:",
+    d = 0;
+function u(e) {
+    let t = e?.startsWith(o) === !0 ? e.slice(o.length) : e;
     return null != t && i.default.isProbablyAValidSnowflake(t) ? i.default.extractTimestamp(t) : null;
 }
 n.d(
@@ -84,91 +85,130 @@ n.d(
     {
         Bd: function (e) {
             let t = e.filter((e) => "context_boundary" !== e.kind),
-                n = t.map(s),
+                n = t.map(l),
                 i = new Map(),
-                a = [];
+                s = [];
             for (let e = 0; e < n.length; e++) {
-                let s = t[e],
-                    o = n[e];
-                if ("side_reply" === s.kind) {
+                let l = t[e],
+                    d = n[e];
+                if ("side_reply" === l.kind) {
+                    if (null != l.in_reply_to && t[e - 1]?.id === l.in_reply_to) {
+                        let i = t[e - 1].steered_after_seq;
+                        (null == i && s.push({ indices: [e - 1], at: n[e - 1].created_at }),
+                            s.push({ indices: [e], at: d.created_at, afterSeq: i }));
+                        continue;
+                    }
                     let i = e;
-                    for (; i > 0 && "user" === t[i - 1].role && null == t[i - 1].steered_at;) i--;
+                    for (
+                        ;
+                        i > 0 &&
+                        "user" === t[i - 1].role &&
+                        null == t[i - 1].steered_at &&
+                        null == t[i - 1].steered_after_seq;
+                    )
+                        i--;
                     let r = [];
                     for (let t = i; t <= e; t++) r.push(t);
-                    let s = n[i].created_at;
-                    Number.isFinite(s) && a.push({ indices: r, at: s });
+                    let a = n[i].created_at;
+                    Number.isFinite(a) && s.push({ indices: r, at: a, afterSeq: t[i].steered_after_seq });
                     continue;
                 }
-                let u =
-                    "publish_notice" === s.kind
-                        ? null != s.ts
-                            ? o.created_at
+                let c =
+                    "publish_notice" === l.kind
+                        ? null != l.ts
+                            ? d.created_at
                             : null
-                        : "user" === s.role
-                          ? (s.steered_at ?? null)
-                          : null;
-                if (null != u) {
-                    a.push({ indices: [e], at: u });
+                        : "user" !== l.role
+                          ? null
+                          : null != l.steered_after_seq
+                            ? d.created_at
+                            : (l.steered_at ?? null);
+                if (null != c) {
+                    s.push({ indices: [e], at: c, afterSeq: l.steered_after_seq });
                     continue;
                 }
-                let c = o.id.startsWith(l),
-                    _ =
-                        c || "assistant" !== s.role || null != s.ts || null != s.kind
+                let _ = d.id.startsWith(o),
+                    E =
+                        _ || "assistant" !== l.role || null != l.ts || null != l.kind
                             ? void 0
-                            : s.steps?.find((e) => null != e.turn_id)?.turn_id;
-                if (!c && null == _) continue;
-                let E = _ ?? o.id.slice(l.length),
-                    f = null != _ ? (d(_) ?? s.steps?.[0]?.ts ?? o.created_at) : o.created_at,
-                    A = null != _ ? 1 / 0 : (o.settled_at ?? -1 / 0),
-                    h = a
+                            : l.steps?.find((e) => null != e.turn_id)?.turn_id;
+                if (!_ && null == E) continue;
+                let f = E ?? d.id.slice(o.length),
+                    A = null != E ? (u(E) ?? l.steps?.[0]?.ts ?? d.created_at) : d.created_at,
+                    h = null != E ? 1 / 0 : (d.settled_at ?? -1 / 0),
+                    I = s
                         .map((e) => {
                             if (e.indices.length <= 1) return e;
-                            let t = e.indices.filter((t) => t === e.indices.at(-1) || n[t].created_at > f);
-                            return 0 === t.length ? e : { indices: t, at: n[t[0]].created_at };
+                            let t = e.indices.filter((t) => t === e.indices.at(-1) || n[t].created_at > A);
+                            return 0 === t.length ? e : { ...e, indices: t, at: n[t[0]].created_at };
                         })
-                        .filter((e) => f < e.at && e.at < A);
-                a = [];
-                let I = [...h].sort((e, t) => e.at - t.at),
-                    p = I.map((e) => e.at),
-                    m =
-                        0 === I.length
+                        .filter((e) => (null != e.afterSeq ? A <= e.at && e.at <= h : A < e.at && e.at < h));
+                s = [];
+                let p = [...I].sort((e, t) => n[e.indices[0]].created_at - n[t.indices[0]].created_at);
+                for (let e = 1; e < p.length; e++) {
+                    let n = p[e],
+                        i = p[e - 1];
+                    "side_reply" === t[n.indices[0]].kind &&
+                        null != n.afterSeq &&
+                        null != i.afterSeq &&
+                        n.afterSeq < i.afterSeq &&
+                        (p[e] = { ...n, afterSeq: i.afterSeq });
+                }
+                for (let e = p.length - 2; e >= 0; e--) {
+                    let t = p[e + 1],
+                        n = p[e];
+                    (null != n.afterSeq && null != t.afterSeq ? n.afterSeq > t.afterSeq : n.at > t.at) &&
+                        (p[e] = { ...n, at: t.at, afterSeq: t.afterSeq });
+                }
+                let m =
+                        0 === p.length
                             ? null
                             : (function (e, t) {
                                   if (null == e) return null;
                                   let n = [[], ...t.map(() => [])],
-                                      i = 0;
-                                  for (let r of e) {
-                                      if (null == r.ts) return null;
-                                      for (; i < t.length && t[i] <= r.ts;) i++;
-                                      n[i].push(r);
+                                      { segmentOf: i } = (0, r.L3)(e),
+                                      a = 0;
+                                  for (let [r, s] of e.entries()) {
+                                      for (; a < t.length;) {
+                                          let { afterSeq: e, at: n } = t[a];
+                                          if (null != e && null != s.turn_seq) {
+                                              if (s.turn_seq <= e) break;
+                                          } else {
+                                              if (null == s.ts) return null;
+                                              if (s.ts < n) break;
+                                          }
+                                          a++;
+                                      }
+                                      let e = i[r];
+                                      n[a].push(a > 0 && e > 0 && null == s.segment ? { ...s, segment: e } : s);
                                   }
                                   return n;
-                              })(s.steps, p),
-                    g = h.every((e, t) => e === I[t]);
+                              })(l.steps, p),
+                    g = I.every((e, t) => e === p[t]);
                 if (null == m || (g && m.slice(0, -1).every((e) => 0 === e.length))) continue;
-                let T = f;
-                for (let [e, t] of I.entries()) {
-                    let a = `${c ? o.id : `${l}${E}`}:${e}`,
+                let T = A;
+                for (let [e, t] of p.entries()) {
+                    let r = `${_ ? d.id : `${o}${f}`}:${e}`,
                         s = {
-                            id: a,
-                            render_id: a,
+                            id: r,
+                            render_id: r,
                             role: "assistant",
                             content: "",
-                            turn_id: E,
-                            steps: (0, r.Zu)(m[e]),
+                            turn_id: f,
+                            steps: (0, a.Zu)(m[e]),
                             created_at: T,
                             continued: !0,
                             finished_at: t.at,
                         },
-                        d = h[e].indices,
+                        l = I[e].indices,
                         u = t.indices.map((e) => n[e]);
-                    for (let t of (i.set(d[0], m[e].length > 0 ? [s, ...u] : u), d.slice(1))) i.set(t, []);
+                    for (let t of (i.set(l[0], m[e].length > 0 ? [s, ...u] : u), l.slice(1))) i.set(t, []);
                     T = t.at;
                 }
-                n[e] = { ...o, turn_id: E, steps: (0, r.Zu)(m[I.length]), created_at: T };
+                n[e] = { ...d, turn_id: f, steps: (0, a.Zu)(m[p.length]), created_at: T };
             }
             return 0 === i.size ? n : n.flatMap((e, t) => i.get(t) ?? [e]);
         },
-        iW: a,
+        iW: s,
     },
 );

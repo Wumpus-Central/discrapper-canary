@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701224, Version Hash: 31d98250b7523f32bc00c2030271d6ed99a2c66b`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701241, Version Hash: 1073e2083c9a1b590d4dffa0df40bba9c2115eab`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701224";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701241";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2669,7 +2669,6 @@ let rL = (0, rn.Fe)({
                 n.e(530995),
                 n.e(28245),
                 n.e(702998),
-                n.e(819843),
                 n.e(385540),
                 n.e(736683),
                 n.e(914454),
@@ -3350,7 +3349,6 @@ let rL = (0, rn.Fe)({
                 n.e(788064),
                 n.e(444856),
                 n.e(363508),
-                n.e(819843),
                 n.e(973610),
                 n.e(791235),
                 n.e(241989),
@@ -4052,7 +4050,6 @@ let rL = (0, rn.Fe)({
                 n.e(788064),
                 n.e(444856),
                 n.e(363508),
-                n.e(819843),
                 n.e(973610),
                 n.e(791235),
                 n.e(241989),
@@ -19198,7 +19195,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701224" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701241" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -23331,7 +23328,6 @@ let Nu = (0, t$.Fe)({
                 n.e(28245),
                 n.e(980737),
                 n.e(702998),
-                n.e(819843),
                 n.e(241989),
                 n.e(516105),
                 n.e(385540),
@@ -24007,7 +24003,6 @@ let Nu = (0, t$.Fe)({
                 n.e(788064),
                 n.e(444856),
                 n.e(363508),
-                n.e(819843),
                 n.e(973610),
                 n.e(791235),
                 n.e(241989),
