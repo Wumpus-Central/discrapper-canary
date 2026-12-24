@@ -1,5 +1,5 @@
 n(652215);
-var i = n(146587);
+var r = n(146587);
 n.d(
     t,
     {},
@@ -8,24 +8,24 @@ n.d(
             let {
                     enabled: t,
                     join: n,
-                    channel: r,
+                    channel: i,
                     cameraUnavailable: l,
-                    hasPermission: s,
-                    channelLimit: a = -1,
-                    channelLimitReached: o = !1,
+                    hasPermission: a,
+                    channelLimit: o = -1,
+                    channelLimitReached: s = !1,
                 } = e,
-                u = t ? i.intl.string(i.t["4xAQ5w"]) : i.intl.string(i.t.kgIe9a);
+                u = t ? r.intl.string(r.t["4xAQ5w"]) : r.intl.string(r.t.kgIe9a);
             return (
-                n && (u = r?.isManaged() || !r?.isPrivate() ? i.intl.string(i.t.clqrYm) : i.intl.string(i.t.W68MhH)),
-                l && (u = i.intl.string(i.t["8jSzSe"])),
-                s || (u = i.intl.string(i.t.uQn9B8)),
-                o &&
+                n && (u = i?.isManaged() || !i?.isPrivate() ? r.intl.string(r.t.clqrYm) : r.intl.string(r.t.W68MhH)),
+                l && (u = r.intl.string(r.t["8jSzSe"])),
+                a || (u = r.intl.string(r.t.uQn9B8)),
+                s &&
                     !t &&
-                    (u = r?.isGuildStageVoice()
-                        ? a >= 300
-                            ? i.intl.string(i.t["j6h0/8"])
-                            : i.intl.string(i.t["jlZ+0h"])
-                        : i.intl.formatToPlainString(i.t.x9mtl4, { limit: a })),
+                    (u = i?.isGuildStageVoice()
+                        ? o >= 300
+                            ? r.intl.string(r.t["j6h0/8"])
+                            : r.intl.string(r.t["jlZ+0h"])
+                        : r.intl.formatToPlainString(r.t.x9mtl4, { limit: o })),
                 u
             );
         },

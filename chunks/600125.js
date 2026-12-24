@@ -1,10 +1,10 @@
 n.d(t, { E: () => U });
-var i = n(477900),
-    r = n(582128),
+var r = n(477900),
+    i = n(582128),
     l = n(855986),
-    s = n(477782),
-    a = n(183623),
-    o = n(959988),
+    a = n(477782),
+    o = n(183623),
+    s = n(959988),
     u = n(687966),
     c = n(827343),
     d = n(401843),
@@ -15,18 +15,18 @@ var i = n(477900),
     g = n(310685),
     A = n(929921),
     v = n(734057),
-    E = n(71393),
-    y = n(24898),
-    I = n(495867),
-    C = n(723702),
-    S = n(74329),
-    b = n(192308),
-    w = n(231723),
-    x = n(212245),
+    b = n(71393),
+    E = n(24898),
+    y = n(495867),
+    I = n(723702),
+    C = n(74329),
+    S = n(192308),
+    x = n(231723),
+    w = n(212245),
     T = n(676030),
-    _ = n(474626),
-    R = n(375742),
-    k = n(309010),
+    k = n(474626),
+    _ = n(375742),
+    R = n(309010),
     P = n(287809),
     M = n(652215),
     O = n(753070),
@@ -43,39 +43,39 @@ function U(e) {
             minimal: W = !1,
             appContext: F = M.BRT.APP,
         } = e,
-        { desktopSourceId: V, lastPickedContent: q } = (0, l.cf)([h.Ay, y.Ay], () => {
-            let { desktopSource: e } = y.Ay.getGoLiveSource() ?? {},
+        { desktopSourceId: V, lastPickedContent: q } = (0, l.cf)([h.Ay, E.Ay], () => {
+            let { desktopSource: e } = E.Ay.getGoLiveSource() ?? {},
                 t = h.Ay.getLastPickedContent();
             return { desktopSourceId: e?.id, lastPickedContent: t };
         }),
         H = t?.channelId,
         B = (0, l.bG)(
-            [v.A, E.A, I.A],
+            [v.A, b.A, y.A],
             () => {
                 let e = v.A.getChannel(H);
-                return (0, p.HB)(e, E.A.getGuild(e?.guild_id), I.A.getRTCConnection());
+                return (0, p.HB)(e, b.A.getGuild(e?.guild_id), y.A.getRTCConnection());
             },
             [H],
         ),
         K = (0, g.TC)(H, "SelfStreamContextMenu"),
         X = (0, l.bG)([A.A], () => A.A.getState().streamDrawingEnabled),
         Y = (0, l.bG)([A.A], () => A.A.getState().soundshareEnabled),
-        $ = y.Ay.supports(D.O5.DESKTOP_CAPTURE_APPLICATIONS),
-        J = (0, l.bG)([y.Ay], () => y.Ay.supports(D.O5.SOUNDSHARE)),
-        Q = (0, l.bG)([y.Ay], () => y.Ay.supportsScreenSoundshare()),
+        $ = E.Ay.supports(D.O5.DESKTOP_CAPTURE_APPLICATIONS),
+        J = (0, l.bG)([E.Ay], () => E.Ay.supports(D.O5.SOUNDSHARE)),
+        Q = (0, l.bG)([E.Ay], () => E.Ay.supportsScreenSoundshare()),
         Z = (function (e, t) {
-            let { preset: a, resolution: o, fps: u, soundshareEnabled: d } = (0, l.cf)([A.A], () => A.A.getState()),
-                h = (0, l.bG)([y.Ay], () => y.Ay.getGoLiveSource()),
+            let { preset: o, resolution: s, fps: u, soundshareEnabled: d } = (0, l.cf)([A.A], () => A.A.getState()),
+                h = (0, l.bG)([E.Ay], () => E.Ay.getGoLiveSource()),
                 m = (0, l.bG)([P.default], () => P.default.getCurrentUser()),
-                f = (0, l.bG)([E.A], () => E.A.getGuild(e?.guildId)?.premiumTier),
-                { location: p } = (0, x.p)(),
-                g = (0, l.bG)([k.Ay, v.A], () => v.A.getChannel(k.Ay.getVoiceChannelId())),
-                I = r.useCallback(
-                    (e, r, l, s) => {
+                f = (0, l.bG)([b.A], () => b.A.getGuild(e?.guildId)?.premiumTier),
+                { location: p } = (0, w.p)(),
+                g = (0, l.bG)([R.Ay, v.A], () => v.A.getChannel(R.Ay.getVoiceChannelId())),
+                y = i.useCallback(
+                    (e, i, l, a) => {
                         if (e) {
                             if (null != h) {
                                 let e = {
-                                    qualityOptions: { preset: O.jQ.PRESET_CUSTOM, resolution: r, frameRate: l },
+                                    qualityOptions: { preset: O.jQ.PRESET_CUSTOM, resolution: i, frameRate: l },
                                     context: D.x.STREAM,
                                 };
                                 (null != h.desktopSource
@@ -89,114 +89,114 @@ function U(e) {
                                     c.default.setGoLiveSource(e));
                             }
                         } else {
-                            var a;
-                            ((a = { ...p, object: M.ZSU.RADIO_ITEM, objectType: s }),
-                                (0, b.mM)(
+                            var o;
+                            ((o = { ...p, object: M.ZSU.RADIO_ITEM, objectType: a }),
+                                (0, S.mM)(
                                     async () => {
                                         let { default: e } = await Promise.all([n.e(668867), n.e(18630)]).then(
                                             n.bind(n, 826789),
                                         );
-                                        return (t) => (0, i.jsx)(e, { ...t, analyticsSource: a });
+                                        return (t) => (0, r.jsx)(e, { ...t, analyticsSource: o });
                                     },
-                                    { contextKey: t === M.BRT.POPOUT ? "popout" : w.SY },
+                                    { contextKey: t === M.BRT.POPOUT ? "popout" : x.SY },
                                 ));
                         }
                     },
                     [t, p, d, h],
                 );
             if (null == e) return null;
-            let C = a === O.jQ.PRESET_DOCUMENTS ? O.kn.FPS_30 : u,
-                S = (0, _.A)("useStreamSettingsItems", m, e.guildId),
-                j = o === S?.maxResolution && u === S?.maxFPS;
+            let I = o === O.jQ.PRESET_DOCUMENTS ? O.kn.FPS_30 : u,
+                C = (0, k.A)("useStreamSettingsItems", m, e.guildId),
+                j = s === C?.maxResolution && u === C?.maxFPS;
             function L(e) {
-                return j ? ((0, R.A)(e, m, f, g) ?? o) : o;
+                return j ? ((0, _.A)(e, m, f, g) ?? s) : s;
             }
             let U = L(u),
                 z = O.ce.map((e) => {
-                    let { value: t, label: n, subtext: r } = e,
+                    let { value: t, label: n, subtext: i } = e,
                         l = L(t),
-                        a = (0, T.A)(O.jQ.PRESET_CUSTOM, l, t, m, f, g);
-                    return (0, i.jsx)(
-                        s.iD,
+                        o = (0, T.A)(O.jQ.PRESET_CUSTOM, l, t, m, f, g);
+                    return (0, r.jsx)(
+                        a.iD,
                         {
                             group: "stream-settings-fps",
                             id: `stream-settings-fps-${t}`,
                             label: n,
-                            subtext: r,
+                            subtext: i,
                             checked: t === u,
                             action: () => {
-                                (j && t === u) || I(a, l, t, M.btD.RESOLUTION);
+                                (j && t === u) || y(o, l, t, M.btD.RESOLUTION);
                             },
                         },
                         `stream-settings-fps-${t}`,
                     );
                 }),
                 G = O.Jk.map((e) => {
-                    let { value: t, label: n, subtext: r } = e,
-                        l = (0, T.A)(O.jQ.PRESET_CUSTOM, t, C, m, f, g);
-                    return (0, i.jsx)(
-                        s.iD,
+                    let { value: t, label: n, subtext: i } = e,
+                        l = (0, T.A)(O.jQ.PRESET_CUSTOM, t, I, m, f, g);
+                    return (0, r.jsx)(
+                        a.iD,
                         {
                             group: "stream-settings-resolution",
                             id: `stream-settings-resolution-${t}`,
                             label: n,
-                            subtext: r,
+                            subtext: i,
                             checked: t === U,
                             action: () => {
-                                (j && t === U) || I(l, t, C, M.btD.RESOLUTION);
+                                (j && t === U) || y(l, t, I, M.btD.RESOLUTION);
                             },
                         },
                         `stream-settings-resolution-${t}`,
                     );
                 });
-            return (0, i.jsxs)(i.Fragment, {
+            return (0, r.jsxs)(r.Fragment, {
                 children: [
-                    (0, i.jsx)(s.rX, { label: N.intl.string(N.t.SkkeIt), children: z }),
-                    (0, i.jsx)(s.rX, { label: N.intl.string(N.t.rHyPXg), children: G }),
+                    (0, r.jsx)(a.rX, { label: N.intl.string(N.t.SkkeIt), children: z }),
+                    (0, r.jsx)(a.rX, { label: N.intl.string(N.t.rHyPXg), children: G }),
                 ],
             });
         })(t, F),
-        ee = (0, S.A)(t, F, j.FX),
+        ee = (0, C.A)(t, F, j.FX),
         et = null != V && J && (!V.startsWith("screen") || Q),
-        en = (0, l.bG)([y.Ay], () => y.Ay.getUseSystemScreensharePicker() && (0, C.j9)()),
-        ei = (0, f.A)(t),
-        er = r.useCallback(() => {
+        en = (0, l.bG)([E.Ay], () => E.Ay.getUseSystemScreensharePicker() && (0, I.j9)()),
+        er = (0, f.A)(t),
+        ei = i.useCallback(() => {
             V?.startsWith("prepicked:")
-                ? y.Ay.getMediaEngine().eachConnection((e) => {
+                ? E.Ay.getMediaEngine().eachConnection((e) => {
                       e.context === D.x.STREAM && e.presentDesktopSourcePicker("window");
                   })
                 : U();
         }, [V, U]),
         el = V?.startsWith("prepicked:") ?? !1,
-        es = (0, C.cX)() && C.isPlatformEmbedded && el && (q?.windows.length ?? 0) > 0,
-        ea = (0, C.cX)() && C.isPlatformEmbedded && el && (q?.applications.length ?? 0) > 0,
-        eo = es
+        ea = (0, I.cX)() && I.isPlatformEmbedded && el && (q?.windows.length ?? 0) > 0,
+        eo = (0, I.cX)() && I.isPlatformEmbedded && el && (q?.applications.length ?? 0) > 0,
+        es = ea
             ? N.intl.string(N.t.qDK8gQ)
-            : ea
+            : eo
               ? N.intl.string(N.t["3m8w+Q"])
               : W
                 ? N.intl.string(N.t.eAktHv)
                 : N.intl.string(N.t.qntSal),
-        eu = r.useCallback(() => {
+        eu = i.useCallback(() => {
             let { preset: e, resolution: t, fps: n } = A.A.getState(),
-                i = { qualityOptions: { preset: e, resolution: t, frameRate: n }, context: D.x.STREAM };
-            (null != V && (i.desktopSettings = { sourceId: V, sound: !Y }),
+                r = { qualityOptions: { preset: e, resolution: t, frameRate: n }, context: D.x.STREAM };
+            (null != V && (r.desktopSettings = { sourceId: V, sound: !Y }),
                 (0, d.Xd)({ preset: e, resolution: t, frameRate: n, soundshareEnabled: !Y }),
-                c.default.setGoLiveSource(i));
+                c.default.setGoLiveSource(r));
         }, [V, Y]);
     if (null == t)
-        return (0, i.jsx)(s.Dr, {
+        return (0, r.jsx)(a.Dr, {
             id: "share-your-screen",
             label: N.intl.string(N.t.fjBNo1),
-            icon: a.ScreenArrowIcon,
-            leadingAccessory: { type: "icon", icon: a.ScreenArrowIcon },
+            icon: o.ScreenArrowIcon,
+            leadingAccessory: { type: "icon", icon: o.ScreenArrowIcon },
             action: U,
         });
-    let ec = C.isPlatformEmbedded
-            ? (0, i.jsx)(s.Dr, { id: "stream-settings", label: N.intl.string(N.t.ytAD9d), children: Z })
+    let ec = I.isPlatformEmbedded
+            ? (0, r.jsx)(a.Dr, { id: "stream-settings", label: N.intl.string(N.t.ytAD9d), children: Z })
             : null,
         ed = et
-            ? (0, i.jsx)(s.sL, {
+            ? (0, r.jsx)(a.sL, {
                   id: "stream-settings-audio-enable",
                   label: W ? N.intl.string(N.t.af2Tw1) : N.intl.string(N.t.ZJEHt7),
                   checked: Y,
@@ -205,7 +205,7 @@ function U(e) {
             : null,
         eh =
             K && B
-                ? (0, i.jsx)(s.sL, {
+                ? (0, r.jsx)(a.sL, {
                       id: "stream-settings-drawing-enable",
                       label: N.intl.string(L.default.rvEHMm),
                       checked: X,
@@ -215,32 +215,32 @@ function U(e) {
         em =
             !$ || G || en
                 ? null
-                : (0, i.jsx)(s.Dr, {
+                : (0, r.jsx)(a.Dr, {
                       id: "change-windows",
-                      label: eo,
-                      icon: a.ScreenArrowIcon,
-                      leadingAccessory: { type: "icon", icon: a.ScreenArrowIcon },
-                      action: er,
+                      label: es,
+                      icon: o.ScreenArrowIcon,
+                      leadingAccessory: { type: "icon", icon: o.ScreenArrowIcon },
+                      action: ei,
                   }),
-        ef = (0, i.jsx)(s.Dr, {
+        ef = (0, r.jsx)(a.Dr, {
             id: "stop-streaming",
             color: "danger",
             label: N.intl.string(N.t.S5anIc),
-            icon: o.ScreenXIcon,
-            leadingAccessory: { type: "icon", icon: o.ScreenXIcon },
+            icon: s.ScreenXIcon,
+            leadingAccessory: { type: "icon", icon: s.ScreenXIcon },
             action: () => (0, m.A)(t),
         }),
         ep =
-            null != ei
-                ? (0, i.jsx)(s.Dr, {
+            null != er
+                ? (0, r.jsx)(a.Dr, {
                       id: "pass-controller",
-                      label: ei.label,
+                      label: er.label,
                       icon: u.GameControllerIcon,
                       leadingAccessory: { type: "icon", icon: u.GameControllerIcon },
-                      action: ei.toggle,
+                      action: er.toggle,
                   })
                 : null;
     return W
-        ? (0, i.jsxs)(i.Fragment, { children: [ef, em, ec, ed, eh, ep] })
-        : (0, i.jsxs)(i.Fragment, { children: [ec, z ? ee : null, ed, eh, em, ef, ep] });
+        ? (0, r.jsxs)(r.Fragment, { children: [ef, em, ec, ed, eh, ep] })
+        : (0, r.jsxs)(r.Fragment, { children: [ec, z ? ee : null, ed, eh, em, ef, ep] });
 }

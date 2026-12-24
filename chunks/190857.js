@@ -20,15 +20,15 @@ function C(e) {
         [S, I] = l.useState(!1),
         [b, y] = l.useState(!1),
         [_, T] = l.useState(!1),
-        [j, N] = l.useState(!1),
-        [v, M] = l.useState(!1),
+        [j, v] = l.useState(!1),
+        [N, M] = l.useState(!1),
         R = S || b || _,
         D = l.useCallback(
             async (e) => {
                 if (!R) {
                     I(!0);
                     try {
-                        (await (0, h.RK)(e), N(!0), i?.());
+                        (await (0, h.RK)(e), v(!0), i?.());
                     } catch (t) {
                         let e = new a.LG(t);
                         E?.(e);
@@ -165,6 +165,6 @@ function C(e) {
         isRejectLoading: b,
         isUserProfileLoading: _,
         isOptimisticAccepted: j,
-        isOptimisticRejected: v,
+        isOptimisticRejected: N,
     };
 }

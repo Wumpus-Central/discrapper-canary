@@ -12,8 +12,8 @@ var l = t(477900),
     x = t(365199),
     f = t(834730),
     h = t(192308),
-    j = t(954040),
-    p = t(165862),
+    p = t(954040),
+    j = t(165862),
     I = t(477782),
     v = t(241326),
     C = t(442433),
@@ -244,14 +244,14 @@ function R(e) {
             { stackingBehavior: "stack" },
         );
     }
-    return (0, l.jsx)(j.Y, {
+    return (0, l.jsx)(p.Y, {
         targetElementRef: r,
         align: "top",
         position: "right",
         disablePointerEvents: !1,
         renderPopout: (e) => {
             let { closePopout: n } = e;
-            return (0, l.jsx)(p.W, {
+            return (0, l.jsx)(j.W, {
                 "data-menu-migrated": !0,
                 navId: "user-profile-widget-context-menu",
                 onClose: () => {

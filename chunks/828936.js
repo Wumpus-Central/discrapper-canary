@@ -1,33 +1,33 @@
-var i = n(855986),
-    r = n(73153),
+var r = n(855986),
+    i = n(73153),
     l = n(91242),
-    s = n(165610);
-let a = new Map(),
-    o = new Set();
-class u extends i.Ay.Store {
+    a = n(165610);
+let o = new Map(),
+    s = new Set();
+class u extends r.Ay.Store {
     initialize() {
         this.waitFor(l.A);
     }
     isUpdateAvailable(e) {
-        return null != e && o.has(e);
+        return null != e && s.has(e);
     }
 }
 function c(e) {
     let t = l.A.getFrame(e),
-        n = null != t && (0, s.x1)(t) && t.data.proxyTicketForRefresh;
-    return (a.set(e, n ? Date.now() : Date.now() - 5e3), o.delete(e));
+        n = null != t && (0, a.x1)(t) && t.data.proxyTicketForRefresh;
+    return (o.set(e, n ? Date.now() : Date.now() - 5e3), s.delete(e));
 }
-let d = new u(r.h, {
+let d = new u(i.h, {
     APPLICATION_FRAME_UPDATE: function (e) {
         let { applicationId: t, updatedAt: n } = e,
-            i = null != n ? Date.parse(n) : 0 / 0,
-            r = !1;
+            r = null != n ? Date.parse(n) : 0 / 0,
+            i = !1;
         for (let { id: e, applicationId: n } of l.A.getAllFrames()) {
-            if (n !== t || o.has(e)) continue;
-            let l = a.get(e);
-            (null == l || Number.isNaN(i) || !(l >= i)) && (o.add(e), (r = !0));
+            if (n !== t || s.has(e)) continue;
+            let l = o.get(e);
+            (null == l || Number.isNaN(r) || !(l >= r)) && (s.add(e), (i = !0));
         }
-        return r;
+        return i;
     },
     FRAME_LAUNCH: function (e) {
         let { frameId: t } = e;
@@ -35,7 +35,7 @@ let d = new u(r.h, {
     },
     FRAME_STOP: function (e) {
         let { frameId: t } = e;
-        return (a.delete(t), o.delete(t));
+        return (o.delete(t), s.delete(t));
     },
     FRAME_UPDATE_PROXY_TICKET: function (e) {
         let { frameId: t } = e;
@@ -47,7 +47,7 @@ n.d(
     {},
     {
         l: function (e) {
-            return (0, i.bG)([d], () => d.isUpdateAvailable(e), [e]);
+            return (0, r.bG)([d], () => d.isUpdateAvailable(e), [e]);
         },
     },
 );

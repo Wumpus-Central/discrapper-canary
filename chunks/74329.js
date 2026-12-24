@@ -1,10 +1,10 @@
-var i = n(477900);
+var r = n(477900);
 n(582128);
-var r = n(855986),
+var i = n(855986),
     l = n(192308),
-    s = n(477782),
-    a = n(695366),
-    o = n(652896),
+    a = n(477782),
+    o = n(695366),
+    s = n(652896),
     u = n(834757),
     c = n(46653),
     d = n(86596),
@@ -15,9 +15,9 @@ n.d(
     {
         A: function (e, t, m) {
             let f = (0, u.AO)(e),
-                p = (0, r.bG)([c.default], () => c.default.getId());
+                p = (0, i.bG)([c.default], () => c.default.getId());
             if (null == e) return null;
-            let g = (0, o._z)(e),
+            let g = (0, s._z)(e),
                 A = d.A.getVideoStats(g) ?? {},
                 v = {
                     media_session_id: d.A.getMediaSessionId(g),
@@ -26,7 +26,7 @@ n.d(
                     max_viewers: d.A.getMaxViewers(g),
                     ...A,
                 };
-            return (0, i.jsx)(s.Dr, {
+            return (0, r.jsx)(a.Dr, {
                 id: "report-stream-problem",
                 color: "danger",
                 label: h.intl.string(h.t.sdnCxV),
@@ -38,7 +38,7 @@ n.d(
                                     n.bind(n, 956215),
                                 );
                                 return (n) =>
-                                    (0, i.jsx)(t, {
+                                    (0, r.jsx)(t, {
                                         stream: e,
                                         streamApplication: f,
                                         isStreamer: p === e?.ownerId,
@@ -47,8 +47,8 @@ n.d(
                                     });
                             }));
                 },
-                icon: a.CircleErrorIcon,
-                leadingAccessory: { type: "icon", icon: a.CircleErrorIcon },
+                icon: o.CircleErrorIcon,
+                leadingAccessory: { type: "icon", icon: o.CircleErrorIcon },
             });
         },
     },

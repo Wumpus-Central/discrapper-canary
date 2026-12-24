@@ -24,8 +24,8 @@ var l = n(477900),
     _ = n(652215),
     T = n(624458),
     j = n(821124),
-    N = n(202384),
-    v = n(513461),
+    v = n(202384),
+    N = n(513461),
     M = n(709977),
     R = n(212455),
     D = n(617020),
@@ -162,7 +162,7 @@ class eu extends i.PureComponent {
     };
     handleShowMemberVerification = () => {
         let { guild: e } = this.props;
-        null != e && (0, N.Ze)(e.id);
+        null != e && (0, v.Ze)(e.id);
     };
     handleClaimAccount = () => {
         E.R();
@@ -225,7 +225,7 @@ class eu extends i.PureComponent {
     };
     renderMemberVerificationSuccessModal = () => {
         let { guild: e, guildJoinRequest: t } = this.props,
-            n = t?.applicationStatus === v.B5.APPROVED;
+            n = t?.applicationStatus === N.B5.APPROVED;
         if (null == e || null == t || !n || (0, j.NK)(t)) return null;
         function i() {
             null != e && null != t && T.A.ackUserGuildJoinRequest(e.id, t.joinRequestId);
@@ -260,12 +260,12 @@ class eu extends i.PureComponent {
                 showLinkedLobbyApplicationLoadingIndicator: y,
                 requiredLinkedLobbyApplication: T,
                 shouldRelaunchLinkedLobbyApplication: j,
-                pendingGameProfileReturn: N,
+                pendingGameProfileReturn: v,
                 guild: M,
             } = this.props,
             { shouldShowLurkerModeUpsellPopout: R, shouldShowLurkerModeSuccessPopout: D } = this.state,
             L = { theme: d, useReducedMotion: S };
-        if (null != N && ((e && !h) || t)) ed(L, N);
+        if (null != v && ((e && !h) || t)) ed(L, v);
         else if (e && !h) {
             if (((L.message = k.intl.string(k.t.Hl0Mqh)), null != p && p >= 1e3)) {
                 let e = 1e3 * Math.floor(p / 1e3);
@@ -282,13 +282,13 @@ class eu extends i.PureComponent {
                 (L.onButtonClick = f ? this.handleShowMemberVerification : this.handleClaimAccount));
         else if (f)
             switch (b?.applicationStatus) {
-                case v.B5.SUBMITTED:
+                case N.B5.SUBMITTED:
                     ((L.message = k.intl.string(k.t["5iLvSx"])),
                         (L.subtitle = k.intl.string(k.t.FdsK4h)),
                         (L.buttonText = k.intl.string(k.t.mqtdmQ)),
                         (L.onButtonClick = this.handleCancelApplication));
                     break;
-                case v.B5.REJECTED:
+                case N.B5.REJECTED:
                     ((L.message = k.intl.string(k.t.lk30cY)),
                         (L.buttonText = k.intl.string(k.t["8RrsHr"])),
                         (L.onButtonClick = this.handleViewApplicationRejection));
@@ -319,7 +319,7 @@ class eu extends i.PureComponent {
                           : o
                             ? ((L.message = k.intl.formatToPlainString(k.t["2JA2GH"], { min: _.$8o.ACCOUNT_AGE })),
                               (L.countdown = c))
-                            : null != N && ed(L, N)
+                            : null != v && ed(L, v)
                   : ((L.imageSrc = T.getIconURL(er.iu.SMALL) ?? void 0),
                     j
                         ? (L.message = k.intl.format(k.t["SU2mY/"], { name: T.name }))
@@ -385,7 +385,7 @@ function eh(e) {
             requiredLinkedLobbyApplication: T,
             shouldRelaunchLinkedLobbyApplication: j,
         } = (0, es.A)(t.linkedLobby),
-        N = (function (e) {
+        v = (function (e) {
             let { channelId: t } = e,
                 n = (0, r.bG)([y.A], () => {
                     let e = y.A.getPendingReturn();
@@ -425,14 +425,14 @@ function eh(e) {
             channelFollowingUsersSeen: null != d ? d.usersSeenEver : null,
             hasVerificationGate: p,
             showMemberVerificationModal: g && p,
-            guildJoinRequestStatus: E?.applicationStatus ?? v.B5.STARTED,
+            guildJoinRequestStatus: E?.applicationStatus ?? N.B5.STARTED,
             guildJoinRequest: E,
             showLinkedLobbyApplicationLoadingIndicator: x,
             requiredLinkedLobbyApplication: T,
             shouldRelaunchLinkedLobbyApplication: j,
             useReducedMotion: C.Ay.useReducedMotion,
             isStaff: m,
-            pendingGameProfileReturn: N,
+            pendingGameProfileReturn: v,
         };
     return (0, l.jsx)(eu, { ...D, channel: t, children: n });
 }

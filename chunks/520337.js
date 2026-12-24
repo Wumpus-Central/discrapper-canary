@@ -24,8 +24,8 @@ var l,
     _ = n(969632),
     T = n(554146),
     j = n(263775),
-    N = n(287809),
-    v = n(92684),
+    v = n(287809),
+    N = n(92684),
     M = n(682901),
     R = (((l = {}).SUBSCRIBER = "subscriber"), (l.UPSELL = "upsell"), l),
     D = n(43105),
@@ -142,8 +142,8 @@ var eS = n(350835),
     e_ = n(523056),
     eT = n(642846),
     ej = n(323384),
-    eN = n(111219),
-    ev = n(835723),
+    ev = n(111219),
+    eN = n(835723),
     eM = n(39623),
     eR = n(365809),
     eD = n(831544),
@@ -624,9 +624,9 @@ let eK = a.memo(function (e) {
                             (0, ek.A)(e, eU.jUm.JOIN) &&
                             p.push({
                                 type: "INVITE_TO_GAME",
-                                icon: eN.DpadIcon,
+                                icon: ev.DpadIcon,
                                 display: G.intl.formatToPlainString(G.t["KHLo+F"], {
-                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
+                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
                                     game: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -635,9 +635,9 @@ let eK = a.memo(function (e) {
                             (0, ek.A)(e, eU.jUm.SYNC) &&
                             p.push({
                                 type: "INVITE_TO_LISTEN",
-                                icon: ev.UserPlayIcon,
+                                icon: eN.UserPlayIcon,
                                 display: G.intl.formatToPlainString(G.t.I479px, {
-                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
+                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -648,7 +648,7 @@ let eK = a.memo(function (e) {
                                 type: "INVITE_TO_WATCH",
                                 icon: eM.EyeIcon,
                                 display: G.intl.formatToPlainString(G.t["EvCP/g"], {
-                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
+                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -694,16 +694,16 @@ let eK = a.memo(function (e) {
         })({ isEligible: ew }),
         { eclairAnnouncementVariant: eZ, dismissEclairAnnouncement: eX } = (function (e) {
             let { isEligible: t, location: n } = e,
-                l = (0, c.bG)([N.default], () => {
+                l = (0, c.bG)([v.default], () => {
                     var e;
-                    return null == (e = N.default.getCurrentUser()) || e.premiumType === M.PremiumTypes.TIER_2
+                    return null == (e = v.default.getCurrentUser()) || e.premiumType === M.PremiumTypes.TIER_2
                         ? null
                         : e.premiumType === M.PremiumTypes.TIER_0
                           ? "subscriber"
                           : "upsell";
                 }),
                 i = null != l ? (l === R.SUBSCRIBER ? T.M.ECLAIR_ANNOUNCEMENT : T.M.ECLAIR_UPSELL) : null,
-                { enabled: s } = v.S.useConfig({ location: n }, { autoTrackExposure: t && null != i }),
+                { enabled: s } = N.S.useConfig({ location: n }, { autoTrackExposure: t && null != i }),
                 [a, r] = (0, j.kn)(s && t && null != i ? [i] : []);
             return { eclairAnnouncementVariant: null != a ? l : null, dismissEclairAnnouncement: r };
         })({ isEligible: ep && !e$, location: "ChannelAttachButton" });

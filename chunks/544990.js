@@ -25,8 +25,8 @@ function S(e) {
         _,
         T,
         j,
-        N,
         v,
+        N,
         { channel: M, children: R } = e,
         D = (0, s.bG)([A.A], () => A.A.isBlocked(M.getRecipientId()));
     ((S = t = M.id),
@@ -36,10 +36,10 @@ function S(e) {
         (_ = (0, s.bG)([h.A], () => h.A.getChangelog(b ?? "", y), [b, y])),
         (T = (0, g.A)(t)),
         (j = i.useRef(T ? Date.now() : null)),
-        (N = (0, s.bG)([d.Ay], () => d.Ay.getUnreadCount(t), [t])),
-        (v = i.useRef(N)),
+        (v = (0, s.bG)([d.Ay], () => d.Ay.getUnreadCount(t), [t])),
+        (N = i.useRef(v)),
         i.useEffect(() => {
-            v.current = N;
+            N.current = v;
         }),
         i.useEffect(() => {
             j.current = Date.now();
@@ -52,7 +52,7 @@ function S(e) {
                 null != _ &&
                 u.default.track(p.HAw.CHANGE_LOG_OPENED, {
                     change_log_id: `${_.date}:${_.revision}`,
-                    unread_count: v.current,
+                    unread_count: N.current,
                 });
         }, [T, _]),
         i.useEffect(() => {
@@ -64,7 +64,7 @@ function S(e) {
                     (u.default.track(p.HAw.CHANGE_LOG_CLOSED, {
                         seconds_open: Math.round((Date.now() - e) / 1e3),
                         change_log_id: `${_.date}:${_.revision}`,
-                        unread_count: v.current,
+                        unread_count: N.current,
                     }),
                     (j.current = 0));
             };

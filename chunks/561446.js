@@ -41,8 +41,8 @@ n.d(
                 T = null != y && (_ ?? 0) >= y,
                 {
                     approveRequest: j,
-                    rejectRequest: N,
-                    submitting: v,
+                    rejectRequest: v,
+                    submitting: N,
                 } = (0, p.W)(S?.guildId, S?.userId, S?.joinRequestId);
             return null != S && S.applicationStatus === g.B5.SUBMITTED && I
                 ? (0, l.jsxs)("div", {
@@ -55,7 +55,7 @@ n.d(
                                   variant: "active",
                                   size: "sm",
                                   text: f.intl.string(f.t.BzjDQJ),
-                                  loading: v,
+                                  loading: N,
                                   onClick: j,
                                   disabled: T,
                               }),
@@ -64,8 +64,8 @@ n.d(
                               variant: "critical-primary",
                               size: "sm",
                               text: f.intl.string(f.t.hDtbsz),
-                              onClick: N,
-                              disabled: v,
+                              onClick: v,
+                              disabled: N,
                           }),
                           n &&
                               (0, l.jsx)(a.$, {

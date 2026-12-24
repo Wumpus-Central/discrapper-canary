@@ -1,13 +1,13 @@
-var i = n(582128),
-    r = n(717421),
+var r = n(582128),
+    i = n(717421),
     l = n(232554),
-    s = n(626584),
-    a = n(293432),
-    o = n(287809),
+    a = n(626584),
+    o = n(293432),
+    s = n(287809),
     u = n(531685),
     c = n(365971),
     d = n(392164);
-let h = new s.A("NotificationLayoutManager");
+let h = new a.A("NotificationLayoutManager");
 class m {
     resizeObserver;
     listeners = new Map();
@@ -45,14 +45,14 @@ class m {
         this.queuedCompute = !1;
         let t = 0,
             n = 0;
-        for (let i of this.items) {
-            let r = this.listeners.get(i.notification.id);
-            if (null == r) continue;
-            let { offsetHeight: l } = r.element;
-            ((r.top !== t || r.height !== l || r.index !== n) && (e = !0),
-                (r.top = t),
-                (r.height = l),
-                (r.index = n),
+        for (let r of this.items) {
+            let i = this.listeners.get(r.notification.id);
+            if (null == i) continue;
+            let { offsetHeight: l } = i.element;
+            ((i.top !== t || i.height !== l || i.index !== n) && (e = !0),
+                (i.top = t),
+                (i.height = l),
+                (i.index = n),
                 0 === t && (this.matchHeight !== l && (e = !0), (this.matchHeight = l)),
                 (t += l + 8),
                 n++);
@@ -85,7 +85,7 @@ class m {
         return this.listeners.get(e);
     }
 }
-let f = i.createContext(new m(!0));
+let f = r.createContext(new m(!0));
 function p(e, t, n) {
     return t && 0 !== e ? 20 * Math.max(e / 5, 0) : n;
 }
@@ -97,36 +97,36 @@ n.d(
         Fn: m,
         Gt: f,
         Ru: function (e, t, n) {
-            let [s, m] = (0, r.z)(
+            let [a, m] = (0, i.z)(
                     () => ({ from: { opacity: 0, scale: 1, transform: 0, height: 0, contentOpacity: 1 } }),
                     void 0,
                     [],
                 ),
-                A = i.useRef(m),
-                v = i.useContext(f),
-                E = i.useMemo(() => {
+                A = r.useRef(m),
+                v = r.useContext(f),
+                b = r.useMemo(() => {
                     let t = !1;
                     return (n) => {
                         null == n
                             ? v.unsubscribe(e)
                             : v.subscribe(e, n, (n) => {
-                                  let { locked: i, matchHeight: r, height: l, top: s, index: m } = n;
-                                  if (o.default.getCurrentUser()?.isStaff()) {
-                                      let t = a.A.getWindow(d.f),
+                                  let { locked: r, matchHeight: i, height: l, top: a, index: m } = n;
+                                  if (s.default.getCurrentUser()?.isStaff()) {
+                                      let t = o.A.getWindow(d.f),
                                           n = null != t ? u.A.windowSize((0, c.Q2)(t)) : void 0;
                                       h.info(
                                           "Notification layout update",
-                                          { id: e, locked: i, matchHeight: r, height: l, top: s, index: m },
+                                          { id: e, locked: r, matchHeight: i, height: l, top: a, index: m },
                                           n,
                                       );
                                   }
                                   let { current: f } = A,
                                       v = {
-                                          opacity: i && m > 4 ? 0 : i ? Math.min(1 - m / 4, 1) : 1,
-                                          scale: i ? Math.min(1 - m / 4, 1) : 1,
-                                          transform: p(m, i, s),
-                                          contentOpacity: i && m > 0 ? 0 : 1,
-                                          height: i ? r : l,
+                                          opacity: r && m > 4 ? 0 : r ? Math.min(1 - m / 4, 1) : 1,
+                                          scale: r ? Math.min(1 - m / 4, 1) : 1,
+                                          transform: p(m, r, a),
+                                          contentOpacity: r && m > 0 ? 0 : 1,
+                                          height: r ? i : l,
                                       };
                                   (f({
                                       from: t
@@ -134,9 +134,9 @@ n.d(
                                           : {
                                                 opacity: 0,
                                                 scale: 1.1,
-                                                transform: -((i ? r : l) * 1),
+                                                transform: -((r ? i : l) * 1),
                                                 contentOpacity: 1,
-                                                height: i ? r : l,
+                                                height: r ? i : l,
                                             },
                                       to: v,
                                       config: g,
@@ -146,7 +146,7 @@ n.d(
                     };
                 }, [e, v]);
             return (
-                i.useLayoutEffect(() => {
+                r.useLayoutEffect(() => {
                     if (t === l.wL.YEETED) {
                         let t = v.getLayoutSpecs(e);
                         if (null == t) return void n();
@@ -161,7 +161,7 @@ n.d(
                             setTimeout(n, 300));
                     }
                 }, [t, n, e, v]),
-                { ref: E, springs: s }
+                { ref: b, springs: a }
             );
         },
     },

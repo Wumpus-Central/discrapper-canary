@@ -1,10 +1,10 @@
-var i = n(477900);
+var r = n(477900);
 n(582128);
-var r = n(503698),
-    l = n.n(r),
-    s = n(834730),
-    a = n(43990),
-    o = n(235986),
+var i = n(503698),
+    l = n.n(i),
+    a = n(834730),
+    o = n(43990),
+    s = n(235986),
     u = n(946167);
 n.d(
     t,
@@ -14,7 +14,7 @@ n.d(
             let {
                 onCTAClick: t,
                 callToAction: n,
-                header: r,
+                header: i,
                 description: c,
                 errorCodeMessage: d,
                 size: h,
@@ -23,26 +23,26 @@ n.d(
                 noArt: p = !1,
                 selected: g = !1,
             } = e;
-            return (0, i.jsxs)(o.A, {
+            return (0, r.jsxs)(s.A, {
                 className: m,
-                justify: o.A.Justify.CENTER,
-                align: o.A.Align.CENTER,
-                direction: o.A.Direction.VERTICAL,
+                justify: s.A.Justify.CENTER,
+                align: s.A.Align.CENTER,
+                direction: s.A.Direction.VERTICAL,
                 style: { padding: 4 },
                 children: [
                     !p &&
                         null != f &&
-                        (0, i.jsx)("div", { className: l()(u.art, u[h]), style: { backgroundImage: `url(${f})` } }),
-                    null != r
-                        ? (0, i.jsx)(s.E, {
+                        (0, r.jsx)("div", { className: l()(u.art, u[h]), style: { backgroundImage: `url(${f})` } }),
+                    null != i
+                        ? (0, r.jsx)(a.E, {
                               color: "none",
                               variant: "body-md/semibold",
                               className: u.header,
-                              children: r,
+                              children: i,
                           })
                         : null,
                     null != d
-                        ? (0, i.jsx)(s.E, {
+                        ? (0, r.jsx)(a.E, {
                               className: u.errorCodeMessage,
                               variant: "body-sm/semibold",
                               color: "text-muted",
@@ -51,7 +51,7 @@ n.d(
                           })
                         : null,
                     null != c && (null == d || "small" !== h)
-                        ? (0, i.jsx)(s.E, {
+                        ? (0, r.jsx)(a.E, {
                               color: "none",
                               className: u.description,
                               variant: "body-sm/medium",
@@ -60,9 +60,9 @@ n.d(
                         : null,
                     g || null == n
                         ? null
-                        : (0, i.jsx)("div", {
+                        : (0, r.jsx)("div", {
                               className: u.outerButton,
-                              children: (0, i.jsx)(a.$, {
+                              children: (0, r.jsx)(o.$, {
                                   size: "small" === h ? "sm" : "md",
                                   variant: "secondary",
                                   onClick: (e) => {

@@ -34,18 +34,18 @@ n.d(
                 j = (0, a.bG)([m.Ay], () => m.Ay.getState().isMembersOpen);
             if (s.Fr && j) return null;
             if (null == t) return (0, l.jsx)(l.Fragment, { children: i.Children.only(y) });
-            let N = null;
+            let v = null;
             return (
                 null != x
-                    ? (N = (0, l.jsx)("img", { alt: "", src: x, className: g.Sl }))
-                    : null != S && (N = (0, l.jsx)(r.a, { importData: S, shouldAnimate: !_, className: g.lY })),
+                    ? (v = (0, l.jsx)("img", { alt: "", src: x, className: g.Sl }))
+                    : null != S && (v = (0, l.jsx)(r.a, { importData: S, shouldAnimate: !_, className: g.lY })),
                 (0, l.jsxs)("div", {
                     className: g.iE,
                     children: [
                         (0, l.jsxs)("div", {
                             className: g.Qs,
                             children: [
-                                N,
+                                v,
                                 (0, l.jsxs)("div", {
                                     className: g.Qq,
                                     children: [

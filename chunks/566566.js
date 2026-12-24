@@ -1,9 +1,9 @@
-var i = n(477900),
-    r = n(205693),
+var r = n(477900),
+    i = n(205693),
     l = n(827343),
-    s = n(37965),
-    a = n(487329),
-    o = n(975571),
+    a = n(37965),
+    o = n(487329),
+    s = n(975571),
     u = n(200749),
     c = n(652215),
     d = n(146587);
@@ -14,22 +14,22 @@ n.d(
     {
         A: function (e) {
             let { userId: t, width: n, avError: m, selected: f = !1, noArt: p = !1 } = e,
-                g = (0, a.B1)(m)?.errorCode;
-            return (0, i.jsx)(u.A, {
+                g = (0, o.B1)(m)?.errorCode;
+            return (0, r.jsx)(u.A, {
                 artURL: h,
                 header: d.intl.string(d.t["z+mxvo"]),
                 size: (0, u.J)(n),
                 noArt: p,
                 selected: f,
                 description: d.intl.format(d.t.d486Wm, {
-                    helpUrl: o.A.getArticleURL(c.MVz.VOICE_VIDEO_TROUBLESHOOTING),
+                    helpUrl: s.A.getArticleURL(c.MVz.VOICE_VIDEO_TROUBLESHOOTING),
                 }),
                 errorCodeMessage: d.intl.formatToPlainString(d.t.ejOT95, { errorCode: g }),
                 onCTAClick: function () {
-                    ((0, s.W)(r.x.DEFAULT, t),
-                        l.default.setDisableLocalVideo(t, c.bb8.DISABLED, r.x.DEFAULT, !1),
+                    ((0, a.W)(i.x.DEFAULT, t),
+                        l.default.setDisableLocalVideo(t, c.bb8.DISABLED, i.x.DEFAULT, !1),
                         setTimeout(() => {
-                            l.default.setDisableLocalVideo(t, c.bb8.MANUAL_ENABLED, r.x.DEFAULT, !1);
+                            l.default.setDisableLocalVideo(t, c.bb8.MANUAL_ENABLED, i.x.DEFAULT, !1);
                         }, 1e3));
                 },
                 callToAction: d.intl.string(d.t["hxmQ/e"]),

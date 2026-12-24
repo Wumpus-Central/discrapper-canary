@@ -1,29 +1,29 @@
-var i = n(855986),
-    r = n(652896),
+var r = n(855986),
+    i = n(652896),
     l = n(287809),
-    s = n(562153),
-    a = n(775456),
-    o = n(771011);
+    a = n(562153),
+    o = n(775456),
+    s = n(771011);
 (n(652215),
     n.d(
         t,
         {},
         {
             A: function (e) {
-                let { enabled: t } = a.A.useConfig({
+                let { enabled: t } = o.A.useConfig({
                         guildId: e?.guildId ?? "",
                         location: "usePassTheControllerHolderName",
                     }),
-                    n = (0, i.bG)(
-                        [o.A, l.default],
+                    n = (0, r.bG)(
+                        [s.A, l.default],
                         () => {
                             if (null == e) return null;
-                            let t = o.A.getControllerHolderId((0, r._z)(e));
+                            let t = s.A.getControllerHolderId((0, i._z)(e));
                             return null != t ? l.default.getUser(t) : null;
                         },
                         [e],
                     ),
-                    u = s.Ay.useName(e?.guildId, e?.channelId, n);
+                    u = a.Ay.useName(e?.guildId, e?.channelId, n);
                 return t && null != n ? u : null;
             },
         },

@@ -14,8 +14,8 @@ t(456647);
 var x = t(633075),
     f = t(451395),
     h = t(716804),
-    j = t(19333),
-    p = t(855986),
+    p = t(19333),
+    j = t(855986),
     I = t(534514),
     v = t(329921),
     C = t(834730),
@@ -141,7 +141,7 @@ function H(e) {
 }
 function U(e) {
     let { widget: n, actionButtons: t, disabledInteraction: i, userId: r, additionalMenuItems: a } = e,
-        s = (0, p.bG)([b.default], () => b.default.getId());
+        s = (0, j.bG)([b.default], () => b.default.getId());
     return i
         ? null
         : null != t && t.length > 0
@@ -171,14 +171,14 @@ function K(e) {
         let e = m(t.type, h);
         return (e(u.current), () => e(null));
     }, [m, t.type, h]);
-    let p = i.useMemo(() => t.id ?? (0, o.Ld)(), [t.id]),
+    let j = i.useMemo(() => t.id ?? (0, o.Ld)(), [t.id]),
         { isDragging: I, dragSourcePosition: v } = (0, f.gY)({
             dragRef: u,
             dropRef: g,
             index: n,
             listType: "WIDGETS",
             itemType: "WIDGET",
-            itemId: p,
+            itemId: j,
             itemPreviewProps: { widget: t, getWidth: d },
             onReorder: c.R_,
             onEnd: () => x(t.type),
@@ -190,7 +190,7 @@ function K(e) {
         ref: g,
         className: a()(B.wX, { [B.A]: b, [B.Ze]: A, [B.Id]: I }),
         "aria-label": W.intl.formatToPlainString(W.t.YLczh4, { positionNumber: n + 1 }),
-        children: [(0, l.jsx)(j.A, { buttonRef: u, widget: t, className: B.vn, additionalMenuItems: r }), s],
+        children: [(0, l.jsx)(p.A, { buttonRef: u, widget: t, className: B.vn, additionalMenuItems: r }), s],
     });
 }
 function q(e) {
@@ -200,8 +200,8 @@ function q(e) {
             children: r,
             allowEditing: c,
             disableInteraction: f,
-            className: j,
-            index: p,
+            className: p,
+            index: j,
             trailingContent: I,
             headerTitle: v,
             headerSubtitle: C,
@@ -229,11 +229,11 @@ function q(e) {
         })({ widget: t, onAction: D }),
         w = T === t.type || (null != t.id && T === (0, z.LT)(t.id));
     (0, u.A)(P, w);
-    let R = c && null != p && !f;
+    let R = c && null != j && !f;
     function _() {
         return (0, l.jsxs)("div", {
             ref: k,
-            className: a()(B.kL, j),
+            className: a()(B.kL, p),
             children: [
                 (0, l.jsx)(H, {
                     userId: n,
@@ -255,7 +255,7 @@ function q(e) {
         "aria-labelledby": N ?? y,
         children: R
             ? (0, l.jsx)(K, {
-                  index: p ?? 0,
+                  index: j ?? 0,
                   widget: t,
                   getWidth: () => k.current?.offsetWidth,
                   additionalManageWidgetMenuItems: E,

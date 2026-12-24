@@ -1,10 +1,10 @@
-var i = n(806931),
-    r = n(731854);
+var r = n(806931),
+    i = n(731854);
 let l = Object.freeze({
-    [i.lp.STREAM]: r.x.STREAM,
-    [i.lp.HIDDEN_STREAM]: r.x.STREAM,
-    [i.lp.USER]: r.x.DEFAULT,
-    [i.lp.ACTIVITY]: r.x.DEFAULT,
+    [r.lp.STREAM]: i.x.STREAM,
+    [r.lp.HIDDEN_STREAM]: i.x.STREAM,
+    [r.lp.USER]: i.x.DEFAULT,
+    [r.lp.ACTIVITY]: i.x.DEFAULT,
 });
 n.d(
     t,

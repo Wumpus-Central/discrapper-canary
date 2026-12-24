@@ -1,8 +1,8 @@
-var i = n(855986),
-    r = n(869146),
+var r = n(855986),
+    i = n(869146),
     l = n(392164);
-function s() {
-    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : r.A;
+function a() {
+    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : i.A;
     return e.getWindow(l.f) ?? window;
 }
 n.d(
@@ -10,8 +10,8 @@ n.d(
     {},
     {
         A: function () {
-            return (0, i.bG)([r.A], () => s(r.A));
+            return (0, r.bG)([i.A], () => a(i.A));
         },
-        b: s,
+        b: a,
     },
 );

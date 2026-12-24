@@ -1,4 +1,4 @@
-var i = n(487887);
+var r = n(487887);
 n.d(
     t,
     {},
@@ -6,7 +6,7 @@ n.d(
         b: function (e) {
             return (
                 null != e &&
-                (!!i._J.has(e.id) ||
+                (!!r._J.has(e.id) ||
                     ("embeddedActivityConfig" in e
                         ? e.embeddedActivityConfig?.displays_advertisements === !0
                         : "embedded_activity_config" in e &&

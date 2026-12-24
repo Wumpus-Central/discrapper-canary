@@ -59,8 +59,8 @@ var b = n(51906),
     _ = n(192308),
     T = n(383669),
     j = n(793574),
-    N = n(149468),
-    v = n(143133),
+    v = n(149468),
+    N = n(143133),
     M = n(435558),
     R = n.n(M),
     D = n(855687),
@@ -191,7 +191,7 @@ function en(e) {
                     handleAddApplication: eu,
                     handleBoost: eh,
                 } = ((p = i.useCallback(() => {
-                    (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                    (v.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
                         setup_type: Q.XT.CHANNEL_WELCOME,
                         action: Q.AG.INVITE,
                     }),
@@ -222,7 +222,7 @@ function en(e) {
                             }));
                 }, [t])),
                 (A = i.useCallback(() => {
-                    (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                    (v.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
                         setup_type: Q.XT.CHANNEL_WELCOME,
                         action: Q.AG.SEND_MESSAGE,
                     }),
@@ -232,14 +232,14 @@ function en(e) {
                                 : (0, $.iN)(e.id)));
                 }, [t?.id, e])),
                 (f = i.useCallback(() => {
-                    (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                    (v.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
                         setup_type: Q.XT.CHANNEL_WELCOME,
                         action: Q.AG.PERSONALIZE_SERVER,
                     }),
                         null != t && B.A.open(t.id, (0, K.x)(), { section: H.JJy.CHANNEL_WELCOME_CTA }));
                 }, [t])),
                 (C = i.useCallback(() => {
-                    (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                    (v.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
                         setup_type: Q.XT.CHANNEL_WELCOME,
                         action: Q.AG.DOWNLOAD,
                     }),
@@ -257,7 +257,7 @@ function en(e) {
                     handleDownload: C,
                     handleAddApplication: i.useCallback(() => {
                         null != t &&
-                            (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                            (v.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
                                 setup_type: Q.XT.CHANNEL_WELCOME,
                                 action: Q.AG.ADD_APP,
                             }),
@@ -274,7 +274,7 @@ function en(e) {
                             }));
                     }, [t]),
                     handleBoost: i.useCallback(() => {
-                        (N.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
+                        (v.Ay.trackWithMetadata(H.HAw.SERVER_SETUP_CTA_CLICKED, {
                             setup_type: Q.XT.CHANNEL_WELCOME,
                             action: Q.AG.BOOST,
                         }),
@@ -342,7 +342,7 @@ function en(e) {
                               key: "boost",
                               iconUrl:
                                   "https://cdn.discordapp.com/assets/content/bc3217e772906510d881b75ebefea754b9c3ba903ddf6f994e46e5c5a85770a3.svg",
-                              title: x.intl.string((0, v.dU)(x.t["6Qbqxw"], ee.default.ueg72Y)),
+                              title: x.intl.string((0, N.dU)(x.t["6Qbqxw"], ee.default.ueg72Y)),
                               completed: es,
                               onClick: eh,
                           }
