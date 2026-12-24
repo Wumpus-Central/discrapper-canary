@@ -1,67 +1,66 @@
-n.d(t, { A: () => B });
+n.d(t, { A: () => W });
 var r = n(477900),
     l = n(582128),
     a = n(503698),
     i = n.n(a),
-    o = n(834730),
-    s = n(123292),
+    s = n(834730),
+    o = n(123292),
     u = n(954040),
     c = n(866665),
     d = n(939249),
     f = n(783977),
-    m = n(344587),
-    p = n(56681),
-    h = n(215380),
-    g = n(146587);
-function x(e) {
-    let t = (0, p.bF)(e);
-    return null != t ? g.intl.string(t) : e;
+    m = n(56681),
+    p = n(215380),
+    h = n(146587);
+function g(e) {
+    let t = (0, m.bF)(e);
+    return null != t ? h.intl.string(t) : e;
 }
-let v = { simple: h.default.Mqb8mc, balanced: h.default.zCZfA6, complex: h.default["8l2atm"] };
-function b(e, t, n) {
+function x(e, t, n) {
     return e.models?.[n] ?? t[n].model ?? null;
 }
-function y(e) {
+function v(e) {
     let { fast: t, ...n } = e;
     return !0 === t ? { ...n, fast: !0 } : n;
 }
-let j = ["simple", "balanced", "complex"];
-var w = n(707940);
-function C() {
-    return (0, r.jsxs)("div", {
-        className: w.r,
-        children: [
-            (0, r.jsx)(o.E, {
-                tag: "span",
-                variant: "body-sm/medium",
-                color: "text-subtle",
-                children: g.intl.string(h.default["/tlOR5"]),
-            }),
-            (0, r.jsx)(o.E, {
-                tag: "span",
-                variant: "body-sm/medium",
-                color: "text-subtle",
-                children: g.intl.string(h.default.FxoUwB),
-            }),
-        ],
+let b = ["simple", "balanced", "complex"];
+var y = n(707940);
+let j = { simple: y.ni, balanced: y.gX, complex: y._N };
+function w(e) {
+    let { activeTier: t } = e;
+    return (0, r.jsx)("div", {
+        className: y.rW,
+        children: b.map((e) =>
+            (0, r.jsx)(
+                s.E,
+                {
+                    tag: "span",
+                    variant: "body-sm/medium",
+                    color: e === t ? "text-default" : "text-subtle",
+                    className: j[e],
+                    children: g(e),
+                },
+                e,
+            ),
+        ),
     });
 }
 (n(321073), n(134528), n(947204));
-var R = n(218394),
-    A = n(390870);
-let E = 1e3 / 30,
-    M = [
+var C = n(218394),
+    R = n(390870);
+let N = 1e3 / 30,
+    E = [
         { hz: 0.285, stagger: 0.17, weight: 0.62, salt: 47 },
         { hz: 0.1245, stagger: -0.29, weight: 0.38, salt: 91 },
     ],
-    S = 2 * Math.PI;
-function N(e, t) {
+    M = 2 * Math.PI;
+function L(e, t) {
     let n = Math.imul(e, 0x165667b1) + Math.imul(t, 0x27d4eb2f);
     return (((n = Math.imul(n ^ (n >>> 13), 0x4bf19f61)) ^ (n >>> 16)) >>> 0) / 0xffffffff;
 }
-function L() {
+function A() {
     let e = l.useRef(null),
-        t = (0, R.j)();
+        t = (0, C.j)();
     return (
         l.useEffect(() => {
             let n = e.current,
@@ -70,8 +69,8 @@ function L() {
             let l = getComputedStyle(n).getPropertyValue("color").trim(),
                 a = n.closest('[role="group"]'),
                 i = a?.querySelector("[data-conjure-effort-handle]") ?? null,
-                o = 0,
-                s = [],
+                s = 0,
+                o = [],
                 u = 0,
                 c = 0,
                 d = 8,
@@ -103,51 +102,51 @@ function L() {
                 ((u = e), (f = (d = ((c = t) - 2 - 2) / 3) + 1));
                 let l = a?.querySelectorAll("[data-stop]"),
                     i = l?.[l.length - 1];
-                (null != i && (o = i.offsetLeft + i.offsetWidth / 2),
-                    (s = null == l ? [] : Array.from(l, (e) => e.offsetLeft + e.offsetWidth / 2)));
+                (null != i && (s = i.offsetLeft + i.offsetWidth / 2),
+                    (o = null == l ? [] : Array.from(l, (e) => e.offsetLeft + e.offsetWidth / 2)));
                 let m = window.devicePixelRatio,
                     p = Number.isFinite(m) && m > 0 ? m : 1;
                 ((n.width = Math.round(u * p)), (n.height = Math.round(c * p)), r.setTransform(p, 0, 0, p, 0, 0), b());
             }
             (y(),
                 (m = requestAnimationFrame(function e(t) {
-                    if (((m = requestAnimationFrame(e)), t - p < E)) return;
+                    if (((m = requestAnimationFrame(e)), t - p < N)) return;
                     let a = t - p;
                     if (((p = t), null == n || null == r || 0 === u || null == i)) return;
                     let b = Number(i.dataset.effortCentre),
                         y = i.hasAttribute("data-effort-live"),
-                        j = Number.isFinite(b) && Math.abs(b - o) > 16;
+                        j = Number.isFinite(b) && Math.abs(b - s) > 16;
                     if (!h && (!y || j)) return;
                     g = Math.min(1, Math.max(0, g + ((y ? 1 : -1) * a) / 260));
                     let w = n.getBoundingClientRect(),
                         C = w.width > 0 ? w.width / u : 1,
                         R = i.getBoundingClientRect(),
                         A = (R.left - w.left) / C,
-                        L = (1 - Math.min(1, Math.abs(A + R.width / C / 2 - o) / 16)) * g;
-                    if (L < 0.01) {
+                        S = (1 - Math.min(1, Math.abs(A + R.width / C / 2 - s) / 16)) * g;
+                    if (S < 0.01) {
                         (h && r.clearRect(0, 0, u, c), (h = !1));
                         return;
                     }
                     (h || (x = t), (h = !0), r.clearRect(0, 0, u, c));
-                    let I = A - 1 - (1 - L) * 16,
+                    let I = A - 1 - (1 - S) * 16,
                         k = (t - v) / 1e3,
                         P = 0.1 + 0.9 * (1 - (1 - Math.min(1, Math.max(0, (t - x) / 1500))) ** 3),
-                        F = Math.ceil(I / f);
+                        O = Math.ceil(I / f);
                     r.fillStyle = l;
                     for (let e = 0; e < 3; e++) {
-                        let t = 72 * (0.825 + 0.35 * N(e, 11)),
-                            n = 224 * (0.88 + 0.12 * (0.5 + 0.5 * Math.sin(k * S * 0.13 + N(e, 29) * S))) * P,
+                        let t = 72 * (0.825 + 0.35 * L(e, 11)),
+                            n = 224 * (0.88 + 0.12 * (0.5 + 0.5 * Math.sin(k * M * 0.13 + L(e, 29) * M))) * P,
                             l = 0;
-                        for (let t of M) {
-                            let n = (e * t.stagger + 0.07 * N(e, t.salt)) * S;
-                            l += t.weight * Math.sin(k * S * t.hz + n);
+                        for (let t of E) {
+                            let n = (e * t.stagger + 0.07 * L(e, t.salt)) * M;
+                            l += t.weight * Math.sin(k * M * t.hz + n);
                         }
                         let a = 1 - 0.7 + 0.7 * (1 + l),
                             i = Math.floor((k * t) / f),
-                            o = 1 + e * f + d / 2,
+                            s = 1 + e * f + d / 2,
                             u = d / 2 + 3,
-                            m = Math.abs(o - c / 2) < u;
-                        for (let t = 0; t < F; t++) {
+                            m = Math.abs(s - c / 2) < u;
+                        for (let t = 0; t < O; t++) {
                             let l,
                                 c = I - (t * f + d / 2);
                             if (c < 0) break;
@@ -155,20 +154,20 @@ function L() {
                             if (p >= 1) break;
                             let h = Math.min(6, Math.floor(7 * (1 - p ** a)));
                             ((l =
-                                0.07 > N(t - i, e + 613)
+                                0.07 > L(t - i, e + 613)
                                     ? "123456".charAt(0)
                                     : h < 6
                                       ? "123456".charAt(h)
-                                      : "789ABC".charAt(Math.floor(6 * N(e, 977)))),
-                                (m && s.some((e) => Math.abs(c - e) < u)) ||
+                                      : "789ABC".charAt(Math.floor(6 * L(e, 977)))),
+                                (m && o.some((e) => Math.abs(c - e) < u)) ||
                                     ((r.globalAlpha =
                                         0.5 *
                                         (function (e) {
                                             let t = Math.min(1, Math.max(0, e));
                                             return t * t * (3 - 2 * t);
                                         })((1 - p) / 0.34) *
-                                        L),
-                                    r.fillText(l, c, o)));
+                                        S),
+                                    r.fillText(l, c, s)));
                         }
                     }
                     r.globalAlpha = 1;
@@ -183,19 +182,19 @@ function L() {
                 }
             );
         }, [t]),
-        (0, r.jsx)("canvas", { ref: e, className: A.Z, "aria-hidden": "true" })
+        (0, r.jsx)("canvas", { ref: e, className: R.Z, "aria-hidden": "true" })
     );
 }
-var I = n(841479);
-function k(e) {
-    let { activeIndex: t, stops: n, ariaLabel: a, disabled: o, onSelect: s, className: u } = e,
+var S = n(841479);
+function I(e) {
+    let { activeIndex: t, stops: n, ariaLabel: a, disabled: s, onSelect: o, className: u } = e,
         c = l.useRef(null),
         d = l.useRef(null),
         f = l.useRef(null),
         [m, p] = l.useState(-1),
         h = l.useRef(!1),
         g = l.useRef(t),
-        x = l.useRef({ activeIndex: t, disabled: o, onSelect: s, stopCount: n.length }),
+        x = l.useRef({ activeIndex: t, disabled: s, onSelect: o, stopCount: n.length }),
         v = l.useRef(!1),
         b = t >= 0 ? t : m,
         y = t < 0 && m >= 0,
@@ -226,13 +225,13 @@ function k(e) {
             [j],
         );
     function C(e) {
-        if (o) return;
+        if (s) return;
         let r = "ArrowRight" === e.key ? 1 : "ArrowLeft" === e.key ? -1 : 0;
         if (0 === r) return;
         e.preventDefault();
         let l = t >= 0 ? t : r > 0 ? -1 : n.length,
             a = Math.min(n.length - 1, Math.max(0, l + r));
-        a !== t && (s(a), c.current?.querySelector(`[data-stop='${a}']`)?.focus());
+        a !== t && (o(a), c.current?.querySelector(`[data-stop='${a}']`)?.focus());
     }
     return (
         l.useLayoutEffect(() => {
@@ -240,9 +239,9 @@ function k(e) {
                 r = e && h.current;
             ((h.current = e),
                 (g.current = b),
-                (x.current = { activeIndex: t, disabled: o, onSelect: s, stopCount: n.length }),
+                (x.current = { activeIndex: t, disabled: s, onSelect: o, stopCount: n.length }),
                 v.current || w(b, r ? "animate" : "arrive"));
-        }, [b, t, o, s, n.length, x, w]),
+        }, [b, t, s, o, n.length, x, w]),
         l.useEffect(() => {
             let e = c.current;
             if (null == e || "u" < typeof ResizeObserver) return;
@@ -292,8 +291,8 @@ function k(e) {
                     return;
                 }
                 (null != n.snapped && (n.releasedAt = n.at), (n.snapped = null));
-                let o = n.at - n.releasedAt < 300;
-                j(t, e.handleWidth, e.rowWidth, o ? "animate" : "drag");
+                let s = n.at - n.releasedAt < 300;
+                j(t, e.handleWidth, e.rowWidth, s ? "animate" : "drag");
             }
             function i(r) {
                 if (x.current.disabled || x.current.activeIndex < 0 || null == t) return;
@@ -320,13 +319,13 @@ function k(e) {
                     }),
                     (v.current = !0));
             }
-            function o(e) {
+            function s(e) {
                 if (null != n) {
-                    if (0 === e.buttons) return void s(e.clientX);
+                    if (0 === e.buttons) return void o(e.clientX);
                     ((n.x = e.clientX), (n.at = e.timeStamp), 0 === n.frame && (n.frame = requestAnimationFrame(a)));
                 }
             }
-            function s(e) {
+            function o(e) {
                 let a = n;
                 if (((n = null), (v.current = !1), null == a)) return;
                 (0 !== a.frame && cancelAnimationFrame(a.frame),
@@ -337,14 +336,14 @@ function k(e) {
                     i.index !== x.current.activeIndex && x.current.onSelect(i.index));
             }
             function u(e) {
-                s(e.clientX);
+                o(e.clientX);
             }
             function f() {
-                s(null);
+                o(null);
             }
             return (
                 t.addEventListener("pointerdown", i),
-                t.addEventListener("pointermove", o),
+                t.addEventListener("pointermove", s),
                 t.addEventListener("pointerup", u),
                 t.addEventListener("pointercancel", u),
                 t.addEventListener("lostpointercapture", f),
@@ -353,7 +352,7 @@ function k(e) {
                 () => {
                     (null != n && 0 !== n.frame && cancelAnimationFrame(n.frame),
                         t.removeEventListener("pointerdown", i),
-                        t.removeEventListener("pointermove", o),
+                        t.removeEventListener("pointermove", s),
                         t.removeEventListener("pointerup", u),
                         t.removeEventListener("pointercancel", u),
                         t.removeEventListener("lostpointercapture", f),
@@ -363,23 +362,23 @@ function k(e) {
             );
         }, [x, v, j]),
         (0, r.jsx)("div", {
-            className: i()(I.u4, u),
+            className: i()(S.u4, u),
             role: "group",
             "aria-label": a,
             children: (0, r.jsxs)("div", {
                 ref: c,
-                className: I.Gb,
+                className: S.Gb,
                 children: [
                     (0, r.jsx)("span", {
-                        className: I.Ek,
+                        className: S.Ek,
                         "aria-hidden": "true",
-                        children: (0, r.jsx)("span", { ref: f, className: i()(I.GS, { [I.eG]: t < 0 }) }),
+                        children: (0, r.jsx)("span", { ref: f, className: i()(S.GS, { [S.eG]: t < 0 }) }),
                     }),
                     (0, r.jsx)("span", {
                         ref: d,
                         "data-conjure-effort-handle": "",
                         "data-effort-live": t >= 0 ? "" : void 0,
-                        className: i()(I.p$, { [I.Jb]: b < 0, [I.jz]: y, [I.al]: t >= 0 && !o }),
+                        className: i()(S.p$, { [S.Jb]: b < 0, [S.jz]: y, [S.al]: t >= 0 && !s }),
                         "aria-hidden": "true",
                     }),
                     n.map((e, n) =>
@@ -390,72 +389,72 @@ function k(e) {
                                 "data-stop": n,
                                 "aria-pressed": n === t,
                                 "aria-label": e,
-                                disabled: o,
-                                className: I.ds,
+                                disabled: s,
+                                className: S.ds,
                                 onKeyDown: C,
                                 onPointerEnter: () => p(n),
                                 onPointerLeave: () => p((e) => (e === n ? -1 : e)),
                                 onFocus: () => p(n),
                                 onBlur: () => p((e) => (e === n ? -1 : e)),
-                                onClick: () => s(n),
-                                children: (0, r.jsx)("span", { className: I.Om, "aria-hidden": "true" }),
+                                onClick: () => o(n),
+                                children: (0, r.jsx)("span", { className: S.Om, "aria-hidden": "true" }),
                             },
                             e,
                         ),
                     ),
-                    (0, r.jsx)("span", { className: I.jN, "aria-hidden": "true", children: (0, r.jsx)(L, {}) }),
+                    (0, r.jsx)("span", { className: S.jN, "aria-hidden": "true", children: (0, r.jsx)(A, {}) }),
                 ],
             }),
         })
     );
 }
-var P = n(691885),
-    F = n(143129);
+var k = n(691885),
+    P = n(143129);
 function O(e) {
     var t;
     let n,
-        { settings: a, tiers: i, choices: o, disabled: s, onChange: u } = e,
+        { settings: a, tiers: i, choices: s, disabled: o, onChange: u } = e,
         c = l.useMemo(
-            () => o.main.map((e) => ({ id: String(e.id), label: e.label, value: e.id, description: e.provider_label })),
-            [o.main],
+            () => s.main.map((e) => ({ id: String(e.id), label: e.label, value: e.id, description: e.provider_label })),
+            [s.main],
         ),
-        d = l.useMemo(() => o.thinking.map((e) => ({ id: e, label: p.hW[e] ?? e, value: e })), [o.thinking]),
-        f = b(a, i, a.tier);
+        d = l.useMemo(() => s.thinking.map((e) => ({ id: e, label: m.hW[e] ?? e, value: e })), [s.thinking]),
+        f = x(a, i, a.tier);
     return (0, r.jsxs)(r.Fragment, {
         children: [
             null != f
-                ? (0, r.jsx)(P.l, {
-                      label: g.intl.string(h.default["59TDiR"]),
+                ? (0, r.jsx)(k.l, {
+                      label: h.intl.string(p.default["59TDiR"]),
                       options: c,
                       value: f,
                       onSelectionChange: (e) => {
                           var t;
-                          u(y(((t = a.tier), { ...a, models: { ...a.models, [t]: e } })));
+                          u(v(((t = a.tier), { ...a, models: { ...a.models, [t]: e } })));
                       },
                       selectionMode: "single",
-                      disabled: s,
+                      disabled: o,
                       fullWidth: !0,
                   })
                 : null,
-            (0, r.jsx)(P.l, {
-                label: g.intl.string(h.default.fpdVCO),
+            (0, r.jsx)(k.l, {
+                label: h.intl.string(p.default.fpdVCO),
                 options: d,
                 value: a.thinking ?? i[a.tier].thinking ?? "",
                 onSelectionChange: (e) => {
-                    u(y({ ...a, thinking: e }));
+                    u(v({ ...a, thinking: e }));
                 },
                 selectionMode: "single",
-                disabled: s,
+                disabled: o,
                 fullWidth: !0,
             }),
-            ((t = o.main), null != (n = b(a, i, a.tier)) && t.find((e) => e.id === n)?.supports_fast === !0)
-                ? (0, r.jsx)(F.d, {
-                      label: g.intl.string(h.default["5AblQX"]),
-                      description: g.intl.string(h.default.QnUV8M),
+            ((t = s.main), null != (n = x(a, i, a.tier)) && t.find((e) => e.id === n)?.supports_fast === !0)
+                ? (0, r.jsx)(P.d, {
+                      label: h.intl.string(p.default["5AblQX"]),
+                      description: h.intl.string(p.default.QnUV8M),
                       checked: !0 === a.fast,
-                      disabled: s,
+                      disabled: o,
                       onChange: (e) => {
-                          u(y({ ...a, fast: e }));
+                          u(v({ ...a, fast: e }));
                       },
                   })
                 : null,
@@ -463,13 +462,13 @@ function O(e) {
     });
 }
 n(944847);
-var T = n(254575);
-function U(e) {
+var F = n(254575);
+function T(e) {
     let [t, n] = l.useState(e),
         [r, a] = l.useState(!1),
-        [i, o] = l.useState(e);
+        [i, s] = l.useState(e);
     return (
-        i !== e && (o(e), e ? n(!0) : a(!1)),
+        i !== e && (s(e), e ? n(!0) : a(!1)),
         l.useEffect(() => {
             if (e || !t) return;
             let r = setTimeout(() => n(!1), 150);
@@ -488,86 +487,103 @@ function U(e) {
         { mounted: t, entered: r }
     );
 }
-function W(e) {
+function U(e) {
     var t;
-    let { settings: n, tiers: a, choices: u, disabled: c, onChange: d, placement: f, open: p, entered: b } = e,
-        [w, R] = l.useState(!1),
-        A = U(w),
-        E = j.indexOf(n.tier),
-        M = u.main.length > 0,
-        S = j.map(x),
-        N = ((t = n.tier), g.intl.string(v[t])),
-        { text: L, phase: I } = (0, m.Q)(N);
+    let { settings: n, tiers: a, choices: u, disabled: c, onChange: d, placement: f, open: m, entered: x } = e,
+        [y, j] = l.useState(!1),
+        C = T(y),
+        R = b.indexOf(n.tier),
+        N = u.main.length > 0,
+        E = b.map(g),
+        M =
+            "simple" === (t = n.tier)
+                ? h.intl.string(p.default.CxCOHy)
+                : "complex" === t
+                  ? h.intl.string(p.default["6EgzdB"])
+                  : void 0;
     return (0, r.jsx)("div", {
-        className: T.qd,
+        className: F.qd,
         "data-placement": f ?? void 0,
         children: (0, r.jsxs)("div", {
-            className: i()(T.t$, { [T.Zr]: p && b, [T.GF]: !p }),
+            className: i()(F.t$, { [F.Zr]: m && x, [F.GF]: !m }),
             role: "dialog",
-            "aria-label": g.intl.string(h.default["3E7Yc0"]),
+            "aria-label": h.intl.string(p.default["3E7Yc0"]),
             children: [
-                M && A.mounted
+                N && C.mounted
                     ? (0, r.jsx)("div", {
-                          className: i()(T.Nr, T.uO, { [T.Zr]: w && A.entered, [T.GF]: !w }),
+                          className: i()(F.Nr, F.uO, { [F.Zr]: y && C.entered, [F.GF]: !y }),
                           children: (0, r.jsx)(O, { settings: n, tiers: a, choices: u, disabled: c, onChange: d }),
                       })
                     : null,
                 (0, r.jsxs)("div", {
-                    className: `${T.Nr} ${T.rF}`,
+                    className: `${F.Nr} ${F.rF}`,
                     children: [
+                        (0, r.jsx)("div", {
+                            className: F.wx,
+                            children: (0, r.jsxs)(s.E, {
+                                tag: "span",
+                                variant: "body-md/medium",
+                                color: "text-default",
+                                children: [
+                                    (0, r.jsx)("span", { "aria-hidden": "true", children: "\uD83E\uDDE0 " }),
+                                    h.intl.string(p.default.aBPQxX),
+                                ],
+                            }),
+                        }),
                         (0, r.jsxs)("div", {
-                            className: T.wx,
+                            className: F.hs,
                             children: [
-                                (0, r.jsx)(o.E, {
-                                    tag: "span",
-                                    variant: "body-md/medium",
-                                    color: "text-default",
-                                    children: g.intl.string(h.default.aBPQxX),
-                                }),
-                                (0, r.jsx)(o.E, {
-                                    tag: "span",
-                                    variant: "body-sm/normal",
-                                    color: "text-muted",
-                                    className: i()(T.Z, { [T.xQ]: "exit" === I, [T.lm]: "enter" === I }),
-                                    children: L,
+                                (0, r.jsx)(w, { activeTier: n.tier }),
+                                (0, r.jsxs)("div", {
+                                    className: F.$K,
+                                    children: [
+                                        (0, r.jsx)(I, {
+                                            activeIndex: R,
+                                            stops: E,
+                                            ariaLabel: h.intl.string(p.default.aBPQxX),
+                                            disabled: c,
+                                            onSelect: function (e) {
+                                                let t = b[e];
+                                                null != t &&
+                                                    t !== n.tier &&
+                                                    d(
+                                                        v(
+                                                            (function (e, t) {
+                                                                if (t === e.tier) return e;
+                                                                let { thinking: n, ...r } = e;
+                                                                return { ...r, tier: t };
+                                                            })(n, t),
+                                                        ),
+                                                    );
+                                            },
+                                        }),
+                                        (0, r.jsx)("div", {
+                                            className: F.s5,
+                                            "aria-live": "polite",
+                                            children:
+                                                null != M
+                                                    ? (0, r.jsx)(s.E, {
+                                                          tag: "span",
+                                                          variant: "body-xs/normal",
+                                                          color: "text-muted",
+                                                          className: F.yM,
+                                                          children: M,
+                                                      })
+                                                    : null,
+                                        }),
+                                    ],
                                 }),
                             ],
                         }),
-                        (0, r.jsxs)("div", {
-                            className: T.hs,
-                            children: [
-                                (0, r.jsx)(C, {}),
-                                (0, r.jsx)(k, {
-                                    activeIndex: E,
-                                    stops: S,
-                                    ariaLabel: g.intl.string(h.default.aBPQxX),
-                                    disabled: c,
-                                    onSelect: function (e) {
-                                        let t = j[e];
-                                        null != t &&
-                                            t !== n.tier &&
-                                            d(
-                                                y(
-                                                    (function (e, t) {
-                                                        if (t === e.tier) return e;
-                                                        let { thinking: n, ...r } = e;
-                                                        return { ...r, tier: t };
-                                                    })(n, t),
-                                                ),
-                                            );
-                                    },
-                                }),
-                            ],
-                        }),
-                        M
+                        N
                             ? (0, r.jsx)("div", {
-                                  className: T.XF,
-                                  children: (0, r.jsx)(s.Q, {
-                                      text: g.intl.string(h.default.YLHRzA),
+                                  className: F.XF,
+                                  children: (0, r.jsx)(o.Q, {
+                                      text: h.intl.string(p.default.YLHRzA),
                                       variant: "secondary",
                                       textVariant: "body-sm/medium",
-                                      "aria-expanded": w,
-                                      onClick: () => R((e) => !e),
+                                      "aria-expanded": y,
+                                      onClick: () => j((e) => !e),
                                   }),
                               })
                             : null,
@@ -577,9 +593,9 @@ function W(e) {
         }),
     });
 }
-function B(e) {
-    let { settings: t, tiers: n, choices: a, disabled: i, onChange: o, className: s, icon: m } = e,
-        p = l.useRef(null),
+function W(e) {
+    let { settings: t, tiers: n, choices: a, disabled: i, onChange: s, className: o, icon: m } = e,
+        g = l.useRef(null),
         [x, v] = (function (e, t) {
             let [n, r] = l.useState(null),
                 [a, i] = l.useState(e);
@@ -595,11 +611,11 @@ function B(e) {
                     ),
                 ]
             );
-        })(t, o),
+        })(t, s),
         [b, y] = l.useState(!1),
-        { mounted: j, entered: w } = U(b);
+        { mounted: j, entered: w } = T(b);
     return (0, r.jsx)(u.Y, {
-        targetElementRef: p,
+        targetElementRef: g,
         position: "top",
         align: "right",
         shouldShow: j,
@@ -607,7 +623,7 @@ function B(e) {
         animation: u.Y.Animation.NONE,
         renderPopout: (e) => {
             let { position: t } = e;
-            return (0, r.jsx)(W, {
+            return (0, r.jsx)(U, {
                 settings: x,
                 tiers: n,
                 choices: a,
@@ -621,13 +637,13 @@ function B(e) {
         children: (e, t) => {
             let { isShown: n } = t;
             return (0, r.jsx)(c.m, {
-                text: g.intl.string(h.default["k2JN/p"]),
+                text: h.intl.string(p.default["k2JN/p"]),
                 shouldShow: !n,
                 ariaHidden: !0,
                 children: (0, r.jsx)(d.D, {
-                    innerRef: p,
-                    className: s ?? T.hZ,
-                    "aria-label": g.intl.string(h.default["k2JN/p"]),
+                    innerRef: g,
+                    className: o ?? F.hZ,
+                    "aria-label": h.intl.string(p.default["k2JN/p"]),
                     ...e,
                     onClick: () => y((e) => !e),
                     "aria-expanded": b,

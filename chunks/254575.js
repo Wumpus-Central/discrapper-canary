@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     qd: "layer_dyTp5R",
     t$: "stack_dyTp5R",
     uO: "customCard_dyTp5R",
@@ -7,10 +7,10 @@ e.exports = {
     Nr: "card_dyTp5R",
     rF: "effortCard_dyTp5R",
     wx: "header_dyTp5R",
-    Z: "headerValue_dyTp5R",
-    xQ: "headerValueExit_dyTp5R",
-    lm: "headerValueEnter_dyTp5R",
     hs: "scale_dyTp5R",
+    $K: "sliderGroup_dyTp5R",
+    s5: "usageNoteSlot_dyTp5R",
+    yM: "usageNote_dyTp5R",
     XF: "staffOptions_dyTp5R",
     hZ: "trigger_dyTp5R",
 };

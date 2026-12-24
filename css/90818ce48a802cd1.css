@@ -53,10 +53,25 @@
 }
 
 .ends_tfXQFl {
-    display: flex;
+    align-items: baseline;
+    display: grid;
     gap: var(--space-8);
-    justify-content: space-between;
+    grid-template-columns: 1fr auto 1fr;
     width: 100%
+}
+
+.start_tfXQFl {
+    justify-self: start
+}
+
+.center_tfXQFl {
+    justify-self: center;
+    text-align: center
+}
+
+.end_tfXQFl {
+    justify-self: end;
+    text-align: end
 }
 
 .field_OD20Vb {
@@ -221,7 +236,24 @@
 }
 
 .scaleHeader_jSi0CW {
-    justify-content: space-between
+    align-items: center;
+    justify-content: center
+}
+
+.sliderGroup_jSi0CW {
+    display: flex;
+    flex-direction: column;
+    width: 100%
+}
+
+.usageNoteSlot_jSi0CW {
+    margin-top: var(--space-8);
+    min-height: var(--space-16);
+    text-align: center
+}
+
+.usageNote_jSi0CW {
+    display: block
 }
 
 .staffOptions_jSi0CW {
@@ -287,48 +319,37 @@
 }
 
 .header_dyTp5R {
-    align-items: flex-start;
-    display: flex;
-    gap: var(--space-8);
-    justify-content: space-between;
-    width: 100%
+    align-items: center;
+    justify-content: center
 }
 
-.headerValue_dyTp5R {
-    min-width: 0;
-    overflow: hidden;
-    text-align: end;
-    text-overflow: ellipsis;
-    white-space: nowrap
-}
-
-.full-motion .headerValue_dyTp5R {
-    filter: blur(0);
-    opacity: 1;
-    transform: translateY(0);
-    transition: transform .15s ease-in-out, filter .15s ease-in-out, opacity .15s ease-in-out
-}
-
-.full-motion .headerValueExit_dyTp5R {
-    filter: blur(2px);
-    opacity: 0;
-    transform: translateY(-4px)
-}
-
-.full-motion .headerValueEnter_dyTp5R {
-    filter: blur(2px);
-    opacity: 0;
-    transform: translateY(4px);
-    transition: none
-}
-
+.header_dyTp5R,
 .scale_dyTp5R {
-    flex-direction: column;
+    display: flex;
     gap: var(--space-8);
     width: 100%
 }
 
 .scale_dyTp5R,
+.sliderGroup_dyTp5R {
+    flex-direction: column
+}
+
+.sliderGroup_dyTp5R {
+    display: flex;
+    width: 100%
+}
+
+.usageNoteSlot_dyTp5R {
+    margin-top: var(--space-8);
+    min-height: var(--space-16);
+    text-align: center
+}
+
+.usageNote_dyTp5R {
+    display: block
+}
+
 .staffOptions_dyTp5R {
     display: flex
 }
@@ -632,4 +653,4 @@
     color: var(--interactive-text-hover)
 }
 
-/*# sourceMappingURL=c2931ac1280753ce.css.map*/
+/*# sourceMappingURL=90818ce48a802cd1.css.map*/
