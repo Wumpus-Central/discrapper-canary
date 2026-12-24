@@ -288,6 +288,7 @@
 }
 
 .barArea_tm_LPc {
+    anchor-name: --conjure-agent-bar;
     display: grid;
     flex: none;
     grid-template-rows: 1fr
@@ -469,6 +470,7 @@
 }
 
 .channelView_ajKoHp {
+    anchor-scope: --conjure-agent-bar;
     flex: 1;
     flex-direction: row
 }
@@ -726,18 +728,25 @@
 }
 
 .chatPanelHostFloating_ajKoHp {
+    --custom-conjure-chat-top: calc(1px + var(--custom-channel-header-height));
     bottom: 0;
     inset-inline-end: 0;
     position: absolute;
-    top: calc(1px + var(--custom-channel-header-height))
+    top: var(--custom-conjure-chat-top)
+}
+
+@supports (anchor-scope:all) {
+    .chatPanelHostFloating_ajKoHp {
+        top: anchor(--conjure-agent-bar bottom, var(--custom-conjure-chat-top))
+    }
 }
 
 .chatPanelHostBelowControlBar_ajKoHp {
-    top: calc(1px + var(--custom-channel-header-height) + var(--space-48))
+    --custom-conjure-chat-top: calc(1px + var(--custom-channel-header-height) + var(--space-48))
 }
 
 .chatPanelHostHidden_ajKoHp {
     display: none
 }
 
-/*# sourceMappingURL=83182c31e5c5b2fb.css.map*/
+/*# sourceMappingURL=0db53e19fc428b74.css.map*/
