@@ -16,67 +16,76 @@ n.d(
                     setHeight: u,
                     setWidth: c,
                     transform: _,
+                    fallbackPlacements: E,
                 } = e,
-                [E, f] = i.useState(t ?? !1),
-                A = i.useContext(l.W),
-                h = i.useRef(u);
+                [f, A] = i.useState(t ?? !1),
+                h = i.useContext(l.W),
+                I = i.useRef(u);
             i.useEffect(() => {
-                h.current = u;
+                I.current = u;
             }, [u]);
-            let I = i.useRef(c);
+            let p = i.useRef(c);
             i.useEffect(() => {
-                I.current = c;
+                p.current = c;
             }, [c]);
-            let p = i.useRef(d);
-            function m() {
-                return { boundary: A?.ref.current ?? "clippingAncestors", padding: A?.padding };
+            let m = i.useRef(d);
+            i.useEffect(() => {
+                m.current = d;
+            }, [d]);
+            let g = i.useRef(E);
+            function T() {
+                return { boundary: h?.ref.current ?? "clippingAncestors", padding: h?.padding };
             }
             i.useEffect(() => {
-                p.current = d;
-            }, [d]);
+                g.current = E;
+            }, [E]);
             let {
-                    refs: g,
-                    floatingStyles: T,
-                    context: S,
+                    refs: S,
+                    floatingStyles: N,
+                    context: C,
                 } = (0, r.we)({
-                    open: E,
-                    onOpenChange: f,
+                    open: f,
+                    onOpenChange: A,
                     transform: _,
                     middleware: [
-                        null == o ? (0, a.RK)(m) : void 0,
+                        null == o ? (0, a.RK)(T) : void 0,
                         (0, a.Ej)(() => ({
-                            ...m(),
+                            ...T(),
                             apply(e) {
                                 let { rects: t, elements: n } = e;
-                                (p.current &&
+                                (m.current &&
                                     Object.assign(n.floating.style, {
                                         minWidth: `${t.reference.width}px`,
                                         width: `${t.reference.width}px`,
                                     }),
+                                    null != p.current &&
+                                        Object.assign(n.floating.style, { width: `${p.current(t.reference)}px` }),
                                     null != I.current &&
-                                        Object.assign(n.floating.style, { width: `${I.current(t.reference)}px` }),
-                                    null != h.current &&
-                                        Object.assign(n.floating.style, { maxHeight: `${h.current(t.reference)}px` }));
+                                        Object.assign(n.floating.style, { maxHeight: `${I.current(t.reference)}px` }));
                             },
                         })),
                         (0, a.cY)(n),
-                        (0, a.UU)(m),
-                        (0, a.BN)(m),
+                        (0, a.UU)(() => ({
+                            ...T(),
+                            fallbackPlacements: g.current,
+                            ...(null != g.current ? { crossAxis: "alignment" } : {}),
+                        })),
+                        (0, a.BN)(T),
                     ],
                     whileElementsMounted: s.ll,
                     placement: o,
                     strategy: "fixed",
                 }),
-                N = (0, r.s9)(S, { bubbles: { escapeKey: !1 } }),
-                { getReferenceProps: C, getFloatingProps: O } = (0, r.bv)([N]);
+                O = (0, r.s9)(C, { bubbles: { escapeKey: !1 } }),
+                { getReferenceProps: R, getFloatingProps: y } = (0, r.bv)([O]);
             return {
-                isOpen: E,
-                setIsOpen: f,
-                refs: g,
-                floatingStyles: T,
-                context: S,
-                getReferenceProps: C,
-                getFloatingProps: O,
+                isOpen: f,
+                setIsOpen: A,
+                refs: S,
+                floatingStyles: N,
+                context: C,
+                getReferenceProps: R,
+                getFloatingProps: y,
             };
         },
     },

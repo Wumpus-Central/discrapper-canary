@@ -61,12 +61,14 @@ n.d(
                 ? `#${a(((e >> 16) & 255).toString(16))}${a(((e >> 8) & 255).toString(16))}${a((255 & e).toString(16))}`
                 : `#${a(((e >> 24) & 255).toString(16))}${a(((e >> 16) & 255).toString(16))}${a(((e >> 8) & 255).toString(16))}`;
         },
+        J1: o,
         LX: function (e) {
             return r()(e).num();
         },
         OK: function (e) {
             return 1 - (0.299 * ((e >> 16) & 255) + 0.587 * ((e >> 8) & 255) + 0.114 * (255 & e)) / 255;
         },
+        WI: l,
         bJ: function (e, t) {
             let n = l(e),
                 i = l(t);

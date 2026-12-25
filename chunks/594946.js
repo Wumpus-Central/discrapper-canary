@@ -31,6 +31,11 @@ r.d(
                 (o = n(o, i))
             );
         },
+        Nh: function (e, t) {
+            let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 10,
+                n = Math.pow(r, t);
+            return Math.round(e * n) / n;
+        },
         qE: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : -1 / 0,
                 r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 1 / 0;

@@ -1,16 +1,17 @@
 var n = r(582128),
     i = r(230240);
-let a = {
-    CollectionRoot(e) {
-        let { collection: t, renderDropIndicator: r } = e;
-        return o(t, null, r);
-    },
-    CollectionBranch(e) {
-        let { collection: t, parent: r, renderDropIndicator: n } = e;
-        return o(t, r, n);
-    },
-};
-function o(e, t, r) {
+let a = (0, n.createContext)(null),
+    o = {
+        CollectionRoot(e) {
+            let { collection: t, renderDropIndicator: r } = e;
+            return s(t, null, r);
+        },
+        CollectionBranch(e) {
+            let { collection: t, parent: r, renderDropIndicator: n } = e;
+            return s(t, r, n);
+        },
+    };
+function s(e, t, r) {
     return (0, i.p)({
         items: t ? e.getChildren(t.key) : e,
         dependencies: [r],
@@ -51,15 +52,16 @@ function o(e, t, r) {
         },
     });
 }
-let s = (0, n.createContext)(a);
+let l = (0, n.createContext)(o);
 r.d(
     t,
     {},
     {
-        N: a,
+        N: o,
+        P2: a,
         l2: function (e) {
             return (0, n.useMemo)(() => (null != e ? new Set([e]) : null), [e]);
         },
-        zL: s,
+        zL: l,
     },
 );
