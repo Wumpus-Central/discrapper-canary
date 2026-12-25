@@ -44,9 +44,7 @@ class _ extends i.A {
         let e = s.A.getRewardForProgram(l.W.NITRO);
         ((0, o.J8)(e) ? (0, a.uM)() : (0, a.Ay)(),
             null != this.intervalId && clearInterval(this.intervalId),
-            (this.intervalId = setInterval(() => {
-                (0, a.Ay)();
-            }, r.A.Millis.HOUR)));
+            (this.intervalId = setInterval(() => {}, r.A.Millis.HOUR)));
     }
     _terminate() {
         (null != this.intervalId && (clearInterval(this.intervalId), (this.intervalId = void 0)),
