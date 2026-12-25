@@ -690,8 +690,8 @@ var eq = t(164636),
     e6 = t(322387),
     e8 = t(912309),
     e7 = t(129230),
-    e4 = t(198476);
-function e5(e) {
+    e5 = t(198476);
+function e4(e) {
     let { closePopout: n } = e,
         t = (0, e8.kX)();
     return (0, a.jsx)(I.m, {
@@ -699,7 +699,7 @@ function e5(e) {
         text: er.intl.string(er.t["lMR96+"]),
         children: (0, a.jsxs)(U.D, {
             "aria-label": `${er.intl.string(er.t["lMR96+"])}, ${t}`,
-            className: e4.b,
+            className: e5.b,
             onClick: () => {
                 (e7.default.track(ek.HAw.NOTIFICATION_CENTER_ACTION, {
                     action_type: e6.e1.FRIEND_REQUESTS_BUTTON_CLICK,
@@ -709,7 +709,7 @@ function e5(e) {
             },
             children: [
                 (0, a.jsx)(e3.FriendsIcon, { size: "xs", color: "currentColor" }),
-                t > 0 && (0, a.jsx)(B.hV, { count: t, color: S.A.colors.BACKGROUND_MOD_STRONG.css, className: e4.D }),
+                t > 0 && (0, a.jsx)(B.hV, { count: t, color: S.A.colors.BACKGROUND_MOD_STRONG.css, className: e5.D }),
             ],
         }),
     });
@@ -888,7 +888,7 @@ function nC(e) {
         }),
     });
 }
-var nS = t(534798),
+var nS = t(575675),
     nE = t(717421),
     nM = t(334738),
     nb = t(149468),
@@ -1084,8 +1084,8 @@ var n0 = t(536637),
     n6 = t(202501),
     n8 = t(33358),
     n7 = t(384231),
-    n4 = t(207133),
-    n5 = t(704413),
+    n5 = t(207133),
+    n4 = t(704413),
     n9 = t(9842),
     te = t(994500),
     tn = t(320889),
@@ -1133,7 +1133,7 @@ let tv = i.memo(function e(n) {
         I = ej.rs.useSetting(),
         y = ej.kt.useSetting(),
         p = (0, n7.S)((l.editedTimestamp ?? l.timestamp).valueOf()),
-        v = (0, n4.A)(s?.id),
+        v = (0, n5.A)(s?.id),
         { disableReactionCreates: N } = (0, tl.A)(s),
         { setPopout: C } = (0, to.A)(l.id, tI.Fd),
         S = (0, td.VL)(l, s, C, v),
@@ -1158,7 +1158,7 @@ let tv = i.memo(function e(n) {
         D = (0, tu.A)({ message: l, channel: s, announcementEnabled: T }),
         k = (0, n8.P)(l),
         O = (0, tn._f)(l.id, l.channel_id),
-        G = (0, n5.A)(l),
+        G = (0, n4.A)(l),
         w = (0, ti.fF)(l);
     return _
         ? (0, a.jsx)(e, { ...n, message: g.message, channel: A, hasThread: !1 })
@@ -1701,7 +1701,7 @@ let t3 = 2 * ey.A.Millis.DAY,
 var t6 = t(743373);
 let t8 = { left: 4, right: -12 },
     t7 = [ek.lAJ.THREAD_CREATED];
-function t4(e) {
+function t5(e) {
     let { channel: n, message: t, compact: s, isGroupStart: l, gotoChannel: r } = e,
         d = (0, f.rm)(t.id ?? ""),
         o = i.useCallback(
@@ -1736,7 +1736,7 @@ function t4(e) {
         }),
     });
 }
-function t5(e) {
+function t4(e) {
     let { channel: n, channelRecord: t, gotoChannel: s } = e,
         l = ej.hH.useSetting(),
         i = 0 === n.messages.length || n1()(n.messages[0].timestamp).isSame(n1()(), "day"),
@@ -1751,7 +1751,7 @@ function t5(e) {
         }
         let n = null == o || (0, n2.A)(t, o, e);
         ((o = e),
-            r.push((0, a.jsx)(t4, { channel: t, message: e, compact: l, isGroupStart: n, gotoChannel: s }, e.id)));
+            r.push((0, a.jsx)(t5, { channel: t, message: e, compact: l, isGroupStart: n, gotoChannel: s }, e.id)));
     });
     let u = c[c.length - 1];
     return (
@@ -2048,7 +2048,7 @@ let si = "Inbox",
                     collapsed: n.collapsed,
                     children:
                         "messages" === n.type
-                            ? (0, a.jsx)(t5, { channel: n, channelRecord: r, gotoChannel: d })
+                            ? (0, a.jsx)(t4, { channel: n, channelRecord: r, gotoChannel: d })
                             : "forum" === n.type
                               ? (0, a.jsx)(nQ, { channel: n, channelRecord: r, deleteChannel: s })
                               : null,
@@ -2348,7 +2348,7 @@ function sx(e) {
                         onClick: (e) => e.stopPropagation(),
                         focusProps: { enabled: !1 },
                         "aria-label": er.intl.string(er.t["8k+6QY"]),
-                        children: [(0, a.jsx)(sf, { tab: n }), (0, a.jsx)(e5, { closePopout: s })],
+                        children: [(0, a.jsx)(sf, { tab: n }), (0, a.jsx)(e4, { closePopout: s })],
                     }),
                 ],
             }),
@@ -2770,7 +2770,7 @@ function s8(e) {
                                     ...s,
                                     children: r.map((e) =>
                                         (0, a.jsx)(
-                                            s4,
+                                            s5,
                                             {
                                                 scheduledMessage: e,
                                                 channelId: e.createArgs.channelId,
@@ -2806,7 +2806,7 @@ function s7(e) {
         analyticsSection: ek.JJy.SCHEDULED_MESSAGES_LIST_UPSELL,
     });
 }
-let s4 = i.memo(function (e) {
+let s5 = i.memo(function (e) {
     let { scheduledMessage: n, channelId: t, isPendingRemoval: s, onJump: l } = e,
         r = (0, j.bG)([en.A], () => en.A.getChannel(t)),
         { isError: d, stateMessage: o } = (0, sU.Y8)(n.state),
@@ -2817,7 +2817,7 @@ let s4 = i.memo(function (e) {
             (0, sY.CI)({ scheduledMessage: n });
         }, [n]);
     return null == r
-        ? (0, a.jsx)(s5, { scheduledMessageId: n.scheduledMessageId })
+        ? (0, a.jsx)(s4, { scheduledMessageId: n.scheduledMessageId })
         : (0, a.jsxs)(
               "div",
               {
@@ -2935,7 +2935,7 @@ let s4 = i.memo(function (e) {
               n.record.id,
           );
 });
-function s5(e) {
+function s4(e) {
     let { scheduledMessageId: n } = e;
     return (0, a.jsxs)("div", {
         className: m()(eV.aP, s3.Mh),

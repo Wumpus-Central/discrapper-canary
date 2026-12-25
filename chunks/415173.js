@@ -25,7 +25,7 @@ var i,
     b = n.n(C),
     T = n(812729),
     _ = n.n(T),
-    w = n(534798),
+    w = n(575675),
     N = n(866323),
     R = n(939249),
     O = n(834730),
@@ -577,7 +577,7 @@ let e0 = { mass: 1, tension: 250, friction: 18, clamp: !0 },
     });
 var e3 = n(392164),
     e2 = n(391436);
-function e4(e) {
+function e5(e) {
     var t, n;
     let i,
         r,
@@ -921,7 +921,7 @@ function e4(e) {
                 }),
             });
 }
-var e5 = n(143129),
+var e4 = n(143129),
     e8 = n(706712),
     e6 = n(448388),
     e9 = n(321090),
@@ -975,7 +975,7 @@ function te(e) {
                               !t &&
                                   (0, l.jsx)("div", {
                                       className: e7.On,
-                                      children: (0, l.jsx)(e5.d, { checked: _, onChange: (e) => w(e) }),
+                                      children: (0, l.jsx)(e4.d, { checked: _, onChange: (e) => w(e) }),
                                   }),
                               (0, l.jsxs)(O.E, {
                                   variant: "body-md/normal",
@@ -1006,7 +1006,7 @@ function te(e) {
                               !t &&
                                   (0, l.jsx)("div", {
                                       className: e7.On,
-                                      children: (0, l.jsx)(e5.d, { checked: N, onChange: (e) => R(e) }),
+                                      children: (0, l.jsx)(e4.d, { checked: N, onChange: (e) => R(e) }),
                                   }),
                               (0, l.jsxs)(O.E, {
                                   variant: "body-md/normal",
@@ -1032,7 +1032,7 @@ function te(e) {
                               !t &&
                                   (0, l.jsx)("div", {
                                       className: e7.On,
-                                      children: (0, l.jsx)(e5.d, { checked: M, onChange: (e) => k(e) }),
+                                      children: (0, l.jsx)(e4.d, { checked: M, onChange: (e) => k(e) }),
                                   }),
                               (0, l.jsxs)(O.E, {
                                   variant: "body-md/normal",
@@ -1070,7 +1070,7 @@ function te(e) {
                               !t &&
                                   (0, l.jsx)("div", {
                                       className: e7.On,
-                                      children: (0, l.jsx)(e5.d, { checked: z, onChange: (e) => P(e) }),
+                                      children: (0, l.jsx)(e4.d, { checked: z, onChange: (e) => P(e) }),
                                   }),
                               (0, l.jsxs)(O.E, {
                                   variant: "body-md/normal",
@@ -1096,7 +1096,7 @@ function te(e) {
                               !t &&
                                   (0, l.jsx)("div", {
                                       className: e7.On,
-                                      children: (0, l.jsx)(e5.d, { checked: V, onChange: (e) => G(e) }),
+                                      children: (0, l.jsx)(e4.d, { checked: V, onChange: (e) => G(e) }),
                                   }),
                               (0, l.jsx)(ei.m, {
                                   position: "left",
@@ -1348,7 +1348,7 @@ function t2(e) {
         "aria-label": E["aria-label"],
     });
 }
-function t4(e) {
+function t5(e) {
     let { voiceChannel: t, locked: n } = e,
         i = y.useRef(null),
         { suppress: r, selfMute: s, mute: a } = (0, tH.A)(t),
@@ -1414,7 +1414,7 @@ function t4(e) {
         },
     });
 }
-function t5(e) {
+function t4(e) {
     let { voiceChannel: t, locked: n } = e,
         i = y.useRef(null),
         { selfDeaf: r, deaf: s } = (0, tF.A)(t),
@@ -1944,8 +1944,8 @@ function ns(e) {
                       (0, l.jsxs)("div", {
                           className: nr.qi,
                           children: [
-                              (0, l.jsx)(t4, { voiceChannel: s, locked: !0 }),
                               (0, l.jsx)(t5, { voiceChannel: s, locked: !0 }),
+                              (0, l.jsx)(t4, { voiceChannel: s, locked: !0 }),
                           ],
                       }),
                       a &&
@@ -1966,8 +1966,8 @@ function ns(e) {
                           (0, l.jsxs)("div", {
                               className: nr.qi,
                               children: [
-                                  (0, l.jsx)(t4, { voiceChannel: s, locked: t }),
                                   (0, l.jsx)(t5, { voiceChannel: s, locked: t }),
+                                  (0, l.jsx)(t4, { voiceChannel: s, locked: t }),
                                   (0, l.jsx)(t8, { voiceChannel: s, locked: t }),
                               ],
                           }),
@@ -2497,7 +2497,7 @@ var nK = n(602853),
     n1 = n(73153),
     n3 = n(308528);
 let n2 = new Set();
-async function n4(e) {
+async function n5(e) {
     if (!n2.has(e)) {
         n2.add(e);
         try {
@@ -2509,7 +2509,7 @@ async function n4(e) {
         } catch {}
     }
 }
-var n5 = n(835078),
+var n4 = n(835078),
     n8 = (((r = {}).DEFAULT = "DEFAULT"), (r.CHANNEL_TYPE = "CHANNEL_TYPE"), r);
 let n6 = y.memo(function (e) {
     let { channelId: t, selectedVoiceChannelId: i, iconVariant: r = "DEFAULT" } = e,
@@ -2546,7 +2546,7 @@ let n6 = y.memo(function (e) {
             [t],
         );
     y.useEffect(() => {
-        null == v && n4(t);
+        null == v && n5(t);
     }, [v, t]);
     let j = (0, L.bG)(
             [n0.A, ev.default],
@@ -2568,7 +2568,7 @@ let n6 = y.memo(function (e) {
             [v],
         ),
         T = (0, l.jsx)("div", {
-            className: n5.St,
+            className: n4.St,
             children: (function () {
                 let e = v?.isPrivate() ?? !1;
                 if ("CHANNEL_TYPE" === r && !e) {
@@ -2581,10 +2581,10 @@ let n6 = y.memo(function (e) {
                     return (
                         t && (n.boxShadow = `0 0 0 2px rgba(${i}), 0 0 12px 2px rgba(${r})`),
                         (0, l.jsx)("div", {
-                            className: b()(n5.s, a && n5.lJ),
+                            className: b()(n4.s, a && n4.lJ),
                             style: n,
                             children: (0, l.jsx)(e, {
-                                className: n5.Yc,
+                                className: n4.Yc,
                                 size: "sm",
                                 color: a ? nx.A.colors.WHITE : nx.A.colors.ICON_STATUS_ONLINE,
                             }),
@@ -2729,7 +2729,7 @@ let n6 = y.memo(function (e) {
             return ((e ??= m.ChatIcon), (0, l.jsx)(e, { size: "sm", color: nx.A.colors.INTERACTIVE_ICON_DEFAULT }));
         })();
     return null == v
-        ? (0, l.jsx)("div", { className: n5.R })
+        ? (0, l.jsx)("div", { className: n4.R })
         : (0, l.jsx)(nE.u, {
               title: O,
               body: M,
@@ -2737,7 +2737,7 @@ let n6 = y.memo(function (e) {
               assetSize: 20,
               "aria-label": x,
               children: (0, l.jsxs)(R.D, {
-                  className: n5.pc,
+                  className: n4.pc,
                   focusProps: { offset: 4 },
                   onClick: () => {
                       (s && (0, nw.S$)({ minimized: !1 }),
@@ -2753,7 +2753,7 @@ let n6 = y.memo(function (e) {
                   children: [
                       T,
                       (0, l.jsx)("div", {
-                          className: n5.vT,
+                          className: n4.vT,
                           children: (0, l.jsx)(nJ.A, { selected: a, hovered: c, unread: C }),
                       }),
                   ],
@@ -2823,7 +2823,7 @@ function id(e) {
         a = (0, L.bG)([I.A], () => I.A.getVoiceChatMinimized()),
         o = (0, L.bG)([B.A], () => (null != s ? (B.A.getChannel(s) ?? null) : null), [s]);
     y.useEffect(() => {
-        null == s || (null == o && n4(s));
+        null == s || (null == o && n5(s));
     }, [o, s]);
     let d = (0, L.bG)([A.A], () => nc(o, A.A), [o]),
         u = (0, L.bG)([E.A], () => E.A.getChannelId(), []),
@@ -3322,8 +3322,8 @@ let i2 = new i3(n1.h, {
         i1 = { ...i1, [t]: n };
     },
 });
-var i4 = n(260498),
-    i5 = n(743082),
+var i5 = n(260498),
+    i4 = n(743082),
     i8 = n(395771),
     i6 = n(207228),
     i9 = n(760751),
@@ -3435,11 +3435,11 @@ function ri(e) {
         d = (0, L.bG)([p.A], () => p.A.getProject(t)?.name, [t]),
         u = (0, L.bG)([p.A], () => p.A.getProject(t)?.id, [t]),
         c = (0, L.bG)(
-            [p.A, i4.Ay],
+            [p.A, i5.Ay],
             () => {
                 let e = p.A.getProject(t),
-                    n = null != e ? (i4.Ay.getProject(e.id) ?? e) : null;
-                return null != n && (0, i4.jf)(n);
+                    n = null != e ? (i5.Ay.getProject(e.id) ?? e) : null;
+                return null != n && (0, i5.jf)(n);
             },
             [t],
         );
@@ -3483,7 +3483,7 @@ function ri(e) {
                       },
                   }
                 : "settings_failed" === s && null != u
-                  ? { text: eb.intl.string(iN.default.o9LC3H), variant: "secondary", onClick: () => (0, i5.fD)(u) }
+                  ? { text: eb.intl.string(iN.default.o9LC3H), variant: "secondary", onClick: () => (0, i4.fD)(u) }
                   : "update_available" === s
                     ? {
                           text: eb.intl.string(iN.default["9091U0"]),
@@ -3791,7 +3791,7 @@ let ry = {
                 borderWidth: u,
             } = e;
             return (0, eF.dO)(t)
-                ? (0, l.jsx)(e4, {
+                ? (0, l.jsx)(e5, {
                       id: t.id,
                       locked: n,
                       pinned: t.pinned,

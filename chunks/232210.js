@@ -2,7 +2,7 @@
 var i,
     s = n(477900),
     l = n(582128),
-    a = n(534798),
+    a = n(575675),
     r = n(855986),
     o = n(554146),
     d = n(451988),
@@ -322,8 +322,8 @@ var eq = n(404598),
     eJ = n(139286),
     e0 = n(727419),
     e1 = n(146587),
-    e3 = n(330766);
-function e6(e) {
+    e6 = n(330766);
+function e3(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e,
         l = (0, e$.bG)([v.A, eh.default], () => {
             let e = eh.default.getCurrentUser(),
@@ -340,7 +340,7 @@ function e6(e) {
             targetElementRef: i,
             title: e1.intl.string(e1.t.C0m4rQ),
             body: e1.intl.string(e1.t.zOHfEX),
-            graphic: { type: "image", src: e3 },
+            graphic: { type: "image", src: e6 },
             actions: [
                 {
                     text: e1.intl.string(e1.t.OgQQbG),
@@ -481,7 +481,7 @@ let tn = l.memo(function (e) {
                 }
                 case o.M.GUILD_HEADER_ROLE_SUBSCRIPTION_UPSELL:
                     return (0, s.jsx)(tt, {
-                        renderPopout: (e) => (0, s.jsx)(e6, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
+                        renderPopout: (e) => (0, s.jsx)(e3, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
                         renderGuildHeaderDropdownButton: i,
                     });
                 case o.M.GUILD_DISCOVERY_LANDING_PAGE_SETTINGS_UPSELL:
@@ -764,8 +764,8 @@ var tk = n(503698),
     tJ = n(129095),
     t0 = n(110618),
     t1 = n(46653),
-    t3 = n(309010),
-    t6 = n(312006),
+    t6 = n(309010),
+    t3 = n(312006),
     t8 = n(403362),
     t4 = n(707592),
     t5 = n(698441),
@@ -1074,10 +1074,10 @@ function nm(e) {
         c =
             ((t = n.id),
             (0, r.bG)(
-                [t1.default, t3.Ay, t6.Ay],
+                [t1.default, t6.Ay, t3.Ay],
                 () => {
                     let e = t1.default.getId();
-                    return t3.Ay.getVoiceChannelId() === t ? t6.Ay.getPermissionsForUser(e, t) : null;
+                    return t6.Ay.getVoiceChannelId() === t ? t3.Ay.getPermissionsForUser(e, t) : null;
                 },
                 [t],
             )),
@@ -1349,7 +1349,7 @@ class nG extends l.PureComponent {
         });
     };
     handleClose = () => {
-        let e = t3.Ay.getChannelId(),
+        let e = t6.Ay.getChannelId(),
             t = e1.intl.formatToPlainString(e1.t.DEn7nu, { invitePeople: e1.intl.string(e1.t.Sd8Ixw) });
         (this.props.markAsDismissed(en.i.UNKNOWN), null != e && nO.A.sendBotMessage(e, t));
     };
@@ -1552,8 +1552,8 @@ let n1 = function (e) {
     }
     return nM.P.isDisallowPopupsSet() ? null : (0, s.jsx)(n0, { guild: e.guild });
 };
-var n3 = n(883476);
-function n6(e) {
+var n6 = n(883476);
+function n3(e) {
     let { guild: t, setHasSubheader: n } = e,
         i = l.useRef(null);
     return (
@@ -1561,7 +1561,7 @@ function n6(e) {
             let e = i.current;
             null != e && n(e.childNodes.length > 0);
         }),
-        (0, s.jsx)("div", { className: n3.k, ref: i, children: (0, s.jsx)(n1, { guild: t }) })
+        (0, s.jsx)("div", { className: n6.k, ref: i, children: (0, s.jsx)(n1, { guild: t }) })
     );
 }
 var n8 = n(66933),
@@ -2261,7 +2261,7 @@ class n9 extends l.PureComponent {
                     n.e(880718),
                     n.e(99809),
                     n.e(317699),
-                    n.e(204309),
+                    n.e(426690),
                     n.e(845322),
                     n.e(114748),
                     n.e(426386),
@@ -2315,7 +2315,7 @@ class n9 extends l.PureComponent {
             n.e(754456),
             n.e(113446),
             n.e(317699),
-            n.e(204309),
+            n.e(426690),
             n.e(387141),
             n.e(694421),
             n.e(193829),
@@ -2530,7 +2530,7 @@ class n9 extends l.PureComponent {
                 null != e && this.renderGuildHeader(this.state.hasGuildSubheader),
                 null != e &&
                     !(0, et.s8)(e.id) &&
-                    (0, s.jsx)(n6, { guild: e, setHasSubheader: (e) => this.setState({ hasGuildSubheader: e }) }),
+                    (0, s.jsx)(n3, { guild: e, setHasSubheader: (e) => this.setState({ hasGuildSubheader: e }) }),
                 this.renderChannelList(),
             ],
         });

@@ -1240,7 +1240,7 @@ let id = (0, ic.mj)({
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-var ig = n(983391),
+var ig = n(205772),
     im = n(732787),
     iA = n.n(im),
     ih = n(858899),

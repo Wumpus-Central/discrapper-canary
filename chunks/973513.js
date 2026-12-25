@@ -10,7 +10,7 @@ var r = n(477900),
     l = n(582128),
     a = n(503698),
     i = n.n(a),
-    u = n(534798),
+    u = n(575675),
     o = n(621466),
     s = n(337836),
     c = n(855986),
@@ -125,8 +125,8 @@ function ee(e) {
             floatingVolumeSlider: e3 = !1,
             timelineIndicatorConfig: e7,
             scrubPreviewVttUrl: e4,
-            scrubPreviewImageUrl: e8,
-            loadingSpinnerPosition: e5 = "top-left",
+            scrubPreviewImageUrl: e5,
+            loadingSpinnerPosition: e8 = "top-left",
             crossOrigin: e9 = "anonymous",
             withVideoHalo: te = !1,
             objectFit: tt = "contain",
@@ -173,9 +173,9 @@ function ee(e) {
         [t1, t2] = l.useState(eE),
         [t6, t3] = l.useState(!1),
         [t7, t4] = l.useState(!1),
-        [t8, t5] = l.useState(!1),
+        [t5, t8] = l.useState(!1),
         t9 = ez && t7 && !t6,
-        ne = ez && t8 && !t6,
+        ne = ez && t5 && !t6,
         nt = e3 || t9,
         nn = (function () {
             let [e, t] = l.useState(() => window.matchMedia?.(Q)?.matches ?? !1);
@@ -203,7 +203,7 @@ function ee(e) {
         nv = l.useRef(!0),
         [nx, ng] = l.useState(null),
         nE = l.useRef(null),
-        nb = (0, D.z5)(tZ, nE, e4, e8),
+        nb = (0, D.z5)(tZ, nE, e4, e5),
         ny = l.useCallback(() => nm.current?.currentTime ?? null, []),
         nS = l.useMemo(
             () => ({
@@ -449,10 +449,10 @@ function ee(e) {
     t6 !== n6 && (n3(t6), n0(null));
     let n7 = t6 ? n2 >= 1 : nt,
         n4 = t6 ? n2 >= 2 : eV || nK,
-        n8 = nV || (t6 && n2 >= 3),
-        n5 = nr || n7,
-        [n9, re] = l.useState(n5);
-    n5 !== n9 && (re(n5), na(!n5));
+        n5 = nV || (t6 && n2 >= 3),
+        n8 = nr || n7,
+        [n9, re] = l.useState(n8);
+    n8 !== n9 && (re(n8), na(!n8));
     let rt = (0, y.A)((e) => {
             let t = e.contentRect.width;
             if (!(t <= 0)) {
@@ -461,7 +461,7 @@ function ee(e) {
                     null != e && (0, P._U)(e) && n0(t);
                     return;
                 }
-                ((n$.current = t), t4(t < 400), ez && t5(t < 240), nZ());
+                ((n$.current = t), t4(t < 400), ez && t8(t < 240), nZ());
             }
         }),
         rn = eY || ez || t6;
@@ -1008,7 +1008,7 @@ function ee(e) {
                                 th === d.Q6.PLAYING &&
                                 null != to &&
                                 (0, r.jsx)("span", {
-                                    className: i()(W.S, { [W.F]: "center" === e5 }),
+                                    className: i()(W.S, { [W.F]: "center" === e8 }),
                                     "data-testid": "discord-web-video-player-loading-spinner",
                                     children: (0, r.jsx)(h.y, { type: h.y.Type.WANDERING_CUBES }),
                                 }),
@@ -1224,7 +1224,7 @@ function ee(e) {
                                                 hideTranscriptBtn: null == ed,
                                                 hideFullScreenBtn: eG,
                                                 hidePlaybackSpeedBtn: nX,
-                                                hideSkipButtons: n8,
+                                                hideSkipButtons: n5,
                                                 compactTimeDisplay: n4,
                                                 size: nG,
                                                 downloadUrl: eF,
@@ -1277,7 +1277,7 @@ function ee(e) {
                                                 },
                                                 onMutedChange: rK,
                                                 onVolumeExpandedChange: function (e) {
-                                                    na(e || !n5);
+                                                    na(e || !n8);
                                                 },
                                             }),
                                         }),

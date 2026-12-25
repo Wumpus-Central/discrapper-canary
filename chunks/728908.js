@@ -153,7 +153,7 @@ function $(e) {
 }
 $.asset = { kind: "illustration", width: 100, height: 100 };
 var v = c(834730),
-    C = c(983391),
+    C = c(205772),
     I = c(146587),
     E = c(839480);
 let F = [
