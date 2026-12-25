@@ -41,7 +41,7 @@ n.d(
                             })
                           : Promise.reject(Error("not desktop client"))
                     ).then((e) => {
-                        let i = { environment: window.GLOBAL_ENV.RELEASE_CHANNEL, build_number: "701344" },
+                        let i = { environment: window.GLOBAL_ENV.RELEASE_CHANNEL, build_number: "701347" },
                             c = o.default.getCurrentUser();
                         null != c &&
                             ((i.user_id = c.id), (i.user_name = c.tag), null != c.email && (i.email = c.email));
