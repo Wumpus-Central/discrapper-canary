@@ -443,26 +443,39 @@
     gap: var(--space-4)
 }
 
+.secretField_mpFQHm,
 .settingsField_mpFQHm {
-    flex-direction: column
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8)
 }
 
-.secretRow_mpFQHm,
-.settingsField_mpFQHm {
+.secretHeader_mpFQHm {
+    gap: var(--space-8);
+    justify-content: space-between
+}
+
+.secretHeader_mpFQHm,
+.secretSaved_mpFQHm {
+    align-items: center;
+    display: flex
+}
+
+.secretSaved_mpFQHm {
+    gap: var(--space-4);
+    white-space: nowrap
+}
+
+.secretInputRow_mpFQHm {
+    align-items: center;
     display: flex;
     gap: var(--space-8)
 }
 
-.secretRow_mpFQHm {
+.secretMenuTrigger_mpFQHm {
     align-items: center;
-    justify-content: space-between
-}
-
-.secretRowInfo_mpFQHm {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    min-width: 0
+    display: inline-flex;
+    flex-shrink: 0
 }
 
 .settingsLoading_mpFQHm {
@@ -1067,4 +1080,4 @@
     justify-content: flex-end
 }
 
-/*# sourceMappingURL=3a7592ac797a23e8.css.map*/
+/*# sourceMappingURL=ec7643c45eb2bc97.css.map*/

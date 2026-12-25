@@ -4,8 +4,11 @@ e.exports = {
     $w: "setupFields_mpFQHm",
     uT: "settingsSectionHeader_mpFQHm",
     _6: "settingsSelect_mpFQHm",
+    T2: "secretField_mpFQHm",
     qs: "settingsField_mpFQHm",
-    tx: "secretRow_mpFQHm",
-    DE: "secretRowInfo_mpFQHm",
+    KC: "secretHeader_mpFQHm",
+    KY: "secretSaved_mpFQHm",
+    TB: "secretInputRow_mpFQHm",
+    Qi: "secretMenuTrigger_mpFQHm",
     kZ: "settingsLoading_mpFQHm",
 };

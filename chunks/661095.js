@@ -26,6 +26,24 @@ n.d(
     t,
     {},
     {
+        Cv: function (e, t, n) {
+            if (null == n) return [...t];
+            let i = new Set(t.filter((e) => e.set).map((e) => e.name));
+            for (let [e, t] of Object.entries(n)) null == t ? i.delete(e) : i.add(e);
+            let s = e.filter((e) => "secret" === e.type).map((e) => e.key);
+            return [
+                ...s.map((e) => ({ name: e, set: i.has(e) })),
+                ...[...i].filter((e) => !s.includes(e)).map((e) => ({ name: e, set: !0 })),
+            ];
+        },
+        D1: function (e, t) {
+            if (null == e) return;
+            let n = new Set(t.filter((e) => e.set).map((e) => e.name));
+            return e.map((e) => {
+                let t = e.type.toUpperCase().replace(/-/g, "_");
+                return { ...e, configured: n.has(`${t}_CLIENT_ID`) && n.has(`${t}_CLIENT_SECRET`) };
+            });
+        },
         DG: function (e, t) {
             let n = {};
             for (let [l, a] of Object.entries(t)) {
@@ -56,7 +74,8 @@ n.d(
         mU: function (e, t) {
             if (0 === Object.keys(t).length) return {};
             let n = {};
-            for (let i of Object.keys(t)) {
+            for (let [i, s] of Object.entries(t)) {
+                if (null == s) continue;
                 let t = e.find((e) => e.key === i)?.hosts;
                 null != t && t.length > 0 && (n[i] = t);
             }

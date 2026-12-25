@@ -105,16 +105,21 @@ n.d(
             } catch {}
             f(e);
             let l = a.A.getSettings(e);
-            return (
-                null != l &&
-                    null != t.values &&
-                    s.h.dispatch({
-                        type: "CONJURE_SETTINGS_SET",
-                        projectId: e,
-                        settings: { ...l, values: (0, u.yj)(l.values, t.values) },
-                    }),
-                { rebuildRequired: i?.rebuild_required === !0 }
-            );
+            if (null != l && (null != t.values || null != t.secrets)) {
+                let n = (0, u.Cv)(l.schema, l.secrets, t.secrets),
+                    i = null != t.secrets ? (0, u.D1)(l.connections, n) : l.connections;
+                s.h.dispatch({
+                    type: "CONJURE_SETTINGS_SET",
+                    projectId: e,
+                    settings: {
+                        ...l,
+                        values: (0, u.yj)(l.values, t.values),
+                        secrets: n,
+                        ...(void 0 !== i ? { connections: i } : {}),
+                    },
+                });
+            }
+            return { rebuildRequired: i?.rebuild_required === !0 };
         },
         ss: function (e) {
             !(async function () {
