@@ -65,9 +65,9 @@ function T(e) {
             onPressEnd: M,
             onPressUp: A,
             onClick: R,
-            isDisabled: I,
-            isPressed: O,
-            preventFocusOnPress: D,
+            isDisabled: D,
+            isPressed: I,
+            preventFocusOnPress: O,
             shouldCancelOnPointerExit: L,
             allowTextSelectionOnPress: N,
             ref: F,
@@ -96,7 +96,7 @@ function T(e) {
         H = (0, m.useCallback)(
             (e, t) => {
                 let n = U.current;
-                if (I || n.didFirePressStart) return !1;
+                if (D || n.didFirePressStart) return !1;
                 let i = !0;
                 if (((n.isTriggeringEvent = !0), T)) {
                     let r = new _("pressstart", t, e);
@@ -104,7 +104,7 @@ function T(e) {
                 }
                 return (r && r(!0), (n.isTriggeringEvent = !1), (n.didFirePressStart = !0), B(!0), i);
             },
-            [I, T, r],
+            [D, T, r],
         ),
         K = (0, m.useCallback)(
             function (e, n) {
@@ -117,19 +117,19 @@ function T(e) {
                     let t = new _("pressend", n, e);
                     (M(t), (o = t.shouldStopPropagation));
                 }
-                if ((r && r(!1), B(!1), t && i && !I)) {
+                if ((r && r(!1), B(!1), t && i && !D)) {
                     let r = new _("press", n, e);
                     (t(r), (o &&= r.shouldStopPropagation));
                 }
                 return ((a.isTriggeringEvent = !1), o);
             },
-            [I, M, r, t],
+            [D, M, r, t],
         ),
         z = (0, y.J)(K),
         Y = (0, m.useCallback)(
             (e, t) => {
                 let r = U.current;
-                if (I) return !1;
+                if (D) return !1;
                 if (A) {
                     r.isTriggeringEvent = !0;
                     let n = new _("pressup", t, e);
@@ -137,7 +137,7 @@ function T(e) {
                 }
                 return !0;
             },
-            [I, A],
+            [D, A],
         ),
         G = (0, y.J)(Y),
         q = (0, m.useCallback)(
@@ -160,10 +160,10 @@ function T(e) {
         ),
         X = (0, y.J)(q);
     (0, m.useEffect)(() => {
-        I &&
+        D &&
             U.current.isPressed &&
             X({ currentTarget: U.current.target, shiftKey: !1, ctrlKey: !1, metaKey: !1, altKey: !1 });
-    }, [I]);
+    }, [D]);
     let J = (0, m.useCallback)(
             (e) => {
                 L && q(e);
@@ -172,18 +172,18 @@ function T(e) {
         ),
         Z = (0, m.useCallback)(
             (e) => {
-                I || R?.(e);
+                D || R?.(e);
             },
-            [I, R],
+            [D, R],
         ),
         Q = (0, m.useCallback)(
             (e, t) => {
-                if (!I && R) {
+                if (!D && R) {
                     let r = new MouseEvent("click", e);
                     ((0, i.o1)(r, t), R((0, i.eg)(r)));
                 }
             },
-            [I, R],
+            [D, R],
         ),
         ee = (0, m.useMemo)(() => {
             let e = U.current,
@@ -225,7 +225,7 @@ function T(e) {
                         ) {
                             let r = !0;
                             if (
-                                (I && t.preventDefault(),
+                                (D && t.preventDefault(),
                                 !e.ignoreEmulatedMouseEvents &&
                                     !e.isPressed &&
                                     ("virtual" === e.pointerType || (0, f.Y)(t.nativeEvent)))
@@ -293,7 +293,7 @@ function T(e) {
                 }),
                     (t.onMouseDown = (t) => {
                         if ((0, s.sD)(t.currentTarget, (0, s.wt)(t)) && 0 === t.button) {
-                            if (D) {
+                            if (O) {
                                 let r = (0, i.LE)(t.target);
                                 r && e.disposables.push(r);
                             }
@@ -342,7 +342,7 @@ function T(e) {
                 };
             }
             return t;
-        }, [W, I, D, $, N, J, H, Z, Q]);
+        }, [W, D, O, $, N, J, H, Z, Q]);
     return (
         (0, m.useEffect)(() => {
             if (!F) return;
@@ -375,7 +375,7 @@ function T(e) {
                 e.disposables = [];
             };
         }, [N]),
-        { isPressed: O || V, pressProps: (0, p.v)(j, ee, { [x]: !0 }) }
+        { isPressed: I || V, pressProps: (0, p.v)(j, ee, { [x]: !0 }) }
     );
 }
 function C(e) {

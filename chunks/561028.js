@@ -133,8 +133,8 @@ var m = h(function (e, t) {
                         .join(" ");
                 })(A, c)),
                 (R = (0, s.A)({}, R, p)));
-            var I = (0, s.A)({ "aria-current": (M && i) || null, className: A, style: R, to: o }, S);
-            return (y !== v ? (I.ref = t || C) : (I.innerRef = C), a.createElement(g, I));
+            var D = (0, s.A)({ "aria-current": (M && i) || null, className: A, style: R, to: o }, S);
+            return (y !== v ? (D.ref = t || C) : (D.innerRef = C), a.createElement(g, D));
         });
     }),
     r.d(t, {}, { Kd: c, N_: g }));

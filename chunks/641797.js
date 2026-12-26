@@ -79,17 +79,17 @@ var n = r(788409),
             return m
                 ? [w(E ? r : m(r, p.encoder, x, "key", _)) + "=" + w(m(P, p.encoder, x, "value", _))]
                 : [w(r) + "=" + w(String(P))];
-        var I = [];
-        if (void 0 === P) return I;
+        var D = [];
+        if (void 0 === P) return D;
         if ("comma" === a && l(P))
             (E && m && (P = i.maybeMap(P, m)), (S = [{ value: P.length > 0 ? P.join(",") || null : void 0 }]));
         else if (l(g)) S = g;
         else {
-            var O = Object.keys(P);
-            S = y ? O.sort(y) : O;
+            var I = Object.keys(P);
+            S = y ? I.sort(y) : I;
         }
-        var D = f ? String(r).replace(/\./g, "%2E") : String(r),
-            L = o && l(P) && 1 === P.length ? D + "[]" : D;
+        var O = f ? String(r).replace(/\./g, "%2E") : String(r),
+            L = o && l(P) && 1 === P.length ? O + "[]" : O;
         if (s && l(P) && 0 === P.length) return L + "[]";
         for (var N = 0; N < S.length; ++N) {
             var F = S[N],
@@ -100,10 +100,10 @@ var n = r(788409),
                 T.set(t, M);
                 var U = n();
                 (U.set(h, T),
-                    c(I, e(j, B, a, o, s, u, d, f, "comma" === a && E && l(P) ? null : m, g, y, v, b, _, w, E, x, U)));
+                    c(D, e(j, B, a, o, s, u, d, f, "comma" === a && E && l(P) ? null : m, g, y, v, b, _, w, E, x, U)));
             }
         }
-        return I;
+        return D;
     },
     g = function (e) {
         if (!e) return p;

@@ -1736,7 +1736,7 @@ let M = s(
 function R(e) {
     return Intl.getCanonicalLocales(e)[0];
 }
-let I = [
+let D = [
         "years",
         "months",
         "weeks",
@@ -1748,7 +1748,7 @@ let I = [
         "microseconds",
         "nanoseconds",
     ],
-    O = [
+    I = [
         {
             valueField: "years",
             styleSlot: "years",
@@ -1814,10 +1814,10 @@ let I = [
             numberFormatUnit: "nanosecond",
         },
     ],
-    D = new WeakMap();
+    O = new WeakMap();
 function L(e) {
-    let t = D.get(e);
-    return (t || ((t = Object.create(null)), D.set(e, t)), t);
+    let t = O.get(e);
+    return (t || ((t = Object.create(null)), O.set(e, t)), t);
 }
 function N(e, t) {
     let r = [],
@@ -1829,8 +1829,8 @@ function N(e, t) {
     if (!s) throw TypeError("Invalid locale");
     let l = a.numberingSystem,
         u = s.digitalFormat[l];
-    for (let e = 0; e < O.length && !n; e++) {
-        let o = O[e],
+    for (let e = 0; e < I.length && !n; e++) {
+        let o = I[e],
             s = t[o.valueField],
             l = a[o.styleSlot],
             c = a[o.displaySlot],
@@ -1970,13 +1970,13 @@ function j(e) {
     if (
         !(function (e) {
             let t = (function (e) {
-                for (let t of I) {
+                for (let t of D) {
                     if (e[t] < 0) return -1;
                     if (e[t] > 0) return 1;
                 }
                 return 0;
             })(e);
-            for (let r of I) {
+            for (let r of D) {
                 let n = e[r];
                 if ((h(isFinite(Number(n)), `${r} is not finite`), (n < 0 && t > 0) || (n > 0 && t < 0))) return !1;
             }

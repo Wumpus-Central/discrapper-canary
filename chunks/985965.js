@@ -1,8 +1,8 @@
 var n = t(477900);
 t(582128);
 var r = t(866665),
-    i = t(834730),
-    a = t(506111);
+    a = t(834730),
+    i = t(506111);
 t.d(
     l,
     {},
@@ -12,8 +12,8 @@ t.d(
             return (0, n.jsx)(r.m, {
                 text: l,
                 children: (0, n.jsx)("div", {
-                    className: a.X,
-                    children: (0, n.jsx)(i.E, {
+                    className: i.X,
+                    children: (0, n.jsx)(a.E, {
                         variant: "body-sm/normal",
                         color: "text-default",
                         lineClamp: 1,

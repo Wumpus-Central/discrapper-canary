@@ -3,8 +3,8 @@ var r = n(73153),
     l = n(839214),
     a = n(596556),
     i = n(666476),
-    o = n(989145),
-    s = n(215380),
+    s = n(989145),
+    o = n(215380),
     u = n(146587);
 let c = 221552 == n.j ? 3e5 : null,
     d = [],
@@ -33,7 +33,7 @@ function x(e, t, n, r) {
     );
 }
 function v(e, t) {
-    (0, o.Vm)(e, t).catch((e) => {
+    (0, s.Vm)(e, t).catch((e) => {
         console.error("[conjure] attachment cleanup failed", e);
     });
 }
@@ -51,7 +51,7 @@ function y(e, t) {
     m.setState({ draftsByProject: i });
 }
 function j(e) {
-    return u.intl.formatToPlainString(s.default.JZ59Bo, { size: (0, i.sM)((0, i.Ju)(e)) });
+    return u.intl.formatToPlainString(o.default.JZ59Bo, { size: (0, i.sM)((0, i.Ju)(e)) });
 }
 function w(e, t) {
     let n = h(e, t);
@@ -116,7 +116,7 @@ function w(e, t) {
                                       () =>
                                           x(e, t, n.localId, {
                                               status: "error",
-                                              errorText: u.intl.string(s.default.E7dS5n),
+                                              errorText: u.intl.string(o.default.E7dS5n),
                                           }),
                                       i.o2 - c,
                                   )
@@ -124,7 +124,7 @@ function w(e, t) {
                         },
                         (r) => {
                             (console.error("[conjure] attachment upload failed", r),
-                                x(e, t, n.localId, { status: "error", errorText: u.intl.string(s.default["kUw/b1"]) }));
+                                x(e, t, n.localId, { status: "error", errorText: u.intl.string(o.default["kUw/b1"]) }));
                         },
                     );
             },
@@ -132,8 +132,8 @@ function w(e, t) {
             lc: w,
             rh: function (e, t, n, r) {
                 return (0, i.Oq)(t.size, r)
-                    ? (0, o.c9)(e, t, n, r).catch((e) => {
-                          if (e instanceof o.bI) return { errorText: j(r) };
+                    ? (0, s.c9)(e, t, n, r).catch((e) => {
+                          if (e instanceof s.bI) return { errorText: j(r) };
                           throw e;
                       })
                     : Promise.resolve({ errorText: j(r) });

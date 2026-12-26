@@ -37,14 +37,14 @@ r.d(
                     id: (0, a.h)(t, r),
                     "aria-labelledby": `${M.id} ${e["aria-labelledby"] ?? ""}`.trim(),
                 }),
-                I = t.values[r],
-                O = (0, m.useCallback)(() => {
+                D = t.values[r],
+                I = (0, m.useCallback)(() => {
                     _.current && (0, n.e)(_.current);
                 }, [_]),
-                D = t.focusedThumb === r;
+                O = t.focusedThumb === r;
             (0, m.useEffect)(() => {
-                D && O();
-            }, [D, O]);
+                O && I();
+            }, [O, I]);
             let L = "rtl" === S,
                 N = (0, m.useRef)(null),
                 F = (e) => {
@@ -106,7 +106,7 @@ r.d(
                 ),
                 U = (0, m.useRef)(void 0),
                 W = (e) => {
-                    (O(),
+                    (I(),
                         (U.current = e),
                         t.setThumbDragging(r, !0),
                         P(window, "mouseup", $, !1),
@@ -115,7 +115,7 @@ r.d(
                 },
                 $ = (e) => {
                     (e.pointerId ?? e.changedTouches?.[0].identifier) === U.current &&
-                        (O(),
+                        (I(),
                         t.setThumbDragging(r, !1),
                         k(window, "mouseup", $, !1),
                         k(window, "touchend", $, !1),
@@ -147,7 +147,7 @@ r.d(
                         min: t.getThumbMinValue(r),
                         max: t.getThumbMaxValue(r),
                         step: t.step,
-                        value: I,
+                        value: D,
                         name: E,
                         form: x,
                         disabled: T,
@@ -174,7 +174,7 @@ r.d(
                     labelProps: A,
                     isDragging: t.isThumbDragging(r),
                     isDisabled: T,
-                    isFocused: D,
+                    isFocused: O,
                 }
             );
         },

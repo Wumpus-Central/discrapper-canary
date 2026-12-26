@@ -97,12 +97,12 @@ var A = function (e, t) {
     R = function (e, t, r) {
         return e && (a.is.fun(e) ? e(t, r) : a.is.arr(e) ? e[t] : o({}, e));
     },
-    I = function (e, t) {
+    D = function (e, t) {
         return !0 === e.default ? e[t] : e.default ? e.default[t] : void 0;
     },
-    O = function (e, t, r) {
+    I = function (e, t, r) {
         (void 0 === t && (t = []), void 0 === r && (r = {}));
-        var n = D;
+        var n = O;
         e.default && !0 !== e.default && (n = Object.keys((e = e.default)));
         for (
             var i,
@@ -142,7 +142,7 @@ var A = function (e, t) {
         }
         return r;
     },
-    D = ["pause", "cancel", "config", "immediate", "onDelayEnd", "onProps", "onStart", "onChange", "onRest"],
+    O = ["pause", "cancel", "config", "immediate", "onDelayEnd", "onProps", "onStart", "onChange", "onRest"],
     L = {
         config: 1,
         from: 1,
@@ -317,7 +317,7 @@ function K() {
                                                             return (
                                                                 (n.asyncId = s),
                                                                 (n.asyncTo = t),
-                                                                (m = O(r, ["onRest"])),
+                                                                (m = I(r, ["onRest"])),
                                                                 (v = new Promise(function (e, t) {
                                                                     return ((g = e), (y = t));
                                                                 })),
@@ -927,7 +927,7 @@ var Y = (function (e) {
                 var r = this,
                     n = this._defaultProps,
                     i = function (t) {
-                        var r = I(e, t);
+                        var r = D(e, t);
                         (a.is.und(r) || (n[t] = r), n[t] && (e[t] = n[t]));
                     };
                 (i("cancel"), i("pause"));
@@ -963,7 +963,7 @@ var Y = (function (e) {
                         return a.is.und(t[e]) ? s[e] : t[e];
                     },
                     d = ei(c("onDelayEnd"), n);
-                (d && d(t, this), t.default && O(t, ["pause", "cancel"], s));
+                (d && d(t, this), t.default && I(t, ["pause", "cancel"], s));
                 var h = i.to,
                     m = i.from,
                     g = e.to,
@@ -984,7 +984,7 @@ var Y = (function (e) {
                 var P = a.is.arr(t.to) || a.is.fun(t.to),
                     k = i.config,
                     R = k.decay,
-                    I = k.velocity;
+                    D = k.velocity;
                 t.config &&
                     !P &&
                     (function (e, t, r) {
@@ -1002,37 +1002,37 @@ var Y = (function (e) {
                             (e.tension = Math.pow((2 * Math.PI) / s, 2) * i),
                             (e.friction = (4 * Math.PI * l * i) / s));
                     })(k, M(t.config, n), t.config !== s.config ? M(s.config, n) : void 0);
-                var D = f.getAnimated(this);
-                if (!D || a.is.und(y)) return r(U(this, !0));
+                var O = f.getAnimated(this);
+                if (!O || a.is.und(y)) return r(U(this, !0));
                 var L = a.is.und(t.reset) ? u && !t.default : !a.is.und(b) && A(t.reset, n),
                     N = L ? b : this.get(),
                     j = F(y),
                     V = a.is.num(j) || a.is.arr(j) || a.isAnimatedString(j),
                     $ = !P && (!V || A(s.immediate || t.immediate, n));
                 if (x)
-                    if ($) D = this._updateNode(j);
+                    if ($) O = this._updateNode(j);
                     else {
                         var K = this._getNodeType(y);
-                        if (K !== D.constructor)
+                        if (K !== O.constructor)
                             throw Error(
                                 "Cannot animate between " +
-                                    D.constructor.name +
+                                    O.constructor.name +
                                     " and " +
                                     K.name +
                                     ', as the "to" prop suggests',
                             );
                     }
-                var z = D.constructor,
+                var z = O.constructor,
                     Y = !!C,
                     G = !1;
                 if (!Y) {
                     var q = L || (this.is(J) && w);
                     ((x || q) && (Y = !(G = a.isEqual(F(N), j))),
-                        (a.isEqual(k.decay, R) && a.isEqual(k.velocity, I)) || (Y = !0));
+                        (a.isEqual(k.decay, R) && a.isEqual(k.velocity, D)) || (Y = !0));
                 }
                 if ((G && this.is(Q) && (i.changed && !L ? (Y = !0) : Y || this._stop()), !P)) {
                     ((Y || a.getFluidConfig(h)) &&
-                        ((i.values = D.getPayload()),
+                        ((i.values = O.getPayload()),
                         (i.toValues = C ? null : z == f.AnimatedString ? [1] : a.toArray(j))),
                         (i.immediate = $),
                         (i.onStart = ei(c("onStart"), n)),
@@ -1049,7 +1049,7 @@ var Y = (function (e) {
                     } else (L || t.onRest) && (i.onRest[0] = ee);
                 }
                 var er = ei(c("onProps"), n);
-                if ((er && er(t, this), L && D.setValue(N), P)) r(H(t.to, t, this._state, this));
+                if ((er && er(t, this), L && O.setValue(N), P)) r(H(t.to, t, this._state, this));
                 else if (Y) (L && (this._phase = Z), this._reset(), this._start());
                 else if (this.is(Q) && !x) i.onRest.push(ea(r, this));
                 else {
@@ -1386,7 +1386,7 @@ function ef(e, t) {
                                       pause: a.noop,
                                       resume: a.noop,
                                       start: function (e, r) {
-                                          if (((e.onRest = s), e.cancel)) a.is.und(I(e, "cancel")) || z(c, e.callId);
+                                          if (((e.onRest = s), e.cancel)) a.is.und(D(e, "cancel")) || z(c, e.callId);
                                           else r(H(l, e, c, t));
                                       },
                                   },
@@ -1571,7 +1571,7 @@ function eE(e, t, r) {
                 ((s = p[i] =
                     (function (e) {
                         var t = es(e);
-                        return (a.is.und(t.default) && (t.default = O(t, [!0 === t.immediate && "immediate"])), t);
+                        return (a.is.und(t.default) && (t.default = I(t, [!0 === t.immediate && "immediate"])), t);
                     })(s)),
                 0 == i && ((d.current = s.ref), (s.ref = void 0)));
         }
@@ -1725,7 +1725,7 @@ function eM(e, t, r) {
         });
     var S = -g,
         P = a.useForceUpdate(),
-        k = O(t),
+        k = I(t),
         A = new Map();
     a.each(_, function (e, r) {
         var n,
@@ -1797,7 +1797,7 @@ function eM(e, t, r) {
         },
         [R],
     );
-    var I = s.useMemo(function () {
+    var D = s.useMemo(function () {
         return ew.create(function () {
             return E.current.map(function (e) {
                 return e.ctrl;
@@ -1805,7 +1805,7 @@ function eM(e, t, r) {
         });
     }, []);
     (s.useImperativeHandle(f, function () {
-        return I;
+        return D;
     }),
         i.useLayoutEffect(
             function () {
@@ -1822,7 +1822,7 @@ function eM(e, t, r) {
             },
             p ? void 0 : r,
         ));
-    var D = function (e) {
+    var O = function (e) {
         return s.createElement(
             s.Fragment,
             null,
@@ -1837,7 +1837,7 @@ function eM(e, t, r) {
             }),
         );
     };
-    return 3 == arguments.length ? [D, I.start, I.stop] : D;
+    return 3 == arguments.length ? [O, D.start, D.stop] : O;
 }
 var eA = (function (e) {
     function t(t, r) {

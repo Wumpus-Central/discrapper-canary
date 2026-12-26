@@ -33,9 +33,9 @@ r.d(
                     onClick: M,
                 } = e,
                 A = (0, f.KZ)({ ...e, value: t.isSelected }),
-                { isInvalid: R, validationErrors: I, validationDetails: O } = A.displayValidation;
+                { isInvalid: R, validationErrors: D, validationDetails: I } = A.displayValidation;
             (0, l.X)(e, A, r);
-            let { pressProps: D, isPressed: L } = (0, u.d)({
+            let { pressProps: O, isPressed: L } = (0, u.d)({
                     onPressStart: T,
                     onPressEnd: C,
                     onPressChange: S,
@@ -71,7 +71,7 @@ r.d(
                     isDisabled: p || h,
                 }),
                 { focusableProps: V } = (0, o.Wc)(e, r),
-                B = (0, a.v)(D, V),
+                B = (0, a.v)(O, V),
                 U = (0, n.$)(e, { labelable: !0 });
             (0, s.F)(r, t.defaultSelected, t.setSelected);
             let W = (0, c.L)(),
@@ -104,8 +104,8 @@ r.d(
                 isDisabled: p,
                 isReadOnly: h,
                 isInvalid: R || "invalid" === e.validationState,
-                validationErrors: I,
-                validationDetails: O,
+                validationErrors: D,
+                validationDetails: I,
             };
         },
     },

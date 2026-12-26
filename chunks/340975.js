@@ -1,7 +1,7 @@
-var t = a(582128),
-    n = a(855986),
-    o = a(506774),
-    i = a(73153);
+var a = t(582128),
+    n = t(855986),
+    o = t(506774),
+    i = t(73153);
 let r = "GlobalBannerAppPreview.v12";
 class s extends n.Ay.Store {
     static displayName = "GlobalBannerPreviewStore";
@@ -14,7 +14,7 @@ class s extends n.Ay.Store {
     }
 }
 let d = new s(i.h),
-    u = 221552 == a.j ? d : null;
+    u = 221552 == t.j ? d : null;
 function c(e) {
     d.setConfig(e);
 }
@@ -29,35 +29,35 @@ function m(e) {
     );
 }
 function h(e) {
-    if ((e && null != f.pending && g({ ...f, pending: null }), e !== b)) for (let l of ((b = e), p)) l();
+    if ((e && null != x.pending && v({ ...x, pending: null }), e !== b)) for (let l of ((b = e), p)) l();
 }
-let y = new Set(),
-    f = { pending: null, replayId: 0 },
-    x = 0;
-function v(e) {
+let f = new Set(),
+    x = { pending: null, replayId: 0 },
+    y = 0;
+function g(e) {
     return (
-        y.add(e),
+        f.add(e),
         () => {
-            y.delete(e);
+            f.delete(e);
         }
     );
 }
-function g(e) {
-    for (let l of ((f = e), y)) l();
+function v(e) {
+    for (let l of ((x = e), f)) l();
 }
-function j(e) {
-    b || g({ ...f, pending: { action: e, id: ++x } });
+function C(e) {
+    b || v({ ...x, pending: { action: e, id: ++y } });
 }
-a.d(
+t.d(
     l,
     {},
     {
         Ay: u,
         HF: function () {
-            return t.useSyncExternalStore(v, () => f);
+            return a.useSyncExternalStore(g, () => x);
         },
         MF: function () {
-            j("hide");
+            C("hide");
         },
         XP: function () {
             return (0, n.bG)([d], () => d.getConfig());
@@ -66,17 +66,17 @@ a.d(
             (d.setConfig(null), h(!1));
         },
         dR: function () {
-            return t.useSyncExternalStore(m, () => b);
+            return a.useSyncExternalStore(m, () => b);
         },
         gQ: function () {
-            let { pending: e } = f;
-            null != e && g({ pending: null, replayId: "replay" === e.action ? e.id : f.replayId });
+            let { pending: e } = x;
+            null != e && v({ pending: null, replayId: "replay" === e.action ? e.id : x.replayId });
         },
         iM: function (e) {
             return e?.isStaff() === !0 || e?.isStaffPersonal() === !0;
         },
         nb: function (e) {
-            (c(e), j("replay"));
+            (c(e), C("replay"));
         },
         nh: c,
         s2: h,

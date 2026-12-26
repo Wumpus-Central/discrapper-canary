@@ -80,9 +80,9 @@ function m(e) {
         M = k.height,
         A = k.width,
         R = P[1],
-        I = i.useState(!0),
-        O = I[0],
-        D = I[1],
+        D = i.useState(!0),
+        I = D[0],
+        O = D[1],
         L = w.fitCanvasToArtboardHeight,
         N = w.shouldResizeCanvasToContainer,
         F = w.useDevicePixelRatio,
@@ -178,10 +178,10 @@ function m(e) {
                     } else i && ((g.width = t), (g.height = r), R({ width: t, height: r }), (n = !0));
                     S({ width: t, height: r });
                 }
-                (b && (O || n) && b && b(), O && D(!1));
+                (b && (I || n) && b && b(), I && O(!1));
             }
         },
-        [g, y, V, B, H, O, D, M, A, T, C, b, N, L, F, m],
+        [g, y, V, B, H, I, O, M, A, T, C, b, N, L, F, m],
     ),
         i.useEffect(
             function () {

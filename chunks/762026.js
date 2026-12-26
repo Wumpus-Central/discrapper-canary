@@ -1,9 +1,9 @@
 var n = t(215380),
     r = t(146587);
-function i(e) {
+function a(e) {
     return "published" === e ? "live" : "preview";
 }
-function a(e) {
+function i(e) {
     return "preview" === e ? "preview" : "live";
 }
 let s = { live: n.default["PeX+1n"], preview: n.default["Gtd/KL"] },
@@ -15,9 +15,9 @@ t.d(
         Sj: function (e, l) {
             if (!e.targetHasPreview) return null;
             let t = { caller: e.caller, target: e.target },
-                a = "preview" === l,
+                i = "preview" === l,
                 s = e.callerHasPreview ? "auto" : "published";
-            return a
+            return i
                 ? {
                       testDataToggle: null,
                       legacyLiveUsesPreview: !0,
@@ -30,7 +30,7 @@ t.d(
                             ? {
                                   label: r.intl.string(n.default["5mm4Eu"]),
                                   description: r.intl.formatToPlainString(n.default["7PCPT1"], { target: e.target }),
-                                  checked: "preview" === i(l),
+                                  checked: "preview" === a(l),
                                   buildFor: (e) => (e ? "auto" : "published"),
                               }
                             : null,
@@ -80,8 +80,8 @@ t.d(
             if (!e.targetHasPreview) return null;
             let t = (e) => r.intl.string(s[e]);
             return e.callerHasPreview
-                ? r.intl.formatToPlainString(n.default.MZuPO3, { preview: t(i(l)), live: t(a(l)) })
-                : r.intl.formatToPlainString(n.default.Tt5ih9, { live: t(a(l)) });
+                ? r.intl.formatToPlainString(n.default.MZuPO3, { preview: t(a(l)), live: t(i(l)) })
+                : r.intl.formatToPlainString(n.default.Tt5ih9, { live: t(i(l)) });
         },
         xP: function (e) {
             let l = e?.trim() ?? "";

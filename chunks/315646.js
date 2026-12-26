@@ -30,15 +30,15 @@ var n = "function" == typeof Map && Map.prototype,
         "function" == typeof Symbol && Symbol.toStringTag && (typeof Symbol.toStringTag === A ? "object" : "symbol")
             ? Symbol.toStringTag
             : null,
-    I = Object.prototype.propertyIsEnumerable,
-    O =
+    D = Object.prototype.propertyIsEnumerable,
+    I =
         ("function" == typeof Reflect ? Reflect.getPrototypeOf : Object.getPrototypeOf) ||
         ([].__proto__ === Array.prototype
             ? function (e) {
                   return e.__proto__;
               }
             : null);
-function D(e, t) {
+function O(e, t) {
     if (1 / 0 === e || -1 / 0 === e || e != e || (e && e > -1e3 && e < 1e3) || E.call(/e/, t)) return t;
     var r = /[0-9](?=(?:[0-9]{3})+(?![0-9]))/g;
     if ("number" == typeof e) {
@@ -121,11 +121,11 @@ e.exports = function e(t, n, i, s) {
     if ("number" == typeof t) {
         if (0 === t) return 1 / 0 / t > 0 ? "0" : "-0";
         var et = String(t);
-        return K ? D(t, et) : et;
+        return K ? O(t, et) : et;
     }
     if ("bigint" == typeof t) {
         var er = String(t) + "n";
-        return K ? D(t, er) : er;
+        return K ? O(t, er) : er;
     }
     var en = void 0 === k.depth ? 5 : k.depth;
     if ((void 0 === i && (i = 0), i >= en && en > 0 && "object" == typeof t)) return W(t) ? "[Array]" : "[Object]";
@@ -193,7 +193,7 @@ e.exports = function e(t, n, i, s) {
     }
     if ("[object Error]" === Y((l = t)) && U(l)) {
         var em = ee(t, ea);
-        return "cause" in Error.prototype || !("cause" in t) || I.call(t, "cause")
+        return "cause" in Error.prototype || !("cause" in t) || D.call(t, "cause")
             ? 0 === em.length
                 ? "[" + String(t) + "]"
                 : "{ [" + String(t) + "] " + T.call(em, ", ") + " }"
@@ -311,7 +311,7 @@ e.exports = function e(t, n, i, s) {
         return "{ [object globalThis] }";
     if (!("[object Date]" === Y((S = t)) && U(S)) && !$(t)) {
         var ev = ee(t, ea),
-            eb = O ? O(t) === Object.prototype : t instanceof Object || t.constructor === Object,
+            eb = I ? I(t) === Object.prototype : t instanceof Object || t.constructor === Object,
             e_ = t instanceof Object ? "" : "null prototype",
             ew = !eb && R && Object(t) === t && R in t ? v.call(Y(t), 8, -1) : e_ ? "Object" : "",
             eE =
@@ -374,6 +374,6 @@ function ee(e, t) {
             if (A && r["$" + l] instanceof Symbol) continue;
             else E.call(/[^\w$]/, l) ? i.push(t(l, e) + ": " + t(e[l], e)) : i.push(l + ": " + t(e[l], e));
     if ("function" == typeof k)
-        for (var u = 0; u < o.length; u++) I.call(e, o[u]) && i.push("[" + t(o[u]) + "]: " + t(e[o[u]], e));
+        for (var u = 0; u < o.length; u++) D.call(e, o[u]) && i.push("[" + t(o[u]) + "]: " + t(e[o[u]], e));
     return i;
 }

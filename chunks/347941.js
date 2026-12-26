@@ -1,8 +1,8 @@
 var n = t(477900);
 t(582128);
 var r = t(646514),
-    i = t(628284),
-    a = t(834730),
+    a = t(628284),
+    i = t(834730),
     s = t(43990),
     u = t(95477),
     o = t(998445),
@@ -22,40 +22,40 @@ t.d(
                     help: h,
                     hosts: v,
                     stored: p,
-                    replacing: x,
-                    onReplace: b,
+                    replacing: b,
+                    onReplace: x,
                     required: y = !1,
                     value: j,
                     onChange: k,
                     error: w,
                     disabled: S = !1,
                 } = e,
-                A = p && !x && "" === j,
-                { labelId: C, helpId: P } = (0, d.x)(l),
+                C = p && !b && "" === j,
+                { labelId: A, helpId: E } = (0, d.x)(l),
                 T = `${l}-hosts`,
-                E = null != h && "" !== h,
+                P = null != h && "" !== h,
                 L = null != v && v.length > 0,
-                D = [E ? P : null, L ? T : null].filter((e) => null != e).join(" ");
+                I = [P ? E : null, L ? T : null].filter((e) => null != e).join(" ");
             return (0, n.jsxs)("div", {
                 className: m.gd,
                 role: "group",
-                "aria-labelledby": C,
+                "aria-labelledby": A,
                 children: [
                     (0, n.jsx)(d.A, {
                         fieldId: l,
                         label: g,
                         help: h,
-                        labelsInput: !A,
+                        labelsInput: !C,
                         status: p
                             ? (0, n.jsxs)("span", {
                                   className: m.aW,
                                   children: [
-                                      (0, n.jsx)(i.CircleCheckIcon, {
+                                      (0, n.jsx)(a.CircleCheckIcon, {
                                           size: "xs",
                                           color: r.A.colors.ICON_FEEDBACK_POSITIVE,
                                           "aria-hidden": !0,
                                       }),
-                                      (0, n.jsx)(a.E, {
+                                      (0, n.jsx)(i.E, {
                                           variant: "body-xs/semibold",
                                           color: "text-feedback-positive",
                                           tag: "span",
@@ -65,11 +65,11 @@ t.d(
                               })
                             : void 0,
                     }),
-                    A
+                    C
                         ? (0, n.jsxs)("div", {
                               className: m.su,
                               children: [
-                                  (0, n.jsx)(a.E, {
+                                  (0, n.jsx)(i.E, {
                                       variant: "body-sm/normal",
                                       color: "text-muted",
                                       tag: "span",
@@ -83,7 +83,7 @@ t.d(
                                       text: f.intl.string(c.default.du47JY),
                                       "aria-label": f.intl.formatToPlainString(c.default.hqR5SF, { label: g }),
                                       disabled: S,
-                                      onClick: b,
+                                      onClick: x,
                                   }),
                               ],
                           })
@@ -95,9 +95,9 @@ t.d(
                                   type: "password",
                                   revealable: !0,
                                   autoComplete: "off",
-                                  autoFocus: x,
+                                  autoFocus: b,
                                   required: y && !p,
-                                  "aria-describedby": "" === D ? void 0 : D,
+                                  "aria-describedby": "" === I ? void 0 : I,
                                   value: j,
                                   error: w,
                                   onChange: k,
@@ -114,7 +114,7 @@ t.d(
                                       color: r.A.colors.ICON_MUTED,
                                       "aria-hidden": !0,
                                   }),
-                                  (0, n.jsx)(a.E, {
+                                  (0, n.jsx)(i.E, {
                                       variant: "body-xs/normal",
                                       color: "text-muted",
                                       id: T,

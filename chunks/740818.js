@@ -31,9 +31,9 @@
     M,
     A,
     R,
+    D,
     I,
     O,
-    D,
     L,
     N,
     F,
@@ -64,6 +64,7 @@
     el,
     eu,
 ) {
+    "use strict";
     function ec(e) {
         return e && "object" == typeof e && "default" in e ? e : { default: e };
     }
@@ -88,18 +89,18 @@
         eM = ec(_),
         eA = ec(w),
         eR = ec(E),
-        eI = ec(x),
-        eO = ec(T),
-        eD = ec(C),
+        eD = ec(x),
+        eI = ec(T),
+        eO = ec(C),
         eL = ec(S),
         eN = ec(P),
         eF = ec(k),
         ej = ec(M),
         eV = ec(A),
         eB = ec(R),
-        eU = ec(I),
-        eW = ec(O),
-        e$ = ec(D),
+        eU = ec(D),
+        eW = ec(I),
+        e$ = ec(O),
         eH = ec(L),
         eK = ec(N),
         ez = ec(F),
@@ -362,14 +363,14 @@
             i = t.second;
         return eB.default(eV.default(ej.default(e, void 0 === i ? 0 : i), void 0 === n ? 0 : n), void 0 === r ? 0 : r);
     }
-    function tI(e, t, r) {
+    function tD(e, t, r) {
         var n = tH(t || t$());
         return eX.default(e, { locale: n, weekStartsOn: r });
     }
-    function tO(e) {
+    function tI(e) {
         return eJ.default(e);
     }
-    function tD(e) {
+    function tO(e) {
         return eQ.default(e);
     }
     function tL(e) {
@@ -494,9 +495,9 @@
     }
     function tX(e, t, r, n) {
         var i = eN.default(e),
-            a = eD.default(e),
+            a = eO.default(e),
             o = eN.default(t),
-            s = eD.default(t),
+            s = eO.default(t),
             l = eN.default(n);
         return i === o && i === l
             ? a <= r && r <= s
@@ -1176,7 +1177,7 @@
                     }),
                     (n.state = {
                         monthYearsList: (function (e, t) {
-                            for (var r = [], n = tO(e), i = tO(t); !e9.default(n, i);)
+                            for (var r = [], n = tI(e), i = tI(t); !e9.default(n, i);)
                                 (r.push(tP(n)), (n = e_.default(n, 1)));
                             return r;
                         })(n.props.minDate, n.props.maxDate),
@@ -1212,7 +1213,7 @@
                 return (
                     tp(tv((e = t.call.apply(t, [this].concat(i)))), "state", { dropdownVisible: !1 }),
                     tp(tv(e), "renderSelectOptions", function () {
-                        for (var t = tO(e.props.minDate), r = tO(e.props.maxDate), n = []; !e9.default(t, r);) {
+                        for (var t = tI(e.props.minDate), r = tI(e.props.maxDate), n = []; !e9.default(t, r);) {
                             var i = eF.default(t);
                             (n.push(
                                 ed.default.createElement(
@@ -1232,7 +1233,7 @@
                         return ed.default.createElement(
                             "select",
                             {
-                                value: eF.default(tO(e.props.date)),
+                                value: eF.default(tI(e.props.date)),
                                 className: "react-datepicker__month-year-select",
                                 onChange: e.onSelectChange,
                             },
@@ -1354,11 +1355,11 @@
                         return tG(e.props.day, e.props);
                     }),
                     tp(tv(e), "isStartOfWeek", function () {
-                        return tB(e.props.day, tI(e.props.day, e.props.locale, e.props.calendarStartDay));
+                        return tB(e.props.day, tD(e.props.day, e.props.locale, e.props.calendarStartDay));
                     }),
                     tp(tv(e), "isSameWeek", function (t) {
                         return (
-                            e.props.showWeekPicker && tB(t, tI(e.props.day, e.props.locale, e.props.calendarStartDay))
+                            e.props.showWeekPicker && tB(t, tD(e.props.day, e.props.locale, e.props.calendarStartDay))
                         );
                     }),
                     tp(tv(e), "getHighLightedClass", function () {
@@ -1444,10 +1445,10 @@
                         return 0 === t || 6 === t;
                     }),
                     tp(tv(e), "isAfterMonth", function () {
-                        return void 0 !== e.props.month && (e.props.month + 1) % 12 === eD.default(e.props.day);
+                        return void 0 !== e.props.month && (e.props.month + 1) % 12 === eO.default(e.props.day);
                     }),
                     tp(tv(e), "isBeforeMonth", function () {
-                        return void 0 !== e.props.month && (eD.default(e.props.day) + 1) % 12 === e.props.month;
+                        return void 0 !== e.props.month && (eO.default(e.props.day) + 1) % 12 === e.props.month;
                     }),
                     tp(tv(e), "isCurrentDay", function () {
                         return e.isSameDay(tP());
@@ -1535,8 +1536,8 @@
                             (e.props.monthShowsDuplicateDaysStart && e.isBeforeMonth())
                             ? null
                             : e.props.renderDayContents
-                              ? e.props.renderDayContents(eI.default(e.props.day), e.props.day)
-                              : eI.default(e.props.day);
+                              ? e.props.renderDayContents(eD.default(e.props.day), e.props.day)
+                              : eD.default(e.props.day);
                     }),
                     tp(tv(e), "render", function () {
                         return ed.default.createElement(
@@ -1709,7 +1710,7 @@
                             ("function" == typeof e.props.onWeekSelect && e.props.onWeekSelect(t, r, n),
                             e.props.showWeekPicker)
                         ) {
-                            var i = tI(t, e.props.locale, e.props.calendarStartDay);
+                            var i = tD(t, e.props.locale, e.props.calendarStartDay);
                             e.handleDayClick(i, n);
                         }
                         e.props.shouldCloseOnSelect && e.props.setOpen(!1);
@@ -1718,10 +1719,10 @@
                         var r;
                         return e.props.formatWeekNumber
                             ? e.props.formatWeekNumber(t)
-                            : ((r = t$() && tH(t$())), eO.default(t, r ? { locale: r } : null));
+                            : ((r = t$() && tH(t$())), eI.default(t, r ? { locale: r } : null));
                     }),
                     tp(tv(e), "renderDays", function () {
-                        var t = tI(e.props.day, e.props.locale, e.props.calendarStartDay),
+                        var t = tD(e.props.day, e.props.locale, e.props.calendarStartDay),
                             r = [],
                             n = e.formatWeekNumber(t);
                         if (e.props.showWeekNumber) {
@@ -1794,7 +1795,7 @@
                         );
                     }),
                     tp(tv(e), "startOfWeek", function () {
-                        return tI(e.props.day, e.props.locale, e.props.calendarStartDay);
+                        return tD(e.props.day, e.props.locale, e.props.calendarStartDay);
                     }),
                     tp(tv(e), "isKeyboardSelected", function () {
                         return (
@@ -1995,13 +1996,13 @@
                         return tj(t, r) || tj(n, r);
                     }),
                     tp(tv(e), "isCurrentMonth", function (e, t) {
-                        return eN.default(e) === eN.default(tP()) && t === eD.default(tP());
+                        return eN.default(e) === eN.default(tP()) && t === eO.default(tP());
                     }),
                     tp(tv(e), "isCurrentQuarter", function (e, t) {
                         return eN.default(e) === eN.default(tP()) && t === eL.default(tP());
                     }),
                     tp(tv(e), "isSelectedMonth", function (e, t, r) {
-                        return eD.default(r) === t && eN.default(e) === eN.default(r);
+                        return eO.default(r) === t && eN.default(e) === eN.default(r);
                     }),
                     tp(tv(e), "isSelectedQuarter", function (e, t, r) {
                         return eL.default(e) === t && eN.default(e) === eN.default(r);
@@ -2012,7 +2013,7 @@
                                 r = e.props.fixedHeight,
                                 n = 0,
                                 i = !1,
-                                a = tI(tO(e.props.day), e.props.locale, e.props.calendarStartDay);
+                                a = tD(tI(e.props.day), e.props.locale, e.props.calendarStartDay);
                             t.push(
                                 ed.default.createElement(rm, {
                                     ariaLabelPrefix: e.props.weekAriaLabelPrefix,
@@ -2020,7 +2021,7 @@
                                     disabledDayAriaLabelPrefix: e.props.disabledDayAriaLabelPrefix,
                                     key: n,
                                     day: a,
-                                    month: eD.default(e.props.day),
+                                    month: eO.default(e.props.day),
                                     onDayClick: e.handleDayClick,
                                     onDayMouseEnter: e.handleDayMouseEnter,
                                     onWeekSelect: e.props.onWeekSelect,
@@ -2074,10 +2075,10 @@
                         return t;
                     }),
                     tp(tv(e), "onMonthClick", function (t, r) {
-                        e.handleDayClick(tO(eU.default(e.props.day, r)), t);
+                        e.handleDayClick(tI(eU.default(e.props.day, r)), t);
                     }),
                     tp(tv(e), "onMonthMouseEnter", function (t) {
-                        e.handleDayMouseEnter(tO(eU.default(e.props.day, t)));
+                        e.handleDayMouseEnter(tI(eU.default(e.props.day, t)));
                     }),
                     tp(tv(e), "handleMonthNavigation", function (t, r) {
                         e.isDisabled(r) ||
@@ -2162,7 +2163,7 @@
                             "react-datepicker__month-text--disabled": (s || l || d || f) && tq(h, e.props),
                             "react-datepicker__month-text--selected": e.isSelectedMonth(n, t, o),
                             "react-datepicker__month-text--keyboard-selected":
-                                !e.props.disabledKeyboardNavigation && eD.default(u) === t,
+                                !e.props.disabledKeyboardNavigation && eO.default(u) === t,
                             "react-datepicker__month-text--in-selecting-range": e.isInSelectingRangeMonth(t),
                             "react-datepicker__month-text--in-range": tX(i, a, t, n),
                             "react-datepicker__month-text--range-start": e.isRangeStartMonth(t),
@@ -2173,7 +2174,7 @@
                         });
                     }),
                     tp(tv(e), "getTabIndex", function (t) {
-                        var r = eD.default(e.props.preSelection);
+                        var r = eO.default(e.props.preSelection);
                         return e.props.disabledKeyboardNavigation || t !== r ? "-1" : "0";
                     }),
                     tp(tv(e), "getQuarterTabIndex", function (t) {
@@ -2679,17 +2680,17 @@
                         return tF(e$.default(tP(), e), i || a ? n.selectingDate() : r);
                     }),
                     tp(tv(n), "isKeyboardSelected", function (e) {
-                        var t = tD(e$.default(n.props.date, e));
+                        var t = tO(e$.default(n.props.date, e));
                         return (
                             !n.props.disabledKeyboardNavigation &&
                             !n.props.inline &&
-                            !tB(t, tD(n.props.selected)) &&
-                            tB(t, tD(n.props.preSelection))
+                            !tB(t, tO(n.props.selected)) &&
+                            tB(t, tO(n.props.preSelection))
                         );
                     }),
                     tp(tv(n), "onYearClick", function (e, t) {
                         var r = n.props.date;
-                        n.handleYearClick(tD(e$.default(r, t)), e);
+                        n.handleYearClick(tO(e$.default(r, t)), e);
                     }),
                     tp(tv(n), "onYearKeyDown", function (e, t) {
                         var r = e.key;
@@ -3022,7 +3023,7 @@
                         n.setState(
                             function (t) {
                                 var r = t.date;
-                                return { date: e$.default(eU.default(r, eD.default(e)), eN.default(e)) };
+                                return { date: e$.default(eU.default(r, eO.default(e)), eN.default(e)) };
                             },
                             function () {
                                 return n.handleMonthYearChange(n.state.date);
@@ -3030,7 +3031,7 @@
                         );
                     }),
                     tp(tv(n), "header", function () {
-                        var e = tI(
+                        var e = tD(
                                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : n.state.date,
                                 n.props.locale,
                                 n.props.calendarStartDay,
@@ -3093,7 +3094,7 @@
                                             r = t.minDate,
                                             n = t.yearItemNumber,
                                             i = void 0 === n ? 12 : n,
-                                            a = rr(tD(eP.default(e, i)), i).endPeriod,
+                                            a = rr(tO(eP.default(e, i)), i).endPeriod,
                                             o = r && eN.default(r);
                                         return (o && o > a) || !1;
                                     })(n.state.date, n.props);
@@ -3283,7 +3284,7 @@
                                 dropdownMode: n.props.dropdownMode,
                                 locale: n.props.locale,
                                 onChange: n.changeMonth,
-                                month: eD.default(n.state.date),
+                                month: eO.default(n.state.date),
                                 useShortMonthInDropdown: n.props.useShortMonthInDropdown,
                             });
                     }),
@@ -3589,7 +3590,7 @@
                                 : n.props.showMonthYearPicker || n.props.showQuarterYearPicker
                                   ? eN.default(n.state.date)
                                   : ""
-                                        .concat(tK(eD.default(n.state.date), n.props.locale), " ")
+                                        .concat(tK(eO.default(n.state.date), n.props.locale), " ")
                                         .concat(eN.default(n.state.date))),
                             ed.default.createElement(
                                 "span",
@@ -3927,9 +3928,9 @@
                 r
             );
         })(ed.default.Component),
-        rI = "react-datepicker-ignore-onclickoutside",
-        rO = ti.default(rS),
-        rD = "Date input not valid.",
+        rD = "react-datepicker-ignore-onclickoutside",
+        rI = ti.default(rS),
+        rO = "Date input not valid.",
         rL = (function (e) {
             tm(r, e);
             var t = tb(r);
@@ -4139,7 +4140,7 @@
                                     seconds: ek.default(p),
                                 })),
                                 (!p && i.target.value) ||
-                                    (n.props.showWeekPicker && (p = tI(p, n.props.locale, n.props.calendarStartDay)),
+                                    (n.props.showWeekPicker && (p = tD(p, n.props.locale, n.props.calendarStartDay)),
                                     n.setSelected(p, i, !0)));
                         }
                     }),
@@ -4147,7 +4148,7 @@
                         if (
                             (n.props.shouldCloseOnSelect && !n.props.showTimeSelect && n.sendFocusBackToInput(),
                             n.props.onChangeRaw && n.props.onChangeRaw(t),
-                            n.props.showWeekPicker && (e = tI(e, n.props.locale, n.props.calendarStartDay)),
+                            n.props.showWeekPicker && (e = tD(e, n.props.locale, n.props.calendarStartDay)),
                             n.setSelected(e, t, !1, r),
                             n.props.showDateSelect && n.setState({ isRenderAriaLiveMessage: !0 }),
                             !n.props.shouldCloseOnSelect || n.props.showTimeSelect)
@@ -4202,7 +4203,7 @@
                             r = void 0 !== n.props.maxDate,
                             i = !0;
                         if (e) {
-                            n.props.showWeekPicker && (e = tI(e, n.props.locale, n.props.calendarStartDay));
+                            n.props.showWeekPicker && (e = tD(e, n.props.locale, n.props.calendarStartDay));
                             var a = eq.default(e);
                             if (t && r) i = tW(e, n.props.minDate, n.props.maxDate);
                             else if (t) {
@@ -4252,7 +4253,7 @@
                                     : "Escape" === t
                                       ? (e.preventDefault(), n.sendFocusBackToInput(), n.setOpen(!1))
                                       : "Tab" === t && n.setOpen(!1),
-                                    n.inputOk() || n.props.onInputError({ code: 1, msg: rD }));
+                                    n.inputOk() || n.props.onInputError({ code: 1, msg: rO }));
                             }
                         } else ("ArrowDown" !== t && "ArrowUp" !== t && "Enter" !== t) || n.onInputClick();
                     }),
@@ -4278,7 +4279,7 @@
                         else if ("Escape" === r)
                             (e.preventDefault(),
                                 n.setOpen(!1),
-                                n.inputOk() || n.props.onInputError({ code: 1, msg: rD }));
+                                n.inputOk() || n.props.onInputError({ code: 1, msg: rO }));
                         else if (!n.props.disabledKeyboardNavigation) {
                             switch (r) {
                                 case "ArrowLeft":
@@ -4308,7 +4309,7 @@
                                 default:
                                     t = null;
                             }
-                            if (!t) return void (n.props.onInputError && n.props.onInputError({ code: 1, msg: rD }));
+                            if (!t) return void (n.props.onInputError && n.props.onInputError({ code: 1, msg: rO }));
                             if (
                                 (e.preventDefault(),
                                 n.setState({ lastPreSelectChange: rF }),
@@ -4316,8 +4317,8 @@
                                 n.setPreSelection(t),
                                 n.props.inline)
                             ) {
-                                var a = eD.default(i),
-                                    o = eD.default(t),
+                                var a = eO.default(i),
+                                    o = eO.default(t),
                                     s = eN.default(i),
                                     l = eN.default(t);
                                 a !== o || s !== l
@@ -4349,7 +4350,7 @@
                     tp(tv(n), "renderCalendar", function () {
                         return n.props.inline || n.isCalendarOpen()
                             ? ed.default.createElement(
-                                  rO,
+                                  rI,
                                   {
                                       ref: function (e) {
                                           n.calendar = e;
@@ -4406,7 +4407,7 @@
                                       scrollableMonthYearDropdown: n.props.scrollableMonthYearDropdown,
                                       todayButton: n.props.todayButton,
                                       weekLabel: n.props.weekLabel,
-                                      outsideClickIgnoreClass: rI,
+                                      outsideClickIgnoreClass: rD,
                                       fixedHeight: n.props.fixedHeight,
                                       monthsShown: n.props.monthsShown,
                                       monthSelectedIn: n.state.monthSelectedIn,
@@ -4510,7 +4511,7 @@
                     }),
                     tp(tv(n), "renderDateInput", function () {
                         var e,
-                            t = ef.default(n.props.className, tp({}, rI, n.state.open)),
+                            t = ef.default(n.props.className, tp({}, rD, n.state.open)),
                             r = n.props.customInput || ed.default.createElement("input", { type: "text" }),
                             i = n.props.customInputRef || "ref",
                             a =
@@ -4658,7 +4659,7 @@
                                     ((r = e.selected),
                                     (n = this.props.selected),
                                     r && n
-                                        ? eD.default(r) !== eD.default(n) || eN.default(r) !== eN.default(n)
+                                        ? eO.default(r) !== eO.default(n) || eN.default(r) !== eN.default(n)
                                         : r !== n) &&
                                     this.setPreSelection(this.props.selected),
                                     void 0 !== this.state.monthSelectedIn &&

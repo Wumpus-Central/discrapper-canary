@@ -37,11 +37,11 @@ function o(e, t) {
         M = parseFloat(d.borderRightWidth) || 0,
         A = l.top - v,
         R = l.bottom + b,
-        I = l.left - _,
-        O = l.right + w,
-        D = e === f ? 0 : k + M,
+        D = l.left - _,
+        I = l.right + w,
+        O = e === f ? 0 : k + M,
         L = e === f ? 0 : S + P,
-        N = e === f ? 0 : e.offsetWidth - e.clientWidth - D,
+        N = e === f ? 0 : e.offsetWidth - e.clientWidth - O,
         F = e === f ? 0 : e.offsetHeight - e.clientHeight - L,
         j = h + (p ? 0 : S) + E,
         V = m - (p ? 0 : P) - x - F,
@@ -49,7 +49,7 @@ function o(e, t) {
         U = y - (p ? 0 : M) - C;
     ((0, a.un)() && (0, a.Tc)()) || "ltr" === d.direction ? (U -= N) : "rtl" === d.direction && (B += N);
     let W = A < j || R > V,
-        $ = I < B || O > U;
+        $ = D < B || I > U;
     if (W && "start" === n) o += A - j;
     else if (W && "center" === n) o += (A + R) / 2 - (j + V) / 2;
     else if (W && "end" === n) o += R - V;
@@ -58,12 +58,12 @@ function o(e, t) {
             t = R - V;
         o += Math.abs(e) <= Math.abs(t) ? e : t;
     }
-    if ($ && "start" === i) s += I - B;
-    else if ($ && "center" === i) s += (I + O) / 2 - (B + U) / 2;
-    else if ($ && "end" === i) s += O - U;
+    if ($ && "start" === i) s += D - B;
+    else if ($ && "center" === i) s += (D + I) / 2 - (B + U) / 2;
+    else if ($ && "end" === i) s += I - U;
     else if ($ && "nearest" === i) {
-        let e = I - B,
-            t = O - U;
+        let e = D - B,
+            t = I - U;
         s += Math.abs(e) <= Math.abs(t) ? e : t;
     }
     e.scrollTo({ left: s, top: o });

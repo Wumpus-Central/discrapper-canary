@@ -57,9 +57,9 @@ t.default = (function () {
                     M = { type: "literal", value: "=", description: '"="' },
                     A = "offset:",
                     R = { type: "literal", value: "offset:", description: '"offset:"' },
-                    I = { type: "other", description: "whitespace" },
-                    O = /^[ \t\n\r]/,
-                    D = { type: "class", value: "[ \\t\\n\\r]", description: "[ \\t\\n\\r]" },
+                    D = { type: "other", description: "whitespace" },
+                    I = /^[ \t\n\r]/,
+                    O = { type: "class", value: "[ \\t\\n\\r]", description: "[ \\t\\n\\r]" },
                     L = { type: "other", description: "optionalWhitespace" },
                     N = /^[0-9]/,
                     F = { type: "class", value: "[0-9]", description: "[0-9]" },
@@ -129,7 +129,7 @@ t.default = (function () {
                         })()) !== l && (r = { type: "messageTextElement", value: r }),
                         (e = r) === l &&
                             (e = (function () {
-                                var e, r, n, i, a, o, s, u, c, d, M, A, R, I, O, D;
+                                var e, r, n, i, a, o, s, u, c, d, M, A, R, D, I, O;
                                 if (
                                     ((e = X),
                                     123 === t.charCodeAt(X) ? ((r = "{"), X++) : ((r = l), 0 === et && er(h)),
@@ -185,12 +185,12 @@ t.default = (function () {
                                                         44 === t.charCodeAt(X)
                                                             ? ((R = ","), X++)
                                                             : ((R = l), 0 === et && er(m)),
-                                                        R !== l && (I = eu()) !== l && (O = eh()) !== l
-                                                            ? (A = R = [R, I, O])
+                                                        R !== l && (D = eu()) !== l && (I = eh()) !== l
+                                                            ? (A = R = [R, D, I])
                                                             : ((X = A), (A = l)),
                                                         A === l && (A = null),
                                                         A !== l))
-                                                        ? (d = M = { type: M + "Format", style: (D = A) && D[2] })
+                                                        ? (d = M = { type: M + "Format", style: (O = A) && O[2] })
                                                         : ((X = d), (d = l)),
                                                     (c = d) === l &&
                                                         (c = (function () {
@@ -353,13 +353,13 @@ t.default = (function () {
                     if (
                         (et++,
                         (e = []),
-                        O.test(t.charAt(X)) ? ((r = t.charAt(X)), X++) : ((r = l), 0 === et && er(D)),
+                        I.test(t.charAt(X)) ? ((r = t.charAt(X)), X++) : ((r = l), 0 === et && er(O)),
                         r !== l)
                     )
                         for (; r !== l;)
-                            (e.push(r), O.test(t.charAt(X)) ? ((r = t.charAt(X)), X++) : ((r = l), 0 === et && er(D)));
+                            (e.push(r), I.test(t.charAt(X)) ? ((r = t.charAt(X)), X++) : ((r = l), 0 === et && er(O)));
                     else e = l;
-                    return (et--, e === l && ((r = l), 0 === et && er(I)), e);
+                    return (et--, e === l && ((r = l), 0 === et && er(D)), e);
                 }
                 function eu() {
                     var e, r, n;

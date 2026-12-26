@@ -149,10 +149,10 @@ t.d(
             function e1() {
                 eV && eG(F.i.USER_DISMISS);
             }
-            function e4() {
+            function e7() {
                 (e1(), ep());
             }
-            function e7() {
+            function e4() {
                 ((0, h.XJ)(ee, h.OP.SOUNDBOARD),
                     (0, v.xt)(),
                     eR && ey(F.i.USER_DISMISS),
@@ -208,7 +208,7 @@ t.d(
                                                   ? (0, i.jsx)(P.A, {
                                                         channel: n,
                                                         guildId: es,
-                                                        openFullPicker: e4,
+                                                        openFullPicker: e7,
                                                         onClose: t,
                                                         analyticsSource: "action bar button",
                                                         showEchoes: e$,
@@ -240,7 +240,7 @@ t.d(
                                     iconComponent: eQ,
                                     disabled: ec,
                                     onContextMenu: e0,
-                                    onClick: e7,
+                                    onClick: e4,
                                     onMouseEnter: (e) => {
                                         ei();
                                         let n = "focus" === e.type,

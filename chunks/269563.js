@@ -390,18 +390,18 @@ var S = !!String.prototype.startsWith && "_a".startsWith("a", 1),
     M = !!String.prototype.codePointAt,
     A = !!String.prototype.trimStart,
     R = !!String.prototype.trimEnd,
-    I = Number.isSafeInteger
+    D = Number.isSafeInteger
         ? Number.isSafeInteger
         : function (e) {
               return "number" == typeof e && isFinite(e) && Math.floor(e) === e && 0x1fffffffffffff >= Math.abs(e);
           },
-    O = !0;
+    I = !0;
 try {
-    O = (null == (u = B("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu").exec("a")) ? void 0 : u[0]) === "a";
+    I = (null == (u = B("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu").exec("a")) ? void 0 : u[0]) === "a";
 } catch (e) {
-    O = !1;
+    I = !1;
 }
-var D = S
+var O = S
         ? function (e, t, r) {
               return e.startsWith(t, r);
           }
@@ -463,7 +463,7 @@ var D = S
 function B(e, t) {
     return new RegExp(e, t);
 }
-if (O) {
+if (I) {
     var U = B("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu");
     c = function (e, t) {
         var r;
@@ -949,7 +949,7 @@ var W = (function () {
                     var y = this.tryParseArgumentClose(n);
                     if (y.err) return y;
                     var v = C(n, this.clonePosition());
-                    if (f && D(null == f ? void 0 : f.style, "::", 0)) {
+                    if (f && O(null == f ? void 0 : f.style, "::", 0)) {
                         var b = j(f.style.slice(2));
                         if ("number" === u) {
                             var m = this.parseNumberSkeletonFromString(b, f.styleLocation);
@@ -1451,7 +1451,7 @@ var W = (function () {
                 else break;
             }
             var s = C(n, this.clonePosition());
-            return i ? (I((a *= r)) ? { val: a, err: null } : this.error(t, s)) : this.error(e, s);
+            return i ? (D((a *= r)) ? { val: a, err: null } : this.error(t, s)) : this.error(e, s);
         }),
         (e.prototype.offset = function () {
             return this.position.offset;
@@ -1481,7 +1481,7 @@ var W = (function () {
             }
         }),
         (e.prototype.bumpIf = function (e) {
-            if (D(this.message, e, this.offset())) {
+            if (O(this.message, e, this.offset())) {
                 for (var t = 0; t < e.length; t++) this.bump();
                 return !0;
             }

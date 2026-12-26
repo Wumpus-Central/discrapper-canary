@@ -76,21 +76,21 @@ function b(e) {
             T && r.focusedKey === b && r.setFocusedKey(null);
         }, [r, T, b]));
     let R = r.isLink(b) && "override" === P,
-        I = C && "action" === e.UNSTABLE_itemBehavior,
-        O = r.isLink(b) && "selection" !== P && "none" !== P,
-        D = !T && r.canSelectItem(b) && !R && !I,
-        L = (C || O) && !T,
-        N = L && ("replace" === r.selectionBehavior ? !D : !D || r.isEmpty),
-        F = L && D && "replace" === r.selectionBehavior,
+        D = C && "action" === e.UNSTABLE_itemBehavior,
+        I = r.isLink(b) && "selection" !== P && "none" !== P,
+        O = !T && r.canSelectItem(b) && !R && !D,
+        L = (C || I) && !T,
+        N = L && ("replace" === r.selectionBehavior ? !O : !O || r.isEmpty),
+        F = L && O && "replace" === r.selectionBehavior,
         j = N || F,
         V = (0, v.useRef)(null),
-        B = j && D,
+        B = j && O,
         U = (0, v.useRef)(!1),
         W = (0, v.useRef)(!1),
         $ = r.getItemProps(b),
         H = (e) => {
             (C && (C(), _.current?.dispatchEvent(new CustomEvent("react-aria-item-action", { bubbles: !0 }))),
-                O && _.current && k.open(_.current, e, $.href, $.routerOptions));
+                I && _.current && k.open(_.current, e, $.href, $.routerOptions));
         },
         K = { ref: _ };
     w
@@ -103,23 +103,23 @@ function b(e) {
               ? ((K.onPressUp = N
                     ? void 0
                     : (e) => {
-                          "mouse" === e.pointerType && D && M(e);
+                          "mouse" === e.pointerType && O && M(e);
                       }),
                 (K.onPress = N
                     ? H
                     : (e) => {
-                          "keyboard" !== e.pointerType && "mouse" !== e.pointerType && D && M(e);
+                          "keyboard" !== e.pointerType && "mouse" !== e.pointerType && O && M(e);
                       }))
               : (K.onPress = (e) => {
                     N || (F && "mouse" !== e.pointerType)
                         ? ("keyboard" !== e.pointerType || "Enter" === e.key) && H(e)
-                        : "keyboard" !== e.pointerType && D && M(e);
+                        : "keyboard" !== e.pointerType && O && M(e);
                 }))
         : ((K.onPressStart = (e) => {
               ((V.current = e.pointerType),
                   (U.current = B),
                   (W.current = N),
-                  !D ||
+                  !O ||
                       (("mouse" !== e.pointerType || N) && ("keyboard" !== e.pointerType || (L && " " !== e.key))) ||
                       M(e));
           }),
@@ -129,7 +129,7 @@ function b(e) {
                   "virtual" === e.pointerType ||
                   ("keyboard" === e.pointerType && j && "Enter" === e.key) ||
                   ("mouse" === e.pointerType && W.current)) &&
-                  (j ? H(e) : D && M(e));
+                  (j ? H(e) : O && M(e));
           }));
     let z = (0, o.EG)(r.collection);
     if (
@@ -214,7 +214,7 @@ function b(e) {
                 : void 0,
         Z = (0, u.v)(
             A,
-            D || N || (E && !T) ? Y : {},
+            O || N || (E && !T) ? Y : {},
             B ? X : {},
             {
                 onDoubleClick: q,
@@ -252,7 +252,7 @@ function b(e) {
             isSelected: r.isSelected(b),
             isFocused: r.isFocused && r.focusedKey === b,
             isDisabled: T,
-            allowsSelection: D,
+            allowsSelection: O,
             hasAction: j,
         }
     );

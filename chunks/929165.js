@@ -126,15 +126,15 @@ var u = (function () {
             M = E + T,
             A = s ? e.offsetHeight - M - e.clientHeight : 0,
             R = o ? e.offsetWidth - k - e.clientWidth : 0,
-            I = n ? n.width : b(r.width) - (i ? S + k : 0) - R,
-            O = n ? n.height : b(r.height) - (i ? P + M : 0) - A,
-            D = I + S + R + k,
-            L = O + P + A + M,
+            D = n ? n.width : b(r.width) - (i ? S + k : 0) - R,
+            I = n ? n.height : b(r.height) - (i ? P + M : 0) - A,
+            O = D + S + R + k,
+            L = I + P + A + M,
             N = Object.freeze({
-                devicePixelContentBoxSize: _(Math.round(I * devicePixelRatio), Math.round(O * devicePixelRatio), a),
-                borderBoxSize: _(D, L, a),
-                contentBoxSize: _(I, O, a),
-                contentRect: new u(h, l, I, O),
+                devicePixelContentBoxSize: _(Math.round(D * devicePixelRatio), Math.round(I * devicePixelRatio), a),
+                borderBoxSize: _(O, L, a),
+                contentBoxSize: _(D, I, a),
+                contentRect: new u(h, l, D, I),
             });
         return (m.set(e, N), N);
     },
@@ -231,9 +231,9 @@ var u = (function () {
             requestAnimationFrame(e);
         });
     },
-    I = 0,
-    O = { attributes: !0, characterData: !0, childList: !0, subtree: !0 },
-    D = [
+    D = 0,
+    I = { attributes: !0, characterData: !0, childList: !0, subtree: !0 },
+    O = [
         "resize",
         "load",
         "transitionend",
@@ -272,7 +272,7 @@ var u = (function () {
                         try {
                             n = k();
                         } finally {
-                            if (((N = !1), (e = r - L()), !I)) return;
+                            if (((N = !1), (e = r - L()), !D)) return;
                             n ? t.run(1e3) : e > 0 ? t.run(e) : t.start();
                         }
                     });
@@ -284,7 +284,7 @@ var u = (function () {
             (e.prototype.observe = function () {
                 var e = this,
                     t = function () {
-                        return e.observer && e.observer.observe(document.body, O);
+                        return e.observer && e.observer.observe(document.body, I);
                     };
                 document.body ? t() : h.addEventListener("DOMContentLoaded", t);
             }),
@@ -294,7 +294,7 @@ var u = (function () {
                     ((this.stopped = !1),
                     (this.observer = new MutationObserver(this.listener)),
                     this.observe(),
-                    D.forEach(function (t) {
+                    O.forEach(function (t) {
                         return h.addEventListener(t, e.listener, !0);
                     }));
             }),
@@ -302,7 +302,7 @@ var u = (function () {
                 var e = this;
                 this.stopped ||
                     (this.observer && this.observer.disconnect(),
-                    D.forEach(function (t) {
+                    O.forEach(function (t) {
                         return h.removeEventListener(t, e.listener, !0);
                     }),
                     (this.stopped = !0));
@@ -311,7 +311,7 @@ var u = (function () {
         );
     })())(),
     j = function (e) {
-        (!I && e > 0 && F.start(), (I += e) || F.stop());
+        (!D && e > 0 && F.start(), (D += e) || F.stop());
     },
     V = (function () {
         function e(e, t) {

@@ -129,7 +129,7 @@ function A(e) {
 function R(e) {
     return l && g(e, h);
 }
-function I(e) {
+function D(e) {
     return u && g(e, m);
 }
 ((t.isSharedArrayBuffer = P),
@@ -152,9 +152,9 @@ function I(e) {
     (t.isStringObject = M),
     (t.isBooleanObject = A),
     (t.isBigIntObject = R),
-    (t.isSymbolObject = I),
+    (t.isSymbolObject = D),
     (t.isBoxedPrimitive = function (e) {
-        return k(e) || M(e) || A(e) || R(e) || I(e);
+        return k(e) || M(e) || A(e) || R(e) || D(e);
     }),
     (t.isAnyArrayBuffer = function (e) {
         return "u" > typeof Uint8Array && (E(e) || P(e));

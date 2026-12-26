@@ -1,4 +1,5 @@
 e.exports = (function () {
+    "use strict";
     var e,
         t,
         r,
@@ -175,9 +176,9 @@ e.exports = (function () {
         },
         A = "(?:[*+-]|\\d+\\.)",
         R = "( *)(" + A + ") +",
-        I = RegExp("^" + R),
-        O = RegExp(R + "[^\\n]*(?:\\n(?!\\1" + A + " )[^\\n]*)*(\n|$)", "gm"),
-        D = /\n{2,}$/,
+        D = RegExp("^" + R),
+        I = RegExp(R + "[^\\n]*(?:\\n(?!\\1" + A + " )[^\\n]*)*(\n|$)", "gm"),
+        O = /\n{2,}$/,
         L = /^ (?= *`)|(` *) $/g,
         N = / *\n+$/,
         F = RegExp("^( *)(" + A + ") [\\s\\S]+?(?:\n{2,}(?! )(?!\\1" + A + " )\\n*|\\s*\n*$)"),
@@ -364,16 +365,16 @@ e.exports = (function () {
                     var n = e[2],
                         i = n.length > 1,
                         a = i ? +n : void 0,
-                        o = e[0].replace(D, "\n").match(O),
+                        o = e[0].replace(O, "\n").match(I),
                         s = !1;
                     return {
                         ordered: i,
                         start: a,
                         items: o.map(function (e, n) {
                             var i,
-                                a = I.exec(e),
+                                a = D.exec(e),
                                 l = RegExp("^ {1," + (a ? a[0].length : 0) + "}", "gm"),
-                                u = e.replace(l, "").replace(I, ""),
+                                u = e.replace(l, "").replace(D, ""),
                                 c = n === o.length - 1,
                                 d = -1 !== u.indexOf("\n\n") || (c && s);
                             s = d;
@@ -737,7 +738,7 @@ e.exports = (function () {
             return (((t = t || {}).inline = !1), G(e, t));
         },
         X = function (e, t) {
-            var r = D.test(e);
+            var r = O.test(e);
             return (((t = t || {}).inline = !r), G(e, t));
         },
         J = Y(z, "react"),

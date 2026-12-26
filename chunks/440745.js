@@ -89,7 +89,7 @@
                         ? ((v = n.r),
                           (b = n.g),
                           (_ = n.b),
-                          (i = { r: 255 * O(v, 255), g: 255 * O(b, 255), b: 255 * O(_, 255) }),
+                          (i = { r: 255 * I(v, 255), g: 255 * I(b, 255), b: 255 * I(_, 255) }),
                           (g = !0),
                           (y = "%" === String(n.r).substr(-1) ? "prgb" : "rgb"))
                         : B(n.h) && B(n.s) && B(n.v)
@@ -98,9 +98,9 @@
                             (w = n.h),
                             (E = p),
                             (x = h),
-                            (w = 6 * O(w, 360)),
-                            (E = O(E, 100)),
-                            (x = O(x, 100)),
+                            (w = 6 * I(w, 360)),
+                            (E = I(E, 100)),
+                            (x = I(x, 100)),
                             (T = t.floor(w)),
                             (C = w - T),
                             (S = x * (1 - E)),
@@ -129,7 +129,7 @@
                                             ? e + (t - e) * (2 / 3 - r) * 6
                                             : e;
                                 }
-                                if (((e = O(e, 360)), (t = O(t, 100)), (r = O(r, 100)), 0 === t)) n = i = a = r;
+                                if (((e = I(e, 360)), (t = I(t, 100)), (r = I(r, 100)), 0 === t)) n = i = a = r;
                                 else {
                                     var s = r < 0.5 ? r * (1 + t) : r + t - r * t,
                                         l = 2 * r - s;
@@ -140,7 +140,7 @@
                             (g = !0),
                             (y = "hsl")),
                     n.hasOwnProperty("a") && (d = n.a)),
-                (d = I(d)),
+                (d = D(d)),
                 {
                     ok: g,
                     format: n.format || y,
@@ -164,10 +164,10 @@
             (this._tc_id = s++));
     }
     function p(e, t, r) {
-        e = O(e, 255);
+        e = I(e, 255);
         var n,
             i,
-            a = c(e, (t = O(t, 255)), (r = O(r, 255))),
+            a = c(e, (t = I(t, 255)), (r = I(r, 255))),
             o = u(e, t, r),
             s = (a + o) / 2;
         if (a == o) n = i = 0;
@@ -188,9 +188,9 @@
         return { h: n, s: i, l: s };
     }
     function h(e, t, r) {
-        e = O(e, 255);
+        e = I(e, 255);
         var n,
-            i = c(e, (t = O(t, 255)), (r = O(r, 255))),
+            i = c(e, (t = I(t, 255)), (r = I(r, 255))),
             a = u(e, t, r),
             o = i - a;
         if (i == a) n = 0;
@@ -224,12 +224,12 @@
     function y(e, t) {
         t = 0 === t ? 0 : t || 10;
         var r = f(e).toHsl();
-        return ((r.s -= t / 100), (r.s = D(r.s)), f(r));
+        return ((r.s -= t / 100), (r.s = O(r.s)), f(r));
     }
     function v(e, t) {
         t = 0 === t ? 0 : t || 10;
         var r = f(e).toHsl();
-        return ((r.s += t / 100), (r.s = D(r.s)), f(r));
+        return ((r.s += t / 100), (r.s = O(r.s)), f(r));
     }
     function b(e) {
         return f(e).desaturate(100);
@@ -237,7 +237,7 @@
     function _(e, t) {
         t = 0 === t ? 0 : t || 10;
         var r = f(e).toHsl();
-        return ((r.l += t / 100), (r.l = D(r.l)), f(r));
+        return ((r.l += t / 100), (r.l = O(r.l)), f(r));
     }
     function w(e, t) {
         t = 0 === t ? 0 : t || 10;
@@ -252,7 +252,7 @@
     function E(e, t) {
         t = 0 === t ? 0 : t || 10;
         var r = f(e).toHsl();
-        return ((r.l -= t / 100), (r.l = D(r.l)), f(r));
+        return ((r.l -= t / 100), (r.l = O(r.l)), f(r));
     }
     function x(e, t) {
         var r = f(e).toHsl(),
@@ -337,7 +337,7 @@
             );
         },
         setAlpha: function (e) {
-            return ((this._a = I(e)), (this._roundA = l(100 * this._a) / 100), this);
+            return ((this._a = D(e)), (this._roundA = l(100 * this._a) / 100), this);
         },
         toHsv: function () {
             var e = h(this._r, this._g, this._b);
@@ -402,27 +402,27 @@
         },
         toPercentageRgb: function () {
             return {
-                r: l(100 * O(this._r, 255)) + "%",
-                g: l(100 * O(this._g, 255)) + "%",
-                b: l(100 * O(this._b, 255)) + "%",
+                r: l(100 * I(this._r, 255)) + "%",
+                g: l(100 * I(this._g, 255)) + "%",
+                b: l(100 * I(this._b, 255)) + "%",
                 a: this._a,
             };
         },
         toPercentageRgbString: function () {
             return 1 == this._a
                 ? "rgb(" +
-                      l(100 * O(this._r, 255)) +
+                      l(100 * I(this._r, 255)) +
                       "%, " +
-                      l(100 * O(this._g, 255)) +
+                      l(100 * I(this._g, 255)) +
                       "%, " +
-                      l(100 * O(this._b, 255)) +
+                      l(100 * I(this._b, 255)) +
                       "%)"
                 : "rgba(" +
-                      l(100 * O(this._r, 255)) +
+                      l(100 * I(this._r, 255)) +
                       "%, " +
-                      l(100 * O(this._g, 255)) +
+                      l(100 * I(this._g, 255)) +
                       "%, " +
-                      l(100 * O(this._b, 255)) +
+                      l(100 * I(this._b, 255)) +
                       "%, " +
                       this._roundA +
                       ")";
@@ -741,10 +741,10 @@
             for (var r in e) e.hasOwnProperty(r) && (t[e[r]] = r);
             return t;
         })(A));
-    function I(e) {
+    function D(e) {
         return ((isNaN((e = parseFloat(e))) || e < 0 || e > 1) && (e = 1), e);
     }
-    function O(e, r) {
+    function I(e, r) {
         "string" == typeof (n = e) && -1 != n.indexOf(".") && 1 === parseFloat(n) && (e = "100%");
         var n,
             i,
@@ -753,7 +753,7 @@
             ? 1
             : (e % r) / parseFloat(r);
     }
-    function D(e) {
+    function O(e) {
         return u(1, c(0, e));
     }
     function L(e) {

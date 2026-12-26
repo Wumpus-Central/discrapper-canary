@@ -45,8 +45,8 @@ var n,
     M = r(343920),
     A = r(357522),
     R = {},
-    I = "u" > typeof Uint8Array && S ? S(Uint8Array) : n,
-    O = {
+    D = "u" > typeof Uint8Array && S ? S(Uint8Array) : n,
+    I = {
         __proto__: null,
         "%AggregateError%": "u" < typeof AggregateError ? n : AggregateError,
         "%Array%": Array,
@@ -106,7 +106,7 @@ var n,
         "%Symbol%": C ? Symbol : n,
         "%SyntaxError%": u,
         "%ThrowTypeError%": T,
-        "%TypedArray%": I,
+        "%TypedArray%": D,
         "%TypeError%": c,
         "%Uint8Array%": "u" < typeof Uint8Array ? n : Uint8Array,
         "%Uint8ClampedArray%": "u" < typeof Uint8ClampedArray ? n : Uint8ClampedArray,
@@ -133,8 +133,8 @@ if (S)
     try {
         null.error;
     } catch (e) {
-        var D = S(S(e));
-        O["%Error.prototype%"] = D;
+        var O = S(S(e));
+        I["%Error.prototype%"] = O;
     }
 var L = function e(t) {
         var r;
@@ -148,7 +148,7 @@ var L = function e(t) {
             var i = e("%AsyncGenerator%");
             i && S && (r = S(i.prototype));
         }
-        return ((O[t] = r), r);
+        return ((I[t] = r), r);
     },
     N = {
         __proto__: null,
@@ -229,8 +229,8 @@ var L = function e(t) {
     Y = function (e, t) {
         var r,
             n = e;
-        if ((j(N, n) && (n = "%" + (r = N[n])[0] + "%"), j(O, n))) {
-            var i = O[n];
+        if ((j(N, n) && (n = "%" + (r = N[n])[0] + "%"), j(I, n))) {
+            var i = I[n];
             if ((i === R && (i = L(n)), void 0 === i && !t))
                 throw new c("intrinsic " + e + " exists, but is not available. Please file an issue!");
             return { alias: r, name: n, value: i };
@@ -256,7 +256,7 @@ e.exports = function (e, t) {
             m = W(p, -1);
         if (('"' === h || "'" === h || "`" === h || '"' === m || "'" === m || "`" === m) && h !== m)
             throw new u("property names with quotes must have matching quotes");
-        if ((("constructor" !== p && f) || (s = !0), (n += "." + p), j(O, (a = "%" + n + "%")))) o = O[a];
+        if ((("constructor" !== p && f) || (s = !0), (n += "." + p), j(I, (a = "%" + n + "%")))) o = I[a];
         else if (null != o) {
             if (!(p in o)) {
                 if (!t) throw new c("base intrinsic for " + e + " exists, but the property is not available.");
@@ -266,7 +266,7 @@ e.exports = function (e, t) {
                 var g = w(o, p);
                 o = (f = !!g) && "get" in g && !("originalValue" in g.get) ? g.get : o[p];
             } else ((f = j(o, p)), (o = o[p]));
-            f && !s && (O[a] = o);
+            f && !s && (I[a] = o);
         }
     }
     return o;

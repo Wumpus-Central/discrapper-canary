@@ -1,4 +1,5 @@
 !(function (e, t) {
+    "use strict";
     function r(e, t) {
         var r = Object.keys(e);
         if (Object.getOwnPropertySymbols) {
@@ -381,9 +382,9 @@
         };
     A.propTypes = { children: m.func.isRequired };
     var R = ["on", "session"],
-        I = t.createContext(null);
-    I.displayName = "CheckoutSdkContext";
-    var O = function (e, t) {
+        D = t.createContext(null);
+    D.displayName = "CheckoutSdkContext";
+    var I = function (e, t) {
             if (!e)
                 throw Error(
                     "Could not find CheckoutProvider context; You need to wrap the part of your app that ".concat(
@@ -393,8 +394,8 @@
                 );
             return e;
         },
-        D = t.createContext(null);
-    D.displayName = "CheckoutContext";
+        O = t.createContext(null);
+    O.displayName = "CheckoutContext";
     var L = function (e, t) {
             if (!e) return null;
             (e.on, e.session);
@@ -499,7 +500,7 @@
                 [d.checkoutSdk, l],
             );
             return d.checkoutSdk
-                ? t.createElement(I.Provider, { value: d }, t.createElement(D.Provider, { value: b }, i))
+                ? t.createElement(D.Provider, { value: d }, t.createElement(O.Provider, { value: b }, i))
                 : null;
         };
     N.propTypes = {
@@ -507,7 +508,7 @@
         options: m.shape({ fetchClientSecret: m.func.isRequired, elementsOptions: m.object }).isRequired,
     };
     var F = function (e) {
-            var r = t.useContext(I),
+            var r = t.useContext(D),
                 n = t.useContext(S);
             if (r && n)
                 throw Error(
@@ -516,7 +517,7 @@
                         " in both <CheckoutProvider> and <Elements> providers.",
                     ),
                 );
-            return r ? O(r, e) : P(n, e);
+            return r ? I(r, e) : P(n, e);
         },
         j = ["mode"],
         V = function (e, r) {
@@ -552,9 +553,9 @@
                               M = "checkoutSdk" in P ? P.checkoutSdk : null,
                               A = s(t.useState(null), 2),
                               R = A[0],
-                              I = A[1],
-                              O = t.useRef(null),
-                              D = t.useRef(null);
+                              D = A[1],
+                              I = t.useRef(null),
+                              O = t.useRef(null);
                           (g(R, "blur", d),
                               g(R, "focus", f),
                               g(R, "escape", m),
@@ -577,7 +578,7 @@
                               g(R, "ready", i),
                               t.useLayoutEffect(
                                   function () {
-                                      if (null === O.current && null !== D.current && (k || M)) {
+                                      if (null === I.current && null !== O.current && (k || M)) {
                                           var t = null;
                                           if (M)
                                               switch (e) {
@@ -615,7 +616,7 @@
                                                       );
                                               }
                                           else k && (t = k.create(e, c));
-                                          ((O.current = t), I(t), t && t.mount(D.current));
+                                          ((I.current = t), D(t), t && t.mount(O.current));
                                       }
                                   },
                                   [k, M, c],
@@ -624,22 +625,22 @@
                           return (
                               t.useEffect(
                                   function () {
-                                      if (O.current) {
+                                      if (I.current) {
                                           var e = w(c, L, ["paymentRequest"]);
-                                          e && "update" in O.current && O.current.update(e);
+                                          e && "update" in I.current && I.current.update(e);
                                       }
                                   },
                                   [c, L],
                               ),
                               t.useLayoutEffect(function () {
                                   return function () {
-                                      if (O.current && "function" == typeof O.current.destroy)
+                                      if (I.current && "function" == typeof I.current.destroy)
                                           try {
-                                              (O.current.destroy(), (O.current = null));
+                                              (I.current.destroy(), (I.current = null));
                                           } catch (e) {}
                                   };
                               }, []),
-                              t.createElement("div", { id: a, className: l, ref: D })
+                              t.createElement("div", { id: a, className: l, ref: O })
                           );
                       };
             return (
@@ -863,8 +864,8 @@
         (e.PaymentRequestButtonElement = en),
         (e.ShippingAddressElement = eo),
         (e.useCheckout = function () {
-            O(t.useContext(I), "calls useCheckout()");
-            var e = t.useContext(D);
+            I(t.useContext(D), "calls useCheckout()");
+            var e = t.useContext(O);
             if (!e)
                 throw Error(
                     "Could not find Checkout Context; You need to wrap the part of your app that calls useCheckout() in an <CheckoutProvider> provider.",

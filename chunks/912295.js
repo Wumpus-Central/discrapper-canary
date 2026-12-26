@@ -138,9 +138,9 @@ let p = f.createContext(null),
     h = "react-aria-focus-scope-restore",
     m = null;
 function g(e) {
-    var t, r, i, a, o, c, g, k, M, I;
-    let O,
-        D,
+    var t, r, i, a, o, c, g, k, M, D;
+    let I,
+        O,
         L,
         N,
         { children: F, contain: j, restoreFocus: V, autoFocus: B } = e,
@@ -195,12 +195,12 @@ function g(e) {
         }, [t, r, i]),
         (a = $),
         (o = j),
+        (I = (0, f.useRef)(void 0)),
         (O = (0, f.useRef)(void 0)),
-        (D = (0, f.useRef)(void 0)),
         (0, d.N)(() => {
             let e = a.current;
             if (!o) {
-                D.current && (cancelAnimationFrame(D.current), (D.current = void 0));
+                O.current && (cancelAnimationFrame(O.current), (O.current = void 0));
                 return;
             }
             let t = (0, l.TW)(e ? e[0] : void 0),
@@ -223,23 +223,23 @@ function g(e) {
                 },
                 i = (e) => {
                     (!m || w(m, a)) && b((0, n.wt)(e), a.current)
-                        ? ((m = a), (O.current = (0, n.wt)(e)))
+                        ? ((m = a), (I.current = (0, n.wt)(e)))
                         : v(a) && !_((0, n.wt)(e), a)
-                          ? O.current
-                              ? E(O.current)
+                          ? I.current
+                              ? E(I.current)
                               : m && m.current && T(m.current)
-                          : v(a) && (O.current = (0, n.wt)(e));
+                          : v(a) && (I.current = (0, n.wt)(e));
                 },
                 c = (e) => {
-                    (D.current && cancelAnimationFrame(D.current),
-                        (D.current = requestAnimationFrame(() => {
+                    (O.current && cancelAnimationFrame(O.current),
+                        (O.current = requestAnimationFrame(() => {
                             let r = (0, s.ME)(),
                                 i = ("virtual" === r || null === r) && (0, u.m0)() && (0, u.H8)(),
                                 o = (0, n.bq)(t);
                             if (!i && o && v(a) && !_(o, a)) {
                                 m = a;
                                 let t = (0, n.wt)(e);
-                                t && t.isConnected ? ((O.current = t), E(O.current)) : m.current && T(m.current);
+                                t && t.isConnected ? ((I.current = t), E(I.current)) : m.current && T(m.current);
                             }
                         })));
                 };
@@ -258,9 +258,9 @@ function g(e) {
         }, [a, o]),
         (0, d.N)(
             () => () => {
-                D.current && cancelAnimationFrame(D.current);
+                O.current && cancelAnimationFrame(O.current);
             },
-            [D],
+            [O],
         ),
         (c = $),
         (g = V),
@@ -346,8 +346,8 @@ function g(e) {
                 );
         }, [c, g]),
         (M = $),
-        (I = B),
-        (N = f.useRef(I)),
+        (D = B),
+        (N = f.useRef(D)),
         (0, f.useEffect)(() => {
             if (N.current) {
                 m = M;

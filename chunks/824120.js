@@ -1,5 +1,6 @@
 e = r.nmd(e);
 var n = (function () {
+    "use strict";
     var e = u(0x20000000000000),
         t = "0123456789abcdefghijklmnopqrstuvwxyz",
         r = "function" == typeof BigInt;
@@ -708,10 +709,10 @@ var n = (function () {
     for (var M = [1]; 2 * M[M.length - 1] <= 1e7;) M.push(2 * M[M.length - 1]);
     var A = M.length,
         R = M[A - 1];
-    function I(e) {
+    function D(e) {
         return 1e7 >= Math.abs(e);
     }
-    function O(e, t, r) {
+    function I(e, t, r) {
         t = $(t);
         for (
             var i = e.isNegative(),
@@ -738,7 +739,7 @@ var n = (function () {
     }
     ((a.prototype.shiftLeft = function (e) {
         var t = $(e).toJSNumber();
-        if (!I(t)) throw Error(String(t) + " is too large for shifting.");
+        if (!D(t)) throw Error(String(t) + " is too large for shifting.");
         if (t < 0) return this.shiftRight(-t);
         var r = this;
         if (r.isZero()) return r;
@@ -749,7 +750,7 @@ var n = (function () {
         (a.prototype.shiftRight = function (e) {
             var t,
                 r = $(e).toJSNumber();
-            if (!I(r)) throw Error(String(r) + " is too large for shifting.");
+            if (!D(r)) throw Error(String(r) + " is too large for shifting.");
             if (r < 0) return this.shiftLeft(-r);
             for (var n = this; r >= A;) {
                 if (n.isZero() || (n.isNegative() && n.isUnit())) return n;
@@ -763,24 +764,24 @@ var n = (function () {
         }),
         (s.prototype.not = o.prototype.not = a.prototype.not),
         (a.prototype.and = function (e) {
-            return O(this, e, function (e, t) {
+            return I(this, e, function (e, t) {
                 return e & t;
             });
         }),
         (s.prototype.and = o.prototype.and = a.prototype.and),
         (a.prototype.or = function (e) {
-            return O(this, e, function (e, t) {
+            return I(this, e, function (e, t) {
                 return e | t;
             });
         }),
         (s.prototype.or = o.prototype.or = a.prototype.or),
         (a.prototype.xor = function (e) {
-            return O(this, e, function (e, t) {
+            return I(this, e, function (e, t) {
                 return e ^ t;
             });
         }),
         (s.prototype.xor = o.prototype.xor = a.prototype.xor));
-    function D(e) {
+    function O(e) {
         var t = e.value,
             r =
                 "number" == typeof t
@@ -801,10 +802,10 @@ var n = (function () {
         if (e.isZero()) return t;
         if (t.isZero()) return e;
         for (var r, n, a = i[1]; e.isEven() && t.isEven();)
-            ((r = N(D(e), D(t))), (e = e.divide(r)), (t = t.divide(r)), (a = a.multiply(r)));
-        for (; e.isEven();) e = e.divide(D(e));
+            ((r = N(O(e), O(t))), (e = e.divide(r)), (t = t.divide(r)), (a = a.multiply(r)));
+        for (; e.isEven();) e = e.divide(O(e));
         do {
-            for (; t.isEven();) t = t.divide(D(t));
+            for (; t.isEven();) t = t.divide(O(t));
             (e.greater(t) && ((n = t), (t = e), (e = n)), (t = t.subtract(e)));
         } while (!t.isZero());
         return a.isUnit() ? e : e.multiply(a);

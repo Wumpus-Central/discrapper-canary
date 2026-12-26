@@ -93,8 +93,8 @@ function y(e, t, r) {
             for (var M = this.hostname.split(/\./), S = 0, A = M.length; S < A; S++) {
                 var R = M[S];
                 if (R && !R.match(d)) {
-                    for (var I = "", O = 0, D = R.length; O < D; O++) R.charCodeAt(O) > 127 ? (I += "x") : (I += R[O]);
-                    if (!I.match(d)) {
+                    for (var D = "", I = 0, O = R.length; I < O; I++) R.charCodeAt(I) > 127 ? (D += "x") : (D += R[I]);
+                    if (!D.match(d)) {
                         var L = M.slice(0, S),
                             N = M.slice(S + 1),
                             F = R.match(f);

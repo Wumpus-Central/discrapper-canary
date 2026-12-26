@@ -49,16 +49,16 @@ function x(e) {
             selectOnFocus: M = "replace" === r.selectionBehavior,
             disallowTypeAhead: A = !1,
             shouldUseVirtualFocus: R,
-            allowsTabNavigation: I = !1,
-            scrollRef: O = x,
-            linkBehavior: D = "action",
+            allowsTabNavigation: D = !1,
+            scrollRef: I = x,
+            linkBehavior: O = "action",
             UNSTABLE_focusOnEntry: L,
         } = e,
         { direction: N } = (0, y.Y)(),
         F = (0, v.rd)(),
         j = (e, t, n) => {
             if (null != t) {
-                if (r.isLink(t) && "selection" === D && M && !(0, u.N9)(e)) {
+                if (r.isLink(t) && "selection" === O && M && !(0, u.N9)(e)) {
                     (0, E.flushSync)(() => {
                         r.setFocusedKey(t, n);
                     });
@@ -66,7 +66,7 @@ function x(e) {
                         a = r.getItemProps(t);
                     return !!i && void F.open(i, e, a.href, a.routerOptions);
                 }
-                if ((r.setFocusedKey(t, n), r.isLink(t) && "override" === D)) return !1;
+                if ((r.setFocusedKey(t, n), r.isLink(t) && "override" === O)) return !1;
                 if (e.shiftKey && "multiple" === r.selectionMode) return void r.extendSelection(t);
                 if (M && !(0, u.N9)(e)) return void r.replaceSelection(t);
             }
@@ -166,7 +166,7 @@ function x(e) {
                 "Mod+A": () => "multiple" === r.selectionMode && !0 !== P && void r.selectAll(),
                 Escape: () => "clearSelection" === k && !S && 0 !== r.selectedKeys.size && void r.clearSelection(),
                 Tab: () => {
-                    if (!I && x.current) {
+                    if (!D && x.current) {
                         let e,
                             t,
                             r = (0, s.N$)(x.current, { tabbable: !0 });
@@ -178,14 +178,14 @@ function x(e) {
                     return { shouldContinuePropagation: !0, shouldPreventDefault: !1 };
                 },
                 "Tab+Shift": () => (
-                    !I && x.current && x.current.focus(),
+                    !D && x.current && x.current.focus(),
                     { shouldContinuePropagation: !0, shouldPreventDefault: !1 }
                 ),
             },
         }),
         W = (0, b.useRef)({ top: 0, left: 0 });
-    (0, m._)(O, "scroll", () => {
-        W.current = { top: O.current?.scrollTop ?? 0, left: O.current?.scrollLeft ?? 0 };
+    (0, m._)(I, "scroll", () => {
+        W.current = { top: I.current?.scrollTop ?? 0, left: I.current?.scrollLeft ?? 0 };
     });
     let $ = (0, b.useRef)(!1);
     (0, m._)(
@@ -245,7 +245,7 @@ function x(e) {
             r.isFocused &&
             null != r.focusedKey &&
             (r.focusedKey !== Y.current || z.current) &&
-            O.current &&
+            I.current &&
             x.current
         ) {
             let e = (0, l.ME)(),
@@ -254,8 +254,8 @@ function x(e) {
             ("keyboard" === e || z.current) &&
                 (G.current && cancelAnimationFrame(G.current),
                 (G.current = requestAnimationFrame(() => {
-                    O.current &&
-                        ((0, h.R)(O.current, t), "virtual" !== e && (0, h.o)(t, { containingElement: x.current }));
+                    I.current &&
+                        ((0, h.R)(I.current, t), "virtual" !== e && (0, h.o)(t, { containingElement: x.current }));
                 })));
         }
         (!R && r.isFocused && null == r.focusedKey && null != Y.current && x.current && (0, i.l)(x.current),
@@ -290,8 +290,8 @@ function x(e) {
                     t && e.currentTarget.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING
                         ? n(r.lastSelectedKey ?? _.getLastKey?.())
                         : n(r.firstSelectedKey ?? _.getFirstKey?.());
-                } else O.current && ((O.current.scrollTop = W.current.top), (O.current.scrollLeft = W.current.left));
-                if (null != r.focusedKey && O.current) {
+                } else I.current && ((I.current.scrollTop = W.current.top), (I.current.scrollLeft = W.current.left));
+                if (null != r.focusedKey && I.current) {
                     let e = (0, u.au)(x, r.focusedKey);
                     e instanceof HTMLElement &&
                         ((0, o.ae)(e) || R || (0, a.e)(e),
@@ -302,7 +302,7 @@ function x(e) {
                 (0, o.sD)(e.currentTarget, e.relatedTarget) || r.setFocused(!1);
             },
             onMouseDown(e) {
-                O.current === (0, o.wt)(e) && e.preventDefault();
+                I.current === (0, o.wt)(e) && e.preventDefault();
             },
         },
         { typeSelectProps: X } = (function (e) {

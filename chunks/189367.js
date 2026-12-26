@@ -66,7 +66,7 @@ function P(e, t, r) {
         ? t.selectedValue === n && (R = 0)
         : (t.lastFocusedValue === n || null == t.lastFocusedValue) && (R = 0),
         g && (R = void 0));
-    let { name: I, form: O, descriptionId: D, errorMessageId: L, validationBehavior: N } = m.get(t);
+    let { name: D, form: I, descriptionId: O, errorMessageId: L, validationBehavior: N } = m.get(t);
     ((0, E.F)(r, t.defaultSelectedValue, t.setSelectedValue), (0, x.X)({ validationBehavior: N }, t, r));
     let F = (0, C.L)();
     return {
@@ -77,8 +77,8 @@ function P(e, t, r) {
         inputProps: (0, h.v)(A, {
             ...M,
             type: "radio",
-            name: I,
-            form: O,
+            name: D,
+            form: I,
             tabIndex: R,
             disabled: g,
             required: t.isRequired && "native" === N,
@@ -88,7 +88,7 @@ function P(e, t, r) {
                 (e.stopPropagation(), t.setSelectedValue(n));
             },
             "aria-describedby":
-                [e["aria-describedby"], F.id, t.isInvalid ? L : null, D].filter(Boolean).join(" ") || void 0,
+                [e["aria-describedby"], F.id, t.isInvalid ? L : null, O].filter(Boolean).join(" ") || void 0,
         }),
         descriptionProps: F,
         isDisabled: g,
@@ -100,9 +100,9 @@ var k = r(161596),
     M = r(997401),
     A = r(500243);
 let R = Math.round(1e10 * Math.random()),
-    I = 0;
-var O = r(736570),
-    D = r(599291),
+    D = 0;
+var I = r(736570),
+    O = r(599291),
     L = r(808529),
     N = r(77692);
 let F = (0, S.createContext)(null),
@@ -114,7 +114,7 @@ let F = (0, S.createContext)(null),
         let { validationBehavior: r } = (0, n.CC)(a.c) || {},
             s = e.validationBehavior ?? r ?? "native",
             w = (function (e) {
-                let t = (0, S.useMemo)(() => e.name || `radio-group-${R}-${++I}`, [e.name]),
+                let t = (0, S.useMemo)(() => e.name || `radio-group-${R}-${++D}`, [e.name]),
                     [r, n] = (0, A.P)(e.value, e.defaultValue ?? null, e.onChange),
                     [i] = (0, S.useState)(r),
                     [a, o] = (0, S.useState)(null),
@@ -143,7 +143,7 @@ let F = (0, S.createContext)(null),
                 labelProps: C,
                 descriptionProps: P,
                 errorMessageProps: k,
-                ...O
+                ...I
             } = (function (e, t) {
                 let {
                         name: r,
@@ -197,9 +197,9 @@ let F = (0, S.createContext)(null),
                         },
                         allowRepeats: !0,
                     }),
-                    I = (0, v.Bi)(r);
+                    D = (0, v.Bi)(r);
                 return (
-                    m.set(t, { name: I, form: n, descriptionId: S.id, errorMessageId: P.id, validationBehavior: l }),
+                    m.set(t, { name: D, form: n, descriptionId: S.id, errorMessageId: P.id, validationBehavior: l }),
                     {
                         radioGroupProps: (0, h.v)(k, {
                             role: "radiogroup",
@@ -222,7 +222,7 @@ let F = (0, S.createContext)(null),
                     }
                 );
             })({ ...e, label: x, validationBehavior: s }, w),
-            D = (0, n.Sl)({
+            O = (0, n.Sl)({
                 ...e,
                 values: {
                     orientation: e.orientation || "vertical",
@@ -238,7 +238,7 @@ let F = (0, S.createContext)(null),
         return S.createElement(
             n.tT.div,
             {
-                ...(0, h.v)(L, D, T),
+                ...(0, h.v)(L, O, T),
                 ref: t,
                 slot: e.slot || void 0,
                 "data-orientation": e.orientation || "vertical",
@@ -254,10 +254,10 @@ let F = (0, S.createContext)(null),
                         [B, w],
                         [o.I, { ...C, ref: E, elementType: "span" }],
                         [u.h, { slots: { description: P, errorMessage: k } }],
-                        [i.C, O],
+                        [i.C, I],
                     ],
                 },
-                S.createElement(l.D, null, D.children),
+                S.createElement(l.D, null, O.children),
             ),
         );
     }),
@@ -332,9 +332,9 @@ let F = (0, S.createContext)(null),
                 inputRef: u,
             } = (0, S.useContext)($),
             d = S.useContext(B),
-            { isFocused: f, isFocusVisible: p, focusProps: m } = (0, O.o)(),
+            { isFocused: f, isFocusVisible: p, focusProps: m } = (0, I.o)(),
             g = o || d.isReadOnly,
-            { hoverProps: y, isHovered: v } = (0, D.M)({ ...e, isDisabled: g }),
+            { hoverProps: y, isHovered: v } = (0, O.M)({ ...e, isDisabled: g }),
             b = (0, n.Sl)({
                 ...e,
                 defaultClassName: l,
