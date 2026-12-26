@@ -2560,13 +2560,14 @@ span.clanTag_YUoOxm.isOverlay_YUoOxm {
 
 .iconImage_djJpbL {
     display: block;
+    height: 100%;
     -o-object-fit: cover;
-    object-fit: cover
+    object-fit: cover;
+    width: 100%
 }
 
-.iconImage_djJpbL,
 .iconTile_djJpbL {
-    height: 100%;
+    height: var(--custom-conjure-app-icon-tile-size);
     width: 100%
 }
 
@@ -34203,4 +34204,4 @@ div.modalHeader_1FzWi5 {
     text-decoration: underline
 }
 
-/*# sourceMappingURL=7c7df8568c9212bb.css.map*/
+/*# sourceMappingURL=276fc7dccd2a2dcb.css.map*/
