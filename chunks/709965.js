@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701408, Version Hash: ade653569f8416a716ac2b1a111020638d1b8b9c`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701412, Version Hash: 99efa9cc5163a7753459b4602df45a0b9d9bf49a`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701408";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701412";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2685,7 +2685,8 @@ let rL = (0, rn.Fe)({
     rb = (0, rn.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(552267),
+                n.e(228939),
+                n.e(705638),
                 n.e(742723),
                 n.e(432528),
                 n.e(871224),
@@ -2875,7 +2876,7 @@ let rL = (0, rn.Fe)({
                 n.e(874790),
                 n.e(439414),
                 n.e(96228),
-                n.e(818113),
+                n.e(903683),
                 n.e(733869),
                 n.e(303425),
                 n.e(312254),
@@ -3383,7 +3384,7 @@ let rL = (0, rn.Fe)({
                 n.e(948312),
                 n.e(938812),
                 n.e(82240),
-                n.e(498148),
+                n.e(511877),
                 n.e(962092),
                 n.e(177119),
                 n.e(12613),
@@ -3398,7 +3399,8 @@ let rL = (0, rn.Fe)({
     rD = (0, rn.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(552267),
+                n.e(228939),
+                n.e(705638),
                 n.e(742723),
                 n.e(432528),
                 n.e(871224),
@@ -3588,7 +3590,7 @@ let rL = (0, rn.Fe)({
                 n.e(874790),
                 n.e(439414),
                 n.e(96228),
-                n.e(818113),
+                n.e(903683),
                 n.e(733869),
                 n.e(303425),
                 n.e(312254),
@@ -4079,7 +4081,7 @@ let rL = (0, rn.Fe)({
                 n.e(16369),
                 n.e(938812),
                 n.e(82240),
-                n.e(498148),
+                n.e(511877),
                 n.e(526354),
             ]).then(n.bind(n, 334123)),
         webpackId: 334123,
@@ -19195,7 +19197,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701408" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701412" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -23349,7 +23351,8 @@ let Nu = (0, t$.Fe)({
     NA = (0, t$.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(552267),
+                n.e(228939),
+                n.e(705638),
                 n.e(742723),
                 n.e(432528),
                 n.e(871224),
@@ -23539,7 +23542,7 @@ let Nu = (0, t$.Fe)({
                 n.e(874790),
                 n.e(439414),
                 n.e(96228),
-                n.e(818113),
+                n.e(903683),
                 n.e(733869),
                 n.e(303425),
                 n.e(312254),
@@ -24032,7 +24035,7 @@ let Nu = (0, t$.Fe)({
                 n.e(16369),
                 n.e(938812),
                 n.e(82240),
-                n.e(498148),
+                n.e(511877),
                 n.e(104438),
                 n.e(203379),
             ]).then(n.bind(n, 703465)),
