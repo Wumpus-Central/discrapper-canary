@@ -67,6 +67,7 @@ n.d(
                     pending: e.pending,
                     failed: e.failed,
                     stage: e.stage,
+                    sourceLive: e.source_live,
                 });
             },
         },
