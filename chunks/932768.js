@@ -904,7 +904,7 @@ function nd(e) {
             j.length > 0
                 ? (0, u.jsx)("div", {
                       className: nc.ZO,
-                      children: j.map((e) => (0, u.jsx)(no.Nl, { draft: e, onRemove: w }, e.localId)),
+                      children: j.map((e) => (0, u.jsx)(no.Nl, { draft: e, drafts: j, onRemove: w }, e.localId)),
                   })
                 : null,
         ],
@@ -9260,11 +9260,23 @@ function oW(e) {
     });
 }
 function oH(e) {
-    let { send: t } = e;
+    let { send: t } = e,
+        n = eh.intl.string(em.default.xhFsEP),
+        l = o.useCallback(() => {
+            null != t.thumbUrl &&
+                (0, li.R)({
+                    items: [{ type: "IMAGE", url: t.thumbUrl, alt: n }],
+                    startingIndex: 0,
+                    shouldHideMediaOptions: !0,
+                    location: "ConjureChat",
+                });
+        }, [t.thumbUrl, n]);
     return (0, u.jsxs)(la.p, {
         compact: !0,
-        name: eh.intl.string(em.default.xhFsEP),
+        name: n,
         thumbSrc: t.thumbUrl,
+        onOpen: null != t.thumbUrl ? l : void 0,
+        openAriaLabel: null != t.thumbUrl ? eh.intl.formatToPlainString(em.default.GtNukg, { name: n }) : void 0,
         subText:
             "failed" === t.status
                 ? (0, u.jsx)(k.E, {
@@ -10605,7 +10617,7 @@ let cq = o.memo(function (e) {
                     ? (0, u.jsxs)("div", {
                           className: cR.lN,
                           children: [
-                              X.map((e) => (0, u.jsx)(no.Nl, { draft: e, onRemove: et }, e.localId)),
+                              X.map((e) => (0, u.jsx)(no.Nl, { draft: e, drafts: X, onRemove: et }, e.localId)),
                               es ? (0, u.jsx)(oW, { projectId: t }) : null,
                           ],
                       })
@@ -16943,108 +16955,111 @@ function hY(e) {
         { active: s } = q(a),
         c = (0, eF.Zv)(a),
         d = (0, nl.Rv)(),
-        [f, m] = o.useState(null),
-        [p, g] = o.useState(!1),
-        [x, v] = o.useState(!1),
-        [j, b] = o.useState(null),
-        [y, w] = o.useState(!1),
-        A = o.useRef(null),
+        f = (0, nl.Ry)(li.K),
+        [m, p] = o.useState(null),
+        [g, x] = o.useState(!1),
+        [v, j] = o.useState(!1),
+        [b, y] = o.useState(null),
+        [w, A] = o.useState(!1),
         I = o.useRef(null),
         C = o.useRef(null),
-        [S, N] = o.useState(null),
-        [E, _] = o.useState(!1),
-        [P, M] = o.useState(null),
-        [R, T] = o.useState(null),
-        D = o.useRef(!1),
-        [O, F] = o.useState(!1),
-        $ = (0, h.bG)([ni.A], () => ni.A.hasLayers()),
-        G = s && !c && !d && !$;
-    null == P || (G && P.projectId === a) || M(null);
-    let U = P?.projectId ?? null;
+        S = o.useRef(null),
+        [N, E] = o.useState(null),
+        [_, P] = o.useState(!1),
+        [M, R] = o.useState(null),
+        [T, D] = o.useState(null),
+        O = o.useRef(!1),
+        [F, $] = o.useState(!1),
+        G = (0, h.bG)([ni.A], () => ni.A.hasLayers()),
+        U = s && !c && !d && !G,
+        z = f && s && !c && !G;
+    null == M || ((U || z) && M.projectId === a) || R(null);
+    let B = M?.projectId ?? null;
     o.useEffect(() => {
-        if (null != U) return () => (0, l2.xJ)(U, "design");
-    }, [U]);
-    let z = nh(r, G);
+        if (null != B) return () => (0, l2.xJ)(B, "design");
+    }, [B]);
+    let K = nh(r, U || z);
     o.useEffect(() => {
-        if (!G || null == a) return;
+        if (!U || null == a) return;
         let e = !0,
             t = r();
-        if (null == t) return void v(!0);
-        (g(!0), v(!1));
+        if (null == t) return void j(!0);
+        (x(!0), j(!1));
         let n = `design-feedback-${crypto.randomUUID()}`;
         return (
             (0, hU.J)(t, n, { steps: [{ action: "snapshot" }], timeoutMs: 8e3, passive: !0 }).then(
                 (t) => {
                     if (!e) return;
-                    g(!1);
+                    x(!1);
                     let n = "completed" === t.status ? hX(t.response) : null;
-                    null == n ? v(!0) : m(n);
+                    null == n ? j(!0) : p(n);
                 },
                 () => {
-                    e && (g(!1), v(!0));
+                    e && (x(!1), j(!0));
                 },
             ),
             () => {
                 e = !1;
             }
         );
-    }, [G, r, a]);
-    let B = o.useRef(null);
-    (o.useEffect(() => {
-        if (!G || null == z || null == a) return;
-        if (null == f) {
-            B.current = z;
+    }, [U, r, a]);
+    let W = o.useRef(null);
+    o.useEffect(() => {
+        if (!U || null == K || null == a) return;
+        if (null == m) {
+            W.current = K;
             return;
         }
-        if (nm(B.current, z)) return;
+        if (nm(W.current, K)) return;
         let e = window.setTimeout(() => {
             let e = r();
             null != e &&
-                ((B.current = z),
+                ((W.current = K),
                 (0, hU.J)(e, `design-feedback-${crypto.randomUUID()}`, {
                     steps: [{ action: "snapshot" }],
                     timeoutMs: 8e3,
                     passive: !0,
                 }).then((e) => {
-                    if ("completed" !== e.status || !V.current) return;
+                    if ("completed" !== e.status || !Z.current) return;
                     let t = hX(e.response);
-                    null != t && m(t);
+                    null != t && p(t);
                 }));
         }, 200);
         return () => window.clearTimeout(e);
-    }, [G, z, f, a, r]),
-        o.useEffect(() => {
-            if (!G)
-                return () => {
-                    (b(null), M(null), m(null));
-                };
-        }, [G]));
-    let K = o.useRef(null),
-        W = o.useRef(null),
-        H = o.useRef(!1),
-        V = o.useRef(!1);
+    }, [U, K, m, a, r]);
+    let H = !U && !z;
     o.useEffect(() => {
-        ((V.current = G), G || ((K.current = null), (W.current = null), (C.current = null), w(!1)));
-    }, [G]);
-    let X = o.useCallback(
+        if (H)
+            return () => {
+                (y(null), R(null), p(null));
+            };
+    }, [H]);
+    let V = o.useRef(null),
+        X = o.useRef(null),
+        Y = o.useRef(!1),
+        Z = o.useRef(!1);
+    o.useEffect(() => {
+        ((Z.current = U), U || ((V.current = null), (X.current = null), (S.current = null), A(!1)));
+    }, [U]);
+    let J = o.useCallback(
             function e() {
-                if (H.current) return;
-                let t = K.current;
+                if (Y.current) return;
+                let t = V.current;
                 if (null == t) return;
-                K.current = null;
+                V.current = null;
                 let n = r();
                 null != n &&
-                    ((H.current = !0),
+                    ((Y.current = !0),
                     hW(n, t).then((t) => {
-                        if (((H.current = !1), V.current)) {
-                            if ("picked" !== t.status || h0(t.target, et.current.rect, et.current.scale))
+                        if (((Y.current = !1), Z.current)) {
+                            if ("picked" !== t.status || h0(t.target, ei.current.rect, ei.current.scale))
                                 "picked" === t.status || "none" === t.status
-                                    ? b(null)
-                                    : "unsupported" === t.status && _(!0);
+                                    ? y(null)
+                                    : "unsupported" === t.status && P(!0);
                             else {
                                 let e = cu(t.target);
-                                (N((t) => (hQ(t, e) ? t : e)),
-                                    b((e) => {
+                                (E((t) => (hQ(t, e) ? t : e)),
+                                    y((e) => {
                                         var n;
                                         return ((n = t.target),
                                         null == e || null == n
@@ -17064,62 +17079,62 @@ function hY(e) {
             },
             [r],
         ),
-        Y = o.useCallback(() => {
-            if (null == P) return;
-            let e = !D.current;
-            (T({ at: P.at, label: P.label, draft: P.draft, instant: e }), F(e), M(null));
-        }, [P]);
+        ee = o.useCallback(() => {
+            if (null == M) return;
+            let e = !O.current;
+            (D({ at: M.at, label: M.label, draft: M.draft, instant: e }), $(e), R(null));
+        }, [M]);
     (o.useEffect(() => {
-        if (!O) return;
+        if (!F) return;
         let e = 0,
             t = requestAnimationFrame(() => {
-                e = requestAnimationFrame(() => F(!1));
+                e = requestAnimationFrame(() => $(!1));
             });
         return () => {
             (cancelAnimationFrame(t), 0 !== e && cancelAnimationFrame(e));
         };
-    }, [O]),
+    }, [F]),
         o.useEffect(() => {
-            if (null == R) return;
-            let e = setTimeout(() => T(null), hZ);
+            if (null == T) return;
+            let e = setTimeout(() => D(null), hZ);
             return () => clearTimeout(e);
-        }, [R]));
-    let Z = null == f || null == z || f.viewport.width < 1 ? 1 : z.width / f.viewport.width,
-        J = null != f || x,
-        ee = o.useMemo(() => f?.elements ?? [], [f]),
-        et = o.useRef({ rect: null, scale: 1 });
+        }, [T]));
+    let et = null == m || null == K || m.viewport.width < 1 ? 1 : K.width / m.viewport.width,
+        en = null != m || v,
+        er = o.useMemo(() => m?.elements ?? [], [m]),
+        ei = o.useRef({ rect: null, scale: 1 });
     o.useLayoutEffect(() => {
-        et.current = { rect: z, scale: Z };
-    }, [z, Z]);
-    let en = o.useCallback(
+        ei.current = { rect: K, scale: et };
+    }, [K, et]);
+    let ea = o.useCallback(
             (e, t, n) => {
                 null != a &&
                     ((0, l2.xJ)(a, "design"),
-                    (D.current = !1),
-                    M({ projectId: a, target: e, anchor: t, draft: "", at: n, label: cu(e) }));
+                    (O.current = !1),
+                    R({ projectId: a, target: e, anchor: t, draft: "", at: n, label: cu(e) }));
             },
             [a],
         ),
-        er = o.useCallback((e, t) => ({ x: (e.clientX - t.left) / Z, y: (e.clientY - t.top) / Z }), [Z]),
-        ei = o.useCallback(() => {
-            let e = C.current;
+        es = o.useCallback((e, t) => ({ x: (e.clientX - t.left) / et, y: (e.clientY - t.top) / et }), [et]),
+        eu = o.useCallback(() => {
+            let e = S.current;
             if (null == e) return;
-            let t = A.current;
+            let t = I.current;
             null != t && (t.style.transform = `translate3d(${e.x + 20}px, ${e.y + 20}px, 0)`);
-            let n = I.current;
+            let n = C.current;
             null != n && (n.style.transform = `translate3d(${e.x}px, ${e.y}px, 0)`);
         }, []);
-    o.useLayoutEffect(ei);
-    let ea = o.useCallback(
+    o.useLayoutEffect(eu);
+    let eo = o.useCallback(
             (e) => {
-                if (null == z) return;
-                if (((C.current = { x: e.clientX, y: e.clientY }), ei(), w(!0), null != P)) {
-                    (Math.abs(e.clientX - P.at.x) > hJ || Math.abs(e.clientY - P.at.y) > hJ) && (D.current = !0);
+                if (null == K) return;
+                if (((S.current = { x: e.clientX, y: e.clientY }), eu(), A(!0), null != M)) {
+                    (Math.abs(e.clientX - M.at.x) > hJ || Math.abs(e.clientY - M.at.y) > hJ) && (O.current = !0);
                     return;
                 }
-                if (!J) return void b(null);
-                let t = er(e, z);
-                if (E) {
+                if (!en) return void y(null);
+                let t = es(e, K);
+                if (_) {
                     let e = (function (e, t, n) {
                             let l = null,
                                 r = 1 / 0;
@@ -17130,73 +17145,73 @@ function hY(e) {
                                 o < r && ((l = i), (r = o));
                             }
                             return l;
-                        })(ee, t.x, t.y),
-                        n = null != e && h0(e, z, Z) ? null : e;
+                        })(er, t.x, t.y),
+                        n = null != e && h0(e, K, et) ? null : e;
                     if (null != n) {
                         let e = cu(n);
-                        N((t) => (hQ(t, e) ? t : e));
+                        E((t) => (hQ(t, e) ? t : e));
                     }
-                    b((e) => (e?.ref === n?.ref ? e : n));
+                    y((e) => (e?.ref === n?.ref ? e : n));
                     return;
                 }
                 let n = { x: Math.round(t.x), y: Math.round(t.y) },
-                    l = W.current;
-                (null == l || l.x !== n.x || l.y !== n.y) && ((W.current = n), (K.current = n), X());
+                    l = X.current;
+                (null == l || l.x !== n.x || l.y !== n.y) && ((X.current = n), (V.current = n), J());
             },
-            [z, Z, J, er, E, ee, P, ei, X],
+            [K, et, en, es, _, er, M, eu, J],
         ),
-        es = G && (y || P?.target.marker != null);
+        ec = U && (w || M?.target.marker != null);
     o.useEffect(() => {
-        if (es)
+        if (ec)
             return () => {
                 let e = r();
                 null != e && hW(e, hz);
             };
-    }, [es, r]);
-    let eu = o.useCallback(() => {
-        (w(!1), b(null), (W.current = null), (K.current = null));
+    }, [ec, r]);
+    let ed = o.useCallback(() => {
+        (A(!1), y(null), (X.current = null), (V.current = null));
     }, []);
     o.useEffect(() => {
-        if (!G || !y || !J || E || null != P) return;
-        let e = C.current,
-            { rect: t, scale: n } = et.current;
+        if (!U || !w || !en || _ || null != M) return;
+        let e = S.current,
+            { rect: t, scale: n } = ei.current;
         if (null == e || null == t) return;
         let l = { x: Math.round((e.x - t.left) / n), y: Math.round((e.y - t.top) / n) };
-        ((W.current = l), (K.current = l), X());
-    }, [G, y, J, E, P, X]);
-    let eo = o.useCallback(
+        ((X.current = l), (V.current = l), J());
+    }, [U, w, en, _, M, J]);
+    let ef = o.useCallback(
             (e) => {
-                if (null != P) return void Y();
-                if (null == j || null == z) return;
-                let t = er(e, z);
-                en(
-                    j,
+                if (null != M) return void ee();
+                if (null == b || null == K) return;
+                let t = es(e, K);
+                ea(
+                    b,
                     (function (e, t, n) {
                         let { x: l, y: r, width: i, height: a } = e.rect;
                         return i < 1 || a < 1
                             ? ca
                             : { x: Math.min(1, Math.max(0, (t - l) / i)), y: Math.min(1, Math.max(0, (n - r) / a)) };
-                    })(j, t.x, t.y),
+                    })(b, t.x, t.y),
                     { x: e.clientX, y: e.clientY },
                 );
             },
-            [j, z, er, P, en, Y],
+            [b, K, es, M, ea, ee],
         ),
-        ec = o.useCallback(() => {
-            null != a && (b(null), Q(a)?.active === !0 ? el(a) : L(a));
+        ep = o.useCallback(() => {
+            null != a && (y(null), Q(a)?.active === !0 ? el(a) : L(a));
         }, [a]),
-        ed = o.useCallback(() => {
-            null != a && (null != P ? Y() : ec());
-        }, [a, P, Y, ec]),
-        ef = o.useRef(ed),
-        ep = o.useRef(a),
-        eg = o.useRef(ec);
+        eg = o.useCallback(() => {
+            null != a && (null != M ? ee() : ep());
+        }, [a, M, ee, ep]),
+        ex = o.useRef(eg),
+        ev = o.useRef(a),
+        ej = o.useRef(ep);
     o.useLayoutEffect(() => {
-        ((ef.current = ed), (ep.current = a), (eg.current = ec));
+        ((ex.current = eg), (ev.current = a), (ej.current = ep));
     });
-    let ex = o.useRef(null);
+    let eb = o.useRef(null);
     o.useEffect(() => {
-        if (G)
+        if (U)
             return (
                 nr.A.disable(),
                 window.addEventListener("keydown", e),
@@ -17208,12 +17223,12 @@ function hY(e) {
                 }
             );
         function e(e) {
-            "Escape" === e.key && (e.preventDefault(), ef.current());
+            "Escape" === e.key && (e.preventDefault(), ex.current());
         }
         function t(e) {
             let t = e.target;
             !(0, nn.vq)(t) ||
-                ex.current?.contains(t) === !0 ||
+                eb.current?.contains(t) === !0 ||
                 i?.current?.contains(t) === !0 ||
                 (function (e) {
                     try {
@@ -17222,37 +17237,37 @@ function hY(e) {
                         return !1;
                     }
                 })(t) ||
-                ((null == ep.current || Q(ep.current)?.active !== !0) && eg.current());
+                ((null == ev.current || Q(ev.current)?.active !== !0) && ej.current());
         }
-    }, [G, i]);
-    let ev = o.useCallback(
+    }, [U, i]);
+    let ey = o.useCallback(
             (e) => {
                 if (null == a) return;
                 if ("Escape" === e.key) {
-                    (e.preventDefault(), e.stopPropagation(), ed());
+                    (e.preventDefault(), e.stopPropagation(), eg());
                     return;
                 }
-                if (null != P || 0 === ee.length) return;
+                if (null != M || 0 === er.length) return;
                 let t = "ArrowRight" === e.key || "ArrowDown" === e.key,
                     n = "ArrowLeft" === e.key || "ArrowUp" === e.key;
                 if (t || n) {
                     e.preventDefault();
-                    let n = null == j ? -1 : ee.findIndex((e) => e.ref === j.ref);
-                    b(ee[(n + (t ? 1 : -1) + ee.length) % ee.length]);
+                    let n = null == b ? -1 : er.findIndex((e) => e.ref === b.ref);
+                    y(er[(n + (t ? 1 : -1) + er.length) % er.length]);
                     return;
                 }
                 "Enter" === e.key &&
-                    null != j &&
+                    null != b &&
                     (e.preventDefault(),
-                    en(j, ca, { x: (z?.left ?? 0) + j.rect.x * Z, y: (z?.top ?? 0) + j.rect.y * Z }));
+                    ea(b, ca, { x: (K?.left ?? 0) + b.rect.x * et, y: (K?.top ?? 0) + b.rect.y * et }));
             },
-            [a, P, ee, j, en, ed, z, Z],
+            [a, M, er, b, ea, eg, K, et],
         ),
-        ej = o.useCallback(
+        ew = o.useCallback(
             (e) => {
                 null == a ||
-                    null == P ||
-                    ((cs(P.draft) || (e?.length ?? 0) !== 0) &&
+                    null == M ||
+                    ((cs(M.draft) || (e?.length ?? 0) !== 0) &&
                         ((0, eM.dv)(
                             a,
                             (function (e, t) {
@@ -17262,29 +17277,29 @@ function hY(e) {
                                     a = [r, i].filter((e) => "" !== e).join(": ");
                                 return `${co}${a}${cc}${((n = [`<${e.tag}>`]), "" !== e.role && n.push(`role=${e.role}`), "" !== (l = e.name.trim()) && n.push(`name="${l}"`), null != e.value && "" !== e.value && n.push(`value="${e.value}"`), null != e.path && "" !== e.path && n.push(`path="${e.path}"`), null != e.marker && n.push(`marker="${e.marker}"`), n.push(`at x=${e.rect.x} y=${e.rect.y}`), n.push(`size ${e.rect.width}x${e.rect.height}`), n.push(`ref=${e.ref}`), n.join(" "))}
 ${t.trim()}`;
-                            })(P.target, P.draft),
+                            })(M.target, M.draft),
                             e,
                         ),
-                        Y(),
-                        b(null)));
+                        ee(),
+                        y(null)));
             },
-            [a, P, Y],
+            [a, M, ee],
         ),
-        eb = o.useCallback((e) => (null == a ? Promise.reject(Error("no project")) : (0, na.vX)(a, e)), [a]),
-        ey = s
-            ? p
+        ek = o.useCallback((e) => (null == a ? Promise.reject(Error("no project")) : (0, na.vX)(a, e)), [a]),
+        eA = s
+            ? g
                 ? eh.intl.string(em.default["Eb/YV9"])
-                : x
+                : v
                   ? eh.intl.string(em.default.FD30bh)
                   : eh.intl.string(em.default.dTSqLF)
             : "",
-        ew = G && null != z,
-        ek = P?.target ?? null,
-        eA = P ?? R,
-        eI = P ?? (R?.instant === !0 ? null : R);
+        eI = U && null != K,
+        eC = M?.target ?? null,
+        eS = M ?? T,
+        eN = M ?? (T?.instant === !0 ? null : T);
     return (0, nt.createPortal)(
         (0, u.jsxs)("div", {
-            ref: ex,
+            ref: eb,
             className: hH.Li,
             children: [
                 (0, u.jsx)(tp.A, {
@@ -17292,97 +17307,101 @@ ${t.trim()}`;
                     role: "status",
                     "aria-live": "polite",
                     "data-testid": "conjure-design-announcer",
-                    children: ey,
+                    children: eA,
                 }),
-                ew
+                eI
                     ? (0, u.jsxs)(u.Fragment, {
                           children: [
                               (0, u.jsx)("div", {
                                   className: hH.MT,
-                                  style: { left: z.left, top: z.top, width: z.width, height: z.height },
-                                  "data-plain-cursor": y ? void 0 : "",
+                                  style: { left: K.left, top: K.top, width: K.width, height: K.height },
+                                  "data-plain-cursor": w ? void 0 : "",
                                   "data-testid": "conjure-design-surface",
                                   role: "application",
                                   "aria-label": eh.intl.string(em.default["speb/9"]),
                                   tabIndex: 0,
-                                  onMouseMove: ea,
-                                  onMouseLeave: eu,
-                                  onClick: eo,
-                                  onKeyDown: ev,
+                                  onMouseMove: eo,
+                                  onMouseLeave: ed,
+                                  onClick: ef,
+                                  onKeyDown: ey,
                               }),
-                              null != j && null == j.marker && null == P ? (0, u.jsx)(h1, { box: hV(j, z, Z) }) : null,
+                              null != b && null == b.marker && null == M ? (0, u.jsx)(h1, { box: hV(b, K, et) }) : null,
                               (0, u.jsx)("div", {
-                                  ref: A,
+                                  ref: I,
                                   className: hH.aZ,
                                   children: (0, u.jsx)("div", {
                                       className: hH.xz,
-                                      "data-shown": null != j && null == P ? "" : void 0,
-                                      "data-instant": O ? "" : void 0,
+                                      "data-shown": null != b && null == M ? "" : void 0,
+                                      "data-instant": F ? "" : void 0,
                                       children: (0, u.jsxs)(k.E, {
                                           variant: "body-xs/medium",
                                           className: hH.Ux,
                                           children: [
-                                              null == S
+                                              null == N
                                                   ? null
-                                                  : (0, u.jsx)("span", { className: hH.Tl, children: S.kind }),
-                                              null == S || "" === S.name
+                                                  : (0, u.jsx)("span", { className: hH.Tl, children: N.kind }),
+                                              null == N || "" === N.name
                                                   ? null
-                                                  : (0, u.jsxs)("span", { className: hH.kh, children: [" ", S.name] }),
+                                                  : (0, u.jsxs)("span", { className: hH.kh, children: [" ", N.name] }),
                                           ],
                                       }),
                                   }),
                               }),
                               (0, u.jsx)("div", {
-                                  ref: I,
+                                  ref: C,
                                   className: hH.Y,
-                                  children: y ? (0, u.jsx)("div", { className: hH.u }) : null,
+                                  children: w ? (0, u.jsx)("div", { className: hH.u }) : null,
                               }),
-                              null == eI
+                              null == eN
                                   ? null
                                   : (0, u.jsx)("div", {
                                         className: hH.aZ,
-                                        style: { transform: `translate3d(${eI.at.x + 20}px, ${eI.at.y + 20}px, 0)` },
+                                        style: { transform: `translate3d(${eN.at.x + 20}px, ${eN.at.y + 20}px, 0)` },
                                         children: (0, u.jsx)("div", {
                                             className: hH.xz,
                                             "data-shown": "",
                                             "data-locked": "",
-                                            "data-closing": null == P ? "" : void 0,
+                                            "data-closing": null == M ? "" : void 0,
                                             children: (0, u.jsxs)(k.E, {
                                                 variant: "body-xs/medium",
                                                 className: hH.Ux,
                                                 children: [
-                                                    (0, u.jsx)("span", { className: hH.Tl, children: eI.label.kind }),
-                                                    "" === eI.label.name
+                                                    (0, u.jsx)("span", { className: hH.Tl, children: eN.label.kind }),
+                                                    "" === eN.label.name
                                                         ? null
                                                         : (0, u.jsxs)("span", {
                                                               className: hH.kh,
-                                                              children: [" ", eI.label.name],
+                                                              children: [" ", eN.label.name],
                                                           }),
                                                 ],
                                             }),
                                         }),
                                     }),
-                              null != ek && null == ek.marker
-                                  ? (0, u.jsx)("div", { className: hH.D0, style: hV(ek, z, Z), "aria-hidden": !0 })
+                              null != eC && null == eC.marker
+                                  ? (0, u.jsx)("div", { className: hH.D0, style: hV(eC, K, et), "aria-hidden": !0 })
                                   : null,
-                              null == eA || null == a
-                                  ? null
-                                  : (0, u.jsx)(nd, {
-                                        projectId: a,
-                                        at: { x: eA.at.x + 20, y: eA.at.y + 20 },
-                                        bounds: z,
-                                        kind: eA.label.kind,
-                                        value: eA.draft,
-                                        canSubmit: null != P && cs(eA.draft),
-                                        onChange: (e) => {
-                                            null != P && M({ ...P, draft: e });
-                                        },
-                                        onSubmit: ej,
-                                        onDismiss: Y,
-                                        onUploadFile: eb,
-                                        closing: null == P,
-                                    }),
                           ],
+                      })
+                    : null,
+                (eI || (z && null != K)) && null != eS && null != a
+                    ? (0, u.jsx)("div", {
+                          hidden: !eI,
+                          inert: !eI || void 0,
+                          children: (0, u.jsx)(nd, {
+                              projectId: a,
+                              at: { x: eS.at.x + 20, y: eS.at.y + 20 },
+                              bounds: K,
+                              kind: eS.label.kind,
+                              value: eS.draft,
+                              canSubmit: null != M && cs(eS.draft),
+                              onChange: (e) => {
+                                  null != M && R({ ...M, draft: e });
+                              },
+                              onSubmit: ew,
+                              onDismiss: ee,
+                              onUploadFile: ek,
+                              closing: null == M,
+                          }),
                       })
                     : null,
             ],

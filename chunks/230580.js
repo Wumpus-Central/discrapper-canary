@@ -1,8 +1,8 @@
 n.d(t, { A: () => F });
 var r = n(477900),
-    l = n(582128),
-    a = n(503698),
-    i = n.n(a),
+    a = n(582128),
+    l = n(503698),
+    i = n.n(l),
     s = n(855986),
     o = n(834730),
     c = n(559106),
@@ -12,13 +12,13 @@ var r = n(477900),
     h = n(957071),
     f = n(50583),
     g = n(34595),
-    v = n(391712),
-    p = n(620632),
+    p = n(391712),
+    v = n(620632),
     x = n(73153),
     b = n(287809),
     y = n(557744),
     j = n(652215);
-let N = { tiers: v.lO, choices: (0, v.Pu)() },
+let N = { tiers: p.lO, choices: (0, p.Pu)() },
     w = null,
     A = 0;
 x.h.subscribe("LOGOUT", () => {
@@ -32,47 +32,47 @@ var C = n(950189),
     k = n(465410);
 function O(e) {
     let { prompts: t, paused: n } = e,
-        { index: a, length: i } = (function (e, t) {
-            let [n, r] = l.useState(() =>
+        { index: l, length: i } = (function (e, t) {
+            let [n, r] = a.useState(() =>
                     t ? { index: 0, length: e[0].length, phase: "holding" } : { index: 0, length: 0, phase: "typing" },
                 ),
-                [a, i] = l.useState(t);
-            t !== a &&
+                [l, i] = a.useState(t);
+            t !== l &&
                 (i(t),
                 t &&
                     r((t) => {
                         let n = t.index % e.length;
                         return { ...t, index: n, length: e[n].length, phase: "holding" };
                     }));
-            let s = l.useRef(n.length);
-            l.useLayoutEffect(() => {
+            let s = a.useRef(n.length);
+            a.useLayoutEffect(() => {
                 s.current = n.length;
             });
             let o = n.index % e.length,
                 { phase: c } = n;
             return (
-                l.useEffect(() => {
+                a.useEffect(() => {
                     if (t) return;
                     let n = e[o].length;
                     if ("holding" === c) {
                         let e = window.setTimeout(() => r((e) => ({ ...e, phase: "deleting" })), 2800);
                         return () => window.clearTimeout(e);
                     }
-                    let l = "typing" === c,
-                        a = Math.min(s.current, n),
+                    let a = "typing" === c,
+                        l = Math.min(s.current, n),
                         i = null,
-                        u = a,
+                        u = l,
                         d = 0,
                         m = 0;
                     return (
                         (d = requestAnimationFrame(function t(s) {
                             i ??= s;
-                            let c = Math.floor((s - i) / (l ? 14 : 4)),
-                                h = l ? Math.min(n, a + c) : Math.max(0, a - c);
+                            let c = Math.floor((s - i) / (a ? 14 : 4)),
+                                h = a ? Math.min(n, l + c) : Math.max(0, l - c);
                             (h !== u && ((u = h), r((e) => ({ ...e, index: o, length: h }))),
-                                l && h === n
+                                a && h === n
                                     ? r((e) => ({ ...e, index: o, length: h, phase: "holding" }))
-                                    : l || 0 !== h
+                                    : a || 0 !== h
                                       ? (d = requestAnimationFrame(t))
                                       : (m = window.setTimeout(
                                             () => r({ index: (o + 1) % e.length, length: 0, phase: "typing" }),
@@ -91,15 +91,15 @@ function O(e) {
         variant: "body-md/normal",
         color: "text-muted",
         className: I.RC,
-        children: t[a].slice(0, i),
+        children: t[l].slice(0, i),
     });
 }
 function T(e) {
     let { prompts: t, paused: n } = e,
-        a = (function (e, t) {
-            let [n, r] = l.useState(0);
+        l = (function (e, t) {
+            let [n, r] = a.useState(0);
             return (
-                l.useEffect(() => {
+                a.useEffect(() => {
                     if (t || e < 2) return;
                     let n = window.setInterval(() => r((t) => (t + 1) % e), 4e3);
                     return () => window.clearInterval(n);
@@ -111,12 +111,12 @@ function T(e) {
         variant: "body-md/normal",
         color: "text-muted",
         className: I.RC,
-        children: t[a % t.length],
+        children: t[l % t.length],
     });
 }
 function L(e) {
     let { boxFocused: t, examplePrompts: n } = e,
-        a = l.useMemo(
+        l = a.useMemo(
             () =>
                 (0, S.cH)().map((e) => {
                     let { shortPrompt: t } = e;
@@ -124,7 +124,7 @@ function L(e) {
                 }),
             [],
         ),
-        i = null != n && n.length > 0 ? n : a,
+        i = null != n && n.length > 0 ? n : l,
         o = (0, s.bG)([d.Ay], () => d.Ay.useReducedMotion),
         c = (0, s.bG)([m.A], () => m.A.isFocused()),
         u = t || !c;
@@ -138,7 +138,7 @@ function F(e) {
     let t,
         n,
         {
-            idea: a,
+            idea: l,
             inputRef: d,
             onIdeaChange: m,
             onSubmit: S,
@@ -146,32 +146,32 @@ function F(e) {
             submitDisabled: T,
             error: F,
             modelSettings: G,
-            onModelSettingsChange: P,
-            attachments: M,
+            onModelSettingsChange: M,
+            attachments: P,
             onImport: U,
             variant: _ = "home",
             placeholder: H,
             examplePrompts: D,
             autoFocus: z,
         } = e,
-        [q, B] = l.useState(!1),
-        X = l.useRef(null),
-        K = l.useId(),
-        J = "" !== a,
+        [q, B] = a.useState(!1),
+        X = a.useRef(null),
+        K = a.useId(),
+        J = "" !== l,
         V =
             ((t = (0, s.bG)([b.default], () => {
                 let e = b.default.getCurrentUser();
                 return e?.isStaff() === !0 || e?.isStaffPersonal() === !0;
             })),
             (n = (0, s.bG)([y.A], () => y.A.getLandingCatalog())),
-            l.useEffect(() => {
+            a.useEffect(() => {
                 t &&
                     null == n &&
                     null == y.A.getLandingCatalog() &&
                     null == w &&
                     (w = (async function (e) {
                         try {
-                            let { body: t } = await p.Bo.get({
+                            let { body: t } = await v.Bo.get({
                                 url: j.Rsh.CONJURE_MODEL_SETTINGS,
                                 rejectWithError: !0,
                             });
@@ -184,13 +184,21 @@ function F(e) {
                     })(A));
             }, [t, n]),
             t && null != n ? n : N),
-        { addFiles: W, pasteFiles: Q, removeAttachment: Y } = M;
-    l.useLayoutEffect(() => {
+        { addFiles: W, pasteFiles: Q, removeAttachment: Y } = P,
+        $ = a.useMemo(
+            () =>
+                P.attachments.map((e) => {
+                    let { draft: t } = e;
+                    return t;
+                }),
+            [P.attachments],
+        );
+    a.useLayoutEffect(() => {
         let e = d.current;
         null != e &&
             (e.scrollHeight <= e.clientHeight && (e.style.height = "auto"), (e.style.height = `${e.scrollHeight}px`));
-    }, [a, d]);
-    let $ = l.useCallback(
+    }, [l, d]);
+    let Z = a.useCallback(
         (e) => {
             "Enter" !== e.key || e.shiftKey || e.nativeEvent.isComposing || (e.preventDefault(), T || S());
         },
@@ -215,13 +223,13 @@ function F(e) {
                                     ref: d,
                                     className: i()(I.hF, k.yL),
                                     rows: 3,
-                                    value: a,
+                                    value: l,
                                     autoFocus: z,
                                     "aria-label": E.intl.string(R.default.cwrS1O),
                                     "aria-invalid": null != F,
                                     "aria-describedby": null != F ? K : void 0,
                                     onChange: (e) => m(e.currentTarget.value),
-                                    onKeyDown: $,
+                                    onKeyDown: Z,
                                     onPaste: (e) => Q(e),
                                     onFocus: () => B(!0),
                                     onBlur: () => B(!1),
@@ -243,13 +251,10 @@ function F(e) {
                                   : (0, r.jsx)(L, { boxFocused: q, examplePrompts: D }),
                         ],
                     }),
-                    M.attachments.length > 0
+                    $.length > 0
                         ? (0, r.jsx)("div", {
                               className: I.ZO,
-                              children: M.attachments.map((e) => {
-                                  let { draft: t } = e;
-                                  return (0, r.jsx)(g.Nl, { draft: t, onRemove: Y }, t.localId);
-                              }),
+                              children: $.map((e) => (0, r.jsx)(g.Nl, { draft: e, drafts: $, onRemove: Y }, e.localId)),
                           })
                         : null,
                     (0, r.jsxs)("div", {
@@ -267,11 +272,11 @@ function F(e) {
                                 className: I.Rc,
                                 children: [
                                     (0, r.jsx)(C.A, {
-                                        settings: G ?? v.A4,
+                                        settings: G ?? p.A4,
                                         tiers: V.tiers,
                                         choices: V.choices,
                                         disabled: O,
-                                        onChange: P,
+                                        onChange: M,
                                         className: I.gb,
                                         icon: (0, r.jsx)(u.FiltersHorizontalIcon, {
                                             size: "refresh_sm",

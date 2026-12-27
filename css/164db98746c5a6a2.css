@@ -39,11 +39,30 @@
 
 .attachmentChipButton_RIbQ1J {
     cursor: pointer;
-    text-align: start;
+    text-align: start
+}
+
+.attachmentChipButton_RIbQ1J,
+.attachmentChipInteractive_RIbQ1J {
     transition: background-color .2s ease, border-color .2s ease
 }
 
-.attachmentChipButton_RIbQ1J:hover {
+.attachmentChipTrigger_RIbQ1J {
+    align-items: center;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    display: flex;
+    gap: var(--space-8);
+    min-width: 0;
+    text-align: start
+}
+
+.attachmentChipCompact_RIbQ1J .attachmentChipTrigger_RIbQ1J {
+    gap: var(--space-4)
+}
+
+.attachmentChipButton_RIbQ1J:hover,
+.attachmentChipInteractive_RIbQ1J:has(>.attachmentChipTrigger_RIbQ1J:hover) {
     background: var(--background-mod-normal);
     border-color: var(--border-normal)
 }
@@ -76,4 +95,4 @@
     color: var(--icon-default)
 }
 
-/*# sourceMappingURL=7455e2355f14c738.css.map*/
+/*# sourceMappingURL=164db98746c5a6a2.css.map*/
