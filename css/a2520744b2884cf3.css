@@ -13208,6 +13208,63 @@
     overflow: clip
 }
 
+.canvas_6oHqIH {
+    --custom-waveform-spacing: 4px;
+    color: var(--interactive-text-active);
+    flex: 1;
+    height: calc(24px + var(--custom-waveform-spacing)*2);
+    margin-bottom: calc(var(--custom-waveform-spacing)*-1);
+    margin-top: calc(var(--custom-waveform-spacing)*-1);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, var(--text-default) 12%, var(--text-default) 100%);
+    mask-image: linear-gradient(to right, transparent 0, var(--text-default) 12%, var(--text-default) 100%);
+    min-width: 0;
+    width: 0
+}
+
+.backupContainer_CNmkpo {
+    display: flex;
+    justify-content: center
+}
+
+.canvas_CNmkpo {
+    cursor: pointer;
+    flex: 1;
+    height: 32px;
+    margin-bottom: -4px;
+    margin-top: -4px;
+    min-width: 0
+}
+
+.playback_E0Lm4d {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    gap: var(--space-16);
+    min-width: 0
+}
+
+.waveform_E0Lm4d {
+    flex: 1;
+    margin-inline-start: var(--space-4);
+    min-width: 0;
+    width: 0
+}
+
+.timerGroup_E0Lm4d {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto
+}
+
+.timer_E0Lm4d {
+    color: var(--text-default);
+    min-width: var(--space-32)
+}
+
+.audioElement_E0Lm4d {
+    display: none
+}
+
 .guildIconImage_sX5_6T {
     height: 100%;
     -o-object-fit: cover;
@@ -13292,63 +13349,6 @@
     display: inline-flex;
     gap: var(--space-4);
     white-space: nowrap
-}
-
-.canvas_6oHqIH {
-    --custom-waveform-spacing: 4px;
-    color: var(--interactive-text-active);
-    flex: 1;
-    height: calc(24px + var(--custom-waveform-spacing)*2);
-    margin-bottom: calc(var(--custom-waveform-spacing)*-1);
-    margin-top: calc(var(--custom-waveform-spacing)*-1);
-    -webkit-mask-image: linear-gradient(to right, transparent 0, var(--text-default) 12%, var(--text-default) 100%);
-    mask-image: linear-gradient(to right, transparent 0, var(--text-default) 12%, var(--text-default) 100%);
-    min-width: 0;
-    width: 0
-}
-
-.backupContainer_CNmkpo {
-    display: flex;
-    justify-content: center
-}
-
-.canvas_CNmkpo {
-    cursor: pointer;
-    flex: 1;
-    height: 32px;
-    margin-bottom: -4px;
-    margin-top: -4px;
-    min-width: 0
-}
-
-.playback_E0Lm4d {
-    align-items: center;
-    display: flex;
-    flex: 1;
-    gap: var(--space-16);
-    min-width: 0
-}
-
-.waveform_E0Lm4d {
-    flex: 1;
-    margin-inline-start: var(--space-4);
-    min-width: 0;
-    width: 0
-}
-
-.timerGroup_E0Lm4d {
-    align-items: center;
-    display: flex;
-    flex: 0 0 auto
-}
-
-.timer_E0Lm4d {
-    color: var(--text-default);
-    min-width: var(--space-32)
-}
-
-.audioElement_E0Lm4d {
-    display: none
 }
 
 .bar_bWT6VE {
@@ -16864,4 +16864,4 @@
     border-inline-start: 1px solid var(--border-subtle)
 }
 
-/*# sourceMappingURL=6309111943e387fd.css.map*/
+/*# sourceMappingURL=a2520744b2884cf3.css.map*/

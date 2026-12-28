@@ -175,7 +175,7 @@ var tk = i(941971),
     tB = i(480870),
     t$ = i(355622),
     tz = i(408018),
-    tW = i(152678),
+    tW = i(979456),
     tX = i(451909),
     tq = i(135621),
     tQ = i(381941),
@@ -254,9 +254,9 @@ function t3(t) {
         a = (0, tV.N)(e.content, { enabled: n, syntax: l });
     return (0, z.jsx)(tj.Ay, { message: e, options: i, parsed: a });
 }
-var t5 = i(554146),
-    t7 = i(298990),
-    t4 = i(429913),
+var t4 = i(554146),
+    t5 = i(298990),
+    t7 = i(429913),
     t6 = i(263577),
     et = i(826673),
     ee = i(24898),
@@ -267,7 +267,7 @@ var t5 = i(554146),
     er = i(302933);
 function es(t) {
     let { game: e } = t,
-        i = (0, t4.h)(e.id);
+        i = (0, t7.h)(e.id);
     return null == i ? null : (0, z.jsx)(t6.V, { src: i.getIconURL(en.iu.LARGE), size: 40 });
 }
 let eo = 5 * U.A.Millis.SECOND,
@@ -670,7 +670,7 @@ let ex = new eL(o.h, {
                                 (l("unlock"),
                                     u.A.updateNotificationStatus(i),
                                     u.A.setInputLocked(!1, w.A.getTargetPID()),
-                                    (0, t7.qf)(e, !1, $.BRT.POPOUT));
+                                    (0, t5.qf)(e, !1, $.BRT.POPOUT));
                             }));
                         break;
                     }
@@ -709,7 +709,7 @@ let ex = new eL(o.h, {
                                     className: er.kL,
                                 })));
                 }
-            let r = (0, et.k8)(t5.M.OVERLAY_OOP_WELCOME_NUX),
+            let r = (0, et.k8)(t4.M.OVERLAY_OOP_WELCOME_NUX),
                 s = J.intl.string(J.t.KWDIrh);
             return {
                 icon:
@@ -722,16 +722,16 @@ let ex = new eL(o.h, {
                 },
                 ...a,
                 onNotificationShow: (t) => {
-                    (n(), r || (0, et.Dr)(t5.M.OVERLAY_OOP_WELCOME_NUX), a.onNotificationShow?.(t));
+                    (n(), r || (0, et.Dr)(t4.M.OVERLAY_OOP_WELCOME_NUX), a.onNotificationShow?.(t));
                 },
                 onNotificationClick: (t, e) => {
                     (l("unlock"),
                         u.A.setInputLocked(!1, w.A.getTargetPID()),
-                        r || (0, et.Dr)(t5.M.OVERLAY_OOP_WELCOME_NUX),
+                        r || (0, et.Dr)(t4.M.OVERLAY_OOP_WELCOME_NUX),
                         a.onNotificationClick?.(t, e));
                 },
                 onDismissClick: (t, e) => {
-                    (l("dismiss"), r || (0, et.Dr)(t5.M.OVERLAY_OOP_WELCOME_NUX), a.onDismissClick?.(t, e));
+                    (l("dismiss"), r || (0, et.Dr)(t4.M.OVERLAY_OOP_WELCOME_NUX), a.onDismissClick?.(t, e));
                 },
             };
         })((0, G.qv)(), e);

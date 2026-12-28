@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => e8 }));
+(n.r(t), n.d(t, { default: () => e6 }));
 var l,
     i = n(477900),
     s = n(582128),
@@ -269,9 +269,10 @@ function eo() {
                                                         n.e(799357),
                                                         n.e(973462),
                                                         n.e(156032),
+                                                        n.e(329609),
                                                         n.e(701406),
                                                         n.e(685611),
-                                                        n.e(62393),
+                                                        n.e(199762),
                                                         n.e(985768),
                                                         n.e(734818),
                                                         n.e(936090),
@@ -414,7 +415,7 @@ function eo() {
                                                         n.e(797618),
                                                         n.e(29664),
                                                         n.e(230834),
-                                                        n.e(106347),
+                                                        n.e(759449),
                                                         n.e(708692),
                                                         n.e(250478),
                                                         n.e(957506),
@@ -884,7 +885,7 @@ function e0(e) {
     r.w.set(eH, e);
 }
 let e1 = null;
-function e6(e) {
+function e9(e) {
     let { resizableNode: t, onResize: n, onResizeEnd: l } = e,
         s = (0, m.A)({
             minDimension: 320,
@@ -897,7 +898,7 @@ function e6(e) {
         });
     return (0, i.jsx)("div", { onMouseDown: s, className: e$.Di, "aria-hidden": !0 });
 }
-function e8() {
+function e6() {
     let e = (0, x.fy)().metadata,
         t = (0, f.h)(e?.applicationId),
         n = s.useRef(!1),
@@ -940,21 +941,21 @@ function e8() {
         className: e$.nE,
         style: { width: E },
         children: [
-            (0, i.jsx)(e6, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
+            (0, i.jsx)(e9, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
             (0, i.jsx)(c.F, {
                 component: v,
                 children: (0, i.jsx)("div", {
                     className: e$.rf,
                     children:
                         null != t
-                            ? (0, i.jsx)(e9, { application: t }, t.id)
+                            ? (0, i.jsx)(e8, { application: t }, t.id)
                             : (0, i.jsx)("div", { className: e$.TG, children: (0, i.jsx)(u.y, { className: e$.u1 }) }),
                 }),
             }),
         ],
     });
 }
-function e9(e) {
+function e8(e) {
     let { application: t } = e,
         n = (function (e) {
             let t = e.id,

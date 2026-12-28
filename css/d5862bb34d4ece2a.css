@@ -1,3 +1,11 @@
+.bar_tAD8cM {
+    align-items: center;
+    display: flex;
+    gap: var(--space-xs);
+    height: var(--custom-channel-textarea-text-area-height, 44px);
+    width: 176px
+}
+
 .ring_Ijm7gI {
     border-radius: inherit;
     box-shadow: inset 0 0 0 2px var(--background-brand), 0 0 var(--space-12) var(--background-brand);
@@ -653,4 +661,4 @@
     color: var(--interactive-text-hover)
 }
 
-/*# sourceMappingURL=90818ce48a802cd1.css.map*/
+/*# sourceMappingURL=d5862bb34d4ece2a.css.map*/
