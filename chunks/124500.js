@@ -31,10 +31,10 @@ function _() {
             let { demoteStoppedMainSlotConjureFrame: t } = await Promise.all([
                 n.e(562112),
                 n.e(966021),
-                n.e(891559),
+                n.e(973902),
                 n.e(116694),
                 n.e(714133),
-            ]).then(n.bind(n, 240666));
+            ]).then(n.bind(n, 771293));
             t(e);
         })(e.id);
 }
@@ -44,10 +44,10 @@ async function E(e) {
     let { closeBackgroundedConjureAppFrames: s } = await Promise.all([
         n.e(562112),
         n.e(966021),
-        n.e(891559),
+        n.e(973902),
         n.e(116694),
         n.e(714133),
-    ]).then(n.bind(n, 240666));
+    ]).then(n.bind(n, 771293));
     s(t, r);
 }
 let f = new c();

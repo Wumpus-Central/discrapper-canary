@@ -9,15 +9,15 @@ var a = t(477900),
     c = t(834040),
     d = t(834730),
     m = t(821609),
-    g = t(789645),
-    f = t(429582),
+    f = t(789645),
+    g = t(429582),
     h = t(429913),
     p = t(747180),
     x = t(343030),
     v = t(91242),
     A = t(284468),
-    j = t(11411),
-    b = t(944100),
+    b = t(11411),
+    j = t(944100),
     C = t(682163),
     S = t(457864),
     T = t(699426),
@@ -25,10 +25,10 @@ var a = t(477900),
     N = t(131872),
     k = t(231164),
     w = t(246709),
-    E = t(71393),
-    M = t(186111),
+    M = t(71393),
+    E = t(186111),
     y = t(919417),
-    F = t(240666),
+    F = t(771293),
     D = t(358618),
     G = t(983851),
     L = t(625180),
@@ -56,7 +56,7 @@ var O = t(506868),
 function V(e) {
     let { frame: n, applicationName: t, interactive: l, shown: r, snapping: s } = e,
         o = (0, p.A)(n.surface),
-        m = (0, i.bG)([E.A], () => E.A.getGuild(o), [o]);
+        m = (0, i.bG)([M.A], () => M.A.getGuild(o), [o]);
     return (0, a.jsxs)(N.A, {
         shown: r,
         snapping: s,
@@ -104,7 +104,7 @@ function J(e) {
         C = (0, i.bG)([v.A], () => (0, X.ny)(v.A.getFrame(n)), [n]),
         S = (0, h.h)(C?.applicationId)?.name ?? "",
         T = (0, O.Gl)(n),
-        N = l.useSyncExternalStore(b.A.subscribe, () => b.A.getFrameEntry(n)?.container ?? null),
+        N = l.useSyncExternalStore(j.A.subscribe, () => j.A.getFrameEntry(n)?.container ?? null),
         k = l.useRef(null);
     return (l.useEffect(() => {
         if (null == N) return;
@@ -151,7 +151,7 @@ function J(e) {
                           (0, a.jsx)(V, { frame: C, applicationName: S, interactive: T, shown: d, snapping: p }),
                           (0, a.jsxs)("div", {
                               className: s()(H.VH, K.a8),
-                              [f.KQ]: "",
+                              [g.KQ]: "",
                               children: [
                                   T
                                       ? null
@@ -168,7 +168,7 @@ function J(e) {
                                                     (e.preventDefault(), (0, F.returnToConjureFrameSurface)(C));
                                             },
                                         }),
-                                  (0, a.jsx)(j.A, {
+                                  (0, a.jsx)(b.A, {
                                       frameId: C.id,
                                       level: x.A.AboveAppContent,
                                       className: H.Z7,
@@ -176,7 +176,7 @@ function J(e) {
                                           children: [
                                               (0, a.jsx)(I.A, {
                                                   label: z.intl.string(z.t.VkMnR2),
-                                                  icon: g.XSmallIcon,
+                                                  icon: f.XSmallIcon,
                                                   onClick: () => (0, A.A)(C.id),
                                                   className: s()(H.Gz, H.ou, { [H.SP]: d }, e),
                                               }),
@@ -195,7 +195,7 @@ function Z(e) {
     return (0, a.jsx)("div", {
         className: H.tF,
         "aria-hidden": !0,
-        children: (0, a.jsx)(j.A, { frameId: n, level: x.A.Backstage, allowBackgroundAudio: !0, className: H.Z7 }),
+        children: (0, a.jsx)(b.A, { frameId: n, level: x.A.Backstage, allowBackgroundAudio: !0, className: H.Z7 }),
     });
 }
 function Q(e) {
@@ -204,7 +204,7 @@ function Q(e) {
         { maxX: r, maxY: o, appContext: u, floatingPictureInPicture: c } = e,
         d = (0, O.DU)();
     (0, O.W4)(d);
-    let { shown: m, hidden: g } =
+    let { shown: m, hidden: f } =
             ((n = (0, y.sI)()),
             (t = (0, i.yK)(
                 [v.A],
@@ -216,10 +216,10 @@ function Q(e) {
                 [d, n],
             )),
             l.useMemo(() => ({ shown: d.filter((e) => !t.includes(e)), hidden: t }), [d, t])),
-        f = (0, i.bG)([M.A], () => M.A.hasLayers()),
+        g = (0, i.bG)([E.A], () => E.A.hasLayers()),
         [h, p] = l.useState(() => new Map()),
         [x, A] = l.useState(() => new Map()),
-        [j, b] = l.useState(!1),
+        [b, j] = l.useState(!1),
         C = l.useRef(!1),
         I = l.useCallback((e, n) => {
             p((t) => new Map(t).set(e, n));
@@ -228,18 +228,18 @@ function Q(e) {
             A((t) => (t.get(e) === n ? t : new Map(t).set(e, n)));
         }, []),
         k = (0, w.A)(40),
-        { handleDragStart: E } = k,
+        { handleDragStart: M } = k,
         F = l.useCallback(() => {
-            ((C.current = !0), b(!0), E());
-        }, [E]),
+            ((C.current = !0), j(!0), M());
+        }, [M]),
         D = l.useCallback(() => {
-            (b(!1),
+            (j(!1),
                 setTimeout(() => {
                     C.current = !1;
                 }, 0));
         }, []),
         G = l.useCallback(() => C.current, []);
-    if (0 === m.length && 0 === g.length) return null;
+    if (0 === m.length && 0 === f.length) return null;
     let L = new Map();
     return (
         null != c && c.height > 0 && L.set(c.position, c.height + 8),
@@ -247,7 +247,7 @@ function Q(e) {
             children: [
                 (0, a.jsx)(T.Ay, {
                     children: (0, a.jsx)("div", {
-                        className: s()(_._I, { [_.cB]: j }),
+                        className: s()(_._I, { [_.cB]: b }),
                         children: m.map((e) => {
                             let n = h.get(e) ?? U.CUs.BOTTOM_RIGHT,
                                 t = L.get(n) ?? 0,
@@ -260,7 +260,7 @@ function Q(e) {
                                     id: e,
                                     className: s()(H.x, { [H.yo]: k.isToolbarShown(e) }),
                                     position: n,
-                                    hidden: f,
+                                    hidden: g,
                                     appContext: u,
                                     maxX: r,
                                     maxY: o,
@@ -290,7 +290,7 @@ function Q(e) {
                         }),
                     }),
                 }),
-                g.map((e) => (0, a.jsx)(Z, { frameId: e }, e)),
+                f.map((e) => (0, a.jsx)(Z, { frameId: e }, e)),
             ],
         })
     );

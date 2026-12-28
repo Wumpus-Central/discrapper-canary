@@ -51,8 +51,8 @@ n.d(
                                 if (t.intent !== m.sV.INLINE) return void v();
                                 let { returnToConjureFrameSurface: e } = await Promise.all([
                                     n.e(562112),
-                                    n.e(891559),
-                                ]).then(n.bind(n, 240666));
+                                    n.e(973902),
+                                ]).then(n.bind(n, 771293));
                                 e(t) || v();
                             },
                             preventIdleComponent: _.A,
