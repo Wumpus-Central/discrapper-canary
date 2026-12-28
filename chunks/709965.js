@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701444, Version Hash: 4857f43e73ea9e4e44a6625820d22a0f997f30fa`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701455, Version Hash: 377a6fb99fd920a75990ced6346654480f8204d6`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701444";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701455";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3384,7 +3384,7 @@ let rL = (0, rn.Fe)({
                 n.e(948312),
                 n.e(938812),
                 n.e(82240),
-                n.e(933825),
+                n.e(253794),
                 n.e(962092),
                 n.e(177119),
                 n.e(12613),
@@ -4081,7 +4081,7 @@ let rL = (0, rn.Fe)({
                 n.e(16369),
                 n.e(938812),
                 n.e(82240),
-                n.e(933825),
+                n.e(253794),
                 n.e(526354),
             ]).then(n.bind(n, 334123)),
         webpackId: 334123,
@@ -19197,7 +19197,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701444" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701455" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -24035,7 +24035,7 @@ let Nu = (0, t$.Fe)({
                 n.e(16369),
                 n.e(938812),
                 n.e(82240),
-                n.e(933825),
+                n.e(253794),
                 n.e(104438),
                 n.e(203379),
             ]).then(n.bind(n, 703465)),
