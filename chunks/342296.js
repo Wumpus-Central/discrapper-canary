@@ -27,16 +27,17 @@ function I(e) {
             avatarUrl: m,
             preload: g,
             renderPopout: T,
-            onRequestOpen: S,
-            onRequestClose: N,
-            onClosePopout: C,
-            shouldShow: O,
-            shouldPreload: R = !0,
-            ignoreModalClicks: y = !0,
-            ...L
+            renderPreviewActivity: S,
+            onRequestOpen: N,
+            onRequestClose: C,
+            onClosePopout: O,
+            shouldShow: R,
+            shouldPreload: y = !0,
+            ignoreModalClicks: L = !0,
+            ...b
         } = e,
-        b = r.useRef(void 0),
-        D = r.useCallback(
+        D = r.useRef(void 0),
+        v = r.useCallback(
             () =>
                 null != g
                     ? g()
@@ -49,10 +50,10 @@ function I(e) {
                       }),
             [g, a, n, m, s, d],
         ),
-        v = r.useCallback(
+        P = r.useCallback(
             (e) =>
-                ((b.current = Date.now()), null != T)
-                    ? T(e, b.current)
+                ((D.current = Date.now()), null != T)
+                    ? T(e, D.current)
                     : (0, i.jsx)(c.A, {
                           ...e,
                           user: n,
@@ -64,23 +65,24 @@ function I(e) {
                           disableUserProfileLink: h,
                           newAnalyticsLocations: I,
                           appContext: p,
-                          openedAt: b.current,
+                          openedAt: D.current,
+                          renderPreviewActivity: S,
                           closePopout: () => {
-                              (e.closePopout(), C?.());
+                              (e.closePopout(), O?.());
                           },
                       }),
-            [n, a, T, s, d, A, E, h, I, p, C],
+            [n, a, T, s, d, A, E, h, I, p, S, O],
         );
     return (0, i.jsx)(l.Y, {
         popoutKey: _.KM,
-        shouldShow: O,
-        preload: R ? D : void 0,
+        shouldShow: R,
+        preload: y ? v : void 0,
         loadingComponent: (0, o.Zm)(),
-        renderPopout: v,
-        onRequestOpen: S,
-        onRequestClose: N,
-        ignoreModalClicks: y,
-        ...L,
+        renderPopout: P,
+        onRequestOpen: N,
+        onRequestClose: C,
+        ignoreModalClicks: L,
+        ...b,
         children: t,
     });
 }

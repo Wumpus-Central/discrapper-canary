@@ -20,28 +20,38 @@ function c(e) {
     return t.filter((t) => t.applicationId === e && d(t.surface));
 }
 let _ = new Map();
+function E(e) {
+    let t = c(e),
+        n = _.get(e);
+    return (
+        t.find((e) => {
+            let { id: t } = e;
+            return t === n;
+        }) ??
+        t.find(s.x1) ??
+        t[0]
+    );
+}
+function f(e) {
+    return r.A.getFrame((0, s.VA)(e, o));
+}
 n.d(
     t,
     {},
     {
         Mm: c,
+        NB: function (e) {
+            let t = E(e);
+            if ((0, s.x1)(t)) return t;
+            let n = f(e);
+            return (0, s.x1)(n)
+                ? n
+                : r.A.getAllFrames().find((t) => (0, s.x1)(t) && t.applicationId === e && t.surface.type === i.U.MAIN);
+        },
         Op: u,
         Q5: d,
-        Rc: function (e) {
-            let t = c(e),
-                n = _.get(e);
-            return (
-                t.find((e) => {
-                    let { id: t } = e;
-                    return t === n;
-                }) ??
-                t.find(s.x1) ??
-                t[0]
-            );
-        },
-        Th: function (e) {
-            return r.A.getFrame((0, s.VA)(e, o));
-        },
+        Rc: E,
+        Th: f,
         UT: function (e) {
             return e.surface.type === i.U.OVERLAY && "0" === e.surface.ticketChannelId;
         },

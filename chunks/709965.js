@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701508, Version Hash: 4b34fae04589b0b97b4eba7ff85ac4477c0de4d3`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701523, Version Hash: 610acd448750e5f90df447a1e26d3d43184c8c87`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701508";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701523";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2876,7 +2876,7 @@ let rL = (0, rn.Fe)({
                 n.e(280601),
                 n.e(439414),
                 n.e(96228),
-                n.e(903683),
+                n.e(321990),
                 n.e(733869),
                 n.e(303425),
                 n.e(312254),
@@ -2911,7 +2911,7 @@ let rL = (0, rn.Fe)({
                 n.e(727797),
                 n.e(306490),
                 n.e(657874),
-                n.e(372658),
+                n.e(508842),
                 n.e(782963),
                 n.e(376500),
                 n.e(52317),
@@ -3389,7 +3389,7 @@ let rL = (0, rn.Fe)({
                 n.e(272326),
                 n.e(938812),
                 n.e(82240),
-                n.e(983e3),
+                n.e(335577),
                 n.e(962092),
                 n.e(177119),
                 n.e(12613),
@@ -3595,7 +3595,7 @@ let rL = (0, rn.Fe)({
                 n.e(280601),
                 n.e(439414),
                 n.e(96228),
-                n.e(903683),
+                n.e(321990),
                 n.e(733869),
                 n.e(303425),
                 n.e(312254),
@@ -3630,7 +3630,7 @@ let rL = (0, rn.Fe)({
                 n.e(727797),
                 n.e(306490),
                 n.e(657874),
-                n.e(372658),
+                n.e(508842),
                 n.e(782963),
                 n.e(376500),
                 n.e(398258),
@@ -4091,7 +4091,7 @@ let rL = (0, rn.Fe)({
                 n.e(272326),
                 n.e(938812),
                 n.e(82240),
-                n.e(983e3),
+                n.e(335577),
                 n.e(526354),
             ]).then(n.bind(n, 334123)),
         webpackId: 334123,
@@ -19219,7 +19219,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701508" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701523" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -23582,7 +23582,7 @@ let Nu = (0, t$.Fe)({
                 n.e(280601),
                 n.e(439414),
                 n.e(96228),
-                n.e(903683),
+                n.e(321990),
                 n.e(733869),
                 n.e(303425),
                 n.e(312254),
@@ -23617,7 +23617,7 @@ let Nu = (0, t$.Fe)({
                 n.e(727797),
                 n.e(306490),
                 n.e(657874),
-                n.e(372658),
+                n.e(508842),
                 n.e(782963),
                 n.e(376500),
                 n.e(398258),
@@ -24080,7 +24080,7 @@ let Nu = (0, t$.Fe)({
                 n.e(272326),
                 n.e(938812),
                 n.e(82240),
-                n.e(983e3),
+                n.e(335577),
                 n.e(104438),
                 n.e(203379),
             ]).then(n.bind(n, 703465)),
@@ -39359,111 +39359,140 @@ let Dh = ["1402418171662569542"],
                     );
                 if (null == n && No.z4.IPC === t.transport)
                     throw new yY.A({ errorCode: V.Lw6.INVALID_COMMAND }, "nonzero pid required");
-                let l = t.application.id ?? void 0;
+                let l = t.application.id ?? void 0,
+                    o = s ?? (t.transport === No.z4.POST_MESSAGE ? (0, y$.we)(t) : null),
+                    d = s?.frame ?? ((0, bf.A)(t) ? (0, Lq.A)(t) : null),
+                    u =
+                        null != d &&
+                        null != l &&
+                        d.applicationId === l &&
+                        (!!((0, Cr.Q5)(d.surface) || (0, Cr.UT)(d)) ||
+                            (d.surface.type === y9.U.MAIN &&
+                                (d.applicationId === Ci.A.getBuilderPreviewApplicationId() ||
+                                    a8.Ay.findProjectByApplicationId(l)?.preview_application_id === l)));
                 if (null == i)
                     return (
-                        G.h.dispatch({
-                            type: "LOCAL_ACTIVITY_UPDATE",
-                            socketId: t.id,
-                            pid: n,
-                            applicationId: l,
-                            activity: i,
-                        }),
+                        u
+                            ? G.h.dispatch({
+                                  type: "CONJURE_PREVIEW_ACTIVITY_UPDATE",
+                                  socketId: t.id,
+                                  applicationId: l,
+                                  frameId: d?.id,
+                                  activity: null,
+                              })
+                            : G.h.dispatch({
+                                  type: "LOCAL_ACTIVITY_UPDATE",
+                                  socketId: t.id,
+                                  pid: n,
+                                  applicationId: l,
+                                  activity: i,
+                              }),
                         null
                     );
-                let o = {},
-                    d = b7(s ?? (t.transport === No.z4.POST_MESSAGE ? (0, y$.we)(t) : null));
-                null != d && (o.channel_id = d);
-                let { buttons: u, ...c } = i,
-                    _ = { ...c, name: c.name ?? t.application.name, type: c.type ?? cX.$.PLAYING };
-                _.application_id = l;
-                let E = t.transport === No.z4.POST_MESSAGE;
-                _.platform = E ? CC.y.EMBEDDED : CC.y.DESKTOP;
-                let f = nh.A.getApplication(l ?? void 0),
-                    A = _.instance ?? !1,
-                    h = _.party?.privacy;
-                (delete _.instance, delete _.party?.privacy);
-                let I = (0, Df.E)(_, A, E, null != f && (0, DA.VS)(f) && E, h);
-                I > 0 && (_.flags = I);
-                let { assets: p, party: m, secrets: g, timestamps: T } = _;
-                if (null != g) {
+                let c = {},
+                    _ = b7(o);
+                null != _ && (c.channel_id = _);
+                let { buttons: E, ...f } = i,
+                    A = { ...f, name: f.name ?? t.application.name, type: f.type ?? cX.$.PLAYING };
+                A.application_id = l;
+                let h = t.transport === No.z4.POST_MESSAGE;
+                A.platform = h ? CC.y.EMBEDDED : CC.y.DESKTOP;
+                let I = nh.A.getApplication(l ?? void 0),
+                    p = A.instance ?? !1,
+                    m = A.party?.privacy;
+                (delete A.instance, delete A.party?.privacy);
+                let g = (0, Df.E)(A, p, h, null != I && (0, DA.VS)(I) && h, m);
+                g > 0 && (A.flags = g);
+                let { assets: T, party: S, secrets: N, timestamps: C } = A;
+                if (null != N) {
                     let e = iG()
-                        .values(g)
+                        .values(N)
                         .filter((e) => null != e && "" !== e);
-                    if (null != m && iG().intersection(e, [m.id]).length > 0 && (null == l || !Dh.includes(l)))
+                    if (null != S && iG().intersection(e, [S.id]).length > 0 && (null == l || !Dh.includes(l)))
                         throw new yY.A(
                             { errorCode: V.Lw6.INVALID_ACTIVITY_SECRET },
                             "secrets cannot match the party id",
                         );
                     if (iG().uniq(e).length < e.length)
                         throw new yY.A({ errorCode: V.Lw6.INVALID_ACTIVITY_SECRET }, "secrets must be unique");
-                    if (null != u)
+                    if (null != E)
                         throw new yY.A(
                             { errorCode: V.Lw6.INVALID_ACTIVITY_SECRET },
                             "secrets cannot currently be sent with buttons",
                         );
                 }
                 if (
-                    (null != u && ((o.button_urls = u.map((e) => e.url)), (_.buttons = u.map((e) => e.label))),
-                    (_.metadata = o),
-                    null != T)
+                    (null != E && ((c.button_urls = E.map((e) => e.url)), (A.buttons = E.map((e) => e.label))),
+                    (A.metadata = c),
+                    null != C)
                 )
                     for (let e of ["start", "end"]) {
-                        let t = T[e];
+                        let t = C[e];
                         null != t &&
                             Date.now().toString().length - t.toString().length > 2 &&
-                            (T[e] = Math.floor(t * iE.A.Millis.SECOND));
+                            (C[e] = Math.floor(t * iE.A.Millis.SECOND));
                     }
-                if (null != p) {
+                if (null != T) {
                     if (null == l) throw new yY.A({ errorCode: V.Lw6.INVALID_COMMAND }, "No application.");
-                    let [e, t, n] = await (0, _r.RG)(l, [p.large_image, p.small_image, p.invite_cover_image]);
-                    (null != e ? (p.large_image = e) : delete p.large_image,
-                        null != t ? (p.small_image = t) : delete p.small_image,
-                        null != n ? (p.invite_cover_image = n) : delete p.invite_cover_image);
+                    let [e, t, n] = await (0, _r.RG)(l, [T.large_image, T.small_image, T.invite_cover_image]);
+                    (null != e ? (T.large_image = e) : delete T.large_image,
+                        null != t ? (T.small_image = t) : delete T.small_image,
+                        null != n ? (T.invite_cover_image = n) : delete T.invite_cover_image);
                 }
                 if (!r()) return null;
+                if (u)
+                    return (
+                        G.h.dispatch({
+                            type: "CONJURE_PREVIEW_ACTIVITY_UPDATE",
+                            socketId: t.id,
+                            applicationId: l,
+                            frameId: d?.id,
+                            activity: A,
+                        }),
+                        A
+                    );
                 G.h.dispatch({
                     type: "LOCAL_ACTIVITY_UPDATE",
                     socketId: t.id,
                     pid: n,
                     applicationId: l,
-                    activity: _,
-                    partyPrivacy: h,
+                    activity: A,
+                    partyPrivacy: m,
                 });
-                let S = {
+                let O = {
                     application_id: t.application.id,
-                    type: _.type,
-                    name: _.name,
-                    status_display_type: _.status_display_type,
-                    details: _.details ?? "",
-                    state: _.state ?? "",
-                    large_text: p?.large_text,
-                    small_text: p?.small_text,
-                    button_1_label: u?.[0]?.label,
-                    button_2_label: u?.[1]?.label,
-                    party_privacy: null != m ? (h ?? V.KIY.PRIVATE) : void 0,
-                    instance: A,
+                    type: A.type,
+                    name: A.name,
+                    status_display_type: A.status_display_type,
+                    details: A.details ?? "",
+                    state: A.state ?? "",
+                    large_text: T?.large_text,
+                    small_text: T?.small_text,
+                    button_1_label: E?.[0]?.label,
+                    button_2_label: E?.[1]?.label,
+                    party_privacy: null != S ? (m ?? V.KIY.PRIVATE) : void 0,
+                    instance: p,
                     has_urls:
-                        null != _.state_url ||
-                        null != _.details_url ||
-                        _.assets?.large_url != null ||
-                        _.assets?.small_url != null,
+                        null != A.state_url ||
+                        null != A.details_url ||
+                        A.assets?.large_url != null ||
+                        A.assets?.small_url != null,
                 };
                 for (let e of ["start", "end"]) {
-                    let t = T?.[e];
+                    let t = C?.[e];
                     if (null != t) {
                         let n = new Date(t);
-                        Number.isNaN(n.getTime()) || (S[e] = n.toISOString());
+                        Number.isNaN(n.getTime()) || (O[e] = n.toISOString());
                     }
                 }
                 return (
-                    null != g && ((S.has_match_secret = null != g.match), (S.has_join_secret = null != g.join)),
-                    null != p &&
-                        (S.has_images = null != p.large_image || null != p.small_image || null != p.invite_cover_image),
-                    null != m &&
-                        ((S.party_max = null != m.size && m.size[1] > 0 ? m.size[1] : void 0), (S.party_id = m.id)),
-                    K.default.track(V.HAw.ACTIVITY_UPDATED, S),
-                    _
+                    null != N && ((O.has_match_secret = null != N.match), (O.has_join_secret = null != N.join)),
+                    null != T &&
+                        (O.has_images = null != T.large_image || null != T.small_image || null != T.invite_cover_image),
+                    null != S &&
+                        ((O.party_max = null != S.size && S.size[1] > 0 ? S.size[1] : void 0), (O.party_id = S.id)),
+                    K.default.track(V.HAw.ACTIVITY_UPDATED, O),
+                    A
                 );
             },
         }),

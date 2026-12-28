@@ -208,6 +208,14 @@ s.d(
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(JSON.stringify({ type: "builder_closed" }));
             }
+            sendPreviewActivity(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) return !1;
+                try {
+                    return (this.socket.send(JSON.stringify({ type: "preview_activity", activity: e })), !0);
+                } catch {
+                    return !1;
+                }
+            }
             sendRestartSandbox() {
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(JSON.stringify({ type: "restart_sandbox" }));

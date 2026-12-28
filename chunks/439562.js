@@ -32,8 +32,8 @@ var s = l(477900),
     R = l(915614),
     F = l(439053),
     S = l(312381),
-    L = l(946356),
-    w = l(587168),
+    w = l(946356),
+    L = l(587168),
     G = l(193738),
     M = l(713608),
     V = l(474196),
@@ -94,7 +94,7 @@ function ep(e) {
               onClick: async function () {
                   (await (0, ea.D)("user_profile_popout"), i?.());
               },
-              children: (0, s.jsxs)(L.A.Overlay, {
+              children: (0, s.jsxs)(w.A.Overlay, {
                   className: ec.vW,
                   children: [
                       (0, s.jsx)("div", {
@@ -149,7 +149,7 @@ var eA = l(922590),
     eR = l(828150),
     eF = l(996988),
     eS = l(47453);
-function eL(e) {
+function ew(e) {
     let {
             user: i,
             currentUser: l,
@@ -159,17 +159,18 @@ function eL(e) {
             onOpenProfile: t,
             channelId: a,
             onClose: u,
+            renderPreviewActivity: c,
         } = e,
-        c = N.Ay.useName(r?.id, a, i),
-        { relationshipType: p, originApplicationId: A } = (0, d.cf)([ef.A], () => ({
+        p = N.Ay.useName(r?.id, a, i),
+        { relationshipType: A, originApplicationId: x } = (0, d.cf)([ef.A], () => ({
             relationshipType: ef.A.getRelationshipType(i.id),
             originApplicationId: ef.A.getOriginApplicationId(i.id),
         })),
-        x = (0, eA.fi)(i.id),
-        f = (0, d.bG)([eh.A], () => eh.A.hidePersonalInformation),
-        h = i.id === l.id,
-        j = n?.widgets != null && n.widgets.length > 0,
-        I = (0, ej.TW)(l);
+        f = (0, eA.fi)(i.id),
+        h = (0, d.bG)([eh.A], () => eh.A.hidePersonalInformation),
+        j = i.id === l.id,
+        I = n?.widgets != null && n.widgets.length > 0,
+        P = (0, ej.TW)(l);
     return (0, s.jsxs)(ei.Ip, {
         fade: !0,
         className: eS.rf,
@@ -178,21 +179,21 @@ function eL(e) {
             (0, s.jsx)(eE.Ay, {
                 user: i,
                 guildId: r?.id,
-                displayName: c,
+                displayName: p,
                 onClickName: t,
-                displayNameTrailing: f ? null : (0, s.jsx)(ek.A, { userId: i.id, isVisible: o, onOpenProfile: t }),
+                displayNameTrailing: h ? null : (0, s.jsx)(ek.A, { userId: i.id, isVisible: o, onOpenProfile: t }),
                 pronouns: n?.pronouns,
                 onClose: u,
-                usernameIcon: i.hasAvatarForGuild(r?.id) && (0, s.jsx)(e_.A, { user: i, nickname: c }),
+                usernameIcon: i.hasAvatarForGuild(r?.id) && (0, s.jsx)(e_.A, { user: i, nickname: p }),
                 trailing: (0, s.jsx)(eI.A, { displayProfile: n, themeType: eF.d.POPOUT, onClose: u }),
             }),
-            p === K.eA$.PENDING_INCOMING &&
-                (0, s.jsx)(L.A.Overlay, {
-                    children: (0, s.jsx)(ey.A, { user: i, guildId: r?.id, channelId: a, applicationId: A }),
+            A === K.eA$.PENDING_INCOMING &&
+                (0, s.jsx)(w.A.Overlay, {
+                    children: (0, s.jsx)(ey.A, { user: i, guildId: r?.id, channelId: a, applicationId: x }),
                 }),
-            x.map((e) =>
+            f.map((e) =>
                 (0, s.jsx)(
-                    L.A.Overlay,
+                    w.A.Overlay,
                     {
                         children: (0, s.jsx)(ey.A, {
                             user: i,
@@ -205,11 +206,11 @@ function eL(e) {
                 ),
             ),
             (0, s.jsx)(ev.A, { user: i }),
-            !h && (0, s.jsx)(eO.A, { user: i, onOpenProfile: (e) => t?.({ tabSection: e }) }),
-            n?.private && (0, s.jsx)(L.A.Overlay, { children: (0, s.jsx)(eg.A, { username: c }) }),
-            h && (0, s.jsx)(eP.A, { isPremiumUser: I, onInteraction: u }),
+            !j && (0, s.jsx)(eO.A, { user: i, onOpenProfile: (e) => t?.({ tabSection: e }) }),
+            n?.private && (0, s.jsx)(w.A.Overlay, { children: (0, s.jsx)(eg.A, { username: p }) }),
+            j && (0, s.jsx)(eP.A, { isPremiumUser: P, onInteraction: u }),
             i.isProvisional
-                ? (0, s.jsx)(L.A.Overlay, {
+                ? (0, s.jsx)(w.A.Overlay, {
                       className: eS.Nr,
                       children: (0, s.jsx)(eC.A, {
                           heading: J.intl.string(J.t.Iyka0U),
@@ -218,16 +219,18 @@ function eL(e) {
                           children: (0, s.jsx)(ex.T, { userId: i.id }),
                       }),
                   })
-                : (0, s.jsx)(eU.A, { userId: i.id, userBio: n?.bio, hidePersonalInformation: f, onClose: u }),
+                : (0, s.jsx)(eU.A, { userId: i.id, userBio: n?.bio, hidePersonalInformation: h, onClose: u }),
             (0, s.jsx)(eR.A, { user: i, onOpenProfile: t }),
-            j && (0, s.jsx)(eT.A, { user: i, widgets: n?.widgets, onOpenUserProfileModal: t }),
-            (0, s.jsx)(eN.A, { user: i, currentUser: l, guildId: r?.id, onOpenUserProfileModal: t, onClose: u }),
-            h && (0, s.jsx)(ep, { onClose: u }),
+            I && (0, s.jsx)(eT.A, { user: i, widgets: n?.widgets, onOpenUserProfileModal: t }),
+            null != c
+                ? c(u)
+                : (0, s.jsx)(eN.A, { user: i, currentUser: l, guildId: r?.id, onOpenUserProfileModal: t, onClose: u }),
+            j && (0, s.jsx)(ep, { onClose: u }),
             null != r && (0, s.jsx)(eb.A, { userId: i.id, guild: r }),
         ],
     });
 }
-var ew = l(74525),
+var eL = l(74525),
     eG = l(518477),
     eM = l(207634);
 function eV(e) {
@@ -246,76 +249,77 @@ function eV(e) {
             appContext: X,
             disableAutoFocus: $ = !1,
             onClickContainer: ei,
+            renderPreviewActivity: el,
         } = e,
-        { analyticsLocations: el } = (0, x.Ay)([...q, A.A.USER_PROFILE_POPOUT]),
-        es = (0, g.aL)(),
-        en = (0, T.pb)({ layout: "POPOUT", userId: i.id, guildId: M, channelId: V, messageId: z, roleId: B }),
-        er = (0, d.bG)([C.A], () => (null != M ? C.A.getGuild(M) : null)),
-        ed = n.useMemo(() => (null != M ? { [M]: [i.id] } : {}), [M, i.id]);
-    (0, p.Eq)(ed, "UserProfilePopout");
-    let eo = n.useRef(null),
-        et = (0, k.Ay)(i.id, M);
-    (0, v.A)(el, et, eG.R7.POPOUT);
-    let { isHoveringOrFocusing: ea, isHovering: eu } = (0, y.A)(eo),
-        ec = (0, U.fC)(),
-        ep = (0, j.A)(et?.profileFrame?.skuId),
-        eA = (0, h.A)(et?.profileFrame?.skuId);
-    (0, I.A)({ skuId: et?.profileFrame?.skuId, openedAt: D, context: en, analyticsLocations: el });
-    let ex = (0, o.z)({ opacity: +(null != ec.interactionType), config: { duration: 150 } });
+        { analyticsLocations: es } = (0, x.Ay)([...q, A.A.USER_PROFILE_POPOUT]),
+        en = (0, g.aL)(),
+        er = (0, T.pb)({ layout: "POPOUT", userId: i.id, guildId: M, channelId: V, messageId: z, roleId: B }),
+        ed = (0, d.bG)([C.A], () => (null != M ? C.A.getGuild(M) : null)),
+        eo = n.useMemo(() => (null != M ? { [M]: [i.id] } : {}), [M, i.id]);
+    (0, p.Eq)(eo, "UserProfilePopout");
+    let et = n.useRef(null),
+        ea = (0, k.Ay)(i.id, M);
+    (0, v.A)(es, ea, eG.R7.POPOUT);
+    let { isHoveringOrFocusing: eu, isHovering: ec } = (0, y.A)(et),
+        ep = (0, U.fC)(),
+        eA = (0, j.A)(ea?.profileFrame?.skuId),
+        ex = (0, h.A)(ea?.profileFrame?.skuId);
+    (0, I.A)({ skuId: ea?.profileFrame?.skuId, openedAt: D, context: er, analyticsLocations: es });
+    let ef = (0, o.z)({ opacity: +(null != ep.interactionType), config: { duration: 150 } });
     n.useEffect(() => {
-        H?.(eo?.current);
-    }, [eo, H, ep?.skuId]);
-    let ef = n.useRef(null),
-        eh = i.id === l.id,
-        ej = n.useMemo(() => (0, O.A)(), []);
-    function eI(e) {
+        H?.(et?.current);
+    }, [et, H, eA?.skuId]);
+    let eh = n.useRef(null),
+        ej = i.id === l.id,
+        eI = n.useMemo(() => (0, O.A)(), []);
+    function eP(e) {
         (W?.(),
-            es.dispatch(K.jej.POPOUT_CLOSE),
+            en.dispatch(K.jej.POPOUT_CLOSE),
             (0, _.openUserProfileModal)({
-                sourceAnalyticsLocations: el,
+                sourceAnalyticsLocations: es,
                 hideRestrictedProfile: !0,
-                customStatusPrompt: ej,
-                ...en,
+                customStatusPrompt: eI,
+                ...er,
                 ...e,
                 appContext: X,
             }));
     }
-    let eP = $ ? "div" : a.l,
-        em = (0, m.GV)(),
-        ey = N.Ay.useName(er?.id, V, i);
+    let em = $ ? "div" : a.l,
+        ey = (0, m.GV)(),
+        eO = N.Ay.useName(ed?.id, V, i);
     return (0, s.jsx)(x.f5, {
-        value: el,
+        value: es,
         children: (0, s.jsx)(T.of, {
-            value: en,
+            value: er,
             openedAt: D,
-            fetchStartedAt: et?.fetchStartedAt,
-            fetchEndedAt: et?.fetchEndedAt,
-            isLoaded: et?.isLoaded,
+            fetchStartedAt: ea?.fetchStartedAt,
+            fetchEndedAt: ea?.fetchEndedAt,
+            isLoaded: ea?.isLoaded,
             children: (0, s.jsx)(U.Hl, {
-                value: ec,
-                children: (0, s.jsxs)(eP, {
-                    ref: eo,
-                    "aria-labelledby": em,
+                value: ep,
+                children: (0, s.jsxs)(em, {
+                    ref: et,
+                    "aria-labelledby": ey,
                     onClick: ei,
                     children: [
                         (0, s.jsx)(u.A, {
-                            children: (0, s.jsx)(c.H, { id: em, children: J.intl.format(J.t.KRe1Fk, { name: ey }) }),
+                            children: (0, s.jsx)(c.H, { id: ey, children: J.intl.format(J.t.KRe1Fk, { name: eO }) }),
                         }),
                         (0, s.jsx)(c.F, {
-                            children: (0, s.jsxs)(L.A, {
+                            children: (0, s.jsxs)(w.A, {
                                 user: i,
-                                displayProfile: et,
+                                displayProfile: ea,
                                 themeType: eF.d.POPOUT,
                                 className: eS.BK,
-                                isPrivate: et?.private === !0,
+                                isPrivate: ea?.private === !0,
                                 children: [
-                                    et?.private === !0 && (0, s.jsx)(S.A, {}),
-                                    null != ec.interactionType &&
-                                        (0, s.jsx)(r.animated.div, { style: ex, className: eS.tB }),
-                                    (0, s.jsxs)(w.A, {
+                                    ea?.private === !0 && (0, s.jsx)(S.A, {}),
+                                    null != ep.interactionType &&
+                                        (0, s.jsx)(r.animated.div, { style: ef, className: eS.tB }),
+                                    (0, s.jsxs)(L.A, {
                                         children: [
                                             (0, s.jsx)(Q, {
-                                                shouldShowTooltip: null === ec.interactionType,
+                                                shouldShowTooltip: null === ep.interactionType,
                                                 user: i,
                                                 guildId: M,
                                                 channelId: V,
@@ -326,7 +330,7 @@ function eV(e) {
                                             (0, s.jsx)(Z.yo, {
                                                 user: i,
                                                 guildId: M,
-                                                viewProfileItem: eh
+                                                viewProfileItem: ej
                                                     ? void 0
                                                     : Y
                                                       ? null
@@ -334,11 +338,11 @@ function eV(e) {
                                                             id: "view-profile",
                                                             label: J.intl.string(J.t["+Xp3hq"]),
                                                             action: () => {
-                                                                (eI(),
+                                                                (eP(),
                                                                     (0, E.Wn)({
                                                                         action: "PRESS_VIEW_PROFILE",
-                                                                        analyticsLocations: el,
-                                                                        ...en,
+                                                                        analyticsLocations: es,
+                                                                        ...er,
                                                                     }));
                                                             },
                                                         }),
@@ -351,41 +355,42 @@ function eV(e) {
                                         children: [
                                             (0, s.jsx)(R.A, {
                                                 user: i,
-                                                displayProfile: et,
+                                                displayProfile: ea,
                                                 guildId: M,
                                                 themeType: eF.d.POPOUT,
                                             }),
                                             (0, s.jsx)(F.A, { className: eS.oR }),
                                             (0, s.jsx)(b.A, {
                                                 user: i,
-                                                displayProfile: et,
+                                                displayProfile: ea,
                                                 guildId: M,
                                                 channelId: V,
                                                 avatarSize: eM.T[eF.d.POPOUT].avatarSize,
-                                                onOpenProfile: Y ? void 0 : eI,
+                                                onOpenProfile: Y ? void 0 : eP,
                                             }),
                                             (0, s.jsx)(ee.A, {
-                                                ref: ef,
+                                                ref: eh,
                                                 user: i,
                                                 guildId: M,
                                                 channelId: V,
                                                 themeType: eF.d.POPOUT,
                                                 onCloseProfile: W,
-                                                prompt: ej,
+                                                prompt: eI,
                                             }),
                                         ],
                                     }),
-                                    (0, s.jsx)(eL, {
+                                    (0, s.jsx)(ew, {
                                         user: i,
                                         currentUser: l,
-                                        displayProfile: et,
-                                        guild: er,
-                                        isHoveringOrFocusing: null == ec.interactionType && ea,
-                                        onOpenProfile: Y ? void 0 : eI,
+                                        displayProfile: ea,
+                                        guild: ed,
+                                        isHoveringOrFocusing: null == ep.interactionType && eu,
+                                        onOpenProfile: Y ? void 0 : eP,
                                         channelId: V,
                                         onClose: W,
+                                        renderPreviewActivity: el,
                                     }),
-                                    (0, s.jsx)(ew.A, {
+                                    (0, s.jsx)(eL.A, {
                                         user: i,
                                         guildId: M,
                                         channelId: V,
@@ -393,9 +398,9 @@ function eV(e) {
                                         appContext: X,
                                         disableAutoFocus: $,
                                     }),
-                                    et?.profileEffect != null &&
-                                        (0, s.jsx)(f.A, { skuId: et?.profileEffect?.skuId, isHovering: eu }),
-                                    null != ep && (0, s.jsx)(P.A, { frame: ep, fadeIn: eA }),
+                                    ea?.profileEffect != null &&
+                                        (0, s.jsx)(f.A, { skuId: ea?.profileEffect?.skuId, isHovering: ec }),
+                                    null != eA && (0, s.jsx)(P.A, { frame: eA, fadeIn: ex }),
                                 ],
                             }),
                         }),
