@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { TextChannel: () => eP, default: () => ew }));
+(n.r(t), n.d(t, { TextChannel: () => eP, default: () => eV }));
 var i = n(477900),
     l = n(582128),
     s = n(503698),
@@ -34,8 +34,8 @@ var i = n(477900),
     M = n(495867),
     O = n(217366),
     P = n(994500),
-    V = n(543465),
-    w = n(287809),
+    w = n(543465),
+    V = n(287809),
     H = n(435558),
     B = n.n(H),
     k = n(56059),
@@ -153,7 +153,7 @@ function es(e) {
 }
 function er(e) {
     let { thread: t } = e,
-        n = (0, a.bG)([w.default], () => w.default.getUser(t.ownerId)),
+        n = (0, a.bG)([V.default], () => V.default.getUser(t.ownerId)),
         l = (0, $.JO)(t);
     return (0, i.jsxs)(z.D, {
         className: el.nM,
@@ -256,7 +256,7 @@ function ev(e) {
 function eT(e) {
     let { activity: t, embeddedApp: n, channel: l } = e,
         s = Array.from(n.embeddedActivity.userIds),
-        r = (0, a.yK)([w.default], () => s.map((e) => w.default.getUser(e)).filter(eN.Vq));
+        r = (0, a.yK)([V.default], () => s.map((e) => V.default.getUser(e)).filter(eN.Vq));
     return (0, i.jsx)("div", {
         className: ey.ec,
         children: (0, i.jsxs)("div", {
@@ -325,7 +325,7 @@ var ej = n(584960);
 function eL(e) {
     let { channel: t, presenceActivity: n, embeddedApp: l, onAction: s } = e,
         r = Array.from(l.embeddedActivity.userIds),
-        o = (0, a.bG)([w.default], () => w.default.getUser(r[0]));
+        o = (0, a.bG)([V.default], () => V.default.getUser(r[0]));
     return null == o
         ? null
         : (0, i.jsxs)("div", {
@@ -491,7 +491,7 @@ class eP extends ep.Ay {
                 return (n) => (0, i.jsx)(e, { ...n, channel: t, selected: !0 });
             });
         if (t.type === et.rbe.DM) {
-            let l = w.default.getUser(t.getRecipientId());
+            let l = V.default.getUser(t.getRecipientId());
             null != l &&
                 (0, c.L3)(e, async () => {
                     let { default: e } = await Promise.all([
@@ -607,7 +607,6 @@ class eP extends ep.Ay {
                     n.e(381821),
                     n.e(697367),
                     n.e(544058),
-                    n.e(967874),
                     n.e(591377),
                     n.e(899202),
                     n.e(35723),
@@ -674,7 +673,7 @@ class eP extends ep.Ay {
                 isSubscriptionGated: p,
                 embeddedActivitiesCount: S?.length,
             }),
-            V = {
+            w = {
                 className: ec.Ki,
                 channel: e,
                 guild: t,
@@ -697,10 +696,10 @@ class eP extends ep.Ay {
                 iconTooltipText: j ?? void 0,
                 "aria-label": null != j ? `${O}, ${j}` : O,
             },
-            H = this.props.getChannelItemOverrides?.(V),
+            H = this.props.getChannelItemOverrides?.(w),
             B = (0, i.jsxs)("li", {
                 className: r()(this.getClassName(), { [ec.r9]: this.isDisabled(), [ec.wH]: n }),
-                "data-dnd-name": (0, C.m1)(e, w.default, P.A),
+                "data-dnd-name": (0, C.m1)(e, V.default, P.A),
                 onMouseEnter: d || R ? this.handleMouseEnter : void 0,
                 onMouseLeave: d || R ? this.handleMouseLeave : void 0,
                 children: [
@@ -715,7 +714,7 @@ class eP extends ep.Ay {
                             this.renderChannelItemWrapper(
                                 (0, i.jsxs)(eC.Ay, {
                                     ref: this.channelItemRef,
-                                    ...V,
+                                    ...w,
                                     ...H,
                                     children: [
                                         I &&
@@ -768,8 +767,8 @@ class eP extends ep.Ay {
         return m ? u(h(k)) : k;
     }
 }
-let eV = (0, u.a)(eP);
-function ew(e) {
+let ew = (0, u.a)(eP);
+function eV(e) {
     let { TextChannelRow: t, ...n } = e,
         { channel: l, guild: s, disableSorting: r, isFavoriteCategory: o, muted: d, selected: c } = n,
         { hasActiveThreads: u, hasMoreActiveThreads: A } = (0, j.NR)(l),
@@ -778,7 +777,7 @@ function ew(e) {
             ackMessageId: O.Ay.ackMessageId(l.id),
             isLowImportanceMention: O.Ay.getIsMentionLowImportance(l.id),
         })),
-        f = (0, a.bG)([V.Ay], () => V.Ay.resolveUnreadSetting(l)),
+        f = (0, a.bG)([w.Ay], () => w.Ay.resolveUnreadSetting(l)),
         E = (0, a.cf)([L.A, D.A], () => {
             let e = L.A.getChannel(l.parent_id);
             return {
@@ -791,7 +790,7 @@ function ew(e) {
         }),
         I = (0, a.bG)([v.A], () => v.A.shouldIndicateNewChannel(s.id, l.id)),
         { needSubscriptionToAccess: _, isSubscriptionGated: x } = (0, y.A)(l.id),
-        S = (0, a.bG)([V.Ay], () => V.Ay.isFavorite(s.id, l.id)),
+        S = (0, a.bG)([w.Ay], () => w.Ay.isFavorite(s.id, l.id)),
         N = (0, m.ni)(l),
         b = (0, h.Gp)(l.id),
         T = (0, eA.A)({
@@ -807,10 +806,10 @@ function ew(e) {
         }),
         R = (0, g.Ay)(l),
         P = (0, a.bG)([M.A, U.Ay], () => M.A.getChannelId() !== l.id && U.Ay.isCurrentUserGuest(l.getGuildId())),
-        { frameId: w, runningLabel: H } = (0, p.A)(l);
+        { frameId: V, runningLabel: H } = (0, p.A)(l);
     return P
         ? null
-        : (0, i.jsx)(t ?? eV, {
+        : (0, i.jsx)(t ?? ew, {
               ...C,
               ...E,
               ...n,
@@ -826,7 +825,7 @@ function ew(e) {
               resolvedUnreadSetting: f,
               hasChannelInfo: null != T,
               enableActivities: b,
-              appFrameId: w,
+              appFrameId: V,
               appRunningLabel: H,
           });
 }

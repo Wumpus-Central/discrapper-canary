@@ -1,0 +1,33 @@
+.row_eI9JXH .unread_eI9JXH {
+    inset-inline-start: 1px
+}
+
+.collaborators_eI9JXH {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    margin-inline-start: var(--space-4)
+}
+
+.collaboratorsOnly_eI9JXH {
+    padding-inline-end: var(--space-4)
+}
+
+.spinnerWithCollaborators_eI9JXH {
+    margin-inline-start: var(--space-6)
+}
+
+.spinner_eI9JXH {
+    height: var(--space-16);
+    width: var(--space-16)
+}
+
+.spinnerPath_eI9JXH {
+    stroke: var(--icon-strong)
+}
+
+.container_reDhww {
+    position: relative
+}
+
+/*# sourceMappingURL=7a3856eb5de9d971.css.map*/
