@@ -1,157 +1,157 @@
-e.d(n, { C4: () => j, XN: () => R, nO: () => O, D8: () => b });
-var l = e(582128),
-    i = e(855986),
-    a = e(573648),
-    r = e(541806),
-    s = e(141639),
-    o = e(61330),
-    c = e(587895),
-    u = e(429913),
-    d = e(189117),
-    A = e(462887),
-    x = e(736653),
-    m = e(646514),
-    g = e(895253);
-function f(t) {
-    let n = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><mask id="wand"><rect x="2" y="2" width="20" height="20" rx="3" fill="#fff"/><g transform="translate(6 6) scale(0.5)" fill="#000"><path d="${g.fy}"/><path d="${g.tW}"/><path d="${g.tE}"/></g></mask><rect x="2" y="2" width="20" height="20" rx="3" fill="${t}" mask="url(#wand)"/></svg>`;
-    return `data:image/svg+xml,${encodeURIComponent(n)}`;
+l.d(e, { C4: () => L, XN: () => C, nO: () => O, D8: () => $ });
+var a = l(582128),
+    n = l(855986),
+    i = l(573648),
+    r = l(541806),
+    s = l(141639),
+    o = l(61330),
+    c = l(587895),
+    u = l(429913),
+    g = l(189117),
+    m = l(462887),
+    d = l(736653),
+    f = l(646514),
+    A = l(895253);
+function I(t) {
+    let e = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><mask id="wand"><rect x="2" y="2" width="20" height="20" rx="3" fill="#fff"/><g transform="translate(6 6) scale(0.5)" fill="#000"><path d="${A.fy}"/><path d="${A.tW}"/><path d="${A.tE}"/></g></mask><rect x="2" y="2" width="20" height="20" rx="3" fill="${t}" mask="url(#wand)"/></svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(e)}`;
 }
-let p = {
-    light: f(m.A.unsafe_rawColors.BLACK.resolve({ saturation: 1 }).hex()),
-    dark: f(m.A.unsafe_rawColors.WHITE.resolve({ saturation: 1 }).hex()),
+let x = {
+    light: I(f.A.unsafe_rawColors.BLACK.resolve({ saturation: 1 }).hex()),
+    dark: I(f.A.unsafe_rawColors.WHITE.resolve({ saturation: 1 }).hex()),
 };
-var _ = e(454908),
-    I = e(82149),
-    E = e(129230),
-    T = e(913659),
-    N = e(486020),
-    C = e(20805),
-    h = e(327098),
-    S = e(652215),
-    y = e(487887),
-    v = e(146587);
-function j(t) {
-    let n = t?.getIconURL(y.iu.LARGE),
-        e = t?.name;
-    if (null != n)
+var p = l(454908),
+    h = l(82149),
+    N = l(129230),
+    v = l(913659),
+    T = l(486020),
+    y = l(20805),
+    _ = l(327098),
+    E = l(652215),
+    S = l(487887),
+    G = l(146587);
+function L(t) {
+    let e = t?.getIconURL(S.iu.LARGE),
+        l = t?.name;
+    if (null != e)
         return {
-            src: n,
+            src: e,
             alt:
-                null == e
-                    ? v.intl.string(v.t["2B/phM"])
-                    : v.intl.formatToPlainString(v.t.tiKyYg, { applicationName: e }),
+                null == l
+                    ? G.intl.string(G.t["2B/phM"])
+                    : G.intl.formatToPlainString(G.t.tiKyYg, { applicationName: l }),
         };
 }
 function O(t) {
-    let n,
-        { entry: e, showCoverImage: l = !0, trackingSource: i } = t,
-        { activity: a, activityApplication: r, fallbackApplication: s } = (0, h.A)(e),
+    let e,
+        { entry: l, showCoverImage: a = !0, trackingSource: n } = t,
+        { activity: i, activityApplication: r, fallbackApplication: s } = (0, _.A)(l),
         o = s ?? r,
-        { largeImage: c, smallImage: u } = b(a, r),
-        { largeImage: d } = P(a, o),
-        A = o?.getCanonicalGameId(),
-        { data: x } = (0, _.I)(A),
-        m = x?.getCoverURL(),
-        g =
-            (0, C.Tq)(e) && e.extra.entries.length > 0
-                ? { src: e.extra.entries[0].media.image_url }
-                : (0, C.Lf)(e)
+        { largeImage: c, smallImage: u } = $(i, r),
+        { largeImage: g } = j(i, o),
+        m = o?.getCanonicalGameId(),
+        { data: d } = (0, p.I)(m),
+        f = d?.getCoverURL(),
+        A =
+            (0, y.Tq)(l) && l.extra.entries.length > 0
+                ? { src: l.extra.entries[0].media.image_url }
+                : (0, y.Lf)(l)
                   ? {
-                        src: (0, T.uD)(e.extra.application_id, e.extra.media_assets_large_image, y.iu.LARGE),
-                        alt: e.extra.media_title,
+                        src: (0, v.uD)(l.extra.application_id, l.extra.media_assets_large_image, S.iu.LARGE),
+                        alt: l.extra.media_title,
                     }
-                  : (0, C.p6)(e)
-                    ? { src: e.extra.media.image_url }
+                  : (0, y.p6)(l)
+                    ? { src: l.extra.media.image_url }
                     : void 0;
     return (
-        (n =
+        (e =
             null != c
                 ? { largeImage: c, smallImage: u }
-                : null != g
-                  ? { largeImage: g, smallImage: void 0 }
-                  : null != m && l
-                    ? { largeImage: { src: m }, smallImage: void 0 }
-                    : { largeImage: d, smallImage: void 0 }),
-        L({ activity: a, application: s ?? r, largeImageSrc: n.largeImage?.src, trackingSource: i }),
-        n
+                : null != A
+                  ? { largeImage: A, smallImage: void 0 }
+                  : null != f && a
+                    ? { largeImage: { src: f }, smallImage: void 0 }
+                    : { largeImage: g, smallImage: void 0 }),
+        M({ activity: i, application: s ?? r, largeImageSrc: e.largeImage?.src, trackingSource: n }),
+        e
     );
 }
-function P(t, n) {
-    let { largeImage: e, smallImage: l } = b(t, n);
+function j(t, e) {
+    let { largeImage: l, smallImage: a } = $(t, e);
     return (function (t) {
-        let { activity: n, application: e, largeImage: l, smallImage: i, conjureImage: r } = t;
-        if (null != l) return { largeImage: l, smallImage: i };
-        if ((0, I.Cy)(n)) {
-            let t = (0, I.UW)(n),
-                e =
+        let { activity: e, application: l, largeImage: a, smallImage: n, conjureImage: r } = t;
+        if (null != a) return { largeImage: a, smallImage: n };
+        if ((0, h.Cy)(e)) {
+            let t = (0, h.UW)(e),
+                l =
                     null != t
-                        ? N.Ay.getGuildIconURL({ id: t.guildId, icon: n?.assets?.small_image, size: y.iu.SMALL })
+                        ? T.Ay.getGuildIconURL({ id: t.guildId, icon: e?.assets?.small_image, size: S.iu.SMALL })
                         : void 0;
-            return { largeImage: null != e ? { src: e } : void 0, smallImage: void 0 };
+            return { largeImage: null != l ? { src: l } : void 0, smallImage: void 0 };
         }
-        if ((0, o.A)(n))
+        if ((0, o.A)(e))
             return {
-                largeImage: { src: a.A.get(S.fg2.XBOX).icon.customPNG, alt: v.intl.string(v.t.Nfvo72) },
+                largeImage: { src: i.A.get(E.fg2.XBOX).icon.customPNG, alt: G.intl.string(G.t.Nfvo72) },
                 smallImage: void 0,
             };
-        if (null == i && (0, s.A)(n))
+        if (null == n && (0, s.A)(e))
             return {
-                largeImage: { src: a.A.get(S.fg2.PLAYSTATION).icon.lightPNG, alt: v.intl.string(v.t.fFl4jo) },
+                largeImage: { src: i.A.get(E.fg2.PLAYSTATION).icon.lightPNG, alt: G.intl.string(G.t.fFl4jo) },
                 smallImage: void 0,
             };
-        if ((0, d.$_)(n)) return { largeImage: { src: r, alt: n?.name }, smallImage: void 0 };
-        let c = j(e);
-        return null != c ? { largeImage: c, smallImage: i } : { largeImage: i, smallImage: void 0 };
+        if ((0, g.$_)(e)) return { largeImage: { src: r, alt: e?.name }, smallImage: void 0 };
+        let c = L(l);
+        return null != c ? { largeImage: c, smallImage: n } : { largeImage: n, smallImage: void 0 };
     })({
         activity: t,
-        application: n,
-        largeImage: e,
-        smallImage: l,
-        conjureImage: (0, A.M)((0, x.Ay)()) ? p.dark : p.light,
+        application: e,
+        largeImage: l,
+        smallImage: a,
+        conjureImage: (0, m.M)((0, d.Ay)()) ? x.dark : x.light,
     });
 }
-function R(t, n, e) {
-    let l = P(t, n);
-    return (L({ activity: t, application: n, largeImageSrc: l.largeImage?.src, trackingSource: e }), l);
+function C(t, e, l) {
+    let a = j(t, e);
+    return (M({ activity: t, application: e, largeImageSrc: a.largeImage?.src, trackingSource: l }), a);
 }
-function L(t) {
-    let { activity: n, application: e, largeImageSrc: a, trackingSource: r } = t,
-        s = n?.application_id,
+function M(t) {
+    let { activity: e, application: l, largeImageSrc: i, trackingSource: r } = t,
+        s = e?.application_id,
         o = (0, u.h)(s),
-        d = (0, i.bG)([c.A], () => null != s && c.A.didFetchingApplicationFail(s)),
-        A = null == s || null != o || d,
-        x = null != o || null != e,
-        m = null == a,
-        g = n?.name,
-        f = n?.type,
-        p = n?.session_id,
-        _ = n?.assets?.large_image != null || n?.assets?.small_image != null,
-        I = null != n;
-    (0, l.useEffect)(() => {
-        I &&
-            A &&
+        g = (0, n.bG)([c.A], () => null != s && c.A.didFetchingApplicationFail(s)),
+        m = null == s || null != o || g,
+        d = null != o || null != l,
+        f = null == i,
+        A = e?.name,
+        I = e?.type,
+        x = e?.session_id,
+        p = e?.assets?.large_image != null || e?.assets?.small_image != null,
+        h = null != e;
+    (0, a.useEffect)(() => {
+        h &&
             m &&
-            E.default.track(S.HAw.ACTIVITY_DEFAULT_ICON_SHOWN, {
+            f &&
+            N.default.track(E.HAw.ACTIVITY_DEFAULT_ICON_SHOWN, {
                 source: r,
                 application_id: s,
-                activity_name: g,
-                activity_type: f,
-                activity_session_id: p,
-                application_found: x,
-                has_rich_assets: _,
+                activity_name: A,
+                activity_type: I,
+                activity_session_id: x,
+                application_found: d,
+                has_rich_assets: p,
             });
-    }, [r, I, A, m, s, g, f, p, x, _]);
+    }, [r, h, m, f, s, A, I, x, d, p]);
 }
-function b(t, n) {
-    let e = (0, u.h)(t?.application_id),
-        l = n ?? e,
-        { data: i } = (0, _.I)(l?.getCanonicalGameId());
+function $(t, e) {
+    let l = (0, u.h)(t?.application_id),
+        a = e ?? l,
+        { data: n } = (0, p.I)(a?.getCanonicalGameId());
     if (null == t) return { largeImage: void 0, smallImage: void 0 };
-    let a = t?.assets?.large_image,
+    let i = t?.assets?.large_image,
         s =
-            null != a
+            null != i
                 ? {
-                      src: (0, T.uD)(t.application_id, a, [y.iu.LARGE, y.iu.LARGE]),
+                      src: (0, v.uD)(t.application_id, i, [S.iu.LARGE, S.iu.LARGE]),
                       text: t.assets?.large_text?.trim(),
                       url: t.assets?.large_url,
                   }
@@ -160,7 +160,7 @@ function b(t, n) {
         c =
             null != o
                 ? {
-                      src: (0, T.uD)(t.application_id, o, [y.iu.LARGE, y.iu.LARGE]),
+                      src: (0, v.uD)(t.application_id, o, [S.iu.LARGE, S.iu.LARGE]),
                       text: t.assets?.small_text?.trim(),
                       url: t.assets?.small_url,
                   }
@@ -169,11 +169,11 @@ function b(t, n) {
         largeImage:
             s ??
             (function (t) {
-                let n = t?.getIconURL(y.iu.LARGE);
-                if (null != t && null != n)
-                    return { src: n, alt: v.intl.formatToPlainString(v.t.tiKyYg, { applicationName: t.name }) };
-            })(i) ??
-            j(l),
+                let e = t?.getIconURL(S.iu.LARGE);
+                if (null != t && null != e)
+                    return { src: e, alt: G.intl.formatToPlainString(G.t.tiKyYg, { applicationName: t.name }) };
+            })(n) ??
+            L(a),
         smallImage: c,
     };
 }

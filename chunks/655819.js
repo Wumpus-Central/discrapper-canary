@@ -1,6 +1,6 @@
 var r = n(477900),
-    l = n(582128),
-    a = n(707554),
+    a = n(582128),
+    l = n(707554),
     i = n(534514),
     s = n(834730),
     o = n(215380),
@@ -12,13 +12,13 @@ n.d(
     {
         A: function (e) {
             let { title: t, projectHeader: n = !1, guildName: d, count: m, action: h, children: f } = e,
-                g = l.useId(),
-                v = null != d && "" !== d,
-                p = v ? c.intl.formatToPlainString(o.default.VDn7uf, { title: t, server: d }) : void 0;
+                g = a.useId(),
+                p = null != d && "" !== d,
+                v = p ? c.intl.formatToPlainString(o.default.VDn7uf, { title: t, server: d }) : void 0;
             return (0, r.jsx)("section", {
                 className: u.uW,
                 "aria-labelledby": g,
-                children: (0, r.jsx)(a.F, {
+                children: (0, r.jsx)(l.F, {
                     component: (0, r.jsxs)("div", {
                         className: n ? u.p9 : u.wx,
                         children: [
@@ -29,11 +29,11 @@ n.d(
                                 color: n ? "text-default" : "text-subtle",
                                 "aria-label":
                                     null != m
-                                        ? c.intl.formatToPlainString(o.default.HVQMYw, { title: p ?? t, count: m })
-                                        : p,
+                                        ? c.intl.formatToPlainString(o.default.HVQMYw, { title: v ?? t, count: m })
+                                        : v,
                                 children: t,
                             }),
-                            v
+                            p
                                 ? (0, r.jsx)(s.E, {
                                       variant: "body-sm/normal",
                                       color: "text-subtle",

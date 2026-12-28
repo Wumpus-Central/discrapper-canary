@@ -1,10 +1,10 @@
 var t = l(477900),
     i = l(582128),
     a = l(43990),
-    r = l(331322),
-    s = l(534514),
+    s = l(331322),
+    r = l(534514),
     c = l(834730),
-    o = l(171576),
+    d = l(171576),
     u = l(349164);
 l.d(
     n,
@@ -14,44 +14,44 @@ l.d(
             let {
                 title: n,
                 subtitle: l,
-                description: d,
+                description: o,
                 agreement: h,
-                agreementButtonVariant: g = "primary",
+                agreementButtonVariant: m = "primary",
                 disagreement: A,
-                disagreementButtonVariant: m = "secondary",
-                onAgree: p,
-                onDisagree: x,
+                disagreementButtonVariant: g = "secondary",
+                onAgree: x,
+                onDisagree: p,
                 modalType: j,
-                channelId: f,
-                guildId: N,
-                "data-testid": C,
+                channelId: N,
+                guildId: f,
+                "data-testid": I,
             } = e;
             i.useEffect(() => {
-                (0, o.Bf)(j, f, N);
-            }, [j, f, N]);
-            let b = i.useCallback(() => {
-                    ((0, o.mU)(o.IY.NSFW_CHANNEL_DISAGREE_CTA, j, f, N), x?.());
-                }, [x, j, f, N]),
-                I = i.useCallback(() => {
-                    ((0, o.mU)(o.IY.NSFW_CHANNEL_AGREE_CTA, j, f, N), p?.());
-                }, [p, j, f, N]),
-                E = null != h && null != p ? (0, t.jsx)(a.$, { variant: g, text: h, onClick: I }, "agree") : null,
-                y = null != A && null != x ? (0, t.jsx)(a.$, { variant: m, text: A, onClick: b }, "disagree") : null;
-            return (0, t.jsxs)(r.B, {
+                (0, d.Bf)(j, N, f);
+            }, [j, N, f]);
+            let C = i.useCallback(() => {
+                    ((0, d.mU)(d.IY.NSFW_CHANNEL_DISAGREE_CTA, j, N, f), p?.());
+                }, [p, j, N, f]),
+                b = i.useCallback(() => {
+                    ((0, d.mU)(d.IY.NSFW_CHANNEL_AGREE_CTA, j, N, f), x?.());
+                }, [x, j, N, f]),
+                y = null != h && null != x ? (0, t.jsx)(a.$, { variant: m, text: h, onClick: b }, "agree") : null,
+                E = null != A && null != p ? (0, t.jsx)(a.$, { variant: g, text: A, onClick: C }, "disagree") : null;
+            return (0, t.jsxs)(s.B, {
                 justify: "center",
                 align: "center",
                 direction: "vertical",
                 gap: 16,
                 className: u.XG,
-                "data-testid": C,
+                "data-testid": I,
                 children: [
-                    (0, t.jsxs)(r.B, {
+                    (0, t.jsxs)(s.B, {
                         gap: 8,
                         justify: "center",
                         align: "center",
                         direction: "vertical",
                         children: [
-                            (0, t.jsx)(s.D, { variant: "heading-xl/semibold", className: u.DD, children: n }),
+                            (0, t.jsx)(r.D, { variant: "heading-xl/semibold", className: u.DD, children: n }),
                             null != l
                                 ? (0, t.jsx)(c.E, {
                                       variant: "body-md/medium",
@@ -64,16 +64,16 @@ l.d(
                                 variant: "body-md/medium",
                                 className: u.h_,
                                 color: "text-subtle",
-                                children: d,
+                                children: o,
                             }),
                         ],
                     }),
-                    (0, t.jsx)(r.B, {
+                    (0, t.jsx)(s.B, {
                         direction: "horizontal",
                         justify: "center",
                         align: "center",
                         gap: 16,
-                        children: "primary" === m ? [E, y] : [y, E],
+                        children: "primary" === g ? [y, E] : [E, y],
                     }),
                 ],
             });

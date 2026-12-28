@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     Gt: "frame_vwokdZ",
     u1: "spinner_vwokdZ",
     kH: "frameEnter_vwokdZ",

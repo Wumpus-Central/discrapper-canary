@@ -10,9 +10,9 @@ var l = n(855986),
     c = n(771640),
     u = n(976860),
     h = n(309010),
-    m = n(519480);
+    g = n(519480);
 n(370876);
-var g = n(217366),
+var m = n(217366),
     p = n(661191),
     A = n(652215),
     C = n(146587);
@@ -75,15 +75,15 @@ let f = [
         let { guild: t, channel: n } = e,
             s = (0, l.bG)([h.Ay], () => null != n && h.Ay.getChannelId() === n.id),
             r = (0, l.bG)(
-                [m.A, g.Ay],
+                [g.A, m.Ay],
                 () => {
                     if (null == n) return 0;
-                    let e = g.Ay.ackMessageId(n.id);
+                    let e = m.Ay.ackMessageId(n.id);
                     return null == e
                         ? 0
                         : Math.min(
                               5,
-                              Object.values(m.A.getDirectoryEntries(n.id) ?? {}).filter(
+                              Object.values(g.A.getDirectoryEntries(n.id) ?? {}).filter(
                                   (t) => new Date(t.createdAt).getTime() > p.default.extractTimestamp(e),
                               ).length,
                           );
@@ -94,18 +94,18 @@ let f = [
             children: f.map((e) => {
                 let { key: l, getName: a, handler: o, renderIcon: u } = e,
                     h = s && "JOIN_SERVERS" === l,
-                    m = `${l}-${t.id}`;
+                    g = `${l}-${t.id}`;
                 return (0, i.jsx)(
                     d.G,
                     {
-                        id: m,
+                        id: g,
                         renderIcon: u,
                         text: a(),
                         selected: h,
                         onClick: null != n ? () => o(t, n) : void 0,
                         trailing: "JOIN_SERVERS" === l && r > 0 ? (0, c.wN)(r) : null,
                     },
-                    m,
+                    g,
                 );
             }),
         });

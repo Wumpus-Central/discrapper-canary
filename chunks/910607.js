@@ -1,6 +1,6 @@
-var l = e(477900);
+var i = e(477900);
 e(582128);
-var i = e(855986),
+var l = e(855986),
     a = e(3026),
     r = e(342952),
     s = e(866665),
@@ -10,107 +10,107 @@ var i = e(855986),
     d = e(646514),
     A = e(778712),
     x = e(597798),
-    m = e(963027),
-    g = e(47167),
+    _ = e(963027),
+    p = e(47167),
     f = e(682163),
-    p = e(378570),
-    _ = e(345942),
-    I = e(576705),
-    E = e(575731),
-    T = e(21241),
-    N = e(939496),
-    C = e(10862),
-    h = e(652215),
-    S = e(996988),
-    y = e(146587),
-    v = e(260155);
+    C = e(378570),
+    E = e(345942),
+    T = e(576705),
+    m = e(575731),
+    I = e(21241),
+    g = e(939496),
+    N = e(10862),
+    S = e(652215),
+    j = e(996988),
+    O = e(146587),
+    P = e(260155);
 e.d(
     n,
     {},
     {
         A: function (t) {
-            let { user: n, guild: e, channel: j, onAction: O, onClose: P } = t,
-                { themeType: R } = (0, N.E)(),
-                L = (0, E.A)(j),
-                b = (0, g.Ay)(j),
-                { canViewChannel: U, canConnect: M } = (0, i.cf)([I.A], () => ({
-                    canViewChannel: I.A.can(h.xBc.VIEW_CHANNEL, j),
-                    canConnect: j.isPrivate() || I.A.can(h.xBc.CONNECT, j),
+            let { user: n, guild: e, channel: y, onAction: h, onClose: v } = t,
+                { themeType: R } = (0, g.E)(),
+                b = (0, m.A)(y),
+                U = (0, p.Ay)(y),
+                { canViewChannel: L, canConnect: D } = (0, l.cf)([T.A], () => ({
+                    canViewChannel: T.A.can(S.xBc.VIEW_CHANNEL, y),
+                    canConnect: y.isPrivate() || T.A.can(S.xBc.CONNECT, y),
                 }));
-            if (!U) return null;
-            let G = R !== S.d.MODAL_V2 && R !== S.d.SIDEBAR;
-            return (0, l.jsxs)(l.Fragment, {
+            if (!L) return null;
+            let M = R !== j.d.MODAL_V2 && R !== j.d.SIDEBAR;
+            return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, l.jsx)(T.A, { className: v.Ph }),
-                    (0, l.jsxs)("div", {
-                        className: v.gx,
+                    (0, i.jsx)(I.A, { className: P.Ph }),
+                    (0, i.jsxs)("div", {
+                        className: P.gx,
                         children: [
-                            (0, l.jsx)(s.m, {
+                            (0, i.jsx)(s.m, {
                                 asContainer: !0,
                                 text: e.name,
                                 "aria-label": !1,
-                                children: (0, l.jsx)(f.Ay, {
+                                children: (0, i.jsx)(f.Ay, {
                                     guild: e,
                                     size: f.Ay.Sizes.SMOL,
-                                    className: v.$f,
+                                    className: P.$f,
                                     onClick: (t) => {
                                         (t.stopPropagation(),
-                                            (0, _.u)(e.id),
-                                            O?.({ action: "OPEN_VOICE_GUILD" }),
-                                            P?.());
+                                            (0, E.u)(e.id),
+                                            h?.({ action: "OPEN_VOICE_GUILD" }),
+                                            v?.());
                                     },
                                 }),
                             }),
-                            (0, l.jsx)(u.ChevronSmallRightIcon, { size: "xxs", color: d.A.colors.TEXT_SUBTLE }),
-                            (0, l.jsxs)("div", {
-                                className: v.FH,
+                            (0, i.jsx)(u.ChevronSmallRightIcon, { size: "xxs", color: d.A.colors.TEXT_SUBTLE }),
+                            (0, i.jsxs)("div", {
+                                className: P.FH,
                                 children: [
-                                    (0, l.jsx)(C.A, {
-                                        channel: j,
+                                    (0, i.jsx)(N.A, {
+                                        channel: y,
                                         size: "xxs",
                                         color: d.A.colors.TEXT_SUBTLE,
-                                        className: v.Ow,
+                                        className: P.Ow,
                                     }),
-                                    M
-                                        ? (0, l.jsx)(c.D, {
+                                    D
+                                        ? (0, i.jsx)(c.D, {
                                               onClick: (t) => {
                                                   (t.stopPropagation(),
-                                                      x.default.selectVoiceChannel(j.id),
-                                                      (0, p.iN)(j.id),
-                                                      O?.({ action: "OPEN_VOICE_CHANNEL" }),
-                                                      P?.());
+                                                      x.default.selectVoiceChannel(y.id),
+                                                      (0, C.iN)(y.id),
+                                                      h?.({ action: "OPEN_VOICE_CHANNEL" }),
+                                                      v?.());
                                               },
-                                              className: v.sd,
-                                              "aria-label": (0, m.Ay)({ channel: j }),
-                                              children: (0, l.jsx)(o.E, {
+                                              className: P.sd,
+                                              "aria-label": (0, _.Ay)({ channel: y }),
+                                              children: (0, i.jsx)(o.E, {
                                                   variant: "body-xs/normal",
                                                   color: "text-subtle",
                                                   lineClamp: 1,
-                                                  children: (0, l.jsx)(a.A, { children: b }),
+                                                  children: (0, i.jsx)(a.A, { children: U }),
                                               }),
                                           })
-                                        : (0, l.jsx)(o.E, {
+                                        : (0, i.jsx)(o.E, {
                                               variant: "body-xs/normal",
                                               color: "text-subtle",
                                               lineClamp: 1,
-                                              children: (0, l.jsx)(a.A, { children: b }),
+                                              children: (0, i.jsx)(a.A, { children: U }),
                                           }),
                                 ],
                             }),
-                            (0, l.jsx)(r.A, {
-                                users: L,
+                            (0, i.jsx)(r.A, {
+                                users: b,
                                 guildId: e.id,
-                                channelId: j.id,
+                                channelId: y.id,
                                 maxUsers: 3,
                                 size: A._3.SIZE_16,
                                 overflowCountColor: "text-subtle",
-                                overflowCountClassName: v.NS,
+                                overflowCountClassName: P.NS,
                                 onClickOverflow: (t) => {
-                                    (t.stopPropagation(), O?.({ action: "PRESS_VOICE_CHANNEL_AVATARS" }));
+                                    (t.stopPropagation(), h?.({ action: "PRESS_VOICE_CHANNEL_AVATARS" }));
                                 },
                                 onUserClick: (t) => t.stopPropagation(),
-                                disableUserPopout: !!G || ((t) => t === n.id),
-                                "aria-label": y.intl.string(y.t["jNqDh/"]),
+                                disableUserPopout: !!M || ((t) => t === n.id),
+                                "aria-label": O.intl.string(O.t["jNqDh/"]),
                             }),
                         ],
                     }),

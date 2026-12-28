@@ -1,16 +1,16 @@
-var i = n(855986),
-    r = n(91242);
-n.d(
-    t,
+var t = e(855986),
+    a = e(91242);
+e.d(
+    u,
     {},
     {
-        A: function (e, t) {
-            return (0, i.bG)(
-                [r.A],
+        A: function (r, u) {
+            return (0, t.bG)(
+                [a.A],
                 () => {
-                    if (null != e) return r.A.getFrameBySurface(e, t);
+                    if (null != r) return a.A.getFrameBySurface(r, u);
                 },
-                [e, t],
+                [r, u],
             );
         },
     },

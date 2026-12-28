@@ -1,1 +1,1 @@
-c.exports = { r: "menuIcon_MVcifW" };
+p.exports = { r: "menuIcon_MVcifW" };

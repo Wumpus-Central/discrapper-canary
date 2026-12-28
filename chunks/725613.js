@@ -11,10 +11,10 @@ function c(e) {
 function d() {
     s.clear();
 }
-function p(e) {
+function u(e) {
     s.delete(e.guild.id);
 }
-class u extends o.Ay.Store {
+class p extends o.Ay.Store {
     initialize() {
         this.waitFor(i.A);
     }
@@ -26,9 +26,9 @@ class u extends o.Ay.Store {
         return s.has(e);
     }
 }
-let m = new u(a.h, {
-    GUILD_CREATE: p,
-    GUILD_DELETE: p,
+let m = new p(a.h, {
+    GUILD_CREATE: u,
+    GUILD_DELETE: u,
     CONNECTION_RESUMED: d,
     CONNECTION_OPEN: d,
     VOICE_CHANNEL_START_TIME_UPDATE: function (e) {

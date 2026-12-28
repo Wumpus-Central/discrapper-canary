@@ -35,18 +35,18 @@ var p = n(855986),
     m = n(950305),
     g = n(834730),
     f = n(260498),
-    j = n(951178);
-let x = {
-        [j.q7.APP_CHANNEL]: "app",
-        [j.q7.VOICE_CHANNEL]: "app",
-        [j.q7.ACTIVITY]: "app",
-        [j.q7.OVERLAY]: "overlay",
-        [j.q7.PROFILE_WIDGET]: "profile_widget",
-        [j.q7.BOT]: "bot",
-        [j.q7.APPLICATION_COMMANDS]: "bot",
-        [j.q7.AUTOMOD]: "automod",
+    h = n(951178);
+let j = {
+        [h.q7.APP_CHANNEL]: "app",
+        [h.q7.VOICE_CHANNEL]: "app",
+        [h.q7.ACTIVITY]: "app",
+        [h.q7.OVERLAY]: "overlay",
+        [h.q7.PROFILE_WIDGET]: "profile_widget",
+        [h.q7.BOT]: "bot",
+        [h.q7.APPLICATION_COMMANDS]: "bot",
+        [h.q7.AUTOMOD]: "automod",
     },
-    h = ["app", "bot", "profile_widget", "overlay", "automod"],
+    x = ["app", "bot", "profile_widget", "overlay", "automod"],
     A = {
         app: u.default.BM4Ymz,
         overlay: u.default["0mGHfU"],
@@ -66,23 +66,23 @@ let N = {
     bot: I.RobotIcon,
     automod: b.ShieldIcon,
 };
-var L = n(652215),
-    S = n(98478);
+var S = n(652215),
+    L = n(98478);
 function P(e) {
     let { projectId: l, preview: n = !1, className: o } = e,
         i = (0, p.bG)([f.Ay], () => (null != l ? f.Ay.getProject(l) : void 0), [l]),
         s = n ? (i?.preview_supported_surfaces ?? i?.supported_surfaces) : i?.supported_surfaces,
         c = r.useMemo(() => {
             let e;
-            return ((e = new Set((s ?? []).map((e) => x[e]))), h.filter((l) => e.has(l)))[0] ?? null;
+            return ((e = new Set((s ?? []).map((e) => j[e]))), x.filter((l) => e.has(l)))[0] ?? null;
         }, [s]),
         g = i?.install_scope === "user";
     return null != c || g
         ? (0, t.jsx)(v.N, {
-              theme: L.NJ8.DARK,
+              theme: S.NJ8.DARK,
               children: (e) =>
                   (0, t.jsxs)("ul", {
-                      className: a()(S._A, e, o),
+                      className: a()(L._A, e, o),
                       children: [
                           null != c ? (0, t.jsx)(R, { icon: N[c], label: d.intl.string(A[c]) }) : null,
                           g ? (0, t.jsx)(R, { icon: m.UserIcon, label: d.intl.string(u.default.KxFFKT) }) : null,
@@ -94,10 +94,10 @@ function P(e) {
 function R(e) {
     let { icon: l, label: n } = e;
     return (0, t.jsxs)("li", {
-        className: S.Tc,
+        className: L.Tc,
         children: [
             (0, t.jsx)(l, { size: "xxs", color: "currentColor", "aria-hidden": !0 }),
-            (0, t.jsx)(g.E, { className: S.Pf, variant: "body-xs/medium", color: "none", children: n }),
+            (0, t.jsx)(g.E, { className: L.Pf, variant: "body-xs/medium", color: "none", children: n }),
         ],
     });
 }
@@ -116,19 +116,19 @@ function y(e) {
         notice: m,
         footer: g,
         inModal: f = !1,
-        cardRef: j,
-        onMouseEnter: x,
-        onMouseLeave: h,
+        cardRef: h,
+        onMouseEnter: j,
+        onMouseLeave: x,
         onClick: A,
         onMouseDown: C,
         onContextMenu: _,
     } = e;
     return (0, t.jsxs)("div", {
-        ref: j,
+        ref: h,
         className: a()(w.Nr, { [w.nR]: f, [w.PL]: null != s }),
         "data-conjure-project-id": l ?? void 0,
-        onMouseEnter: x,
-        onMouseLeave: h,
+        onMouseEnter: j,
+        onMouseLeave: x,
         onClick: A,
         onMouseDown: C,
         onContextMenu: _,

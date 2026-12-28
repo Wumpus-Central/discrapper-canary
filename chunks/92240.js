@@ -1,5 +1,5 @@
-var l = e(582128),
-    i = e(855986),
+var i = e(582128),
+    l = e(855986),
     a = e(688810),
     r = e(517164),
     s = e(183555),
@@ -10,27 +10,27 @@ e.d(
     {
         A: function (t) {
             let { user: n, display: e, activity: c, entry: u, stream: d, voiceChannelId: A, analyticsLocations: x } = t,
-                { context: m, trackUserProfileAction: g } = (0, s.NJ)(),
+                { context: _, trackUserProfileAction: p } = (0, s.NJ)(),
                 { analyticsLocations: f } = (0, a.Ay)(),
-                p = x ?? f,
-                _ = (0, i.bG)([r.A], () => r.A.getUserOutbox(n.id));
-            return (0, l.useCallback)(
+                C = x ?? f,
+                E = (0, l.bG)([r.A], () => r.A.getUserOutbox(n.id));
+            return (0, i.useCallback)(
                 (t) => {
                     let { action: n } = t;
-                    (g({ action: n, analyticsLocations: p }),
+                    (p({ action: n, analyticsLocations: C }),
                         (0, o.Tu)({
                             action: n,
                             display: e,
                             activity: c,
                             entry: u,
                             stream: d,
-                            outbox: _,
+                            outbox: E,
                             voiceChannelId: A,
-                            analyticsLocations: p,
-                            ...m,
+                            analyticsLocations: C,
+                            ..._,
                         }));
                 },
-                [g, m, e, c, d, u, _, A, p],
+                [p, _, e, c, d, u, E, A, C],
             );
         },
     },

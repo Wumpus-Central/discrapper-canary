@@ -1,6 +1,6 @@
-var l = e(477900);
+var i = e(477900);
 e(582128);
-var i = e(3026),
+var l = e(3026),
     a = e(939249),
     r = e(534514),
     s = e(834730),
@@ -14,11 +14,11 @@ function d(t) {
     if (null == A || "" === A) return null;
     function x() {
         return d === c.d.MODAL_V2
-            ? (0, l.jsx)(r, { color: "text-default", ...s, children: A })
-            : (0, l.jsx)(r, { color: "text-default", ...s, children: (0, l.jsx)(i.A, { children: A }) });
+            ? (0, i.jsx)(r, { color: "text-default", ...s, children: A })
+            : (0, i.jsx)(r, { color: "text-default", ...s, children: (0, i.jsx)(l.A, { children: A }) });
     }
     return null != e
-        ? (0, l.jsx)(a.D, {
+        ? (0, i.jsx)(a.D, {
               onClick: (t) => {
                   (t.stopPropagation(), e(t));
               },
@@ -32,10 +32,10 @@ e.d(
     {},
     {
         A: function (t) {
-            return (0, l.jsx)(d, { component: s.E, ...t });
+            return (0, i.jsx)(d, { component: s.E, ...t });
         },
         Q: function (t) {
-            return (0, l.jsx)(d, { component: r.D, ...t });
+            return (0, i.jsx)(d, { component: r.D, ...t });
         },
     },
 );

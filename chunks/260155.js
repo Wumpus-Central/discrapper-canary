@@ -1,4 +1,4 @@
-l.exports = {
+e.exports = {
     Nr: "card_Bu4Al8",
     wx: "header_Bu4Al8",
     TK: "headerText_Bu4Al8",

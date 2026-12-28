@@ -6,8 +6,8 @@ var u = n(382541),
     a = n(337232),
     o = n(418811),
     s = n(722701),
-    c = n(811587),
-    d = n(624048),
+    d = n(811587),
+    c = n(624048),
     f = n(215380),
     m = n(146587);
 let h = new i.Vy("startConjureScopeMigration"),
@@ -27,7 +27,7 @@ function y(e, t) {
     return w(e, "scope migration message failed", (n) => (0, a.so)(e, t, n));
 }
 function p(e, t) {
-    let n = (0, c.uy)(e, s.A.getPublishStatus(e.id)?.publishState)
+    let n = (0, d.uy)(e, s.A.getPublishStatus(e.id)?.publishState)
         ? (function (e) {
               let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
                   n = m.intl.string(g[e]),
@@ -39,7 +39,7 @@ function p(e, t) {
 ${r}`;
           })(t)
         : m.intl.string(T[t]);
-    (0, d.E8)(e.id, y(e.id, n));
+    (0, c.E8)(e.id, y(e.id, n));
 }
 n.d(
     t,

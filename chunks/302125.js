@@ -66,8 +66,8 @@ var b = n(51906),
     D = n(855687),
     L = n(143413),
     k = n(734057),
-    P = n(808728),
-    O = n(498642),
+    O = n(808728),
+    P = n(498642),
     U = n(186111),
     G = n(596344),
     w = n(576705),
@@ -141,9 +141,9 @@ function en(e) {
                         ((a = (0, o.bG)([k.A], () => k.A.getChannel(t?.systemChannelId))),
                         (r = (0, o.yK)([G.A], () => (null != a ? G.A.getMessages(a.id).toArray() : []))),
                         (0, o.bG)(
-                            [O.A],
+                            [P.A],
                             () => {
-                                let e = O.A.getMemberCount(t?.id) ?? 0,
+                                let e = P.A.getMemberCount(t?.id) ?? 0,
                                     n = r.some((e) => e.type === H.lAJ.USER_JOIN);
                                 return e > 1 || n;
                             },
@@ -166,9 +166,9 @@ function en(e) {
                         (g = (0, o.bG)([m.A], () => m.A.getGuild(t?.id))),
                         g?.icon != null && !u),
                     guildChannelCreated: (0, o.bG)(
-                        [P.A],
+                        [O.A],
                         () => {
-                            let e = P.A.getChannels(t?.id),
+                            let e = O.A.getChannels(t?.id),
                                 n = e.VOCAL;
                             function l(e) {
                                 return (
@@ -176,7 +176,7 @@ function en(e) {
                                     F.default.extractTimestamp(e.channel.id) - F.default.extractTimestamp(t.id) > 500
                                 );
                             }
-                            return e[P.I].some(l) || n.some(l);
+                            return e[O.I].some(l) || n.some(l);
                         },
                         [t],
                     ),

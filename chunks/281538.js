@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     Nr: "card_mJUtWL",
     jv: "previewTag_mJUtWL",
     Qs: "content_mJUtWL",

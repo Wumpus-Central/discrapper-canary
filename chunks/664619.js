@@ -11,17 +11,17 @@ var l = n(51906),
     d = n(513845),
     E = n(233470),
     h = n(260498),
-    A = n(951178),
-    R = n(694233),
-    w = n(369851),
+    R = n(951178),
+    A = n(694233),
+    f = n(369851),
     I = n(385081),
-    f = n(722701),
-    v = n(652215);
-async function k(e, t) {
+    w = n(722701),
+    k = n(652215);
+async function v(e, t) {
     let { guildId: n, alsoRemovePreviewBot: l, deleteChannels: _ } = t;
     try {
         return await i.Bo.post({
-            url: v.Rsh.CONJURE_PROJECT_UNPUBLISH(e),
+            url: k.Rsh.CONJURE_PROJECT_UNPUBLISH(e),
             body: { guild_id: n, also_remove_preview_bot: l, delete_channels: _ },
             rejectWithError: !1,
         });
@@ -55,16 +55,16 @@ n.d(
                 isPreview: n,
             });
         },
-        YI: k,
+        YI: v,
         _b: function (e) {
             return O(e, !0, !1);
         },
         qt: async function (e) {
             let t = e.id,
                 n = "guild" === e.install_scope ? { alsoRemovePreviewBot: !1 } : {},
-                l = await k(t, n).catch(() => null);
+                l = await v(t, n).catch(() => null);
             if (l?.ok !== !0) return !1;
-            let i = f.A.getPublishStatus(t);
+            let i = w.A.getPublishStatus(t);
             null != i &&
                 _.h.dispatch({
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
@@ -93,14 +93,14 @@ n.d(
                 u = !n || r.A.getAllFrames().some((e) => e.applicationId === _),
                 a = null != _ ? O(_, n, u) : null;
             (0, l.yO)(a);
-            let o = await (0, R.i)(e, () => (0, E.U1)(e)),
+            let o = await (0, A.i)(e, () => (0, E.U1)(e)),
                 { project: s, share_links_enabled: c } = o.body;
             o.ok &&
-                (0, A.O8)(s) &&
-                !(0, A.Um)(s) &&
-                ((0, A.XE)(s) || !0 === c) &&
-                (!n || !(0, A._7)(s) || (s.supported_surfaces?.length ?? 0) === 0) &&
-                (0, w.g)(e);
+                (0, R.O8)(s) &&
+                !(0, R.Um)(s) &&
+                ((0, R.XE)(s) || !0 === c) &&
+                (!n || !(0, R._7)(s) || (s.supported_surfaces?.length ?? 0) === 0) &&
+                (0, f.g)(e);
             let p = n ? s.preview_application_id : s.application_id;
             if (null != p)
                 if (p !== _ || null == a) {

@@ -8,15 +8,15 @@ var i = n(477900),
     c = n(97587),
     u = n(60914),
     h = n(79843),
-    m = n(466152),
-    g = n(5180),
+    g = n(466152),
+    m = n(5180),
     p = n(770376),
     A = n(924985),
     C = n(734057),
     f = n(769765),
     E = n(71393),
-    _ = n(576705),
-    I = n(967198),
+    I = n(576705),
+    _ = n(967198),
     x = n(543465),
     S = n(652215);
 let N = "DRAGGABLE_GUILD_CHANNEL";
@@ -38,20 +38,20 @@ n.d(
         a: function (e) {
             return l.memo(function (t) {
                 let { channel: l, position: y } = t,
-                    [G, T] = (0, s.H)(
+                    [G, v] = (0, s.H)(
                         () => ({
                             accept: N,
                             drop: (e) =>
                                 (function (e, t) {
                                     let { channel: n, position: i } = e,
-                                        l = I.A.getGuildId(),
+                                        l = _.A.getGuildId(),
                                         s = (0, d.QO)((0, u.A)(l, t.id), t.position, n, i, t.channelList);
                                     if (null == s) return;
                                     let r = (0, u.A)(l, t.id);
                                     if (null == r) return;
                                     let a = f.A.getCategories(l),
                                         o = (0, d.RL)(r, (0, u.A)(l, s.referenceId), s.parentId, a);
-                                    (0, m.A)(l, r, s.parentId, o);
+                                    (0, g.A)(l, r, s.parentId, o);
                                 })({ channel: l, position: y }, e),
                             canDrop: (e) =>
                                 (function (e, t) {
@@ -60,7 +60,7 @@ n.d(
                                     if (null == l) return !1;
                                     let s = (0, d.QO)(C.A.getChannel(t.id), t.position, n, i, t.channelList);
                                     if (null == s) return !1;
-                                    if ((0, g.ai)(I.A.getGuildId())) return !0;
+                                    if ((0, m.ai)(_.A.getGuildId())) return !0;
                                     if (x.Ay.isFavorite(t.guildId, n.id)) return !1;
                                     let r = E.A.getGuild(t.guildId);
                                     if (null == r) return !1;
@@ -73,12 +73,12 @@ n.d(
                         }),
                         [l, y],
                     ),
-                    [, j, v] = (0, r.i)(
+                    [, T, j] = (0, r.i)(
                         () => ({
                             type: N,
                             canDrag: () =>
                                 (function (e) {
-                                    let t = I.A.getGuildId(),
+                                    let t = _.A.getGuildId(),
                                         l = (0, h.A)(e, t);
                                     if (null == l) return !0;
                                     switch (l.reason) {
@@ -111,7 +111,7 @@ n.d(
                             item: () =>
                                 (function (e, t) {
                                     let { id: n, parent_id: i, guild_id: l, type: s } = e,
-                                        r = I.A.getGuildId(),
+                                        r = _.A.getGuildId(),
                                         a = f.A.getCategories(r);
                                     return {
                                         isChannelDrag: !0,
@@ -124,9 +124,9 @@ n.d(
                                             return t.type === S.rbe.GUILD_CATEGORY &&
                                                 null != a[t.id] &&
                                                 0 === a[t.id].length
-                                                ? !!(0, g.ai)(r) ||
-                                                      (_.A.can(S.xBc.MANAGE_CHANNELS, t) &&
-                                                          _.A.can(S.xBc.VIEW_CHANNEL, t))
+                                                ? !!(0, m.ai)(r) ||
+                                                      (I.A.can(S.xBc.MANAGE_CHANNELS, t) &&
+                                                          I.A.can(S.xBc.VIEW_CHANNEL, t))
                                                 : !A.A.isCollapsed(t.parent_id);
                                         }),
                                         guildId: l,
@@ -138,9 +138,9 @@ n.d(
                 return (0, i.jsx)(e, {
                     ...t,
                     ...G,
-                    connectChannelDropTarget: T,
-                    connectChannelDragSource: j,
-                    connectDragPreview: v,
+                    connectChannelDropTarget: v,
+                    connectChannelDragSource: T,
+                    connectDragPreview: j,
                 });
             });
         },

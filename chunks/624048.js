@@ -7,10 +7,10 @@ var u = n(886540),
     a = n(233470);
 let o = "conjureMoveSettling",
     s = new Map(),
-    c = new Set(),
-    d = new Set();
+    d = new Set(),
+    c = new Set();
 function f() {
-    for (let e of [...d]) e();
+    for (let e of [...c]) e();
 }
 function m() {
     return i.w.get(o) ?? {};
@@ -33,7 +33,7 @@ function w(e) {
 }
 function y(e, t) {
     s.get(e) === t &&
-        (w(t), s.delete(e), c.add(e), g(e, t) && h(e, null), 0 === s.size && l.A.removeChangeListener(q), f());
+        (w(t), s.delete(e), d.add(e), g(e, t) && h(e, null), 0 === s.size && l.A.removeChangeListener(q), f());
 }
 function p(e, t) {
     s.get(e) !== t ||
@@ -139,13 +139,13 @@ function b(e, t, n, r) {
         quietMs: 0,
         replaced: i,
     };
-    return (0 === s.size && l.A.addChangeListener(q), s.set(e, u), c.delete(e), v(e, u), f(), u);
+    return (0 === s.size && l.A.addChangeListener(q), s.set(e, u), d.delete(e), v(e, u), f(), u);
 }
 function M(e) {
-    return (d.add(e), () => d.delete(e));
+    return (c.add(e), () => c.delete(e));
 }
 for (let [e, t] of Object.entries(m())) {
-    if (s.has(e) || c.has(e)) continue;
+    if (s.has(e) || d.has(e)) continue;
     if ("number" != typeof t?.movedAt || Date.now() - t.movedAt >= 3e5) {
         h(e, null);
         continue;
@@ -207,7 +207,7 @@ n.d(
         },
         ss: function (e) {
             return r.useSyncExternalStore(M, () =>
-                null == e ? null : s.has(e) ? "settling" : c.has(e) ? "settled" : null,
+                null == e ? null : s.has(e) ? "settling" : d.has(e) ? "settled" : null,
             );
         },
         u6: function (e) {

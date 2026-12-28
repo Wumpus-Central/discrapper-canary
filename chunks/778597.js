@@ -11,7 +11,7 @@ class l extends i.Ay.Store {
         return t && a(e, t);
     }
 }
-let c = new l(r.h, {
+let o = new l(r.h, {
     VOICE_CHANNEL_APP_SURFACE_TOGGLE: function (e) {
         let { channelId: t } = e;
         u[t] = !a(t);
@@ -27,4 +27,4 @@ let c = new l(r.h, {
         delete u[n];
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: o });

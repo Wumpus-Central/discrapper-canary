@@ -1,3 +1,3 @@
-var l,
-    i = (((l = {}).MY_GAMES = "MY_GAMES"), (l.OVERLAY = "OVERLAY"), (l.ACTIVITY_PRIVACY = "ACTIVITY_PRIVACY"), l);
-e.d(n, {}, { J: i });
+var i,
+    l = (((i = {}).MY_GAMES = "MY_GAMES"), (i.OVERLAY = "OVERLAY"), (i.ACTIVITY_PRIVACY = "ACTIVITY_PRIVACY"), i);
+e.d(n, {}, { J: l });

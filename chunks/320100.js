@@ -9,8 +9,8 @@ var o = n(855986),
     _ = n(860227),
     c = n(888675),
     d = n(976860),
-    p = n(734057),
-    u = n(539233),
+    u = n(734057),
+    p = n(539233),
     m = n(652215),
     g = n(418596);
 n.d(
@@ -18,11 +18,11 @@ n.d(
     {},
     {
         default: function (e) {
-            let { message: t, source: n, preview: h, author: x, compact: C } = e,
-                f = (0, o.bG)([p.A], () => p.A.getChannel(n.channelId), [n.channelId]),
-                b = (0, s.Ay)(f);
+            let { message: t, source: n, preview: h, author: x, compact: f } = e,
+                C = (0, o.bG)([u.A], () => u.A.getChannel(n.channelId), [n.channelId]),
+                v = (0, s.Ay)(C);
             return (0, r.jsx)(c.A, {
-                compact: C,
+                compact: f,
                 contentClassName: g.Qs,
                 timestampClassName: g.vE,
                 iconNode: (0, r.jsx)(a.ArrowAngleLeftUpIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
@@ -48,15 +48,15 @@ n.d(
                             children: (0, r.jsx)(l.Q, {
                                 text: h,
                                 variant: "secondary",
-                                "aria-label": `Jump to source: ${h} in ${b}`,
+                                "aria-label": `Jump to source: ${h} in ${v}`,
                                 onClick: () => (0, d.pX)(m.BVt.CHANNEL(n.guildId, n.channelId, n.messageId)),
                             }),
                         }),
                         " in ",
-                        (0, r.jsx)(u.Ay, {
-                            channel: f,
+                        (0, r.jsx)(p.Ay, {
+                            channel: C,
                             children: (0, r.jsx)(l.Q, {
-                                text: null == f ? "the source channel" : `#${b}`,
+                                text: null == C ? "the source channel" : `#${v}`,
                                 variant: "secondary",
                                 onClick: () => (0, d.pX)(m.BVt.CHANNEL(n.guildId, n.channelId)),
                             }),

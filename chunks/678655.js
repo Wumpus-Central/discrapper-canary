@@ -31,7 +31,7 @@ var l = n(477900),
     D = n(617020),
     L = n(116833),
     k = n(146587);
-let P = function (e) {
+let O = function (e) {
     let { guild: t, onAccept: n, onClose: i, ...s } = e;
     return (0, l.jsx)(D.k, {
         ...s,
@@ -47,7 +47,7 @@ let P = function (e) {
         subtitle: k.intl.string(k.t.cLuoAc),
     });
 };
-var O = n(73153),
+var P = n(73153),
     U = n(857071);
 let G = null,
     w = null;
@@ -64,7 +64,7 @@ class H extends r.Ay.Store {
         return w === e;
     }
 }
-let B = new H(O.h);
+let B = new H(P.h);
 var V = n(534514),
     K = n(834730),
     z = n(43990),
@@ -231,7 +231,7 @@ class eu extends i.PureComponent {
             null != e && null != t && T.A.ackUserGuildJoinRequest(e.id, t.joinRequestId);
         }
         return (0, l.jsx)(h.aF, {
-            renderModal: (t) => (0, l.jsx)(P, { ...t, onAccept: i, guild: e }),
+            renderModal: (t) => (0, l.jsx)(O, { ...t, onAccept: i, guild: e }),
             onCloseRequest: i,
         });
     };

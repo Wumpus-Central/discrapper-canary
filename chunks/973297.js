@@ -8,8 +8,8 @@ var r = n(477900),
     _ = n(46653),
     c = n(385703),
     d = n(485389),
-    p = n(162012),
-    u = n(799803);
+    u = n(162012),
+    p = n(799803);
 let m = o.lazy(() => Promise.all([n.e(55616), n.e(643239), n.e(883038)]).then(n.bind(n, 913837))),
     g = new Set();
 n.d(
@@ -21,10 +21,10 @@ n.d(
                 n = (0, l.bG)([_.default], () => _.default.getId()),
                 h = null != e && e === n,
                 x = (0, l.bG)([c.A], () => "ready" === c.A.getConfigState()),
-                C = o.useRef(null);
+                f = o.useRef(null);
             return (o.useEffect(() => {
                 function e() {
-                    ((C.current = (0, i.vq)(document.activeElement, HTMLElement) ? document.activeElement : null),
+                    ((f.current = (0, i.vq)(document.activeElement, HTMLElement) ? document.activeElement : null),
                         t(_.default.getId()));
                 }
                 return (
@@ -71,16 +71,16 @@ n.d(
                         (l.disconnect(),
                             o(),
                             s.A.enable(),
-                            C.current?.isConnected === !0 && C.current !== document.body
-                                ? C.current.focus()
-                                : document.getElementById(p.W)?.focus());
+                            f.current?.isConnected === !0 && f.current !== document.body
+                                ? f.current.focus()
+                                : document.getElementById(u.W)?.focus());
                     }
                 );
             }, [h, x]),
             h && x && (0, d.L)())
                 ? (0, a.createPortal)(
                       (0, r.jsx)("section", {
-                          className: u.f,
+                          className: p.f,
                           "aria-label": "Cap Coordinator tour",
                           children: (0, r.jsx)(o.Suspense, {
                               fallback: null,

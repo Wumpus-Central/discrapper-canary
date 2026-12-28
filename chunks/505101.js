@@ -18,7 +18,7 @@ function d() {
         }),
     });
 }
-let p = (0, l.Fe)({
+let u = (0, l.Fe)({
     createPromise: () =>
         Promise.all([
             n.e(827689),
@@ -43,7 +43,7 @@ let p = (0, l.Fe)({
     name: "CapDetailsPanel",
     renderLoader: () => (0, r.jsx)(d, {}),
 });
-function u(e) {
+function p(e) {
     let { channel: t } = e,
         n = o.useRef(null),
         [a, l] = o.useState(!1);
@@ -76,7 +76,7 @@ function u(e) {
                         children: (0, r.jsx)("div", {
                             id: `cap-thread-sidebar-${t.id}`,
                             className: c.n,
-                            children: a ? (0, r.jsx)(p, { channel: t }) : (0, r.jsx)(d, {}),
+                            children: a ? (0, r.jsx)(u, { channel: t }) : (0, r.jsx)(d, {}),
                         }),
                     }),
             ],
@@ -89,7 +89,7 @@ n.d(
     {
         default: function (e) {
             let { channel: t, children: n } = e;
-            return (0, s.A)((e) => "details" === e.panel) ? (0, r.jsx)(u, { channel: t }) : n;
+            return (0, s.A)((e) => "details" === e.panel) ? (0, r.jsx)(p, { channel: t }) : n;
         },
     },
 );

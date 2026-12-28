@@ -1,35 +1,35 @@
-var e = l(73153),
-    i = l(976860),
-    u = l(751841);
-let a = new Set(),
-    r = null;
-l.d(
-    n,
+var l = n(73153),
+    u = n(976860),
+    i = n(751841);
+let p = new Set(),
+    c = null;
+n.d(
+    e,
     {},
     {
         Y4: function (t) {
-            e.h.dispatch({ type: "CONJURE_RAIL_APP_UNPIN", projectId: t });
+            l.h.dispatch({ type: "CONJURE_RAIL_APP_UNPIN", projectId: t });
         },
-        _9: function (t, n) {
+        _9: function (t, e) {
             if (null == t) return () => {};
-            r === t && ((r = null), n());
-            let l = (l) => {
-                l === t && ((r = null), n());
+            c === t && ((c = null), e());
+            let n = (n) => {
+                n === t && ((c = null), e());
             };
             return (
-                a.add(l),
+                p.add(n),
                 () => {
-                    a.delete(l);
+                    p.delete(n);
                 }
             );
         },
         aJ: function (t) {
-            e.h.dispatch({ type: "CONJURE_RAIL_APP_PIN", projectId: t });
+            l.h.dispatch({ type: "CONJURE_RAIL_APP_PIN", projectId: t });
         },
-        gD: function (t, n) {
-            if (n?.edit === !0) for (let n of ((r = t), a)) n(t);
-            else r === t && (r = null);
-            (0, i.pX)((0, u.Vl)(t));
+        gD: function (t, e) {
+            if (e?.edit === !0) for (let e of ((c = t), p)) e(t);
+            else c === t && (c = null);
+            (0, u.pX)((0, i.Vl)(t));
         },
     },
 );

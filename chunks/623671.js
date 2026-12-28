@@ -1,87 +1,87 @@
-var l,
-    i = e(477900);
-e(582128);
-var a = e(503698),
-    r = e.n(a),
-    s = e(939249),
-    o = e(866665),
-    c = e(573435),
-    u = e(263577),
-    d = e(662010),
-    A = e(146587),
-    x = e(978253);
-let m = { none: void 0, default: x.cH, crunchyroll: r()(x.cH, x.sl) };
-var g = (((l = {}).SIZE_60 = "size-60"), (l.SIZE_72 = "size-72"), (l.SIZE_100 = "size-100"), l);
-let f = {
+var a,
+    n = l(477900);
+l(582128);
+var i = l(503698),
+    r = l.n(i),
+    s = l(939249),
+    o = l(866665),
+    c = l(573435),
+    u = l(263577),
+    g = l(662010),
+    m = l(146587),
+    d = l(978253);
+let f = { none: void 0, default: d.cH, crunchyroll: r()(d.cH, d.sl) };
+var A = (((a = {}).SIZE_60 = "size-60"), (a.SIZE_72 = "size-72"), (a.SIZE_100 = "size-100"), a);
+let I = {
     "size-60": { imageSize: 60, smallImageSize: 24, mask: c.hW.CONTENT_IMAGE_60 },
     "size-72": { imageSize: 72, smallImageSize: 32, mask: c.hW.CONTENT_IMAGE_72 },
     "size-100": { imageSize: 100, smallImageSize: 32, mask: c.hW.CONTENT_IMAGE_100 },
 };
-function p(t) {
-    let { children: n, onClick: e } = t;
-    return null == e ? n : (0, i.jsx)(s.D, { onClick: e, className: x.vk, children: n });
+function x(t) {
+    let { children: e, onClick: l } = t;
+    return null == l ? e : (0, n.jsx)(s.D, { onClick: l, className: d.vk, children: e });
 }
-e.d(
-    n,
+l.d(
+    e,
     {},
     {
         d: function (t) {
-            let { image: n, smallImage: e, aspectRatio: l, onClick: a, size: s, className: g } = t,
-                { imageSize: _, smallImageSize: I, mask: E } = f[s];
-            if (null == n)
-                return (0, i.jsx)(u.V, {
+            let { image: e, smallImage: l, aspectRatio: a, onClick: i, size: s, className: A } = t,
+                { imageSize: p, smallImageSize: h, mask: N } = I[s];
+            if (null == e)
+                return (0, n.jsx)(u.V, {
                     src: void 0,
-                    alt: A.intl.string(A.t["2B/phM"]),
-                    size: _,
-                    className: r()(x.fO, m[l ?? "default"], g),
+                    alt: m.intl.string(m.t["2B/phM"]),
+                    size: p,
+                    className: r()(d.fO, f[a ?? "default"], A),
                     constrain: "width",
                 });
-            let T = (0, i.jsx)(u.V, {
-                src: n.src,
-                alt: n.alt ?? n.text ?? A.intl.string(A.t["2B/phM"]),
-                size: _,
-                className: r()(x.fO, m[l ?? "default"]),
+            let v = (0, n.jsx)(u.V, {
+                src: e.src,
+                alt: e.alt ?? e.text ?? m.intl.string(m.t["2B/phM"]),
+                size: p,
+                className: r()(d.fO, f[a ?? "default"]),
                 constrain: "width",
             });
-            return (0, i.jsxs)("div", {
-                className: r()(x.B_, g),
+            return (0, n.jsxs)("div", {
+                className: r()(d.B_, A),
                 children: [
-                    (0, i.jsx)(p, {
-                        onClick: a,
-                        children: (0, i.jsx)(d.O, {
-                            href: n.url,
+                    (0, n.jsx)(x, {
+                        onClick: i,
+                        children: (0, n.jsx)(g.O, {
+                            href: e.url,
                             children:
-                                null != e
-                                    ? (0, i.jsx)(o.m, {
-                                          text: n.text,
-                                          children: (0, i.jsx)(c.Ay, {
-                                              className: x.ZS,
-                                              mask: E,
-                                              width: _,
-                                              height: _,
-                                              children: T,
+                                null != l
+                                    ? (0, n.jsx)(o.m, {
+                                          text: e.text,
+                                          children: (0, n.jsx)(c.Ay, {
+                                              className: d.ZS,
+                                              mask: N,
+                                              width: p,
+                                              height: p,
+                                              children: v,
                                           }),
                                       })
-                                    : (0, i.jsx)(o.m, {
-                                          text: n.text,
-                                          children: (0, i.jsx)("div", { className: x.ZS, children: T }),
+                                    : (0, n.jsx)(o.m, {
+                                          text: e.text,
+                                          children: (0, n.jsx)("div", { className: d.ZS, children: v }),
                                       }),
                         }),
                     }),
-                    null != e &&
-                        (0, i.jsx)("div", {
-                            className: x.Mw,
-                            children: (0, i.jsx)(d.O, {
-                                href: e.url,
-                                children: (0, i.jsx)(o.m, {
-                                    text: e.text,
-                                    children: (0, i.jsx)("div", {
-                                        className: x.gn,
-                                        children: (0, i.jsx)(u.V, {
-                                            src: e.src,
-                                            alt: e.alt ?? e.text,
-                                            size: I,
-                                            className: x.fO,
+                    null != l &&
+                        (0, n.jsx)("div", {
+                            className: d.Mw,
+                            children: (0, n.jsx)(g.O, {
+                                href: l.url,
+                                children: (0, n.jsx)(o.m, {
+                                    text: l.text,
+                                    children: (0, n.jsx)("div", {
+                                        className: d.gn,
+                                        children: (0, n.jsx)(u.V, {
+                                            src: l.src,
+                                            alt: l.alt ?? l.text,
+                                            size: h,
+                                            className: d.fO,
                                             constrain: "width",
                                         }),
                                     }),
@@ -91,6 +91,6 @@ e.d(
                 ],
             });
         },
-        w: g,
+        w: A,
     },
 );

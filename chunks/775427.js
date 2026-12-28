@@ -1,37 +1,37 @@
-var n = s(151754),
-    r = s.n(n),
-    l = s(855986),
-    i = s(648787),
-    a = s(253932),
-    o = s(734057),
-    c = s(71393),
-    u = s(967198),
-    d = s(652215);
-s.d(
+var r = l(151754),
+    n = l.n(r),
+    s = l(855986),
+    a = l(648787),
+    i = l(253932),
+    o = l(734057),
+    c = l(71393),
+    u = l(967198),
+    d = l(652215);
+l.d(
     t,
     {},
     {
         J: function (e) {
-            let { guildId: t, channelId: s } = e,
-                n = a.Hu.useSetting();
-            return (0, l.bG)(
+            let { guildId: t, channelId: l } = e,
+                r = i.Hu.useSetting();
+            return (0, s.bG)(
                 [c.A, o.A, u.A],
                 () => {
                     let e = c.A.getGuild(t),
-                        r = o.A.getChannel(s),
-                        l = u.A.getGuildId();
-                    return (0, i.s8)(l)
-                        ? ((0, i.Qp)(l)?.channels.getSearchContext(r) ?? null)
+                        n = o.A.getChannel(l),
+                        s = u.A.getGuildId();
+                    return (0, a.s8)(s)
+                        ? ((0, a.Qp)(s)?.channels.getSearchContext(n) ?? null)
                         : null != t && null != e
                           ? { type: d.I4_.GUILD, guildId: t }
-                          : null != s && null != r && r.isPrivate()
-                            ? n
+                          : null != l && null != n && n.isPrivate()
+                            ? r
                                 ? { type: d.I4_.DMS }
-                                : { type: d.I4_.CHANNEL, channelId: s }
+                                : { type: d.I4_.CHANNEL, channelId: l }
                             : null;
                 },
-                [s, t, n],
-                r(),
+                [l, t, r],
+                n(),
             );
         },
     },

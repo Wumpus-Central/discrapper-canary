@@ -72,7 +72,7 @@ function C(e) {
             },
             [R, C, E],
         ),
-        P = l.useCallback(
+        O = l.useCallback(
             async (e) => {
                 if (!R) {
                     if (null != t && null == o.A.getMutualGuilds(t.id)) {
@@ -120,7 +120,7 @@ function C(e) {
             },
             [D, R, t],
         ),
-        O = l.useCallback(
+        P = l.useCallback(
             (e, t, l) => {
                 function i(n, i) {
                     (i && d.WY.updateSetting(n),
@@ -157,10 +157,10 @@ function C(e) {
             [D],
         );
     return {
-        acceptMessageRequest: x ? P : D,
+        acceptMessageRequest: x ? O : D,
         rejectMessageRequest: L,
         rejectAll: k,
-        markAsNotSpam: O,
+        markAsNotSpam: P,
         isAcceptLoading: S,
         isRejectLoading: b,
         isUserProfileLoading: _,

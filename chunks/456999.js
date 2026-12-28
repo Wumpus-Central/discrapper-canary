@@ -22,20 +22,20 @@ var x = t(633075),
     b = t(46653),
     A = t(939496),
     E = t(527748),
-    N = t(954040),
-    y = t(165862),
+    y = t(954040),
+    N = t(165862),
     k = t(477782),
-    T = t(138134),
-    D = t(939249),
-    P = t(365199),
+    P = t(138134),
+    T = t(939249),
+    D = t(365199),
     w = t(442433),
-    R = t(627363),
-    _ = t(587895),
+    _ = t(627363),
+    R = t(587895),
     M = t(928658);
-function S(e, n, t) {
+function W(e, n, t) {
     t?.conjureProjectId != null ? (0, M.r3)({ application: t, entrypoint: "user_profile_widget" }) : (0, M.GJ)(e, n);
 }
-var W = t(146587),
+var S = t(146587),
     O = t(216473);
 function G(e) {
     let { widget: n, userId: t, className: r, menuItems: s } = e,
@@ -44,28 +44,28 @@ function G(e) {
         !(function (e, n) {
             if (!(n instanceof x.R)) return (0, M.GJ)(e, n);
             let { applicationId: t } = n;
-            _.A.isHydrated(t)
-                ? S(e, n, _.A.getApplication(t))
-                : R.Ay.fetchApplication(t)
-                      .then(() => S(e, n, _.A.getApplication(t)))
+            R.A.isHydrated(t)
+                ? W(e, n, R.A.getApplication(t))
+                : _.Ay.fetchApplication(t)
+                      .then(() => W(e, n, R.A.getApplication(t)))
                       .catch(() => (0, M.GJ)(e, n));
         })(t, n);
     }
-    return (0, l.jsx)(N.Y, {
+    return (0, l.jsx)(y.Y, {
         targetElementRef: o,
         align: "top",
         position: "right",
         disablePointerEvents: !1,
         renderPopout: (e) => {
             let { closePopout: n } = e;
-            return (0, l.jsx)(y.W, {
+            return (0, l.jsx)(N.W, {
                 "data-menu-migrated": !0,
                 navId: "user-profile-widget-context-menu",
                 onClose: () => {
                     ((0, w.Z_)(), n());
                 },
                 onSelect: () => {},
-                "aria-label": W.intl.string(W.t.xpSHSk),
+                "aria-label": S.intl.string(S.t.xpSHSk),
                 children: (0, l.jsxs)(k.rX, {
                     children: [
                         s,
@@ -73,11 +73,11 @@ function G(e) {
                             k.Dr,
                             {
                                 id: "flag-widget",
-                                label: W.intl.string(W.t.D4GvHE),
+                                label: S.intl.string(S.t.D4GvHE),
                                 action: d,
                                 color: "danger",
-                                icon: T.FlagIcon,
-                                leadingAccessory: { type: "icon", icon: T.FlagIcon },
+                                icon: P.FlagIcon,
+                                leadingAccessory: { type: "icon", icon: P.FlagIcon },
                             },
                             "flag-widget",
                         ),
@@ -86,17 +86,17 @@ function G(e) {
             });
         },
         children: (e) =>
-            (0, l.jsx)(D.D, {
+            (0, l.jsx)(T.D, {
                 ...e,
                 innerRef: o,
-                "aria-label": W.intl.string(W.t.xpSHSk),
+                "aria-label": S.intl.string(S.t.xpSHSk),
                 className: a()(O.x, r),
-                children: (0, l.jsx)(P.MoreHorizontalIcon, { size: "sm", color: "currentColor" }),
+                children: (0, l.jsx)(D.MoreHorizontalIcon, { size: "sm", color: "currentColor" }),
             }),
     });
 }
 var L = t(948939);
-function H(e) {
+function U(e) {
     let {
             userId: n,
             headingId: t,
@@ -128,18 +128,18 @@ function H(e) {
                                 (0, l.jsx)(v.N, {
                                     variant: null != m ? "neutral" : "primary",
                                     className: L.Pf,
-                                    "aria-label": W.intl.string(W.t.ceMCll),
+                                    "aria-label": S.intl.string(S.t.ceMCll),
                                 }),
                         ],
                     }),
                     null != o && (0, l.jsx)(C.E, { variant: "body-xs/normal", color: "text-subtle", children: o }),
                 ],
             }),
-            (0, l.jsx)(U, { widget: i, actionButtons: d, disabledInteraction: r, userId: n, additionalMenuItems: u }),
+            (0, l.jsx)(F, { widget: i, actionButtons: d, disabledInteraction: r, userId: n, additionalMenuItems: u }),
         ],
     });
 }
-function U(e) {
+function F(e) {
     let { widget: n, actionButtons: t, disabledInteraction: i, userId: r, additionalMenuItems: a } = e,
         s = (0, j.bG)([b.default], () => b.default.getId());
     return i
@@ -158,14 +158,14 @@ function U(e) {
               })
             : null;
 }
-var F = t(192),
+var H = t(192),
     z = t(518477),
     B = t(223503);
 function K(e) {
     let { index: n, widget: t, additionalManageWidgetMenuItems: r, children: s, getWidth: d } = e,
         u = i.useRef(null),
         g = i.useRef(null),
-        { registerManageWidgetButtonRef: m, manageFocusOnReorder: x } = (0, F.r)(),
+        { registerManageWidgetButtonRef: m, manageFocusOnReorder: x } = (0, H.r)(),
         h = t.getUniqueKey();
     i.useLayoutEffect(() => {
         let e = m(t.type, h);
@@ -189,7 +189,7 @@ function K(e) {
     return (0, l.jsxs)("div", {
         ref: g,
         className: a()(B.wX, { [B.A]: b, [B.Ze]: A, [B.Id]: I }),
-        "aria-label": W.intl.formatToPlainString(W.t.YLczh4, { positionNumber: n + 1 }),
+        "aria-label": S.intl.formatToPlainString(S.t.YLczh4, { positionNumber: n + 1 }),
         children: [(0, l.jsx)(p.A, { buttonRef: u, widget: t, className: B.vn, additionalMenuItems: r }), s],
     });
 }
@@ -208,13 +208,13 @@ function q(e) {
             headerActionButtons: b,
             headerClassName: A,
             additionalManageWidgetMenuItems: E,
-            labelId: N,
+            labelId: y,
         } = e,
-        y = (0, o.GV)(),
+        N = (0, o.GV)(),
         k = i.useRef(null),
-        T = (0, h.g)(),
-        { trackUserProfileAction: D } = (0, d.NJ)(),
-        P = (function (e) {
+        P = (0, h.g)(),
+        { trackUserProfileAction: T } = (0, d.NJ)(),
+        D = (function (e) {
             let { widget: n, onAction: t } = e,
                 [l, r] = (0, i.useState)(!1),
                 a = n instanceof x.R ? n.applicationId : null,
@@ -226,18 +226,18 @@ function q(e) {
                     [t, n],
                 );
             return (0, g.K)(o, void 0, !l && (null == a || s));
-        })({ widget: t, onAction: D }),
-        w = T === t.type || (null != t.id && T === (0, z.LT)(t.id));
-    (0, u.A)(P, w);
-    let R = c && null != j && !f;
-    function _() {
+        })({ widget: t, onAction: T }),
+        w = P === t.type || (null != t.id && P === (0, z.LT)(t.id));
+    (0, u.A)(D, w);
+    let _ = c && null != j && !f;
+    function R() {
         return (0, l.jsxs)("div", {
             ref: k,
             className: a()(B.kL, p),
             children: [
-                (0, l.jsx)(H, {
+                (0, l.jsx)(U, {
                     userId: n,
-                    headingId: y,
+                    headingId: N,
                     title: v,
                     subtitle: C,
                     actionButtons: b,
@@ -251,16 +251,16 @@ function q(e) {
         });
     }
     return (0, l.jsx)("section", {
-        ref: P,
-        "aria-labelledby": N ?? y,
-        children: R
+        ref: D,
+        "aria-labelledby": y ?? N,
+        children: _
             ? (0, l.jsx)(K, {
                   index: j ?? 0,
                   widget: t,
                   getWidth: () => k.current?.offsetWidth,
                   additionalManageWidgetMenuItems: E,
-                  children: _(),
+                  children: R(),
               })
-            : _(),
+            : R(),
     });
 }

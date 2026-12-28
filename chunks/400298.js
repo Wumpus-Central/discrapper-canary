@@ -50,7 +50,7 @@ n.d(
             }
             let c = document.activeElement,
                 d = (0, o.vq)(c, HTMLElement) && c !== document.body && null == c.closest('[role="menu"]') ? c : null,
-                p = {
+                u = {
                     get current() {
                         return d?.isConnected === !0 ? d : document.getElementById(l.W);
                     },
@@ -88,7 +88,7 @@ n.d(
                         n.e(663763),
                         n.e(842463),
                     ]).then(n.bind(n, 565113));
-                    return (n) => (0, r.jsx)(e, { ...n, initialSection: t, returnRef: p });
+                    return (n) => (0, r.jsx)(e, { ...n, initialSection: t, returnRef: u });
                 },
                 { modalKey: _, stackingBehavior: "replaceAll", stackNextByDefault: !0 },
             );

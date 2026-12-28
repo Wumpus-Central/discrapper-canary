@@ -1,50 +1,50 @@
-var l = e(477900);
-e(582128);
-var i = e(834730),
-    a = e(853390),
-    r = e(146587),
-    s = e(767395);
-e.d(
-    n,
+var a = l(477900);
+l(582128);
+var n = l(834730),
+    i = l(853390),
+    r = l(146587),
+    s = l(767395);
+l.d(
+    e,
     {},
     {
         A: function (t) {
-            let { start: n, end: e } = t,
-                { elapsed: o, duration: c, percentage: u } = (0, a.Ay)({ start: n, end: e }),
-                d = (function (t) {
-                    let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 10;
-                    return Math.floor(t / n) * n;
+            let { start: e, end: l } = t,
+                { elapsed: o, duration: c, percentage: u } = (0, i.Ay)({ start: e, end: l }),
+                g = (function (t) {
+                    let e = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 10;
+                    return Math.floor(t / e) * e;
                 })(o),
-                A = c > 0 ? Math.round((d / c) * 100) : 0,
-                x = (0, a.Ar)(d),
-                m = (0, a.Ar)(c),
-                g = r.intl.formatToPlainString(r.t.bnnNER, { elapsed: x, duration: m });
-            return (0, l.jsxs)("div", {
+                m = c > 0 ? Math.round((g / c) * 100) : 0,
+                d = (0, i.Ar)(g),
+                f = (0, i.Ar)(c),
+                A = r.intl.formatToPlainString(r.t.bnnNER, { elapsed: d, duration: f });
+            return (0, a.jsxs)("div", {
                 className: s.kL,
                 children: [
-                    (0, l.jsx)(i.E, {
+                    (0, a.jsx)(n.E, {
                         variant: "body-xs/normal",
                         color: "text-default",
                         className: s.Qq,
                         "aria-hidden": !0,
-                        children: (0, a.fU)(o),
+                        children: (0, i.fU)(o),
                     }),
-                    (0, l.jsx)("div", {
+                    (0, a.jsx)("div", {
                         role: "progressbar",
                         className: s.M0,
                         "aria-label": r.intl.string(r.t.z2lxfe),
-                        "aria-valuenow": A,
+                        "aria-valuenow": m,
                         "aria-valuemin": 0,
                         "aria-valuemax": 100,
-                        "aria-valuetext": g,
-                        children: (0, l.jsx)("div", { className: s.qB, style: { width: `${100 * u}%` } }),
+                        "aria-valuetext": A,
+                        children: (0, a.jsx)("div", { className: s.qB, style: { width: `${100 * u}%` } }),
                     }),
-                    (0, l.jsx)(i.E, {
+                    (0, a.jsx)(n.E, {
                         variant: "body-xs/normal",
                         color: "text-default",
                         className: s.Qq,
                         "aria-hidden": !0,
-                        children: (0, a.fU)(c),
+                        children: (0, i.fU)(c),
                     }),
                 ],
             });

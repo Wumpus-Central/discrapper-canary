@@ -12,9 +12,9 @@ var t = n(477900),
     m = n(342296),
     g = n(696451),
     f = n(427262),
-    j = n(215380),
-    x = n(146587),
-    h = n(41799);
+    h = n(215380),
+    j = n(146587),
+    x = n(41799);
 n.d(
     l,
     {},
@@ -33,13 +33,13 @@ n.d(
                       children: [
                           (0, t.jsx)(a.eu, { src: l.getAvatarURL(n, 48), size: i._3.SIZE_24, "aria-hidden": !0 }),
                           (0, t.jsxs)("div", {
-                              className: h.Gr,
+                              className: x.Gr,
                               children: [
                                   (0, t.jsx)(s.E, {
                                       variant: "body-xs/normal",
                                       color: "text-subtle",
                                       lineClamp: 1,
-                                      children: x.intl.string(j.default.RfW4Z7),
+                                      children: j.intl.string(h.default.RfW4Z7),
                                   }),
                                   (0, t.jsx)(s.E, {
                                       variant: "body-xs/medium",
@@ -56,13 +56,13 @@ n.d(
                                                   ...e,
                                                   innerRef: A,
                                                   tag: "span",
-                                                  className: h.Sq,
+                                                  className: x.Sq,
                                                   children: (0, t.jsx)(d.g, {
                                                       name: _?.nick ?? (0, f.mG)(l),
                                                       colorString: _?.colorString ?? null,
                                                       colorStrings: E,
                                                       displayNameStylesFont: b,
-                                                      nameTextClassName: h.ph,
+                                                      nameTextClassName: x.ph,
                                                       displayInline: !0,
                                                   }),
                                               }),

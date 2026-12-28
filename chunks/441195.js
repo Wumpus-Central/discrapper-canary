@@ -8,14 +8,14 @@ var r = n(855986),
     _ = n(458294),
     c = n(596344),
     d = n(217366),
-    p = n(994500),
-    u = n(543465),
+    u = n(994500),
+    p = n(543465),
     m = n(287809),
     g = n(661191);
 n(321073);
 var h = n(538544),
     x = n(230771);
-let C = new (class {
+let f = new (class {
         channels = new Map();
         guilds = new Map();
         set(e, t) {
@@ -50,7 +50,7 @@ let C = new (class {
             return (0, x.U0)(e.flatMap((e) => [...(this.guilds.get(e)?.values() ?? [])]));
         }
     })(),
-    f = new (class {
+    C = new (class {
         channels = new Map();
         recent;
         recentByChannel = new Map();
@@ -83,17 +83,17 @@ let C = new (class {
             (this.channels.clear(), (this.recent = void 0), this.recentByChannel.clear());
         }
     })(),
-    b = !1,
-    v = null,
+    v = !1,
+    b = null,
     A = null;
 function I() {
-    ((v = _.default.getStoreChangeSentinel()), (A = a.Ay.getMentions()));
+    ((b = _.default.getStoreChangeSentinel()), (A = a.Ay.getMentions()));
     let e = !1;
-    for (let t of new Set([...C.keys(), ...d.Ay.getMentionChannelIds()]))
+    for (let t of new Set([...f.keys(), ...d.Ay.getMentionChannelIds()]))
         e =
             (0 === d.Ay.getMentionCount(t)
-                ? (f.delete(t), C.delete(t))
-                : C.set(t, {
+                ? (C.delete(t), f.delete(t))
+                : f.set(t, {
                       guildId: l.A.getChannel(t)?.getGuildId() ?? null,
                       kind: (function (e) {
                           let t = d.Ay.getIsMentionLowImportance(e),
@@ -101,20 +101,20 @@ function I() {
                           if (null == n) return t ? x.eN.LOW_IMPORTANCE : x.eN.UNKNOWN;
                           let r = l.A.getChannel(e)?.getGuildId(),
                               o = null != r ? s.Ay.getSelfMember(r)?.roles : void 0,
-                              i = u.Ay.isSuppressEveryoneEnabled(r),
-                              _ = u.Ay.isSuppressRolesEnabled(r),
-                              p = d.Ay.ackMessageId(e),
+                              i = p.Ay.isSuppressEveryoneEnabled(r),
+                              _ = p.Ay.isSuppressRolesEnabled(r),
+                              u = d.Ay.ackMessageId(e),
                               h = c.A.getMessages(e),
-                              C = f.recentFor(e, a.Ay.getMentions());
-                          return f.get(e, [h, C, d.Ay.getMentionCount(e), p, o, l.A.getChannel(e), t, i, _], () => {
+                              f = C.recentFor(e, a.Ay.getMentions());
+                          return C.get(e, [h, f, d.Ay.getMentionCount(e), u, o, l.A.getChannel(e), t, i, _], () => {
                               let r = new Set(o),
                                   a = new Map(
-                                      [...h.toArray(), ...(C ?? [])]
+                                      [...h.toArray(), ...(f ?? [])]
                                           .filter(
                                               (t) =>
                                                   t.channel_id === e &&
                                                   t.author.id !== n.id &&
-                                                  (null == p || g.default.compare(t.id, p) > 0) &&
+                                                  (null == u || g.default.compare(t.id, u) > 0) &&
                                                   (0, d.Wm)(t, n),
                                           )
                                           .map((e) => [e.id, e]),
@@ -135,30 +135,30 @@ function I() {
     return e;
 }
 function y() {
-    let e = b;
-    return ((b = !1), (v = null), (A = null), C.clear(), f.clear(), e);
+    let e = v;
+    return ((v = !1), (b = null), (A = null), f.clear(), C.clear(), e);
 }
 function k() {
     return (
-        !!b &&
-        (v !== _.default.getStoreChangeSentinel() || A !== a.Ay.getMentions()) &&
+        !!v &&
+        (b !== _.default.getStoreChangeSentinel() || A !== a.Ay.getMentions()) &&
         (i.GC.getSetting() && (0, h.U)("mention_badge_color_store").enabled ? I() : (y(), !1))
     );
 }
 function w() {
-    b || ((b = !0), I());
+    v || ((v = !0), I());
 }
 class S extends r.Ay.Store {
     static displayName = "MentionBadgeColorStore";
     initialize() {
-        (this.waitFor(l.A, s.Ay, _.default, c.A, d.Ay, a.Ay, p.A, u.Ay, m.default),
+        (this.waitFor(l.A, s.Ay, _.default, c.A, d.Ay, a.Ay, u.A, p.Ay, m.default),
             this.syncWith([_.default, d.Ay, a.Ay], k));
     }
     getChannelKind(e) {
-        return (w(), C.getChannel(e));
+        return (w(), f.getChannel(e));
     }
     getGuildsKind(e) {
-        return (w(), C.getGuilds(e));
+        return (w(), f.getGuilds(e));
     }
 }
 let T = new S(o.h, { CONNECTION_OPEN: y, LOGOUT: y });

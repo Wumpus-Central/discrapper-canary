@@ -14,9 +14,9 @@ n.d(
                     let t = d.current,
                         r = e.current;
                     if (null == t || null == r) return;
-                    let p = `${n}:${l}:${s}:${_}:${c}:${document.dir}`,
-                        u = i.get(p),
-                        m = null == u;
+                    let u = `${n}:${l}:${s}:${_}:${c}:${document.dir}`,
+                        p = i.get(u),
+                        m = null == p;
                     function g(e) {
                         (t?.style.setProperty("--custom-cap-followup-parent-center", `${e.center}px`),
                             t?.style.setProperty("--custom-cap-followup-shift", `${e.shift}px`),
@@ -32,26 +32,26 @@ n.d(
                             _ = t.querySelector(`.${CSS.escape(a.eh)}`),
                             c = null == _ ? 0 : Number.parseFloat(getComputedStyle(_).width),
                             d = t.querySelector(`.${CSS.escape(o.jf)} > div`),
-                            u = null == d ? null : t.closest("nav")?.getBoundingClientRect(),
+                            p = null == d ? null : t.closest("nav")?.getBoundingClientRect(),
                             m = {
                                 center: l,
                                 shift: l - s - c / 2,
-                                unread: null == d || null == u ? void 0 : u.left + 1 - d.getBoundingClientRect().left,
+                                unread: null == d || null == p ? void 0 : p.left + 1 - d.getBoundingClientRect().left,
                             };
-                        (i.set(p, m), i.size > 1024 && i.delete(i.keys().next().value), g(m));
+                        (i.set(u, m), i.size > 1024 && i.delete(i.keys().next().value), g(m));
                     }
-                    null == u ? h() : g(u);
+                    null == p ? h() : g(p);
                     let x = new ResizeObserver(() => {
                         m && h();
                     });
                     (x.observe(t), x.observe(r.closest("li") ?? r), window.addEventListener("resize", h));
-                    let C = requestAnimationFrame(() => {
-                        C = requestAnimationFrame(() => {
+                    let f = requestAnimationFrame(() => {
+                        f = requestAnimationFrame(() => {
                             ((m = !0), h());
                         });
                     });
                     return () => {
-                        (x.disconnect(), window.removeEventListener("resize", h), cancelAnimationFrame(C));
+                        (x.disconnect(), window.removeEventListener("resize", h), cancelAnimationFrame(f));
                     };
                 }, [e, n, l, s, _, c]),
                 d

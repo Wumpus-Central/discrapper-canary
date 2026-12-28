@@ -8,10 +8,10 @@ var i,
     c = n(129230),
     u = n(131955),
     h = n(652215);
-function m(e) {
+function g(e) {
     return Object.keys(d.A.getVoiceStatesForChannel(e)).length;
 }
-var g =
+var m =
     (((i = {}).GIF_CATEGORY = "gif-category"),
     (i.GIF_CUSTOM_SEARCH = "gif-custom-search"),
     (i.RECENT_IMAGE = "recent-image"),
@@ -26,7 +26,7 @@ n.d(
             (0, a.A)({
                 name: s.ImpressionNames.GUILD_HANGOUT_WINDOW_MODAL,
                 type: s.ImpressionTypes.MODAL,
-                properties: { guild_id: t, channel_id: n, num_voice_users: m(n), content_exists: i },
+                properties: { guild_id: t, channel_id: n, num_voice_users: g(n), content_exists: i },
             });
         },
         J_: function (e) {
@@ -38,12 +38,12 @@ n.d(
                 [d, c] = l.useState(!1),
                 u = l.useRef(null),
                 h = (0, r.K)(c, 0.1),
-                g = `${n}:${i}`;
+                m = `${n}:${i}`;
             return (
                 l.useEffect(() => {
                     d &&
-                        u.current !== g &&
-                        ((u.current = g),
+                        u.current !== m &&
+                        ((u.current = m),
                         (function (e) {
                             let { guildId: t, channelId: n, bannerHash: i } = e;
                             (0, a.x)({
@@ -52,17 +52,17 @@ n.d(
                                 properties: {
                                     guild_id: t,
                                     channel_id: n,
-                                    num_voice_users: m(n),
+                                    num_voice_users: g(n),
                                     media_session_id: o.A.getMediaSessionId(),
                                     banner_hash: i,
                                 },
                             });
                         })({ guildId: t, channelId: n, bannerHash: i }));
-                }, [d, g, t, n, i]),
+                }, [d, m, t, n, i]),
                 h
             );
         },
-        cM: g,
+        cM: m,
         dX: function (e) {
             let { guildId: t, channelId: n } = e,
                 [i, d] = l.useState(!1),
@@ -81,7 +81,7 @@ n.d(
                                 properties: {
                                     guild_id: t,
                                     channel_id: n,
-                                    num_voice_users: m(n),
+                                    num_voice_users: g(n),
                                     media_session_id: o.A.getMediaSessionId(),
                                 },
                             });
@@ -111,7 +111,7 @@ n.d(
                 guild_id: t,
                 channel_id: n,
                 content_type: i,
-                num_voice_users: m(n),
+                num_voice_users: g(n),
                 media_session_id: o.A.getMediaSessionId(),
                 gif_category_type: s,
             });

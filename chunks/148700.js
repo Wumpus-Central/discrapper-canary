@@ -1,4 +1,4 @@
-n.d(t, { Gw: () => F, mn: () => k, HW: () => V, bo: () => B, UB: () => w, lw: () => H });
+n.d(t, { Gw: () => F, mn: () => k, HW: () => w, bo: () => B, UB: () => V, lw: () => H });
 var i = n(477900),
     l = n(582128),
     s = n(503698),
@@ -9,15 +9,15 @@ var i = n(477900),
     c = n(206248),
     u = n(43105),
     h = n(828334),
-    m = n(775602),
-    g = n(793574),
+    g = n(775602),
+    m = n(793574),
     p = n(688810),
     A = n(987144),
     C = n(976860),
     f = n(71393),
     E = n(990208),
-    _ = n(864310),
-    I = n(363487),
+    I = n(864310),
+    _ = n(363487),
     x = n(828162),
     S = n(652242),
     N = n(54759),
@@ -37,9 +37,9 @@ function G(e) {
             return null;
     }
 }
-var T = n(742534),
-    j = n(867060),
-    v = n(568065),
+var v = n(742534),
+    T = n(867060),
+    j = n(568065),
     L = n(652215),
     U = n(746080),
     R = n(49999),
@@ -47,7 +47,7 @@ var T = n(742534),
     M = n(146587),
     O = n(428012),
     P = n(120336);
-function V(e) {
+function w(e) {
     let { guildId: t, powerup: n, channelRowRef: l, markAsDismissed: s } = e;
     return (0, i.jsx)(Y, {
         asset: (0, i.jsx)(S.b, { className: r()(P.Sl, P.SV) }),
@@ -57,14 +57,14 @@ function V(e) {
             {
                 text: M.intl.string(M.t.RzWDqY),
                 variant: "primary",
-                onClick: () => (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_LEVEL_UP, n.skuId),
+                onClick: () => (0, x.A)(t, m.A.GUILD_POWERUPS_COACHMARK_LEVEL_UP, n.skuId),
             },
         ],
         targetElementRef: l,
         markAsDismissed: s,
     });
 }
-function w(e) {
+function V(e) {
     let { guildId: t, markAsDismissed: n, channelRowRef: l, ...s } = e;
     return (0, i.jsx)(c.H, {
         targetElementRef: l,
@@ -82,7 +82,7 @@ function w(e) {
             text: M.intl.string(M.t.RzWDqY),
             variant: "primary",
             onClick: () => {
-                (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERKS);
+                (0, x.A)(t, m.A.GUILD_POWERUPS_COACHMARK_NEW_PERKS);
             },
         },
         onRequestClose: () => n?.(R.i.USER_DISMISS),
@@ -91,10 +91,10 @@ function w(e) {
 function H(e) {
     let { guildId: t, powerups: n, channelRowRef: l, markAsDismissed: s } = e,
         a = (0, o.bG)([f.A], () => f.A.getGuild(t)?.name),
-        { onActivate: d, isLoading: c, error: u } = (0, T.A)(t, n[0]),
+        { onActivate: d, isLoading: c, error: u } = (0, v.A)(t, n[0]),
         h = (0, E.A)(n[0], !0);
-    if (((0, j.A)(u), 0 === n.length)) return;
-    let m =
+    if (((0, T.A)(u), 0 === n.length)) return;
+    let g =
             n.length >= 3
                 ? M.intl.formatToPlainString(D.default["6Sv+3M"], {
                       perk: n[0].title,
@@ -112,13 +112,13 @@ function H(e) {
                 ? (0, i.jsx)(S.b, { className: r()(P.Sl, P.SV) })
                 : (0, i.jsx)("img", { alt: "", src: h, className: P.Sl }),
         title: M.intl.formatToPlainString(D.default.LmpChE, { guildName: a }),
-        body: m,
+        body: g,
         actions: [
             {
                 text: p ? M.intl.string(D.default.gSxlHf) : M.intl.string(M.t.RzWDqY),
                 variant: "primary",
                 onClick: (e) => {
-                    (e.stopPropagation(), p ? d() : (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_PURCHASEABLE_PERKS));
+                    (e.stopPropagation(), p ? d() : (0, x.A)(t, m.A.GUILD_POWERUPS_COACHMARK_PURCHASEABLE_PERKS));
                 },
                 loading: c,
             },
@@ -146,7 +146,7 @@ function B(e) {
                     text: M.intl.string(M.t.RzWDqY),
                     variant: "primary",
                     onClick: () => {
-                        (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, r.skuId);
+                        (0, x.A)(t, m.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, r.skuId);
                     },
                 },
             ],
@@ -164,13 +164,13 @@ function B(e) {
                     text: M.intl.string(M.t.RzWDqY),
                     variant: "primary",
                     onClick: () => {
-                        (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, d.skuId);
+                        (0, x.A)(t, m.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, d.skuId);
                     },
                 },
             ],
             markAsDismissed: s,
         });
-    let c = n.find((e) => v.m_.has(e.skuId));
+    let c = n.find((e) => j.m_.has(e.skuId));
     if (null != c)
         return (0, i.jsx)(Y, {
             targetElementRef: l,
@@ -186,13 +186,13 @@ function B(e) {
                     text: M.intl.string(M.t.RzWDqY),
                     variant: "primary",
                     onClick: () => {
-                        (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, c.skuId);
+                        (0, x.A)(t, m.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, c.skuId);
                     },
                 },
             ],
             markAsDismissed: s,
         });
-    let u = n.find((e) => v.aH.has(e.skuId));
+    let u = n.find((e) => j.aH.has(e.skuId));
     if (null != u)
         return (0, i.jsx)(Y, {
             targetElementRef: l,
@@ -208,7 +208,7 @@ function B(e) {
                     text: M.intl.string(M.t.RzWDqY),
                     variant: "primary",
                     onClick: () => {
-                        (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, u.skuId);
+                        (0, x.A)(t, m.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, u.skuId);
                     },
                 },
             ],
@@ -231,7 +231,7 @@ function B(e) {
                       text: M.intl.string(M.t.RzWDqY),
                       variant: "primary",
                       onClick: () => {
-                          (0, x.A)(t, g.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, h.skuId);
+                          (0, x.A)(t, m.A.GUILD_POWERUPS_COACHMARK_NEW_PERK_AVAILABLE, h.skuId);
                       },
                   },
               ],
@@ -241,7 +241,7 @@ function B(e) {
 }
 function k(e) {
     let { guildId: t, markAsDismissed: n, channelRowRef: l } = e,
-        s = (0, o.bG)([m.Ay], () => m.Ay.useReducedMotion);
+        s = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion);
     return (0, i.jsx)(Y, {
         size: "video",
         targetElementRef: l,
@@ -272,19 +272,19 @@ function k(e) {
 }
 function F(e) {
     let { guildId: t, powerup: n, channelRowRef: s, markAsDismissed: r, ...a } = e,
-        { available: o } = (0, _.A)(t),
+        { available: o } = (0, I.A)(t),
         d = n.cost - o,
         c = (0, E.A)(n, !0),
-        { analyticsLocations: u } = (0, p.Ay)(g.A.GUILD_POWERUPS_COACHMARK_BOOST_TO_UNLOCK),
-        h = (0, I.A)(t),
-        m = l.useRef(null);
+        { analyticsLocations: u } = (0, p.Ay)(m.A.GUILD_POWERUPS_COACHMARK_BOOST_TO_UNLOCK),
+        h = (0, _.A)(t),
+        g = l.useRef(null);
     return (0, i.jsx)(Y, {
         asset:
-            n.type === v.o9.LEVEL
-                ? (0, i.jsx)(G, { powerup: n, eventTargetRef: m, className: P.Lj })
+            n.type === j.o9.LEVEL
+                ? (0, i.jsx)(G, { powerup: n, eventTargetRef: g, className: P.Lj })
                 : (0, i.jsx)("img", { alt: "", src: c, className: P.Sl }),
         title: M.intl.string(D.default.n37JhA),
-        body: M.intl.formatToPlainString(h || n.type === v.o9.LEVEL ? D.default.Yr1ogl : D.default["7MZ2tu"], {
+        body: M.intl.formatToPlainString(h || n.type === j.o9.LEVEL ? D.default.Yr1ogl : D.default["7MZ2tu"], {
             boostCount: d,
             perkName: n.title,
         }),
@@ -301,7 +301,7 @@ function F(e) {
                         numberOfBoostsToAdd: d,
                         analyticsLocation: i,
                         analyticsLocations: u,
-                        intent: n.type === v.o9.PERK ? v.Pn.PERK : void 0,
+                        intent: n.type === j.o9.PERK ? j.Pn.PERK : void 0,
                     }),
                         r(R.i.TAKE_ACTION));
                 },

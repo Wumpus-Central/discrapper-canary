@@ -70,8 +70,8 @@ var T = n(228098),
     D = n(129230),
     L = n(7909),
     k = n(406704),
-    P = n(215741);
-function O(e) {
+    O = n(215741);
+function P(e) {
     let { channel: t, narrow: n } = e,
         s = (0, k.lK)(t);
     return (
@@ -83,10 +83,10 @@ function O(e) {
             });
         }, [t]),
         (0, l.jsxs)("div", {
-            className: M()(P.JD, { [P.sc]: n }),
+            className: M()(O.JD, { [O.sc]: n }),
             children: [
                 (0, l.jsx)(d.E, {
-                    className: P.E5,
+                    className: O.E5,
                     variant: "body-sm/normal",
                     color: "text-default",
                     children: t.isForumPost() ? b.intl.string(b.t["833FDn"]) : b.intl.string(b.t.rEeodK),
@@ -123,10 +123,10 @@ function U(e) {
             });
         }, [t]),
         (0, l.jsxs)("div", {
-            className: M()(P.JD, { [P.sc]: n }),
+            className: M()(O.JD, { [O.sc]: n }),
             children: [
                 (0, l.jsx)(d.E, {
-                    className: P.E5,
+                    className: O.E5,
                     variant: "body-sm/normal",
                     color: "text-default",
                     children: t.isForumPost() ? b.intl.string(b.t.E7oO8u) : b.intl.string(b.t["V/JF2N"]),
@@ -173,7 +173,7 @@ let w = i.memo(function (e) {
     return t.isMediaThread()
         ? null
         : t.isArchivedLockedThread()
-          ? (0, l.jsx)(O, { channel: t, narrow: n })
+          ? (0, l.jsx)(P, { channel: t, narrow: n })
           : t.isLockedThread()
             ? (0, l.jsx)(U, { channel: t, narrow: n })
             : h

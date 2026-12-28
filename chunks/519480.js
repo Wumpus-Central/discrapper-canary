@@ -8,8 +8,8 @@ let a = Object.freeze({}),
     c = {},
     u = {},
     h = {},
-    m = {};
-class g extends i.Ay.Store {
+    g = {};
+class m extends i.Ay.Store {
     static displayName = "GuildDirectoryStore";
     isFetching() {
         return o;
@@ -30,10 +30,10 @@ class g extends i.Ay.Store {
         return h[e] ?? a;
     }
     getAdminGuildEntryIds(e) {
-        return m[e];
+        return g[e];
     }
 }
-let p = new g(l.h, {
+let p = new m(l.h, {
     GUILD_DIRECTORY_FETCH_START: function () {
         o = !0;
     },
@@ -72,7 +72,7 @@ let p = new g(l.h, {
         if (null == i) return;
         let l = i.primaryCategoryId,
             s = Object.assign({}, d[t]);
-        (delete s[n], m[t]?.delete(n), (m[t] = new Set(m[t])), (d[t] = s));
+        (delete s[n], g[t]?.delete(n), (g[t] = new Set(g[t])), (d[t] = s));
         let r = Object.assign({}, u[t][l]);
         if ((delete r[n], (u[t] = { ...u[t], [l]: r }), null != h[t])) {
             let e = h[t][l] - 1;
@@ -108,7 +108,7 @@ let p = new g(l.h, {
             let t = (0, s.mR)(e);
             i.add(t.guildId);
         }),
-            (m[t] = i));
+            (g[t] = i));
     },
 });
 n.d(t, {}, { A: p });

@@ -1,10 +1,10 @@
-var c = s(381991);
-s.d(
-    p,
+var r = n(381991);
+n.d(
+    t,
     {},
     {
-        A: function (i) {
-            return ((0, c.A)(i.id), !0);
+        A: function (e) {
+            return ((0, r.A)(e.id), !0);
         },
     },
 );

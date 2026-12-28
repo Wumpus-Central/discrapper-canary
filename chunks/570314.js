@@ -1,87 +1,87 @@
-var t = l(477900),
-    i = l(582128),
-    r = l(192308),
-    o = l(509434),
-    a = l(307301),
-    u = l(954040),
-    d = l(165862),
-    c = l(477782),
-    s = l(212613),
-    p = l(342384),
-    A = l(129230),
-    x = l(957565),
-    j = l(998218),
-    P = l(692848),
-    f = l(771855),
-    g = l(403777),
-    C = l(993401),
-    b = l(652215),
-    I = l(146587);
-l.d(
-    n,
+var t = n(477900),
+    i = n(582128),
+    r = n(192308),
+    o = n(509434),
+    a = n(307301),
+    u = n(954040),
+    d = n(165862),
+    c = n(477782),
+    s = n(212613),
+    A = n(342384),
+    p = n(129230),
+    x = n(957565),
+    j = n(998218),
+    P = n(692848),
+    f = n(771855),
+    g = n(403777),
+    C = n(993401),
+    I = n(652215),
+    b = n(146587);
+n.d(
+    l,
     {},
     {
         A: function (e) {
-            let { user: n, closePopout: l, variant: m, hideIcon: v = !1, ...h } = e,
-                k = i.useRef(null),
-                { application: _, selectedChannel: y, showOpenAppButton: D, isVisible: S } = (0, f.A)(n),
-                E = n.id,
-                R = i.useCallback(() => {
+            let { user: l, closePopout: n, variant: h, hideIcon: v = !1, ...k } = e,
+                m = i.useRef(null),
+                { application: _, selectedChannel: D, showOpenAppButton: S, isVisible: E } = (0, f.A)(l),
+                R = l.id,
+                y = i.useCallback(() => {
                     null != _ &&
-                        (D
+                        (S
                             ? ((0, s.hg)(_.id),
-                              (0, r.Oo)((0, g.n1)(E, y?.guild_id)),
-                              l?.(),
-                              A.default.track(b.HAw.APP_PROFILE_OPEN_APP_BUTTON_CLICKED, { application_id: _.id }))
+                              (0, r.Oo)((0, g.n1)(R, D?.guild_id)),
+                              n?.(),
+                              p.default.track(I.HAw.APP_PROFILE_OPEN_APP_BUTTON_CLICKED, { application_id: _.id }))
                             : (0, P.o)({ applicationId: _.id, ..._ }));
-                }, [_, D, E, y?.guild_id, l]),
-                F = D ? I.intl.string(I.t["Cia+A8"]) : I.intl.string(I.t.NgXl3C);
-            if (null == _ || !S) return null;
-            let { customInstallUrl: O } = _,
-                B = null == O || j.A.isDiscordUrl(O) ? a.PlusSmallIcon : o.LinkExternalSmallIcon,
-                N = D || v ? void 0 : B;
+                }, [_, S, R, D?.guild_id, n]),
+                F = S ? b.intl.string(b.t["Cia+A8"]) : b.intl.string(b.t.NgXl3C);
+            if (null == _ || !E) return null;
+            let { customInstallUrl: N } = _,
+                O = null == N || j.A.isDiscordUrl(N) ? a.PlusSmallIcon : o.LinkExternalSmallIcon,
+                T = S || v ? void 0 : O;
             return x.p5
                 ? (0, t.jsx)(u.Y, {
-                      targetElementRef: k,
+                      targetElementRef: m,
                       renderPopout: (e) => {
-                          let { closePopout: n } = e;
+                          let { closePopout: l } = e;
                           return (0, t.jsx)(d.W, {
                               "data-menu-migrated-auto": !0,
                               navId: "user-bot-profile-add-app",
-                              onClose: n,
-                              "aria-label": I.intl.string(I.t.dbkxVm),
+                              onClose: l,
+                              "aria-label": b.intl.string(b.t.dbkxVm),
                               onSelect: void 0,
                               children: (0, t.jsx)(c.rX, {
                                   children: (0, t.jsx)(c.Dr, {
                                       id: "copy",
-                                      label: I.intl.string(I.t.XWDihq),
-                                      action: () => (0, x.C)((0, p.V)(_)),
+                                      label: b.intl.string(b.t.XWDihq),
+                                      action: () => (0, x.C)((0, A.V)(_)),
                                   }),
                               }),
                           });
                       },
                       children: (e) => {
-                          let { onClick: n, ...l } = e;
+                          let { onClick: l, ...n } = e;
                           return (0, t.jsx)(C.FD, {
-                              buttonRef: k,
+                              buttonRef: m,
                               action: "PRESS_ADD_APP",
                               text: F,
-                              icon: N,
-                              onContextMenu: n,
-                              onClick: R,
-                              variant: m,
-                              ...l,
-                              ...h,
+                              icon: T,
+                              onContextMenu: l,
+                              onClick: y,
+                              variant: h,
+                              ...n,
+                              ...k,
                           });
                       },
                   })
                 : (0, t.jsx)(C.FD, {
                       action: "PRESS_ADD_APP",
                       text: F,
-                      icon: N,
-                      onClick: R,
-                      variant: m ?? "primary",
-                      ...h,
+                      icon: T,
+                      onClick: y,
+                      variant: h ?? "primary",
+                      ...k,
                   });
         },
     },

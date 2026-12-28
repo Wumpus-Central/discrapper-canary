@@ -3,8 +3,8 @@ var r = n(477900),
     l = n(582128),
     a = n(834730),
     i = n(289873),
-    s = n(285796),
-    o = n(256905),
+    o = n(285796),
+    s = n(256905),
     u = n(666476),
     c = n(287111),
     d = n(922329),
@@ -47,14 +47,14 @@ n.d(
             let { projectId: t, surface: n, onUploadFile: r } = e,
                 a = (0, c.G)(t, n),
                 i = l.useCallback((e) => g(t, n, e, r), [t, n, r]),
-                s = (0, f.sm)(i),
-                o = l.useCallback((e) => (0, c.XR)(t, n, e), [t, n]),
+                o = (0, f.sm)(i),
+                s = l.useCallback((e) => (0, c.XR)(t, n, e), [t, n]),
                 u = l.useCallback(() => (0, c.lc)(t, n), [t, n]);
             return {
                 drafts: a,
                 addFiles: i,
-                pasteFiles: s,
-                removeDraft: o,
+                pasteFiles: o,
+                removeDraft: s,
                 settled: a.every((e) => "ready" === e.status),
                 takeRefs: u,
             };
@@ -70,7 +70,7 @@ n.d(
                                 r >= 0
                                     ? n.map((e) => ({ type: "IMAGE", url: e.previewUrl, alt: e.name }))
                                     : [{ type: "IMAGE", url: t.previewUrl, alt: t.name }];
-                        (0, o.R)({
+                        (0, s.R)({
                             items: l,
                             startingIndex: Math.max(0, r),
                             shouldHideMediaOptions: !0,
@@ -101,7 +101,7 @@ n.d(
                         className: h.o1,
                         onClick: () => u(t.localId),
                         "aria-label": p.intl.string(m.default.Slam9g),
-                        children: (0, r.jsx)(s.CircleXIcon, { size: "xs", color: "currentColor" }),
+                        children: (0, r.jsx)(o.CircleXIcon, { size: "xs", color: "currentColor" }),
                     }),
                 ],
             });

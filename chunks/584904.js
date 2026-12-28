@@ -1,7 +1,7 @@
-var l = e(477900);
+var i = e(477900);
 e(582128);
-var i = e(503698),
-    a = e.n(i),
+var l = e(503698),
+    a = e.n(l),
     r = e(890856),
     s = e(688810),
     o = e(183555),
@@ -10,8 +10,8 @@ var i = e(503698),
     d = e(939496),
     A = e(518477),
     x = e(996988),
-    m = e(146587),
-    g = e(260155);
+    _ = e(146587),
+    p = e(260155);
 e.d(
     n,
     {},
@@ -20,38 +20,38 @@ e.d(
             let {
                     children: n,
                     className: e,
-                    profileModalScrollTarget: i,
+                    profileModalScrollTarget: l,
                     onAction: f,
-                    onClose: p,
-                    "aria-labelledby": _,
-                    ref: I,
-                    ...E
+                    onClose: C,
+                    "aria-labelledby": E,
+                    ref: T,
+                    ...m
                 } = t,
-                { themeType: T } = (0, d.E)(),
-                { analyticsLocations: N } = (0, s.Ay)(),
-                { context: C } = (0, o.NJ)();
-            return T === x.d.MODAL_V2 || C?.userId == null
-                ? (0, l.jsx)("article", {
-                      "aria-labelledby": _,
-                      children: (0, l.jsx)(u.A.Overlay, { ref: I, className: a()(g.Nr, e), ...E, children: n }),
+                { themeType: I } = (0, d.E)(),
+                { analyticsLocations: g } = (0, s.Ay)(),
+                { context: N } = (0, o.NJ)();
+            return I === x.d.MODAL_V2 || N?.userId == null
+                ? (0, i.jsx)("article", {
+                      "aria-labelledby": E,
+                      children: (0, i.jsx)(u.A.Overlay, { ref: T, className: a()(p.Nr, e), ...m, children: n }),
                   })
-                : (0, l.jsx)("article", {
-                      "aria-labelledby": _,
-                      children: (0, l.jsx)(r.s, {
-                          className: g.OV,
-                          "aria-label": m.intl.string(m.t.pD1L1u),
-                          focusProps: { ringTarget: I },
+                : (0, i.jsx)("article", {
+                      "aria-labelledby": E,
+                      children: (0, i.jsx)(r.s, {
+                          className: p.OV,
+                          "aria-label": _.intl.string(_.t.pD1L1u),
+                          focusProps: { ringTarget: T },
                           onClick: () => {
                               (f?.({ action: "PRESS_CARD" }),
                                   (0, c.openUserProfileModal)({
                                       tabSection: A.RP.ACTIVITY,
-                                      sourceAnalyticsLocations: N,
-                                      scrollTarget: i,
-                                      ...C,
+                                      sourceAnalyticsLocations: g,
+                                      scrollTarget: l,
+                                      ...N,
                                   }),
-                                  p?.());
+                                  C?.());
                           },
-                          children: (0, l.jsx)(u.A.Overlay, { ref: I, className: a()(g.Nr, e), ...E, children: n }),
+                          children: (0, i.jsx)(u.A.Overlay, { ref: T, className: a()(p.Nr, e), ...m, children: n }),
                       }),
                   });
         },

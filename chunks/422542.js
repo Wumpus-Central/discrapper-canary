@@ -18,8 +18,8 @@ var i = n(477900),
     f = n(192308),
     j = n(534514),
     N = n(43990),
-    v = n(695366),
-    C = n(404778),
+    C = n(695366),
+    v = n(404778),
     E = n(289873),
     I = n(287912),
     T = n(579872),
@@ -33,11 +33,11 @@ var i = n(477900),
     M = n(235986),
     _ = n(769015),
     P = n(834409),
-    G = n(671576),
-    W = n(137811),
-    U = n(939249),
-    B = n(442433),
-    D = n(950072),
+    W = n(671576),
+    G = n(137811),
+    B = n(939249),
+    D = n(442433),
+    U = n(950072),
     H = n(146587),
     V = n(3013);
 function z(e) {
@@ -48,7 +48,7 @@ function z(e) {
         c = l.useCallback(
             (e) => {
                 (e.stopPropagation(),
-                    (0, B.L3)(e, async () => {
+                    (0, D.L3)(e, async () => {
                         let { default: e } = await n.e(54526).then(n.bind(n, 551309));
                         return () => (0, i.jsx)(e, { roles: t });
                     }));
@@ -60,9 +60,9 @@ function z(e) {
         : (0, i.jsxs)("div", {
               className: V.yk,
               children: [
-                  null != a && (0, i.jsx)(D.A, { className: V.Bc, role: a, guildId: s }),
+                  null != a && (0, i.jsx)(U.A, { className: V.Bc, role: a, guildId: s }),
                   r > 0 &&
-                      (0, i.jsx)(U.D, {
+                      (0, i.jsx)(B.D, {
                           className: V.yt,
                           onClick: c,
                           children: (0, i.jsx)(p.m, {
@@ -325,13 +325,13 @@ function ec(e) {
         y = () => {
             (0, f.mM)(
                 async () => (e) =>
-                    (0, i.jsx)(W.default, { ...e, channel: c, guild: n, source: en.PE1.SETTINGS_INVITE }),
+                    (0, i.jsx)(G.default, { ...e, channel: c, guild: n, source: en.PE1.SETTINGS_INVITE }),
             );
         },
         [S, O] = l.useState(62),
         w = () => {
             let e = { source: P.Eo.GUILD_SETTINGS };
-            (0, f.mM)(async () => (t) => (0, i.jsx)(G.default, { ...t, guildId: n.id, analyticsData: e }));
+            (0, f.mM)(async () => (t) => (0, i.jsx)(W.default, { ...t, guildId: n.id, analyticsData: e }));
         };
     return (0, i.jsx)(k.ic, {
         sections: [1, +!r, +!!r, Math.max(1, T.length)],
@@ -438,7 +438,7 @@ function ec(e) {
                                     (0, i.jsxs)("div", {
                                         className: ei.TJ,
                                         children: [
-                                            (0, i.jsx)(v.CircleErrorIcon, {
+                                            (0, i.jsx)(C.CircleErrorIcon, {
                                                 size: "custom",
                                                 width: 20,
                                                 height: 20,
@@ -452,7 +452,7 @@ function ec(e) {
                                     }),
                             ],
                         }),
-                        (0, i.jsx)(C.c, { className: ei.zN }),
+                        (0, i.jsx)(v.c, { className: ei.zN }),
                     ],
                 });
             if (2 === t)

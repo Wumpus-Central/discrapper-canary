@@ -71,15 +71,15 @@ function S(e) {
         }, [T, _]));
     let L = (0, g.A)(M.id),
         k = M.isSystemDM(),
-        P = D && !k && !M.isMultiUserDM(),
-        O = {};
+        O = D && !k && !M.isMultiUserDM(),
+        P = {};
     if (k) {
         let e = L ? x.intl.string(x.t["+KSnWX"]) : x.intl.string(x.t.hvVgAZ);
-        ((O.message = x.intl.string(x.t.Bt2N7D)),
-            (O.subtitle = x.intl.string(x.t["n/Vzkw"])),
-            (O.buttonText = e),
-            (O.buttonIcon = L ? a.WindowLaunchIcon : void 0),
-            (O.onButtonClick = function () {
+        ((P.message = x.intl.string(x.t.Bt2N7D)),
+            (P.subtitle = x.intl.string(x.t["n/Vzkw"])),
+            (P.buttonText = e),
+            (P.buttonIcon = L ? a.WindowLaunchIcon : void 0),
+            (P.onButtonClick = function () {
                 if (L) {
                     (open(E.Do),
                         u.default.track(p.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "chat_blocker", target: E.Do }));
@@ -87,13 +87,13 @@ function S(e) {
                 }
                 open(f.A.getArticleURL(p.MVz.SYSTEM_DMS));
             }),
-            (O.imageSrc = n(388668)));
+            (P.imageSrc = n(388668)));
     } else
-        P &&
-            ((O.message = x.intl.string(x.t["9T6N5/"])),
-            (O.buttonText = x.intl.string(x.t.XyHpKH)),
-            (O.onButtonClick = function () {
+        O &&
+            ((P.message = x.intl.string(x.t["9T6N5/"])),
+            (P.buttonText = x.intl.string(x.t.XyHpKH)),
+            (P.onButtonClick = function () {
                 r.A.unblockUser(M.getRecipientId());
             }));
-    return (0, l.jsx)(C.A, { ...O, children: R });
+    return (0, l.jsx)(C.A, { ...P, children: R });
 }

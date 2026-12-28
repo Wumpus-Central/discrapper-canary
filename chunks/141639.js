@@ -1,10 +1,10 @@
-var l = e(570138);
-e.d(
-    n,
+var a = l(570138);
+l.d(
+    e,
     {},
     {
         A: function (t) {
-            return t?.platform === l.y.PLAYSTATION_4 || t?.platform === l.y.PLAYSTATION_5;
+            return t?.platform === a.y.PLAYSTATION_4 || t?.platform === a.y.PLAYSTATION_5;
         },
     },
 );

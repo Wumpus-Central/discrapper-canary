@@ -14,7 +14,7 @@ var i,
         (l.CUSTOMIZE_EXISTING_GUILD = "customize-existing-guild"),
         (l.CONFIRMATION = "confirmation"),
         l),
-    m =
+    g =
         (((s = {}).CREATE = "CREATE"),
         (s.HUB_SCHOOL_CLUB = "HUB_SCHOOL_CLUB"),
         (s.HUB_STUDY = "HUB_STUDY"),
@@ -23,7 +23,7 @@ var i,
         (s.HUB_MAJOR = "HUB_MAJOR"),
         (s.HUB_DORM = "HUB_DORM"),
         s),
-    g =
+    m =
         (((r = {})[(r.ALL = -1)] = "ALL"),
         (r[(r.UNCATEGORIZED = 0)] = "UNCATEGORIZED"),
         (r[(r.SCHOOL_CLUB = 1)] = "SCHOOL_CLUB"),
@@ -35,7 +35,7 @@ n.d(
     t,
     {},
     {
-        Y1: m,
+        Y1: g,
         fx: u,
         g2: function (e) {
             return "883060064561299456" === e
@@ -53,7 +53,7 @@ n.d(
                   ];
         },
         m8: h,
-        mU: g,
+        mU: m,
         ul: function () {
             return {
                 CREATE: {

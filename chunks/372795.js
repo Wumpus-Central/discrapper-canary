@@ -25,7 +25,7 @@ n.d(
                 g = r.useRef(null),
                 x = r.useRef(null),
                 v = r.useRef(null),
-                [j, b] = r.useState(!1),
+                [b, j] = r.useState(!1),
                 y = (0, i.A)(),
                 w = r.useCallback(
                     async (e) => {
@@ -38,7 +38,7 @@ n.d(
                                 ((r.width = l.width), (r.height = l.height)),
                                 i.drawImage(l, 0, 0),
                                 (x.current = e),
-                                b(!0));
+                                j(!0));
                         } finally {
                             l.close();
                         }
@@ -47,18 +47,18 @@ n.d(
                 ),
                 k = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1,
                 A = null == f ? 0 : Math.round(f * Math.min(k, 2)),
-                I = (0, a.KK)(t, n, { fps: o, onFrame: w, enabled: !d && y, width: A }),
-                C = (0, a.AV)(t, n),
-                S = r.useRef(C);
+                C = (0, a.KK)(t, n, { fps: o, onFrame: w, enabled: !d && y, width: A }),
+                I = (0, a.AV)(t, n),
+                S = r.useRef(I);
             (r.useEffect(() => {
-                if (S.current === C) return;
-                ((S.current = C), (x.current = null), b(!1));
+                if (S.current === I) return;
+                ((S.current = I), (x.current = null), j(!1));
                 let e = g.current;
                 e?.getContext("2d")?.clearRect(0, 0, e.width, e.height);
-            }, [C]),
+            }, [I]),
                 r.useEffect(() => {
-                    p?.(I, j);
-                }, [I, j, p]),
+                    p?.(C, b);
+                }, [C, b, p]),
                 r.useEffect(() => {
                     c && g.current?.focus();
                 }, [c]));
@@ -106,7 +106,7 @@ n.d(
                         }));
                 };
             }
-            function P(e) {
+            function M(e) {
                 return (l) => {
                     if (!c || "Escape" === l.key) return;
                     l.preventDefault();
@@ -146,8 +146,8 @@ n.d(
                             modifiers: u(e),
                         });
                 },
-                onKeyDown: P("keyDown"),
-                onKeyUp: P("keyUp"),
+                onKeyDown: M("keyDown"),
+                onKeyUp: M("keyUp"),
                 onBlur: function () {
                     for (let [e, l] of N.current)
                         (0, a.ZL)(t, n, { type: "input_keyboard", eventType: "keyUp", key: l, code: e, modifiers: 0 });

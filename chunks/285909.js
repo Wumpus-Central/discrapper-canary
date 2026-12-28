@@ -1,6 +1,6 @@
-e.d(n, { A: () => H });
-var l = e(477900),
-    i = e(582128),
+e.d(n, { A: () => F });
+var i = e(477900),
+    l = e(582128),
     a = e(866665),
     r = e(939249),
     s = e(365199),
@@ -10,35 +10,35 @@ var l = e(477900),
     d = e(477782),
     A = e(793574),
     x = e(688810),
-    m = e(315246),
-    g = e(92240),
+    _ = e(315246),
+    p = e(92240),
     f = e(679492),
-    p = e(243949),
-    _ = e(939496),
-    I = e(855986),
-    E = e(573648),
-    T = e(541806),
-    N = e(261020),
-    C = e(83971),
-    h = e(780964),
-    S = e(766075),
-    y = e(417869),
-    v = e(652215),
-    j = e(146587),
-    O = e(754495),
-    P = e(534465),
+    C = e(243949),
+    E = e(939496),
+    T = e(855986),
+    m = e(573648),
+    I = e(541806),
+    g = e(261020),
+    N = e(83971),
+    S = e(780964),
+    j = e(766075),
+    O = e(417869),
+    P = e(652215),
+    y = e(146587),
+    h = e(754495),
+    v = e(534465),
     R = e(306471),
-    L = e(620678),
-    b = e(540999),
-    U = e(939075),
-    M = e(647092),
-    G = e(20805),
-    D = e(655116),
+    b = e(620678),
+    U = e(540999),
+    L = e(939075),
+    D = e(647092),
+    M = e(20805),
+    V = e(655116),
     Y = e(287809),
-    V = e(272984),
-    w = e(695311),
+    G = e(272984),
+    W = e(695311),
     k = e(518477),
-    W = e(996988);
+    w = e(996988);
 function z(t) {
     let {
             children: n,
@@ -49,135 +49,135 @@ function z(t) {
             onSelect: o,
             onClose: z,
             appContext: B,
-            targetElementRef: H,
+            targetElementRef: F,
         } = t,
-        [$, F] = i.useState(!1),
-        { analyticsLocations: X } = (0, x.Ay)(A.A.USER_PROFILE_ACTIVITY_CONTEXT_MENU),
-        Q = (0, g.A)({ display: s, user: e, activity: a, entry: r, analyticsLocations: X }),
-        q = (0, f.NR)(),
-        J = i.useRef(null),
-        K = q?.interactionPopoutTargetRef ?? J,
+        [H, X] = l.useState(!1),
+        { analyticsLocations: J } = (0, x.Ay)(A.A.USER_PROFILE_ACTIVITY_CONTEXT_MENU),
+        Q = (0, p.A)({ display: s, user: e, activity: a, entry: r, analyticsLocations: J }),
+        K = (0, f.NR)(),
+        $ = l.useRef(null),
+        q = K?.interactionPopoutTargetRef ?? $,
         Z = (function (t) {
             let { onAction: n } = t,
-                { themeType: e } = (0, _.E)(),
-                i = (0, p.A)({
+                { themeType: e } = (0, E.E)(),
+                l = (0, C.A)({
                     userId: t.user.id,
                     tabSection: k.RP.ACTIVITY,
-                    label: j.intl.string(j.t.pD1L1u),
+                    label: y.intl.string(y.t.pD1L1u),
                     onAction: () => n?.({ action: "PRESS_VIEW_ALL_ACTIVITY_MENU_ITEM" }),
                 });
             return [
-                e === W.d.POPOUT ? i : null,
+                e === w.d.POPOUT ? l : null,
                 (function (t) {
-                    let { user: n, entry: e, display: i, onAction: a, onClose: r } = t,
-                        s = (0, I.bG)([Y.default], () => Y.default.getCurrentUser()?.id === n.id),
-                        o = (0, I.bG)([D.A], () => D.A.hasConnectedAccount());
-                    if ("recent" !== i || !(0, C.F3)(e)) return null;
+                    let { user: n, entry: e, display: l, onAction: a, onClose: r } = t,
+                        s = (0, T.bG)([Y.default], () => Y.default.getCurrentUser()?.id === n.id),
+                        o = (0, T.bG)([V.A], () => V.A.hasConnectedAccount());
+                    if ("recent" !== l || !(0, N.F3)(e)) return null;
                     if (!o)
-                        return (0, l.jsx)(d.Dr, {
+                        return (0, i.jsx)(d.Dr, {
                             id: "connect-spotify",
-                            label: j.intl.formatToPlainString(j.t.XWSHTb, { platform: V.HD }),
+                            label: y.intl.formatToPlainString(y.t.XWSHTb, { platform: G.HD }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_SPOTIFY_MENU_ITEM" }),
-                                    (0, S.openUserSettings)(h.WebUserSettings.CONNECTIONS_CATEGORY),
+                                    (0, j.openUserSettings)(S.WebUserSettings.CONNECTIONS_CATEGORY),
                                     r?.());
                             },
                         });
                     if (s) return null;
-                    let c = (0, G.Tq)(e) ? e.extra.entries[0]?.media : e.extra.media;
+                    let c = (0, M.Tq)(e) ? e.extra.entries[0]?.media : e.extra.media;
                     if (null == c) return null;
-                    let u = c.media_type === M.M.PODCAST ? V.M0.EPISODE : V.M0.TRACK;
-                    return (0, l.jsx)(d.Dr, {
+                    let u = c.media_type === D.M.PODCAST ? G.M0.EPISODE : G.M0.TRACK;
+                    return (0, i.jsx)(d.Dr, {
                         id: "play-on-spotify",
-                        label: j.intl.string(j.t.rRffNz),
+                        label: y.intl.string(y.t.rRffNz),
                         action: () => {
-                            (a?.({ action: "PRESS_PLAY_ON_SPOTIFY_MENU_ITEM" }), (0, N.n)(u, c.external_id));
+                            (a?.({ action: "PRESS_PLAY_ON_SPOTIFY_MENU_ITEM" }), (0, g.n)(u, c.external_id));
                         },
                     });
                 })(t),
-                (0, P.Ay)(t),
-                (0, P.gA)(t),
+                (0, v.Ay)(t),
+                (0, v.gA)(t),
                 (function (t) {
-                    let { display: n, entry: e, onAction: i, onClose: a } = t,
-                        r = (0, G.yl)(e),
-                        s = (0, w.A)({ applicationId: r ? e.extra.application_id : void 0, onClose: a });
+                    let { display: n, entry: e, onAction: l, onClose: a } = t,
+                        r = (0, M.yl)(e),
+                        s = (0, W.A)({ applicationId: r ? e.extra.application_id : void 0, onClose: a });
                     return "recent" === n && r
-                        ? (0, l.jsx)(d.Dr, {
+                        ? (0, i.jsx)(d.Dr, {
                               id: "view-activity",
-                              label: j.intl.string(j.t.GDWYR8),
+                              label: y.intl.string(y.t.GDWYR8),
                               action: () => {
-                                  (i?.({ action: "PRESS_VIEW_ACTIVITY_MENU_ITEM" }), s());
+                                  (l?.({ action: "PRESS_VIEW_ACTIVITY_MENU_ITEM" }), s());
                               },
                           })
                         : null;
                 })(t),
-                (0, U.A)(t),
+                (0, L.A)(t),
                 (function (t) {
-                    let { activity: n, entry: e, display: i, onAction: a, onClose: r } = t,
-                        s = (0, I.bG)([y.A], () => null != y.A.getAccount(null, v.fg2.CRUNCHYROLL));
-                    if (!(0, T.A)(n) && !(0, C.CU)(e)) return null;
+                    let { activity: n, entry: e, display: l, onAction: a, onClose: r } = t,
+                        s = (0, T.bG)([O.A], () => null != O.A.getAccount(null, P.fg2.CRUNCHYROLL));
+                    if (!(0, I.A)(n) && !(0, N.CU)(e)) return null;
                     if (!s)
-                        return (0, l.jsx)(d.Dr, {
+                        return (0, i.jsx)(d.Dr, {
                             id: "connect-crunchyroll",
-                            label: j.intl.formatToPlainString(j.t.XWSHTb, {
-                                platform: E.A.get(v.fg2.CRUNCHYROLL).name,
+                            label: y.intl.formatToPlainString(y.t.XWSHTb, {
+                                platform: m.A.get(P.fg2.CRUNCHYROLL).name,
                             }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_CRUNCHYROLL_MENU_ITEM" }),
-                                    (0, S.openUserSettings)(h.WebUserSettings.CONNECTIONS_CATEGORY),
+                                    (0, j.openUserSettings)(S.WebUserSettings.CONNECTIONS_CATEGORY),
                                     r?.());
                             },
                         });
-                    if ("recent" !== i || !(0, C.CU)(e)) return null;
+                    if ("recent" !== l || !(0, N.CU)(e)) return null;
                     let o = e.extra.url;
                     return null == o || "" === o
                         ? null
-                        : (0, l.jsx)(d.Dr, {
+                        : (0, i.jsx)(d.Dr, {
                               id: "watch-on-crunchyroll",
-                              label: j.intl.string(j.t.OpxQVH),
+                              label: y.intl.string(y.t.OpxQVH),
                               action: () => {
-                                  (a?.({ action: "PRESS_WATCH_ON_CRUNCHYROLL_MENU_ITEM" }), (0, N.C)(o));
+                                  (a?.({ action: "PRESS_WATCH_ON_CRUNCHYROLL_MENU_ITEM" }), (0, g.C)(o));
                               },
                           });
                 })(t),
-                (0, O.s)(t),
+                (0, h.s)(t),
                 (function (t) {
                     let { user: n, activity: e } = t,
-                        i = (0, I.bG)([b.A], () => b.A.isDeveloper);
-                    return __OVERLAY__ || !i || null == e
+                        l = (0, T.bG)([U.A], () => U.A.isDeveloper);
+                    return __OVERLAY__ || !l || null == e
                         ? null
-                        : (0, l.jsx)(d.Dr, {
+                        : (0, i.jsx)(d.Dr, {
                               id: "inspect-presence",
                               label: "Inspect Presence",
                               leadingAccessory: { type: "icon", icon: R.StaffBadgeIcon },
-                              action: () => (0, L.cN)(n.id),
+                              action: () => (0, b.cN)(n.id),
                           });
                 })(t),
             ].filter((t) => null != t);
-        })({ entry: r, activity: a, user: e, display: s, onClose: z, onAction: Q, isMenuOpen: $, appContext: B });
+        })({ entry: r, activity: a, user: e, display: s, onClose: z, onAction: Q, isMenuOpen: H, appContext: B });
     return 0 === Z.length || e.bot
         ? null
-        : (0, l.jsx)(c.Y, {
-              targetElementRef: H ?? K,
+        : (0, i.jsx)(c.Y, {
+              targetElementRef: F ?? q,
               align: "top",
               position: "right",
               disablePointerEvents: !1,
               onRequestOpen: () => {
-                  (Q({ action: "OPEN_MENU" }), F(!0));
+                  (Q({ action: "OPEN_MENU" }), X(!0));
               },
               renderPopout: (t) => {
                   let { closePopout: n } = t;
-                  return (0, l.jsx)("div", {
+                  return (0, i.jsx)("div", {
                       onClick: (t) => t.stopPropagation(),
-                      children: (0, l.jsx)(u.W, {
+                      children: (0, i.jsx)(u.W, {
                           "data-menu-migrated-auto": !0,
-                          navId: m.n,
+                          navId: _.n,
                           onClose: () => {
-                              (n(), F(!1));
+                              (n(), X(!1));
                           },
-                          "aria-label": j.intl.string(j.t.PlAQz1),
+                          "aria-label": y.intl.string(y.t.PlAQz1),
                           onSelect: o,
-                          children: (0, l.jsx)(d.rX, { children: Z }),
+                          children: (0, i.jsx)(d.rX, { children: Z }),
                       }),
                   });
               },
@@ -185,20 +185,20 @@ function z(t) {
           });
 }
 var B = e(260155);
-function H(t) {
-    let n = i.useRef(null);
-    return (0, l.jsx)(z, {
+function F(t) {
+    let n = l.useRef(null);
+    return (0, i.jsx)(z, {
         ...t,
         targetElementRef: n,
         children: (t) =>
-            (0, l.jsx)(a.m, {
+            (0, i.jsx)(a.m, {
                 targetElementRef: n,
-                text: j.intl.string(j.t["UKOtz+"]),
+                text: y.intl.string(y.t["UKOtz+"]),
                 ariaHidden: !0,
-                children: (0, l.jsx)(r.D, {
+                children: (0, i.jsx)(r.D, {
                     ...t,
                     innerRef: n,
-                    "aria-label": j.intl.string(j.t["UKOtz+"]),
+                    "aria-label": y.intl.string(y.t["UKOtz+"]),
                     onClick: (n) => {
                         (n.stopPropagation(), t.onClick(n));
                     },
@@ -206,7 +206,7 @@ function H(t) {
                         (n.preventDefault(), t.onClick(n));
                     },
                     className: B.He,
-                    children: (0, l.jsx)(s.MoreHorizontalIcon, {
+                    children: (0, i.jsx)(s.MoreHorizontalIcon, {
                         color: o.A.colors.INTERACTIVE_TEXT_DEFAULT,
                         size: "xs",
                     }),

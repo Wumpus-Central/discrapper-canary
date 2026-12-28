@@ -1,18 +1,18 @@
-var e = l(858899),
-    i = l(331779),
-    u = l(215380),
-    a = l(146587);
-l.d(
-    n,
-    { Kv: () => i.Y4, gD: () => i.gD },
+var n = i(858899),
+    s = i(331779),
+    e = i(215380),
+    l = i(146587);
+i.d(
+    a,
+    { Kv: () => s.Y4, gD: () => s.gD },
     {
-        x9: function (t, n) {
-            (0, i.aJ)(t);
-            let l =
-                null != n && n.trim().length > 0
-                    ? a.intl.formatToPlainString(u.default.hGbAQf, { name: n })
-                    : a.intl.string(u.default.hVSN9B);
-            (0, e.P0)({ text: l, variant: "success" });
+        x9: function (t, a) {
+            (0, s.aJ)(t);
+            let i =
+                null != a && a.trim().length > 0
+                    ? l.intl.formatToPlainString(e.default.hGbAQf, { name: a })
+                    : l.intl.string(e.default.hVSN9B);
+            (0, n.P0)({ text: i, variant: "success" });
         },
     },
 );

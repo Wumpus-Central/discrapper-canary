@@ -1,5 +1,5 @@
-var l = e(855986),
-    i = e(688810),
+var i = e(855986),
+    l = e(688810),
     a = e(211401),
     r = e(500049),
     s = e(975412),
@@ -14,19 +14,19 @@ e.d(
     {
         A: function (t) {
             let { applicationId: n, onClose: e } = t,
-                { newestAnalyticsLocation: x } = (0, i.Ay)(),
-                m = (0, l.bG)([u.A, d.Ay], () => u.A.getChannel(d.Ay.getChannelId())),
-                g = (0, c.Us)() === A.BRT.POPOUT;
+                { newestAnalyticsLocation: x } = (0, l.Ay)(),
+                _ = (0, i.bG)([u.A, d.Ay], () => u.A.getChannel(d.Ay.getChannelId())),
+                p = (0, c.Us)() === A.BRT.POPOUT;
             return () => {
                 (e?.(),
-                    null == m || m?.isVocal()
+                    null == _ || _?.isVocal()
                         ? (0, s.A)({
-                              context: null != m ? { type: "channel", channel: m } : { type: "contextless" },
+                              context: null != _ ? { type: "channel", channel: _ } : { type: "contextless" },
                               analyticsLocation: x,
-                              openInPopout: g,
+                              openInPopout: p,
                               initialState: { applicationId: n },
                           })
-                        : (0, a.R)(r.s4.TEXT, o.oU.NORMAL, { applicationId: n }, m.id));
+                        : (0, a.R)(r.s4.TEXT, o.oU.NORMAL, { applicationId: n }, _.id));
             };
         },
     },

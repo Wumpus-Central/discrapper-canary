@@ -18,34 +18,34 @@ n.d(
                     className: n,
                     innerClassName: l,
                     renderIcon: h,
-                    text: m,
-                    selected: g,
+                    text: g,
+                    selected: m,
                     trailing: p,
                     background: A,
                     showUnread: C = !1,
                     ref: f,
                     "aria-label": E,
-                    ..._
+                    ...I
                 } = e,
-                I = (0, r.rm)(t),
-                x = E ?? (0, a.O)(m) ?? "";
+                _ = (0, r.rm)(t),
+                x = E ?? (0, a.O)(g) ?? "";
             return (0, i.jsx)("li", {
                 ref: f,
                 children: (0, i.jsxs)(o.s, {
-                    ..._,
-                    buttonProps: { ...I, id: t, role: "button" },
-                    "data-list-item-id": I["data-list-item-id"],
-                    onFocus: I.onFocus,
+                    ...I,
+                    buttonProps: { ..._, id: t, role: "button" },
+                    "data-list-item-id": _["data-list-item-id"],
+                    onFocus: _.onFocus,
                     tag: "div",
                     "aria-label": x,
                     focusProps: { offset: { top: 1, bottom: 1, right: 4 } },
                     onContextMenu:
-                        null != _.onContextMenu
-                            ? _.onContextMenu
+                        null != I.onContextMenu
+                            ? I.onContextMenu
                             : (e) => {
                                   e.stopPropagation();
                               },
-                    className: s()(c.fx, u.iE, { [u.J1]: g }, n),
+                    className: s()(c.fx, u.iE, { [u.J1]: m }, n),
                     children: [
                         A,
                         C ? (0, i.jsx)("div", { className: s()(u.gy, u.WS) }) : null,
@@ -58,7 +58,7 @@ n.d(
                                     variant: "body-md/medium",
                                     className: u.UU,
                                     "aria-hidden": !0,
-                                    children: m,
+                                    children: g,
                                 }),
                                 p,
                             ],

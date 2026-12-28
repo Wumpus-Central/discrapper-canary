@@ -1,7 +1,7 @@
-n.d(t, { A: () => M });
+n.d(t, { A: () => P });
 var r = n(582128),
-    l = n(949757),
-    a = n(858899),
+    a = n(949757),
+    l = n(858899),
     i = n(381991),
     s = n(447590),
     o = n(347111),
@@ -12,8 +12,8 @@ var r = n(582128),
     h = n(63248),
     f = n(215380),
     g = n(146587);
-class v extends Error {}
-var p = n(16619);
+class p extends Error {}
+var v = n(16619);
 let x = "conjure-home";
 var b = n(89310),
     y = n(855986),
@@ -54,15 +54,15 @@ function G(e) {
 N.h.subscribe("LOGOUT", function () {
     (O.getState().attachments.forEach(k), T([]));
 });
-let P = 0;
-function M(e, t, n) {
+let M = 0;
+function P(e, t, n) {
     let N,
         w,
         A,
         C = (0, y.bG)([j.A], () => j.A.getDraft(x));
     (0, c.N$)(C);
     let [E, I] = r.useState(!1),
-        [k, M] = r.useState(null),
+        [k, P] = r.useState(null),
         [U, _] = r.useState(null),
         H = r.useRef(null),
         D =
@@ -88,7 +88,7 @@ function M(e, t, n) {
                 hasErrors: A.some((e) => "error" === e.draft.status),
             }),
         { attachments: z, addFiles: q } = D,
-        B = (0, p.z9)("ConjureHomePage"),
+        B = (0, v.z9)("ConjureHomePage"),
         X = null == e || B.some((t) => t.id === e),
         K = (function (e) {
             let { guildId: t, modelSettings: n, onOpenProject: o } = e,
@@ -99,14 +99,14 @@ function M(e, t, n) {
                 importArchive: r.useCallback(
                     async (e) => {
                         if (d.current) return;
-                        let r = (0, l.vt)(e);
-                        if (null != r) return void (0, a.P0)({ text: r, variant: "critical" });
+                        let r = (0, a.vt)(e);
+                        if (null != r) return void (0, l.P0)({ text: r, variant: "critical" });
                         ((d.current = !0), u(!0));
                         try {
                             let r = await (0, s.A)({ guildId: t, modelSettings: n, archive: e, fileName: e.name });
                             (o?.(), (0, i.A)(r, "create"));
                         } catch (e) {
-                            (0, a.P0)({ text: (0, s.y)(e), variant: "critical" });
+                            (0, l.P0)({ text: (0, s.y)(e), variant: "critical" });
                         } finally {
                             ((d.current = !1), u(!1));
                         }
@@ -118,11 +118,11 @@ function M(e, t, n) {
         J = E || K.importing,
         V = "" !== C.trim() || z.length > 0,
         W = J || !V || D.hasErrors,
-        Q = (0, l.yN)(K.importArchive),
+        Q = (0, a.yN)(K.importArchive),
         Y = r.useCallback((e) => q(Array.from(e)), [q]);
     (0, b.p)(H);
     let $ = r.useCallback((e) => {
-            ((0, o.I)(x, e), M(null));
+            ((0, o.I)(x, e), P(null));
         }, []),
         Z = r.useCallback(
             (e, t) => {
@@ -136,21 +136,21 @@ function M(e, t, n) {
         et = r.useCallback(async () => {
             let r = C.trim();
             if (("" !== r || 0 !== z.length) && !ee.current) {
-                ((ee.current = !0), I(!0), M(null));
+                ((ee.current = !0), I(!0), P(null));
                 try {
-                    let l = await (async function (e, t) {
+                    let a = await (async function (e, t) {
                         let n = (function () {
                             let { attachments: e } = O.getState();
                             return (T([]), e);
                         })();
                         (0, o.I)(x, "");
-                        let r = P;
+                        let r = M;
                         try {
                             let e = await t(n);
                             return (G(n), e);
                         } catch (t) {
                             throw (
-                                P !== r
+                                M !== r
                                     ? G(n)
                                     : ("" === j.A.getDraft(x) && (0, o.I)(x, e),
                                       T([...n, ...O.getState().attachments])),
@@ -159,20 +159,20 @@ function M(e, t, n) {
                         }
                     })(C, (t) =>
                         (function (e) {
-                            let { guildId: t, modelSettings: n, prompt: r, upload: l } = e;
+                            let { guildId: t, modelSettings: n, prompt: r, upload: a } = e;
                             return (0, h.A)({
                                 guildId: t,
                                 modelSettings: n,
                                 start: async (e) => {
                                     let t = [];
-                                    if (null != l)
+                                    if (null != a)
                                         try {
-                                            t = await l(e);
+                                            t = await a(e);
                                         } catch {
                                             try {
                                                 await (0, d.xx)(e);
                                             } catch {}
-                                            throw new v();
+                                            throw new p();
                                         }
                                     (0, u.dv)(e, r, t);
                                 },
@@ -198,9 +198,9 @@ function M(e, t, n) {
                                     : void 0,
                         }),
                     );
-                    ((ee.current = !1), I(!1), t?.(), (0, i.A)(l, "create"));
+                    ((ee.current = !1), I(!1), t?.(), (0, i.A)(a, "create"));
                 } catch (e) {
-                    (M(e instanceof v ? g.intl.string(f.default["903H7m"]) : (0, m.mG)(e)), (ee.current = !1), I(!1));
+                    (P(e instanceof p ? g.intl.string(f.default["903H7m"]) : (0, m.mG)(e)), (ee.current = !1), I(!1));
                 }
             }
         }, [C, U, e, z, t, n]);
@@ -226,5 +226,5 @@ function M(e, t, n) {
     };
 }
 N.h.subscribe("LOGOUT", () => {
-    P += 1;
+    M += 1;
 });

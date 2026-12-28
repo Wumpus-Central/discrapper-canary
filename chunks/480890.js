@@ -13,9 +13,9 @@ function _(e) {
             targetUserId: c,
             tileType: d,
         } = e,
-        p = a.A.getChannelId(),
-        u = a.A.getGuildId(),
-        m = o.A.getChannel(p)?.type,
+        u = a.A.getChannelId(),
+        p = a.A.getGuildId(),
+        m = o.A.getChannel(u)?.type,
         g = r.default.getId();
     i.default.track(s.HAw.CALL_MENU_ITEM_INTERACTED, {
         location: l,
@@ -23,8 +23,8 @@ function _(e) {
         menu_item_type: t,
         entrypoint: _,
         targets_self: null == c ? void 0 : c === g,
-        guild_id: u,
-        channel_id: p,
+        guild_id: p,
+        channel_id: u,
         channel_type: m,
         tile_type: d,
     });

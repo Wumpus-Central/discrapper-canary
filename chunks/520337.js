@@ -31,8 +31,8 @@ var l,
     D = n(43105),
     L = n(403581),
     k = n(778705),
-    P = n(826673),
-    O = n(255438),
+    O = n(826673),
+    P = n(255438),
     U = n(106537),
     G = n(146587),
     w = n(49999),
@@ -51,12 +51,12 @@ function H(e) {
             [i],
         ),
         d = a.useCallback(() => {
-            ((0, P.Dr)(T.M.ECLAIR_ANNOUNCEMENT),
+            ((0, O.Dr)(T.M.ECLAIR_ANNOUNCEMENT),
                 i(w.i.TAKE_ACTION),
                 (0, k.A)({ subscriptionTier: M.pe.TIER_0, analyticsLocations: r }));
         }, [i, r]),
         { title: u, body: h } =
-            ((t = (0, O.Xq)(M.ks / 1024, { useKibibytes: !0, useSpace: !1 })),
+            ((t = (0, P.Xq)(M.ks / 1024, { useKibibytes: !0, useSpace: !1 })),
             n === R.SUBSCRIBER
                 ? {
                       title: G.intl.formatToPlainString(U.default.BZm6pe, { maxSize: t }),
@@ -149,8 +149,8 @@ var eS = n(350835),
     eD = n(831544),
     eL = n(152367),
     ek = n(55730),
-    eP = n(47167),
-    eO = n(994500),
+    eO = n(47167),
+    eP = n(994500),
     eU = n(652215),
     eG =
         (((i = {}).UPLOAD_A_FILE = "UPLOAD_A_FILE"),
@@ -474,8 +474,8 @@ let eK = a.memo(function (e) {
             canOnlyUseTextCommands: L,
             chatInputType: k,
         } = e,
-        P = (0, q.n)("ChannelAttachButton"),
-        O = (0, c.bG)([g.Ay], () => g.Ay.isAppsButtonEnabled),
+        O = (0, q.n)("ChannelAttachButton"),
+        P = (0, c.bG)([g.Ay], () => g.Ay.isAppsButtonEnabled),
         U = (0, y.Us)(),
         F = a.useRef(null),
         K = a.useRef(null),
@@ -626,7 +626,7 @@ let eK = a.memo(function (e) {
                                 type: "INVITE_TO_GAME",
                                 icon: ev.DpadIcon,
                                 display: G.intl.formatToPlainString(G.t["KHLo+F"], {
-                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
+                                    channel: (0, eO.m1)(a, v.default, eP.A, !0),
                                     game: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -637,7 +637,7 @@ let eK = a.memo(function (e) {
                                 type: "INVITE_TO_LISTEN",
                                 icon: eN.UserPlayIcon,
                                 display: G.intl.formatToPlainString(G.t.I479px, {
-                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
+                                    channel: (0, eO.m1)(a, v.default, eP.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -648,7 +648,7 @@ let eK = a.memo(function (e) {
                                 type: "INVITE_TO_WATCH",
                                 icon: eM.EyeIcon,
                                 display: G.intl.formatToPlainString(G.t["EvCP/g"], {
-                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
+                                    channel: (0, eO.m1)(a, v.default, eP.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -684,7 +684,7 @@ let eK = a.memo(function (e) {
             appContext: U,
             canSendScheduledMessages: ew,
             canSummarizeThreads: eF,
-            isAppsButtonEnabled: !P || O,
+            isAppsButtonEnabled: !O || P,
             canRecordVoiceMessage: eK && ez,
         }),
         { isCoachmarkVisible: e$, dismissCoachmark: eq } = (function (e) {

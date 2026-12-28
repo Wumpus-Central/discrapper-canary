@@ -55,7 +55,7 @@ n.d(
                     function s(t) {
                         r || ((r = !0), e(t));
                     }
-                    function c() {
+                    function d() {
                         if (!i) {
                             i = !0;
                             try {
@@ -70,7 +70,7 @@ n.d(
                             url: a,
                             ticket: u,
                             onEvent: (e) => {
-                                if ("hello" === e.type && null == t) c();
+                                if ("hello" === e.type && null == t) d();
                                 else if ("history" !== e.type || null == t || i)
                                     "step" === e.type &&
                                         "publish_result" === e.kind &&
@@ -99,7 +99,7 @@ n.d(
                                         }
                                         return null != n ? "pending" : l ? "not_deployed" : "pending";
                                     })(e.messages, t, e.active_turn_id);
-                                    "deployed" === n ? c() : s(n);
+                                    "deployed" === n ? d() : s(n);
                                 }
                             },
                             onClose: () => s("failed"),

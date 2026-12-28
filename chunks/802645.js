@@ -7,10 +7,10 @@ var r = n(873298),
     _ = n(874421),
     c = n(886540),
     d = n(404373),
-    p = n(738601),
-    u = n(718299),
+    u = n(738601),
+    p = n(718299),
     m = n(34801);
-let g = 221552 == n.j ? [u.A, m.A, s.A, l.Ay, i.A] : null;
+let g = 221552 == n.j ? [p.A, m.A, s.A, l.Ay, i.A] : null;
 function h(e, t) {
     let n = e.conjure?.projects[t]?.sidebarDismissedAt,
         r = null != n ? Number(n) : 0;
@@ -33,7 +33,7 @@ n.d(
                 r = h(i.A.settings, e);
             if (null == r || (0, d.tz)(e)) return !1;
             let o =
-                (n = [null != (t = (0, c.Ji)(s.A.getMessages(e))) ? (0, _.S)(t) : null, u.A.getTurnStartedAt(e)].filter(
+                (n = [null != (t = (0, c.Ji)(s.A.getMessages(e))) ? (0, _.S)(t) : null, p.A.getTurnStartedAt(e)].filter(
                     (e) => null != e,
                 )).length > 0
                     ? Math.max(...n)
@@ -54,7 +54,7 @@ n.d(
                             r === e ||
                                 a <= 0 ||
                                 t - a < 18e5 ||
-                                (null == (0, p.AK)(r) &&
+                                (null == (0, u.AK)(r) &&
                                     (o.muted ? (o.sidebarDismissedAt = "0") : delete n.projects[r]));
                         }
                         n.projects[e] = r.Zy.create({ ...n.projects[e], sidebarDismissedAt: String(t) });

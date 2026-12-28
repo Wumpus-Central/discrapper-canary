@@ -1,6 +1,6 @@
-var l = e(477900);
+var i = e(477900);
 e(582128);
-var i = e(855986),
+var l = e(855986),
     a = e(192308),
     r = e(477782),
     s = e(20805),
@@ -23,10 +23,10 @@ e.d(
         W: d,
         s: function (t) {
             let { user: n, entry: u, display: A, onAction: x } = t,
-                m = (0, c.A)(),
-                g = (0, i.bG)([o.default], () => o.default.getCurrentUser());
-            return n.id === g?.id && "recent" === A && (0, s.$R)(u)
-                ? (0, l.jsx)(r.Dr, {
+                _ = (0, c.A)(),
+                p = (0, l.bG)([o.default], () => o.default.getCurrentUser());
+            return n.id === p?.id && "recent" === A && (0, s.$R)(u)
+                ? (0, i.jsx)(r.Dr, {
                       id: "delete-entry-history",
                       label: d(u),
                       action: () => {
@@ -46,11 +46,11 @@ e.d(
                                           e.e(436946),
                                       ]).then(e.bind(e, 839785));
                                       return (e) =>
-                                          (0, l.jsx)(t, {
+                                          (0, i.jsx)(t, {
                                               entry: u,
                                               user: n,
                                               onAction: x,
-                                              onOpenGameSettings: m,
+                                              onOpenGameSettings: _,
                                               ...e,
                                           });
                                   }));

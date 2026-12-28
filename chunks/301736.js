@@ -1,5 +1,5 @@
-var l = e(688810),
-    i = e(999834),
+var i = e(688810),
+    l = e(999834),
     a = e(230837),
     r = e(99206);
 e.d(
@@ -7,8 +7,8 @@ e.d(
     {},
     {
         A: function () {
-            let { analyticsLocations: t } = (0, l.Ay)();
-            if ((0, i.Pi)())
+            let { analyticsLocations: t } = (0, i.Ay)();
+            if ((0, l.Pi)())
                 return () => {
                     (0, a.A)(r.J.ACTIVITY_PRIVACY, { analyticsLocations: t });
                 };

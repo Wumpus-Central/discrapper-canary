@@ -18,8 +18,8 @@ var i = n(477900),
     f = n(576705),
     j = n(495273),
     N = n(317525),
-    v = n(146587);
-function C(e, t) {
+    C = n(146587);
+function v(e, t) {
     return (0, j.N8)(e, t) ? "@everyone" : (N.A.getRole(e, t)?.name ?? "role");
 }
 var E = n(542580),
@@ -36,12 +36,12 @@ var y = n(284009),
     M = n(320426),
     _ = n(381616),
     P = n(129230),
-    G = n(53656);
+    W = n(53656);
 n(172879);
-var W = n(778858),
-    U = n(46653),
-    B = n(287809),
-    D = n(562153),
+var G = n(778858),
+    B = n(46653),
+    D = n(287809),
+    U = n(562153),
     H = n(661191),
     V = n(200662),
     z = n(523388),
@@ -72,7 +72,7 @@ function $(e) {
     let { isSelected: t, itemValue: n, onClick: l } = e,
         s = n ? Z.cw : Z.Xg,
         a = n ? q.CheckmarkLargeIcon : Q.XSmallIcon,
-        r = n ? v.intl.string(v.t.RzDfSk) : v.intl.string(v.t["6639O5"]),
+        r = n ? C.intl.string(C.t.RzDfSk) : C.intl.string(C.t["6639O5"]),
         o = (0, Y.Gx)({ isSelected: t, label: r });
     return (0, i.jsx)(w.D, {
         className: F()(Z.AS, s, { [Z.wH]: t }),
@@ -113,11 +113,11 @@ function et(e) {
                                     return (function (e, t, n) {
                                         let i = Number(e.canWrite) - Number(t.canWrite);
                                         if (0 !== i) return i;
-                                        let l = B.default.getUser(e.id),
-                                            s = B.default.getUser(t.id);
+                                        let l = D.default.getUser(e.id),
+                                            s = D.default.getUser(t.id);
                                         if (null != l && null != s) {
-                                            let e = D.Ay.getName(n, void 0, l),
-                                                t = D.Ay.getName(n, void 0, s);
+                                            let e = U.Ay.getName(n, void 0, l),
+                                                t = U.Ay.getName(n, void 0, s);
                                             return e?.localeCompare(t);
                                         }
                                         return H.default.compare(e.id, t.id);
@@ -152,14 +152,14 @@ function et(e) {
                     let n = Object.values(t)
                         .filter((e) => e.type === x.RA.USER && !e.canRead && !s.has(e.id))
                         .map((e) => e.id);
-                    0 !== n.length && (W.A.requestMembersById(e, n, !1), a((e) => new Set([...e, ...n])));
+                    0 !== n.length && (G.A.requestMembersById(e, n, !1), a((e) => new Set([...e, ...n])));
                 }, [e, t, s, a]),
                 { sortedOverwrites: r, onRemove: o, onChange: c }
             );
         })(s, r, n),
         g = (0, h.bG)([I.A], () => I.A.getApplicationId()),
-        p = (0, h.bG)([G.default], () =>
-            null == g ? void 0 : G.default.integrations.find((e) => e.application?.id === g),
+        p = (0, h.bG)([W.default], () =>
+            null == g ? void 0 : W.default.integrations.find((e) => e.application?.id === g),
         ),
         f = (0, h.bG)([_.A], () => void 0 !== p && _.A.canShowToggleTooltip(p.id));
     return d.length > 0
@@ -209,9 +209,9 @@ function en(e) {
                 s
                     ? n.canWrite ||
                       (n.type === x.RA.USER
-                          ? (t = n.id === U.default.getId() ? v.intl.string(v.t["1VF/0x"]) : v.intl.string(v.t.P1GnEd))
-                          : n.type === x.RA.ROLE && (t = v.intl.string(v.t.mcAijf)))
-                    : (t = null != l ? v.intl.string(v.t.tybdas) : v.intl.string(v.t["z2hjk/"])),
+                          ? (t = n.id === B.default.getId() ? C.intl.string(C.t["1VF/0x"]) : C.intl.string(C.t.P1GnEd))
+                          : n.type === x.RA.ROLE && (t = C.intl.string(C.t.mcAijf)))
+                    : (t = null != l ? C.intl.string(C.t.tybdas) : C.intl.string(C.t["z2hjk/"])),
                 { isRemovable: s && (null != l || !a), isUpdateRestricted: r, lockReason: t }
             );
         })({ overwrite: r, guildId: t.id, commandId: n, hasAccessToMutatePermissions: u }),
@@ -244,8 +244,8 @@ function en(e) {
         }),
         N = (0, i.jsx)(k.A, {
             targetElementRef: f,
-            title: v.intl.string(v.t.ufFDiC),
-            body: v.intl.format(v.t.pW4Crz, {
+            title: C.intl.string(C.t.ufFDiC),
+            body: C.intl.format(C.t.pW4Crz, {
                 botName: m,
                 link: "https://discord.com/blog/welcome-to-the-new-era-of-discord-apps/",
             }),
@@ -272,7 +272,7 @@ function en(e) {
                                   className: ee.ys,
                                   children: (0, i.jsx)(w.D, {
                                       className: ee.od,
-                                      "aria-label": v.intl.string(v.t.mT0CQM),
+                                      "aria-label": C.intl.string(C.t.mT0CQM),
                                       onClick: a,
                                       children: (0, i.jsx)(L.TrashIcon, {
                                           size: "md",
@@ -295,18 +295,18 @@ var ei = n(157559),
     el = n(975571);
 function es(e, t) {
     ei.A.show({
-        title: v.intl.string(v.t.vElC9b),
+        title: C.intl.string(C.t.vElC9b),
         body: (function (e, t) {
             switch (e) {
                 case 0:
-                    return v.intl.format(v.t["/S6f5y"], {});
+                    return C.intl.format(C.t["/S6f5y"], {});
                 case 1:
-                    return v.intl.format(v.t.EBhv4R, { name: t });
+                    return C.intl.format(C.t.EBhv4R, { name: t });
                 case 2:
-                    return v.intl.format(v.t["59Dbw0"], { name: t });
+                    return C.intl.format(C.t["59Dbw0"], { name: t });
             }
         })(e, t),
-        cancelText: v.intl.string(v.t.psXQHP),
+        cancelText: C.intl.string(C.t.psXQHP),
         onCancel() {
             window.open(el.A.getArticleURL(T.MVz.APPLICATION_COMMAND_PERMISSIONS_LOCKOUT));
         },
@@ -332,8 +332,8 @@ function eo(e) {
             hasAccessToMutatePermissions: M,
             overwritesOverLimit: _,
             maximumPermissionsSelected: P,
-            addDisabledReason: G,
-            defaultMemberPermissions: W,
+            addDisabledReason: W,
+            defaultMemberPermissions: G,
         } = (function (e) {
             let {
                     applicationId: t,
@@ -410,9 +410,9 @@ function eo(e) {
                                     let n = t[i[0]];
                                     return n.type === x.RA.USER
                                         ? { action: 0, name: null }
-                                        : { action: 1, name: C(e, n.id) };
+                                        : { action: 1, name: v(e, n.id) };
                                 }
-                                return { action: 2, name: C(e, Object.values(n)[0].id) };
+                                return { action: 2, name: v(e, Object.values(n)[0].id) };
                             })(i, s, e, n);
                             c(t, l);
                             return;
@@ -425,8 +425,8 @@ function eo(e) {
                 w = O >= 0,
                 L = null;
             u
-                ? w && (L = v.intl.string(v.t["XTwtW/"]))
-                : (L = null != n ? v.intl.string(v.t.tybdas) : v.intl.string(v.t["z2hjk/"]));
+                ? w && (L = C.intl.string(C.t["XTwtW/"]))
+                : (L = null != n ? C.intl.string(C.t.tybdas) : C.intl.string(C.t["z2hjk/"]));
             let R = d?.defaultMemberPermissions ?? null;
             return (
                 null != R && g.aI(R, A.Cq) && (R = T.xBc.ADMINISTRATOR),
@@ -451,7 +451,7 @@ function eo(e) {
             selectedPermissionCount: O,
             onLockout: es,
         }),
-        U = l.useCallback(() => {
+        B = l.useCallback(() => {
             let e = Object.keys(w);
             return (0, s.mM)(async () => {
                 let { default: t } = await Promise.all([n.e(377476), n.e(393654), n.e(692513), n.e(52532)]).then(
@@ -461,17 +461,17 @@ function eo(e) {
                     (0, i.jsx)(t, {
                         editPermissions: R,
                         guildId: j,
-                        headerText: v.intl.string(v.t["i1c+kV"]),
+                        headerText: C.intl.string(C.t["i1c+kV"]),
                         hasMemberSearch: !1,
                         overwrittenKeys: e,
                         search: d.HB,
-                        searchPlaceholderText: v.intl.string(v.t["TLQo/i"]),
+                        searchPlaceholderText: C.intl.string(C.t["TLQo/i"]),
                         selectedPermissionCount: O,
                         ...n,
                     });
             });
         }, [R, w, j, O]),
-        B = l.useCallback(() => {
+        D = l.useCallback(() => {
             let e = Object.keys(L);
             return (0, s.mM)(async () => {
                 let { default: t } = await Promise.all([n.e(377476), n.e(393654), n.e(692513), n.e(52532)]).then(
@@ -482,36 +482,36 @@ function eo(e) {
                         editPermissions: R,
                         guildId: j,
                         hasMemberSearch: !0,
-                        headerText: v.intl.string(v.t["56jRn8"]),
+                        headerText: C.intl.string(C.t["56jRn8"]),
                         overwrittenKeys: e,
                         search: d.oR,
-                        searchPlaceholderText: v.intl.string(v.t.wAfO5Y),
+                        searchPlaceholderText: C.intl.string(C.t.wAfO5Y),
                         selectedPermissionCount: O,
                         ...n,
                     });
             });
         }, [R, j, L, O]),
-        D = l.useCallback(() => {
-            if (null != W)
+        U = l.useCallback(() => {
+            if (null != G)
                 return (0, s.mM)(async () => {
                     let { default: e } = await n.e(529384).then(n.bind(n, 519387));
-                    return (t) => (0, i.jsx)(e, { ...t, defaultMemberPermissions: W, guildId: j });
+                    return (t) => (0, i.jsx)(e, { ...t, defaultMemberPermissions: G, guildId: j });
                 });
-        }, [W, j]),
+        }, [G, j]),
         H = [
             {
-                buttonClick: B,
-                buttonText: v.intl.string(v.t["56jRn8"]),
-                noneSelectedText: v.intl.string(v.t.C0rYfq),
+                buttonClick: D,
+                buttonText: C.intl.string(C.t["56jRn8"]),
+                noneSelectedText: C.intl.string(C.t.C0rYfq),
                 overwrites: L,
-                title: null == u ? v.intl.string(v.t["vPWe++"]) : v.intl.string(v.t["1jLVGB"]),
+                title: null == u ? C.intl.string(C.t["vPWe++"]) : C.intl.string(C.t["1jLVGB"]),
             },
             {
-                buttonClick: U,
-                buttonText: v.intl.string(v.t["i1c+kV"]),
-                noneSelectedText: v.intl.string(v.t["UBJhC/"]),
+                buttonClick: B,
+                buttonText: C.intl.string(C.t["i1c+kV"]),
+                noneSelectedText: C.intl.string(C.t["UBJhC/"]),
                 overwrites: w,
-                title: null == u ? v.intl.string(v.t.OGiMXJ) : v.intl.string(v.t.Ujbaqm),
+                title: null == u ? C.intl.string(C.t.OGiMXJ) : C.intl.string(C.t.Ujbaqm),
             },
         ];
     return (0, i.jsxs)(l.Fragment, {
@@ -519,21 +519,21 @@ function eo(e) {
             _ > 0
                 ? (0, i.jsx)(a.w, {
                       type: "warning",
-                      message: v.intl.format(v.t["B/dFBH"], { removeCount: _ }),
+                      message: C.intl.format(C.t["B/dFBH"], { removeCount: _ }),
                       role: "status",
                   })
                 : null,
-            null != W
+            null != G
                 ? (0, i.jsxs)("div", {
                       className: er.Yg,
                       children: [
                           (0, i.jsx)(r.CircleInformationIcon, { size: "sm", color: "currentColor", className: er.Kk }),
-                          (0, i.jsx)("span", { className: er.iU, children: v.intl.format(v.t["2889Gq"], {}) }),
+                          (0, i.jsx)("span", { className: er.iU, children: C.intl.format(C.t["2889Gq"], {}) }),
                           (0, i.jsx)(o.$, {
                               variant: "secondary",
                               size: "sm",
-                              onClick: D,
-                              text: v.intl.string(v.t["HO/oXl"]),
+                              onClick: U,
+                              text: C.intl.string(C.t["HO/oXl"]),
                           }),
                       ],
                   })
@@ -543,8 +543,8 @@ function eo(e) {
                     ea.A,
                     {
                         bar: (0, i.jsx)(c.m, {
-                            text: G,
-                            shouldShow: null != G,
+                            text: W,
+                            shouldShow: null != W,
                             asContainer: !0,
                             children: (0, i.jsx)(o.$, {
                                 variant: "secondary",

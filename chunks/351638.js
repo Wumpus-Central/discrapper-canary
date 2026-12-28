@@ -1,48 +1,48 @@
-var l = e(477900);
-e(582128);
-var i = e(503698),
-    a = e.n(i),
-    r = e(3026),
-    s = e(834730),
-    o = e(939496),
-    c = e(996988),
-    u = e(260155);
-e.d(
-    n,
+var a = l(477900);
+l(582128);
+var n = l(503698),
+    i = l.n(n),
+    r = l(3026),
+    s = l(834730),
+    o = l(939496),
+    c = l(996988),
+    u = l(260155);
+l.d(
+    e,
     {},
     {
         A: function (t) {
-            let { text: n, textId: e, tags: i, platformIcon: d, platformLabel: A, contextMenu: x } = t,
-                { themeType: m } = (0, o.E)();
-            return (null == n || "" === n) && null == x
+            let { text: e, textId: l, tags: n, platformIcon: g, platformLabel: m, contextMenu: d } = t,
+                { themeType: f } = (0, o.E)();
+            return (null == e || "" === e) && null == d
                 ? null
-                : null == n || "" === n
-                  ? (0, l.jsx)("div", { className: a()(u.Si, u.ys), children: x })
-                  : (0, l.jsxs)("div", {
+                : null == e || "" === e
+                  ? (0, a.jsx)("div", { className: i()(u.Si, u.ys), children: d })
+                  : (0, a.jsxs)("div", {
                         className: u.wx,
                         children: [
-                            (0, l.jsxs)(s.E, {
+                            (0, a.jsxs)(s.E, {
                                 className: u.TK,
-                                variant: m === c.d.SIDEBAR ? "body-sm/medium" : "body-xs/medium",
+                                variant: f === c.d.SIDEBAR ? "body-sm/medium" : "body-xs/medium",
                                 color: "text-strong",
-                                id: e,
+                                id: l,
                                 children: [
-                                    (0, l.jsx)(r.A, { children: n }),
-                                    null != d &&
-                                        (0, l.jsx)("div", {
+                                    (0, a.jsx)(r.A, { children: e }),
+                                    null != g &&
+                                        (0, a.jsx)("div", {
                                             role: "image",
-                                            "aria-label": A,
-                                            "aria-hidden": null == A,
+                                            "aria-label": m,
+                                            "aria-hidden": null == m,
                                             className: u.tV,
                                             style: {
-                                                maskImage: `url(${d.whiteSVG})`,
-                                                WebkitMaskImage: `url(${d.whiteSVG})`,
+                                                maskImage: `url(${g.whiteSVG})`,
+                                                WebkitMaskImage: `url(${g.whiteSVG})`,
                                             },
                                         }),
-                                    i,
+                                    n,
                                 ],
                             }),
-                            null != x && (0, l.jsx)("div", { className: u.Si, children: x }),
+                            null != d && (0, a.jsx)("div", { className: u.Si, children: d }),
                         ],
                     });
         },

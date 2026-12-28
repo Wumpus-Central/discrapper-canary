@@ -20,31 +20,31 @@ var l = t(477900),
     b = t(775602),
     A = t(915089),
     E = t(46653),
-    N = t(183555),
-    y = t(735321),
+    y = t(183555),
+    N = t(735321),
     k = t(384377),
-    T = t(518477),
-    D = t(146587),
-    P = t(347727);
+    P = t(518477),
+    T = t(146587),
+    D = t(347727);
 function w(e) {
     let { children: n } = e,
         t = (0, o.bG)([b.Ay], () => b.Ay.keyboardModeEnabled),
         { isDragging: i } = (0, s.V)((e) => ({ isDragging: e.isDragging() }));
     return (0, l.jsx)(g.m, {
         __unsupportedReactNodeAsText: (0, l.jsxs)("div", {
-            className: P.HE,
+            className: D.HE,
             children: [
                 (0, l.jsx)(f.E, {
                     variant: "body-sm/normal",
                     color: "none",
-                    children: D.intl.format(t ? D.t["zvln/l"] : D.t["7cdwhg"], {
+                    children: T.intl.format(t ? T.t["zvln/l"] : T.t["7cdwhg"], {
                         emphasizeHook: (e) => (0, l.jsx)("strong", { children: e }),
                     }),
                 }),
                 (0, l.jsx)(f.E, {
                     variant: "body-sm/normal",
                     color: "none",
-                    children: D.intl.format(D.t["4e0rM4"], {
+                    children: T.intl.format(T.t["4e0rM4"], {
                         emphasizeHook: (e) => (0, l.jsx)("strong", { children: e }),
                     }),
                 }),
@@ -56,14 +56,14 @@ function w(e) {
         children: n,
     });
 }
-function R(e) {
+function _(e) {
     let { children: n, widget: i, targetRef: r, additionalMenuItems: a } = e,
-        { trackUserProfileEditAction: s } = (0, N.NJ)();
+        { trackUserProfileEditAction: s } = (0, y.NJ)();
     function o(e) {
         if (e.shiftKey) {
-            ((0, y.qA)(i),
+            ((0, N.qA)(i),
                 s({ action: "WIDGET_REMOVED", ...i.getProfileEditAnalyticsOptions() }),
-                (0, k.XA)(T.jM.WIDGET_REMOVED));
+                (0, k.XA)(P.jM.WIDGET_REMOVED));
             return;
         }
         (0, h.mM)(
@@ -258,14 +258,14 @@ function R(e) {
                     ((0, C.Z_)(), n());
                 },
                 onSelect: () => {},
-                "aria-label": D.intl.string(D.t.xpSHSk),
-                className: P.MK,
+                "aria-label": T.intl.string(T.t.xpSHSk),
+                className: D.MK,
                 children: (0, l.jsxs)(I.rX, {
                     children: [
                         a,
                         (0, l.jsx)(I.Dr, {
                             id: "remove-widget",
-                            label: D.intl.string(D.t.Mm07Yc),
+                            label: T.intl.string(T.t.Mm07Yc),
                             action: o,
                             color: "danger",
                             icon: v.TrashIcon,
@@ -284,9 +284,9 @@ t.d(
     {
         A: function (e) {
             let { widget: n, className: t, buttonRef: i, additionalMenuItems: r } = e,
-                s = (0, y.L)(n),
+                s = (0, N.L)(n),
                 o = (0, A.GV)();
-            return (0, l.jsx)(R, {
+            return (0, l.jsx)(_, {
                 targetRef: i,
                 widget: n,
                 additionalMenuItems: r,
@@ -294,15 +294,15 @@ t.d(
                     (0, l.jsx)(w, {
                         children: (0, l.jsxs)(d.D, {
                             innerRef: i,
-                            className: a()(P.x6, t),
+                            className: a()(D.x6, t),
                             "data-dnd-name": s,
-                            "aria-label": D.intl.formatToPlainString(D.t.HWNJJN, { widgetTitle: s }),
+                            "aria-label": T.intl.formatToPlainString(T.t.HWNJJN, { widgetTitle: s }),
                             "aria-describedby": o,
                             "aria-keyshortcuts": "Control+D, Meta+D",
                             ...e,
                             children: [
                                 (0, l.jsx)(c.DragIcon, { size: "sm" }),
-                                (0, l.jsx)(u.A, { id: o, children: D.intl.string(D.t.bsuqFn) }),
+                                (0, l.jsx)(u.A, { id: o, children: T.intl.string(T.t.bsuqFn) }),
                             ],
                         }),
                     }),
@@ -311,8 +311,8 @@ t.d(
         v: function (e) {
             let { widget: n, additionalMenuItems: t } = e,
                 r = i.useRef(null),
-                a = D.intl.string(D.t.xpSHSk);
-            return (0, l.jsx)(R, {
+                a = T.intl.string(T.t.xpSHSk);
+            return (0, l.jsx)(_, {
                 targetRef: r,
                 widget: n,
                 additionalMenuItems: t,

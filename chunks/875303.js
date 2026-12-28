@@ -10,51 +10,51 @@ var l = n(855986),
     c = n(693879),
     u = n(435470),
     h = n(503698),
-    m = n.n(h),
-    g = n(646514),
+    g = n.n(h),
+    m = n(646514),
     p = n(35275),
     A = n(300596),
     C = n(964306);
 function f(e) {
     let { locked: t } = e;
     return (0, i.jsx)("div", {
-        className: m()(C.Xs, A.U),
+        className: g()(C.Xs, A.U),
         children: (0, i.jsx)(p.A, {
             className: C.gE,
-            color: t ? g.A.colors.CREATOR_REVENUE_LOCKED_CHANNEL_ICON.css : void 0,
+            color: t ? m.A.colors.CREATOR_REVENUE_LOCKED_CHANNEL_ICON.css : void 0,
         }),
     });
 }
 var E = n(96566),
-    _ = n(863005),
-    I = n(71393),
+    I = n(863005),
+    _ = n(71393),
     x = n(576705),
     S = n(217366),
     N = n(977997),
     b = n(669715),
     y = n(892896),
     G = n(182637),
-    T = n(652215),
-    j = n(769015),
-    v = n(217223);
+    v = n(652215),
+    T = n(769015),
+    j = n(217223);
 function L(e) {
     let { className: t, embeddedApps: n, muted: l } = e;
     if (n.length <= 0) return null;
     {
         if (1 === n.length)
             return (0, i.jsx)("div", {
-                className: m()(v.kL, t, l && v.F4),
-                children: (0, i.jsx)(j.A, { game: n[0].application, className: v.wK }),
+                className: g()(j.kL, t, l && j.F4),
+                children: (0, i.jsx)(T.A, { game: n[0].application, className: j.wK }),
             });
         let e = n.length - 1;
         return (0, i.jsxs)("div", {
-            className: m()(v.kL, t, l && v.F4),
+            className: g()(j.kL, t, l && j.F4),
             children: [
-                (0, i.jsx)(j.A, { game: n[0].application, className: v.wK }),
+                (0, i.jsx)(T.A, { game: n[0].application, className: j.wK }),
                 2 === n.length
-                    ? (0, i.jsx)(j.A, { game: n[1].application, className: v.wK })
+                    ? (0, i.jsx)(T.A, { game: n[1].application, className: j.wK })
                     : (0, i.jsx)(r.E, {
-                          className: v.ju,
+                          className: j.ju,
                           variant: "body-xs/semibold",
                           color: "interactive-text-active",
                           children: `+${e}`,
@@ -73,19 +73,19 @@ function P(e) {
             channel: t,
             isChannelSelected: n,
             isChannelCollapsed: h,
-            voiceStates: m,
-            enableConnectedUserLimit: g,
+            voiceStates: g,
+            enableConnectedUserLimit: m,
             enableActivities: p,
             isSubscriptionGated: A,
             needSubscriptionToAccess: C,
-            isNewChannel: j,
-            muted: v,
+            isNewChannel: T,
+            muted: j,
             resolvedUnreadSetting: P,
         } = e,
-        V = (0, l.bG)([S.Ay], () => S.Ay.getMentionCount(t.id)),
-        w = (0, l.bG)([S.Ay], () => S.Ay.getIsMentionLowImportance(t.id)),
+        w = (0, l.bG)([S.Ay], () => S.Ay.getMentionCount(t.id)),
+        V = (0, l.bG)([S.Ay], () => S.Ay.getIsMentionLowImportance(t.id)),
         H = (0, o.Ay)(t),
-        B = (0, l.bG)([x.A], () => !x.A.can(T.xBc.CONNECT, t)),
+        B = (0, l.bG)([x.A], () => !x.A.can(v.xBc.CONNECT, t)),
         k = (0, d.H)(t),
         F = (0, l.bG)([N.A], () => N.A.hasVideo(t.id)),
         Y = (0, E.qT)(t.id) && t.isGuildStageVoice(),
@@ -106,29 +106,29 @@ function P(e) {
                 !l
             );
         })({ channel: t, locked: B, video: (F || Y) && null == k, selected: n }),
-        z = (0, l.bG)([_.A], () => _.A.getNewThreadCount(t.guild_id, t.id)),
+        z = (0, l.bG)([I.A], () => I.A.getNewThreadCount(t.guild_id, t.id)),
         K = (0, u.ed)(t.guild_id, t.id),
-        X = (0, l.bG)([I.A], () => I.A.getGuild(t.guild_id)?.features.has(T.GuildFeatures.COMMUNITY) ?? !1);
-    if ((0, y.A)(V)) return (0, i.jsx)(R.A, { channelId: t.id, mentionsCount: V, isMentionLowImportance: w });
+        X = (0, l.bG)([_.A], () => _.A.getGuild(t.guild_id)?.features.has(v.GuildFeatures.COMMUNITY) ?? !1);
+    if ((0, y.A)(w)) return (0, i.jsx)(R.A, { channelId: t.id, mentionsCount: w, isMentionLowImportance: V });
     if (A) return (0, i.jsx)(f, { locked: C });
-    if (j) return (0, i.jsx)(s.E, { type: "new", variant: "primary" });
-    if (!v && P === D.e.ALL_MESSAGES && t.isForumLikeChannel() && null != z && z > 0)
+    if (T) return (0, i.jsx)(s.E, { type: "new", variant: "primary" });
+    if (!j && P === D.e.ALL_MESSAGES && t.isForumLikeChannel() && null != z && z > 0)
         return (0, i.jsx)(r.E, {
             variant: "body-xs/semibold",
             color: "text-brand",
             className: O.O,
             children: M.intl.format(M.t.GkAbqY, { count: (0, a.Gu)(z) }),
         });
-    if (!v && t.isForumLikeChannel() && null != K && K > 0)
+    if (!j && t.isForumLikeChannel() && null != K && K > 0)
         return (0, i.jsx)(r.E, { variant: "body-xs/semibold", color: "text-muted", children: (0, a.Gu)(K) });
-    let q = m?.length ?? 0;
-    return null != g && g && W
+    let q = g?.length ?? 0;
+    return null != m && m && W
         ? (0, i.jsx)(U.A, { userCount: q, video: F || Y, channel: t })
-        : h && (0, b.t)(m) && X
+        : h && (0, b.t)(g) && X
           ? (0, i.jsx)(s.E, { type: { text: M.intl.string(M.t.dI3q4h) }, variant: "notification" })
           : null != k
             ? (0, i.jsx)(c.z, { textColor: "text-feedback-positive", entry: { start: k } })
             : null != p && p && H.length > 0
-              ? (0, i.jsx)(L, { embeddedApps: H, muted: v })
+              ? (0, i.jsx)(L, { embeddedApps: H, muted: j })
               : null;
 }
