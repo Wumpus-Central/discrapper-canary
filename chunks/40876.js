@@ -55,7 +55,11 @@ let a = {
         actions: ["VOICE_CHANNEL_SELECT", "VOICE_STATE_UPDATES"],
         inlineRequire: () => n(187548).A,
     },
-    ConjureBackgroundFramesManager: { actions: ["FRAME_LAUNCH_START"], inlineRequire: () => n(124500).A },
+    ConjureBackgroundFramesManager: {
+        actions: ["FRAME_LAUNCH_START"],
+        hasStoreChangeListeners: !0,
+        inlineRequire: () => n(124500).A,
+    },
     ConjureLiveClipsManager: {
         actions: [
             "CLIPS_SESSION_START",

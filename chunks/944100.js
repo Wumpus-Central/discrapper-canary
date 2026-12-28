@@ -1,6 +1,6 @@
-n.d(t, { A: () => u });
-var i = n(256693),
-    s = n(343030);
+i.d(t, { A: () => p });
+var n = i(256693),
+    s = i(343030);
 class l {
     config;
     entries = new Map();
@@ -32,19 +32,25 @@ class l {
     hasFrameEntry(e) {
         return this.entries.has(e);
     }
-    registerFrameTarget(e, t, n, i) {
+    registerFrameTarget(e, t, i, n) {
         let s = this.targets.get(e);
         (null == s && ((s = new Map()), this.targets.set(e, s)),
-            s.set(t, { target: t, level: n, seq: this.attachSeq++, state: i }),
+            s.set(t, { target: t, level: i, seq: this.attachSeq++, state: n }),
             this.reconcile(e));
     }
-    updateFrameTargetState(e, t, n) {
-        let i = this.targets.get(e)?.get(t);
-        null != i && i.state !== n && ((i.state = n), this.emitChange());
+    updateFrameTargetState(e, t, i) {
+        let n = this.targets.get(e)?.get(t);
+        if (null != n && n.state !== i) {
+            if (((n.state = i), this.hasFrameEntry(e))) {
+                let i = this.pickWinner(e);
+                i?.target === t && this.onWinningTargetStateChange(e, i.level);
+            }
+            this.emitChange();
+        }
     }
     removeFrameTarget(e, t) {
-        let n = this.targets.get(e);
-        null != n && n.delete(t) && this.reconcile(e);
+        let i = this.targets.get(e);
+        null != i && i.delete(t) && this.reconcile(e);
     }
     getWinningTarget(e) {
         return this.hasFrameEntry(e) ? (this.pickWinner(e)?.target ?? null) : null;
@@ -52,6 +58,7 @@ class l {
     getWinningTargetState(e) {
         return this.hasFrameEntry(e) ? (this.pickWinner(e)?.state ?? null) : null;
     }
+    onWinningTargetStateChange(e, t) {}
     clearTargets(e) {
         (this.targets.delete(e), this.cancelBackground(e));
     }
@@ -66,10 +73,10 @@ class l {
     pickWinner(e) {
         let t = this.targets.get(e);
         if (null == t) return null;
-        let n = null;
+        let i = null;
         for (let e of t.values())
-            (null == n || s.p[e.level] > s.p[n.level] || (s.p[e.level] === s.p[n.level] && e.seq > n.seq)) && (n = e);
-        return n;
+            (null == i || s.p[e.level] > s.p[i.level] || (s.p[e.level] === s.p[i.level] && e.seq > i.seq)) && (i = e);
+        return i;
     }
     background(e) {
         this.backgrounded.has(e) ||
@@ -79,12 +86,12 @@ class l {
     reconcileCondemned() {
         let e = this.backgrounded.size - this.config.maxBackgrounded,
             t = 0;
-        for (let [n, i] of this.backgrounded) {
+        for (let [i, n] of this.backgrounded) {
             let s = t < e;
-            (s !== i.condemned &&
-                (clearTimeout(i.timer),
-                (i.timer = this.armEviction(n, s ? 3e3 : this.config.timeoutMs)),
-                (i.condemned = s)),
+            (s !== n.condemned &&
+                (clearTimeout(n.timer),
+                (n.timer = this.armEviction(i, s ? 3e3 : this.config.timeoutMs)),
+                (n.condemned = s)),
                 t++);
         }
     }
@@ -99,13 +106,14 @@ class l {
         (this.cancelBackground(e), this.destroyFrame(e));
     }
 }
-var r = n(73153);
-function a(e, t) {
-    r.h.dispatch({ type: "FRAME_POOL_VISIBILITY_UPDATE", frameId: e, poolVisibility: t });
+var a = i(73153);
+function r(e, t) {
+    let i = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
+    a.h.dispatch({ type: "FRAME_POOL_VISIBILITY_UPDATE", frameId: e, poolVisibility: t, allowHiddenAudio: i });
 }
-var o = n(457827);
-let c = { [s.A.Backstage]: 0, [s.A.WithinAppContent]: 1, [s.A.WithinCallContent]: 3, [s.A.AboveAppContent]: 1002 };
-class h {
+var o = i(457827);
+let h = { [s.A.Backstage]: 0, [s.A.WithinAppContent]: 1, [s.A.WithinCallContent]: 3, [s.A.AboveAppContent]: 1002 };
+class c {
     _pool = null;
     setPool(e) {
         this._pool = e;
@@ -115,7 +123,7 @@ class h {
         return this._pool;
     }
 }
-class d extends h {
+class g extends c {
     placed = new Map();
     rafHandle = null;
     initialize(e) {
@@ -126,8 +134,8 @@ class d extends h {
             (e.style.display = "none"),
             this.pool.appendChild(e));
     }
-    place(e, t, n) {
-        (this.placed.set(e, { target: t, level: n }), this.position(e, t, n), this.ensureTicking());
+    place(e, t, i) {
+        (this.placed.set(e, { target: t, level: i }), this.position(e, t, i), this.ensureTicking());
     }
     unplace(e) {
         (this.placed.delete(e), (e.style.display = "none"));
@@ -135,23 +143,23 @@ class d extends h {
     ensureTicking() {
         null == this.rafHandle && (this.rafHandle = requestAnimationFrame(this.tick));
     }
-    position(e, t, n) {
-        let i = t.getBoundingClientRect(),
-            s = t.offsetWidth > 0 ? i.width / t.offsetWidth : 1,
+    position(e, t, i) {
+        let n = t.getBoundingClientRect(),
+            s = t.offsetWidth > 0 ? n.width / t.offsetWidth : 1,
             l = Math.abs(s - 1) > 0.01;
         ((e.style.display = "block"),
-            (e.style.zIndex = String(c[n])),
+            (e.style.zIndex = String(h[i])),
             (e.style.transformOrigin = "0 0"),
-            (e.style.transform = `translate(${i.left}px, ${i.top}px)${l ? ` scale(${s})` : ""}`),
-            (e.style.width = `${l ? t.offsetWidth : i.width}px`),
-            (e.style.height = `${l ? t.offsetHeight : i.height}px`));
+            (e.style.transform = `translate(${n.left}px, ${n.top}px)${l ? ` scale(${s})` : ""}`),
+            (e.style.width = `${l ? t.offsetWidth : n.width}px`),
+            (e.style.height = `${l ? t.offsetHeight : n.height}px`));
     }
     tick = () => {
-        for (let [e, { target: t, level: n }] of this.placed) this.position(e, t, n);
+        for (let [e, { target: t, level: i }] of this.placed) this.position(e, t, i);
         this.rafHandle = this.placed.size > 0 ? requestAnimationFrame(this.tick) : null;
     };
 }
-class p extends h {
+class d extends c {
     initialize(e) {
         ((e.style.width = "100%"),
             (e.style.height = "100%"),
@@ -159,15 +167,15 @@ class p extends h {
             (e.style.display = "none"),
             this.pool.appendChild(e));
     }
-    place(e, t, n) {
+    place(e, t, i) {
         (e.parentElement !== t && t.moveBefore(e, null), (e.style.display = "block"));
     }
     unplace(e) {
         (e.parentElement !== this.pool && this.pool.moveBefore(e, null), (e.style.display = "none"));
     }
 }
-let u = new (class extends l {
-    strategy = "function" == typeof Element.prototype.moveBefore ? new p() : new d();
+let p = new (class extends l {
+    strategy = "function" == typeof Element.prototype.moveBefore ? new d() : new g();
     constructor() {
         super({ maxBackgrounded: 3, timeoutMs: 3e5 });
     }
@@ -179,18 +187,26 @@ let u = new (class extends l {
     }
     removeFrameEntry(e) {
         let t = this.getFrameEntry(e);
-        (super.removeFrameEntry(e), t?.container.remove(), (0, i.fS)(e) || a(e, "unpooled"));
+        (super.removeFrameEntry(e), t?.container.remove(), (0, n.fS)(e) || r(e, "unpooled"));
     }
-    place(e, t, n) {
-        let l = this.getFrameEntry(e);
-        null != l &&
-            (this.strategy.place(l.container, t, n), (0, i.fS)(e) || a(e, n !== s.A.Backstage ? "visible" : "hidden"));
+    place(e, t, i) {
+        let n = this.getFrameEntry(e);
+        null != n && (this.strategy.place(n.container, t, i), this.publishVisibility(e, i));
+    }
+    onWinningTargetStateChange(e, t) {
+        this.publishVisibility(e, t);
+    }
+    publishVisibility(e, t) {
+        if (!(0, n.fS)(e)) {
+            let i = t === s.A.Backstage && this.getWinningTargetState(e)?.allowBackgroundAudio === !0;
+            r(e, t !== s.A.Backstage ? "visible" : "hidden", i);
+        }
     }
     unplace(e) {
         let t = this.getFrameEntry(e);
-        null != t && (this.strategy.unplace(t.container), (0, i.fS)(e) || a(e, "hidden"));
+        null != t && (this.strategy.unplace(t.container), (0, n.fS)(e) || r(e, "hidden"));
     }
     destroyFrame(e) {
-        (0, i.fS)(e) ? (0, i.aQ)(e) : (0, o.r)(e);
+        (0, n.fS)(e) ? (0, n.aQ)(e) : (0, o.r)(e);
     }
 })();

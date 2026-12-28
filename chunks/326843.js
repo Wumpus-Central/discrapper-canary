@@ -4,7 +4,11 @@ n.d(
     {},
     {
         A: function (e, t) {
-            return (0, i.x1)(e) && e.data.runsInBackground && t.allowConjureRunInBackground;
+            return (
+                (0, i.x1)(e) &&
+                (e.data.runsInBackground || e.data.audioRunsInBackground) &&
+                t.allowConjureRunInBackground
+            );
         },
     },
 );

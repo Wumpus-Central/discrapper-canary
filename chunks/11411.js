@@ -1,26 +1,31 @@
-t.d(r, { A: () => a });
-var n = t(477900),
+t.d(r, { A: () => s });
+var u = t(477900),
     l = t(582128),
-    s = t(333007),
-    u = t(944100);
-function a(e) {
-    let { frameId: r, level: t, className: a, overlay: c } = e,
-        i = l.useRef(null);
-    l.useLayoutEffect(() => {
+    a = t(333007),
+    n = t(944100);
+function s(e) {
+    let { frameId: r, level: t, className: s, overlay: c, allowBackgroundAudio: o = !1 } = e,
+        i = l.useRef(null),
+        d = l.useMemo(() => (o ? { allowBackgroundAudio: !0 } : void 0), [o]);
+    (l.useLayoutEffect(() => {
         let e = i.current;
         if (null != e)
             return (
-                u.A.registerFrameTarget(r, e, t, void 0),
+                n.A.registerFrameTarget(r, e, t, d),
                 () => {
-                    u.A.removeFrameTarget(r, e);
+                    n.A.removeFrameTarget(r, e);
                 }
             );
-    }, [r, t]);
-    let o = l.useSyncExternalStore(u.A.subscribe, () => u.A.getFrameEntry(r)?.overlay ?? null);
-    return (0, n.jsxs)(n.Fragment, {
+    }, [r, t]),
+        l.useLayoutEffect(() => {
+            let e = i.current;
+            null != e && n.A.updateFrameTargetState(r, e, d);
+        }, [r, t, d]));
+    let p = l.useSyncExternalStore(n.A.subscribe, () => n.A.getFrameEntry(r)?.overlay ?? null);
+    return (0, u.jsxs)(u.Fragment, {
         children: [
-            (0, n.jsx)("div", { ref: i, className: a, style: { pointerEvents: "none" } }),
-            null != c && null != o ? (0, s.createPortal)(c, o) : null,
+            (0, u.jsx)("div", { ref: i, className: s, style: { pointerEvents: "none" } }),
+            null != c && null != p ? (0, a.createPortal)(c, p) : null,
         ],
     });
 }
