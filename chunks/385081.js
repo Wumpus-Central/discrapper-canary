@@ -23,6 +23,17 @@ function c(e, t) {
         i = (t ? n?.preview_application_id : n?.application_id) ?? null;
     return { guild_id: l, channel_id: null != l && null != i ? (0, a.i8)(l, i) : null };
 }
+function p(e, t, n) {
+    let l = u.Ay.getProject(e);
+    return {
+        project_id: e,
+        session_id: n,
+        entry_point: t,
+        is_owner: null != l ? (0, u.PV)(l) : null,
+        install_scope: l?.install_scope ?? null,
+        client_platform: (0, _.m0)() ? "android" : (0, _.un)() ? "ios" : (0, _.xl)() ? "desktop" : "web",
+    };
+}
 n.d(
     t,
     {},
@@ -39,6 +50,13 @@ n.d(
                 error_message: r(_),
                 error_details: r(u),
             });
+        },
+        fQ: function (e, t, n, l) {
+            i.default.track(
+                o.HAw.CONJURE_BUILDER_SESSION_ENDED,
+                { ...p(e, t, n), ...l },
+                { flush: "background" === l.close_reason || "pagehide" === l.close_reason },
+            );
         },
         hV: function (e, t) {
             var n;
@@ -72,15 +90,8 @@ n.d(
                       }),
             });
         },
-        wQ: function (e, t) {
-            let n = u.Ay.getProject(e);
-            i.default.track(o.HAw.CONJURE_BUILDER_OPENED, {
-                project_id: e,
-                entry_point: t,
-                is_owner: null != n ? (0, u.PV)(n) : null,
-                install_scope: n?.install_scope ?? null,
-                client_platform: (0, _.m0)() ? "android" : (0, _.un)() ? "ios" : (0, _.xl)() ? "desktop" : "web",
-            });
+        wQ: function (e, t, n) {
+            i.default.track(o.HAw.CONJURE_BUILDER_OPENED, p(e, t, n));
         },
         xf: {
             BUILD_FAILED: "BUILD_FAILED",

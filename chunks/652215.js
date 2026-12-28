@@ -5323,6 +5323,7 @@ var ih =
         (eP.CONJURE_PUBLISH_ACTION_CLICKED = "conjure_publish_action_clicked"),
         (eP.CONJURE_ERRORED = "conjure_errored"),
         (eP.CONJURE_BUILDER_OPENED = "conjure_builder_opened"),
+        (eP.CONJURE_BUILDER_SESSION_ENDED = "conjure_builder_session_ended"),
         (eP.SMART_SEARCH_ANSWER_RETURNED = "smart_search_answer_returned"),
         (eP.SMART_SEARCH_ANSWER_SHOWN = "smart_search_answer_shown"),
         (eP.SEARCH_MESSAGE_RESULTS_SHOWN = "search_message_results_shown"),
