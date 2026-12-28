@@ -558,8 +558,8 @@ var e3 = n(455234),
     e9 = n(734057),
     e7 = n(607567),
     e5 = n(403362),
-    e4 = n(996439),
-    e8 = n(661191),
+    e8 = n(996439),
+    e4 = n(661191),
     te = n(63995),
     tt = n(597886);
 function tn(e) {
@@ -1036,12 +1036,12 @@ let tQ = a.memo(function (e) {
 var t1 = n(806163),
     t3 = n(683063),
     t2 = n(289873),
-    t6 = n(513425),
+    t6 = n(245179),
     t9 = n(722701),
     t7 = n(811587),
     t5 = n(731084),
-    t4 = n(966507),
-    t8 = n(751841),
+    t8 = n(966507),
+    t4 = n(751841),
     ne = n(381991),
     nt = n(845079),
     nn = n(738601),
@@ -1077,7 +1077,7 @@ function nm(e) {
                     }),
                     [e],
                 ),
-                o = (0, t4.A)(i),
+                o = (0, t8.A)(i),
                 d = t?.text ?? "",
                 c = a.useMemo(
                     () =>
@@ -1128,7 +1128,7 @@ function ng(e) {
         l = k.intl.string(nr.default.bWzWw9),
         s = a.useCallback(
             (e) => {
-                (e.stopPropagation(), (0, ni.tb)(t), i && (0, P.pX)((0, t8.EB)(n)));
+                (e.stopPropagation(), (0, ni.tb)(t), i && (0, P.pX)((0, t4.EB)(n)));
             },
             [t, n, i],
         );
@@ -1259,7 +1259,7 @@ let np = a.memo(function (e) {
 });
 function nA(e) {
     let { guildId: t, projects: n } = e,
-        i = (0, t8.Xj)((0, t1.zy)().pathname);
+        i = (0, t4.Xj)((0, t1.zy)().pathname);
     return 0 === n.length
         ? null
         : (0, r.jsx)("li", {
@@ -1584,7 +1584,7 @@ function nJ(e) {
             let e = nz.A.lastFetchedAt(t.id),
                 n = nq.Ay.lastMessageId(t.id, nN.P.GUILD_ONBOARDING_QUESTION);
             if (null == n) return !1;
-            let i = e8.default.extractTimestamp(n);
+            let i = e4.default.extractTimestamp(n);
             return null != e && e > i;
         }),
         h = a.useCallback(() => {
@@ -1724,12 +1724,12 @@ function n5(e) {
         },
     });
 }
-var n4 = n(514179);
-function n8(e) {
+var n8 = n(514179);
+function n4(e) {
     let { guild: t, selected: i } = e;
     return (0, r.jsx)(O.G, {
         id: `subscriptions-${t.id}`,
-        renderIcon: (e) => (0, r.jsx)(n4.A, { className: e }),
+        renderIcon: (e) => (0, r.jsx)(n8.A, { className: e }),
         text: k.intl.string(k.t["KzCF/6"]),
         selected: i,
         onClick: function () {
@@ -1943,8 +1943,8 @@ let iR = a.memo(function (e) {
                                 n.e(947502),
                                 n.e(691671),
                                 n.e(343266),
-                                n.e(319390),
                                 n.e(965789),
+                                n.e(319390),
                                 n.e(412255),
                                 n.e(63340),
                                 n.e(896804),
@@ -2229,8 +2229,8 @@ var iQ = n(824865),
     i9 = n(46653),
     i7 = n(312006),
     i5 = n(505543),
-    i4 = n(994500),
-    i8 = n(875303),
+    i8 = n(994500),
+    i4 = n(875303),
     le = n(714619);
 class lt extends nx.Ay {
     channelItemRef = a.createRef();
@@ -2284,6 +2284,7 @@ class lt extends nx.Ay {
                 let { default: e } = await Promise.all([
                     n.e(926132),
                     n.e(393336),
+                    n.e(869316),
                     n.e(893190),
                     n.e(146652),
                     n.e(391763),
@@ -2293,8 +2294,8 @@ class lt extends nx.Ay {
                     n.e(947502),
                     n.e(343266),
                     n.e(550033),
-                    n.e(319390),
                     n.e(965789),
+                    n.e(319390),
                     n.e(412255),
                     n.e(63340),
                     n.e(309004),
@@ -2391,7 +2392,7 @@ class lt extends nx.Ay {
             E = this.getTooltipText(),
             _ = (0, r.jsxs)("li", {
                 className: er()(this.getModeClass(), { [Y.r9]: this.isDisabled() }),
-                "data-dnd-name": (0, tx.m1)(e, iX.default, i4.A),
+                "data-dnd-name": (0, tx.m1)(e, iX.default, i8.A),
                 children: [
                     (0, r.jsx)(iM.Y, {
                         targetElementRef: this.channelItemRef,
@@ -2492,7 +2493,7 @@ function li(e) {
         { isSubscriptionGated: E, needSubscriptionToAccess: _ } = (0, iC.A)(s.id),
         I = (0, h.bG)([tv.Ay], () => tv.Ay.isFavorite(l.id, s.id)),
         x = (0, i6.xn)(s.id),
-        S = (0, i8.A)({
+        S = (0, i4.A)({
             channel: s,
             isChannelSelected: !1,
             isChannelCollapsed: d,
@@ -2565,7 +2566,7 @@ class ls extends nx.Ay {
             } = this.props,
             a = (0, r.jsx)("li", {
                 className: er()(this.getClassName(), { [Y.r9]: this.isDisabled() }),
-                "data-dnd-name": (0, tx.m1)(e, iX.default, i4.A),
+                "data-dnd-name": (0, tx.m1)(e, iX.default, i8.A),
                 children: (0, r.jsxs)(nS.Ay, {
                     className: Y.Ki,
                     channel: e,
@@ -3049,7 +3050,7 @@ var lY = n(350835),
     l9 = n(722884),
     l7 = n(517266),
     l5 = n(176431);
-function l4(e) {
+function l8(e) {
     let { channel: t, imageUrl: i, animatedUrl: l, bannerHash: s, canModifyHangout: o } = e,
         d = (0, l1.S)(i),
         c = (0, eE.je)(t),
@@ -3107,7 +3108,7 @@ function l4(e) {
         ],
     });
 }
-function l8(e) {
+function l4(e) {
     let { channel: t } = e,
         n = (0, l2.dX)({ guildId: t.guild_id, channelId: t.id }),
         i = a.useCallback(() => {
@@ -3144,7 +3145,7 @@ function se(e) {
         }, [t.guild_id, d]);
     return i
         ? null != c
-            ? (0, r.jsx)(l4, {
+            ? (0, r.jsx)(l8, {
                   channel: t,
                   imageUrl: c.imageUrl,
                   animatedUrl: c.animatedUrl,
@@ -3152,7 +3153,7 @@ function se(e) {
                   canModifyHangout: s,
               })
             : s
-              ? (0, r.jsx)(l8, { channel: t })
+              ? (0, r.jsx)(l4, { channel: t })
               : null
         : null;
 }
@@ -3247,6 +3248,7 @@ class sc extends nx.Ay {
                 let { default: e } = await Promise.all([
                     n.e(926132),
                     n.e(393336),
+                    n.e(869316),
                     n.e(893190),
                     n.e(146652),
                     n.e(391763),
@@ -3256,8 +3258,8 @@ class sc extends nx.Ay {
                     n.e(947502),
                     n.e(343266),
                     n.e(550033),
-                    n.e(319390),
                     n.e(965789),
+                    n.e(319390),
                     n.e(412255),
                     n.e(63340),
                     n.e(309004),
@@ -3412,7 +3414,7 @@ class sc extends nx.Ay {
             T = (0, r.jsxs)("li", {
                 ref: this.ref,
                 className: er()(this.getModeClass(), { [Y.r9]: this.isDisabled(), [Y.fy]: x }),
-                "data-dnd-name": (0, tx.m1)(e, iX.default, i4.A),
+                "data-dnd-name": (0, tx.m1)(e, iX.default, i8.A),
                 children: [
                     x &&
                         (0, r.jsxs)(r.Fragment, {
@@ -3563,7 +3565,7 @@ function sh(e) {
         y = null != o && o.length > 0,
         G = N && y,
         T = b && y,
-        j = (0, i8.A)({
+        j = (0, i4.A)({
             channel: n,
             isChannelSelected: s,
             isChannelCollapsed: a,
@@ -4000,7 +4002,7 @@ class sp extends a.PureComponent {
                     );
                 case t$.n.GUILD_ROLE_SUBSCRIPTIONS:
                     return (0, r.jsx)(
-                        n8,
+                        n4,
                         { guild: i, selected: s === w.VV.ROLE_SUBSCRIPTIONS },
                         t$.n.GUILD_ROLE_SUBSCRIPTIONS,
                     );
@@ -4396,7 +4398,7 @@ let sA = (e) => {
                 let t;
                 return [
                     (t = (0, e6.ai)(e)
-                        ? e8.default
+                        ? e4.default
                               .keys(e2.A.getFavoriteChannels())
                               .map((e) => e9.A.getChannel(e))
                               .filter(e5.Vq)
@@ -4412,7 +4414,7 @@ let sA = (e) => {
                 ];
             },
             [e],
-            e4.D,
+            e8.D,
         );
         return t;
     })(t);

@@ -1,0 +1,15 @@
+t.exports = {
+    ap: "collapse_iTjAU7",
+    NN: "collapseAttachedBelow_iTjAU7",
+    wE: "collapseOpen_iTjAU7",
+    hG: "collapseClosing_iTjAU7",
+    vW: "inner_iTjAU7",
+    M0: "bar_iTjAU7",
+    C: "copy_iTjAU7",
+    HD: "avatars_iTjAU7",
+    h$: "avatarItem_iTjAU7",
+    Ah: "avatarOverlapped_iTjAU7",
+    OS: "more_iTjAU7",
+    ne: "controls_iTjAU7",
+    b: "closeButton_iTjAU7",
+};

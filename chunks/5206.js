@@ -31,8 +31,8 @@ var l = n(477900),
     D = n(842209),
     L = n(861382),
     k = n(392054),
-    P = n(168186),
-    O = n(545152),
+    O = n(168186),
+    P = n(545152),
     U = n(972995),
     G = n(859708),
     w = n(355622),
@@ -99,7 +99,7 @@ let ek = {
     ...w.oU.GENERIC_RICH_TEXTAREA,
     markdown: { disableBlockQuotes: !0, disableCodeBlocks: !0, disableInlineCode: !0 },
 };
-function eP(e) {
+function eO(e) {
     let {
             channel: t,
             className: n,
@@ -184,7 +184,7 @@ function eP(e) {
         onKeyDown: A,
     });
 }
-var eO = n(15990),
+var eP = n(15990),
     eU = n(610483),
     eG = n(979456),
     ew = n(851023),
@@ -229,8 +229,8 @@ let eq = i.memo(function (e) {
             canMentionChannels: R,
             maxCharacterCount: D,
             placeholder: k,
-            "aria-describedby": P,
-            "aria-labelledby": O,
+            "aria-describedby": O,
+            "aria-labelledby": P,
             setEditorRef: U,
             autoCompletePosition: G,
             disableThemedBackground: F = !1,
@@ -461,7 +461,7 @@ let eq = i.memo(function (e) {
                                                           }),
                                                     eH
                                                         ? (0, l.jsx)(
-                                                              eP,
+                                                              eO,
                                                               {
                                                                   channel: C,
                                                                   className: ez.A$,
@@ -489,7 +489,7 @@ let eq = i.memo(function (e) {
                                                 children: (0, l.jsx)(z.vN, {
                                                     ringTarget: em,
                                                     ringClassName: eW.Rg,
-                                                    children: (0, l.jsx)(eO.A, {
+                                                    children: (0, l.jsx)(eP.A, {
                                                         ref: eb,
                                                         id: g,
                                                         focused: x,
@@ -507,7 +507,7 @@ let eq = i.memo(function (e) {
                                                         uploadPromptCharacterCount: 4e3,
                                                         maxCharacterCount: D ?? eq,
                                                         allowNewLines: !0,
-                                                        "aria-describedby": P,
+                                                        "aria-describedby": O,
                                                         onChange: I,
                                                         onResize: ts,
                                                         onBlur: y,
@@ -525,7 +525,7 @@ let eq = i.memo(function (e) {
                                                         fontSize: eQ,
                                                         spellcheckEnabled: e0,
                                                         canOnlyUseTextCommands: !1,
-                                                        "aria-labelledby": O,
+                                                        "aria-labelledby": P,
                                                     }),
                                                 }),
                                             }),
@@ -1047,14 +1047,14 @@ function tL() {
     });
 }
 var tk = n(982024),
-    tP = n(458914),
-    tO = n(382287),
+    tO = n(458914),
+    tP = n(382287),
     tU = n(959698),
     tG = n(521427),
     tw = n(751258),
     tF = n(451909),
     tH = n(926262),
-    tB = n(753341),
+    tB = n(351010),
     tV = n(537174),
     tK = n(973196),
     tz = n(887995),
@@ -1292,18 +1292,18 @@ function nR() {
 var nD = n(152465),
     nL = n(544990),
     nk = n(678655),
-    nP = n(858899),
-    nO = n(336590),
+    nO = n(858899),
+    nP = n(336590),
     nU = n(190857),
     nG = n(378570),
     nw = n(138298),
     nF = n(260771);
 function nH(e) {
     let { channel: t } = e,
-        n = (0, nO.k)(),
+        n = (0, nP.k)(),
         s = (0, h.bG)([nf.default], () => nf.default.getUser(t.getRecipientId())),
         a = i.useCallback(() => {
-            (0, nP.P0)({ text: eK.intl.string(eK.t["EDYbS+"]), variant: "critical" });
+            (0, nO.P0)({ text: eK.intl.string(eK.t["EDYbS+"]), variant: "critical" });
         }, []),
         r = i.useCallback(() => {
             nw.A.closeChannelSidebar(nh.fe);
@@ -1456,7 +1456,7 @@ class nX extends i.PureComponent {
     handleRecallLastCommand(e) {
         if (null == e.interactionData) return;
         let { channel: t } = this.props,
-            { commandKey: n, interactionOptions: l } = (0, P.Ez)(e.interactionData),
+            { commandKey: n, interactionOptions: l } = (0, O.Ez)(e.interactionData),
             { command: i, application: s } = D.EW({ channel: t, type: "channel" }, n);
         if (null != i) {
             let e =
@@ -1545,7 +1545,7 @@ class nX extends i.PureComponent {
                 if (!s) return Promise.resolve({ shouldClear: !1, shouldRefocus: !0 });
                 (0, nj.My)(i);
             }
-            let n = await (0, O.A)({ command: i, optionValues: s ?? {}, context: { guild: d, channel: h } });
+            let n = await (0, P.A)({ command: i, optionValues: s ?? {}, context: { guild: d, channel: h } });
             if (i.inputType !== k.y$.BUILT_IN_TEXT) return Promise.resolve({ shouldClear: !0, shouldRefocus: !0 });
             null != n && ((t = null != n.content && "" !== n.content ? n.content : t), (p = !0 === n.tts));
         }
@@ -1601,13 +1601,13 @@ class nX extends i.PureComponent {
             }
             let y = !1;
             if (null != n && n.length > 0) {
-                let e = (0, tO.LJ)(n);
-                if ((0, tO.fJ)({ files: e, guildId: d?.id }))
+                let e = (0, tP.LJ)(n);
+                if ((0, tP.fJ)({ files: e, guildId: d?.id }))
                     return ((0, e_.V)(h, e), { shouldClear: !1, shouldRefocus: !1 });
                 ((I.eagerDispatch = !1),
                     (I.attachmentsToUpload = n),
                     (I.onAttachmentUploadError = (e, t, n) => {
-                        (0, tP.k)({ file: e, guildId: h.getGuildId(), analyticsLocations: [], code: t, reason: n }) &&
+                        (0, tO.k)({ file: e, guildId: h.getGuildId(), analyticsLocations: [], code: t, reason: n }) &&
                             b();
                     }),
                     n.some((e) => e.isPreparing) &&
@@ -1624,8 +1624,8 @@ class nX extends i.PureComponent {
                                 let { nonce: t, uploader: n } = e;
                                 return (async function (e) {
                                     let { channel: t, message: n, options: l, nonce: i, pendingUploadId: s } = e,
-                                        a = (0, tO.LJ)(l.attachmentsToUpload ?? []);
-                                    if ((0, tO.fJ)({ files: a, guildId: t.getGuildId() }))
+                                        a = (0, tP.LJ)(l.attachmentsToUpload ?? []);
+                                    if ((0, tP.fJ)({ files: a, guildId: t.getGuildId() }))
                                         throw ((0, e_.V)(t, a), new tk.MV("Prepared attachments exceed upload limits"));
                                     let r = { failed: !1, explained: !1 };
                                     if (
@@ -1635,7 +1635,7 @@ class nX extends i.PureComponent {
                                             pendingUploadId: s,
                                             onAttachmentUploadError: (e, n, l) => {
                                                 ((r.failed = !0),
-                                                    (r.explained = (0, tP.k)({
+                                                    (r.explained = (0, tO.k)({
                                                         file: e,
                                                         guildId: t.getGuildId(),
                                                         analyticsLocations: [],
@@ -2070,12 +2070,12 @@ let nQ = i.memo(function (e) {
         { showLinkedLobbyApplicationLoadingIndicator: D } = (0, ny.A)(a.linkedLobby),
         L = e4.useConfig({ location: "ChannelChat" }).announcementComposer,
         k = (0, tV.A)((0, tG.GP)(r, "ChannelChat") ? (r?.officialMessageColor ?? nV.aj) : null),
-        P = (0, tU.U)();
+        O = (0, tU.U)();
     return (0, l.jsx)(nD.j.Provider, {
         value: a.id,
         children: (0, l.jsx)(nJ, {
             channel: a,
-            restrictedPreview: P,
+            restrictedPreview: O,
             guildOfficialMessageStyle: k,
             isEditing: null != (0, h.bG)([nm.A], () => nm.A.getEditingMessageId(a.id)),
             hasModalOpen: (0, f.re)(f.DX),

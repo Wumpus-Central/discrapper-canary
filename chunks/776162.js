@@ -17,7 +17,7 @@ var i = n(477900),
     A = n(83880),
     E = n(302614),
     S = n(667419),
-    I = n(415173),
+    I = n(146721),
     v = n(427589),
     j = n(312130),
     y = n(661943),
@@ -65,13 +65,13 @@ function D(e) {
     let { project: t } = e;
     return (0, i.jsx)(v.A, { project: t, size: 32, className: N.Z2 });
 }
-function k(e) {
+function z(e) {
     return (0, l.bG)([A.A], () => (0, y.$5)(e, A.A), [e]);
 }
-function z(e) {
+function k(e) {
     let { project: t } = e,
         n = t.application_id,
-        r = k(n);
+        r = z(n);
     return (0, i.jsx)(O, {
         icon: (0, i.jsx)(D, { project: t }),
         label: t.name,
@@ -84,7 +84,7 @@ function P(e) {
     let { project: t, modalContextKey: n } = e,
         r = t.application_id,
         s = (0, l.bG)([p.A], () => p.A.isServerProjectEnabled(r), [r]),
-        u = k(r),
+        u = z(r),
         c = _.intl.string(T.default["S/jd3c"]);
     return s
         ? (0, i.jsx)(O, {
@@ -244,7 +244,7 @@ n.d(
                                           color: "text-muted",
                                           children: _.intl.string(T.default["pbu+Yx"]),
                                       }),
-                                      x.owned.map((e) => (0, i.jsx)(z, { project: e }, e.id)),
+                                      x.owned.map((e) => (0, i.jsx)(k, { project: e }, e.id)),
                                   ],
                               })
                             : null,

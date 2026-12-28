@@ -12,5 +12,6 @@ t.exports = {
     s5: "usageNoteSlot_dyTp5R",
     yM: "usageNote_dyTp5R",
     XF: "staffOptions_dyTp5R",
+    WZ: "collaboratorChatSection_dyTp5R",
     hZ: "trigger_dyTp5R",
 };

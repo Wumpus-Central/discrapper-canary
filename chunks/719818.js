@@ -6,6 +6,8 @@ e.exports = {
     bp: "composerHighlight_CQ1SDL",
     LP: "composerGlowTop_CQ1SDL",
     L3: "composerGlowBottom_CQ1SDL",
+    $b: "composerInputWrap_CQ1SDL",
+    SC: "composerPrefixPill_CQ1SDL",
     ar: "composerHintOverlay_CQ1SDL",
     xM: "composerHintText_CQ1SDL",
     s2: "composerHintTyped_CQ1SDL",

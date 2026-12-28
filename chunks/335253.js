@@ -1,64 +1,67 @@
-var n = t(477900);
+var i = t(477900);
 t(582128);
 var r = t(165862),
     d = t(477782),
-    s = t(442433),
-    l = t(847767),
-    a = t(358367),
-    c = t(793574),
-    o = t(50268),
+    l = t(442433),
+    s = t(847767),
+    o = t(358367),
+    a = t(793574),
+    c = t(657391),
+    u = t(50268),
     h = t(235052),
-    u = t(106401),
-    x = t(237749),
-    A = t(46653),
-    j = t(661455),
+    x = t(106401),
+    A = t(237749),
+    j = t(46653),
+    b = t(661455),
     p = t(291247),
     g = t(652215),
-    b = t(146587);
-let C = (0, a.A)(
-    (0, l.A)(
-        function (i) {
-            let { user: e, channel: t, guildId: l, onSelect: a, onInteraction: c, context: g } = i,
-                C = t.id,
-                X = e.isNonUserBot(),
-                E = e.id === A.default.getId(),
-                I = (0, u.A)(e),
-                _ = (0, x.A)(e, l, C),
-                f = (0, j.n)({ isOwnSettings: E, userId: e.id, channelId: C, guildId: l, context: g }),
-                [k, m] = (0, j.O)(e, C, l),
-                v = (0, p.A)(e, l, C),
-                U = (0, o.A)({ id: e.id, label: b.intl.string(b.t["/AXYnE"]) }),
-                w = (0, h.A)(e.id, t);
-            return (0, n.jsx)(r.W, {
+    C = t(146587);
+let X = (0, o.A)(
+    (0, s.A)(
+        function (e) {
+            let { user: n, channel: t, guildId: s, onSelect: o, onInteraction: a, context: g } = e,
+                X = t.id,
+                _ = n.isNonUserBot(),
+                U = n.id === j.default.getId(),
+                m = (0, x.A)(n),
+                E = (0, A.A)(n, s, X),
+                I = (0, b.n)({ isOwnSettings: U, userId: n.id, channelId: X, guildId: s, context: g }),
+                [f, k] = (0, b.O)(n, X, s),
+                v = (0, p.A)(n, s, X),
+                w = (0, u.A)({ id: n.id, label: C.intl.string(C.t["/AXYnE"]) }),
+                N = (0, h.A)(n.id, t),
+                O = (0, c.A)({ botUser: n, entryPoint: "bot_context_menu", location: "GuildVoiceUserContextMenu" });
+            return (0, i.jsx)(r.W, {
                 "data-menu-migrated-auto": !0,
                 navId: "user-context",
-                onClose: s.Z_,
-                "aria-label": b.intl.string(b.t.liqwPJ),
-                onSelect: a,
-                onInteraction: c,
+                onClose: l.Z_,
+                "aria-label": C.intl.string(C.t.liqwPJ),
+                onSelect: o,
+                onInteraction: a,
                 variant: "fixed",
                 children:
-                    !X &&
-                    (0, n.jsxs)(n.Fragment, {
+                    !_ &&
+                    (0, i.jsxs)(i.Fragment, {
                         children: [
-                            (0, n.jsxs)(d.rX, { children: [I, _] }),
-                            w,
-                            f,
-                            !E &&
-                                (0, n.jsx)(d.rX, {
-                                    children: (0, n.jsxs)(d.Dr, {
+                            (0, i.jsxs)(d.rX, { children: [m, E] }),
+                            null != O ? (0, i.jsx)(d.rX, { children: O }) : null,
+                            N,
+                            I,
+                            !U &&
+                                (0, i.jsx)(d.rX, {
+                                    children: (0, i.jsxs)(d.Dr, {
                                         id: "more-options",
-                                        label: b.intl.string(b.t.PdRCRg),
-                                        children: [k, (0, n.jsx)(d.rX, { children: v }), m],
+                                        label: C.intl.string(C.t.PdRCRg),
+                                        children: [f, (0, i.jsx)(d.rX, { children: v }), k],
                                     }),
                                 }),
-                            E && (0, n.jsx)(d.rX, { children: U }),
+                            U && (0, i.jsx)(d.rX, { children: w }),
                         ],
                     }),
             });
         },
         { object: g.ZSU.CONTEXT_MENU },
     ),
-    [c.A.VOICE_USER],
+    [a.A.VOICE_USER],
 );
-t.d(e, {}, { default: C });
+t.d(n, {}, { default: X });

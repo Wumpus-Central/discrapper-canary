@@ -1,45 +1,55 @@
-i.d(n, { default: () => g });
-var a = i(477900),
-    e = i(165862),
-    l = i(477782),
-    o = i(46486),
-    r = i(855986),
-    c = i(138134),
-    d = i(928658),
-    p = i(734057),
-    u = i(146587),
-    s = i(652215);
+n.d(i, { default: () => g });
+var o = n(477900),
+    e = n(165862),
+    a = n(477782),
+    l = n(46486),
+    c = n(657391),
+    r = n(855986),
+    d = n(138134),
+    p = n(928658),
+    u = n(734057),
+    s = n(146587),
+    v = n(652215);
 function g(t) {
-    var n;
-    let i,
+    var i;
+    let n,
         g,
-        { onClose: h, onSelect: v, application: x, channelId: I } = t,
-        b =
-            ((n = s.BRT.POPOUT),
-            (i = (0, r.bG)([p.A], () => p.A.getChannel(I))),
-            (g = i?.getGuildId()),
-            (0, a.jsx)(l.Dr, {
+        { onClose: h, onSelect: I, application: y, channelId: j } = t,
+        A =
+            ((i = v.BRT.POPOUT),
+            (n = (0, r.bG)([u.A], () => u.A.getChannel(j))),
+            (g = n?.getGuildId()),
+            (0, o.jsx)(a.Dr, {
                 id: "report-app",
                 color: "danger",
-                label: u.intl.string(u.t.NgA5vp),
+                label: s.intl.string(s.t.NgA5vp),
                 action: () =>
-                    (0, d.r3)({
-                        application: x,
+                    (0, p.r3)({
+                        application: y,
                         entrypoint: "activity_ui_popout",
                         contextualGuildId: g ?? void 0,
-                        contextualChannelId: i?.id,
-                        appContext: n,
+                        contextualChannelId: n?.id,
+                        appContext: i,
                     }),
-                icon: c.FlagIcon,
-                leadingAccessory: { type: "icon", icon: c.FlagIcon },
+                icon: d.FlagIcon,
+                leadingAccessory: { type: "icon", icon: d.FlagIcon },
             })),
-        y = (0, o.A)(x.id);
-    return (0, a.jsxs)(e.W, {
+        x = (0, c.A)({
+            applicationId: y.id,
+            projectId: y.conjureProjectId,
+            entryPoint: "activity",
+            location: "ActivityPopoutHeaderOverflowMenu",
+        }),
+        P = (0, l.A)(y.id);
+    return (0, o.jsxs)(e.W, {
         "data-menu-migrated": !0,
         navId: "activity-popout-overflow-popout",
         onClose: h,
-        onSelect: v,
-        "aria-label": u.intl.string(u.t.SS9Y6P),
-        children: [null != y ? (0, a.jsx)(l.rX, { children: y }) : null, (0, a.jsx)(l.rX, { children: b })],
+        onSelect: I,
+        "aria-label": s.intl.string(s.t.SS9Y6P),
+        children: [
+            null != x || null != P ? (0, o.jsxs)(a.rX, { children: [x, P] }) : null,
+            (0, o.jsx)(a.rX, { children: A }),
+        ],
     });
 }

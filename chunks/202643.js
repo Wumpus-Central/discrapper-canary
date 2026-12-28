@@ -1,4 +1,4 @@
-i.d(n, { default: () => F });
+i.d(n, { default: () => K });
 var r = i(477900),
     t = i(582128),
     l = i(165862),
@@ -11,108 +11,109 @@ var r = i(477900),
     c = i(793574),
     m = i(688810),
     T = i(152465),
-    g = i(50268),
-    h = i(346247),
-    x = i(106401),
+    h = i(657391),
+    x = i(50268),
+    g = i(346247),
+    b = i(106401),
     E = i(803664),
-    b = i(29293),
-    U = i(509302),
-    j = i(497600),
-    M = i(173500),
-    N = i(239211),
-    S = i(949674),
-    f = i(399476),
-    C = i(889460),
-    P = i(448290),
-    _ = i(301541),
-    p = i(252726),
-    I = i(460597),
-    X = i(313998),
-    k = i(855986),
+    U = i(29293),
+    j = i(509302),
+    M = i(497600),
+    _ = i(173500),
+    C = i(239211),
+    N = i(949674),
+    P = i(399476),
+    S = i(889460),
+    f = i(448290),
+    p = i(301541),
+    I = i(252726),
+    X = i(460597),
+    k = i(313998),
+    y = i(855986),
     G = i(192308),
     R = i(80682),
     v = i(351001),
-    y = i(7909),
-    D = i(406704),
-    w = i(734057),
-    O = i(71393),
-    H = i(576705),
-    L = i(287809),
-    Z = i(146587),
-    q = i(243949),
-    B = i(180798),
-    J = i(77544),
-    W = i(652215);
-let F = (0, o.A)(
+    D = i(7909),
+    w = i(406704),
+    O = i(734057),
+    H = i(71393),
+    L = i(576705),
+    Z = i(287809),
+    q = i(146587),
+    B = i(243949),
+    J = i(180798),
+    W = i(77544),
+    F = i(652215);
+let K = (0, o.A)(
     (0, s.A)(
         function (e) {
             let n,
                 s,
                 o,
-                F,
                 K,
-                { user: Q, guildId: V, channel: Y, context: z, onSelect: $, onHeightUpdate: ee } = e,
-                en = Y.id,
-                ei = (0, q.A)({ userId: Q.id, guildId: V, channelId: en }),
-                er = (0, P.A)(Q, (0, T.I)(z === W.BRT.POPOUT ? null : en)),
-                et = (0, _.A)(Q.id, z),
-                el = (0, J.A)(Q.id),
-                ea = (0, S.A)({ user: Q, context: z }),
-                ed = (0, X.A)(Q, null),
-                es = (0, j.A)({ user: Q, guildId: V, channelId: en, context: z }),
-                eo = (0, b.A)({ user: Q }),
-                { analyticsLocations: eu } = (0, m.Ay)(c.A.THREAD_USER_MENU),
-                eA = (0, h.A)({
-                    guildId: V,
-                    userId: Q.id,
+                Q,
+                { user: V, guildId: Y, channel: z, context: $, onSelect: ee, onHeightUpdate: en } = e,
+                ei = z.id,
+                er = (0, B.A)({ userId: V.id, guildId: Y, channelId: ei }),
+                et = (0, f.A)(V, (0, T.I)($ === F.BRT.POPOUT ? null : ei)),
+                el = (0, p.A)(V.id, $),
+                ea = (0, W.A)(V.id),
+                ed = (0, N.A)({ user: V, context: $ }),
+                es = (0, k.A)(V, null),
+                eo = (0, M.A)({ user: V, guildId: Y, channelId: ei, context: $ }),
+                eu = (0, U.A)({ user: V }),
+                { analyticsLocations: eA } = (0, m.Ay)(c.A.THREAD_USER_MENU),
+                ec = (0, g.A)({
+                    guildId: Y,
+                    userId: V.id,
                     analyticsLocation: {
-                        page: W.liQ.GUILD_CHANNEL,
-                        section: W.JJy.CHAT_USERNAME,
-                        object: W.ZSU.CONTEXT_MENU_ITEM,
+                        page: F.liQ.GUILD_CHANNEL,
+                        section: F.JJy.CHAT_USERNAME,
+                        object: F.ZSU.CONTEXT_MENU_ITEM,
                     },
-                    analyticsLocations: eu,
-                    context: z,
+                    analyticsLocations: eA,
+                    context: $,
                 }),
-                ec = (0, C.A)({ user: Q, guildId: V }),
-                em = (0, A.A)(null, Q),
-                eT = (0, E.A)({ user: Q }),
-                eg = (0, U.A)({ user: Q }),
-                eh = (0, I.A)({ user: Q }),
-                ex = (0, N.A)({ user: Q, guildId: V, channelId: en, location: "ThreadUserContextMenu" }),
-                eE = (0, f.A)({ user: Q, guildId: V, channelId: en, location: "ThreadUserContextMenu" }),
-                eb =
-                    ((n = t.useMemo(() => ({ [V]: [Q.id] }), [V, Q.id])),
+                em = (0, S.A)({ user: V, guildId: Y }),
+                eT = (0, A.A)(null, V),
+                eh = (0, E.A)({ user: V }),
+                ex = (0, j.A)({ user: V }),
+                eg = (0, X.A)({ user: V }),
+                eb = (0, C.A)({ user: V, guildId: Y, channelId: ei, location: "ThreadUserContextMenu" }),
+                eE = (0, P.A)({ user: V, guildId: Y, channelId: ei, location: "ThreadUserContextMenu" }),
+                eU =
+                    ((n = t.useMemo(() => ({ [Y]: [V.id] }), [Y, V.id])),
                     (0, R.Eq)(n, "useThreadAdminActionItems"),
-                    (0, k.bG)([H.A], () => H.A.getGuildVersion(V), [V]),
-                    (s = (0, k.bG)([w.A], () => w.A.getChannel(en))),
-                    (o = (0, k.bG)([O.A], () => O.A.getGuild(V), [V])),
-                    (F = (0, k.bG)([L.default], () => L.default.getCurrentUser())),
-                    (K = (0, D.qi)(s?.id)),
-                    s?.isMediaThread() || F?.id === Q.id || null == o || null == s || null == F
+                    (0, y.bG)([L.A], () => L.A.getGuildVersion(Y), [Y]),
+                    (s = (0, y.bG)([O.A], () => O.A.getChannel(ei))),
+                    (o = (0, y.bG)([H.A], () => H.A.getGuild(Y), [Y])),
+                    (K = (0, y.bG)([Z.default], () => Z.default.getCurrentUser())),
+                    (Q = (0, w.qi)(s?.id)),
+                    s?.isMediaThread() || K?.id === V.id || null == o || null == s || null == K
                         ? []
                         : [
-                              K
+                              Q
                                   ? (0, r.jsx)(
                                         a.Dr,
                                         {
                                             id: "remove",
                                             label: s.isForumPost()
-                                                ? Z.intl.formatToPlainString(Z.t.v2KNNx, { user: Q.username })
-                                                : Z.intl.formatToPlainString(Z.t["27xWaT"], { user: Q.username }),
+                                                ? q.intl.formatToPlainString(q.t.v2KNNx, { user: V.username })
+                                                : q.intl.formatToPlainString(q.t["27xWaT"], { user: V.username }),
                                             color: "danger",
-                                            action: () => y.A.removeMember(s.id, Q.id, "Context Menu"),
+                                            action: () => D.A.removeMember(s.id, V.id, "Context Menu"),
                                         },
                                         "remove",
                                     )
                                   : null,
-                              (0, v.L7)(Q, o)
+                              (0, v.L7)(V, o)
                                   ? (0, r.jsx)(
                                         a.Dr,
                                         {
                                             id: "kick",
-                                            label: K
-                                                ? Z.intl.formatToPlainString(Z.t["1Ie87p"], { user: Q.username })
-                                                : Z.intl.formatToPlainString(Z.t["9l/iTS"], { user: Q.username }),
+                                            label: Q
+                                                ? q.intl.formatToPlainString(q.t["1Ie87p"], { user: V.username })
+                                                : q.intl.formatToPlainString(q.t["9l/iTS"], { user: V.username }),
                                             color: "danger",
                                             action: () =>
                                                 (0, G.mM)(async () => {
@@ -130,20 +131,20 @@ let F = (0, o.A)(
                                                         i.e(806979),
                                                         i.e(140243),
                                                     ]).then(i.bind(i, 547166));
-                                                    return (n) => (0, r.jsx)(e, { ...n, guildId: o.id, user: Q });
+                                                    return (n) => (0, r.jsx)(e, { ...n, guildId: o.id, user: V });
                                                 }),
                                         },
                                         "kick",
                                     )
                                   : null,
-                              (0, v.EZ)(Q, o)
+                              (0, v.EZ)(V, o)
                                   ? (0, r.jsx)(
                                         a.Dr,
                                         {
                                             id: "ban",
-                                            label: K
-                                                ? Z.intl.formatToPlainString(Z.t.i62APf, { user: Q.username })
-                                                : Z.intl.formatToPlainString(Z.t.WnpUBi, { user: Q.username }),
+                                            label: Q
+                                                ? q.intl.formatToPlainString(q.t.i62APf, { user: V.username })
+                                                : q.intl.formatToPlainString(q.t.WnpUBi, { user: V.username }),
                                             color: "danger",
                                             action: () =>
                                                 (0, G.mM)(async () => {
@@ -151,48 +152,49 @@ let F = (0, o.A)(
                                                         i.e(420282),
                                                         i.e(802504),
                                                     ]).then(i.bind(i, 333179));
-                                                    return (n) => (0, r.jsx)(e, { ...n, guildId: o.id, user: Q });
+                                                    return (n) => (0, r.jsx)(e, { ...n, guildId: o.id, user: V });
                                                 }),
                                         },
                                         "ban",
                                     )
                                   : null,
                           ]),
-                eU = (0, B.A)(Q.id, V),
-                ej = (0, p.A)(Q, V),
-                eM = (0, g.A)({ id: Q.id, label: Z.intl.string(Z.t["/AXYnE"]) }),
-                eN = (0, x.A)(Q),
-                eS = (0, M.A)({
+                ej = (0, J.A)(V.id, Y),
+                eM = (0, I.A)(V, Y),
+                e_ = (0, x.A)({ id: V.id, label: q.intl.string(q.t["/AXYnE"]) }),
+                eC = (0, b.A)(V),
+                eN = (0, _.A)({
                     commandType: u.kc.USER,
-                    commandTargetId: Q.id,
-                    channel: Y,
-                    guildId: V,
-                    onHeightUpdate: ee,
+                    commandTargetId: V.id,
+                    channel: z,
+                    guildId: Y,
+                    onHeightUpdate: en,
                 }),
-                ef = Q.isNonUserBot();
+                eP = (0, h.A)({ botUser: V, entryPoint: "bot_context_menu", location: "ThreadUserContextMenu" }),
+                eS = V.isNonUserBot();
             return (0, r.jsxs)(l.W, {
                 "data-menu-migrated": !0,
                 navId: "user-context",
                 onClose: d.Z_,
-                "aria-label": Z.intl.string(Z.t.liqwPJ),
-                onSelect: $,
+                "aria-label": q.intl.string(q.t.liqwPJ),
+                onSelect: ee,
                 children: [
-                    !ef &&
+                    !eS &&
                         (0, r.jsxs)(r.Fragment, {
                             children: [
-                                (0, r.jsx)(a.rX, { children: eN }),
-                                (0, r.jsxs)(a.rX, { children: [ei, er, et, ea, ed, es, eo, el] }),
-                                (0, r.jsx)(a.rX, { children: em }),
-                                (0, r.jsxs)(a.rX, { children: [eA, eS, ec, eT, eg, eh, eE, ex] }),
-                                (0, r.jsx)(a.rX, { children: eb }),
-                                (0, r.jsxs)(a.rX, { children: [eU, ej] }),
+                                (0, r.jsx)(a.rX, { children: eC }),
+                                (0, r.jsxs)(a.rX, { children: [er, eP, et, el, ed, es, eo, eu, ea] }),
+                                (0, r.jsx)(a.rX, { children: eT }),
+                                (0, r.jsxs)(a.rX, { children: [ec, eN, em, eh, ex, eg, eE, eb] }),
+                                (0, r.jsx)(a.rX, { children: eU }),
+                                (0, r.jsxs)(a.rX, { children: [ej, eM] }),
                             ],
                         }),
-                    (0, r.jsx)(a.rX, { children: eM }),
+                    (0, r.jsx)(a.rX, { children: e_ }),
                 ],
             });
         },
-        { object: W.ZSU.CONTEXT_MENU },
+        { object: F.ZSU.CONTEXT_MENU },
     ),
     [c.A.CONTEXT_MENU, c.A.THREAD_USER_MENU],
 );
