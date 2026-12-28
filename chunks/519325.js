@@ -1,4 +1,4 @@
-n.d(t, { A: () => Z });
+n.d(t, { A: () => ee });
 var i = n(991690),
     r = n(858899),
     a = n(264686),
@@ -171,24 +171,26 @@ var F = n(965528),
     V = n(179771),
     H = n(136722),
     j = n(803306);
-let W = [V.F.BOT, V.F.APPLICATIONS_COMMANDS],
-    Y = new WeakMap();
-function K(e) {
+let W = [V.F.BOT, V.F.APPLICATIONS_COMMANDS];
+var Y = n(429582);
+let K = new WeakMap();
+function $(e) {
     return new Promise((t) => setTimeout(t, e));
 }
-function $(e, t) {
+function z(e, t) {
     return e.width === t.width && e.height === t.height;
 }
-function z(e, t, n) {
-    let i = t.width - e.width,
-        r = t.height - e.height;
-    return i >= -2 && r >= -2 && i <= n && r <= n;
+function X(e, t, n) {
+    let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 2,
+        r = t.width - e.width,
+        a = t.height - e.height;
+    return r >= -i && a >= -i && r <= n && a <= n;
 }
-async function X(e, t, n) {
+async function q(e, t, n) {
     let i = t,
-        r = Y.get(i),
+        r = K.get(i),
         a = null;
-    for (let t = Date.now() + 1500; Date.now() < t; await K(50)) {
+    for (let t = Date.now() + 1500; Date.now() < t; await $(50)) {
         var s, l;
         if (n?.aborted === !0) break;
         let t =
@@ -205,24 +207,31 @@ async function X(e, t, n) {
             () => null,
         ));
         if (null == o) {
-            await K(150);
+            await $(150);
             break;
         }
         let d = o.width > 0 && o.height > 0,
-            u = null != r && $(r.viewport, o),
-            c = u && null != r && $(r.box, t),
-            _ = !u && null != a && $(a, o) && z(o, t, 32);
-        if (c || (d && (z(o, t, 2) || _))) {
-            Y.set(i, { box: t, viewport: o });
+            u = null != r && z(r.viewport, o),
+            c = u && null != r && z(r.box, t),
+            _ = (function (e) {
+                if (!(0, Y.t8)(e) || e.offsetWidth <= 0) return 2;
+                let t = e.getBoundingClientRect().width / e.offsetWidth;
+                return t > 0 && t < 1
+                    ? Math.max(2, Math.ceil(2 / ((window.devicePixelRatio > 0 ? window.devicePixelRatio : 1) * t)) + 1)
+                    : 2;
+            })(i),
+            E = !u && null != a && z(a, o) && X(o, t, 32, _);
+        if (c || (d && (X(o, t, 2, _) || E))) {
+            K.set(i, { box: t, viewport: o });
             break;
         }
         a = o;
     }
     return i;
 }
-var q = n(652215),
-    Q = n(165610);
-let J = (function (e) {
+var Q = n(652215),
+    J = n(165610);
+let Z = (function (e) {
     let t = new Map();
     function n(e) {
         let n = t.get(e);
@@ -273,7 +282,7 @@ let J = (function (e) {
             { timeoutMs: 2e3, retryMs: 400, sourceMatch: "origin", label: "control end" },
         ).catch(() => {});
 });
-let Z = {
+let ee = {
     openConjureAppInstallModal: async function (e) {
         let { onClose: t, ...i } = e,
             { openOAuth2Modal: r } = await Promise.resolve().then(n.bind(n, 610056)),
@@ -300,7 +309,7 @@ let Z = {
         return d.A.isFocused();
     },
     areTurnNotificationsDisabled: function () {
-        return o.A.getDesktopType() === q.nRU.NEVER;
+        return o.A.getDesktopType() === Q.nRU.NEVER;
     },
     presentTurnNotification: function (e) {
         let { projectId: t, title: i, body: r, route: s, sound: l, volume: o } = e;
@@ -391,7 +400,7 @@ let Z = {
             if (null == n) return { status: "unavailable" };
             let i = null == l ? { uploadToken: void 0 } : await l();
             if (null == i) return { status: "unavailable" };
-            let r = await X(e, n),
+            let r = await q(e, n),
                 d = new AbortController(),
                 c = { uploadStarted: !1 },
                 _ = (0, h.WI)(r, {
@@ -438,7 +447,7 @@ let Z = {
             if (null == r) return { status: "unavailable" };
             let l = await i?.();
             if (!1 === l) return { status: "unavailable" };
-            let o = await X(e, r, a);
+            let o = await q(e, r, a);
             if (s()) return E.ev;
             let d = (0, F._q)(o);
             try {
@@ -595,7 +604,7 @@ let Z = {
                                 : null,
                     );
                 if ("completed" !== r.status) return r;
-                let s = [...J.drain(e), ...d.drain()];
+                let s = [...Z.drain(e), ...d.drain()];
                 if (0 === s.length) return r;
                 return { ...r, response: { ...r.response, native: s } };
             } finally {
@@ -609,7 +618,7 @@ let Z = {
         (0, E.lS)(t) && (k(e), C());
     },
     beginPreviewOperation: function (e) {
-        (J.begin(e),
+        (Z.begin(e),
             (function (e) {
                 if (null == w() || P.has(e)) return;
                 let t = { cancelled: !1 };
@@ -623,7 +632,7 @@ let Z = {
             })(e));
     },
     endPreviewOperation: function (e) {
-        (J.end(e), k(e), C());
+        (Z.end(e), k(e), C());
     },
     releasePreviewControl: function (e) {
         (0, _.GU)(e);
@@ -633,7 +642,7 @@ let Z = {
         let n = t?.excludeLiveOverlay === !0,
             r = t?.refresh !== void 0 ? { refresh: t.refresh } : void 0;
         for (let t of l.A.getAllFrames())
-            !(0, Q.x1)(t) ||
+            !(0, J.x1)(t) ||
                 t.applicationId !== e ||
                 t.data.proxyTicketRefreshing ||
                 (n && t.surface.type === i.U.OVERLAY && !(0, A.UT)(t)) ||

@@ -433,20 +433,23 @@ async function G(e, t) {
                       o = await a;
                   if (T(t.signal)) return g("aborted");
                   if (null == o) return g("no upload url");
-                  let d = {
+                  let d = e.clientWidth > 0 ? e.clientWidth : Math.round(l.width),
+                      u = e.clientHeight > 0 ? e.clientHeight : Math.round(l.height),
+                      c = (l.width / d + l.height / u) / 2,
+                      _ = {
                           mode: "viewport",
-                          bounds: { x: 0, y: 0, width: Math.round(l.width), height: Math.round(l.height) },
-                          viewport: { width: Math.round(l.width), height: Math.round(l.height) },
-                          scale: Math.round(1e3 * s.scale) / 1e3,
+                          bounds: { x: 0, y: 0, width: d, height: u },
+                          viewport: { width: d, height: u },
+                          scale: Math.round(s.scale * c * 1e3) / 1e3,
                           devicePixelRatio: window.devicePixelRatio,
-                          formFactor: l.width <= 768 ? "narrow" : "wide",
+                          formFactor: d <= 768 ? "narrow" : "wide",
                           ...(null == t.build ? {} : { build: t.build }),
                           source: "native",
                       },
-                      u = await O(o, t, s.blob, encodeURIComponent(JSON.stringify(d)));
-                  if (!u.ok) return g("upload refused", { status: u.status });
+                      E = await O(o, t, s.blob, encodeURIComponent(JSON.stringify(_)));
+                  if (!E.ok) return g("upload refused", { status: E.status });
                   return (
-                      m.verbose("native capture uploaded", { id: t.captureId, bytes: s.blob.size, scale: d.scale }),
+                      m.verbose("native capture uploaded", { id: t.captureId, bytes: s.blob.size, scale: _.scale }),
                       { status: "accepted" }
                   );
               } catch (e) {

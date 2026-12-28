@@ -890,11 +890,16 @@
 
 .stage_VZF5S0 {
     align-items: center;
+    box-sizing: border-box;
     display: flex;
     flex: 1;
     justify-content: center;
     min-height: 0;
     min-width: 0
+}
+
+.stagePhone_VZF5S0 {
+    padding: var(--space-16)
 }
 
 .lens_VZF5S0 {
@@ -905,11 +910,28 @@
     width: 100%
 }
 
+.lensPhone_VZF5S0 {
+    height: var(--custom-conjure-phone-lens-height);
+    width: var(--custom-conjure-phone-lens-width)
+}
+
 .viewport_VZF5S0 {
     display: flex;
     flex: 1;
     min-height: 0;
     min-width: 0
+}
+
+.viewportPhone_VZF5S0 {
+    flex: none;
+    height: var(--custom-conjure-phone-viewport-height);
+    transform: scale(var(--custom-conjure-phone-viewport-scale));
+    transform-origin: top left;
+    width: var(--custom-conjure-phone-viewport-width)
+}
+
+.viewportPhone_VZF5S0:dir(rtl) {
+    transform-origin: top right
 }
 
 .previewStatusCard_2D-h3I {
@@ -973,4 +995,4 @@
     min-width: 0
 }
 
-/*# sourceMappingURL=2fcd295218c408c2.css.map*/
+/*# sourceMappingURL=2a16b9b8d641d8c1.css.map*/

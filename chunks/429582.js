@@ -939,18 +939,20 @@ function e9(e) {
     let t = e.getBoundingClientRect();
     if (t.width <= 0 || t.height <= 0) return null;
     let n = { x: t.left, y: t.top, width: t.width, height: t.height },
-        { devicePixelRatio: i } = window;
+        i = e.offsetWidth > 0 ? t.width / e.offsetWidth : 1,
+        r = e8()?.supportsLayoutScale === !0 && Math.abs(i - 1) > 0.001 ? Math.round(1e4 * i) / 1e4 : void 0,
+        { devicePixelRatio: a } = window;
     if (!e.checkVisibility({ opacityProperty: !0, visibilityProperty: !0 }))
-        return { frame: n, clip: null, devicePixelRatio: i };
-    let r = e7(n, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight });
-    for (let t = e.parentElement; null != t && r.width > 0; t = t.parentElement) {
+        return { frame: n, clip: null, devicePixelRatio: a, ...(null != r ? { scale: r } : {}) };
+    let s = e7(n, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight });
+    for (let t = e.parentElement; null != t && s.width > 0; t = t.parentElement) {
         let { overflowX: e, overflowY: n } = getComputedStyle(t);
-        ("visible" !== e || "visible" !== n) && (r = e7(r, t.getBoundingClientRect()));
+        ("visible" !== e || "visible" !== n) && (s = e7(s, t.getBoundingClientRect()));
     }
     return {
         frame: n,
         clip:
-            (r = (function (e, t) {
+            (s = (function (e, t) {
                 let { x: n, y: i, width: r, height: a } = e,
                     s = Math.ceil(n * t - tn) / t,
                     l = Math.ceil(i * t - tn) / t;
@@ -960,10 +962,11 @@ function e9(e) {
                     width: Math.max(0, Math.floor((n + r) * t + tn) / t - s),
                     height: Math.max(0, Math.floor((i + a) * t + tn) / t - l),
                 };
-            })(r, i)).width > 0 && r.height > 0
-                ? r
+            })(s, a)).width > 0 && s.height > 0
+                ? s
                 : null,
-        devicePixelRatio: i,
+        devicePixelRatio: a,
+        ...(null != r ? { scale: r } : {}),
     };
 }
 function te(e, t) {
@@ -997,6 +1000,9 @@ n.d(
                       }
                   }
                 : null;
+        },
+        GS: function () {
+            return e8()?.supportsLayoutScale === !0;
         },
         H3: function (e) {
             for (let t of o.values())
@@ -1244,12 +1250,18 @@ n.d(
                                   (e) => {
                                       e.preventDefault();
                                       let t =
-                                          e.deltaMode === WheelEvent.DOM_DELTA_LINE
-                                              ? 40
-                                              : e.deltaMode === WheelEvent.DOM_DELTA_PAGE
-                                                ? n.clientHeight
-                                                : 1;
-                                      h({ ...p("mouseWheel", e), deltaX: e.deltaX * t, deltaY: e.deltaY * t });
+                                              e.deltaMode === WheelEvent.DOM_DELTA_PAGE
+                                                  ? n.getBoundingClientRect().height
+                                                  : 0,
+                                          i =
+                                              e.deltaMode === WheelEvent.DOM_DELTA_LINE
+                                                  ? 40
+                                                  : e.deltaMode === WheelEvent.DOM_DELTA_PAGE
+                                                    ? t > 0
+                                                        ? t
+                                                        : n.clientHeight
+                                                    : 1;
+                                      h({ ...p("mouseWheel", e), deltaX: e.deltaX * i, deltaY: e.deltaY * i });
                                   },
                                   { passive: !1 },
                               ),
