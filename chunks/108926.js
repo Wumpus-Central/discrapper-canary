@@ -1,4 +1,4 @@
-(l.d(n, { A: () => Z }), l(321073));
+(l.d(n, { A: () => K }), l(321073));
 var t = l(477900),
     i = l(582128),
     a = l(855986),
@@ -9,92 +9,56 @@ var t = l(477900),
     u = l(149468),
     o = l(889812),
     h = l(973854),
-    m = l(954040),
-    A = l(165862),
-    g = l(477782),
-    p = l(365199),
-    x = l(58736),
-    j = l(287074),
-    f = l(976860),
-    N = l(494208),
-    I = l(964167),
-    C = l(146587);
-function b() {
-    let [e, n] = i.useState(!1),
-        l = i.useRef(null),
-        a = C.intl.string(C.t["UKOtz+"]);
-    return (0, t.jsx)(m.Y, {
-        targetElementRef: l,
-        shouldShow: e,
-        animation: m.Y.Animation.NONE,
-        position: "bottom",
-        align: "right",
-        autoInvert: !1,
-        onRequestClose: () => n(!1),
-        renderPopout: (e) => {
-            let { closePopout: n } = e;
-            return (0, t.jsx)(A.W, {
-                "data-menu-migrated": !0,
-                navId: "app-channel-chat-panel-overflow",
-                onClose: n,
-                onSelect: n,
-                "aria-label": C.intl.string(C.t.Xm41aV),
-                children: (0, t.jsx)(g.rX, {
-                    children: (0, t.jsx)(g.Dr, {
-                        id: "app-channel-open-in-full-view",
-                        label: C.intl.string(C.t.IxVmZi),
-                        action: () => (0, f.pX)((0, I.gu)((0, f.JK)().location.pathname)),
-                    }),
-                }),
-            });
-        },
-        children: (e, i) => {
-            let { isShown: s } = i;
-            return (0, t.jsx)(x.Ay.Icon, {
-                ...e,
-                ref: l,
-                onClick: () => n((e) => !e),
-                tooltip: s ? null : a,
-                icon: p.MoreHorizontalIcon,
-                "aria-label": a,
-                selected: s,
-            });
-        },
-    });
-}
-function E(e) {
-    let { channel: n } = e;
+    m = l(26430),
+    A = l(58736),
+    g = l(287074),
+    x = l(976860),
+    p = l(494208),
+    j = l(964167),
+    N = l(146587);
+function f(e) {
+    let { channel: n } = e,
+        l = N.intl.string(N.t.IxVmZi);
     return (0, t.jsxs)(t.Fragment, {
-        children: [(0, t.jsx)(N.A, { channel: n }), (0, t.jsx)(j.A, { channel: n }), (0, t.jsx)(b, {})],
+        children: [
+            (0, t.jsx)(p.A, { channel: n }),
+            (0, t.jsx)(g.A, { channel: n }),
+            (0, t.jsx)(A.Ay.Icon, {
+                icon: m.MaximizeIcon,
+                tooltip: l,
+                "aria-label": l,
+                onClick: () => (0, x.pX)((0, j.gu)((0, x.JK)().location.pathname)),
+            }),
+        ],
     });
 }
-var y = l(355622),
-    v = l(268218),
-    S = l(225142),
-    _ = l(701785),
-    T = l(885071),
-    k = l(187360),
-    R = l(353428),
-    G = l(857071),
-    L = l(335180),
-    P = l(753806),
-    w = l(456206),
-    D = l(775427),
-    F = l(138298),
-    B = l(288254),
-    H = l(873614),
-    O = l(522556),
-    U = l(799704),
-    V = l(734057),
-    z = l(31717),
-    Y = l(71393),
-    q = l(596344),
-    M = l(203982),
-    X = l(47167),
-    K = l(5206),
-    W = l(652215),
-    $ = l(172039);
-let J = (0, v.Fe)({
+var I = l(355622),
+    C = l(268218),
+    b = l(225142),
+    y = l(701785),
+    E = l(885071),
+    _ = l(187360),
+    S = l(353428),
+    v = l(857071),
+    T = l(335180),
+    k = l(753806),
+    G = l(456206),
+    R = l(775427),
+    L = l(138298),
+    P = l(288254),
+    D = l(873614),
+    w = l(522556),
+    F = l(799704),
+    B = l(734057),
+    H = l(31717),
+    O = l(71393),
+    U = l(596344),
+    V = l(203982),
+    z = l(47167),
+    M = l(5206),
+    q = l(652215),
+    Y = l(172039);
+let X = (0, C.Fe)({
         createPromise: () =>
             Promise.all([
                 l.e(245553),
@@ -119,9 +83,9 @@ let J = (0, v.Fe)({
             ]).then(l.bind(l, 804227)),
         webpackId: 804227,
         name: "Search",
-        renderLoader: L.O7,
+        renderLoader: T.O7,
     }),
-    Q = (0, v.Fe)({
+    $ = (0, C.Fe)({
         createPromise: () =>
             Promise.all([
                 l.e(969016),
@@ -147,74 +111,74 @@ let J = (0, v.Fe)({
         webpackId: 869084,
         name: "SearchResults",
         renderLoader: function () {
-            return (0, t.jsx)(w.A, {});
+            return (0, t.jsx)(G.A, {});
         },
     });
-function Z(e) {
-    let { channelId: n, baseChannelId: m, channelViewSource: A = "Split View", isResourceChannelView: g } = e,
-        p = (0, a.bG)([V.A], () => V.A.getChannel(n)),
-        j = (0, a.bG)([Y.A], () => Y.A.getGuild(p?.getGuildId())),
-        N = (0, X.Ay)(p),
-        I = (0, a.bG)([G.A], () => j?.id != null && G.A.isLurking(j.id), [j]),
-        b = (0, T.A)(n),
-        v = (0, a.bG)([_.h], () => _.h.getResourceForChannel(j?.id, n)?.title),
-        L = (0, d.vL)(p),
-        w = (0, B.Uf)(p),
+function K(e) {
+    let { channelId: n, baseChannelId: m, channelViewSource: g = "Split View", isResourceChannelView: p } = e,
+        j = (0, a.bG)([B.A], () => B.A.getChannel(n)),
+        C = (0, a.bG)([O.A], () => O.A.getGuild(j?.getGuildId())),
+        T = (0, z.Ay)(j),
+        G = (0, a.bG)([v.A], () => C?.id != null && v.A.isLurking(C.id), [C]),
+        K = (0, E.A)(n),
+        W = (0, a.bG)([y.h], () => y.h.getResourceForChannel(C?.id, n)?.title),
+        J = (0, d.vL)(j),
+        Q = (0, P.Uf)(j),
         Z = n === m,
-        ee = Z && p?.type === W.rbe.GUILD_APP,
-        en = (0, a.bG)([U.Ay], () => ee && U.Ay.getSection(n) === W.YvQ.SEARCH, [n, ee]),
-        el = (0, D.J)({ guildId: j?.id, channelId: n }),
+        ee = Z && j?.type === q.rbe.GUILD_APP,
+        en = (0, a.bG)([F.Ay], () => ee && F.Ay.getSection(n) === q.YvQ.SEARCH, [n, ee]),
+        el = (0, R.J)({ guildId: C?.id, channelId: n }),
         et = i.useRef(!1);
     if (
         (i.useEffect(() => {
-            null == p ||
+            null == j ||
                 et.current ||
                 ((et.current = !0),
-                (0, u.zV)(W.HAw.CHANNEL_OPENED, { ...(0, o.q)(p.id), channel_view: A }),
-                (0, h.A)({ channelId: p.id }));
-        }, [p, A]),
-        null == p || (null == j && !p.isPrivate()))
+                (0, u.zV)(q.HAw.CHANNEL_OPENED, { ...(0, o.q)(j.id), channel_view: g }),
+                (0, h.A)({ channelId: j.id }));
+        }, [j, g]),
+        null == j || (null == C && !j.isPrivate()))
     )
         return null;
     let ei = [];
-    return (I || Z || ei.push((0, t.jsx)(k.A, { channel: p }, "notifications")),
-    ee && ei.push((0, t.jsx)(E, { channel: p }, "app-channel")),
+    return (G || Z || ei.push((0, t.jsx)(_.A, { channel: j }, "notifications")),
+    ee && ei.push((0, t.jsx)(f, { channel: j }, "app-channel")),
     ei.push(
         (0, t.jsx)(
-            x.Ay.Icon,
+            A.Ay.Icon,
             {
                 icon: s.XSmallIcon,
-                tooltip: C.intl.string(C.t.cpT0Cq),
+                tooltip: N.intl.string(N.t.cpT0Cq),
                 onClick: () => {
-                    (ee && null != el && P.A.cleanUpSearchState(el),
-                        F.A.closeChannelSidebar(m),
-                        ee && requestAnimationFrame(() => M._.dispatch(W.jej.FOCUS_CHAT_BUTTON)));
+                    (ee && null != el && k.A.cleanUpSearchState(el),
+                        L.A.closeChannelSidebar(m),
+                        ee && requestAnimationFrame(() => V._.dispatch(q.jej.FOCUS_CHAT_BUTTON)));
                 },
             },
             "close",
         ),
     ),
-    L)
-        ? (0, t.jsx)(O.A, { guild: j, channelId: p.id })
-        : null != w
-          ? (0, t.jsx)(H.A, { guild: j, channelId: w })
+    J)
+        ? (0, t.jsx)(w.A, { guild: C, channelId: j.id })
+        : null != Q
+          ? (0, t.jsx)(D.A, { guild: C, channelId: Q })
           : (0, t.jsxs)(t.Fragment, {
                 children: [
-                    (0, t.jsx)(c.A, { channel: p, draftType: z.C.ChannelMessage }),
-                    (0, t.jsx)(x.Ay, {
+                    (0, t.jsx)(c.A, { channel: j, draftType: H.C.ChannelMessage }),
+                    (0, t.jsx)(A.Ay, {
                         toolbar: ei,
-                        innerClassName: ee ? $.D_ : void 0,
-                        "aria-label": C.intl.string(C.t.BIYAqa),
+                        innerClassName: ee ? Y.D_ : void 0,
+                        "aria-label": N.intl.string(N.t.BIYAqa),
                         children: ee
-                            ? (0, t.jsx)(J, { guildId: j?.id, channelId: p.id, className: $.$P }, j?.id ?? p.id)
-                            : (0, R.zF)({
-                                  channel: p,
-                                  channelName: b ? v : N,
-                                  guild: j,
+                            ? (0, t.jsx)(X, { guildId: C?.id, channelId: j.id, className: Y.$P }, C?.id ?? j.id)
+                            : (0, S.zF)({
+                                  channel: j,
+                                  channelName: K ? W : T,
+                                  guild: C,
                                   inSidebar: !0,
                                   handleContextMenu: function (e) {
-                                      null != p &&
-                                          null != j &&
+                                      null != j &&
+                                          null != C &&
                                           (0, r.L3)(e, async () => {
                                               let { default: e } = await Promise.all([
                                                   l.e(926132),
@@ -233,28 +197,28 @@ function Z(e) {
                                                   l.e(29542),
                                                   l.e(135610),
                                               ]).then(l.bind(l, 834881));
-                                              return (n) => (0, t.jsx)(e, { ...n, channel: p, guild: j });
+                                              return (n) => (0, t.jsx)(e, { ...n, channel: j, guild: C });
                                           });
                                   },
                                   handleClick: Z
                                       ? void 0
                                       : function () {
-                                            if (null == p) return;
-                                            let e = q.A.getMessages(p.id);
-                                            if (g) {
-                                                ((0, f.pX)(W.BVt.CHANNEL(p.guild_id, p.id)),
-                                                    (0, S.bN)(p.guild_id, null));
+                                            if (null == j) return;
+                                            let e = U.A.getMessages(j.id);
+                                            if (p) {
+                                                ((0, x.pX)(q.BVt.CHANNEL(j.guild_id, j.id)),
+                                                    (0, b.bN)(j.guild_id, null));
                                                 return;
                                             }
-                                            (0, f.uh)(p.guild_id, p.id, e.jumpTargetId);
+                                            (0, x.uh)(j.guild_id, j.id, e.jumpTargetId);
                                         },
                               }),
                     }),
                     (0, t.jsx)("div", {
-                        className: $.TE,
+                        className: Y.TE,
                         children: en
-                            ? (0, t.jsx)(Q, { guildId: j?.id, channelId: p.id, className: $.V_ })
-                            : (0, t.jsx)(K.A, { channel: p, guild: j, chatInputType: y.oU.SIDEBAR }, n),
+                            ? (0, t.jsx)($, { guildId: C?.id, channelId: j.id, className: Y.V_ })
+                            : (0, t.jsx)(M.A, { channel: j, guild: C, chatInputType: I.oU.SIDEBAR }, n),
                     }),
                 ],
             });

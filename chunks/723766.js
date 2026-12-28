@@ -51,7 +51,7 @@ function E(e) {
             return null != s ? s.id : null != e.application_id ? (0, f.VA)(e.application_id, n) : null;
         })(e, t.frameId),
         c = !0 === t.exit || a.Ay.getChannelId() === e.id;
-    if ((null != n && (c && (0, C.Y)(n), (0, s.A)(n)), !c)) return;
+    if ((null != n && (c && (0, C.YO)(n), (0, s.A)(n)), !c)) return;
     let u = (function (e) {
         let t = (0, d.j0)(e);
         if (null == t) return { guildId: null, channelId: null };
