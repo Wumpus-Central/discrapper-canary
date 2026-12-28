@@ -31,21 +31,9 @@
     cursor: default
 }
 
-.frameLens_SX_Cl2,
 .frameTarget_SX_Cl2 {
     height: 100%;
     width: 100%
-}
-
-.frameLens_SX_Cl2,
-.lensChrome_SX_Cl2 {
-    transform-origin: 0 0
-}
-
-.lensChrome_SX_Cl2 {
-    inset-inline-start: 0;
-    position: absolute;
-    top: 0
 }
 
 .soundBadge_SX_Cl2 {
@@ -64,4 +52,4 @@
     width: 320px
 }
 
-/*# sourceMappingURL=1f4746cefd6f6b50.css.map*/
+/*# sourceMappingURL=599af45c9e2cc71a.css.map*/

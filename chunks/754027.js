@@ -45,9 +45,6 @@ n.d(
         UT: function (e) {
             return e.surface.type === i.U.OVERLAY && "0" === e.surface.ticketChannelId;
         },
-        Vt: function (e) {
-            return _.get(e);
-        },
         _n: function (e) {
             return ("instanceKey" in e.surface ? e.surface.instanceKey : null) ?? null;
         },

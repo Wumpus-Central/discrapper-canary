@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701502, Version Hash: 990ec01dfcfb0ca576c6033e494412a6a032e143`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701505, Version Hash: 5572de75f337707fcd903f19ba8643c38c293560`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701502";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701505";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3315,8 +3315,8 @@ let rL = (0, rn.Fe)({
                 n.e(695221),
                 n.e(636002),
                 n.e(134504),
-                n.e(570226),
                 n.e(637038),
+                n.e(570226),
                 n.e(184621),
                 n.e(760146),
                 n.e(525499),
@@ -4024,8 +4024,8 @@ let rL = (0, rn.Fe)({
                 n.e(695221),
                 n.e(636002),
                 n.e(134504),
-                n.e(570226),
                 n.e(637038),
+                n.e(570226),
                 n.e(184621),
                 n.e(760146),
                 n.e(525499),
@@ -19219,7 +19219,7 @@ let ms = "isHideDevBanner",
                     className: t_()(ma.Wz, ma.mr),
                     children: [
                         (0, D.jsx)(mr, { className: ma.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701502" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701505" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -24011,8 +24011,8 @@ let Nu = (0, t$.Fe)({
                 n.e(695221),
                 n.e(636002),
                 n.e(134504),
-                n.e(570226),
                 n.e(637038),
+                n.e(570226),
                 n.e(184621),
                 n.e(760146),
                 n.e(525499),
@@ -50753,11 +50753,11 @@ let xM = (0, t$.Fe)({
             n.e(170417),
             n.e(86293),
             n.e(946430),
-            n.e(570226),
             n.e(489949),
             n.e(639163),
             n.e(155971),
             n.e(70008),
+            n.e(570226),
             n.e(124916),
             n.e(512162),
             n.e(664430),
@@ -50877,6 +50877,7 @@ let xM = (0, t$.Fe)({
             n.e(697116),
             n.e(944602),
             n.e(956814),
+            n.e(562112),
             n.e(499118),
             n.e(705871),
             n.e(527462),
@@ -51265,7 +51266,7 @@ var xB = n(536246),
     xH = n(824613),
     xj = n(256693),
     xW = n(51250),
-    xY = n(69294);
+    xY = n(506868);
 let xK = (0, B.mj)({
     name: "2026-10-desktop-conjure-native-preview-view",
     kind: "user",

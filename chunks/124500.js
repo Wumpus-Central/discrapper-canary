@@ -8,11 +8,12 @@ async function l(e) {
     let { applicationId: t, frameId: r, surface: s } = e;
     if (s.type !== i.U.MAIN || (0, a.A)(s)) return;
     let { closeBackgroundedConjureAppFrames: l } = await Promise.all([
-        n.e(866568),
+        n.e(562112),
         n.e(966021),
         n.e(891559),
         n.e(116694),
-        n.e(109475),
+        n.e(108168),
+        n.e(714133),
     ]).then(n.bind(n, 240666));
     l(t, r);
 }

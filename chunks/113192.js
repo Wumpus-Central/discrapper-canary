@@ -50,7 +50,7 @@ n.d(
                             onJumpToChannel: async function () {
                                 if (t.intent !== m.sV.INLINE) return void v();
                                 let { returnToConjureFrameSurface: e } = await Promise.all([
-                                    n.e(866568),
+                                    n.e(562112),
                                     n.e(891559),
                                 ]).then(n.bind(n, 240666));
                                 e(t) || v();

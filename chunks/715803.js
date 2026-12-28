@@ -6,9 +6,7 @@ _.exports = {
     JB: "appName_SX_Cl2",
     VH: "preview_SX_Cl2",
     bG: "interactive_SX_Cl2",
-    GL: "frameLens_SX_Cl2",
     Z7: "frameTarget_SX_Cl2",
-    bW: "lensChrome_SX_Cl2",
     Lu: "soundBadge_SX_Cl2",
     tF: "keeper_SX_Cl2",
 };

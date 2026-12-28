@@ -1,180 +1,143 @@
-(t.r(n), t.d(n, { default: () => ee }));
+(t.r(n), t.d(n, { default: () => W }));
 var a = t(477900),
-    l = t(582128),
-    r = t(503698),
-    s = t.n(r),
-    i = t(621466),
-    o = t(855986),
+    r = t(582128),
+    l = t(503698),
+    s = t.n(l),
+    o = t(621466),
+    i = t(855986),
     u = t(26430),
     c = t(834040),
     d = t(789645),
-    h = t(834730),
-    m = t(821609),
-    f = t(429582),
-    g = t(429913),
+    m = t(834730),
+    f = t(821609),
+    g = t(429582),
+    h = t(429913),
     p = t(747180),
     v = t(343030),
     x = t(91242),
-    j = t(284468),
-    b = t(11411),
-    A = t(944100),
+    b = t(284468),
+    A = t(11411),
+    j = t(944100),
     C = t(682163),
-    w = t(457864),
-    I = t(699426),
-    S = t(131872),
-    T = t(231164),
+    I = t(457864),
+    S = t(699426),
+    T = t(131872),
+    k = t(231164),
     N = t(246709),
-    k = t(71393),
-    y = t(186111),
-    M = t(327152),
-    E = t(919417),
-    D = t(240666),
-    F = t(866665),
-    L = t(408278),
-    G = t(358618),
+    w = t(71393),
+    M = t(186111),
+    y = t(919417),
+    E = t(240666),
+    D = t(866665),
+    F = t(408278),
+    L = t(358618),
     P = t(983851),
-    R = t(625180),
-    O = t(620999),
-    z = t(215380),
-    B = t(146587);
-function U(e) {
+    G = t(625180),
+    R = t(620999),
+    O = t(215380),
+    z = t(146587);
+function B(e) {
     e.stopPropagation();
 }
-function X(e) {
+function U(e) {
     let { frame: n, className: t } = e;
-    if (!(0, O.v)(n)) return null;
-    let { userMuted: l } = n.data,
-        r = B.intl.string(l ? z.default.bd0Ufh : z.default.dxBzpe);
+    if (!(0, R.v)(n)) return null;
+    let { userMuted: r } = n.data,
+        l = z.intl.string(r ? O.default.bd0Ufh : O.default.dxBzpe);
     return (0, a.jsx)("div", {
         className: t,
-        children: (0, a.jsx)(F.m, {
-            text: r,
-            children: (0, a.jsx)(L.K, {
+        children: (0, a.jsx)(D.m, {
+            text: l,
+            children: (0, a.jsx)(F.K, {
                 size: "sm",
                 variant: "overlay-secondary",
-                "aria-label": r,
-                icon: l ? G.VoiceXIcon : P.VoiceNormalIcon,
-                onMouseDown: U,
+                "aria-label": l,
+                icon: r ? L.VoiceXIcon : P.VoiceNormalIcon,
+                onMouseDown: B,
                 onClick: (e) => {
-                    (e.stopPropagation(), R.A.setFrameUserMuted(n.id, !l));
+                    (e.stopPropagation(), G.A.setFrameUserMuted(n.id, !r));
                 },
             }),
         }),
     });
 }
-var H = t(69294),
-    K = t(652215),
-    _ = t(165610),
-    $ = t(715803),
+var X = t(506868),
+    H = t(652215),
+    K = t(165610),
+    _ = t(715803),
     V = t(155819),
     q = t(969426);
 function J(e) {
-    let { width: n, height: t } = e;
-    return Math.min(320 / n, 180 / t);
-}
-function W(e) {
-    let n,
-        t,
-        l,
-        r,
-        { frameId: s, level: i, overlay: o } = e,
-        u = (0, M.L1)(s);
-    return (0, a.jsx)("div", {
-        className: $.GL,
-        style:
-            null != u
-                ? ((n = J(u)),
-                  (t = (320 - u.width * n) / 2),
-                  (l = (180 - u.height * n) / 2),
-                  { width: u.width, height: u.height, transform: `translate(${t}px, ${l}px) scale(${n})` })
-                : void 0,
-        children: (0, a.jsx)(b.A, {
-            frameId: s,
-            level: i,
-            className: $.Z7,
-            overlay:
-                null != u && null != o
-                    ? (0, a.jsx)("div", {
-                          className: $.bW,
-                          style:
-                              ((r = J(u)), { width: u.width * r, height: u.height * r, transform: `scale(${1 / r})` }),
-                          children: o,
-                      })
-                    : o,
-        }),
-    });
-}
-function Q(e) {
-    let { frame: n, applicationName: t, interactive: l, shown: r, snapping: s } = e,
-        i = (0, p.A)(n.surface),
-        m = (0, o.bG)([k.A], () => k.A.getGuild(i), [i]);
-    return (0, a.jsxs)(S.A, {
-        shown: r,
+    let { frame: n, applicationName: t, interactive: r, shown: l, snapping: s } = e,
+        o = (0, p.A)(n.surface),
+        f = (0, i.bG)([w.A], () => w.A.getGuild(o), [o]);
+    return (0, a.jsxs)(T.A, {
+        shown: l,
         snapping: s,
         actions: (0, a.jsxs)(a.Fragment, {
             children: [
-                l
-                    ? (0, a.jsx)(T.A, {
-                          label: B.intl.formatToPlainString(z.default.dPf03z, { appName: t }),
+                r
+                    ? (0, a.jsx)(k.A, {
+                          label: z.intl.formatToPlainString(O.default.dPf03z, { appName: t }),
                           icon: u.MaximizeIcon,
-                          onClick: () => (0, D.returnToConjureFrameSurface)(n),
+                          onClick: () => (0, E.returnToConjureFrameSurface)(n),
                       })
                     : null,
-                (0, a.jsx)(T.A, {
-                    label: B.intl.string(z.default.tfKtLw),
+                (0, a.jsx)(k.A, {
+                    label: z.intl.string(O.default.tfKtLw),
                     icon: c.MinusIcon,
-                    onClick: () => (0, E.Gt)(n.applicationId, !1),
+                    onClick: () => (0, y.Gt)(n.applicationId, !1),
                 }),
-                (0, a.jsx)(T.A, {
-                    label: B.intl.string(B.t.VkMnR2),
+                (0, a.jsx)(k.A, {
+                    label: z.intl.string(z.t.VkMnR2),
                     icon: d.XSmallIcon,
-                    onClick: () => (0, j.A)(n.id),
+                    onClick: () => (0, b.A)(n.id),
                 }),
             ],
         }),
         children: [
-            null != m ? (0, a.jsx)(C.Ay, { guild: m, size: C.Ay.Sizes.MINI, className: $.$f }) : null,
-            (0, a.jsx)(h.E, {
+            null != f ? (0, a.jsx)(C.Ay, { guild: f, size: C.Ay.Sizes.MINI, className: _.$f }) : null,
+            (0, a.jsx)(m.E, {
                 variant: "body-sm/medium",
                 color: "text-strong",
                 lineClamp: 1,
-                className: $.JB,
+                className: _.JB,
                 children: t,
             }),
         ],
     });
 }
-function Y(e) {
+function Z(e) {
     let {
             frameId: n,
             onHoverChange: t,
-            onPress: r,
+            onPress: l,
             onUnmount: u,
             shouldIgnoreClick: c,
             toolbarShown: d,
-            snapping: h,
+            snapping: m,
         } = e,
-        p = (0, o.bG)([x.A], () => (0, _.ny)(x.A.getFrame(n)), [n]),
-        j = (0, g.h)(p?.applicationId)?.name ?? "",
-        b = (0, H.Gl)(n),
-        C = l.useSyncExternalStore(A.A.subscribe, () => A.A.getFrameEntry(n)?.container ?? null),
-        w = l.useRef(null);
-    return (l.useEffect(() => {
-        if (!b || null == C) return;
+        p = (0, i.bG)([x.A], () => (0, K.ny)(x.A.getFrame(n)), [n]),
+        b = (0, h.h)(p?.applicationId)?.name ?? "",
+        C = (0, X.Gl)(n),
+        I = r.useSyncExternalStore(j.A.subscribe, () => j.A.getFrameEntry(n)?.container ?? null),
+        S = r.useRef(null);
+    return (r.useEffect(() => {
+        if (!C || null == I) return;
         let e = () => t(n, !0),
             a = (e) => {
                 let { relatedTarget: a } = e;
-                ((0, i.vq)(a, Element) && w.current?.contains(a) === !0) || t(n, !1);
+                ((0, o.vq)(a, Element) && S.current?.contains(a) === !0) || t(n, !1);
             };
         return (
-            C.addEventListener("mouseenter", e),
-            C.addEventListener("mouseleave", a),
+            I.addEventListener("mouseenter", e),
+            I.addEventListener("mouseleave", a),
             () => {
-                (C.removeEventListener("mouseenter", e), C.removeEventListener("mouseleave", a));
+                (I.removeEventListener("mouseenter", e), I.removeEventListener("mouseleave", a));
             }
         );
-    }, [n, b, t, C]),
-    l.useEffect(
+    }, [n, C, t, I]),
+    r.useEffect(
         () => () => {
             (u(n), t(n, !1));
         },
@@ -182,68 +145,69 @@ function Y(e) {
     ),
     null == p)
         ? null
-        : (0, a.jsx)(m.N, {
-              theme: K.NJ8.DARK,
+        : (0, a.jsx)(f.N, {
+              theme: H.NJ8.DARK,
               children: (e) =>
                   (0, a.jsxs)("div", {
-                      ref: w,
-                      className: s()($.Nr, e),
+                      ref: S,
+                      className: s()(_.Nr, e),
                       onMouseEnter: () => t(n, !0),
                       onMouseLeave: () => t(n, !1),
                       onMouseDown: (e) => {
                           let { target: t } = e,
-                              a = (0, i.vq)(t, Element) && null != t.closest("button");
-                          r(n, e.currentTarget, e.nativeEvent, !a);
+                              a = (0, o.vq)(t, Element) && null != t.closest("button");
+                          l(n, e.currentTarget, e.nativeEvent, !a);
                       },
                       onFocus: () => t(n, !0),
                       onBlur: (e) => {
                           e.currentTarget.contains(e.relatedTarget) || t(n, !1);
                       },
                       children: [
-                          (0, a.jsx)(Q, { frame: p, applicationName: j, interactive: b, shown: d, snapping: h }),
+                          (0, a.jsx)(J, { frame: p, applicationName: b, interactive: C, shown: d, snapping: m }),
                           (0, a.jsx)("div", {
                               role: "button",
                               tabIndex: 0,
-                              "aria-label": B.intl.formatToPlainString(z.default.dPf03z, { appName: j }),
-                              className: s()($.VH, q.a8, { [$.bG]: b }),
-                              [f.KQ]: "",
-                              onClick: b
+                              "aria-label": z.intl.formatToPlainString(O.default.dPf03z, { appName: b }),
+                              className: s()(_.VH, q.a8, { [_.bG]: C }),
+                              [g.KQ]: "",
+                              onClick: C
                                   ? void 0
                                   : () => {
-                                        c() || (0, D.returnToConjureFrameSurface)(p);
+                                        c() || (0, E.returnToConjureFrameSurface)(p);
                                     },
                               onKeyDown: (e) => {
                                   e.target === e.currentTarget &&
                                       ("Enter" === e.key || " " === e.key) &&
-                                      (e.preventDefault(), (0, D.returnToConjureFrameSurface)(p));
+                                      (e.preventDefault(), (0, E.returnToConjureFrameSurface)(p));
                               },
-                              children: (0, a.jsx)(W, {
+                              children: (0, a.jsx)(A.A, {
                                   frameId: p.id,
                                   level: v.A.AboveAppContent,
-                                  overlay: (0, a.jsx)(X, { frame: p, className: s()($.Lu, e) }),
+                                  className: _.Z7,
+                                  overlay: (0, a.jsx)(U, { frame: p, className: s()(_.Lu, e) }),
                               }),
                           }),
                       ],
                   }),
           });
 }
-function Z(e) {
+function Q(e) {
     let { frameId: n } = e;
     return (0, a.jsx)("div", {
-        className: $.tF,
+        className: _.tF,
         "aria-hidden": !0,
-        children: (0, a.jsx)(W, { frameId: n, level: v.A.Backstage }),
+        children: (0, a.jsx)(A.A, { frameId: n, level: v.A.Backstage, className: _.Z7 }),
     });
 }
-function ee(e) {
+function W(e) {
     let n,
         t,
-        { maxX: r, maxY: i, appContext: u, floatingPictureInPicture: c } = e,
-        d = (0, H.DU)();
-    (0, H.W4)(d);
-    let { shown: h, hidden: m } =
-            ((n = (0, E.sI)()),
-            (t = (0, o.yK)(
+        { maxX: l, maxY: o, appContext: u, floatingPictureInPicture: c } = e,
+        d = (0, X.DU)();
+    (0, X.W4)(d);
+    let { shown: m, hidden: f } =
+            ((n = (0, y.sI)()),
+            (t = (0, i.yK)(
                 [x.A],
                 () =>
                     d.filter((e) => {
@@ -252,73 +216,73 @@ function ee(e) {
                     }),
                 [d, n],
             )),
-            l.useMemo(() => ({ shown: d.filter((e) => !t.includes(e)), hidden: t }), [d, t])),
-        f = (0, o.bG)([y.A], () => y.A.hasLayers()),
-        [g, p] = l.useState(() => new Map()),
-        [v, j] = l.useState(() => new Map()),
-        [b, A] = l.useState(!1),
-        C = l.useRef(!1),
-        S = l.useCallback((e, n) => {
+            r.useMemo(() => ({ shown: d.filter((e) => !t.includes(e)), hidden: t }), [d, t])),
+        g = (0, i.bG)([M.A], () => M.A.hasLayers()),
+        [h, p] = r.useState(() => new Map()),
+        [v, b] = r.useState(() => new Map()),
+        [A, j] = r.useState(!1),
+        C = r.useRef(!1),
+        T = r.useCallback((e, n) => {
             p((t) => new Map(t).set(e, n));
         }, []),
-        T = l.useCallback((e, n) => {
-            j((t) => (t.get(e) === n ? t : new Map(t).set(e, n)));
+        k = r.useCallback((e, n) => {
+            b((t) => (t.get(e) === n ? t : new Map(t).set(e, n)));
         }, []),
-        k = (0, N.A)(40),
-        { handleDragStart: M } = k,
-        D = l.useCallback(() => {
-            ((C.current = !0), A(!0), M());
-        }, [M]),
-        F = l.useCallback(() => {
-            (A(!1),
+        w = (0, N.A)(40),
+        { handleDragStart: E } = w,
+        D = r.useCallback(() => {
+            ((C.current = !0), j(!0), E());
+        }, [E]),
+        F = r.useCallback(() => {
+            (j(!1),
                 setTimeout(() => {
                     C.current = !1;
                 }, 0));
         }, []),
-        L = l.useCallback(() => C.current, []);
-    if (0 === h.length && 0 === m.length) return null;
-    let G = new Map();
+        L = r.useCallback(() => C.current, []);
+    if (0 === m.length && 0 === f.length) return null;
+    let P = new Map();
     return (
-        null != c && c.height > 0 && G.set(c.position, c.height + 8),
+        null != c && c.height > 0 && P.set(c.position, c.height + 8),
         (0, a.jsxs)(a.Fragment, {
             children: [
-                (0, a.jsx)(I.Ay, {
+                (0, a.jsx)(S.Ay, {
                     children: (0, a.jsx)("div", {
-                        className: s()(V._I, { [V.cB]: b }),
-                        children: h.map((e) => {
-                            let n = g.get(e) ?? K.CUs.BOTTOM_RIGHT,
-                                t = G.get(n) ?? 0,
-                                l = v.get(e) ?? 0;
-                            l > 0 && G.set(n, t + l + 8);
-                            let o = n === K.CUs.TOP_LEFT || n === K.CUs.TOP_RIGHT;
+                        className: s()(V._I, { [V.cB]: A }),
+                        children: m.map((e) => {
+                            let n = h.get(e) ?? H.CUs.BOTTOM_RIGHT,
+                                t = P.get(n) ?? 0,
+                                r = v.get(e) ?? 0;
+                            r > 0 && P.set(n, t + r + 8);
+                            let i = n === H.CUs.TOP_LEFT || n === H.CUs.TOP_RIGHT;
                             return (0, a.jsx)(
-                                w.S8,
+                                I.S8,
                                 {
                                     id: e,
-                                    className: s()($.x, { [$.yo]: k.isToolbarShown(e) }),
+                                    className: s()(_.x, { [_.yo]: w.isToolbarShown(e) }),
                                     position: n,
-                                    hidden: f,
+                                    hidden: g,
                                     appContext: u,
-                                    maxX: r,
-                                    maxY: i,
-                                    edgeOffsetTop: w.X8.top + (o ? t : 0),
-                                    edgeOffsetBottom: w.X8.bottom + (o ? 0 : t),
-                                    edgeOffsetLeft: w.X8.left,
-                                    edgeOffsetRight: w.X8.right,
-                                    onMove: S,
-                                    onHeightChange: T,
+                                    maxX: l,
+                                    maxY: o,
+                                    edgeOffsetTop: I.X8.top + (i ? t : 0),
+                                    edgeOffsetBottom: I.X8.bottom + (i ? 0 : t),
+                                    edgeOffsetLeft: I.X8.left,
+                                    edgeOffsetRight: I.X8.right,
+                                    onMove: T,
+                                    onHeightChange: k,
                                     onDragStart: D,
                                     onDragEnd: F,
-                                    onDragRelease: k.handleDragRelease,
-                                    onDragSettle: k.handleDragSettle,
+                                    onDragRelease: w.handleDragRelease,
+                                    onDragSettle: w.handleDragSettle,
                                     dragInsetTop: 40,
-                                    children: (0, a.jsx)(Y, {
+                                    children: (0, a.jsx)(Z, {
                                         frameId: e,
-                                        toolbarShown: k.isToolbarShown(e),
-                                        snapping: k.isSnapping(e),
-                                        onHoverChange: k.handleHoverChange,
-                                        onPress: k.handlePress,
-                                        onUnmount: k.releaseFrame,
+                                        toolbarShown: w.isToolbarShown(e),
+                                        snapping: w.isSnapping(e),
+                                        onHoverChange: w.handleHoverChange,
+                                        onPress: w.handlePress,
+                                        onUnmount: w.releaseFrame,
                                         shouldIgnoreClick: L,
                                     }),
                                 },
@@ -327,7 +291,7 @@ function ee(e) {
                         }),
                     }),
                 }),
-                m.map((e) => (0, a.jsx)(Z, { frameId: e }, e)),
+                f.map((e) => (0, a.jsx)(Q, { frameId: e }, e)),
             ],
         })
     );
