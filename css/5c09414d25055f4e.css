@@ -20,15 +20,16 @@
 .preview_SX_Cl2 {
     background-color: var(--background-base-lowest);
     border-radius: var(--radius-md);
-    cursor: pointer;
     height: 180px;
     overflow: hidden;
     position: relative;
     width: 320px
 }
 
-.preview_SX_Cl2.interactive_SX_Cl2 {
-    cursor: default
+.previewButton_SX_Cl2 {
+    cursor: pointer;
+    inset: 0;
+    position: absolute
 }
 
 .frameTarget_SX_Cl2 {
@@ -36,11 +37,24 @@
     width: 100%
 }
 
-.soundBadge_SX_Cl2 {
-    bottom: var(--space-8);
+.overlayBadge_SX_Cl2 {
     inset-inline-end: var(--space-8);
-    pointer-events: auto;
+    opacity: 0;
+    pointer-events: none;
     position: absolute
+}
+
+.overlayBadge_SX_Cl2.shown_SX_Cl2 {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.closeBadge_SX_Cl2 {
+    top: var(--space-8)
+}
+
+.soundBadge_SX_Cl2 {
+    bottom: var(--space-8)
 }
 
 .keeper_SX_Cl2 {
@@ -52,4 +66,4 @@
     width: 320px
 }
 
-/*# sourceMappingURL=599af45c9e2cc71a.css.map*/
+/*# sourceMappingURL=5c09414d25055f4e.css.map*/

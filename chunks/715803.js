@@ -5,8 +5,11 @@ _.exports = {
     $f: "guildIcon_SX_Cl2",
     JB: "appName_SX_Cl2",
     VH: "preview_SX_Cl2",
-    bG: "interactive_SX_Cl2",
+    jc: "previewButton_SX_Cl2",
     Z7: "frameTarget_SX_Cl2",
+    Gz: "overlayBadge_SX_Cl2",
+    SP: "shown_SX_Cl2",
+    ou: "closeBadge_SX_Cl2",
     Lu: "soundBadge_SX_Cl2",
     tF: "keeper_SX_Cl2",
 };

@@ -16639,7 +16639,7 @@ screen and (max-width:485px) {
 }
 
 .surface_zP64Qk {
-    --custom-pip-toolbar-transition-duration: 0.15s;
+    --custom-pip-toolbar-transition-duration: 0.1s;
     min-height: calc(var(--space-96) + var(--space-8));
     pointer-events: inherit;
     position: relative
@@ -16661,9 +16661,24 @@ screen and (max-width:485px) {
     --custom-pip-toolbar-transition-duration: 0s
 }
 
+.surface_zP64Qk:has(:focus-visible) .closeBadge_zP64Qk,
 .surface_zP64Qk:has(:focus-visible) .controls_zP64Qk {
-    pointer-events: auto;
-    transform: translateY(0)
+    opacity: 1;
+    pointer-events: auto
+}
+
+.closeBadge_zP64Qk {
+    inset-inline-end: var(--space-8);
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: var(--space-8);
+    z-index: 5
+}
+
+.closeBadge_zP64Qk.shown_zP64Qk {
+    opacity: 1;
+    pointer-events: auto
 }
 
 .dragHandle_zP64Qk {
@@ -34776,4 +34791,4 @@ div.modalHeader_1FzWi5 {
     text-decoration: underline
 }
 
-/*# sourceMappingURL=57b569f0009a16a5.css.map*/
+/*# sourceMappingURL=cdf09de4322f858c.css.map*/
