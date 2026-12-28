@@ -20,4 +20,27 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=974e84602e969020.css.map*/
+.searchHeaderChildren_S4eA6_ {
+    overflow: visible
+}
+
+.searchHeaderChildren_S4eA6_:after {
+    display: none
+}
+
+.search_S4eA6_ {
+    min-width: var(--space-64)
+}
+
+.search_S4eA6_,
+.searchResults_S4eA6_ {
+    flex: 1 1 auto;
+    width: 100%
+}
+
+.searchResults_S4eA6_ {
+    border-inline-start: none;
+    min-height: 0
+}
+
+/*# sourceMappingURL=6364e826a1b7a42e.css.map*/

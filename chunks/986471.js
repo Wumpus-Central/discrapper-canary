@@ -9,24 +9,24 @@ var i = n(477900),
     c = n(442433),
     u = n(676002),
     h = n(811024),
-    m = n(685399),
-    g = n(323073),
+    g = n(685399),
+    m = n(323073),
     p = n(911040),
     A = n(963027),
     C = n(47167),
     f = n(5932),
     E = n(758347),
-    _ = n(982844),
-    I = n(91242),
+    I = n(982844),
+    _ = n(91242),
     x = n(218583),
     S = n(731640),
     N = n(182025),
     b = n(534645),
     y = n(499211),
     G = n(648787),
-    T = n(454058),
-    j = n(824865),
-    v = n(406704),
+    v = n(454058),
+    T = n(824865),
+    j = n(406704),
     L = n(734057),
     U = n(696451),
     R = n(71393),
@@ -189,32 +189,33 @@ function er(e) {
     });
 }
 var ea = n(866665),
-    eo = n(70688),
-    ed = n(284468),
+    eo = n(789645),
+    ed = n(723766),
     ec = n(964306);
 function eu(e) {
-    let { frameId: t } = e;
+    let { channel: t, frameId: n } = e;
     return (0, i.jsx)(ea.m, {
         asContainer: !0,
         text: ei.intl.string(ei.t.VkMnR2),
         children: (0, i.jsx)(z.D, {
-            className: ec.Xs,
-            onClick: () => (0, ed.A)(t),
+            className: r()(ec.Xs, ec.Tf),
+            onClick: () => (0, ed.A)(t, { frameId: n }),
             "aria-label": ei.intl.string(ei.t.VkMnR2),
-            children: (0, i.jsx)(eo.DoorExitIcon, { size: "xs", color: "currentColor", className: ec.gE }),
+            focusProps: { offset: 2 },
+            children: (0, i.jsx)(eo.XSmallIcon, { size: "xs", color: "currentColor", className: ec.gE }),
         }),
     });
 }
 var eh = n(534890),
-    em = n(664699);
-function eg(e) {
+    eg = n(664699);
+function em(e) {
     let { channel: t, isSuggestedSection: n } = e;
     return (0, i.jsx)(ea.m, {
         asContainer: !0,
         text: ei.intl.string(ei.t.ZXxLQg),
         children: (0, i.jsx)(z.D, {
             className: ec.Xs,
-            onClick: () => (0, em.A)(t, n ? j.A.CHANNEL_LIST_SUGGESTED_SECTION : void 0),
+            onClick: () => (0, eg.A)(t, n ? T.A.CHANNEL_LIST_SUGGESTED_SECTION : void 0),
             "aria-label": ei.intl.string(ei.t.ZXxLQg),
             children: (0, i.jsx)(eh.ChatIcon, { size: "xs", color: "currentColor", className: ec.gE }),
         }),
@@ -225,15 +226,15 @@ var ep = n(557534),
     eC = n(166444),
     ef = n(95362),
     eE = n(302959),
-    e_ = n(961272),
-    eI = n(534514),
+    eI = n(961272),
+    e_ = n(534514),
     ex = n(104171),
     eS = n(913659),
     eN = n(403362),
     eb = n(427262),
     ey = n(641635);
 let eG = ex.DN.SIZE_24;
-function eT(e) {
+function ev(e) {
     let { activity: t, embeddedApp: n } = e,
         l = t?.assets,
         s = t?.application_id;
@@ -252,7 +253,7 @@ function eT(e) {
         ? (0, i.jsx)("img", { alt: l.large_text ?? "", src: (0, eS.uD)(s, r, [128, 128]), className: ey.P3 })
         : null;
 }
-function ej(e) {
+function eT(e) {
     let { activity: t, embeddedApp: n, channel: l } = e,
         s = Array.from(n.embeddedActivity.userIds),
         r = (0, a.yK)([w.default], () => s.map((e) => w.default.getUser(e)).filter(eN.Vq));
@@ -261,11 +262,11 @@ function ej(e) {
         children: (0, i.jsxs)("div", {
             className: ey.Wh,
             children: [
-                (0, i.jsx)(eT, { activity: t, embeddedApp: n }),
+                (0, i.jsx)(ev, { activity: t, embeddedApp: n }),
                 (0, i.jsxs)("div", {
                     className: ey.X0,
                     children: [
-                        (0, i.jsx)(eI.D, {
+                        (0, i.jsx)(e_.D, {
                             variant: "heading-xs/semibold",
                             color: "text-strong",
                             className: ey.wx,
@@ -320,7 +321,7 @@ function ej(e) {
         }),
     });
 }
-var ev = n(584960);
+var ej = n(584960);
 function eL(e) {
     let { channel: t, presenceActivity: n, embeddedApp: l, onAction: s } = e,
         r = Array.from(l.embeddedActivity.userIds),
@@ -328,15 +329,15 @@ function eL(e) {
     return null == o
         ? null
         : (0, i.jsxs)("div", {
-              className: ev.Eb,
+              className: ej.Eb,
               children: [
                   (0, i.jsx)("div", {
-                      className: ev.Il,
-                      children: (0, i.jsx)(ej, { activity: n, embeddedApp: l, channel: t }),
+                      className: ej.Il,
+                      children: (0, i.jsx)(eT, { activity: n, embeddedApp: l, channel: t }),
                   }),
                   (0, i.jsx)("div", {
-                      className: ev.M4,
-                      children: (0, i.jsx)(e_.A, {
+                      className: ej.M4,
+                      children: (0, i.jsx)(eI.A, {
                           type: eE.M.VOICE_CHANNEL,
                           activity: n,
                           embeddedActivity: l.embeddedActivity,
@@ -375,8 +376,8 @@ function eD(e) {
 var eM = n(220650);
 function eO(e) {
     let { channel: t, onAction: n } = e,
-        l = (0, m.Ay)(t),
-        s = Array.from((0, m.Rz)(l).values());
+        l = (0, g.Ay)(t),
+        s = Array.from((0, g.Rz)(l).values());
     return 0 === s.length
         ? null
         : (0, i.jsxs)(ef.Ip, {
@@ -435,7 +436,7 @@ class eP extends ep.Ay {
                 let t = (0, x.A)(e);
                 if (null == t) return;
                 let { frameId: n, applicationId: i, surface: l } = t;
-                if (null != I.A.getFrame(n)) {
+                if (null != _.A.getFrame(n)) {
                     let e = (0, S.zN)(n);
                     (null == e && (e = (0, S.U)(N.cu.SIDEBAR_MOUSEDOWN, n, i, l)), e.finish({ type: N.Vj.REUSED }));
                     return;
@@ -447,7 +448,7 @@ class eP extends ep.Ay {
         var e;
         let t;
         ((e = this.props.channel.id),
-            null != (t = (0, x.A)(e)) && null == I.A.getFrame(t.frameId) && (0, _.eA)(t.applicationId));
+            null != (t = (0, x.A)(e)) && null == _.A.getFrame(t.frameId) && (0, I.eA)(t.applicationId));
     };
     renderPopout = (e) => {
         let { channel: t, sorting: n, embeddedApps: l, channelIsContentGated: s } = this.props,
@@ -623,7 +624,7 @@ class eP extends ep.Ay {
                     n.e(350695),
                     n.e(248804),
                     n.e(638114),
-                    n.e(617571),
+                    n.e(122574),
                     n.e(611036),
                 ]).then(n.bind(n, 823255));
                 return (n) => (0, i.jsx)(e, { ...n, channel: t, guild: l });
@@ -648,24 +649,24 @@ class eP extends ep.Ay {
                 mentionCount: c,
                 connectChannelDropTarget: u,
                 connectChannelDragSource: h,
-                connectDragPreview: m,
-                canReorderChannel: g,
+                connectDragPreview: g,
+                canReorderChannel: m,
                 isSubscriptionGated: p,
-                isFavoriteSuggestion: _,
-                subtitle: I,
+                isFavoriteSuggestion: I,
+                subtitle: _,
                 forceTopLevelThread: x,
                 embeddedApps: S,
                 resolvedUnreadSetting: N,
                 enableActivities: b,
                 isSuggestedSection: y,
                 sorting: G,
-                appFrameId: T,
-                appRunningLabel: v,
+                appFrameId: v,
+                appRunningLabel: j,
             } = this.props,
             { shouldShowThreadsPopout: L, shouldShowActivities: U } = this.state,
             R = b && null != S && S.length > 0,
-            D = (0, f.M)(I),
-            M = y ? { source: j.A.CHANNEL_LIST_SUGGESTED_SECTION } : void 0,
+            D = (0, f.M)(_),
+            M = y ? { source: T.A.CHANNEL_LIST_SUGGESTED_SECTION } : void 0,
             O = (0, A.Ay)({
                 channel: e,
                 unread: s,
@@ -677,7 +678,7 @@ class eP extends ep.Ay {
                 className: ec.Ki,
                 channel: e,
                 guild: t,
-                selected: !_ && n,
+                selected: !I && n,
                 muted: l,
                 unread: s,
                 mentionCount: c,
@@ -687,14 +688,14 @@ class eP extends ep.Ay {
                 onMouseDown: this.handleMouseDown,
                 onMouseEnter: this.handleChannelItemMouseEnter,
                 onContextMenu: this.handleContextMenu,
-                connectDragPreview: g ? m : null,
-                isFavoriteSuggestion: _,
+                connectDragPreview: m ? g : null,
+                isFavoriteSuggestion: I,
                 channelTypeOverride: x ? et.rbe.GUILD_TEXT : void 0,
                 resolvedUnreadSetting: N,
                 transitionExtras: M,
-                iconClassName: null != v ? ec.Gj : void 0,
-                iconTooltipText: v ?? void 0,
-                "aria-label": null != v ? `${O}, ${v}` : O,
+                iconClassName: null != j ? ec.Gj : void 0,
+                iconTooltipText: j ?? void 0,
+                "aria-label": null != j ? `${O}, ${j}` : O,
             },
             H = this.props.getChannelItemOverrides?.(V),
             B = (0, i.jsxs)("li", {
@@ -717,31 +718,41 @@ class eP extends ep.Ay {
                                     ...V,
                                     ...H,
                                     children: [
-                                        _ &&
+                                        I &&
                                             (0, i.jsxs)(i.Fragment, {
                                                 children: [
                                                     this.renderAcceptSuggestionButton(),
                                                     this.renderRemoveSuggestionButton(),
                                                 ],
                                             }),
-                                        !_ &&
+                                        !I &&
                                             (0, i.jsxs)(i.Fragment, {
                                                 children: [
                                                     this.props.renderTrailingAccessory?.(e),
-                                                    null != T ? (0, i.jsx)(eu, { frameId: T }) : null,
                                                     this.renderChannelInfo(),
                                                     e.type === et.rbe.GUILD_APP
-                                                        ? (0, i.jsx)(eg, { channel: e, isSuggestedSection: y })
-                                                        : null,
-                                                    this.renderInviteButton(),
-                                                    this.renderEditButton(),
+                                                        ? (0, i.jsxs)(i.Fragment, {
+                                                              children: [
+                                                                  (0, i.jsx)(em, { channel: e, isSuggestedSection: y }),
+                                                                  this.renderEditButton({ hoverOnly: !0 }),
+                                                                  null != v
+                                                                      ? (0, i.jsx)(eu, { channel: e, frameId: v })
+                                                                      : null,
+                                                              ],
+                                                          })
+                                                        : (0, i.jsxs)(i.Fragment, {
+                                                              children: [
+                                                                  this.renderInviteButton(),
+                                                                  this.renderEditButton(),
+                                                              ],
+                                                          }),
                                                 ],
                                             }),
                                     ],
                                 }),
                             ),
                     }),
-                    e.type !== et.rbe.GUILD_APP || _
+                    e.type !== et.rbe.GUILD_APP || I
                         ? null
                         : (0, i.jsx)(E.A, {
                               applicationId: e.application_id,
@@ -754,14 +765,14 @@ class eP extends ep.Ay {
                 ],
             }),
             k = this.props.renderRow?.(B) ?? B;
-        return g ? u(h(k)) : k;
+        return m ? u(h(k)) : k;
     }
 }
 let eV = (0, u.a)(eP);
 function ew(e) {
     let { TextChannelRow: t, ...n } = e,
         { channel: l, guild: s, disableSorting: r, isFavoriteCategory: o, muted: d, selected: c } = n,
-        { hasActiveThreads: u, hasMoreActiveThreads: A } = (0, v.NR)(l),
+        { hasActiveThreads: u, hasMoreActiveThreads: A } = (0, j.NR)(l),
         C = (0, a.cf)([O.Ay], () => ({
             unread: O.Ay.hasUnread(l.id),
             ackMessageId: O.Ay.ackMessageId(l.id),
@@ -778,23 +789,23 @@ function ew(e) {
                         (null != e ? D.A.can(et.xBc.MANAGE_CHANNELS, e) : D.A.can(et.xBc.MANAGE_CHANNELS, s))),
             };
         }),
-        _ = (0, a.bG)([T.A], () => T.A.shouldIndicateNewChannel(s.id, l.id)),
-        { needSubscriptionToAccess: I, isSubscriptionGated: x } = (0, y.A)(l.id),
+        I = (0, a.bG)([v.A], () => v.A.shouldIndicateNewChannel(s.id, l.id)),
+        { needSubscriptionToAccess: _, isSubscriptionGated: x } = (0, y.A)(l.id),
         S = (0, a.bG)([V.Ay], () => V.Ay.isFavorite(s.id, l.id)),
-        N = (0, g.ni)(l),
+        N = (0, m.ni)(l),
         b = (0, h.Gp)(l.id),
-        j = (0, eA.A)({
+        T = (0, eA.A)({
             channel: l,
             isChannelCollapsed: !1,
             isChannelSelected: c,
             isSubscriptionGated: x,
-            needSubscriptionToAccess: I,
-            isNewChannel: _,
+            needSubscriptionToAccess: _,
+            isNewChannel: I,
             muted: d,
             enableActivities: b,
             resolvedUnreadSetting: f,
         }),
-        R = (0, m.Ay)(l),
+        R = (0, g.Ay)(l),
         P = (0, a.bG)([M.A, U.Ay], () => M.A.getChannelId() !== l.id && U.Ay.isCurrentUserGuest(l.getGuildId())),
         { frameId: w, runningLabel: H } = (0, p.A)(l);
     return P
@@ -806,14 +817,14 @@ function ew(e) {
               hasActiveThreads: u,
               hasMoreActiveThreads: A,
               isSubscriptionGated: x,
-              needSubscriptionToAccess: I,
-              isNewChannel: _ && n.canBeNewChannel,
+              needSubscriptionToAccess: _,
+              isNewChannel: I && n.canBeNewChannel,
               isFavoriteSuggestion: o && !S,
               channelIsContentGated: N,
-              channelInfo: j,
+              channelInfo: T,
               embeddedApps: R,
               resolvedUnreadSetting: f,
-              hasChannelInfo: null != j,
+              hasChannelInfo: null != T,
               enableActivities: b,
               appFrameId: w,
               appRunningLabel: H,

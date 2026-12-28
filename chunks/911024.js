@@ -608,8 +608,8 @@ var eq = n(787763),
     e1 = n(905552),
     e3 = n(453244),
     e5 = n(910839),
-    e6 = n(616356),
-    e2 = n(734057),
+    e2 = n(616356),
+    e6 = n(734057),
     e7 = n(71393),
     e8 = n(83880),
     e4 = n(24898),
@@ -729,12 +729,12 @@ function t5(e, t) {
         l = (t$ = [...t$]).findIndex((e) => e.priority <= n.priority);
     return (-1 === l ? t$.push(s) : t$.splice(l, 0, s), t$.length > 10 && clearTimeout(t$.pop().timerId), i);
 }
-function t6(e) {
+function t2(e) {
     let { channelId: t, ongoingRings: n } = e,
         i = t3(t);
     if (!Object.keys(n).includes(tH.default.getId())) return t0(i);
     if (null != i) return !1;
-    let s = e2.A.getChannel(t);
+    let s = e6.A.getChannel(t);
     if (null == s || !s.isRingable() || tB.A.getStatus() === ey.clD.DND || tz.NO.getSetting()) return !1;
     let l = t$.find((e) => 1 === e.type && e.channelId === t && e.messageType === ey.lAJ.CALL);
     (null != l && t0(l.id),
@@ -788,12 +788,12 @@ function t6(e) {
             { priority: 1, expirationExternallyManaged: !0, type: 2, channelId: s.id },
         ));
 }
-class t2 extends r.Ay.Store {
+class t6 extends r.Ay.Store {
     static displayName = "OverlayNotificationsStore";
     initialize() {
         this.waitFor(
             tH.default,
-            e2.A,
+            e6.A,
             tM.Ay,
             tW.A,
             es.default,
@@ -812,7 +812,7 @@ class t2 extends r.Ay.Store {
         return t$;
     }
 }
-let t7 = new t2(
+let t7 = new t6(
     tg.h,
     !__OVERLAY__
         ? {}
@@ -1007,7 +1007,7 @@ let t7 = new t2(
               },
               MESSAGE_CREATE: function (e) {
                   let { channelId: t, message: n } = e,
-                      i = e2.A.getChannel(t),
+                      i = e6.A.getChannel(t),
                       s = tx.default.getUser(n.author?.id);
                   if (null == i || null == s) return !1;
                   if (n.activity?.type === ey.xL.JOIN || n.activity?.type === ey.xL.JOIN_REQUEST) {
@@ -1202,8 +1202,8 @@ let t7 = new t2(
                   let { channelId: t } = e;
                   return t1(t);
               },
-              CALL_CREATE: t6,
-              CALL_UPDATE: t6,
+              CALL_CREATE: t2,
+              CALL_UPDATE: t2,
               CALL_DELETE: function (e) {
                   let { channelId: t } = e;
                   t0(t3(t));
@@ -1818,7 +1818,7 @@ function n3(e) {
     }
 }
 let n5 = [ey.G6Q.DISABLED, ey.G6Q.TOP_LEFT, ey.G6Q.TOP_RIGHT, ey.G6Q.BOTTOM_LEFT, ey.G6Q.BOTTOM_RIGHT];
-function n6(e) {
+function n2(e) {
     let { position: t, onChange: n } = e,
         [i] = a.useState(() => `notification-position-selector-${n1++}`),
         s =
@@ -1871,8 +1871,8 @@ function n6(e) {
         ],
     });
 }
-n6.Positions = ey.G6Q;
-var n2 = n(540999),
+n2.Positions = ey.G6Q;
+var n6 = n(540999),
     n7 = n(93465),
     n8 = n(222407),
     n4 = n(664490),
@@ -1958,7 +1958,7 @@ class it extends a.PureComponent {
     }
     renderTabBar() {
         let { selectedSection: e } = this.state,
-            t = n2.A.isDeveloper
+            t = n6.A.isDeveloper
                 ? (0, l.jsx)(nU.V.Item, { id: "DEVELOPER", className: n9.YU, children: "Developer" })
                 : null;
         return (0, l.jsxs)(nU.V, {
@@ -2007,7 +2007,7 @@ class it extends a.PureComponent {
             children: [
                 (0, l.jsx)(nK.D, {
                     label: U.intl.string(U.t.IQv8Eo),
-                    children: (0, l.jsx)(n6, { position: e, onChange: this.handleChangeNotificationPositionMode }),
+                    children: (0, l.jsx)(n2, { position: e, onChange: this.handleChangeNotificationPositionMode }),
                 }),
                 (0, l.jsx)(nB.d, {
                     label: U.intl.string((0, nJ.dU)(U.t.Fy5kPp, n4.default["2Hj0v1"])),
@@ -2388,7 +2388,7 @@ var iy = n(465532),
     ix = n(414798),
     iv = n(654006),
     iC = n(480870),
-    iI = n(588767),
+    iI = n(285192),
     i_ = n(626977),
     iN = n(544990),
     iT = n(678655),
@@ -2433,14 +2433,14 @@ function i3(e) {
     }
 }
 var i5 = n(620505);
-let i6 = Object.values(eD.Li).map((e) => 100 * e),
-    i2 = i6.map((e, t) => ({ value: t }));
+let i2 = Object.values(eD.Li).map((e) => 100 * e),
+    i6 = i2.map((e, t) => ({ value: t }));
 class i7 extends a.PureComponent {
     initialIndex = (function (e) {
         let t = 0;
         return (
-            i6.forEach((n, i) => {
-                Math.abs(n - e) < Math.abs(i6[t] - e) && (t = i);
+            i2.forEach((n, i) => {
+                Math.abs(n - e) < Math.abs(i2[t] - e) && (t = i);
             }),
             t
         );
@@ -2461,12 +2461,12 @@ class i7 extends a.PureComponent {
                     label: U.intl.string(U.t.OVovCb),
                     defaultValue: this.initialIndex,
                     minValue: 0,
-                    maxValue: i2.length - 1,
-                    onChangeEnd: (e) => this.handleUpdateBackgroundOpacity(i6[e]),
-                    onChange: (e) => this.handlePreviewBackgroundOpacity(i6[e]),
-                    marks: i2,
+                    maxValue: i6.length - 1,
+                    onChangeEnd: (e) => this.handleUpdateBackgroundOpacity(i2[e]),
+                    onChange: (e) => this.handlePreviewBackgroundOpacity(i2[e]),
+                    marks: i6,
                     snapToMarks: !0,
-                    formatValue: (e) => `${i6[e]}%`,
+                    formatValue: (e) => `${i2[e]}%`,
                 }),
             }),
         });
@@ -2597,9 +2597,9 @@ class i9 extends a.Component {
 }
 function se(e) {
     let { channel: t, ...n } = e,
-        i = (0, r.bG)([e9.Ay, e2.A], () => {
+        i = (0, r.bG)([e9.Ay, e6.A], () => {
             let e = e9.Ay.getVoiceChannelId();
-            return e2.A.getChannel(e);
+            return e6.A.getChannel(e);
         }),
         s = (0, r.bG)([e7.A], () => e7.A.getGuild(t.guild_id)),
         a = (0, r.bG)([i0.A], () => i0.A.isCallActive(t.id)),
@@ -2991,7 +2991,7 @@ function sr(e) {
     let { contained: t = !1, ...n } = e,
         i = (0, r.bG)([ng.A], () => ng.A.getGuildId()),
         s = (0, r.bG)([e9.Ay], () => e9.Ay.getChannelId(i)),
-        a = (0, r.bG)([e2.A], () => e2.A.getChannel(s)),
+        a = (0, r.bG)([e6.A], () => e6.A.getChannel(s)),
         o = (0, r.bG)([ti.Ay], () => ti.Ay.getOverlayChatKeybind()),
         d = null != o ? (0, tr.dI)(o.shortcut, !0) : "]",
         [c, u, h] = (0, r.yK)([ts.default], () => [
@@ -3213,13 +3213,13 @@ function s$(e) {
             voiceState: A,
         } = e,
         m = (0, r.bG)([e4.Ay], () => e4.Ay.isLocalMute(i.id)),
-        f = (0, r.bG)([e6.A], () => e6.A.getCurrentUserActiveStream()),
-        E = (0, r.yK)([e6.A], () => (null != f ? e6.A.getViewerIds(f) : [])),
+        f = (0, r.bG)([e2.A], () => e2.A.getCurrentUserActiveStream()),
+        E = (0, r.yK)([e2.A], () => (null != f ? e2.A.getViewerIds(f) : [])),
         y = (0, sm.A)({ userId: i.id, context: p }),
         S = (0, r.bG)([sI.A], () => sI.A.isUserPlayingSounds(i.id)),
         x = y || S,
         C = (0, r.bG)([sb.A], () => sb.A.isPrioritySpeaker(i.id, p)),
-        I = (0, r.bG)([e6.A], () => null != e6.A.getStreamForUser(i.id, g)),
+        I = (0, r.bG)([e2.A], () => null != e2.A.getStreamForUser(i.id, g)),
         _ = a.useMemo(() => null != f && f.ownerId !== i.id && E.includes(i.id), [f, i.id, E]);
     if (d === ey.f5z.ONLY_WHILE_SPEAKING && n && !x) return null;
     let { mute: N, selfMute: T, suppress: O, deaf: j, selfDeaf: D } = A;
@@ -3507,13 +3507,13 @@ class sq extends a.PureComponent {
     }
 }
 function s0(e) {
-    let t = (0, r.bG)([e9.Ay, e2.A], () => e2.A.getChannel(e9.Ay.getVoiceChannelId())),
+    let t = (0, r.bG)([e9.Ay, e6.A], () => e6.A.getChannel(e9.Ay.getVoiceChannelId())),
         n = (0, tT.Ay)(t),
         i = (function () {
             let [e] = (0, r.bG)(
-                [nP.Ay, s_.A, e9.Ay, e2.A],
+                [nP.Ay, s_.A, e9.Ay, e6.A],
                 () => {
-                    let e = e2.A.getChannel(e9.Ay.getVoiceChannelId());
+                    let e = e6.A.getChannel(e9.Ay.getVoiceChannelId());
                     return null == e
                         ? [[], -1]
                         : e.isGuildStageVoice()
@@ -3525,15 +3525,15 @@ function s0(e) {
             );
             return e;
         })(),
-        s = (0, r.bG)([e6.A], () => e6.A.getStreamerActiveStreamMetadata()),
+        s = (0, r.bG)([e2.A], () => e2.A.getStreamerActiveStreamMetadata()),
         a = (0, r.bG)([eq.Ay, tt.A, sD.A], () => {
             let e = (0, e1.A)(eq.Ay, tt.A);
             return null != e ? sD.A.findGame(e)?.id : null;
         }),
         o = (0, sf.h)(a),
-        d = (0, r.cf)([eq.Ay, tt.A, e6.A, ts.default], () => {
+        d = (0, r.cf)([eq.Ay, tt.A, e2.A, ts.default], () => {
             let e = (0, e1.A)(eq.Ay, tt.A),
-                t = e6.A.getCurrentUserActiveStream();
+                t = e2.A.getCurrentUserActiveStream();
             return {
                 displayUserMode: ts.default.getDisplayUserMode(),
                 displayNameMode: ts.default.getDisplayNameMode(),
@@ -3688,13 +3688,13 @@ let s5 = r.Ay.connectStores([e8.A, ts.default], (e) => {
         isActiveRegion: null != n && n.type === ey.uss.TEXT && i.has(ey.ajI.TEXT_WIDGET),
     };
 })(s3);
-function s6(e, t) {
+function s2(e, t) {
     return (0, l.jsx)(s5, { widgetId: e, layoutSize: t }, e);
 }
-let s2 = r.Ay.connectStores([e8.A, tl.A], () => ({
+let s6 = r.Ay.connectStores([e8.A, tl.A], () => ({
     layout: e8.A.getLayout(Q.YU) ?? void 0,
     layoutSize: tl.A.windowSize(),
-    renderWidget: s6,
+    renderWidget: s2,
 }))(nn);
 var s7 = n(806163),
     s8 = n(778858),
@@ -3744,7 +3744,7 @@ var ln = n(528772),
 function lr() {
     let [e, t] = (0, r.yK)([ln.A], () => [ln.A.enabled, ln.A.keepOpen]),
         n = (0, r.bG)([e9.Ay], () => e9.Ay.getVoiceChannelId()),
-        i = (0, r.bG)([e2.A], () => e2.A.getChannel(n), [n]),
+        i = (0, r.bG)([e6.A], () => e6.A.getChannel(n), [n]),
         s = i?.getGuildId();
     return e && null != i
         ? (0, l.jsx)("div", {
@@ -3965,7 +3965,7 @@ class lA extends a.Component {
                         isPreviewingInGame: a,
                     }),
                 (0, Q.db)(r)
-                    ? (0, l.jsx)(s2, { className: v()({ [ld.ZK]: e, [ld.al]: !e }) })
+                    ? (0, l.jsx)(s6, { className: v()({ [ld.ZK]: e, [ld.al]: !e }) })
                     : e
                       ? null
                       : this.renderInvalidSizeMessage(),
@@ -3994,11 +3994,11 @@ function lm() {
         o = (0, r.bG)([tl.A], () => tl.A.windowSize()),
         d = (0, r.bG)([ti.Ay], () => ti.Ay.getOverlayKeybind()),
         c = (0, r.bG)([e9.Ay], () => e9.Ay.getVoiceChannelId()),
-        u = (0, r.bG)([e2.A], () => e2.A.getChannel(c)),
+        u = (0, r.bG)([e6.A], () => e6.A.getChannel(c)),
         h = (0, r.bG)([e7.A], () => (null != u ? e7.A.getGuild(u.guild_id) : null)),
         p = (0, r.bG)([eq.Ay, tt.A], () => (0, e1.A)(eq.Ay, tt.A)),
         g = (0, r.bG)([e4.Ay], () => (0, e0.A)(e4.Ay)),
-        A = (0, r.bG)([e6.A], () => null != e6.A.getCurrentUserActiveStream()),
+        A = (0, r.bG)([e2.A], () => null != e2.A.getCurrentUserActiveStream()),
         { analyticsLocations: m } = (0, eQ.Ay)(eJ.A.OVERLAY);
     return (
         a.useEffect(() => {

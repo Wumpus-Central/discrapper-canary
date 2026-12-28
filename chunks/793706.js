@@ -95,7 +95,7 @@ function B(e) {
                     ],
                 }),
             (0, l.jsx)("div", {
-                className: K.T,
+                className: K.TE,
                 children: (0, l.jsx)(W.A.Provider, {
                     value: u,
                     children: (0, l.jsx)(D.A, { channel: t, guild: null, chatInputType: N.oU.SIDEBAR }, t.id),

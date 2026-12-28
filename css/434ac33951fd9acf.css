@@ -1,0 +1,205 @@
+.searchHeader_DAJqRF {
+    align-items: center;
+    background: none;
+    border-bottom: 1px solid var(--border-subtle);
+    box-sizing: border-box;
+    display: flex;
+    flex-grow: 0;
+    flex-shrink: 0;
+    height: auto;
+    padding: var(--space-8) var(--space-16);
+    position: relative;
+    z-index: 2
+}
+
+.searchHeaderWithSubtitle_DAJqRF {
+    min-height: 58px
+}
+
+.searchModeAndFiltersContainer_DAJqRF {
+    align-items: center;
+    display: flex;
+    gap: 8px
+}
+
+.searchModeSelect_DAJqRF {
+    background-color: var(--background-mod-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-low);
+    min-height: 28px;
+    padding: 5px 10px
+}
+
+.searchHeaderTabList_DAJqRF {
+    align-items: center;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(3, min-content)
+}
+
+.searchHeaderTabList_DAJqRF .searchHeaderTab_DAJqRF {
+    margin-bottom: 0
+}
+
+.helpdeskLink_DAJqRF {
+    color: var(--interactive-text-default)
+}
+
+.helpdeskLink_DAJqRF:hover {
+    color: var(--interactive-text-hover);
+    text-decoration: underline
+}
+
+.totalResultsWrapper_DAJqRF {
+    display: flex
+}
+
+.totalResults_DAJqRF {
+    display: flex;
+    flex-grow: 1;
+    font-weight: var(--font-weight-semibold);
+    padding-inline-end: 1px
+}
+
+.totalResultsWithSubtitle_DAJqRF {
+    display: flex;
+    flex-direction: column;
+    padding: 2px 0
+}
+
+.spinnerWrapper_DAJqRF {
+    align-items: center;
+    display: flex;
+    flex: 0;
+    height: 16px;
+    justify-content: center;
+    margin-inline-start: 8px;
+    stroke: var(--text-default);
+    width: 16px
+}
+
+.spinner_DAJqRF {
+    height: 100%;
+    width: 100%
+}
+
+.spinnerPath_DAJqRF {
+    stroke: var(--text-default)
+}
+
+.searchResultsWrap_QHVbp3 {
+    background: var(--background-gradient-lowest, var(--background-base-lowest));
+    border-inline-start: 1px solid var(--app-frame-border);
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    width: 418px
+}
+
+.scroller_QHVbp3 {
+    padding: var(--space-16) var(--space-16) 0
+}
+
+.emptyResultsWrap_QHVbp3 {
+    align-items: center;
+    box-sizing: border-box;
+    color: var(--text-default);
+    display: flex;
+    flex: 1;
+    font-size: 16px;
+    font-weight: var(--font-weight-medium);
+    height: 100%;
+    justify-content: center;
+    line-height: 24px;
+    padding: 20px;
+    text-align: center
+}
+
+.emptyResultsContent_QHVbp3 {
+    margin: auto;
+    padding-bottom: 40px;
+    position: relative
+}
+
+.emptyResultsText_QHVbp3 {
+    font-size: 16px;
+    font-weight: var(--font-weight-medium);
+    margin: 40px auto 0
+}
+
+.stillIndexing_QHVbp3 {
+    width: 300px
+}
+
+.noResultsImage_QHVbp3 {
+    filter: saturate(var(--saturation-factor, 1))
+}
+
+.errorImage_QHVbp3,
+.noResultsImage_QHVbp3 {
+    height: 160px;
+    margin: 0 auto;
+    width: 160px
+}
+
+.errorMessage_QHVbp3 {
+    width: 300px
+}
+
+.noResults_QHVbp3 {
+    width: 280px
+}
+
+.noResults_QHVbp3.alt_QHVbp3 {
+    width: 200px
+}
+
+.helpMessageContainer_QHVbp3 {
+    margin-bottom: 16px
+}
+
+.theme-dark .errorImage_QHVbp3 {
+    background-image: url("/assets/c451b132a4f69f5b.svg")
+}
+
+.theme-light .errorImage_QHVbp3 {
+    background: url("/assets/5153f8efac26047f.svg")
+}
+
+.images-light .noResultsImage_QHVbp3 {
+    background-image: url("/assets/1fa1021e7db304e1.svg")
+}
+
+.images-light .noResultsImage_QHVbp3.alt_QHVbp3 {
+    background-image: url("/assets/e83b7cd64938e9cb.svg")
+}
+
+.images-dark .noResultsImage_QHVbp3 {
+    background-image: url("/assets/0dfcd735f1a5349c.svg")
+}
+
+.images-dark .noResultsImage_QHVbp3.alt_QHVbp3 {
+    background-image: url("/assets/140c2a4c9ce5623d.svg")
+}
+
+.paginationLimitHeader_QHVbp3 {
+    margin-bottom: 16px
+}
+
+.paginationDock_QHVbp3 {
+    background: none;
+    border-top: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-medium);
+    flex: 0 0 auto;
+    padding: 0 var(--space-16);
+    z-index: 2
+}
+
+.paginationDock_QHVbp3>div {
+    margin-top: 0
+}
+
+/*# sourceMappingURL=434ac33951fd9acf.css.map*/

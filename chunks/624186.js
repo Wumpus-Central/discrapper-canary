@@ -401,7 +401,7 @@ let ey = t.memo(function () {
                                           i.e(350695),
                                           i.e(248804),
                                           i.e(638114),
-                                          i.e(617571),
+                                          i.e(122574),
                                           i.e(611036),
                                       ]).then(i.bind(i, 823255));
                                       return (n) => (0, l.jsx)(e, { ...n, channel: d, guild: c });
@@ -645,8 +645,8 @@ var eD = i(202776),
     e5 = i(253400),
     e6 = i(669953),
     e9 = i(817818),
-    e3 = i(591552),
-    e2 = i(961973),
+    e2 = i(591552),
+    e3 = i(961973),
     e8 = i(435558),
     e7 = i.n(e8),
     ne = i(665260),
@@ -656,7 +656,7 @@ function ni(e) {
 }
 let nl = {};
 function nt(e) {
-    let n = (0, r.bG)([e3.A], () => e3.A.getPendingResponseOptions(e) ?? nl, [e]);
+    let n = (0, r.bG)([e2.A], () => e2.A.getPendingResponseOptions(e) ?? nl, [e]);
     return (
         t.useEffect(() => (ni(e), () => ni(e)), [e]),
         t.useEffect(() => {
@@ -665,7 +665,7 @@ function nt(e) {
         {
             handleSelectOption: t.useCallback(
                 (n, i, l) => {
-                    let t = e3.A.getOnboardingResponses(e),
+                    let t = e2.A.getOnboardingResponses(e),
                         { addedRoleIds: s, removedRoleIds: a } = (function (e, n, i, l) {
                             let t = [],
                                 s = [];
@@ -712,7 +712,7 @@ function nt(e) {
                                 ((a = []), (r = e7().difference(t, d)));
                             }
                             return (
-                                (0, el.cE)(n) && a.push(...e3.A.getDefaultChannelIds(n)),
+                                (0, el.cE)(n) && a.push(...e2.A.getDefaultChannelIds(n)),
                                 { addedChannelIds: a, removedChannelIds: r }
                             );
                         })({ guildId: e, prompt: n, option: i, selected: l, responses: t }),
@@ -880,9 +880,9 @@ function np(e) {
         [s, d] = t.useState(null),
         [o, c] = t.useState(new Set()),
         h = n?.options?.filter((e) => o.has(e.id)),
-        m = (0, e2.a)(h),
-        x = (0, e2.vV)(h),
-        C = (0, r.yK)([e3.A], () => e3.A.getOnboardingResponsesForPrompt(i.id, n.id)),
+        m = (0, e3.a)(h),
+        x = (0, e3.vV)(h),
+        C = (0, r.yK)([e2.A], () => e2.A.getOnboardingResponsesForPrompt(i.id, n.id)),
         { helpText: g, helpTextAdditional: A } = (0, ns.W)({
             guild: i,
             prompt: n,
@@ -941,7 +941,7 @@ function np(e) {
 }
 function nN(e) {
     let { guild: n } = e,
-        i = (0, r.bG)([e3.A], () => e3.A.getConnections(n.id));
+        i = (0, r.bG)([e2.A], () => e2.A.getConnections(n.id));
     return 0 === i.length
         ? null
         : (0, l.jsxs)("div", {
@@ -971,9 +971,9 @@ function nj(e) {
         [s, d] = t.useState(null),
         [o, c] = t.useState(new Set()),
         h = n?.options?.filter((e) => o.has(e.id)),
-        m = (0, e2.a)(h),
-        x = (0, e2.vV)(h),
-        C = (0, r.yK)([e3.A], () => e3.A.getOnboardingResponsesForPrompt(i.id, n.id)),
+        m = (0, e3.a)(h),
+        x = (0, e3.vV)(h),
+        C = (0, r.yK)([e2.A], () => e2.A.getOnboardingResponsesForPrompt(i.id, n.id)),
         { helpText: g, helpTextAdditional: A } = (0, ns.W)({
             guild: i,
             prompt: n,
@@ -1051,7 +1051,7 @@ function nE(e) {
             onboardingPromptsWithNewAnswers: A,
             newAnswersCount: f,
             onboardingPrompts: p,
-        } = ((n = (0, na.yK)([e3.A], () => e3.A.getEnabledOnboardingPrompts(i))),
+        } = ((n = (0, na.yK)([e2.A], () => e2.A.getEnabledOnboardingPrompts(i))),
         t.useMemo(() => {
             let e = 0,
                 i = [],
@@ -1077,12 +1077,12 @@ function nE(e) {
             };
         }, [n]));
     (t.useEffect(() => {
-        o?.id == null || (!eW.A.isFullServerPreview(o.id) && (e3.A.shouldFetchPrompts(o.id) || m) && (0, e9.jx)(o.id));
+        o?.id == null || (!eW.A.isFullServerPreview(o.id) && (e2.A.shouldFetchPrompts(o.id) || m) && (0, e9.jx)(o.id));
     }, [o?.id, m, x]),
         t.useEffect(() => {
             if (o?.id != null && !eW.A.isFullServerPreview(o.id))
                 return () => {
-                    ((0, ek.hK)(o.id, nm.P.GUILD_ONBOARDING_QUESTION, e3.A.ackIdForGuild(o.id)),
+                    ((0, ek.hK)(o.id, nm.P.GUILD_ONBOARDING_QUESTION, e2.A.ackIdForGuild(o.id)),
                         e6.A.updateOnboardingResponses(o.id));
                 };
         }, [o?.id]));

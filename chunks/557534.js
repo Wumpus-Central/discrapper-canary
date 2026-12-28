@@ -8,59 +8,66 @@ var i = n(477900),
     c = n(625903),
     u = n(192308),
     h = n(283973),
-    m = n(789645),
-    g = n(933832),
+    g = n(789645),
+    m = n(933832),
     p = n(435183),
     A = n(44757),
     C = n(698441),
     f = n(855687),
     E = n(816662),
-    _ = n(648787),
-    I = n(446600),
+    I = n(648787),
+    _ = n(446600),
     x = n(728321),
     S = n(95701),
     N = n(616356),
     b = n(71393),
     y = n(576705),
     G = n(967198),
-    T = n(652215),
-    j = n(146587),
-    v = n(964306);
+    v = n(652215),
+    T = n(146587),
+    j = n(964306);
 function L(e, t, n) {
     return null != t && !!t && !(0, A.ws)(n, e.type);
 }
 function U(e, t) {
-    return null == t ? v.fx : e > t ? v.mU : v.TR;
+    return null == t ? j.fx : e > t ? j.mU : j.TR;
 }
 function R(e) {
-    let { channel: t, disableManageChannels: n, tabIndex: l, forceShowButtons: s, hasChannelInfo: u = !1 } = e;
+    let {
+        channel: t,
+        disableManageChannels: n,
+        tabIndex: l,
+        forceShowButtons: s,
+        hasChannelInfo: u = !1,
+        hoverOnly: h = !1,
+    } = e;
     return (0, a.bG)(
         [y.A, G.A],
         () =>
             n ||
-            (0, _.s8)(G.A.getGuildId()) ||
-            (!y.A.can(T.xBc.MANAGE_CHANNELS, t) &&
-                !y.A.can(T.xBc.MANAGE_ROLES, t) &&
-                !y.A.can(T.xBc.MANAGE_WEBHOOKS, t)) ||
-            ((0, S.tr)(t.type) && !y.A.can(T.xBc.VIEW_CHANNEL, t)) ||
-            (t.isGuildVocal() && !y.A.can(T.xBc.CONNECT, t)) ||
+            (0, I.s8)(G.A.getGuildId()) ||
+            (!y.A.can(v.xBc.MANAGE_CHANNELS, t) &&
+                !y.A.can(v.xBc.MANAGE_ROLES, t) &&
+                !y.A.can(v.xBc.MANAGE_WEBHOOKS, t)) ||
+            ((0, S.tr)(t.type) && !y.A.can(v.xBc.VIEW_CHANNEL, t)) ||
+            (t.isGuildVocal() && !y.A.can(v.xBc.CONNECT, t)) ||
             !S.bk.has(t.type) ||
             t.isModeratorReportChannel(),
     )
         ? null
         : (0, i.jsx)(o.m, {
               asContainer: !0,
-              text: j.intl.string(j.t["3gUsJb"]),
+              text: T.intl.string(T.t["3gUsJb"]),
               ariaHidden: !0,
               children: (0, i.jsx)(d.D, {
-                  className: r()(v.Xs, { [v.Tf]: s, [v.bw]: u, [v.UI]: !u }),
+                  className: r()(j.Xs, { [j.Tf]: s, [j.bw]: !h && u, [j.UI]: !h && !u }),
                   onClick: function () {
                       p.Ay.open(t.id);
                   },
                   tabIndex: l,
-                  "aria-label": j.intl.string(j.t["3gUsJb"]),
+                  "aria-label": T.intl.string(T.t["3gUsJb"]),
                   focusProps: { offset: 2 },
-                  children: (0, i.jsx)(c.SettingsIcon, { size: "xs", color: "currentColor", className: v.gE }),
+                  children: (0, i.jsx)(c.SettingsIcon, { size: "xs", color: "currentColor", className: j.gE }),
               }),
           });
 }
@@ -69,20 +76,20 @@ function D(e) {
             channel: t,
             isDefaultChannel: s = !1,
             locked: c,
-            tabIndex: m,
-            forceShowButtons: g,
+            tabIndex: g,
+            forceShowButtons: m,
             hasChannelInfo: p = !1,
         } = e,
         A = (0, a.bG)([b.A], () => b.A.getGuild(t.getGuildId())),
-        E = (0, a.bG)([I.A], () => I.A.getStageInstanceByChannel(t.id), [t.id]),
-        _ = (0, a.bG)([C.Ay], () => C.Ay.getActiveEventByChannel(t.id), [t.id]),
+        E = (0, a.bG)([_.A], () => _.A.getStageInstanceByChannel(t.id), [t.id]),
+        I = (0, a.bG)([C.Ay], () => C.Ay.getActiveEventByChannel(t.id), [t.id]),
         S = (0, a.bG)([y.A], () => (0, f.K)(y.A, A, t, E)),
         G = (0, a.bG)([], () =>
-            t?.type === T.rbe.GUILD_VOICE ? j.intl.string(j.t["EE+P0H"]) : j.intl.string(j.t["0jeAXt"]),
+            t?.type === v.rbe.GUILD_VOICE ? T.intl.string(T.t["EE+P0H"]) : T.intl.string(T.t["0jeAXt"]),
         ),
         L = l.useRef(null);
     if (c || !S || t.isModeratorReportChannel() || t.isThread()) return null;
-    let U = (0, i.jsx)(h.UserPlusIcon, { size: "xs", className: v.gE, "aria-hidden": !0, color: "currentColor" });
+    let U = (0, i.jsx)(h.UserPlusIcon, { size: "xs", className: j.gE, "aria-hidden": !0, color: "currentColor" });
     return (
         s &&
             (U = (0, i.jsx)(x.A, {
@@ -96,11 +103,11 @@ function D(e) {
             text: G,
             ariaHidden: !0,
             children: (0, i.jsx)(d.D, {
-                className: r()(v.Xs, { [v.Tf]: g, [v.bw]: p, [v.UI]: !p }),
+                className: r()(j.Xs, { [j.Tf]: m, [j.bw]: p, [j.UI]: !p }),
                 onClick: function () {
                     if (null != A) {
                         let e = N.A.getAllActiveStreams().filter(
-                            (e) => e.state !== T.XYD.ENDED && e.channelId === t.id,
+                            (e) => e.state !== v.XYD.ENDED && e.channelId === t.id,
                         );
                         (0, u.mM)(async () => {
                             let { default: l } = await Promise.all([
@@ -119,13 +126,13 @@ function D(e) {
                                     guild: A,
                                     channel: t,
                                     streamUserId: 1 === e.length ? e[0].ownerId : null,
-                                    source: T.PE1.GUILD_CHANNELS,
-                                    guildScheduledEvent: _,
+                                    source: v.PE1.GUILD_CHANNELS,
+                                    guildScheduledEvent: I,
                                 });
                         });
                     }
                 },
-                tabIndex: m,
+                tabIndex: g,
                 "aria-label": G,
                 focusProps: { offset: 2 },
                 children: U,
@@ -137,16 +144,16 @@ function M(e) {
     let { channel: t } = e;
     return (0, i.jsx)(o.m, {
         asContainer: !0,
-        text: j.intl.string(j.t["ROh4T+"]),
+        text: T.intl.string(T.t["ROh4T+"]),
         ariaHidden: !0,
         children: (0, i.jsx)(d.D, {
-            className: v.Xs,
+            className: j.Xs,
             onClick: function () {
                 (0, E.Ol)(t.guild_id, t.id);
             },
-            "aria-label": j.intl.string(j.t["ROh4T+"]),
+            "aria-label": T.intl.string(T.t["ROh4T+"]),
             focusProps: { offset: 2 },
-            children: (0, i.jsx)(m.XSmallIcon, { size: "xs", color: "currentColor", className: v.gE }),
+            children: (0, i.jsx)(g.XSmallIcon, { size: "xs", color: "currentColor", className: j.gE }),
         }),
     });
 }
@@ -154,23 +161,23 @@ function O(e) {
     let { channel: t } = e;
     return (0, i.jsx)(o.m, {
         asContainer: !0,
-        text: j.intl.string(j.t["N2c/Un"]),
+        text: T.intl.string(T.t["N2c/Un"]),
         ariaHidden: !0,
         children: (0, i.jsx)(d.D, {
-            className: v.Xs,
+            className: j.Xs,
             onClick: function () {
-                (0, E.jA)(t.guild_id, t.id, !0, { section: T.JJy.CHANNEL_LIST });
+                (0, E.jA)(t.guild_id, t.id, !0, { section: v.JJy.CHANNEL_LIST });
             },
-            "aria-label": j.intl.string(j.t["N2c/Un"]),
+            "aria-label": T.intl.string(T.t["N2c/Un"]),
             focusProps: { offset: 2 },
-            children: (0, i.jsx)(g.CheckmarkLargeIcon, { size: "xs", color: "currentColor", className: v.gE }),
+            children: (0, i.jsx)(m.CheckmarkLargeIcon, { size: "xs", color: "currentColor", className: j.gE }),
         }),
     });
 }
 class P extends l.PureComponent {
     static defaultProps = { isDefaultChannel: !1 };
-    renderEditButton() {
-        return (0, i.jsx)(R, { ...this.props });
+    renderEditButton(e) {
+        return (0, i.jsx)(R, { ...this.props, hoverOnly: e?.hoverOnly });
     }
     renderInviteButton() {
         return (0, i.jsx)(D, { ...this.props });
