@@ -638,7 +638,7 @@ var eX = n(435558),
     e4 = n(620632),
     e2 = n(73153);
 let e8 = {};
-class e3 extends m.Ay.Store {
+class e5 extends m.Ay.Store {
     static displayName = "DiscoverableGuildsStore";
     initialize() {
         this.waitFor(eb.default);
@@ -664,7 +664,7 @@ class e3 extends m.Ay.Store {
         });
     }
 }
-let e5 = new e3(e2.h, {
+let e3 = new e5(e2.h, {
     DISCOVERABLE_GUILDS_FETCH_START: function (e) {
         let { guildIds: t } = e;
         for (let e of t)
@@ -689,14 +689,14 @@ let te = [];
 function tt(e) {
     return e1.A.getGame(e)?.communityGuildIds ?? te;
 }
-let tn = (0, m.UT)(e5, {
+let tn = (0, m.UT)(e3, {
     getQueryId: (e) => (tt(e).length > 0 ? `game-community-guilds/${e}` : null),
-    get: (e) => e5.getGuilds(tt(e)),
+    get: (e) => e3.getGuilds(tt(e)),
     load: async (e) => {
         let t = tt(e);
         t.length > 0 &&
             (await (async function (e) {
-                let t = e5.getStaleGuildIds(e),
+                let t = e3.getStaleGuildIds(e),
                     n = new Set();
                 for (let t of e) {
                     let e = e9.get(t);
@@ -1281,7 +1281,7 @@ var t$ = n(707554),
 let t4 = "1552821538409939044";
 var t2 = n(175213);
 let t8 = n(892799);
-function t3(e) {
+function t5(e) {
     let { ref: t } = e,
         { game: n } = W(),
         l = (function (e) {
@@ -1303,7 +1303,7 @@ function t3(e) {
               ],
           });
 }
-function t5() {
+function t3() {
     let { game: e } = W(),
         t = (e.genres ?? []).map(t0.du).join(", ");
     return (0, tu.uJ)(t) ? null : (0, r.jsx)(Y.E, { variant: "body-md/normal", color: "text-muted", children: t });
@@ -1381,7 +1381,7 @@ let nt = function () {
                                 }),
                         ],
                     }),
-                    (0, r.jsx)(t5, {}),
+                    (0, r.jsx)(t3, {}),
                 ],
             }),
         ],
@@ -2003,13 +2003,13 @@ let n8 = {
             buildUrl: (e) => `https://${n4.SX["0"]}/store/apps/details?id=${encodeURIComponent(e)}`,
         },
     },
-    n3 = new Set(
+    n5 = new Set(
         Object.values(n8).flatMap((e) => {
             let { websiteCategories: t } = e;
             return t;
         }),
     );
-function n5(e, t) {
+function n3(e, t) {
     let n;
     return (
         (function (e, t) {
@@ -2238,10 +2238,10 @@ let lR = function () {
         u = s.useMemo(() => {
             let t = e.websites.filter((e) => {
                     let { category: t } = e;
-                    return n4.pF.includes(t) && !n3.has(t);
+                    return n4.pF.includes(t) && !n5.has(t);
                 }),
                 n = Object.values(n8)
-                    .map((t) => n5(e, t))
+                    .map((t) => n3(e, t))
                     .filter(eN.Vq);
             return t.sort((e, t) => n4.pF.indexOf(e.category) - n4.pF.indexOf(t.category)).concat(n);
         }, [e]),
@@ -2495,7 +2495,7 @@ function lP(e) {
 var lD = n(80687),
     lV = n(248643),
     lG = n(256905),
-    l_ = n(383055),
+    l_ = n(951856),
     lW = n(191096),
     lF = n(90721),
     lU = n(371794),
@@ -2835,11 +2835,11 @@ function l2(e, t, n) {
     return l4.vI.OVERWHELMINGLY_NEGATIVE;
 }
 var l8 = n(792216);
-let l3 = {
+let l5 = {
     appStore: { getTitle: () => es.intl.string(es.t.LVy7Ug), action: k.Ws.AppStoreReviews },
     googlePlay: { getTitle: () => es.intl.string(es.t.V6rllO), action: k.Ws.GooglePlayReviews },
 };
-function l5(e) {
+function l3(e) {
     switch (e) {
         case l4.vI.NO_USER_REVIEWS:
             return "text-subtle";
@@ -2938,7 +2938,7 @@ function ii(e) {
         { trackAction: o } = W(),
         c = (0, lf.A)(),
         u = l2(l, i, "recent" === a),
-        d = l5(u),
+        d = l3(u),
         m = s.useCallback(() => {
             (o(k.Ws.SteamReviews), c(t));
         }, [c, o, t]);
@@ -3059,7 +3059,7 @@ function ia(e) {
                         d
                             ? (0, r.jsx)(Y.E, {
                                   variant: "body-xs/medium",
-                                  color: l5(l4.vI.NO_USER_REVIEWS),
+                                  color: l3(l4.vI.NO_USER_REVIEWS),
                                   children: es.intl.string(es.t["0xYzpO"]),
                               })
                             : null,
@@ -3180,7 +3180,7 @@ let io = function () {
                 primarySteamRating: r ? n?.localizedRating : n?.rating,
                 primarySteamRatingCount: r ? n?.localizedRatingCount : n?.ratingCount,
                 primarySteamTitleKey: r ? es.t["aWb+V4"] : es.t["8e4LiB"],
-                mobileStoreReviews: Object.entries(l3).flatMap((t) => {
+                mobileStoreReviews: Object.entries(l5).flatMap((t) => {
                     var n;
                     let l,
                         i,
@@ -3189,7 +3189,7 @@ let io = function () {
                         o = s?.rating,
                         c = s?.ratingCount;
                     if (null == o || null == c) return [];
-                    let u = n5(e, n8[a]);
+                    let u = n3(e, n8[a]);
                     return null != u
                         ? [
                               ((n = u.url),
@@ -3631,8 +3631,8 @@ let iZ = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/,
     i4 = RegExp(`(${i1.source})`),
     i2 = RegExp(`${/[\u0000-\u001f\u007f]/.source}|${i1.source}`),
     i8 = /[\p{M}\p{Default_Ignorable_Code_Point}]/gu,
-    i3 = new Set(["subject", "body"]),
-    i5 = /https?:\/\//i,
+    i5 = new Set(["subject", "body"]),
+    i3 = /https?:\/\//i,
     i6 = /\b(https?)(?::[/\\]+|[/\\]{2,})/gi,
     i9 = String.raw`https?:\/\/[^\s<]+[^<.,:;"'\]\s]`,
     i7 = RegExp(`^(${i9})`, "i"),
@@ -3785,7 +3785,7 @@ function ad(e, t) {
         ? n
         : t || "mailto:" !== n.protocol
           ? void 0
-          : Array.from(n.searchParams.keys()).every((e) => i3.has(e.toLowerCase()))
+          : Array.from(n.searchParams.keys()).every((e) => i5.has(e.toLowerCase()))
             ? n
             : void 0;
 }
@@ -3935,7 +3935,7 @@ function aN(e) {
                             var a;
                             let n = r.replace(i0, "");
                             "" !== n &&
-                                ((a = e[l]), null != a.link ? "" !== a.link : t && (i5.test(n) || n.includes("]("))) &&
+                                ((a = e[l]), null != a.link ? "" !== a.link : t && (i3.test(n) || n.includes("]("))) &&
                                 i.add(s);
                         }
                     }),
@@ -3960,7 +3960,7 @@ function aN(e) {
               ? (function (e, t, n) {
                     let l = t.text.includes("["),
                         i = n && t.text.includes("](");
-                    (!i || l) && (i || i5.test(t.text))
+                    (!i || l) && (i || i3.test(t.text))
                         ? (function e(t, n, l) {
                               if (Array.isArray(n)) for (let i of n) e(t, i, l);
                               else
@@ -4532,8 +4532,8 @@ let a2 = s.memo(function (e) {
     });
 });
 var a8 = n(881698),
-    a3 = n(928550),
-    a5 = n(404598),
+    a5 = n(928550),
+    a3 = n(404598),
     a6 = n(414499),
     a9 = n(359549),
     a7 = n(139286),
@@ -4542,8 +4542,8 @@ function rt(e) {
     let { onCloudPlayClick: t, analyticsLocations: n } = e,
         { closeModal: l, trackAction: i } = W();
     (0, a7.A)({
-        name: a5.ImpressionNames.CLOUD_PLAY_CTA,
-        type: a5.ImpressionTypes.VIEW,
+        name: a3.ImpressionNames.CLOUD_PLAY_CTA,
+        type: a3.ImpressionTypes.VIEW,
         properties: { location_stack: n },
     });
     let a = s.useCallback(() => {
@@ -4577,8 +4577,8 @@ function ri(e) {
     let { analyticsLocations: t } = e,
         { game: n } = W(),
         l = (0, a8.A)(n.linkedApplications)?.id,
-        [i] = (0, a3.L_)(n.getOfficialApplicationId()),
-        [a] = (0, a3.L_)(n.id),
+        [i] = (0, a5.L_)(n.getOfficialApplicationId()),
+        [a] = (0, a5.L_)(n.id),
         { showsStoreLinks: s } = iF(n);
     return (0, r.jsxs)("div", {
         className: u()(rl.pz, aJ.fi, s ? rl.FJ : rl.dg),
@@ -4619,7 +4619,7 @@ function rr(e) {
         }, []);
     return (0, r.jsxs)(r.Fragment, {
         children: [
-            (0, r.jsx)(t3, { ref: o }),
+            (0, r.jsx)(t5, { ref: o }),
             (0, r.jsxs)(e$.Ch, {
                 ref: c,
                 className: ra.XG,

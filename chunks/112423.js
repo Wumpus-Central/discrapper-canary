@@ -135,7 +135,7 @@ var ec = t(310784),
     em = t(654107),
     ex = t(976397),
     eh = t(619517),
-    ep = t(383055),
+    ep = t(951856),
     eb = t(549100);
 function ej(e) {
     return (0, ep.$o)({ ...e, className: eb.tN, mediaPlayerClassName: eb.yf });
@@ -658,13 +658,13 @@ function ez(e) {
                     analyticsContext: A,
                 }));
         }, [eu, Q, eK, Z, A]),
-        e5 = s.useCallback(() => {
+        e9 = s.useCallback(() => {
             eK(ew.Jq.WISHLIST_BUTTON);
         }, [eK]),
-        e7 = s.useCallback(() => {
+        e5 = s.useCallback(() => {
             (0, J.G)({ applicationId: d });
         }, [d]),
-        e9 = s.useCallback(() => {
+        e7 = s.useCallback(() => {
             (eK(ew.Jq.VISIT_SHOP), (0, j.s7)(), null != l ? l() : (0, J.default)({ applicationId: d }));
         }, [d, eK, l]),
         e8 = s.useCallback(() => {
@@ -683,8 +683,8 @@ function ez(e) {
             children: [
                 !m &&
                     (0, n.jsxs)(eW, {
-                        onClick: e9,
-                        onMouseDown: e7,
+                        onClick: e7,
+                        onMouseDown: e5,
                         ariaLabel: ee.intl.string(ee.t["+v/1Dk"]),
                         className: eG.gW,
                         children: [
@@ -704,7 +704,7 @@ function ez(e) {
                                 sku: eu,
                                 isCardHovered: !0,
                                 className: a()(eG.jU, eG.ij),
-                                trackButtonClick: e5,
+                                trackButtonClick: e9,
                                 variant: K ? "secondary" : "overlay-secondary",
                                 location: "social_layer_storefront_product_details_modal",
                             }),

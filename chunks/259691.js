@@ -37,7 +37,7 @@ n.d(
                               return;
                           }
                           (0, s.R)({
-                              items: [{ type: "IMAGE", url: e, alt: i.name, onDownload: (0, p.B)(n, i.id) }],
+                              items: [{ type: "IMAGE", url: e, alt: i.name, onDownload: (0, p.B0)(n, i.id) }],
                               startingIndex: 0,
                               shouldHideMediaOptions: !0,
                               location: "ConjureChat",

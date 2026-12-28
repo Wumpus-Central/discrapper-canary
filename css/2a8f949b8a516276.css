@@ -1,0 +1,292 @@
+.container_ZAj6Eb,
+.mediaStack_ZAj6Eb {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-width: 100%;
+    min-width: 0
+}
+
+.imageSingle_ZAj6Eb {
+    max-width: min(100%, 400px);
+    position: relative;
+    width: -moz-fit-content;
+    width: fit-content
+}
+
+.imageSingleCompact_ZAj6Eb {
+    max-width: min(100%, 280px)
+}
+
+.imageGrid_ZAj6Eb {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: min(100%, 440px);
+    width: 100%
+}
+
+.imageGridThree_ZAj6Eb {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+
+.imageGridCompact_ZAj6Eb {
+    max-width: min(100%, 320px)
+}
+
+.imageCard_ZAj6Eb {
+    background: var(--background-mod-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    display: block;
+    position: relative
+}
+
+.imageCardTile_ZAj6Eb {
+    aspect-ratio: 4/3
+}
+
+.imageButton_ZAj6Eb {
+    border-radius: inherit;
+    cursor: pointer;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    width: 100%
+}
+
+.imageSingleImg_ZAj6Eb {
+    display: block;
+    height: auto;
+    max-height: 300px;
+    max-width: min(100%, 400px);
+    -o-object-fit: contain;
+    object-fit: contain;
+    width: auto
+}
+
+.imageSingleImgCompact_ZAj6Eb {
+    max-height: 180px;
+    max-width: min(100%, 280px)
+}
+
+.imageTileImg_ZAj6Eb {
+    display: block;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
+.imageSkeleton_ZAj6Eb {
+    background: var(--background-mod-subtle);
+    height: 150px;
+    width: 240px
+}
+
+.imageSkeletonCompact_ZAj6Eb {
+    height: 112px;
+    width: 180px
+}
+
+.imageSkeletonTile_ZAj6Eb {
+    background: var(--background-mod-subtle);
+    height: 100%;
+    width: 100%
+}
+
+.imageActions_ZAj6Eb {
+    inset-inline-end: var(--space-8);
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: var(--space-8);
+    transition: opacity .12s ease;
+    z-index: 2
+}
+
+.imageCard_ZAj6Eb:focus-within .imageActions_ZAj6Eb,
+.imageCard_ZAj6Eb:hover .imageActions_ZAj6Eb,
+.videoCard_ZAj6Eb:focus-within .imageActions_ZAj6Eb,
+.videoCard_ZAj6Eb:hover .imageActions_ZAj6Eb {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.reduce-motion .imageActions_ZAj6Eb {
+    transition: none
+}
+
+.audioAttachment_ZAj6Eb {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: min(100%, 432px);
+    min-width: 0;
+    width: 100%
+}
+
+.audioAttachmentCompact_ZAj6Eb {
+    max-width: min(100%, 320px)
+}
+
+.audioHeader_ZAj6Eb {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    justify-content: space-between;
+    min-width: 0;
+    padding-inline: var(--space-4)
+}
+
+.audioName_ZAj6Eb,
+.videoDeferredName_ZAj6Eb {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.audioHeaderMeta_ZAj6Eb {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-4)
+}
+
+.mediaDownloadButton_ZAj6Eb {
+    align-items: center;
+    border-radius: var(--radius-xs);
+    color: var(--interactive-text-default);
+    cursor: pointer;
+    display: inline-flex;
+    height: var(--space-24);
+    justify-content: center;
+    width: var(--space-24)
+}
+
+.mediaDownloadButton_ZAj6Eb:hover {
+    background: var(--interactive-background-hover);
+    color: var(--interactive-text-hover)
+}
+
+.audioPlayerHost_ZAj6Eb {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%
+}
+
+.audioDeferredPill_ZAj6Eb,
+.audioPlaceholderPill_ZAj6Eb {
+    align-items: center;
+    background: var(--background-mod-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-round);
+    box-sizing: border-box;
+    display: flex;
+    height: 50px;
+    width: 100%
+}
+
+.audioPlaceholderPill_ZAj6Eb {
+    justify-content: center
+}
+
+.audioDeferredPill_ZAj6Eb {
+    cursor: pointer;
+    gap: var(--space-10);
+    padding: 0 var(--space-12)
+}
+
+.audioDeferredPill_ZAj6Eb:hover {
+    background: var(--background-mod-normal)
+}
+
+.audioDeferredBadge_ZAj6Eb {
+    align-items: center;
+    background: var(--background-mod-strong);
+    border-radius: var(--radius-round);
+    color: var(--icon-strong);
+    display: inline-flex;
+    flex-shrink: 0;
+    height: var(--space-32);
+    justify-content: center;
+    width: var(--space-32)
+}
+
+.videoCard_ZAj6Eb {
+    background: var(--background-mod-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    display: block;
+    max-width: min(100%, 400px);
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.videoCardCompact_ZAj6Eb {
+    max-width: min(100%, 280px)
+}
+
+.videoPlayerStage_ZAj6Eb {
+    aspect-ratio: 16/9;
+    background: var(--background-surface-high);
+    display: flex;
+    max-height: 300px;
+    min-height: 0;
+    min-width: 0;
+    width: 100%
+}
+
+.videoPlayerStageCompact_ZAj6Eb {
+    max-height: 180px
+}
+
+.videoDeferredTrigger_ZAj6Eb,
+.videoPlaceholder_ZAj6Eb {
+    align-items: center;
+    background: var(--background-mod-subtle);
+    display: flex;
+    height: 160px;
+    justify-content: center;
+    width: 100%
+}
+
+.videoPlaceholderCompact_ZAj6Eb {
+    height: 120px
+}
+
+.videoDeferredTrigger_ZAj6Eb {
+    box-sizing: border-box;
+    cursor: pointer;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-12)
+}
+
+.videoDeferredTrigger_ZAj6Eb:hover {
+    background: var(--background-mod-normal)
+}
+
+.videoDeferredPlayBadge_ZAj6Eb {
+    align-items: center;
+    background: var(--background-mod-strong);
+    border-radius: var(--radius-round);
+    color: var(--icon-strong);
+    display: inline-flex;
+    height: var(--space-40);
+    justify-content: center;
+    width: var(--space-40)
+}
+
+.pills_ZAj6Eb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    max-width: 100%;
+    min-width: 0
+}
+
+/*# sourceMappingURL=2a8f949b8a516276.css.map*/
