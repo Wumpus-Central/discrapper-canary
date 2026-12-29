@@ -562,7 +562,7 @@ section>.headerCollapsed_62dgo7 {
 .iconButton__y8rI_ {
     background: transparent;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-xs);
     box-sizing: border-box;
     color: var(--interactive-text-default);
     cursor: pointer;
@@ -728,4 +728,4 @@ section>.headerCollapsed_62dgo7 {
     width: var(--space-20)
 }
 
-/*# sourceMappingURL=d7e27b8e75cae138.css.map*/
+/*# sourceMappingURL=80776205563be422.css.map*/

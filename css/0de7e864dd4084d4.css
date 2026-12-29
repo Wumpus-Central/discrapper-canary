@@ -38,7 +38,7 @@
     align-items: center;
     background: transparent;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-xs);
     color: var(--interactive-text-default);
     cursor: pointer;
     display: inline-flex;
@@ -341,4 +341,4 @@
     width: var(--space-16)
 }
 
-/*# sourceMappingURL=32e205f5c1c09f81.css.map*/
+/*# sourceMappingURL=0de7e864dd4084d4.css.map*/

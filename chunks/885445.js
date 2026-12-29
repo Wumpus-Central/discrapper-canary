@@ -11603,7 +11603,7 @@ let dl = o.memo(function (e) {
                         es
                             ? (0, u.jsx)("div", {
                                   className: c9.fF,
-                                  children: (0, u.jsx)(c8.A, { type: "submit", disabled: !eT }),
+                                  children: (0, u.jsx)(c8.A, { type: "submit", shape: "square", disabled: !eT }),
                               })
                             : null,
                     ],

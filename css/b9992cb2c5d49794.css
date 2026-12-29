@@ -15,6 +15,10 @@
     width: var(--space-32)
 }
 
+.square_N50qxh {
+    border-radius: var(--radius-xs)
+}
+
 .button_N50qxh:hover:not(:disabled) {
     background-image: linear-gradient(var(--background-mod-subtle), var(--background-mod-subtle))
 }
@@ -42,4 +46,4 @@
     transition: none
 }
 
-/*# sourceMappingURL=75b763376740e94f.css.map*/
+/*# sourceMappingURL=b9992cb2c5d49794.css.map*/

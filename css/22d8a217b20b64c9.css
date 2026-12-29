@@ -158,7 +158,7 @@
     align-items: center;
     background: transparent;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-xs);
     color: var(--interactive-text-default);
     cursor: pointer;
     display: inline-flex;
@@ -662,4 +662,4 @@
     list-style-type: disc
 }
 
-/*# sourceMappingURL=4621c6b06f368684.css.map*/
+/*# sourceMappingURL=22d8a217b20b64c9.css.map*/
