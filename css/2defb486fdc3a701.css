@@ -117,7 +117,12 @@
 
 .title_aJHRQn {
     align-items: center;
-    gap: var(--space-10)
+    gap: var(--space-6)
+}
+
+.privateIcon_aJHRQn {
+    color: var(--icon-muted);
+    flex: none
 }
 
 .caption_aJHRQn,
@@ -387,4 +392,4 @@
     transition: none
 }
 
-/*# sourceMappingURL=458ef53222f355b3.css.map*/
+/*# sourceMappingURL=2defb486fdc3a701.css.map*/

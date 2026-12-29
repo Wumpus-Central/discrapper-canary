@@ -1003,6 +1003,7 @@ function e2(e) {
             running: !0 === e.running,
             project: e.project ?? null,
             removed: !0 === e.removed,
+            updatedAt: e.updated_at ?? null,
         });
     }),
     e$(["APPLICATION_FRAME_UPDATE"], (e) => {
@@ -1023,6 +1024,7 @@ function e2(e) {
             body: e.body,
             nonce: e.nonce ?? null,
             badgeCount: e.badge_count ?? null,
+            updatedAt: e.updated_at ?? null,
         });
     }),
     ez(
@@ -2075,8 +2077,8 @@ let e4 = window.DiscordNative;
 Y.dispatcher.getDispatchHandler = function (e) {
     return eK[e];
 };
-let e5 = new u.A("ConnectionStore"),
-    e8 = 0,
+let e8 = new u.A("ConnectionStore"),
+    e5 = 0,
     e7 = null,
     e9 = !0,
     te = null,
@@ -2113,23 +2115,23 @@ class ts extends a.Ay.Store {
         return Y.isSessionEstablished() || __OVERLAY__;
     }
     lastTimeConnectedChanged() {
-        return e8;
+        return e5;
     }
 }
 let tl = new ts(l.h, {
     START_SESSION: function () {
         return Y.isClosed()
-            ? (e5.verbose("Socket is reconnecting because of starting new session"), Y.connect())
-            : (e5.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
+            ? (e8.verbose("Socket is reconnecting because of starting new session"), Y.connect())
+            : (e8.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
     },
     LOGIN_SUCCESS: function () {
         return (
-            e5.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
+            e8.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
             !!Y.isSessionEstablished() && (Y.close(), Y.connect())
         );
     },
     LOGOUT: function (e) {
-        (e.isSwitchingAccount && K.handleAccountSwitch(), e5.verbose("Closing socket because of logout"), Y.close());
+        (e.isSwitchingAccount && K.handleAccountSwitch(), e8.verbose("Closing socket because of logout"), Y.close());
     },
     CLEAR_CACHES: function (e) {
         return (
@@ -2142,7 +2144,7 @@ let tl = new ts(l.h, {
     },
     CONNECTION_OPEN: (e) => {
         !(async function (e) {
-            ((e8 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
+            ((e5 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
             let t = {},
                 n = s.w.get("discord_update_restart_timestamp"),
                 i = null != n && Date.now() - parseInt(n, 10) < 3e5;
@@ -2175,7 +2177,7 @@ let tl = new ts(l.h, {
         tt = null;
     },
     CONNECTION_CLOSED: function () {
-        (e5.verbose("connection closed dispatched"), (e8 = Date.now()));
+        (e8.verbose("connection closed dispatched"), (e5 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
         if ((e.context === e6.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && tn(), e.state !== V.S7L.DISCONNECTED))
@@ -2198,7 +2200,7 @@ let tl = new ts(l.h, {
             if (h.default.getId() !== t.userId) return e;
             if (t.sessionId === e7) {
                 if (null != tt)
-                    return (e5.verbose("Ignoring voice state for own session due to VSU lock on channel:", tt), e);
+                    return (e8.verbose("Ignoring voice state for own session due to VSU lock on channel:", tt), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });
             } else {
                 if (t.guildId !== $.guildId) return e;

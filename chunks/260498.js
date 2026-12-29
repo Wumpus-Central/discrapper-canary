@@ -129,7 +129,14 @@ class U extends i.Ay.Store {
         return null != e && null != this.findProjectByApplicationId(e);
     }
 }
-let w = new U(r.h, {
+function w(e, t) {
+    if (null == t) return e;
+    let n = Date.parse(t);
+    if (Number.isNaN(n)) return e;
+    let i = null != e.updated_at ? Date.parse(e.updated_at) : 0 / 0;
+    return !Number.isNaN(i) && n <= i ? e : { ...e, updated_at: t };
+}
+let G = new U(r.h, {
     LOGOUT: function () {
         if (
             (O++,
@@ -181,7 +188,11 @@ let w = new U(r.h, {
             r = new Set(t.map((e) => e.id));
         for (let [e, t] of d)
             !(r.has(e) || A.has(e)) && (l(t) || (null != n && t.guild_id === n)) && (d.delete(e), I.delete(e));
-        for (let e of t) C(e.id, i) || ((null != d.get(e.id) && N(e.id, i)) || d.set(e.id, e), A.delete(e.id));
+        for (let e of t) {
+            if (C(e.id, i)) continue;
+            let t = d.get(e.id);
+            ((null != t && N(e.id, i)) || d.set(e.id, w(e, t?.updated_at)), A.delete(e.id));
+        }
         for (let e of ((function (e) {
             for (let t of e) !0 === t.running ? I.add(t.id) : I.delete(t.id);
         })(t),
@@ -213,16 +224,32 @@ let w = new U(r.h, {
         m = t;
     },
     CONJURE_PROJECT_UPDATE: function (e) {
-        let { projectId: t, running: n, project: i, removed: r } = e;
+        let { projectId: t, running: n, project: i, removed: r, updatedAt: a } = e;
         if (r) return !1;
-        if (null != i) d.set(i.id, i);
-        else if (h.has(t) && I.has(t) === n) return !1;
+        let s = !1;
+        if (null != i) {
+            let e = d.get(i.id);
+            (d.set(i.id, w(i, e?.updated_at)), (s = !0));
+        } else {
+            let e = d.get(t);
+            if (null != e) {
+                let n = w(e, a);
+                n !== e && (d.set(t, n), (s = !0));
+            }
+        }
+        if (!s && h.has(t) && I.has(t) === n) return !1;
         (h.add(t), n ? I.add(t) : I.delete(t));
     },
     CONJURE_TURN_SETTLED: function (e) {
-        let { projectId: t } = e;
-        if (h.has(t)) return !1;
-        h.add(t);
+        let { projectId: t, updatedAt: n } = e,
+            i = !1;
+        h.has(t) || (h.add(t), (i = !0));
+        let r = d.get(t);
+        if (null != r) {
+            let e = w(r, n);
+            e !== r && (d.set(t, e), (i = !0));
+        }
+        return i;
     },
     CONNECTION_OPEN: function () {
         if (0 === I.size) return !1;
@@ -239,7 +266,8 @@ let w = new U(r.h, {
     CONJURE_PROJECT_UPDATE_SUCCESS: function (e) {
         let { project: t, saved: n, savesCompletedAtRequest: i } = e;
         if (C(t.id, i) || N(t.id, i)) return !1;
-        (d.set(t.id, t), !0 === n && T.set(t.id, ++g));
+        let r = d.get(t.id);
+        (d.set(t.id, w(t, r?.updated_at)), !0 === n && T.set(t.id, ++g));
     },
     CONJURE_PROJECT_INTEGRATION_STATUS_UPDATE: function (e) {
         let { projectId: t, integrationStatus: n } = e;
@@ -290,7 +318,7 @@ n.d(
     t,
     {},
     {
-        Ay: w,
+        Ay: G,
         H_: function (e) {
             return !(0, s.Um)(e) && (l(e) || o(e) || (0, s.XE)(e));
         },

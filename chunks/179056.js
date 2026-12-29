@@ -44,7 +44,7 @@ function U() {
         s = t.useMemo(() => (0, O.H)().slice(0, 10), []),
         { busy: i, promptBoxProps: a, importInput: d, addDroppedFiles: u, copyPrompt: o } = (0, Q.A)(null),
         { ref: j, columns: x } = (0, F.A)(),
-        { personal: h } = (0, E.A)(""),
+        { personal: h } = (0, E.Ay)(""),
         U = (0, f.bG)([w.Ay], () => w.Ay.getOwnedProjectsFetchState()),
         X = (0, B.A)(o, e);
     return (0, n.jsx)("div", {

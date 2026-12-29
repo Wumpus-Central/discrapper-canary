@@ -1,65 +1,70 @@
-l.d(t, { default: () => eu });
+l.d(t, { default: () => eh });
 var n = l(477900),
     r = l(582128),
     s = l(503698),
     i = l.n(s),
     a = l(116903),
     o = l(305866),
-    c = l(315629),
-    u = l(534514),
+    u = l(315629),
+    c = l(534514),
     d = l(683438),
     f = l(43990),
     j = l(307301),
     h = l(866665),
     p = l(408278),
-    m = l(26430),
-    x = l(95362),
-    g = l(381991),
-    v = l(855986),
-    C = l(711014),
-    y = l(287809),
-    A = l(615890),
-    b = l(218866),
-    k = l(352571),
-    N = l(243065),
-    w = l(860770),
-    E = l(233470),
-    S = l(260498),
-    I = l(152367),
-    P = l(366010),
-    L = l(38021),
-    U = l(950305),
-    z = l(404778),
+    g = l(26430),
+    m = l(95362),
+    x = l(381991),
+    C = l(855986),
+    v = l(617617),
+    y = l(711014),
+    A = l(287809),
+    b = l(277867),
+    k = l(281091),
+    w = l(260498),
+    N = l(189714),
+    E = l(218866),
+    S = l(738601),
+    I = l(352571),
+    P = l(313537),
+    D = l(243065),
+    L = l(860770),
+    M = l(233470),
+    U = l(152367),
+    _ = l(366010),
+    K = l(38021),
+    z = l(950305),
+    O = l(404778),
     R = l(682163),
-    _ = l(976860),
-    K = l(71393),
-    O = l(89310),
-    D = l(900797),
-    F = l(847374),
-    G = l(939249),
-    M = l(834730),
-    V = l(215380),
-    q = l(146587),
-    H = l(5127);
-function T(e) {
+    F = l(976860),
+    G = l(71393),
+    T = l(89310),
+    V = l(900797),
+    q = l(847374),
+    H = l(939249),
+    X = l(834730),
+    J = l(215380),
+    B = l(146587),
+    Z = l(5127);
+function W(e) {
     let { expanded: t, onClick: l } = e,
-        r = t ? D.ChevronSmallUpIcon : F.ChevronSmallDownIcon;
-    return (0, n.jsxs)(G.D, {
-        className: i()(H.ap, H.jP),
+        r = t ? V.ChevronSmallUpIcon : q.ChevronSmallDownIcon;
+    return (0, n.jsxs)(H.D, {
+        className: i()(Z.ap, Z.jP),
         "aria-expanded": t,
         onClick: l,
         children: [
-            (0, n.jsx)("span", { className: H.DW, children: (0, n.jsx)(r, { size: "sm", color: "currentColor" }) }),
-            (0, n.jsx)(M.E, {
+            (0, n.jsx)("span", { className: Z.DW, children: (0, n.jsx)(r, { size: "sm", color: "currentColor" }) }),
+            (0, n.jsx)(X.E, {
                 variant: "body-md/medium",
                 color: "none",
-                children: q.intl.string(t ? V.default["ErYwU+"] : V.default.RnfkKs),
+                children: B.intl.string(t ? J.default["ErYwU+"] : J.default.RnfkKs),
             }),
         ],
     });
 }
-var X = l(459501);
-function J(e) {
+var $ = l(459501);
+function Q(e) {
     let { projects: t, pageSize: l, ...s } = e,
         {
             visibleItems: i,
@@ -92,147 +97,148 @@ function J(e) {
         })(t, l);
     return (0, n.jsxs)(n.Fragment, {
         children: [
-            (0, n.jsx)(X.A, { listRef: a, projects: i, ...s }),
-            null != o ? (0, n.jsx)(T, { expanded: !1, onClick: o }) : null,
+            (0, n.jsx)($.A, { listRef: a, projects: i, ...s }),
+            null != o ? (0, n.jsx)(W, { expanded: !1, onClick: o }) : null,
         ],
     });
 }
-var B = l(602991),
-    Z = l(751841),
-    W = l(539606),
-    $ = l(814019),
-    Q = l(141513),
-    Y = l(652215),
-    ee = l(746080),
-    et = l(313537),
-    el = l(891743);
-let en = "conjure-title-bar-popover";
-function er(e) {
+var Y = l(602991),
+    ee = l(751841),
+    et = l(539606),
+    el = l(814019),
+    en = l(141513),
+    er = l(652215),
+    es = l(746080),
+    ei = l(891743);
+let ea = "conjure-title-bar-popover";
+function eo(e) {
     let { groupGuildId: t, ...l } = e,
-        s = r.useCallback((e) => (0, n.jsx)(B.S, { project: e, guildId: t ?? (0, et.fL)(e) }), [t]),
-        i = r.useCallback((e, l) => (0, B.V)(e, l, t ?? (0, et.fL)(l)), [t]);
-    return (0, n.jsx)(J, {
+        s = r.useCallback((e) => (0, n.jsx)(Y.S, { project: e, guildId: t ?? (0, P.fL)(e) }), [t]),
+        i = r.useCallback((e, l) => (0, Y.V)(e, l, t ?? (0, P.fL)(l)), [t]);
+    return (0, n.jsx)(Q, {
         ...l,
         wide: !0,
         renderProjectActions: s,
         onProjectContextMenu: i,
         pageSize: 5,
-        listNavigatorId: en,
+        listNavigatorId: ea,
     });
 }
-function es(e) {
+function eu(e) {
     let { projects: t, onNavigate: l } = e,
-        s = (0, v.bG)([y.default], () => y.default.getCurrentUser()?.id),
-        i = r.useCallback((e) => null == (0, et.fL)(e) && e.owner_user_id === s, [s]),
+        s = (0, C.bG)([A.default], () => A.default.getCurrentUser()?.id),
+        i = r.useCallback((e) => null != s && e.owner_user_id === s, [s]),
         a = r.useCallback(
             (e) => {
                 l();
-                let t = (0, et.fL)(e);
-                (0, _.pX)(null != t && null != K.A.getGuild(t) ? (0, Z.Oj)(t, e.id) : (0, Z.hU)(e.id), {
+                let t = (0, P.fL)(e);
+                (0, F.pX)(null != t && null != G.A.getGuild(t) ? (0, ee.Oj)(t, e.id) : (0, ee.hU)(e.id), {
                     state: { conjureEntryPoint: "project_list" },
                 });
             },
             [l],
         );
-    return (0, n.jsx)($.m, {
-        title: q.intl.string(V.default.iKycVJ),
+    return (0, n.jsx)(el.m, {
+        title: B.intl.string(J.default.iKycVJ),
         icon: (0, n.jsx)("span", {
-            className: el.iA,
-            children: (0, n.jsx)(I.MagicWandIcon, { size: "xs", color: "currentColor" }),
+            className: ei.iA,
+            children: (0, n.jsx)(U.MagicWandIcon, { size: "xs", color: "currentColor" }),
         }),
-        children: (0, n.jsx)(er, { projects: t, onSelect: a, hideOwner: i, showServer: !0 }),
+        children: (0, n.jsx)(eo, { projects: t, onSelect: a, hideOwner: i, showServer: !0 }),
     });
 }
-function ei(e) {
+function ec(e) {
     let { guildId: t, projects: l, forceExpanded: s, onNavigate: i } = e,
-        a = (0, v.bG)([K.A], () => K.A.getGuild(t)),
-        o = null != a,
-        c = r.useCallback(() => {
+        a = (0, C.bG)([G.A], () => G.A.getGuild(t)),
+        o = (0, C.bG)([A.default], () => A.default.getCurrentUser()?.id),
+        u = r.useCallback((e) => null != o && e.owner_user_id === o, [o]),
+        c = null != a,
+        d = r.useCallback(() => {
             (i(),
-                (0, O.f)(),
+                (0, T.f)(),
                 (function (e, t) {
                     let { navigationReplace: l } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                        n = ee.VV.CONJURE,
-                        r = null == t ? Y.BVt.CHANNEL(e, n) : Y.BVt.CHANNEL(e, n, t);
-                    null == l ? (0, _.pX)(r) : (0, _.pX)(r, { navigationReplace: l });
+                        n = es.VV.CONJURE,
+                        r = null == t ? er.BVt.CHANNEL(e, n) : er.BVt.CHANNEL(e, n, t);
+                    null == l ? (0, F.pX)(r) : (0, F.pX)(r, { navigationReplace: l });
                 })(t));
         }, [t, i]),
-        u = r.useCallback(
+        f = r.useCallback(
             (e) => {
                 (i(),
-                    (0, _.pX)(o ? (0, Z.Oj)(t, e.id) : (0, Z.hU)(e.id), {
+                    (0, F.pX)(c ? (0, ee.Oj)(t, e.id) : (0, ee.hU)(e.id), {
                         state: { conjureEntryPoint: "project_list" },
                     }));
             },
-            [o, t, i],
+            [c, t, i],
         );
-    return (0, n.jsx)($.A, {
+    return (0, n.jsx)(el.A, {
         groupKey: t,
-        title: a?.name ?? q.intl.string(V.default["6bhivN"]),
+        title: a?.name ?? B.intl.string(J.default["6bhivN"]),
         icon:
             null != a
-                ? (0, n.jsx)(R.Ay, { guild: a, size: R.Ay.Sizes.MINI, active: !0, className: el.Kk, "aria-hidden": !0 })
+                ? (0, n.jsx)(R.Ay, { guild: a, size: R.Ay.Sizes.MINI, active: !0, className: ei.Kk, "aria-hidden": !0 })
                 : void 0,
-        addLabel: null != a ? q.intl.formatToPlainString(V.default.xHB9JN, { name: a.name }) : void 0,
-        onAdd: null != a ? c : void 0,
+        addLabel: null != a ? B.intl.formatToPlainString(J.default.xHB9JN, { name: a.name }) : void 0,
+        onAdd: null != a ? d : void 0,
         projects: l,
         forceExpanded: s,
-        children: (0, n.jsx)(er, { projects: l, onSelect: u, groupGuildId: t }),
+        children: (0, n.jsx)(eo, { projects: l, onSelect: f, groupGuildId: t, hideOwner: u }),
     });
 }
-function ea(e) {
+function ed(e) {
     let { groups: t, query: l, onNavigate: s } = e,
-        a = (0, v.bG)([S.Ay], () => "success" === S.Ay.getOwnedProjectsFetchState()),
+        a = (0, C.bG)([w.Ay], () => "success" === w.Ay.getOwnedProjectsFetchState()),
         o = "" !== l.trim(),
-        { active: c, personal: u, collaborating: d, servers: f, hasProjects: j } = t,
-        h = r.useMemo(() => [...u, ...d], [u, d]),
-        p = (0, P.q)((0, L.wR)().theme),
-        m = r.useCallback(() => {
-            (s(), (0, g.o)());
+        { active: u, personal: c, collaborating: d, servers: f, hasProjects: j } = t,
+        h = r.useMemo(() => [...c, ...d], [c, d]),
+        p = (0, _.q)((0, K.wR)().theme),
+        g = r.useCallback(() => {
+            (s(), (0, x.o)());
         }, [s]),
-        x = r.useCallback(
+        m = r.useCallback(
             (e) => {
-                (s(), (0, _.pX)((0, Z.hU)(e.id), { state: { conjureEntryPoint: "project_list" } }));
+                (s(), (0, F.pX)((0, ee.hU)(e.id), { state: { conjureEntryPoint: "project_list" } }));
             },
             [s],
         );
-    return 0 === c.length && 0 === h.length && 0 === f.length
-        ? (0, n.jsx)(Q.A, { hasProjects: j || (o && a), searchEmptyClassName: el.kc })
+    return 0 === u.length && 0 === h.length && 0 === f.length
+        ? (0, n.jsx)(en.A, { hasProjects: j || (o && a), searchEmptyClassName: ei.kc })
         : (0, n.jsxs)("div", {
-              className: i()(el.V0, { [el._k]: p }),
+              className: i()(ei.V0, { [ei._k]: p }),
               children: [
-                  c.length > 0 ? (0, n.jsx)(es, { projects: c, onNavigate: s }) : null,
+                  u.length > 0 ? (0, n.jsx)(eu, { projects: u, onNavigate: s }) : null,
                   h.length > 0
-                      ? (0, n.jsxs)($.A, {
-                            groupKey: W.y,
-                            title: q.intl.string(V.default.FVmAxT),
+                      ? (0, n.jsxs)(el.A, {
+                            groupKey: et.y,
+                            title: B.intl.string(J.default.FVmAxT),
                             icon: (0, n.jsx)("span", {
-                                className: el.iA,
-                                children: (0, n.jsx)(U.UserIcon, { size: "xs", color: "currentColor" }),
+                                className: ei.iA,
+                                children: (0, n.jsx)(z.UserIcon, { size: "xs", color: "currentColor" }),
                             }),
-                            addLabel: q.intl.string(V.default["34+ZcS"]),
-                            onAdd: m,
+                            addLabel: B.intl.string(J.default["34+ZcS"]),
+                            onAdd: g,
                             projects: h,
                             forceExpanded: o,
                             children: [
-                                u.length > 0 ? (0, n.jsx)(er, { projects: u, onSelect: x, hideOwner: !0 }) : null,
+                                c.length > 0 ? (0, n.jsx)(eo, { projects: c, onSelect: m, hideOwner: !0 }) : null,
                                 d.length > 0
-                                    ? (0, n.jsx)($.A, {
-                                          groupKey: W.H,
-                                          title: q.intl.string(V.default.dOfCq0),
+                                    ? (0, n.jsx)(el.A, {
+                                          groupKey: et.H,
+                                          title: B.intl.string(J.default.dOfCq0),
                                           projects: d,
                                           forceExpanded: o,
-                                          className: el.mK,
-                                          children: (0, n.jsx)(er, { projects: d, onSelect: x }),
+                                          className: ei.mK,
+                                          children: (0, n.jsx)(eo, { projects: d, onSelect: m }),
                                       })
                                     : null,
                             ],
                         })
                       : null,
-                  h.length > 0 && f.length > 0 ? (0, n.jsx)(z.c, {}) : null,
+                  h.length > 0 && f.length > 0 ? (0, n.jsx)(O.c, {}) : null,
                   f.map((e) =>
                       (0, n.jsx)(
-                          ei,
+                          ec,
                           { guildId: e.guildId, projects: e.projects, forceExpanded: o, onNavigate: s },
                           e.guildId,
                       ),
@@ -240,119 +246,157 @@ function ea(e) {
               ],
           });
 }
-var eo = l(697623);
-function ec() {
+var ef = l(697623);
+function ej() {
     return Promise.resolve();
 }
-function eu(e) {
-    let t,
-        l,
-        s,
-        I,
-        { onClose: P, onClosed: L, returnRef: U, ref: z } = e,
-        [R, _] = r.useState(""),
-        K =
-            ((t = (0, A.U)(w._)),
-            (l = (0, k.A)(t, null)),
-            (s = (0, v.yK)([C.Ay], () => C.Ay.getFlattenedGuildIds())),
-            (I = (0, v.bG)([y.default], () => y.default.getCurrentUser()?.id)),
-            r.useMemo(() => {
-                let e = new Set(l.map((e) => e.id)),
-                    n = (0, b.Z)(t, R);
-                return {
-                    active: n.filter((t) => e.has(t.id)),
-                    ...(0, N.u)(
-                        n.filter((t) => !e.has(t.id)),
-                        s,
-                        I,
-                    ),
-                    hasProjects: t.length > 0,
-                };
-            }, [t, l, s, I, R]));
+function eh(e) {
+    let { onClose: t, onClosed: l, returnRef: s, ref: U } = e,
+        [_, K] = r.useState(""),
+        z = (function (e) {
+            let t = (0, k.U)(L._0),
+                l = (0, I.A)(t, null),
+                n = (0, L.EU)(t),
+                s = (0, C.yK)(S.Nl, () => t.map((e) => (0, S.Uf)(e.id)), [t]),
+                i = (0, C.yK)(
+                    [w.Ay, v.A],
+                    () => t.map((e) => w.Ay.isProjectDeleting(e.id) || (0, N.j)(v.A.settings, e.id)),
+                    [t],
+                ),
+                a = (0, C.yK)([y.Ay], () => y.Ay.getFlattenedGuildIds()),
+                o = (0, C.bG)([A.default], () => A.default.getCurrentUser()?.id),
+                [u, c] = r.useState(Date.now);
+            return (
+                r.useEffect(() => {
+                    let e = Date.now(),
+                        t = 1 / 0;
+                    for (let e of n) {
+                        if (e <= 0) continue;
+                        let l = e + 864e5;
+                        l > u && l < t && (t = l);
+                    }
+                    if (!Number.isFinite(t)) return;
+                    let l = setTimeout(() => c(Date.now()), Math.max(0, t - e));
+                    return () => clearTimeout(l);
+                }, [n, u]),
+                r.useMemo(() => {
+                    let r = new Set(new Set(l.map((e) => e.id))),
+                        c = new Map(),
+                        d = new Map();
+                    t.forEach((e, t) => {
+                        let l = n[t] ?? 0;
+                        (d.set(e.id, l),
+                            c.set(e.id, s[t] ?? b.Mr.IDLE),
+                            !0 !== i[t] && l > 0 && u - l < 864e5 && r.add(e.id));
+                    });
+                    let f = (0, E.Z)(t, e),
+                        j = new Map();
+                    for (let e of f) {
+                        let t = (0, P.fL)(e);
+                        if (null == t) continue;
+                        let l = d.get(e.id) ?? 0;
+                        l > (j.get(t) ?? 0) && j.set(t, l);
+                    }
+                    return {
+                        active: f
+                            .filter((e) => r.has(e.id))
+                            .sort((e, t) => (c.get(e.id) ?? b.Mr.IDLE) - (c.get(t.id) ?? b.Mr.IDLE)),
+                        ...(0, D.u)(
+                            f.filter((e) => !r.has(e.id)),
+                            a,
+                            o,
+                            (e) => d.get(e.id) ?? 0,
+                            j,
+                        ),
+                        hasProjects: t.length > 0,
+                    };
+                }, [t, l, n, s, i, a, o, e, u])
+            );
+        })(_);
     r.useEffect(() => {
-        S.Ay.hasFetchedOwnedProjects() || (0, E.listMyProjects)();
+        w.Ay.hasFetchedOwnedProjects() || (0, M.listMyProjects)();
     }, []);
     let O = r.useCallback(() => {
-            (P(), (0, g.o)());
-        }, [P]),
-        D = r.useCallback(() => {
-            (P(), (0, g.A)(null));
-        }, [P]),
-        F = q.intl.string(V.default.ODwQZP),
-        G = r.useCallback(() => _(""), []),
-        M = r.useRef(null),
-        H = r.useRef(null);
-    r.useLayoutEffect(() => M.current?.focus(), []);
-    let T = r.useCallback(() => H.current?.focus(), []),
-        [X, J] = r.useState(!1);
-    (r.useImperativeHandle(z, () => ({ close: () => J(!0) }), []),
+            (t(), (0, x.o)());
+        }, [t]),
+        R = r.useCallback(() => {
+            (t(), (0, x.A)(null));
+        }, [t]),
+        F = B.intl.string(J.default.ODwQZP),
+        G = r.useCallback(() => K(""), []),
+        T = r.useRef(null),
+        V = r.useRef(null);
+    r.useLayoutEffect(() => T.current?.focus(), []);
+    let q = r.useCallback(() => V.current?.focus(), []),
+        [H, X] = r.useState(!1);
+    (r.useImperativeHandle(U, () => ({ close: () => X(!0) }), []),
         r.useLayoutEffect(() => {
-            X && U.current?.focus();
-        }, [X, U]),
+            H && s.current?.focus();
+        }, [H, s]),
         r.useEffect(() => {
-            if (!X) return;
+            if (!H) return;
             let e = !0;
             return (
                 !(async function () {
-                    let t = M.current?.getAnimations() ?? [];
-                    (await Promise.allSettled(t.map((e) => e.finished)), e && L());
+                    let t = T.current?.getAnimations() ?? [];
+                    (await Promise.allSettled(t.map((e) => e.finished)), e && l());
                 })(),
                 () => {
                     e = !1;
                 }
             );
-        }, [X, L]));
+        }, [H, l]));
     let {
-            containerProps: { ref: B },
-            focusNextItem: Z,
-            focusPreviousItem: W,
-        } = (0, a.Ay)({ id: en, isEnabled: !0, scrollToStart: ec, scrollToEnd: ec, onNavigatePreviousAtStart: T }),
-        $ = r.useCallback(
+            containerProps: { ref: Z },
+            focusNextItem: W,
+            focusPreviousItem: $,
+        } = (0, a.Ay)({ id: ea, isEnabled: !0, scrollToStart: ej, scrollToEnd: ej, onNavigatePreviousAtStart: q }),
+        Q = r.useCallback(
             (e) => {
                 ("ArrowDown" !== e.key && "ArrowUp" !== e.key) ||
                     e.nativeEvent.isComposing ||
-                    (e.preventDefault(), "ArrowDown" === e.key ? Z() : W());
+                    (e.preventDefault(), "ArrowDown" === e.key ? W() : $());
             },
-            [Z, W],
+            [W, $],
         );
     return (0, n.jsxs)(o.l, {
-        "aria-label": q.intl.string(V.default.uk6jhJ),
-        className: i()(eo.oO, { [eo.ET]: X }),
-        inert: X,
-        returnRef: X ? void 0 : U,
-        ref: M,
-        onKeyDown: $,
+        "aria-label": B.intl.string(J.default.uk6jhJ),
+        className: i()(ef.oO, { [ef.ET]: H }),
+        inert: H,
+        returnRef: H ? void 0 : s,
+        ref: T,
+        onKeyDown: Q,
         children: [
-            (0, n.jsxs)(c.h, {
+            (0, n.jsxs)(u.h, {
                 color: "blue",
-                className: eo.Mn,
+                className: ef.Mn,
                 children: [
-                    (0, n.jsx)(u.D, {
+                    (0, n.jsx)(c.D, {
                         variant: "nitro-xs",
                         color: "text-default",
-                        className: eo.R_,
-                        children: q.intl.string(V.default.ykCgos),
+                        className: ef.R_,
+                        children: B.intl.string(J.default.ykCgos),
                     }),
                     (0, n.jsxs)("div", {
-                        className: eo.o1,
+                        className: ef.o1,
                         children: [
                             (0, n.jsx)("div", {
-                                className: eo.$P,
+                                className: ef.$P,
                                 children: (0, n.jsx)(d.I, {
-                                    query: R,
-                                    onChange: _,
+                                    query: _,
+                                    onChange: K,
                                     onClear: G,
                                     size: "sm",
-                                    ref: H,
-                                    placeholder: q.intl.string(V.default["2y8sUh"]),
-                                    "aria-label": q.intl.string(V.default.u0kEN9),
+                                    ref: V,
+                                    placeholder: B.intl.string(J.default["2y8sUh"]),
+                                    "aria-label": B.intl.string(J.default.u0kEN9),
                                 }),
                             }),
                             (0, n.jsx)(f.$, {
                                 variant: "primary",
                                 size: "sm",
                                 icon: j.PlusSmallIcon,
-                                text: q.intl.string(V.default.zfRFcL),
+                                text: B.intl.string(J.default.zfRFcL),
                                 onClick: O,
                             }),
                         ],
@@ -360,27 +404,27 @@ function eu(e) {
                 ],
             }),
             (0, n.jsx)("div", {
-                className: eo.fT,
+                className: ef.fT,
                 children: (0, n.jsx)(h.m, {
                     text: F,
                     position: "bottom",
                     asContainer: !0,
                     ariaHidden: !0,
                     children: (0, n.jsx)(p.K, {
-                        icon: m.MaximizeIcon,
+                        icon: g.MaximizeIcon,
                         variant: "icon-only",
                         size: "sm",
                         "aria-label": F,
-                        onClick: D,
+                        onClick: R,
                     }),
                 }),
             }),
-            (0, n.jsx)(x.Ip, {
-                className: eo.p_,
+            (0, n.jsx)(m.Ip, {
+                className: ef.p_,
                 fade: !0,
                 children: (0, n.jsx)("div", {
-                    ref: B,
-                    children: (0, n.jsx)(ea, { groups: K, query: R, onNavigate: P }),
+                    ref: Z,
+                    children: (0, n.jsx)(ed, { groups: z, query: _, onNavigate: t }),
                 }),
             }),
         ],
