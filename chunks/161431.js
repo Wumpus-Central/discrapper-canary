@@ -3,7 +3,7 @@ var l = n(582128),
     i = n(73153),
     a = n(183011),
     u = n(989145);
-let s = 221552 == n.j ? [] : null,
+let s = [],
     o = new Set();
 function c(e) {
     o.has(e) ||

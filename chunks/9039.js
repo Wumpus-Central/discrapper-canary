@@ -1,13 +1,13 @@
 var i = n(582128),
     r = n(260498),
-    l = n(811587);
-let a = 221552 == n.j ? i.createContext(null) : null;
+    a = n(811587);
+let l = i.createContext(null);
 n.d(
     t,
     {},
     {
         Sl: function () {
-            let e = i.useContext(a);
+            let e = i.useContext(l);
             return (
                 i.useLayoutEffect(() => {
                     e?.();
@@ -16,18 +16,18 @@ n.d(
             );
         },
         Sr: function (e, t, n) {
-            let [a, u] = i.useState(null);
-            if (null == a && null != e) {
+            let [l, u] = i.useState(null);
+            if (null == l && null != e) {
                 let i =
                     t?.preview_ready === !0 ||
-                    (0, l.uy)(e, null) ||
+                    (0, a.uy)(e, null) ||
                     n?.surface != null ||
-                    (null != n && (0, l.lE)(n.publishState));
+                    (null != n && (0, a.lE)(n.publishState));
                 (i || null != t || null != n || r.Ay.isCreatedProjectPendingList(e.id)) && u(i);
             }
             let o = i.useCallback(() => u(!0), []);
-            return { showControls: !0 === a, onPreviewShown: !0 === a ? null : o };
+            return { showControls: !0 === l, onPreviewShown: !0 === l ? null : o };
         },
-        gH: a,
+        gH: l,
     },
 );

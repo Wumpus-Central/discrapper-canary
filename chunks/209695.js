@@ -1,4 +1,4 @@
-n.d(t, { A: () => g });
+n.d(t, { A: () => E });
 var r = n(855986),
     l = n(73153);
 class s {
@@ -72,28 +72,27 @@ function f(e) {
     _(t, n, { status: "loaded", truncated: s, count: l });
 }
 let E = new u(l.h, {
-        LOGOUT: function () {
-            if (0 === a.size && 0 === c.size) return !1;
-            (a.clear(), c.clear());
-        },
-        CONJURE_HISTORY_LOAD_SETTLE: f,
-        CONJURE_DEBUG_BACKLOG: function (e) {
-            let { projectId: t, backlog: n } = e;
-            for (let e of n.logs) h({ type: "CONJURE_LOG_APPEND", projectId: t, log: e });
-            for (let e of n.states)
-                f({
-                    type: "CONJURE_HISTORY_LOAD_SETTLE",
-                    projectId: t,
-                    scope: e.scope,
-                    status: e.status,
-                    count: e.count,
-                    truncated: !0 === e.truncated,
-                });
-        },
-        CONJURE_LOG_APPEND: h,
-        CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
-            let { projectId: t } = e;
-            (a.delete(t), c.delete(t));
-        },
-    }),
-    g = 221552 == n.j ? E : null;
+    LOGOUT: function () {
+        if (0 === a.size && 0 === c.size) return !1;
+        (a.clear(), c.clear());
+    },
+    CONJURE_HISTORY_LOAD_SETTLE: f,
+    CONJURE_DEBUG_BACKLOG: function (e) {
+        let { projectId: t, backlog: n } = e;
+        for (let e of n.logs) h({ type: "CONJURE_LOG_APPEND", projectId: t, log: e });
+        for (let e of n.states)
+            f({
+                type: "CONJURE_HISTORY_LOAD_SETTLE",
+                projectId: t,
+                scope: e.scope,
+                status: e.status,
+                count: e.count,
+                truncated: !0 === e.truncated,
+            });
+    },
+    CONJURE_LOG_APPEND: h,
+    CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
+        let { projectId: t } = e;
+        (a.delete(t), c.delete(t));
+    },
+});

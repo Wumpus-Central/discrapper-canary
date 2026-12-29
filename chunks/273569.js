@@ -8,7 +8,8 @@ e.d(
         A: function (t, l) {
             (0, i.mM)(async () => {
                 let { default: i } = await Promise.all([
-                    e.e(673606),
+                    e.e(859415),
+                    e.e(24922),
                     e.e(382840),
                     e.e(288685),
                     e.e(973610),

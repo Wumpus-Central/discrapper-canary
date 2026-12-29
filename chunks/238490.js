@@ -3,15 +3,12 @@ var l = n(598748),
     a = n(951178),
     r = n(696645),
     i = n(373677);
-let o =
-    221552 == n.j
-        ? {
-              frame: (e) => e.hasFrame,
-              widget: (e) => e.hasProfileWidget,
-              overlay: (e) => !0 === e.hasOverlay,
-              bot: (e) => !0 === e.hasBotDm,
-          }
-        : null;
+let o = {
+    frame: (e) => e.hasFrame,
+    widget: (e) => e.hasProfileWidget,
+    overlay: (e) => !0 === e.hasOverlay,
+    bot: (e) => !0 === e.hasBotDm,
+};
 function d(e) {
     let { installScope: t, previewReady: n, integrationInstalled: l, botPermissionsChanged: u } = e;
     return !!n && null != l && (!!u || ("user" !== t && !l));

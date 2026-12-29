@@ -16,7 +16,7 @@ var l = t(435558),
     A = t(722701),
     y = t(134431),
     C = t(652215);
-let b = 221552 == t.j ? {} : null,
+let b = {},
     w = (0, i.v)(() => ({ editsByProjectId: {} }));
 function P(e) {
     let n = p.Ay.getProject(e);

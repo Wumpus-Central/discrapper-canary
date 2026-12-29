@@ -334,9 +334,9 @@ function eI(e, t, n) {
                 l.e(390213),
                 l.e(610943),
                 l.e(16954),
+                l.e(421778),
                 l.e(261770),
                 l.e(944602),
-                l.e(421778),
                 l.e(600827),
                 l.e(784170),
                 l.e(758219),
@@ -631,8 +631,8 @@ var eQ = l(83827),
     e1 = l(683063),
     e2 = l(573435),
     e6 = l(409626),
-    e3 = l(692969),
-    e8 = l(396583),
+    e8 = l(692969),
+    e3 = l(396583),
     e4 = l(46653),
     e9 = l(994500);
 function e7(e, t) {
@@ -873,7 +873,7 @@ function to(e) {
 }
 function tc(e) {
     let { game: t, notched: l, onOpenActivity: n, onTrackClick: s } = e,
-        a = (0, e3.A)({
+        a = (0, e8.A)({
             location: "GameIconButton",
             applicationId: t.id,
             source: e6.GameProfileSources.GuildSpaceLeaderboard,
@@ -1565,7 +1565,7 @@ function tF(e) {
                 a = i <= 0,
                 r = i - (Math.ceil(i / ep.A.Millis.DAY) - 1) * ep.A.Millis.DAY;
             return (
-                (0, e8.A)(() => n(Date.now()), a ? null : r),
+                (0, e3.A)(() => n(Date.now()), a ? null : r),
                 s.useMemo(
                     () => ({
                         ended: a,
@@ -1759,8 +1759,8 @@ function t6(e) {
     });
 }
 t6.asset = { kind: "illustration", width: 288, height: 192 };
-var t3 = l(22231),
-    t8 = l(445187);
+var t8 = l(22231),
+    t3 = l(445187);
 function t4(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
@@ -1877,7 +1877,7 @@ function lo(e) {
 function lc(e) {
     let { guildId: t, entry: l, games: n, onClick: s } = e,
         { name: a, coverUrl: r, coverFallbackIconUrl: d, isLoading: o } = ef(n, l.application_id),
-        c = (0, e3.A)({
+        c = (0, e8.A)({
             location: "PopularGamesGameCard",
             applicationId: l.application_id,
             source: e6.GameProfileSources.GuildSpacePopularGames,
@@ -2388,7 +2388,9 @@ function lX(e) {
                                     l.e(491899),
                                     l.e(973462),
                                     l.e(156032),
-                                    l.e(329609),
+                                    l.e(608970),
+                                    l.e(646492),
+                                    l.e(39472),
                                     l.e(701406),
                                     l.e(685611),
                                     l.e(199762),
@@ -2422,47 +2424,45 @@ function lX(e) {
                                     l.e(695765),
                                     l.e(927719),
                                     l.e(361079),
-                                    l.e(481647),
                                     l.e(264236),
+                                    l.e(481647),
                                     l.e(749248),
-                                    l.e(900361),
                                     l.e(721690),
+                                    l.e(849616),
                                     l.e(832817),
                                     l.e(149522),
-                                    l.e(849616),
-                                    l.e(893928),
+                                    l.e(900361),
                                     l.e(416143),
-                                    l.e(100611),
                                     l.e(720646),
                                     l.e(902055),
                                     l.e(844695),
                                     l.e(988077),
                                     l.e(232551),
                                     l.e(385078),
+                                    l.e(123216),
                                     l.e(561216),
                                     l.e(287383),
                                     l.e(829177),
-                                    l.e(844780),
+                                    l.e(592028),
                                     l.e(106943),
                                     l.e(196723),
-                                    l.e(123216),
-                                    l.e(592028),
                                     l.e(425906),
+                                    l.e(893928),
+                                    l.e(100611),
                                     l.e(422891),
-                                    l.e(45072),
+                                    l.e(182408),
                                     l.e(592731),
                                     l.e(170653),
-                                    l.e(182408),
                                     l.e(894747),
-                                    l.e(121435),
+                                    l.e(844780),
                                     l.e(317225),
                                     l.e(398793),
-                                    l.e(810034),
                                     l.e(790244),
                                     l.e(482861),
+                                    l.e(32661),
+                                    l.e(45072),
                                     l.e(124060),
                                     l.e(146566),
-                                    l.e(32661),
                                     l.e(53374),
                                     l.e(376883),
                                     l.e(696123),
@@ -2470,8 +2470,9 @@ function lX(e) {
                                     l.e(56021),
                                     l.e(718573),
                                     l.e(784103),
+                                    l.e(121435),
                                     l.e(444376),
-                                    l.e(499941),
+                                    l.e(488990),
                                     l.e(509793),
                                     l.e(346102),
                                     l.e(545587),
@@ -2480,12 +2481,11 @@ function lX(e) {
                                     l.e(647211),
                                     l.e(220507),
                                     l.e(887884),
+                                    l.e(810034),
                                     l.e(817852),
-                                    l.e(996218),
                                     l.e(614784),
                                     l.e(360781),
                                     l.e(8563),
-                                    l.e(488990),
                                     l.e(831145),
                                     l.e(187856),
                                     l.e(384498),
@@ -2494,7 +2494,6 @@ function lX(e) {
                                     l.e(271244),
                                     l.e(73500),
                                     l.e(472627),
-                                    l.e(727606),
                                     l.e(9991),
                                     l.e(256001),
                                     l.e(693832),
@@ -2505,6 +2504,7 @@ function lX(e) {
                                     l.e(130674),
                                     l.e(912773),
                                     l.e(499865),
+                                    l.e(499941),
                                     l.e(68904),
                                     l.e(138048),
                                     l.e(86721),
@@ -2512,6 +2512,7 @@ function lX(e) {
                                     l.e(662355),
                                     l.e(875842),
                                     l.e(126780),
+                                    l.e(996218),
                                     l.e(488934),
                                     l.e(280371),
                                     l.e(88160),
@@ -2523,6 +2524,7 @@ function lX(e) {
                                     l.e(464242),
                                     l.e(851243),
                                     l.e(225622),
+                                    l.e(727606),
                                     l.e(41991),
                                     l.e(729012),
                                     l.e(209518),
@@ -2562,19 +2564,19 @@ function lX(e) {
                                     l.e(636652),
                                     l.e(472786),
                                     l.e(689389),
-                                    l.e(236946),
                                     l.e(260218),
                                     l.e(362422),
                                     l.e(789573),
-                                    l.e(692639),
                                     l.e(935948),
                                     l.e(732272),
-                                    l.e(890480),
-                                    l.e(440963),
+                                    l.e(236946),
                                     l.e(401518),
                                     l.e(593020),
-                                    l.e(766031),
+                                    l.e(692639),
                                     l.e(334119),
+                                    l.e(890480),
+                                    l.e(440963),
+                                    l.e(766031),
                                     l.e(394317),
                                     l.e(338720),
                                     l.e(12762),
@@ -2680,8 +2682,8 @@ function l6(e) {
         }),
     });
 }
-var l3 = l(742452);
-function l8(e) {
+var l8 = l(742452);
+function l3(e) {
     return e.artist_external_id;
 }
 function l4(e) {
@@ -2698,12 +2700,12 @@ function l4(e) {
     return 0 === a.ranked_artists.length
         ? null
         : (0, i.jsx)("div", {
-              className: l3.U,
+              className: l8.U,
               children: (0, i.jsx)(l6, {
                   label: lR(lC.TOP_ARTISTS),
                   items: a.ranked_artists,
                   isCompact: n,
-                  getItemKey: l8,
+                  getItemKey: l3,
                   renderItem: m,
                   onScrollEndChange: d,
               }),
@@ -2840,9 +2842,9 @@ function nn(e) {
                                     l.e(390213),
                                     l.e(610943),
                                     l.e(16954),
+                                    l.e(421778),
                                     l.e(261770),
                                     l.e(944602),
-                                    l.e(421778),
                                     l.e(600827),
                                     l.e(784170),
                                     l.e(32820),
@@ -3439,7 +3441,7 @@ function nP(e) {
     if (0 === a.ranked_songs.length) return null;
     let f = a.ranked_songs.find((e) => e.track_external_id === d) ?? null;
     return (0, i.jsxs)("div", {
-        className: l3.U,
+        className: l8.U,
         ref: r,
         children: [
             (0, i.jsx)(l6, {
@@ -3492,8 +3494,8 @@ var nQ = l(485845),
     n1 = l(991898),
     n2 = l(933958),
     n6 = l(627363),
-    n3 = l(712440),
-    n8 = l(733110),
+    n8 = l(712440),
+    n3 = l(733110),
     n4 = l(488926),
     n9 = l(487887);
 async function n7(e) {
@@ -3524,7 +3526,7 @@ let ia = {
                               ? (0, i.jsx)(H.$, {
                                     variant: "secondary",
                                     size: "sm",
-                                    icon: t3.PencilIcon,
+                                    icon: t8.PencilIcon,
                                     text: C.intl.string(C.t.bt75uw),
                                     disabled: a,
                                     onClick: s,
@@ -3532,14 +3534,14 @@ let ia = {
                               : null,
                   })
                 : (0, i.jsxs)("div", {
-                      className: t8.kL,
+                      className: t3.kL,
                       children: [
-                          null != c && (0, i.jsx)("img", { className: t8.Sl, src: c, alt: "" }),
+                          null != c && (0, i.jsx)("img", { className: t3.Sl, src: c, alt: "" }),
                           null != r &&
                               (0, i.jsx)(_.E, {
                                   variant: "body-md/normal",
                                   color: "text-subtle",
-                                  className: t8.Qq,
+                                  className: t3.Qq,
                                   children: r,
                               }),
                       ],
@@ -4067,14 +4069,14 @@ let ia = {
                 o = (0, M.bG)([n2.Ay], () => n2.Ay.isLaunchingActivity(), []),
                 { authResolved: c, isAuthorized: u } =
                     ((t = (0, M.bG)(
-                        [n8.A],
-                        () => n8.A.getFetchStateForApplication(n9.NW) === n8.FetchState.FETCHED,
+                        [n3.A],
+                        () => n3.A.getFetchStateForApplication(n9.NW) === n3.FetchState.FETCHED,
                         [],
                     )),
                     (l = (0, M.bG)(
-                        [n8.A, ed.A],
+                        [n3.A, ed.A],
                         () => {
-                            let e = n8.A.getNewestTokenForApplication(n9.NW);
+                            let e = n3.A.getNewestTokenForApplication(n9.NW);
                             if (null == e) return !1;
                             let t = ed.A.getApplication(n9.NW),
                                 l = t?.integrationTypesConfig?.[nQ.b.USER_INSTALL]?.oauth2InstallParams?.scopes;
@@ -4085,7 +4087,7 @@ let ia = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n8.A.getFetchStateForApplication(n9.NW) === n8.FetchState.NOT_FETCHED && n3.A.fetch([n9.NW]),
+                        (n3.A.getFetchStateForApplication(n9.NW) === n3.FetchState.NOT_FETCHED && n8.A.fetch([n9.NW]),
                             null == ed.A.getApplication(n9.NW) && (0, n6.TA)(n9.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),

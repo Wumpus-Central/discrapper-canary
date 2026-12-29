@@ -3,8 +3,8 @@ var i = n(855986),
     r = n(73153),
     s = n(812020),
     a = n(95701),
-    o = n(734057),
-    u = n(504047),
+    u = n(734057),
+    o = n(504047),
     d = n(576705),
     c = n(290863),
     h = n(217366),
@@ -12,9 +12,9 @@ var i = n(855986),
     f = n(287809),
     A = n(914853),
     I = n(956753),
-    m = n(652215);
-let p = Number.MAX_SAFE_INTEGER,
-    E = new l.J(
+    E = n(652215);
+let m = Number.MAX_SAFE_INTEGER,
+    S = new l.J(
         function (e) {
             return [e.tab];
         },
@@ -22,33 +22,33 @@ let p = Number.MAX_SAFE_INTEGER,
             return e.sortKey;
         },
     ),
-    S = new Set(Object.values(A.x)),
-    C = new Map(),
-    _ = !1;
+    _ = new Set(Object.values(A.x)),
+    p = new Map(),
+    C = !1;
 function N(e, t, n) {
     return e < t ? t : e > n ? n : e;
 }
 function T(e, t) {
     return String(e).padStart(t, "0");
 }
-function y(e) {
-    return Number.isFinite(e) ? Math.floor(N(e, 0, p)) : Date.now();
-}
 function v(e) {
+    return Number.isFinite(e) ? Math.floor(N(e, 0, m)) : Date.now();
+}
+function M(e) {
     return e ? "0" : "1";
 }
-function M(e, t) {
+function y(e, t) {
     return `${e}:${t}`;
 }
-function R(e) {
-    let t = C.get(e);
-    return (null == t && ((t = new Map()), C.set(e, t)), t);
+function O(e) {
+    let t = p.get(e);
+    return (null == t && ((t = new Map()), p.set(e, t)), t);
 }
 function D(e) {
-    return Array.from(R(e).values());
+    return Array.from(O(e).values());
 }
-function O() {
-    let e = u.A.affinities,
+function U() {
+    let e = o.A.affinities,
         t = 0;
     for (let n = 0; n < e.length; n += 1) {
         let i = e[n].score ?? 0;
@@ -56,49 +56,49 @@ function O() {
     }
     return t > 0 ? t : 1;
 }
-function x(e) {
+function R(e) {
     return { hasMention: h.Ay.getMentionCount(e) > 0, hasUnread: h.Ay.hasUnread(e) };
 }
 function L(e, t) {
-    let n = o.A.getChannel(t);
+    let n = u.A.getChannel(t);
     if (null == n) return !1;
     switch (e) {
         case A.x.MESSAGES:
             if (n.isDM() || n.isMultiUserDM() || n.isPrivate()) return !0;
             if (!(0, a.ke)(n.type)) return !1;
-            return d.A.can(m.xBc.READ_MESSAGE_HISTORY, n);
+            return d.A.can(E.xBc.READ_MESSAGE_HISTORY, n);
         case A.x.VOICE:
             if (!(0, a.ay)(n.type)) return !1;
-            return d.A.can(m.xBc.VIEW_CHANNEL, n);
+            return d.A.can(E.xBc.VIEW_CHANNEL, n);
         case A.x.FRIENDS:
             return !1;
         default:
             return e;
     }
 }
-function U(e) {
+function x(e) {
     var t;
     let n,
-        { tab: i, targetId: l, isOnline: r, affinityScore: s, hasMention: a, hasUnread: o, addedTimestampMs: u } = e,
+        { tab: i, targetId: l, isOnline: r, affinityScore: s, hasMention: a, hasUnread: u, addedTimestampMs: o } = e,
         d = {
-            rowId: M(i, l),
+            rowId: y(i, l),
             tab: i,
             targetId: l,
             isOnline: r,
             affinityScore: s,
             hasMention: a,
-            hasUnread: o,
-            addedTimestampMs: u,
+            hasUnread: u,
+            addedTimestampMs: o,
             sortKey: "",
         };
     return (
         (d.sortKey = [
             (t = d).tab,
-            v(t.isOnline),
+            M(t.isOnline),
             T(Math.round((1 - N(t.affinityScore, 0, 1)) * 1e6), 7),
-            v(t.hasMention),
-            v(t.hasUnread),
-            ((n = N(t.addedTimestampMs, 0, p)), T(p - n, 16)),
+            M(t.hasMention),
+            M(t.hasUnread),
+            ((n = N(t.addedTimestampMs, 0, m)), T(m - n, 16)),
             t.rowId,
         ].join("\0")),
         d
@@ -112,35 +112,35 @@ function w(e) {
         let e = (function (e, t, n) {
             var i;
             if (e !== A.x.FRIENDS || null == f.default.getUser(t) || !g.A.isFriend(t)) return null;
-            let l = (i = c.A.getStatus(t)) === m.clD.ONLINE || i === m.clD.IDLE || i === m.clD.DND,
+            let l = (i = c.A.getStatus(t)) === E.clD.ONLINE || i === E.clD.IDLE || i === E.clD.DND,
                 r = s.A.getUserAffinity(t)?.communicationProbability ?? 0,
-                a = o.A.getDMFromUserId(t),
-                { hasMention: u, hasUnread: d } = null != a ? x(a) : { hasMention: !1, hasUnread: !1 };
-            return U({
+                a = u.A.getDMFromUserId(t),
+                { hasMention: o, hasUnread: d } = null != a ? R(a) : { hasMention: !1, hasUnread: !1 };
+            return x({
                 tab: e,
                 targetId: t,
                 isOnline: l,
                 affinityScore: r,
-                hasMention: u,
+                hasMention: o,
                 hasUnread: d,
                 addedTimestampMs: n,
             });
         })(t, n, i);
         return null == e ? (r ? { kind: "INVALID" } : { kind: "NOT_READY_YET" }) : { kind: "BUILT", row: e };
     }
-    if (null == o.A.getChannel(n)) return { kind: "NOT_READY_YET" };
+    if (null == u.A.getChannel(n)) return { kind: "NOT_READY_YET" };
     if (!L(t, n)) return r ? { kind: "INVALID" } : { kind: "NOT_READY_YET" };
     let d = (function (e, t, n, i) {
         if (!L(e, t)) return null;
-        let l = o.A.getChannel(t);
+        let l = u.A.getChannel(t);
         if (null == l) return null;
         let r = l.getGuildId() ?? null,
-            s = N((null != r ? (u.A.getGuildAffinity(r)?.score ?? 0) : 0) / i, 0, 1),
+            s = N((null != r ? (o.A.getGuildAffinity(r)?.score ?? 0) : 0) / i, 0, 1),
             { hasMention: d, hasUnread: c } =
                 (0, a.ke)(l.type) || l.isDM() || l.isMultiUserDM() || l.isPrivate()
-                    ? x(t)
+                    ? R(t)
                     : { hasMention: !1, hasUnread: !1 };
-        return U({
+        return x({
             tab: e,
             targetId: t,
             isOnline: !1,
@@ -152,7 +152,7 @@ function w(e) {
     })(t, n, i, l);
     return null == d ? (r ? { kind: "INVALID" } : { kind: "NOT_READY_YET" }) : { kind: "BUILT", row: d };
 }
-function P(e, t) {
+function b(e, t) {
     return (
         e.rowId !== t.rowId ||
         e.tab !== t.tab ||
@@ -165,119 +165,119 @@ function P(e, t) {
         e.sortKey !== t.sortKey
     );
 }
-function b(e) {
+function G(e) {
     let { pruneInvalid: t } = e,
-        n = new Set(E.values().map((e) => e.rowId)),
-        i = O(),
+        n = new Set(S.values().map((e) => e.rowId)),
+        i = U(),
         l = !1;
-    for (let e of S) {
-        let r = R(e);
+    for (let e of _) {
+        let r = O(e);
         for (let [s, a] of r.entries()) {
-            let o = M(e, s),
-                u = w({
+            let u = y(e, s),
+                o = w({
                     tab: e,
                     targetId: s,
                     addedTimestampMs: a.addedTimestampMs,
                     guildAffinityNormalizationMax: i,
                     pruneInvalid: t,
                 });
-            switch ((n.delete(o), u.kind)) {
+            switch ((n.delete(u), o.kind)) {
                 case "BUILT": {
-                    let e = u.row,
-                        t = E.get(e.rowId);
-                    (null == t || P(t, e)) && (l = E.set(e.rowId, e) || l);
+                    let e = o.row,
+                        t = S.get(e.rowId);
+                    (null == t || b(t, e)) && (l = S.set(e.rowId, e) || l);
                     break;
                 }
                 case "NOT_READY_YET":
-                    l = E.delete(o) || l;
+                    l = S.delete(u) || l;
                     break;
                 case "INVALID":
-                    (r.delete(s), (l = !0), (l = E.delete(o) || l));
+                    (r.delete(s), (l = !0), (l = S.delete(u) || l));
                     break;
                 default:
-                    return u;
+                    return o;
             }
         }
     }
-    for (let e of n) l = E.delete(e) || l;
+    for (let e of n) l = S.delete(e) || l;
     return l;
 }
-function G(e, t) {
-    let n = R(e).delete(t),
-        i = E.delete(M(e, t));
+function P(e, t) {
+    let n = O(e).delete(t),
+        i = S.delete(y(e, t));
     return n || i;
 }
 function F(e) {
     let { tab: t, targetId: n, pruneInvalid: i, guildAffinityNormalizationMax: l } = e,
-        r = R(t),
+        r = O(t),
         s = r.get(n),
-        a = M(t, n);
-    if (null == s) return E.delete(a);
-    let o = w({
+        a = y(t, n);
+    if (null == s) return S.delete(a);
+    let u = w({
         tab: t,
         targetId: n,
         addedTimestampMs: s.addedTimestampMs,
         guildAffinityNormalizationMax: l,
         pruneInvalid: i,
     });
-    switch (o.kind) {
+    switch (u.kind) {
         case "BUILT": {
-            let e = o.row,
-                t = E.get(e.rowId);
-            return !!(null == t || P(t, e)) && E.set(e.rowId, e);
+            let e = u.row,
+                t = S.get(e.rowId);
+            return !!(null == t || b(t, e)) && S.set(e.rowId, e);
         }
         case "NOT_READY_YET":
-            return E.delete(a);
+            return S.delete(a);
         case "INVALID":
-            return (i && r.delete(n), E.delete(a));
+            return (i && r.delete(n), S.delete(a));
         default:
-            return o;
+            return u;
     }
 }
-function j(e, t) {
+function V(e, t) {
     let { pruneInvalid: n } = t,
-        i = R(e);
-    if (0 === i.size && 0 === E.values(e).length) return !1;
-    let l = O(),
+        i = O(e);
+    if (0 === i.size && 0 === S.values(e).length) return !1;
+    let l = U(),
         r = !1,
         s = new Set();
     for (let t of i.keys())
-        (s.add(M(e, t)), (r = F({ tab: e, targetId: t, pruneInvalid: n, guildAffinityNormalizationMax: l }) || r));
-    for (let t of E.values(e)) s.has(t.rowId) || (r = E.delete(t.rowId) || r);
+        (s.add(y(e, t)), (r = F({ tab: e, targetId: t, pruneInvalid: n, guildAffinityNormalizationMax: l }) || r));
+    for (let t of S.values(e)) s.has(t.rowId) || (r = S.delete(t.rowId) || r);
     return r;
 }
-function k(e, t) {
+function j(e, t) {
     let { pruneInvalid: n } = t,
-        i = R(A.x.FRIENDS);
+        i = O(A.x.FRIENDS);
     if (0 === i.size) return !1;
-    let l = O(),
+    let l = U(),
         r = !1;
     for (let t of i.keys())
-        o.A.getDMFromUserId(t) === e &&
+        u.A.getDMFromUserId(t) === e &&
             (r = F({ tab: A.x.FRIENDS, targetId: t, pruneInvalid: n, guildAffinityNormalizationMax: l }) || r);
     return r;
 }
-function V(e) {
-    let t = _,
-        n = O(),
+function k(e) {
+    let t = C,
+        n = U(),
         i = !1;
     return (
-        R(A.x.MESSAGES).has(e) &&
+        O(A.x.MESSAGES).has(e) &&
             (i = F({ tab: A.x.MESSAGES, targetId: e, pruneInvalid: t, guildAffinityNormalizationMax: n }) || i),
-        (i = k(e, { pruneInvalid: t }) || i)
+        (i = j(e, { pruneInvalid: t }) || i)
     );
 }
 function H() {
-    return ((_ = !0), b({ pruneInvalid: !0 }));
+    return ((C = !0), G({ pruneInvalid: !0 }));
 }
 class B extends i.Ay.PersistedStore {
     static displayName = "OverlayFriendsWidgetFavoritesStore";
     static persistKey = "OverlayFriendsWidgetFavoritesStore";
     initialize(e) {
-        (this.waitFor(o.A, u.A, d.A, c.A, h.Ay, g.A, s.A, f.default),
+        (this.waitFor(u.A, o.A, d.A, c.A, h.Ay, g.A, s.A, f.default),
             (function (e) {
-                ((C = new Map()), E.clear());
-                for (let t of S)
+                ((p = new Map()), S.clear());
+                for (let t of _)
                     (function (e, t) {
                         let n = (function (e, t) {
                                 if (null == e) return [];
@@ -292,18 +292,18 @@ class B extends i.Ay.PersistedStore {
                                         return t;
                                 }
                             })(e, t),
-                            i = R(t),
+                            i = O(t),
                             l = 0;
                         for (let e of n) {
                             let t =
                                 null == e || "string" != typeof e.targetId
                                     ? null
-                                    : { targetId: e.targetId, addedTimestampMs: y(e.addedTimestampMs) };
+                                    : { targetId: e.targetId, addedTimestampMs: v(e.addedTimestampMs) };
                             null != t && (i.set(t.targetId, t), (l += 1));
                         }
                     })(e, t);
             })(e),
-            b({ pruneInvalid: !1 }));
+            G({ pruneInvalid: !1 }));
     }
     getState() {
         return {
@@ -313,10 +313,10 @@ class B extends i.Ay.PersistedStore {
         };
     }
     getFavoriteTargetIdsForTab(e) {
-        return [E.values(e).map((e) => e.targetId), E.version];
+        return [S.values(e).map((e) => e.targetId), S.version];
     }
     isFavorite(e, t) {
-        return [R(e).has(t), E.version];
+        return [O(e).has(t), S.version];
     }
 }
 function W(e) {
@@ -328,35 +328,35 @@ let Y = new B(
         ? {}
         : {
               OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: W(function (e) {
-                  let t = M(e.tab, e.targetId);
+                  let t = y(e.tab, e.targetId);
                   if (!e.isFavorite) {
-                      let n = R(e.tab).delete(e.targetId),
-                          i = E.delete(t);
+                      let n = O(e.tab).delete(e.targetId),
+                          i = S.delete(t);
                       return n || i;
                   }
-                  let n = y(e.addedTimestampMs ?? R(e.tab).get(e.targetId)?.addedTimestampMs ?? Date.now()),
-                      i = R(e.tab);
+                  let n = v(e.addedTimestampMs ?? O(e.tab).get(e.targetId)?.addedTimestampMs ?? Date.now()),
+                      i = O(e.tab);
                   i.set(e.targetId, { targetId: e.targetId, addedTimestampMs: n });
-                  let l = O(),
+                  let l = U(),
                       r = w({
                           tab: e.tab,
                           targetId: e.targetId,
                           addedTimestampMs: n,
                           guildAffinityNormalizationMax: l,
-                          pruneInvalid: _,
+                          pruneInvalid: C,
                       });
                   switch (r.kind) {
                       case "BUILT": {
                           let e = r.row,
-                              t = E.get(e.rowId);
-                          (null == t || P(t, e)) && E.set(e.rowId, e);
+                              t = S.get(e.rowId);
+                          (null == t || b(t, e)) && S.set(e.rowId, e);
                           break;
                       }
                       case "NOT_READY_YET":
-                          E.delete(t);
+                          S.delete(t);
                           break;
                       case "INVALID":
-                          (i.delete(e.targetId), E.delete(t));
+                          (i.delete(e.targetId), S.delete(t));
                           break;
                       default:
                           return r;
@@ -369,51 +369,51 @@ let Y = new B(
               CACHE_LOADED_LAZY: W(H),
               FRIENDS_LIST_POPOUT_MOUNTED: W(H),
               PRESENCE_UPDATES: W(function (e) {
-                  let t = R(A.x.FRIENDS);
+                  let t = O(A.x.FRIENDS);
                   if (0 === t.size) return !1;
-                  let n = O(),
+                  let n = U(),
                       i = !1;
                   for (let l of e.updates) {
                       let e = l.user?.id;
                       null != e &&
                           t.has(e) &&
                           (i =
-                              F({ tab: A.x.FRIENDS, targetId: e, pruneInvalid: _, guildAffinityNormalizationMax: n }) ||
+                              F({ tab: A.x.FRIENDS, targetId: e, pruneInvalid: C, guildAffinityNormalizationMax: n }) ||
                               i);
                   }
                   return i;
               }),
               PRESENCES_REPLACE: W(function (e) {
-                  let t = R(A.x.FRIENDS);
+                  let t = O(A.x.FRIENDS);
                   if (0 === t.size) return !1;
-                  let n = O(),
+                  let n = U(),
                       i = !1;
                   for (let l of e.presences) {
                       let e = l.user?.id;
                       null != e &&
                           t.has(e) &&
                           (i =
-                              F({ tab: A.x.FRIENDS, targetId: e, pruneInvalid: _, guildAffinityNormalizationMax: n }) ||
+                              F({ tab: A.x.FRIENDS, targetId: e, pruneInvalid: C, guildAffinityNormalizationMax: n }) ||
                               i);
                   }
                   return i;
               }),
               LOAD_USER_AFFINITIES_V2_SUCCESS: W(function () {
-                  return j(A.x.FRIENDS, { pruneInvalid: _ });
+                  return V(A.x.FRIENDS, { pruneInvalid: C });
               }),
               LOAD_GUILD_AFFINITIES_SUCCESS: W(function () {
-                  let e = _;
-                  return j(A.x.MESSAGES, { pruneInvalid: e }) || j(A.x.VOICE, { pruneInvalid: e });
+                  let e = C;
+                  return V(A.x.MESSAGES, { pruneInvalid: e }) || V(A.x.VOICE, { pruneInvalid: e });
               }),
-              MESSAGE_CREATE: W((e) => V(e.channelId)),
-              MESSAGE_ACK: W((e) => V(e.channelId)),
-              CHANNEL_ACK: W((e) => V(e.channelId)),
+              MESSAGE_CREATE: W((e) => k(e.channelId)),
+              MESSAGE_ACK: W((e) => k(e.channelId)),
+              CHANNEL_ACK: W((e) => k(e.channelId)),
               CHANNEL_UPDATES: W(function (e) {
-                  let t = _,
-                      n = O(),
+                  let t = C,
+                      n = U(),
                       i = !1,
-                      l = R(A.x.MESSAGES),
-                      r = R(A.x.VOICE);
+                      l = O(A.x.MESSAGES),
+                      r = O(A.x.VOICE);
                   for (let s of e.channels) {
                       let e = s?.id;
                       null != e &&
@@ -433,7 +433,7 @@ let Y = new B(
                                       pruneInvalid: t,
                                       guildAffinityNormalizationMax: n,
                                   }) || i),
-                          (i = k(e, { pruneInvalid: t }) || i));
+                          (i = j(e, { pruneInvalid: t }) || i));
                   }
                   return i;
               }),
@@ -442,22 +442,22 @@ let Y = new B(
                   if (null == t) return !1;
                   let n = !1;
                   return (
-                      (n = G(A.x.MESSAGES, t) || n), (n = G(A.x.VOICE, t) || n), (n = k(t, { pruneInvalid: _ }) || n)
+                      (n = P(A.x.MESSAGES, t) || n), (n = P(A.x.VOICE, t) || n), (n = j(t, { pruneInvalid: C }) || n)
                   );
               }),
               RELATIONSHIP_ADD: W(function (e) {
                   let t = e.relationship?.id;
-                  if (null == t || !R(A.x.FRIENDS).has(t)) return !1;
-                  let n = O();
-                  return F({ tab: A.x.FRIENDS, targetId: t, pruneInvalid: _, guildAffinityNormalizationMax: n });
+                  if (null == t || !O(A.x.FRIENDS).has(t)) return !1;
+                  let n = U();
+                  return F({ tab: A.x.FRIENDS, targetId: t, pruneInvalid: C, guildAffinityNormalizationMax: n });
               }),
               RELATIONSHIP_REMOVE: W(function (e) {
                   let t = e.relationship?.id;
-                  return null != t && G(A.x.FRIENDS, t);
+                  return null != t && P(A.x.FRIENDS, t);
               }),
               LOGOUT: W(function () {
-                  let e = E.size() > 0 || C.size > 0;
-                  return (E.clear(), (C = new Map()), (_ = !1), e);
+                  let e = S.size() > 0 || p.size > 0;
+                  return (S.clear(), (p = new Map()), (C = !1), e);
               }),
           },
 );

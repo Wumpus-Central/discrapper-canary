@@ -11,23 +11,20 @@ let t = new Set(["image/png", "image/jpeg", "image/gif", "image/webp"]),
         "audio/aac",
         "audio/flac",
     ]),
-    o = new Set(["video/mp4", "video/webm", "video/quicktime"]),
-    p = 221552 == u.j ? 2097152 : null,
-    d = 221552 == u.j ? 4194304 : null,
-    c = 221552 == u.j ? 36e5 : null;
-function s(e) {
+    o = new Set(["video/mp4", "video/webm", "video/quicktime"]);
+function p(e) {
     return t.has(e) ? 5242880 : 0x3200000;
 }
-function l(e) {
+function d(e) {
     return (0, n.up)(e, { useKibibytes: !0, useSpace: !0 });
 }
 u.d(
     i,
     {},
     {
-        Ju: s,
+        Ju: p,
         Oq: function (e, i) {
-            return e <= s(i);
+            return e <= p(i);
         },
         TG: function (e, i) {
             let u = [],
@@ -55,11 +52,11 @@ u.d(
         },
         XB: t,
         aI: 5242880,
-        ap: p,
-        id: l,
+        ap: 2097152,
+        id: d,
         km: 0x3200000,
-        o2: c,
-        sM: l,
-        xQ: d,
+        o2: 36e5,
+        sM: d,
+        xQ: 4194304,
     },
 );

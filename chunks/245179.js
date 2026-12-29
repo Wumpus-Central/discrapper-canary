@@ -308,9 +308,14 @@ let $ = new G(r.h, {
             (h.length = 0));
     },
     CONJURE_CHAT_HISTORY_SET: function (e) {
-        let { projectId: t, entries: n, cursor: i, degraded: r } = e,
-            a = x.get(t),
-            s = x.has(t) ? (E.get(t) ?? []) : [];
+        let { projectId: t, entries: n, cursor: i, degraded: r, preserveOptimisticIds: a } = e,
+            l = E.get(t) ?? [],
+            u = x.get(t),
+            c = x.has(t) ? l : [],
+            _ = null != a && a.length > 0 ? new Set(a) : null,
+            f = [],
+            A = null;
+        if (null != _) for (let e of l) _.has(e.id) ? f.push(e) : f.length > 0 && null == A && V(e) && (A = e);
         (x.set(t, i ?? null),
             !0 === r ? k.add(t) : k.delete(t),
             p.delete(t),
@@ -320,12 +325,26 @@ let $ = new G(r.h, {
             N.delete(t),
             O.delete(t),
             R.delete(t));
-        let l = new Set(),
-            d = n.filter((e) => null == e.id || (!l.has(e.id) && (l.add(e.id), !0))),
-            u = (0, o.Bd)(d),
-            c = null != i && !0 !== r ? u.findIndex((e) => null != e.id) : -1,
-            _ = -1 === c ? -1 : s.findIndex((e) => e.id === u[c].id);
-        (-1 !== _ && x.set(t, a ?? null), E.set(t, F(-1 === _ ? u : [...s.slice(0, _), ...u.slice(c)])), U(t));
+        let h = new Set(),
+            I = n.filter((e) => null == e.id || (!h.has(e.id) && (h.add(e.id), !0))),
+            m = (0, o.Bd)(I),
+            C = null != i && !0 !== r ? m.findIndex((e) => null != e.id) : -1,
+            y = -1 === C ? -1 : c.findIndex((e) => e.id === m[C].id);
+        -1 !== y && x.set(t, u ?? null);
+        let L = F(-1 === y ? m : [...c.slice(0, y), ...m.slice(C)]);
+        if (f.length > 0) {
+            let e = new Set(L.map((e) => e.id)),
+                n = f.filter((t) => !e.has(t.id));
+            if (n.length > 0) {
+                let e = n.findIndex((e) => !(0, s.bc)(e.content));
+                if ((0, d.q2)(L) || -1 === e) E.set(t, [...L, ...n]);
+                else {
+                    let i = A ?? (0, o.iW)("assistant", "", { ts: new Date(n[e].created_at).toISOString() });
+                    E.set(t, [...L, ...n.slice(0, e + 1), i, ...n.slice(e + 1)]);
+                }
+            } else E.set(t, L);
+        } else E.set(t, L);
+        U(t);
     },
     CONJURE_CHAT_HISTORY_PREPEND: function (e) {
         let { projectId: t, entries: n, cursor: i } = e;
@@ -372,7 +391,7 @@ let $ = new G(r.h, {
             return;
         }
         let h = [..._, f];
-        ((0, s.bc)(n) || v(t) || (h = B(h)).push((0, o.iW)("assistant", "")), E.set(t, h), U(t));
+        ((0, s.bc)(n) || v(t) || (h = B(h)).push((0, o.iW)("assistant", "", { ts: l })), E.set(t, h), U(t));
     },
     CONJURE_CHAT_MESSAGE_DISPOSITION: function (e) {
         var t;

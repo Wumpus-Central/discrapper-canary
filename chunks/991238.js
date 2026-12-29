@@ -1,6 +1,6 @@
-if (221552 == s.j) var u = s(115560);
-var i = s(73153),
-    l = s(975189);
+var u = s(115560),
+    l = s(73153),
+    i = s(975189);
 let r = new Map();
 function a(t) {
     let e = r.get(t);
@@ -12,7 +12,7 @@ s.d(
     {
         OB: function (t, e) {
             let s = e?.status;
-            (403 === s || 404 === s) && i.h.dispatch({ type: "CONJURE_PUBLISH_EVAL_PROJECT_GONE", projectId: t });
+            (403 === s || 404 === s) && l.h.dispatch({ type: "CONJURE_PUBLISH_EVAL_PROJECT_GONE", projectId: t });
         },
         Wh: {
             publish_eval_result(t, e) {
@@ -22,13 +22,13 @@ s.d(
             },
         },
         yD: function (t, e) {
-            return new Promise((s, i) => {
-                if (r.has(t)) return void i(Error("Publish eval already pending"));
+            return new Promise((s, l) => {
+                if (r.has(t)) return void l(Error("Publish eval already pending"));
                 let n = (0, u.A)(),
                     o = setTimeout(() => a(t), 15e3);
-                r.set(t, { requestId: n, resolve: s, reject: i, timeout: o });
+                r.set(t, { requestId: n, resolve: s, reject: l, timeout: o });
                 try {
-                    let s = (0, l.KY)(t);
+                    let s = (0, i.KY)(t);
                     if (null == s) throw Error("Not connected");
                     s.sendPublishEval({ type: "submit_publish_eval", request_id: n, ...e });
                 } catch {

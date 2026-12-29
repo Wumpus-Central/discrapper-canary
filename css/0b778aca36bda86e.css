@@ -35,6 +35,161 @@
     box-shadow: 0 0 0 2px var(--text-feedback-critical)
 }
 
+.promptBoxSubmitting_4qBORC {
+    border-color: var(--background-brand);
+    box-shadow: var(--elevation-high);
+    transition: box-shadow .2s ease, border-color .2s ease
+}
+
+.promptBoxSubmitting_4qBORC .input_4qBORC {
+    caret-color: transparent
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .full-motion .promptBoxSubmitting_4qBORC {
+        animation: conjure-prompt-ignite_4qBORC .22s cubic-bezier(.22, 1, .36, 1) both
+    }
+}
+
+@keyframes conjure-prompt-ignite_4qBORC {
+    0% {
+        transform: scale(1)
+    }
+
+    35% {
+        transform: scale(.994)
+    }
+
+    to {
+        transform: scale(1)
+    }
+}
+
+.submittingRing_4qBORC {
+    border-radius: inherit;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 2
+}
+
+.full-motion .submittingRing_4qBORC {
+    animation: conjure-prompt-ring-in_4qBORC .2s cubic-bezier(.22, 1, .36, 1) forwards
+}
+
+.reduce-motion .submittingRing_4qBORC {
+    opacity: .75
+}
+
+@keyframes conjure-prompt-ring-in_4qBORC {
+    0% {
+        opacity: 0
+    }
+
+    to {
+        opacity: .9
+    }
+}
+
+.submittingSheenTrack_4qBORC {
+    border-radius: inherit;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0
+}
+
+.submittingGlow_4qBORC {
+    background: var(--background-brand);
+    inset-inline: 0;
+    bottom: 0;
+    filter: blur(18px);
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to top, var(--background-base-lower) 0, transparent 78%);
+    mask-image: linear-gradient(to top, var(--background-base-lower) 0, transparent 78%);
+    opacity: .18;
+    position: absolute
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .full-motion .submittingGlow_4qBORC {
+        animation: conjure-prompt-glow-in_4qBORC .26s cubic-bezier(.22, 1, .36, 1) both
+    }
+}
+
+@keyframes conjure-prompt-glow-in_4qBORC {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0)
+    }
+
+    to {
+        opacity: .18;
+        transform: translateZ(0)
+    }
+}
+
+.submittingSheen_4qBORC {
+    background: linear-gradient(108deg, transparent 22%, var(--background-brand) 50%, transparent 78%);
+    inset: 0;
+    opacity: 0;
+    position: absolute
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .full-motion .submittingSheen_4qBORC {
+        animation: conjure-prompt-sheen_4qBORC 1.1s cubic-bezier(.22, 1, .36, 1) infinite
+    }
+}
+
+@keyframes conjure-prompt-sheen_4qBORC {
+    0% {
+        opacity: 0;
+        transform: translate3d(-90%, 0, 0)
+    }
+
+    25% {
+        opacity: .24
+    }
+
+    75% {
+        opacity: .24
+    }
+
+    to {
+        opacity: 0;
+        transform: translate3d(90%, 0, 0)
+    }
+}
+
+.submittingStatus_4qBORC {
+    align-items: center;
+    color: var(--icon-subtle);
+    display: inline-flex;
+    gap: var(--space-8);
+    padding-inline-start: var(--space-4)
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .full-motion .submittingStatus_4qBORC {
+        animation: conjure-submitting-status-in_4qBORC .2s cubic-bezier(.22, 1, .36, 1) both
+    }
+}
+
+@keyframes conjure-submitting-status-in_4qBORC {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 4px, 0)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateZ(0)
+    }
+}
+
 .promptBox_4qBORC:focus-within {
     border-color: var(--border-subtle);
     box-shadow: none
@@ -57,7 +212,8 @@
 }
 
 .inputArea_4qBORC {
-    position: relative
+    position: relative;
+    z-index: 1
 }
 
 .input_4qBORC {
@@ -104,7 +260,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-8);
-    padding: var(--custom-conjure-home-prompt-toolbar-padding)
+    padding: var(--custom-conjure-home-prompt-toolbar-padding);
+    position: relative;
+    z-index: 1
 }
 
 .iconButton_4qBORC {
@@ -155,7 +313,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs);
-    padding: 0 var(--space-12) var(--space-12)
+    padding: 0 var(--space-12) var(--space-12);
+    position: relative;
+    z-index: 1
 }
 
-/*# sourceMappingURL=f56ae84990ee17e0.css.map*/
+/*# sourceMappingURL=0b778aca36bda86e.css.map*/

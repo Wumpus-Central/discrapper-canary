@@ -175,7 +175,7 @@ function $(e) {
 }
 let W = new Map();
 function z(e, t) {
-    let { content: n, nonce: r, inReplyTo: l, attachments: i } = t;
+    let { content: n, nonce: r, inReplyTo: l, attachments: i, startedAt: o } = t;
     (W.set(r, a.default.getCurrentUser()?.id),
         s.h.dispatch({
             type: "CONJURE_CHAT_MESSAGE_APPEND",
@@ -183,14 +183,14 @@ function z(e, t) {
             content: n,
             id: $(r),
             userId: a.default.getCurrentUser()?.id,
-            timestamp: new Date().toISOString(),
+            timestamp: new Date(o ?? Date.now()).toISOString(),
             inReplyTo: l,
             attachments: i,
         }));
 }
 function Q(e, t, n) {
     let r = t.pendingSends;
-    for (let l of ((t.pendingSends = []), r)) (z(e, l), (0, c.Gu)(e, n));
+    for (let l of ((t.pendingSends = []), r)) (l.appended || z(e, l), (0, c.Gu)(e, n));
 }
 let V = {
         ...{
@@ -288,7 +288,7 @@ function en(e, t) {
         ? K(e, "closed")
         : t.helloSeen
           ? ((t.reconnectPending = !0), K(e, "connecting"), t.backoff.fail(() => er(e)))
-          : (K(e, "closed"), Q(e, t, "Connection closed before the message was sent"), (t.pendingModelSettings = null));
+          : (Q(e, t, "Connection closed before the message was sent"), K(e, "closed"), (t.pendingModelSettings = null));
 }
 function er(e) {
     let t = B.get(e);
@@ -389,13 +389,15 @@ function er(e) {
                                             r.checked && (0, C.g)(t));
                                         return;
                                     case "history": {
-                                        let l = (r.messages ?? []).slice();
+                                        let l = (r.messages ?? []).slice(),
+                                            i = n.pendingSends.filter((e) => e.appended).map((e) => $(e.nonce));
                                         (s.h.dispatch({
                                             type: "CONJURE_CHAT_HISTORY_SET",
                                             projectId: t,
                                             entries: l,
                                             cursor: !0 === r.has_more ? (r.cursor ?? null) : null,
                                             degraded: !0 === r.degraded,
+                                            ...(i.length > 0 ? { preserveOptimisticIds: i } : {}),
                                         }),
                                             void 0 !== r.active_turn_id && et(t, n, r.active_turn_id),
                                             n.turnReleaseSupported &&
@@ -408,19 +410,19 @@ function er(e) {
                                                     replayed: !0,
                                                 }),
                                             eE.delete(t));
-                                        let i = n.pendingEvents;
-                                        for (let r of ((n.pendingEvents = []), K(t, "open"), i)) e(t, n, r);
+                                        let a = n.pendingEvents;
+                                        for (let r of ((n.pendingEvents = []), K(t, "open"), a)) e(t, n, r);
                                         (es.get(t) ?? 0) > 0 && ei(t, n);
-                                        let a = n.pendingModelSettings;
-                                        if (((n.pendingModelSettings = null), null != a))
+                                        let o = n.pendingModelSettings;
+                                        if (((n.pendingModelSettings = null), null != o))
                                             try {
-                                                n.ws.sendModelSettings(a);
+                                                n.ws.sendModelSettings(o);
                                             } catch (e) {
                                                 console.error("[conjure] staged model settings send failed", e);
                                             }
-                                        let o = n.pendingSends;
-                                        for (let e of ((n.pendingSends = []), o)) {
-                                            z(t, e);
+                                        let d = n.pendingSends;
+                                        for (let e of ((n.pendingSends = []), d)) {
+                                            e.appended || z(t, e);
                                             try {
                                                 n.ws.sendUserMessage(
                                                     e.content,
@@ -530,9 +532,9 @@ function er(e) {
                 if ((console.error("[conjure] ws open failed", l), t.disposed)) return;
                 let r = l?.status === 403;
                 ((t.accessRefusedUserId = r ? n : null),
+                    Q(e, t, l instanceof Error ? l.message : "ws open failed"),
                     K(e, "failed"),
                     r && s.h.dispatch({ type: "CONJURE_PROJECT_ACCESS_REFUSED", projectId: e }),
-                    Q(e, t, l instanceof Error ? l.message : "ws open failed"),
                     (t.pendingModelSettings = null),
                     (0, y.Mz)(e, "Connection failed before your app finished adding or updating"),
                     (0, U.Fc)(e),
@@ -611,39 +613,43 @@ function eu(e, t, n) {
             clarificationAnswers: a,
             inReplyTo: o,
             nonce: d,
+            optimisticNonce: p,
+            startedAt: _,
         } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-        p = t.trim(),
-        _ = null != n && n.length > 0 ? n : void 0;
-    if ("" === p && null == _ && !0 !== l) return !1;
-    let h = (0, u.aN)(p),
-        f = {
-            content: p,
-            nonce: d ?? (0, i.m)(),
-            attachments: _,
+        h = t.trim(),
+        f = null != n && n.length > 0 ? n : void 0;
+    if ("" === h && null == f && !0 !== l) return !1;
+    let E = (0, u.aN)(h),
+        g = {
+            content: h,
+            nonce: d ?? p ?? (0, i.m)(),
+            attachments: f,
             remix: r,
             copy: l,
             queueBehindTurn: s,
             ...(null != a ? { clarificationAnswers: a } : {}),
-            ...(null != h ? { linkEmbeds: h } : {}),
+            ...(null != E ? { linkEmbeds: E } : {}),
             ...(null != o ? { inReplyTo: o } : {}),
+            ...(null != _ ? { startedAt: _ } : {}),
         },
-        E = B.get(e);
-    if (null != E && ("connecting" === q.get(e) || E.reconnectPending)) return (E.pendingSends.push(f), !0);
-    z(e, f);
+        T = B.get(e);
+    if (null != T && ("connecting" === q.get(e) || T.reconnectPending))
+        return (null == d && z(e, g), (g.appended = !0), T.pendingSends.push(g), !0);
+    z(e, g);
     try {
-        if (null == E) throw Error("Not connected");
+        if (null == T) throw Error("Not connected");
         return (
-            E.ws.sendUserMessage(
-                f.content,
-                f.nonce,
-                f.attachments?.map((e) => e.id),
+            T.ws.sendUserMessage(
+                g.content,
+                g.nonce,
+                g.attachments?.map((e) => e.id),
                 {
-                    remix: f.remix,
-                    copy: f.copy,
-                    queueBehindTurn: f.queueBehindTurn,
-                    clarificationAnswers: f.clarificationAnswers,
-                    linkEmbeds: f.linkEmbeds,
-                    inReplyTo: f.inReplyTo,
+                    remix: g.remix,
+                    copy: g.copy,
+                    queueBehindTurn: g.queueBehindTurn,
+                    clarificationAnswers: g.clarificationAnswers,
+                    linkEmbeds: g.linkEmbeds,
+                    inReplyTo: g.inReplyTo,
                 },
             ),
             !0

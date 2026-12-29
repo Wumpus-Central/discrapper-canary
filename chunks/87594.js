@@ -13,7 +13,7 @@ var u = n(582128),
     b = n(694233),
     g = n(814662),
     k = n(738604),
-    C = n(877770),
+    C = n(171890),
     v = n(685033),
     S = n(641655),
     p = n(246338),
@@ -149,13 +149,13 @@ function I(l, e) {
             },
             [lL, lR],
         ),
-        l7 = u.useCallback(
+        l3 = u.useCallback(
             (l) => {
                 (lH(l), lc(null));
             },
             [lH],
         ),
-        l3 = u.useCallback(async () => {
+        l5 = u.useCallback(async () => {
             if (
                 null == O ||
                 null == e ||
@@ -176,28 +176,28 @@ function I(l, e) {
                 ((lk.current = !1), lb(!1));
             }
         }, [e, O]),
-        l5 = u.useCallback(
+        l7 = u.useCallback(
             async (l) => {
                 if (l.length > 25) return (ls(w.intl.formatToPlainString(A.default["dH7+/Z"], { max: 25 })), !1);
                 try {
-                    if (l.some((l) => !Q.includes(l)) && !(await l3())) return !1;
+                    if (l.some((l) => !Q.includes(l)) && !(await l5())) return !1;
                 } catch {
                     return !1;
                 }
                 return (V(l), ls(null), lc(null), !0);
             },
-            [l3, Q],
+            [l5, Q],
         ),
-        l4 = u.useCallback(() => {
+        l9 = u.useCallback(() => {
             (q(y), V([...lZ]), ls(null));
         }, [lZ]),
-        l6 = u.useCallback(
+        l4 = u.useCallback(
             (l) => {
                 (lQ(l), lf(null));
             },
             [lQ],
         ),
-        l9 = u.useCallback(async () => {
+        l6 = u.useCallback(async () => {
             if (null == O || !lJ || ln) return null;
             let u = lG ? (0, L.p)(lC) : null;
             if (null != u) return (la(u), "project");
@@ -286,13 +286,13 @@ function I(l, e) {
         handleDescriptionChange: l0,
         handleFlagChange: l2,
         handleSharingModeChange: l8,
-        handleLiveReloadChange: l7,
-        handleRoleSelectionChange: l5,
+        handleLiveReloadChange: l3,
+        handleRoleSelectionChange: l7,
         flagsChanged: lF,
         rolesChanged: lN,
-        revertCollaboration: l4,
-        ensureAppInGuild: l3,
-        handleRequireHostApprovalChange: l6,
-        submit: l9,
+        revertCollaboration: l9,
+        ensureAppInGuild: l5,
+        handleRequireHostApprovalChange: l4,
+        submit: l6,
     };
 }

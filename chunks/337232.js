@@ -1,7 +1,6 @@
 var r = n(736553),
     i = n(382541);
-let l = 221552 == n.j ? 3e5 : null;
-async function u(e, t, n) {
+async function l(e, t, n) {
     let l,
         { ticket: u, baseUrl: a } = await (0, i.dv)(e),
         o = new r.u();
@@ -42,39 +41,39 @@ n.d(
     {
         KN: function (e, t) {
             let { changes: n, fallbackContent: r, nonce: i } = t;
-            return u(e, i, (e) => (!0 === e.copy_conversion_wake ? ("" === n ? null : n) : r));
+            return l(e, i, (e) => (!0 === e.copy_conversion_wake ? ("" === n ? null : n) : r));
         },
         p6: async function (e, t) {
             let n,
-                { ticket: u, baseUrl: a } = await (0, i.dv)(e),
-                o = new r.u();
+                { ticket: l, baseUrl: u } = await (0, i.dv)(e),
+                a = new r.u();
             try {
                 return await new Promise((e) => {
                     let r = !1,
                         i = !1;
-                    function s(t) {
+                    function o(t) {
                         r || ((r = !0), e(t));
                     }
-                    function d() {
+                    function s() {
                         if (!i) {
                             i = !0;
                             try {
-                                o.sendPublish();
+                                a.sendPublish();
                             } catch {
-                                s("failed");
+                                o("failed");
                             }
                         }
                     }
-                    ((n = setTimeout(() => s("failed"), l)),
-                        o.open({
-                            url: a,
-                            ticket: u,
+                    ((n = setTimeout(() => o("failed"), 3e5)),
+                        a.open({
+                            url: u,
+                            ticket: l,
                             onEvent: (e) => {
-                                if ("hello" === e.type && null == t) d();
+                                if ("hello" === e.type && null == t) s();
                                 else if ("history" !== e.type || null == t || i)
                                     "step" === e.type &&
                                         "publish_result" === e.kind &&
-                                        s(!0 === e.ok ? "published" : "failed");
+                                        o(!0 === e.ok ? "published" : "failed");
                                 else {
                                     let n = (function (e, t, n) {
                                         let r = `(project ${t}).`,
@@ -99,20 +98,20 @@ n.d(
                                         }
                                         return null != n ? "pending" : l ? "not_deployed" : "pending";
                                     })(e.messages, t, e.active_turn_id);
-                                    "deployed" === n ? d() : s(n);
+                                    "deployed" === n ? s() : o(n);
                                 }
                             },
-                            onClose: () => s("failed"),
+                            onClose: () => o("failed"),
                         }));
                 });
             } catch {
                 return "failed";
             } finally {
-                (clearTimeout(n), o.close());
+                (clearTimeout(n), a.close());
             }
         },
         so: function (e, t, n) {
-            return u(e, n, () => t);
+            return l(e, n, () => t);
         },
     },
 );

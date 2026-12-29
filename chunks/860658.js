@@ -1,10 +1,10 @@
-n.d(t, { x4: () => d, Lq: () => h, _n: () => g, mB: () => p, U0: () => f });
-var r = n(775602),
-    i = n(413599),
-    l = n(253932),
-    a = n(351906),
-    o = n(157146);
-let s = Object.freeze({
+r.d(t, { x4: () => s, Lq: () => h, _n: () => f, mB: () => m, U0: () => g });
+var o = r(775602),
+    a = r(413599),
+    n = r(253932),
+    c = r(351906),
+    i = r(157146);
+let d = Object.freeze({
         baseTheme: "dark",
         customTheme: null,
         uiDensity: "default",
@@ -17,8 +17,8 @@ let s = Object.freeze({
         formFactor: "desktop",
         hidePersonalInformation: !1,
     }),
-    u = 221552 == n.j ? ["custom-theme-background", "custom-client-theme"] : null,
-    c = [
+    u = ["custom-theme-background", "custom-client-theme"],
+    l = [
         "--background-gradient-chat",
         "--background-accent",
         "--background-base-low",
@@ -117,7 +117,7 @@ let s = Object.freeze({
         "--text-strong",
         "--text-subtle",
     ];
-function d(e) {
+function s(e) {
     switch (e) {
         case "light":
         case "midnight":
@@ -132,56 +132,56 @@ function h() {
     let e = document.documentElement,
         t = u.filter((t) => e.classList.contains(t));
     if (0 === t.length) return null;
-    let n = window.getComputedStyle(e),
-        r = {};
-    for (let e = 0; e < n.length; e++) {
-        let t = n.item(e);
-        t.startsWith("--custom-") && (r[t] = n.getPropertyValue(t).trim());
+    let r = window.getComputedStyle(e),
+        o = {};
+    for (let e = 0; e < r.length; e++) {
+        let t = r.item(e);
+        t.startsWith("--custom-") && (o[t] = r.getPropertyValue(t).trim());
     }
-    for (let e of c) {
-        let t = n.getPropertyValue(e).trim();
-        "" !== t && (r[e] = t);
+    for (let e of l) {
+        let t = r.getPropertyValue(e).trim();
+        "" !== t && (o[e] = t);
     }
-    return { classNames: t, variables: r };
+    return { classNames: t, variables: o };
 }
-function m() {
+function b() {
     let e =
         "u" > typeof window && "function" == typeof window.matchMedia
-            ? window.matchMedia(o.U).matches
+            ? window.matchMedia(i.U).matches
                 ? "cozy"
                 : "compact"
             : "cozy";
-    return (0, o.d)(l.Xi.getSetting(), e);
-}
-function f() {
-    let e = r.Ay.fontScale;
-    return Number.isFinite(e) ? Math.round(100 * e) / 100 : s.fontScale;
-}
-function p(e) {
-    return {
-        baseTheme: d(i.A.theme),
-        customTheme: h(),
-        uiDensity: m(),
-        messageDisplayCompact: l.hH.getSetting(),
-        fontScale: f(),
-        reducedMotion: e,
-        highContrast: r.Ay.isHighContrastModeEnabled,
-        forcedColors: r.Ay.useForcedColors,
-        underlineLinks: r.Ay.alwaysShowLinkDecorations,
-        formFactor: "desktop",
-        hidePersonalInformation: a.A.hidePersonalInformation,
-    };
+    return (0, i.d)(n.Xi.getSetting(), e);
 }
 function g() {
+    let e = o.Ay.fontScale;
+    return Number.isFinite(e) ? Math.round(100 * e) / 100 : d.fontScale;
+}
+function m(e) {
     return {
-        theme: d(i.A.theme),
-        ui_density: m(),
-        message_display_compact: String(l.hH.getSetting()),
-        font_scale: String(f()),
-        reduced_motion: String(r.Ay.useReducedMotion),
-        high_contrast: String(r.Ay.isHighContrastModeEnabled),
-        forced_colors: String(r.Ay.useForcedColors),
-        underline_links: String(r.Ay.alwaysShowLinkDecorations),
-        hide_personal_information: String(a.A.hidePersonalInformation),
+        baseTheme: s(a.A.theme),
+        customTheme: h(),
+        uiDensity: b(),
+        messageDisplayCompact: n.hH.getSetting(),
+        fontScale: g(),
+        reducedMotion: e,
+        highContrast: o.Ay.isHighContrastModeEnabled,
+        forcedColors: o.Ay.useForcedColors,
+        underlineLinks: o.Ay.alwaysShowLinkDecorations,
+        formFactor: "desktop",
+        hidePersonalInformation: c.A.hidePersonalInformation,
+    };
+}
+function f() {
+    return {
+        theme: s(a.A.theme),
+        ui_density: b(),
+        message_display_compact: String(n.hH.getSetting()),
+        font_scale: String(g()),
+        reduced_motion: String(o.Ay.useReducedMotion),
+        high_contrast: String(o.Ay.isHighContrastModeEnabled),
+        forced_colors: String(o.Ay.useForcedColors),
+        underline_links: String(o.Ay.alwaysShowLinkDecorations),
+        hide_personal_information: String(c.A.hidePersonalInformation),
     };
 }

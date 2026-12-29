@@ -1,52 +1,56 @@
-n.d(t, { A: () => F });
+n.d(t, { A: () => P });
 var r = n(477900),
     a = n(582128),
     l = n(503698),
-    i = n.n(l),
-    s = n(855986),
-    o = n(834730),
-    c = n(559106),
-    u = n(783977),
-    d = n(775602),
-    m = n(531685),
-    h = n(957071),
-    f = n(50583),
-    g = n(34595),
+    s = n.n(l),
+    i = n(855986),
+    o = n(336288),
+    c = n(408634),
+    u = n(834730),
+    d = n(559106),
+    m = n(783977),
+    h = n(775602),
+    f = n(531685);
+n(731084);
+var g = n(957071),
+    x = n(50583),
+    v = n(34595),
     p = n(391712),
-    v = n(620632),
-    x = n(73153),
-    b = n(287809),
-    y = n(557744),
-    j = n(652215);
-let N = { tiers: p.lO, choices: (0, p.Pu)() },
-    w = null,
-    A = 0;
-x.h.subscribe("LOGOUT", () => {
-    ((A += 1), (w = null));
+    b = n(839998),
+    j = n(620632),
+    y = n(73153),
+    N = n(287809),
+    w = n(557744),
+    A = n(652215);
+let C = { tiers: p.lO, choices: (0, p.Pu)() },
+    E = null,
+    S = 0;
+y.h.subscribe("LOGOUT", () => {
+    ((S += 1), (E = null));
 });
-var C = n(950189),
-    S = n(591138),
-    R = n(215380),
-    E = n(146587),
-    I = n(200160),
-    k = n(465410);
-function O(e) {
+var R = n(950189),
+    I = n(591138),
+    k = n(215380),
+    O = n(146587),
+    L = n(200160),
+    T = n(465410);
+function F(e) {
     let { prompts: t, paused: n } = e,
-        { index: l, length: i } = (function (e, t) {
+        { index: l, length: s } = (function (e, t) {
             let [n, r] = a.useState(() =>
                     t ? { index: 0, length: e[0].length, phase: "holding" } : { index: 0, length: 0, phase: "typing" },
                 ),
-                [l, i] = a.useState(t);
+                [l, s] = a.useState(t);
             t !== l &&
-                (i(t),
+                (s(t),
                 t &&
                     r((t) => {
                         let n = t.index % e.length;
                         return { ...t, index: n, length: e[n].length, phase: "holding" };
                     }));
-            let s = a.useRef(n.length);
+            let i = a.useRef(n.length);
             a.useLayoutEffect(() => {
-                s.current = n.length;
+                i.current = n.length;
             });
             let o = n.index % e.length,
                 { phase: c } = n;
@@ -59,15 +63,15 @@ function O(e) {
                         return () => window.clearTimeout(e);
                     }
                     let a = "typing" === c,
-                        l = Math.min(s.current, n),
-                        i = null,
+                        l = Math.min(i.current, n),
+                        s = null,
                         u = l,
                         d = 0,
                         m = 0;
                     return (
-                        (d = requestAnimationFrame(function t(s) {
-                            i ??= s;
-                            let c = Math.floor((s - i) / (a ? 14 : 4)),
+                        (d = requestAnimationFrame(function t(i) {
+                            s ??= i;
+                            let c = Math.floor((i - s) / (a ? 14 : 4)),
                                 h = a ? Math.min(n, l + c) : Math.max(0, l - c);
                             (h !== u && ((u = h), r((e) => ({ ...e, index: o, length: h }))),
                                 a && h === n
@@ -87,14 +91,14 @@ function O(e) {
                 { ...n, index: o }
             );
         })(t, n);
-    return (0, r.jsx)(o.E, {
+    return (0, r.jsx)(u.E, {
         variant: "body-md/normal",
         color: "text-muted",
-        className: I.RC,
-        children: t[l].slice(0, i),
+        className: L.RC,
+        children: t[l].slice(0, s),
     });
 }
-function T(e) {
+function G(e) {
     let { prompts: t, paused: n } = e,
         l = (function (e, t) {
             let [n, r] = a.useState(0);
@@ -107,196 +111,250 @@ function T(e) {
                 n
             );
         })(t.length, n);
-    return (0, r.jsx)(o.E, {
+    return (0, r.jsx)(u.E, {
         variant: "body-md/normal",
         color: "text-muted",
-        className: I.RC,
+        className: L.RC,
         children: t[l % t.length],
     });
 }
-function L(e) {
+function M(e) {
     let { boxFocused: t, examplePrompts: n } = e,
         l = a.useMemo(
             () =>
-                (0, S.cH)().map((e) => {
+                (0, I.cH)().map((e) => {
                     let { shortPrompt: t } = e;
                     return t;
                 }),
             [],
         ),
-        i = null != n && n.length > 0 ? n : l,
-        o = (0, s.bG)([d.Ay], () => d.Ay.useReducedMotion),
-        c = (0, s.bG)([m.A], () => m.A.isFocused()),
+        s = null != n && n.length > 0 ? n : l,
+        o = (0, i.bG)([h.Ay], () => h.Ay.useReducedMotion),
+        c = (0, i.bG)([f.A], () => f.A.isFocused()),
         u = t || !c;
     return (0, r.jsx)("div", {
-        className: I.qf,
+        className: L.qf,
         "aria-hidden": !0,
-        children: o ? (0, r.jsx)(T, { prompts: i, paused: u }) : (0, r.jsx)(O, { prompts: i, paused: u }),
+        children: o ? (0, r.jsx)(G, { prompts: s, paused: u }) : (0, r.jsx)(F, { prompts: s, paused: u }),
     });
 }
-function F(e) {
+function P(e) {
     let t,
         n,
         {
             idea: l,
-            inputRef: d,
-            onIdeaChange: m,
-            onSubmit: S,
-            submitting: O,
-            submitDisabled: T,
-            error: F,
-            modelSettings: G,
-            onModelSettingsChange: M,
-            attachments: P,
-            onImport: U,
-            variant: _ = "home",
-            placeholder: H,
-            examplePrompts: D,
-            autoFocus: z,
+            inputRef: f,
+            onIdeaChange: I,
+            onSubmit: F,
+            submitting: G,
+            submitDisabled: P,
+            error: _,
+            modelSettings: D,
+            onModelSettingsChange: U,
+            attachments: H,
+            onImport: z,
+            variant: q = "home",
+            placeholder: B,
+            examplePrompts: X,
+            autoFocus: K,
         } = e,
-        [q, B] = a.useState(!1),
-        X = a.useRef(null),
-        K = a.useId(),
-        J = "" !== l,
-        V =
-            ((t = (0, s.bG)([b.default], () => {
-                let e = b.default.getCurrentUser();
+        [W, J] = a.useState(!1),
+        V = a.useRef(null),
+        Y = (0, i.bG)([h.Ay], () => h.Ay.useReducedMotion),
+        Q = a.useId(),
+        $ = "" !== l,
+        Z =
+            ((t = (0, i.bG)([N.default], () => {
+                let e = N.default.getCurrentUser();
                 return e?.isStaff() === !0 || e?.isStaffPersonal() === !0;
             })),
-            (n = (0, s.bG)([y.A], () => y.A.getLandingCatalog())),
+            (n = (0, i.bG)([w.A], () => w.A.getLandingCatalog())),
             a.useEffect(() => {
                 t &&
                     null == n &&
-                    null == y.A.getLandingCatalog() &&
-                    null == w &&
-                    (w = (async function (e) {
+                    null == w.A.getLandingCatalog() &&
+                    null == E &&
+                    (E = (async function (e) {
                         try {
-                            let { body: t } = await v.Bo.get({
-                                url: j.Rsh.CONJURE_MODEL_SETTINGS,
+                            let { body: t } = await j.Bo.get({
+                                url: A.Rsh.CONJURE_MODEL_SETTINGS,
                                 rejectWithError: !0,
                             });
-                            if (A !== e) return;
-                            x.h.dispatch({ type: "CONJURE_MODEL_CATALOG_SET", catalog: t });
+                            if (S !== e) return;
+                            y.h.dispatch({ type: "CONJURE_MODEL_CATALOG_SET", catalog: t });
                         } catch {
                         } finally {
-                            A === e && (w = null);
+                            S === e && (E = null);
                         }
-                    })(A));
+                    })(S));
             }, [t, n]),
-            t && null != n ? n : N),
-        { addFiles: W, pasteFiles: Q, removeAttachment: Y } = P,
-        $ = a.useMemo(
+            t && null != n ? n : C),
+        { addFiles: ee, pasteFiles: et, removeAttachment: en } = H,
+        er = a.useMemo(
             () =>
-                P.attachments.map((e) => {
+                H.attachments.map((e) => {
                     let { draft: t } = e;
                     return t;
                 }),
-            [P.attachments],
+            [H.attachments],
         );
     a.useLayoutEffect(() => {
-        let e = d.current;
+        let e = f.current;
         null != e &&
             (e.scrollHeight <= e.clientHeight && (e.style.height = "auto"), (e.style.height = `${e.scrollHeight}px`));
-    }, [l, d]);
-    let Z = a.useCallback(
+    }, [l, f]);
+    let ea = a.useCallback(
         (e) => {
-            "Enter" !== e.key || e.shiftKey || e.nativeEvent.isComposing || (e.preventDefault(), T || S());
+            "Enter" !== e.key || e.shiftKey || e.nativeEvent.isComposing || (e.preventDefault(), P || F());
         },
-        [T, S],
+        [P, F],
     );
     return (0, r.jsxs)("div", {
-        className: I.kL,
+        className: L.kL,
         children: [
             (0, r.jsxs)("div", {
-                ref: X,
-                className: i()(I.yk, { [I._m]: "serverHome" === _, [I.Sl]: null != F }),
+                ref: V,
+                "data-conjure-entrance": G ? "" : void 0,
+                className: s()(L.yk, { [L._m]: "serverHome" === q, [L.Sl]: null != _, [L.uY]: G }),
                 children: [
-                    (0, r.jsxs)(o.E, {
+                    G
+                        ? (0, r.jsxs)(r.Fragment, {
+                              children: [
+                                  (0, r.jsx)("span", {
+                                      className: L.rG,
+                                      "data-conjure-entrance": !0,
+                                      "aria-hidden": !0,
+                                      children: (0, r.jsx)(b.A, {}),
+                                  }),
+                                  (0, r.jsxs)("span", {
+                                      className: L.bv,
+                                      "aria-hidden": !0,
+                                      children: [
+                                          (0, r.jsx)("span", { className: L.uW, "data-conjure-entrance": !0 }),
+                                          (0, r.jsx)("span", { className: L._n }),
+                                      ],
+                                  }),
+                              ],
+                          })
+                        : null,
+                    (0, r.jsxs)(u.E, {
                         variant: "body-md/normal",
                         color: "text-default",
-                        className: I.Ox,
+                        className: L.Ox,
                         children: [
-                            (0, r.jsx)(c.vN, {
-                                ringTarget: X,
-                                ringClassName: I.Rg,
+                            (0, r.jsx)(d.vN, {
+                                ringTarget: V,
+                                ringClassName: L.Rg,
                                 children: (0, r.jsx)("textarea", {
-                                    ref: d,
-                                    className: i()(I.hF, k.yL),
+                                    ref: f,
+                                    className: s()(L.hF, T.yL),
                                     rows: 3,
                                     value: l,
-                                    autoFocus: z,
-                                    "aria-label": E.intl.string(R.default.cwrS1O),
-                                    "aria-invalid": null != F,
-                                    "aria-describedby": null != F ? K : void 0,
-                                    onChange: (e) => m(e.currentTarget.value),
-                                    onKeyDown: Z,
-                                    onPaste: (e) => Q(e),
-                                    onFocus: () => B(!0),
-                                    onBlur: () => B(!1),
+                                    readOnly: G,
+                                    autoFocus: K,
+                                    "aria-label": O.intl.string(k.default.cwrS1O),
+                                    "aria-invalid": null != _,
+                                    "aria-describedby": null != _ ? Q : void 0,
+                                    onChange: (e) => {
+                                        G || I(e.currentTarget.value);
+                                    },
+                                    onKeyDown: ea,
+                                    onPaste: (e) => {
+                                        G || et(e);
+                                    },
+                                    onFocus: () => J(!0),
+                                    onBlur: () => J(!1),
                                 }),
                             }),
-                            J
+                            $
                                 ? null
-                                : null != H
+                                : null != B
                                   ? (0, r.jsx)("div", {
-                                        className: I.qf,
+                                        className: L.qf,
                                         "aria-hidden": !0,
-                                        children: (0, r.jsx)(o.E, {
+                                        children: (0, r.jsx)(u.E, {
                                             variant: "body-md/normal",
                                             color: "text-muted",
-                                            className: I.RC,
-                                            children: H,
+                                            className: L.RC,
+                                            children: B,
                                         }),
                                     })
-                                  : (0, r.jsx)(L, { boxFocused: q, examplePrompts: D }),
+                                  : (0, r.jsx)(M, { boxFocused: W, examplePrompts: X }),
                         ],
                     }),
-                    $.length > 0
+                    er.length > 0
                         ? (0, r.jsx)("div", {
-                              className: I.ZO,
-                              children: $.map((e) => (0, r.jsx)(g.Nl, { draft: e, drafts: $, onRemove: Y }, e.localId)),
+                              className: L.ZO,
+                              children: er.map((e) =>
+                                  (0, r.jsx)(v.Nl, { draft: e, drafts: er, onRemove: en }, e.localId),
+                              ),
                           })
                         : null,
                     (0, r.jsxs)("div", {
-                        className: I.KE,
+                        className: L.KE,
                         children: [
-                            (0, r.jsx)(h.A, {
-                                navId: "conjure-home-attach",
-                                disabled: O,
-                                buttonClassName: I.gb,
-                                iconClassName: I.Xv,
-                                onAddFiles: W,
-                                onImport: U,
-                            }),
+                            G
+                                ? (0, r.jsxs)("div", {
+                                      className: L.jE,
+                                      role: "status",
+                                      "aria-live": "polite",
+                                      "data-conjure-entrance": !0,
+                                      children: [
+                                          (0, r.jsx)(o.i, { size: 10, color: "currentColor" }),
+                                          Y
+                                              ? (0, r.jsx)(u.E, {
+                                                    tag: "span",
+                                                    variant: "body-xs/medium",
+                                                    color: "text-subtle",
+                                                    children: O.intl.string(k.default.L9EDub),
+                                                })
+                                              : (0, r.jsx)(c.o, {
+                                                    text: O.intl.string(k.default.L9EDub),
+                                                    variant: "body-xs/medium",
+                                                    color: "text-subtle",
+                                                    duration: 1e3,
+                                                }),
+                                      ],
+                                  })
+                                : (0, r.jsx)(g.A, {
+                                      navId: "conjure-home-attach",
+                                      disabled: !1,
+                                      buttonClassName: L.gb,
+                                      iconClassName: L.Xv,
+                                      onAddFiles: ee,
+                                      onImport: z,
+                                  }),
                             (0, r.jsxs)("div", {
-                                className: I.Rc,
+                                className: L.Rc,
                                 children: [
-                                    (0, r.jsx)(C.A, {
-                                        settings: G ?? p.A4,
-                                        tiers: V.tiers,
-                                        choices: V.choices,
-                                        disabled: O,
-                                        onChange: M,
-                                        className: I.gb,
-                                        icon: (0, r.jsx)(u.FiltersHorizontalIcon, {
-                                            size: "refresh_sm",
-                                            color: "currentColor",
-                                        }),
-                                    }),
-                                    (0, r.jsx)(f.A, { disabled: T, loading: O, onClick: S }),
+                                    G
+                                        ? null
+                                        : (0, r.jsx)(R.A, {
+                                              settings: D ?? p.A4,
+                                              tiers: Z.tiers,
+                                              choices: Z.choices,
+                                              disabled: !1,
+                                              onChange: U,
+                                              className: L.gb,
+                                              icon: (0, r.jsx)(m.FiltersHorizontalIcon, {
+                                                  size: "refresh_sm",
+                                                  color: "currentColor",
+                                              }),
+                                          }),
+                                    (0, r.jsx)(x.A, { disabled: P, loading: G, onClick: F }),
                                 ],
                             }),
                         ],
                     }),
                 ],
             }),
-            null != F
-                ? (0, r.jsx)(o.E, {
-                      id: K,
+            null != _
+                ? (0, r.jsx)(u.E, {
+                      id: Q,
                       variant: "body-sm/normal",
                       color: "text-feedback-critical",
                       role: "alert",
-                      children: F,
+                      children: _,
                   })
                 : null,
         ],

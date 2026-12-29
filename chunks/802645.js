@@ -1,65 +1,65 @@
-var r = n(873298),
-    o = n(73153),
-    a = n(594061),
+var s = n(873298),
+    l = n(73153),
+    r = n(594061),
     i = n(617617),
-    l = n(217366),
-    s = n(245179),
-    _ = n(874421),
+    u = n(217366),
+    a = n(245179),
+    o = n(874421),
     c = n(886540),
     d = n(404373),
-    u = n(738601),
-    p = n(718299),
-    m = n(34801);
-let g = 221552 == n.j ? [p.A, m.A, s.A, l.Ay, i.A] : null;
-function h(e, t) {
+    f = n(738601),
+    h = n(718299),
+    A = n(34801);
+let m = [h.A, A.A, a.A, u.Ay, i.A];
+function E(e, t) {
     let n = e.conjure?.projects[t]?.sidebarDismissedAt,
-        r = null != n ? Number(n) : 0;
-    return r > 0 ? r : null;
+        s = null != n ? Number(n) : 0;
+    return s > 0 ? s : null;
 }
 n.d(
     t,
     {},
     {
-        F4: g,
+        F4: m,
         _V: function (e) {
-            let t = m.A.getVisit(e);
+            let t = A.A.getVisit(e);
             if (null == t) return null;
-            let n = h(i.A.settings, e);
+            let n = E(i.A.settings, e);
             return null != n && t.openedAt <= n ? null : null != t.closedAt ? t.closedAt + 18e5 : 1 / 0;
         },
         gM: function (e) {
             let t,
                 n,
-                r = h(i.A.settings, e);
-            if (null == r || (0, d.tz)(e)) return !1;
-            let o =
-                (n = [null != (t = (0, c.Ji)(s.A.getMessages(e))) ? (0, _.S)(t) : null, p.A.getTurnStartedAt(e)].filter(
+                s = E(i.A.settings, e);
+            if (null == s || (0, d.tz)(e)) return !1;
+            let l =
+                (n = [null != (t = (0, c.Ji)(a.A.getMessages(e))) ? (0, o.S)(t) : null, h.A.getTurnStartedAt(e)].filter(
                     (e) => null != e,
                 )).length > 0
                     ? Math.max(...n)
                     : null;
-            return null == o || o <= r;
+            return null == l || l <= s;
         },
         k3: function (e, t) {
-            o.h.dispatch({ type: "CONJURE_SERVER_PROJECT_VISIT", projectId: e, open: t });
+            l.h.dispatch({ type: "CONJURE_SERVER_PROJECT_VISIT", projectId: e, open: t });
         },
         tb: function (e) {
             let t = Date.now();
             ((0, d.rW)(e),
-                a.wc.updateAsync(
+                r.wc.updateAsync(
                     "conjure",
                     (n) => {
-                        for (let [r, o] of Object.entries(n.projects)) {
-                            let a = Number(o.sidebarDismissedAt);
-                            r === e ||
-                                a <= 0 ||
-                                t - a < 18e5 ||
-                                (null == (0, u.AK)(r) &&
-                                    (o.muted ? (o.sidebarDismissedAt = "0") : delete n.projects[r]));
+                        for (let [s, l] of Object.entries(n.projects)) {
+                            let r = Number(l.sidebarDismissedAt);
+                            s === e ||
+                                r <= 0 ||
+                                t - r < 18e5 ||
+                                (null == (0, f.AK)(s) &&
+                                    (l.muted ? (l.sidebarDismissedAt = "0") : delete n.projects[s]));
                         }
-                        n.projects[e] = r.Zy.create({ ...n.projects[e], sidebarDismissedAt: String(t) });
+                        n.projects[e] = s.Zy.create({ ...n.projects[e], sidebarDismissedAt: String(t) });
                     },
-                    a.Sb.INFREQUENT_USER_ACTION,
+                    r.Sb.INFREQUENT_USER_ACTION,
                 ));
         },
     },

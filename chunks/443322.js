@@ -1,8 +1,8 @@
 var r = n(687966),
     a = n(323384),
     l = n(632015),
-    i = n(31300),
-    s = n(231483),
+    s = n(31300),
+    i = n(231483),
     o = n(430392),
     c = n(591138),
     u = n(188762),
@@ -11,33 +11,29 @@ var r = n(687966),
     h = n(285270),
     f = n(649567),
     g = n(764050),
-    p = n(155765),
+    x = n(155765),
     v = n(663979),
-    x = n(271009),
-    b = n(37943),
-    y = n(60026);
-let j =
-        221552 == n.j
-            ? {
-                  "server-calendar": p,
-                  "cowboy-chat-bot": y,
-                  "library-voice-channel": b,
-                  "flappy-discord": d,
-                  "no-yelling": v,
-                  "what-should-we-play": f,
-                  "squad-finder": x,
-                  "quote-bot": g,
-                  "link-guard": h,
-                  "game-shelf": m,
-                  "kd-tracker": u,
-              }
-            : null,
-    N = {
+    p = n(271009),
+    b = n(37943);
+let j = {
+        "server-calendar": x,
+        "cowboy-chat-bot": n(60026),
+        "library-voice-channel": b,
+        "flappy-discord": d,
+        "no-yelling": v,
+        "what-should-we-play": f,
+        "squad-finder": p,
+        "quote-bot": g,
+        "link-guard": h,
+        "game-shelf": m,
+        "kd-tracker": u,
+    },
+    y = {
         games: r.GameControllerIcon,
         apps: a.AppsIcon,
         profile_widget: l.WidgetsIcon,
-        overlay_widget: i.ScreenIcon,
-        automod: s.ShieldIcon,
+        overlay_widget: s.ScreenIcon,
+        automod: i.ShieldIcon,
         chat_bot: o.RobotIcon,
     };
 n.d(
@@ -47,6 +43,6 @@ n.d(
         H: function () {
             return (0, c.cH)().map((e) => ({ ...e, image: j[e.id] }));
         },
-        z: N,
+        z: y,
     },
 );

@@ -27,7 +27,7 @@
     background-image: linear-gradient(var(--background-mod-normal), var(--background-mod-normal))
 }
 
-.button_N50qxh:disabled {
+.button_N50qxh:disabled:not([aria-busy=true]) {
     background-color: var(--background-mod-normal);
     color: var(--icon-muted);
     cursor: not-allowed
@@ -46,4 +46,4 @@
     transition: none
 }
 
-/*# sourceMappingURL=b9992cb2c5d49794.css.map*/
+/*# sourceMappingURL=e0968c3c3af3b91f.css.map*/

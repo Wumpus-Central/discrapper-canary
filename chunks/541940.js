@@ -20,4 +20,6 @@ a.exports = {
     z4: "chatPanelHostFloating_ajKoHp",
     iu: "chatPanelHostBelowControlBar_ajKoHp",
     LL: "chatPanelHostHidden_ajKoHp",
+    u: "launchPreviewEnter_ajKoHp",
+    QW: "launchChatEnter_ajKoHp",
 };

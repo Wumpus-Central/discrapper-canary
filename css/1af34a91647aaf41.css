@@ -19,6 +19,14 @@
     flex-direction: column
 }
 
+.columnSubmitting_08xPzs .header_08xPzs,
+.columnSubmitting_08xPzs .narrow_08xPzs:not(.composer_08xPzs),
+.columnSubmitting_08xPzs .projectSections_08xPzs {
+    opacity: .45;
+    pointer-events: none;
+    transition: opacity .24s cubic-bezier(.22, 1, .36, 1)
+}
+
 .scroller_08xPzs {
     flex: 1;
     min-height: 0
@@ -133,4 +141,4 @@
     padding-inline: var(--space-16)
 }
 
-/*# sourceMappingURL=be5b6a411b4f3c06.css.map*/
+/*# sourceMappingURL=1af34a91647aaf41.css.map*/

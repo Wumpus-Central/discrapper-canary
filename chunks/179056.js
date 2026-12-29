@@ -7,7 +7,7 @@ var n = s(477900),
     a = s(289873),
     d = s(976860),
     u = s(691157),
-    o = s(885445),
+    o = s(775712),
     j = s(404373),
     x = s(499466),
     h = s(503698),
@@ -34,9 +34,9 @@ var n = s(477900),
     F = s(322303),
     H = s(698638),
     M = s(215380),
-    T = s(146587),
-    W = s(606128),
-    _ = s(260024),
+    _ = s(146587),
+    T = s(606128),
+    W = s(260024),
     L = s(584723);
 function U() {
     let e = (0, y.A)("home"),
@@ -48,7 +48,7 @@ function U() {
         U = (0, f.bG)([w.Ay], () => w.Ay.getOwnedProjectsFetchState()),
         X = (0, B.A)(o, e);
     return (0, n.jsx)("div", {
-        className: m()(L.MY, W.TU),
+        className: m()(L.MY, T.TU),
         children: (0, n.jsxs)("main", {
             ref: j,
             className: L.iW,
@@ -56,8 +56,8 @@ function U() {
                 i
                     ? null
                     : (0, n.jsx)(g.A, {
-                          title: T.intl.string(M.default.gy7byi),
-                          description: T.intl.string(M.default["dkv/WO"]),
+                          title: _.intl.string(M.default.gy7byi),
+                          description: _.intl.string(M.default["dkv/WO"]),
                           icons: H.ir,
                           onDrop: u,
                       }),
@@ -69,7 +69,7 @@ function U() {
                         children: [
                             (0, n.jsx)(A.h, { color: "blue", className: L.D7, "aria-hidden": !0 }),
                             (0, n.jsx)("div", {
-                                className: L.fi,
+                                className: m()(L.fi, { [L.j_]: i }),
                                 children: (0, n.jsxs)(v.F, {
                                     component: (0, n.jsxs)("div", {
                                         className: L.wx,
@@ -77,14 +77,14 @@ function U() {
                                             (0, n.jsx)(c.D, {
                                                 variant: "nitro-md",
                                                 color: "text-default",
-                                                className: _.D,
-                                                children: T.intl.string(M.default.ykCgos),
+                                                className: W.D,
+                                                children: _.intl.string(M.default.ykCgos),
                                             }),
                                             (0, n.jsx)(r.E, {
                                                 variant: "body-md/normal",
                                                 color: "text-strong",
                                                 className: L.h_,
-                                                children: T.intl.string(M.default.uCQOro),
+                                                children: _.intl.string(M.default.uCQOro),
                                             }),
                                         ],
                                     }),
@@ -97,7 +97,7 @@ function U() {
                                             ? (0, n.jsx)("div", {
                                                   className: L.sc,
                                                   children: (0, n.jsx)(I.A, {
-                                                      title: T.intl.string(M.default.CQoo1j),
+                                                      title: _.intl.string(M.default.CQoo1j),
                                                       action: (0, n.jsx)(b.D, { noteId: l.id }),
                                                       children: (0, n.jsx)(b.x, { note: l }, l.id),
                                                   }),
@@ -124,7 +124,7 @@ function U() {
                                                     : null,
                                                 (0, n.jsx)(I.A, {
                                                     projectHeader: !0,
-                                                    title: T.intl.string(M.default.sJEboV),
+                                                    title: _.intl.string(M.default.sJEboV),
                                                     children: (0, n.jsx)(P.A, {
                                                         isHome: !0,
                                                         inspirations: s,
@@ -161,7 +161,7 @@ function ee() {
         children: (0, n.jsx)(r.E, {
             variant: "body-md/normal",
             color: "text-muted",
-            children: T.intl.string(M.default.BGh3xB),
+            children: _.intl.string(M.default.BGh3xB),
         }),
     });
 }
@@ -191,7 +191,7 @@ function es(e) {
                       null == r && h
                           ? (0, n.jsx)(c.D, {
                                 variant: "heading-lg/semibold",
-                                children: T.intl.string(M.default.Y2sGrh),
+                                children: _.intl.string(M.default.Y2sGrh),
                             })
                           : (0, n.jsx)(a.y, {}),
               })
