@@ -170,7 +170,6 @@ let D = new b(a.h, {
                     pipOrientationLock: null,
                     runsInBackground: !1,
                     audioRunsInBackground: !1,
-                    pictureInPictureInteractive: !1,
                     poolVisibility: "unpooled",
                     allowHiddenAudio: !1,
                     muted: m,
@@ -223,10 +222,6 @@ let D = new b(a.h, {
     FRAME_SET_RUNS_IN_BACKGROUND: function (e) {
         let { frameId: t, enabled: n } = e;
         return C(t, (e) => ({ ...e, runsInBackground: n }));
-    },
-    FRAME_SET_PICTURE_IN_PICTURE_INTERACTIVE: function (e) {
-        let { frameId: t, enabled: n } = e;
-        return C(t, (e) => ({ ...e, pictureInPictureInteractive: n }));
     },
     FRAME_SET_PROXY_TICKET_REFRESHING: function (e) {
         let { frameId: t, refreshing: n, requestId: i } = e;
@@ -287,14 +282,7 @@ let D = new b(a.h, {
             i = O(
                 t,
                 (e) => e.iframeId !== n,
-                (e) => ({
-                    ...e,
-                    iframeId: n,
-                    demoStatus: void 0,
-                    pageLoaded: !1,
-                    pictureInPictureInteractive: !1,
-                    ...A,
-                }),
+                (e) => ({ ...e, iframeId: n, demoStatus: void 0, pageLoaded: !1, ...A }),
             );
         if (i) {
             let e = (0, c.ny)(f.get(t));
@@ -307,7 +295,7 @@ let D = new b(a.h, {
             i = O(
                 t,
                 (e) => e.iframeId === n,
-                (e) => ({ ...e, iframeId: null, pictureInPictureInteractive: !1, ...A }),
+                (e) => ({ ...e, iframeId: null, ...A }),
             );
         if (i) {
             let e = (0, c.ny)(f.get(t));

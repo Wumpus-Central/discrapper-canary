@@ -1,23 +1,21 @@
 (n.r(t),
     n.d(t, {
-        attachFrameHostWindow: () => G,
-        attachFrameIframe: () => U,
+        attachFrameHostWindow: () => U,
+        attachFrameIframe: () => P,
         clearMainFrameSlot: () => C,
         demoteMainFrame: () => O,
-        detachFrameHostWindow: () => x,
-        detachFrameIframe: () => w,
-        getPendingExplicitRefresh: () => k,
-        isLatestProxyTicketRequest: () => B,
+        detachFrameHostWindow: () => w,
+        detachFrameIframe: () => M,
+        getPendingExplicitRefresh: () => G,
+        isLatestProxyTicketRequest: () => k,
         launchFrame: () => N,
         promoteFrame: () => R,
-        refreshProxyTicket: () => F,
-        resetFrameGuestClaims: () => D,
-        resetFrameLayoutModes: () => M,
-        setFramePictureInPictureInteractive: () => b,
+        refreshProxyTicket: () => x,
+        resetFrameLayoutModes: () => v,
         setFrameRunsInBackground: () => L,
-        setFrameUserMuted: () => v,
+        setFrameUserMuted: () => b,
         updateFrameLayoutMode: () => y,
-        updateFramePanelMode: () => P,
+        updateFramePanelMode: () => D,
     }));
 var i = n(991690),
     r = n(73153),
@@ -128,7 +126,7 @@ function C() {
     null != e && (e.intent === p.sV.MAIN ? (0, f.r)(e.id) : O(e.id));
 }
 function O(e) {
-    E.A.getMainFrame()?.id === e && (M(e), r.h.dispatch({ type: "FRAME_CLEAR_MAIN_SLOT", frameId: e }));
+    E.A.getMainFrame()?.id === e && (v(e), r.h.dispatch({ type: "FRAME_CLEAR_MAIN_SLOT", frameId: e }));
 }
 function R(e) {
     null != E.A.getFrame(e) &&
@@ -145,38 +143,32 @@ function L(e, t) {
     r.h.dispatch({ type: "FRAME_SET_RUNS_IN_BACKGROUND", frameId: e, enabled: t });
 }
 function b(e, t) {
-    r.h.dispatch({ type: "FRAME_SET_PICTURE_IN_PICTURE_INTERACTIVE", frameId: e, enabled: t });
-}
-function D(e) {
-    b(e, !1);
-}
-function v(e, t) {
     r.h.dispatch({ type: "FRAME_SET_USER_MUTED", frameId: e, muted: t });
 }
-function P(e, t) {
+function D(e, t) {
     r.h.dispatch({ type: "FRAME_SET_PANEL_MODE", frameId: e, activityPanelMode: t });
 }
-function M(e) {
-    (y({ frameId: e, layoutMode: p.y0.FOCUSED }), P(e, m.Gd.PANEL));
+function v(e) {
+    (y({ frameId: e, layoutMode: p.y0.FOCUSED }), D(e, m.Gd.PANEL));
 }
-function U(e, t) {
+function P(e, t) {
     r.h.dispatch({ type: "FRAME_IFRAME_MOUNT", frameId: e, iframeId: t });
 }
-function w(e, t) {
+function M(e, t) {
     r.h.dispatch({ type: "FRAME_IFRAME_UNMOUNT", frameId: e, iframeId: t });
 }
-function G(e, t) {
+function U(e, t) {
     r.h.dispatch({ type: "FRAME_HOST_WINDOW_MOUNT", frameId: e, windowKey: t });
 }
-function x(e, t) {
+function w(e, t) {
     r.h.dispatch({ type: "FRAME_HOST_WINDOW_UNMOUNT", frameId: e, windowKey: t });
 }
-function k(e) {
+function G(e) {
     let t = E.A.getFrame(e),
         n = (0, p.x1)(t) ? t.data.proxyTicketRequestId : null;
     return null != n ? S.get(n) : void 0;
 }
-async function F(e) {
+async function x(e) {
     let { refresh: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         n = E.A.getFrame(e);
     if (null == n || n.surface.type === i.U.DEMO) return !1;
@@ -193,7 +185,7 @@ async function F(e) {
             });
             try {
                 let e = await (0, a.D2)(i, (0, _.V)(l), l.type, d);
-                B(o, t) &&
+                k(o, t) &&
                     r.h.dispatch({
                         type: "FRAME_UPDATE_PROXY_TICKET",
                         applicationId: i,
@@ -205,7 +197,7 @@ async function F(e) {
                 let e = await (0, s.f)(t, i);
                 return ((0, u.A)(e.message), !1);
             } finally {
-                B(o, t) &&
+                k(o, t) &&
                     r.h.dispatch({
                         type: "FRAME_SET_PROXY_TICKET_REFRESHING",
                         applicationId: i,
@@ -224,7 +216,7 @@ async function F(e) {
         S.delete(l);
     }
 }
-function B(e, t) {
+function k(e, t) {
     let n = E.A.getFrame(e);
     return (0, p.x1)(n) && n.data.proxyTicketRequestId === t;
 }

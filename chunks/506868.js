@@ -2,64 +2,64 @@ var r = n(582128),
     u = n(855986),
     a = n(964167),
     l = n(587895),
-    c = n(197184),
-    o = n(625180),
+    o = n(197184),
+    c = n(625180),
     i = n(91242),
     d = n(326843),
     f = n(409397),
-    A = n(869146),
-    p = n(976860),
-    y = n(964404),
-    s = n(309010),
+    p = n(869146),
+    A = n(976860),
+    s = n(964404),
+    y = n(309010),
     I = n(245179),
     m = n(111534),
-    P = n(573083),
+    E = n(573083),
     g = n(260498),
-    E = n(263150),
-    h = n(566870),
+    h = n(263150),
+    P = n(566870),
     F = n(165610);
-let M = 588245 != n.j ? [i.A, y.Ay, s.Ay, l.A, g.Ay, m.A, I.A, A.A] : null;
+let M = 588245 != n.j ? [i.A, s.Ay, y.Ay, l.A, g.Ay, m.A, I.A, p.A] : null;
 function S(e, t) {
-    let n = (0, E.tX)(e);
+    let n = (0, h.tX)(e);
     return (
-        (!!n || !!(0, h.A)(e)) &&
-        !!(0, d.A)(e, y.Ay) &&
+        (!!n || !!(0, P.A)(e)) &&
+        !!(0, d.A)(e, s.Ay) &&
         i.A.getMainFrame()?.id !== e.id &&
         null == (0, f.A)(e) &&
-        (n || t || s.Ay.getChannelId() !== (0, c.A)(e.surface))
+        (n || t || y.Ay.getChannelId() !== (0, o.A)(e.surface))
     );
 }
-function v(e) {
-    return (0, p.JK)().listen(e);
+function w(e) {
+    return (0, A.JK)().listen(e);
 }
-function w() {
-    return r.useSyncExternalStore(v, a.rm);
+function j() {
+    return r.useSyncExternalStore(w, a.rm);
 }
-let j = 0;
-function C(e) {
-    return (0, P.W3)(() => {
-        ((j += 1), e());
+let C = 0;
+function k(e) {
+    return (0, E.W3)(() => {
+        ((C += 1), e());
     });
 }
-function b() {
-    return r.useSyncExternalStore(C, () => j);
-}
-function k(e) {
-    let t = (0, F.ny)(i.A.getFrame(e));
-    null != t && t.data.layoutMode !== F.y0.PIP && o.A.updateFrameLayoutMode({ frameId: e, layoutMode: F.y0.PIP });
+function v() {
+    return r.useSyncExternalStore(k, () => C);
 }
 function K(e) {
     let t = (0, F.ny)(i.A.getFrame(e));
-    null != t && t.data.layoutMode === F.y0.PIP && o.A.updateFrameLayoutMode({ frameId: e, layoutMode: F.y0.FOCUSED });
+    null != t && t.data.layoutMode !== F.y0.PIP && c.A.updateFrameLayoutMode({ frameId: e, layoutMode: F.y0.PIP });
+}
+function L(e) {
+    let t = (0, F.ny)(i.A.getFrame(e));
+    null != t && t.data.layoutMode === F.y0.PIP && c.A.updateFrameLayoutMode({ frameId: e, layoutMode: F.y0.FOCUSED });
 }
 n.d(
     t,
     {},
     {
         DU: function () {
-            let e = w(),
-                t = b(),
-                n = (0, E.om)();
+            let e = j(),
+                t = v(),
+                n = (0, h.om)();
             return (0, u.yK)(
                 M,
                 () =>
@@ -69,26 +69,10 @@ n.d(
                 [e, t, n],
             );
         },
-        Gl: function (e) {
-            return (0, u.bG)(
-                [i.A],
-                () => {
-                    var t;
-                    let n;
-                    return (
-                        (t = i.A.getFrame(e)),
-                        null != (n = (0, F.ny)(t)) &&
-                            n.data.pictureInPictureInteractive &&
-                            n.data.layoutMode === F.y0.PIP
-                    );
-                },
-                [e],
-            );
-        },
         LK: function (e) {
-            let t = w(),
-                n = b(),
-                r = (0, E.om)();
+            let t = j(),
+                n = v(),
+                r = (0, h.om)();
             return (0, u.bG)(M, () => {
                 let n = i.A.getFrame(e);
                 return null != n && S(n, t);
@@ -98,13 +82,13 @@ n.d(
             let t = r.useRef([]);
             (r.useEffect(() => {
                 let n = t.current;
-                (n.filter((t) => !e.includes(t)).forEach(K),
-                    e.filter((e) => !n.includes(e)).forEach(k),
+                (n.filter((t) => !e.includes(t)).forEach(L),
+                    e.filter((e) => !n.includes(e)).forEach(K),
                     (t.current = e));
             }, [e]),
                 r.useEffect(
                     () => () => {
-                        (t.current.forEach(K), (t.current = []));
+                        (t.current.forEach(L), (t.current = []));
                     },
                     [],
                 ));

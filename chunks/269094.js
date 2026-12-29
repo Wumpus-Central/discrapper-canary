@@ -1,30 +1,29 @@
-var t = r(477900);
-r(582128);
-var n = r(134559),
-    o = r(991690),
-    s = r(833147),
-    u = r(477754),
-    c = r(625180),
-    l = r(921575);
-r.d(
-    a,
+var t = e(477900);
+e(582128);
+var n = e(134559),
+    o = e(991690),
+    u = e(833147),
+    s = e(477754),
+    c = e(625180),
+    i = e(921575);
+e.d(
+    r,
     {},
     {
-        A: function (e) {
-            let { frame: a, application: r, className: i } = e,
-                d = a.id,
-                m = (0, l.v)(a, n.v.DESKTOP),
-                p = (0, t.jsx)(s.A, {
-                    application: r,
-                    queryParams: m,
-                    url: a.data.url,
-                    transparent: a.surface.type === o.U.OVERLAY,
-                    contextSource: { type: u.f.FRAME, frameId: d },
-                    onIframeMount: (e) => c.A.attachFrameIframe(d, e),
-                    onIframeUnmount: (e) => c.A.detachFrameIframe(d, e),
-                    onGuestReload: () => c.A.resetFrameGuestClaims(d),
+        A: function (a) {
+            let { frame: r, application: e, className: l } = a,
+                p = r.id,
+                d = (0, i.v)(r, n.v.DESKTOP),
+                m = (0, t.jsx)(u.A, {
+                    application: e,
+                    queryParams: d,
+                    url: r.data.url,
+                    transparent: r.surface.type === o.U.OVERLAY,
+                    contextSource: { type: s.f.FRAME, frameId: p },
+                    onIframeMount: (a) => c.A.attachFrameIframe(p, a),
+                    onIframeUnmount: (a) => c.A.detachFrameIframe(p, a),
                 });
-            return null != i ? (0, t.jsx)("div", { className: i, children: p }) : p;
+            return null != l ? (0, t.jsx)("div", { className: l, children: m }) : m;
         },
     },
 );

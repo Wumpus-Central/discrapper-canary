@@ -1,0 +1,111 @@
+.card_SX_Cl2,
+.preview_SX_Cl2 {
+    position: relative;
+    width: 320px
+}
+
+.preview_SX_Cl2 {
+    background-color: var(--background-base-lowest);
+    border-radius: var(--radius-md);
+    height: 180px;
+    overflow: hidden
+}
+
+.previewButton_SX_Cl2 {
+    cursor: pointer;
+    inset: 0;
+    position: absolute
+}
+
+.frameTarget_SX_Cl2 {
+    height: 100%;
+    width: 100%
+}
+
+.overlay_SX_Cl2 {
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute
+}
+
+.full-motion .overlay_SX_Cl2 {
+    transition: opacity .1s ease-out
+}
+
+.overlay_SX_Cl2[data-snapping=true] {
+    transition: none
+}
+
+.overlay_SX_Cl2.shown_SX_Cl2 {
+    opacity: 1
+}
+
+.topBar_SX_Cl2 {
+    gap: var(--space-8);
+    position: absolute;
+    top: var(--space-8);
+    inset-inline: var(--space-8);
+    justify-content: space-between;
+    pointer-events: none
+}
+
+.appIdentity_SX_Cl2,
+.topBar_SX_Cl2 {
+    align-items: center;
+    display: flex
+}
+
+.appIdentity_SX_Cl2 {
+    background-color: var(--background-scrim);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    gap: var(--space-6);
+    height: var(--space-32);
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: var(--space-8)
+}
+
+.guildIcon_SX_Cl2 {
+    border-radius: var(--radius-xs);
+    flex-shrink: 0
+}
+
+.appName_SX_Cl2 {
+    flex: 1;
+    min-width: 0
+}
+
+.topActions_SX_Cl2 {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-4)
+}
+
+.overlayButton_SX_Cl2 {
+    pointer-events: none
+}
+
+.overlayButton_SX_Cl2.shown_SX_Cl2 {
+    pointer-events: auto
+}
+
+.soundBadge_SX_Cl2 {
+    bottom: var(--space-8);
+    inset-inline-end: var(--space-8);
+    position: absolute
+}
+
+.keeper_SX_Cl2 {
+    height: 180px;
+    inset-inline-start: -10000px;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    width: 320px
+}
+
+/*# sourceMappingURL=4fc5dc53bb241709.css.map*/
