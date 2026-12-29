@@ -24,7 +24,7 @@ class c extends i.A {
     };
     handleSetNotificationDisabledSetting = (e) => {
         let { shouldTrack: t, setting: n, disabled: i } = e;
-        if (!t) return;
+        if (!t || __OVERLAY__) return;
         let s = Date.now(),
             c = null != o ? s - o : null,
             _ = null,
