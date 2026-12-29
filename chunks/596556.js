@@ -40,7 +40,7 @@ var r = n(158390),
     w = n(525530),
     v = n(743082),
     b = n(385081),
-    I = n(519325);
+    I = n(290798);
 class D {
     sendPing;
     onDead;
@@ -89,8 +89,8 @@ class D {
         (null != this.expeditedTimeout && clearTimeout(this.expeditedTimeout), (this.expeditedTimeout = null));
     }
 }
-var k = n(736553),
-    P = n(382541);
+var P = n(736553),
+    k = n(382541);
 n(205816);
 let J = {
     app_build_request: !0,
@@ -169,7 +169,8 @@ let B = new Map(),
     Y = new Set(),
     F = new Set();
 function K(e, t) {
-    s.h.dispatch({ type: "CONJURE_CHAT_CONN_STATE", projectId: e, connState: t });
+    (("closed" === t || "failed" === t) && I.A.endPreviewFocus(e),
+        s.h.dispatch({ type: "CONJURE_CHAT_CONN_STATE", projectId: e, connState: t }));
 }
 function $(e) {
     return `optimistic:${e}`;
@@ -275,7 +276,9 @@ let Q = {
     ]),
     ee = new Set(["smart_context", "context_switch", "preview_add_bot_prompt"]);
 function et(e, t, n) {
-    ((t.runningTurnId = n), s.h.dispatch({ type: "CONJURE_CHAT_RUNNING_TURN_SET", projectId: e, turnId: n }));
+    (n !== t.runningTurnId && I.A.endPreviewFocus(e),
+        (t.runningTurnId = n),
+        s.h.dispatch({ type: "CONJURE_CHAT_RUNNING_TURN_SET", projectId: e, turnId: n }));
 }
 function en(e, t) {
     (t.heartbeat.stop(),
@@ -295,7 +298,7 @@ function er(e) {
     let t = B.get(e);
     if (null == t) {
         var n;
-        let l = new k.u();
+        let l = new P.u();
         ((eT ??= setInterval(eA, 6e4)),
             (t = {
                 lastUsedAt: Date.now(),
@@ -343,17 +346,16 @@ function er(e) {
         (l.builderClosedSupported = !1),
         (l.turnReleaseSupported = !1),
         (l.builderClosedSent = !1),
-        (l.runningTurnId = void 0),
         l.endedTurnIds.clear(),
         (l.disposed = !1),
         (l.reconnectPending = !1),
         l.heartbeat.stop(),
         K(e, "connecting"),
         (async function (e, t) {
-            (t.ws.close(), t.helloSeen && (0, P.$Y)(e));
+            (t.ws.close(), t.helloSeen && (0, k.$Y)(e));
             let n = a.default.getCurrentUser()?.id ?? null;
             try {
-                let { ticket: n, baseUrl: r } = await (0, P.dv)(e);
+                let { ticket: n, baseUrl: r } = await (0, k.dv)(e);
                 if (t.disposed) return;
                 t.ws.open({
                     url: r,
@@ -519,7 +521,8 @@ function er(e) {
                                         return;
                                     }
                                     default:
-                                        (Q[r.type] ?? Q.log)?.(r, l);
+                                        ("turn_released" === r.type && r.turn_id === n.runningTurnId && et(t, n, null),
+                                            (Q[r.type] ?? Q.log)?.(r, l));
                                 }
                             })(e, t, n));
                     },
@@ -735,7 +738,11 @@ function em(e) {
 function eA() {
     let e = Date.now();
     for (let [t, n] of Array.from(B))
-        eC.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, y.JP)(t) || d.A.isThinking(t)
+        eC.has(t) ||
+        (null != n.runningTurnId && "open" === q.get(t)) ||
+        n.pendingSends.length > 0 ||
+        (0, y.JP)(t) ||
+        d.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && eo(t);
     0 === B.size && null != eT && (clearInterval(eT), (eT = null));
