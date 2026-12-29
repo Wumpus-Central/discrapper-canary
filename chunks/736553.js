@@ -1,6 +1,7 @@
 (s(323874), s(14289), s(35956));
 var o = s(462887),
-    n = s(413599);
+    n = s(413599),
+    i = s(385081);
 s.d(
     t,
     {},
@@ -238,12 +239,13 @@ s.d(
                     } catch {}
             }
             sendControlAck(e, t, s, o) {
-                if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
-                    try {
-                        this.socket.send(
-                            JSON.stringify({ type: "control_ack", id: e, status: t, response: s, message: o }),
-                        );
-                    } catch {}
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) return;
+                let n = { platform: (0, i.BY)(), build_number: "701630" };
+                try {
+                    this.socket.send(
+                        JSON.stringify({ type: "control_ack", id: e, status: t, response: s, message: o, ...n }),
+                    );
+                } catch {}
             }
             close() {
                 ((this.supportsPublishOptions = !1), this.socket?.close(), (this.socket = null));

@@ -89,6 +89,7 @@ n.d(
                                 n.id,
                                 n.request,
                                 async () => (t.sendControlAck(n.id, "accepted"), (await (0, f.bm)(e, n.id)) != null),
+                                (e) => t.sendControlAck(n.id, e),
                             );
                             (console.debug("[conjure] control relay answered", {
                                 id: n.id,

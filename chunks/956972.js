@@ -793,8 +793,8 @@ var e$ = n(452027),
     e5 = n(111159),
     e4 = n(241541),
     e7 = n(854378),
-    e9 = n(589935),
-    e8 = n(309010);
+    e8 = n(589935),
+    e9 = n(309010);
 function te(e) {
     let t,
         n,
@@ -938,12 +938,12 @@ function te(e) {
                               description: (0, a.jsx)(eE.E, {
                                   variant: "body-sm/medium",
                                   color: "text-default",
-                                  children: (0, a.jsx)(e9.Ay, {
+                                  children: (0, a.jsx)(e8.Ay, {
                                       userId: _.userId,
                                       guildId: _.guildId,
                                       showJoinMethodContextAsFooter: !0,
                                       onClickInviter: (e) => {
-                                          let t = e8.Ay.getChannelId();
+                                          let t = e9.Ay.getChannelId();
                                           (0, U.z)(_.guildId, e.id, t ?? "");
                                       },
                                   }),
@@ -2086,7 +2086,7 @@ function t7(e) {
                 ],
             });
 }
-function t9(e, t) {
+function t8(e, t) {
     return (n) => {
         if (0 === n) return "auto";
         let l = "forwards" === t.current,
@@ -2101,7 +2101,7 @@ function t9(e, t) {
         );
     };
 }
-function t8(e) {
+function t9(e) {
     let { userId: t, guildId: n, onClose: l, analyticsLocation: r, className: i } = e,
         E = (0, u.bG)([M.Ay], () => M.Ay.getGuildSidebarState(n), [n]),
         o = E?.details.modViewPanel ?? P.g.INFO,
@@ -2147,7 +2147,7 @@ function t8(e) {
                         height: "100%",
                         ...(A.enabled
                             ? { opacity: e.value?.to((e) => 1 - Math.abs(e)) }
-                            : { left: e.value?.to(t9("left", d)), right: e.value?.to(t9("right", d)) }),
+                            : { left: e.value?.to(t8("left", d)), right: e.value?.to(t8("right", d)) }),
                     },
                     children: (function (e) {
                         switch (e) {
@@ -2332,6 +2332,7 @@ function nR(e) {
                             let { default: e } = await Promise.all([
                                 n.e(297186),
                                 n.e(253335),
+                                n.e(288738),
                                 n.e(916758),
                                 n.e(356664),
                                 n.e(691671),
@@ -2479,7 +2480,7 @@ function nC(e) {
                               className: nL.WH,
                               children: [
                                   (0, a.jsx)(nh, { userId: t, guildId: n, onClose: l, moderatorReportId: D }),
-                                  (0, a.jsx)(t8, { userId: t, guildId: n, onClose: l, className: i }),
+                                  (0, a.jsx)(t9, { userId: t, guildId: n, onClose: l, className: i }),
                               ],
                           }),
                       }),

@@ -5,7 +5,7 @@ n.d(
     t,
     {},
     {
-        J: function (e, t, n, s) {
+        J: function (e, t, n, s, l) {
             return (0, a.W)(e, "control", n, {
                 id: t,
                 timeoutMs: (0, i.d5)(n),
@@ -13,6 +13,7 @@ n.d(
                 sourceMatch: "origin",
                 label: "control",
                 signal: s,
+                onStage: l,
             }).then(
                 (e) =>
                     "boolean" == typeof e?.ok && Array.isArray(e.results)
@@ -23,7 +24,7 @@ n.d(
                         ? r.ev
                         : e instanceof i.fq
                           ? { status: "failed", message: "the preview frame did not answer the control batch" }
-                          : { status: "unavailable" },
+                          : (l?.("undelivered"), { status: "unavailable" }),
             );
         },
     },

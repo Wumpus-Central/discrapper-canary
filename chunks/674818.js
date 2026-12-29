@@ -165,6 +165,7 @@ let es = (0, ea.Fe)({
         Promise.all([
             n.e(792746),
             n.e(763096),
+            n.e(288738),
             n.e(916758),
             n.e(356664),
             n.e(295175),
@@ -538,8 +539,8 @@ var eZ = n(554146),
     e3 = n(837057),
     e6 = n(488995),
     e4 = n(724773),
-    e5 = n(768942);
-function e8(e, t, n) {
+    e8 = n(768942);
+function e5(e, t, n) {
     let i = t.getBoundingClientRect(),
         r = n.getBoundingClientRect();
     if (Math.min(i.bottom, r.bottom) - Math.max(i.top, r.top) >= 0.5 * i.height) {
@@ -561,7 +562,7 @@ function e7(e) {
                         n.current = i;
                         let r = e.current,
                             s = t.current?.getScrollerNode();
-                        null != i && null != r && null != s && (e8(i, r, s), a(!0));
+                        null != i && null != r && null != s && (e5(i, r, s), a(!0));
                     },
                     [e, t],
                 );
@@ -571,7 +572,7 @@ function e7(e) {
                         a = e.current,
                         s = t.current?.getScrollerNode();
                     if (!i || null == r || null == a || null == s) return;
-                    let l = () => e8(r, a, s),
+                    let l = () => e5(r, a, s),
                         o = new ResizeObserver(() => {
                             let e = r.getBoundingClientRect().top;
                             (l(), r.getBoundingClientRect().top !== e && window.dispatchEvent(new Event("resize")));
@@ -597,7 +598,7 @@ function e7(e) {
         }, [a]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)("div", { ref: o, className: e5.Y }),
+            (0, i.jsx)("div", { ref: o, className: e8.Y }),
             d
                 ? (0, i.jsx)(L.A, {
                       targetElementRef: l,
@@ -1156,8 +1157,8 @@ var t2 = n(245604),
     t3 = n(630685),
     t6 = n(272613),
     t4 = n(398884),
-    t5 = n(772366),
-    t8 = n(728321),
+    t8 = n(772366),
+    t5 = n(728321),
     t7 = n(260509),
     t9 = n(531053),
     ne = n(819638),
@@ -1179,7 +1180,7 @@ function nr(e) {
         u = { showPill: !1, id: "create-join-button", selected: o, onContextMenu: ni, icon: t2.CirclePlusIcon };
     return (0, i.jsx)("div", {
         className: nt.Uq,
-        children: (0, i.jsxs)(t8.A, {
+        children: (0, i.jsxs)(t5.A, {
             tutorialId: l ? "create-more-servers" : "create-first-server",
             inlineSpecs: nn,
             position: "right",
@@ -1189,7 +1190,7 @@ function nr(e) {
                     ...u,
                     onClick: function () {
                         if ((0, t4.Sn)())
-                            (0, t5.A)({
+                            (0, t8.A)({
                                 analyticsSource: { page: eW.ThZ.CREATE_JOIN_GUILD_MODAL },
                                 analyticsLocation: {
                                     page: eW.ThZ.CREATE_JOIN_GUILD_MODAL,
@@ -1390,7 +1391,7 @@ function nV(e) {
     return (0, i.jsx)("div", {
         className: nF.Uq,
         "data-guilds-bar-home": !0,
-        children: (0, i.jsx)(t8.A, {
+        children: (0, i.jsx)(t5.A, {
             inlineSpecs: nB,
             tutorialId: "friends-list",
             position: "right",
@@ -1510,8 +1511,8 @@ function n4(e) {
         [e],
     );
 }
-var n5 = n(36412),
-    n8 = n(283001),
+var n8 = n(36412),
+    n5 = n(283001),
     n7 = n(354583);
 let n9 = r.memo(function (e) {
     let t,
@@ -1530,7 +1531,7 @@ let n9 = r.memo(function (e) {
         S = r.useMemo(() => T.map((e) => e.id), [T]),
         N = (0, eh.A)((e) => e.guildId),
         C = (0, _.bG)([tE.A], () => tE.A.isFolderExpanded(p)),
-        O = (0, n5.y)(h),
+        O = (0, n8.y)(h),
         R =
             ((t = (0, _.bG)([tL.A], () => tL.A.getGuildId())),
             (a = h.children.map((e) => e.id)),
@@ -1571,7 +1572,7 @@ let n9 = r.memo(function (e) {
             },
             [p, m, g, b, v],
         );
-    return (0, i.jsx)(n8.A, {
+    return (0, i.jsx)(n5.A, {
         ...I,
         folderNode: h,
         expanded: C,
@@ -2450,6 +2451,7 @@ function iW(e, t) {
             n.e(695358),
             n.e(767837),
             n.e(493344),
+            n.e(288738),
             n.e(936614),
             n.e(938813),
             n.e(996868),
@@ -3027,7 +3029,7 @@ function i6(e) {
           });
 }
 var i4 = n(943536);
-function i5(e) {
+function i8(e) {
     let { onActivate: t, children: n } = e,
         a = r.useRef(null),
         s = (0, _.bG)([ir.A], () => ir.A.hasJoinRequestCoackmark()),
@@ -3091,7 +3093,7 @@ function i5(e) {
         })
     );
 }
-function i8(e) {
+function i5(e) {
     let { onActivate: t } = e,
         [n, a] = r.useState(!1),
         s = (0, _.bG)([tu.A], () => tu.A.getGuildId()),
@@ -3117,9 +3119,9 @@ function i8(e) {
     }, [n, c, d, s]),
     0 === o.length)
         ? null
-        : (0, i.jsx)(i5, {
+        : (0, i.jsx)(i8, {
               onActivate: t,
-              children: (0, i.jsx)(n8.A, {
+              children: (0, i.jsx)(n5.A, {
                   folderNode: u,
                   expanded: n,
                   selected: c,
@@ -3218,6 +3220,7 @@ let re = (0, ea.Fe)({
                 n.e(570673),
                 n.e(987478),
                 n.e(480436),
+                n.e(288738),
                 n.e(676156),
                 n.e(258398),
                 n.e(658216),
@@ -3470,7 +3473,7 @@ function ra(e) {
             !t && (0, i.jsx)(tJ, {}),
             (0, i.jsx)($, {}),
             E.map((e) => (0, i.jsx)(i7, { guildId: e }, e)),
-            (0, i.jsx)(i8, { onActivate: n }),
+            (0, i.jsx)(i5, { onActivate: n }),
         ],
     });
 }

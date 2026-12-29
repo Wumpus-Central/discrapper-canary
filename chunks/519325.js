@@ -439,22 +439,22 @@ let ee = {
             d();
         }
     },
-    relayPreviewControl: async function (e, t, n, i) {
+    relayPreviewControl: async function (e, t, n, i, r) {
         if (!(0, O.rQ)(e)) return { status: "unavailable" };
-        let r = (0, _.Wg)(e),
-            { signal: a, isStopped: s, finish: l } = (0, E.Yl)(t);
+        let a = (0, _.Wg)(e),
+            { signal: s, isStopped: l, finish: o } = (0, E.Yl)(t);
         try {
-            let r = await (0, O.o$)(e, 6e3, a);
-            if (s()) return E.ev;
-            if (null == r) return { status: "unavailable" };
-            let l = await i?.();
-            if (!1 === l) return { status: "unavailable" };
-            let o = await q(e, r, a);
-            if (s()) return E.ev;
-            let d = (0, F._q)(o);
+            let a = await (0, O.o$)(e, 6e3, s);
+            if (l()) return E.ev;
+            if (null == a) return { status: "unavailable" };
+            let o = await i?.();
+            if (!1 === o) return { status: "unavailable" };
+            let d = await q(e, a, s);
+            if (l()) return E.ev;
+            let u = (0, F._q)(d);
             try {
                 let i = !1,
-                    r = await (async function (e, t) {
+                    a = await (async function (e, t) {
                         let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : () => null;
                         null != T && T.iframe !== e && C();
                         let i =
@@ -500,9 +500,9 @@ let ee = {
                             0 !== i.active || t || N(i);
                         }
                     })(
-                        o,
+                        d,
                         async () => {
-                            let r = await (async function (e, t, n, i) {
+                            let a = await (async function (e, t, n, i) {
                                 let r,
                                     a = w(),
                                     s = (function (e) {
@@ -587,33 +587,33 @@ let ee = {
                                 } finally {
                                     (clearTimeout(r), u?.(), d && b === l && (0, R.bq)(e));
                                 }
-                            })(e, o, n, a);
-                            return null != r
-                                ? r
+                            })(e, d, n, s);
+                            return null != a
+                                ? a
                                 : ((i = !0),
-                                  a.addEventListener(
+                                  s.addEventListener(
                                       "abort",
                                       function () {
-                                          (0, p.W)(o, "control-abort", {}, { timeoutMs: 2e3 }).catch(() => {});
+                                          (0, p.W)(d, "control-abort", {}, { timeoutMs: 2e3 }).catch(() => {});
                                       },
                                       { once: !0 },
                                   ),
-                                  await (0, y.J)(o, t, n, a));
+                                  await (0, y.J)(d, t, n, s, r));
                         },
                         () =>
                             i
                                 ? !n.steps.some((e) => /"Input\.(dispatchKeyEvent|insertText)"/.test(JSON.stringify(e)))
                                 : null,
                     );
-                if ("completed" !== r.status) return r;
-                let s = [...Z.drain(e), ...d.drain()];
-                if (0 === s.length) return r;
-                return { ...r, response: { ...r.response, native: s } };
+                if ("completed" !== a.status) return a;
+                let l = [...Z.drain(e), ...u.drain()];
+                if (0 === l.length) return a;
+                return { ...a, response: { ...a.response, native: l } };
             } finally {
-                d.end();
+                u.end();
             }
         } finally {
-            (l(), r());
+            (o(), a());
         }
     },
     abortPreviewControl: function (e, t) {

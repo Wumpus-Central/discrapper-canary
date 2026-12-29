@@ -56,13 +56,16 @@ n.d(
                 function T(e) {
                     if ("window" === d ? e.source === f : e.origin === l) {
                         if ((0, i.YX)(e.data, o.acks, u)) {
-                            ((E = !0), I());
+                            (E || a.onStage?.("received"), (E = !0), I());
                             return;
                         }
                         (0, i.YX)(e.data, o.results, u) && (p(), r(e.data));
                     }
                 }
-                (window.addEventListener("message", T), a.signal?.addEventListener("abort", m, { once: !0 }), g());
+                (window.addEventListener("message", T),
+                    a.signal?.addEventListener("abort", m, { once: !0 }),
+                    g(),
+                    a.onStage?.("posted"));
             });
         },
     },

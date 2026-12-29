@@ -1,75 +1,79 @@
-var l = n(149468),
-    i = n(129230),
-    _ = n(723702),
-    u = n(260498),
-    a = n(246338),
-    o = n(652215);
-function r(e) {
-    return null == e || "" === e ? null : e.slice(0, 256);
+var e = _(149468),
+    l = _(129230),
+    u = _(723702),
+    i = _(260498),
+    o = _(246338),
+    r = _(652215);
+function a(n) {
+    return null == n || "" === n ? null : n.slice(0, 256);
 }
-function s(e) {
-    let t = u.Ay.getProject(e);
+function c(n) {
+    let t = i.Ay.getProject(n);
     return {
-        project_id: e,
-        project_name: r(t?.name),
+        project_id: n,
+        project_name: a(t?.name),
         application_id: t?.application_id ?? null,
         preview_application_id: t?.preview_application_id ?? null,
         install_scope: t?.install_scope ?? null,
     };
 }
-function c(e, t) {
-    let n = u.Ay.getProject(e),
-        l = (t ? n?.preview_guild_id : n?.guild_id) ?? null,
-        i = (t ? n?.preview_application_id : n?.application_id) ?? null;
-    return { guild_id: l, channel_id: null != l && null != i ? (0, a.i8)(l, i) : null };
+function s(n, t) {
+    let _ = i.Ay.getProject(n),
+        e = (t ? _?.preview_guild_id : _?.guild_id) ?? null,
+        l = (t ? _?.preview_application_id : _?.application_id) ?? null;
+    return { guild_id: e, channel_id: null != e && null != l ? (0, o.i8)(e, l) : null };
 }
-function p(e, t, n) {
-    let l = u.Ay.getProject(e);
+function p() {
+    return (0, u.m0)() ? "android" : (0, u.un)() ? "ios" : (0, u.xl)() ? "desktop" : "web";
+}
+function d(n, t, _) {
+    let e = i.Ay.getProject(n);
     return {
-        project_id: e,
-        session_id: n,
+        project_id: n,
+        session_id: _,
         entry_point: t,
-        is_owner: null != l ? (0, u.PV)(l) : null,
-        install_scope: l?.install_scope ?? null,
-        client_platform: (0, _.m0)() ? "android" : (0, _.un)() ? "ios" : (0, _.xl)() ? "desktop" : "web",
+        is_owner: null != e ? (0, i.PV)(e) : null,
+        install_scope: e?.install_scope ?? null,
+        client_platform: p(),
     };
 }
-n.d(
+_.d(
     t,
     {},
     {
-        Hy: function (e, t) {
-            let { location: n, code: i, message: _, details: u, isPreview: a = !0, turnId: p } = t;
-            (0, l.zV)(o.HAw.CONJURE_ERRORED, {
-                ...s(e),
-                is_preview: a,
-                ...c(e, a),
+        BY: p,
+        Hy: function (n, t) {
+            let { location: _, code: l, message: u, details: i, isPreview: o = !0, turnId: p } = t;
+            (0, e.zV)(r.HAw.CONJURE_ERRORED, {
+                ...c(n),
+                is_preview: o,
+                ...s(n, o),
                 turn_id: p ?? null,
-                error_location: n,
-                error_code: i,
-                error_message: r(_),
-                error_details: r(u),
+                error_location: _,
+                error_code: l,
+                error_message: a(u),
+                error_details: a(i),
             });
         },
-        fQ: function (e, t, n, l) {
-            i.default.track(
-                o.HAw.CONJURE_BUILDER_SESSION_ENDED,
-                { ...p(e, t, n), ...l },
-                { flush: "background" === l.close_reason || "pagehide" === l.close_reason },
+        fQ: function (n, t, _, e) {
+            l.default.track(
+                r.HAw.CONJURE_BUILDER_SESSION_ENDED,
+                { ...d(n, t, _), ...e },
+                { flush: "background" === e.close_reason || "pagehide" === e.close_reason },
             );
         },
-        hV: function (e, t) {
-            var n;
-            (0, l.zV)(o.HAw.CONJURE_TURN_RESULTED, {
-                ...s(e),
-                ...c(e, !0),
+        hV: function (n, t) {
+            var _;
+            (0, e.zV)(r.HAw.CONJURE_TURN_RESULTED, {
+                ...c(n),
+                ...s(n, !0),
                 turn_id: t.turn_id ?? null,
                 turn_result: t.result ?? null,
-                turn_summary: r(t.detail ?? t.summary),
+                turn_summary: a(t.detail ?? t.summary),
                 turn_cost: t.cost_usd ?? null,
                 turn_duration_ms: t.duration_ms ?? null,
                 model_tier: t.model_tier ?? null,
-                ...(null == (n = t.tokens)
+                ...(null == (_ = t.tokens)
                     ? {
                           turn_input_tokens: null,
                           turn_output_tokens: null,
@@ -78,20 +82,20 @@ n.d(
                           turn_total_tokens: null,
                       }
                     : {
-                          turn_input_tokens: n.input_tokens,
-                          turn_output_tokens: n.output_tokens,
-                          turn_cache_write_tokens: n.cache_creation_input_tokens,
-                          turn_cache_read_tokens: n.cache_read_input_tokens,
+                          turn_input_tokens: _.input_tokens,
+                          turn_output_tokens: _.output_tokens,
+                          turn_cache_write_tokens: _.cache_creation_input_tokens,
+                          turn_cache_read_tokens: _.cache_read_input_tokens,
                           turn_total_tokens:
-                              n.input_tokens +
-                              n.output_tokens +
-                              n.cache_creation_input_tokens +
-                              n.cache_read_input_tokens,
+                              _.input_tokens +
+                              _.output_tokens +
+                              _.cache_creation_input_tokens +
+                              _.cache_read_input_tokens,
                       }),
             });
         },
-        wQ: function (e, t, n) {
-            i.default.track(o.HAw.CONJURE_BUILDER_OPENED, p(e, t, n));
+        wQ: function (n, t, _) {
+            l.default.track(r.HAw.CONJURE_BUILDER_OPENED, d(n, t, _));
         },
         xf: {
             BUILD_FAILED: "BUILD_FAILED",
@@ -103,24 +107,24 @@ n.d(
             RUNTIME_FRAME_ERROR: "RUNTIME_FRAME_ERROR",
             RUNTIME_WORKER_ERROR: "RUNTIME_WORKER_ERROR",
         },
-        yJ: function (e, t) {
-            let { entryPoint: n, publishState: i, surface: _, installScope: a } = t,
-                r = u.Ay.getProject(e);
-            (0, l.zV)(o.HAw.CONJURE_PUBLISH_ACTION_CLICKED, {
-                project_id: e,
-                application_id: r?.application_id ?? null,
-                ...("user" === a ? { guild_id: null, channel_id: null } : c(e, !1)),
-                entry_point: n,
+        yJ: function (n, t) {
+            let { entryPoint: _, publishState: l, surface: u, installScope: o } = t,
+                a = i.Ay.getProject(n);
+            (0, e.zV)(r.HAw.CONJURE_PUBLISH_ACTION_CLICKED, {
+                project_id: n,
+                application_id: a?.application_id ?? null,
+                ...("user" === o ? { guild_id: null, channel_id: null } : s(n, !1)),
+                entry_point: _,
                 publish_state:
-                    null == i
+                    null == l
                         ? null
-                        : "nothing_built" === i || "not_live" === i
+                        : "nothing_built" === l || "not_live" === l
                           ? "unpublished"
-                          : "live_outdated" === i
+                          : "live_outdated" === l
                             ? "changes"
                             : "up_to_date",
-                surface: _,
-                install_scope: a,
+                surface: u,
+                install_scope: o,
                 action: "publish",
             });
         },
