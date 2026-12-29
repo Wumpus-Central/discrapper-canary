@@ -41,20 +41,29 @@ n.d(
         PH: o,
         hH: u,
         hR: l,
-        hv: function (e, t, n, i) {
-            let r = o(e?.frameSurface ?? null, t);
+        hv: function (e, t, n, i, r) {
+            let a = r?.frameSurface != null && t.includes(r.frameSurface) ? r.frameSurface : null,
+                s = o(e?.frameSurface ?? a, t);
             if (i.length > 0)
                 return {
-                    frameSurface: r,
+                    frameSurface: s,
                     view:
                         i.find((t) => {
                             let { id: n } = t;
                             return n === e?.view;
-                        }) ?? i[0],
+                        }) ??
+                        (r?.view != null
+                            ? i.find((e) => {
+                                  let { id: t } = e;
+                                  return t === r.view?.id;
+                              })
+                            : void 0) ??
+                        i[0],
                     appChannel: null,
                 };
-            let a = u(e?.appChannel ?? null, r, n);
-            return { frameSurface: r, view: null, appChannel: a };
+            let l = r?.appChannel != null && n.includes(r.appChannel) ? r.appChannel : null,
+                d = u(e?.appChannel ?? l, s, n);
+            return { frameSurface: s, view: null, appChannel: d };
         },
         ku: function (e, t) {
             return t.length > 0 ? d : l(e);

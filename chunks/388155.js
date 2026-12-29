@@ -11,4 +11,6 @@ t.exports = {
     eg: "tabButton_l7oXIt",
     Ll: "tabIcon_l7oXIt",
     Gn: "tabLabel_l7oXIt",
+    uM: "tabsReordering_l7oXIt",
+    VS: "tabDragging_l7oXIt",
 };

@@ -62,7 +62,8 @@
     height: var(--space-32);
     max-width: calc(var(--space-192) + var(--space-48));
     padding-inline: calc(var(--space-8) - 1px) calc(var(--space-12) - 1px);
-    position: relative
+    position: relative;
+    transform: translateX(var(--custom-conjure-tab-x, 0))
 }
 
 .tab_l7oXIt:hover {
@@ -115,4 +116,44 @@
     min-width: 0
 }
 
-/*# sourceMappingURL=8fa925749eb6c987.css.map*/
+.tabsReordering_l7oXIt {
+    cursor: grabbing;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none
+}
+
+.full-motion .tabsReordering_l7oXIt .tab_l7oXIt:not(.tabDragging_l7oXIt) {
+    transition: transform .16s cubic-bezier(.2, 0, 0, 1)
+}
+
+.tabsReordering_l7oXIt .tab_l7oXIt:not(.tabDragging_l7oXIt):hover {
+    background-color: transparent;
+    color: var(--text-muted)
+}
+
+.tabsReordering_l7oXIt .tabActive_l7oXIt:not(.tabDragging_l7oXIt):hover {
+    background-color: var(--background-surface-high);
+    color: var(--text-default)
+}
+
+.tabDragging_l7oXIt,
+.tabDragging_l7oXIt:hover {
+    background-color: var(--background-surface-highest);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-high);
+    color: var(--text-default);
+    cursor: grabbing;
+    transition: none;
+    z-index: 2
+}
+
+.tabDragging_l7oXIt .tabIcon_l7oXIt {
+    color: var(--icon-default)
+}
+
+.tabDragging_l7oXIt .tabButton_l7oXIt {
+    cursor: grabbing
+}
+
+/*# sourceMappingURL=75960b9a5bc085cb.css.map*/

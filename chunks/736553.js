@@ -155,6 +155,10 @@ s.d(
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(JSON.stringify({ type: "set_overlay_background_blur", enabled: e }));
             }
+            sendPreviewSurfaceOrder(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "set_preview_surface_order", order: e }));
+            }
             sendModelSettings(e) {
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(JSON.stringify({ type: "set_model_settings", settings: e }));
@@ -240,7 +244,7 @@ s.d(
             }
             sendControlAck(e, t, s, o) {
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) return;
-                let n = { platform: (0, i.BY)(), build_number: "701689" };
+                let n = { platform: (0, i.BY)(), build_number: "701690" };
                 try {
                     this.socket.send(
                         JSON.stringify({ type: "control_ack", id: e, status: t, response: s, message: o, ...n }),

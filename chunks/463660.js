@@ -148,6 +148,10 @@ n.d(
                     imageEtag: e.image_etag,
                 });
             },
+            preview_surface_order(e, t) {
+                let { projectId: n } = t;
+                r.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: n, order: e.order });
+            },
             game_captures(e, t) {
                 let { projectId: n } = t;
                 r.h.dispatch({
@@ -171,6 +175,19 @@ n.d(
             let { ticket: n, baseUrl: r } = await (0, a.BK)(e),
                 l = new URLSearchParams({ ticket: n });
             return `${r}/agent/screenshots/${encodeURIComponent(t)}?${l}`;
+        },
+        gR: function (e, t) {
+            let n = (0, o.KY)(e);
+            if (null == n) return !1;
+            try {
+                return (
+                    n.sendPreviewSurfaceOrder(t),
+                    r.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: e, order: t }),
+                    !0
+                );
+            } catch {
+                return !1;
+            }
         },
         jb: function (e) {
             let t = (0, o.KY)(e);

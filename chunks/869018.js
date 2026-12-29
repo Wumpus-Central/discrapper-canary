@@ -4,9 +4,11 @@ var i = n(182025),
     s = n(153207),
     l = n(260498),
     o = n(722701),
-    d = n(373677),
-    u = n(754027),
-    c = n(165610);
+    d = n(111256),
+    u = n(373677),
+    c = n(754027),
+    _ = n(355028),
+    E = n(165610);
 n.d(
     t,
     {},
@@ -14,24 +16,22 @@ n.d(
         V: function (e) {
             let { known: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 n = l.Ay.getProject(e),
-                _ = n?.preview_application_id;
-            if (null == _ || (0, c.x1)((0, u.Rc)(_))) return;
-            let E = l.Ay.getIntegrationStatus(e) ?? s.A.getIntegrationStatus(e);
-            if (!t && (E?.preview_ready !== !0 || !0 !== E.has_activity)) return;
-            let f = o.A.getPublishStatus(e),
-                A = f?.views?.views ?? [],
+                f = n?.preview_application_id;
+            if (null == f || (0, E.x1)((0, c.Rc)(f))) return;
+            let A = l.Ay.getIntegrationStatus(e) ?? s.A.getIntegrationStatus(e);
+            if (!t && (A?.preview_ready !== !0 || !0 !== A.has_activity)) return;
+            let h = o.A.getPublishStatus(e),
+                I = h?.views?.views ?? [],
+                p = (0, u.ku)(n?.preview_supported_surfaces, I),
+                m = h?.previewAppChannels ?? A?.preview_app_channels ?? [],
+                g = (0, _.FO)((0, _.Fd)(["frame"], p, m, I), d.A.getOrder(e)),
                 {
-                    frameSurface: h,
-                    view: I,
-                    appChannel: p,
-                } = (0, d.hv)(
-                    a.A.getProjectView(e).previewSelection,
-                    (0, d.ku)(n?.preview_supported_surfaces, A),
-                    f?.previewAppChannels ?? E?.preview_app_channels ?? [],
-                    A,
-                ),
-                m = (0, u.Op)((0, u.jS)(n), h, I?.id ?? p);
-            (0, r.a)(i.cu.CONJURE_PREVIEW_PREFETCH, _, m);
+                    frameSurface: T,
+                    view: S,
+                    appChannel: N,
+                } = (0, u.hv)(a.A.getProjectView(e).previewSelection, p, m, I, (0, _.n4)(g)),
+                C = (0, c.Op)((0, c.jS)(n), T, S?.id ?? N);
+            (0, r.a)(i.cu.CONJURE_PREVIEW_PREFETCH, f, C);
         },
     },
 );
