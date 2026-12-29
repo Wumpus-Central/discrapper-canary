@@ -1448,11 +1448,12 @@ function nJ(e) {
             previewActionLabel: o,
             openAppButton: d,
         } = e,
-        { owner: c, isSettled: u } = (0, nU.A)(n, !0);
+        { owner: c, originalOwner: u = null, isSettled: m } = (0, nU.A)(n, !0);
     return (0, s.jsx)(nw.s, {
         application: t,
         creator: c,
-        isCreatorLoading: !u,
+        originalCreator: u,
+        isCreatorLoading: !m,
         remixProject: null,
         notice: r,
         guildId: i,

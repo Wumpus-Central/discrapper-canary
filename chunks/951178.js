@@ -31,6 +31,10 @@ n.d(
         _7: function (e) {
             return null == e.preview_application_id || e.preview_application_id !== e.application_id;
         },
+        _C: function (e) {
+            let t = e?.original_owner_user_id ?? null;
+            return null == t || t === e?.owner_user_id ? null : t;
+        },
         pL: function (e) {
             return ((e.flags ?? 0) & r.GUILD_COLLABORATION) != 0;
         },

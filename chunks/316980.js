@@ -1,4 +1,4 @@
-t.d(l, { A: () => h });
+t.d(l, { A: () => g });
 var u = t(582128),
     n = t(11044),
     r = t(855986),
@@ -14,10 +14,10 @@ var u = t(582128),
     j = t(200391);
 let v = "ConjureAppHoverCard";
 var b = t(631030);
-function h(e, l, t) {
+function g(e, l, t) {
     let {
-            project: h,
-            remixProject: g,
+            project: g,
+            remixProject: h,
             editProject: k,
             isSettled: P,
         } = (function (e, l, t) {
@@ -27,8 +27,8 @@ function h(e, l, t) {
             }, [t, e]);
             let {
                     project: b,
-                    canEdit: h,
-                    isUnavailable: g,
+                    canEdit: g,
+                    isUnavailable: h,
                 } = (0, r.cf)(
                     [A.Ay, o.A, a.Ay, s.A, c.default, i.Bt],
                     () => {
@@ -46,21 +46,28 @@ function h(e, l, t) {
                 () => ({
                     project: b,
                     remixProject: n && !k && null != b && (0, A.H_)(b) ? b : null,
-                    editProject: h ? b : null,
-                    isSettled: null == e || null != b || g,
+                    editProject: g ? b : null,
+                    isSettled: null == e || null != b || h,
                 }),
-                [b, n, k, h, e, g],
+                [b, n, k, g, e, h],
             );
         })(e?.conjureProjectId ?? null, l, t),
-        { owner: S, isSettled: m } = (0, b.A)(h, t),
+        { owner: S, originalOwner: m = null, isSettled: w } = (0, b.A)(g, t),
         x = S?.getAvatarURL(l, 32);
     return (
         u.useEffect(() => {
             t && "string" == typeof x && (0, n.N)(x);
         }, [t, x]),
         u.useMemo(
-            () => ({ creator: S, project: h, remixProject: g, editProject: k, isSettled: null != e && P && m }),
-            [S, h, g, k, e, P, m],
+            () => ({
+                creator: S,
+                originalCreator: m,
+                project: g,
+                remixProject: h,
+                editProject: k,
+                isSettled: null != e && P && w,
+            }),
+            [S, m, g, h, k, e, P, w],
         )
     );
 }

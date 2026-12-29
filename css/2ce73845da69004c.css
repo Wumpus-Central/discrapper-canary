@@ -185,6 +185,9 @@
 }
 
 .creator_R7QFNr:not(:empty) {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
     padding: var(--space-16) var(--space-20)
 }
 
@@ -204,4 +207,4 @@
     }
 }
 
-/*# sourceMappingURL=5f00a09cd7fc074c.css.map*/
+/*# sourceMappingURL=2ce73845da69004c.css.map*/

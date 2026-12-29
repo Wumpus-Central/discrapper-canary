@@ -1,34 +1,37 @@
-n.d(e, { A: () => c });
-var r = n(477900),
-    t = n(582128),
+n.d(a, { A: () => u });
+var t = n(477900),
+    r = n(582128),
     i = n(97808),
-    s = n(778712),
-    m = n(834730),
-    d = n(427262),
+    d = n(778712),
+    l = n(834730),
+    m = n(427262),
     o = n(215380),
-    l = n(146587);
-let c = t.memo(function (a) {
-    let { creator: e, guildId: n, color: t = "none", profileWidget: c = !1 } = a;
-    return (0, r.jsxs)(r.Fragment, {
+    s = n(146587);
+let u = r.memo(function (e) {
+    let { creator: a, isCopy: n = !1, guildId: r, color: u = "none", profileWidget: c = !1 } = e;
+    return (0, t.jsxs)(t.Fragment, {
         children: [
-            (0, r.jsx)(i.eu, {
-                src: e.getAvatarURL(n, (c ? 24 : 20) * 2),
-                size: c ? s._3.SIZE_24 : s._3.SIZE_20,
+            (0, t.jsx)(i.eu, {
+                src: a.getAvatarURL(r, (c ? 24 : 20) * 2),
+                size: c ? d._3.SIZE_24 : d._3.SIZE_20,
                 "aria-hidden": !0,
             }),
-            (0, r.jsx)(m.E, {
+            (0, t.jsx)(l.E, {
                 variant: "body-sm/normal",
-                color: t,
+                color: u,
                 lineClamp: 1,
                 children: c
-                    ? l.intl.format(o.default.ThorDA, {
-                          name: (0, r.jsx)(
-                              m.E,
-                              { tag: "span", variant: "body-sm/medium", color: t, children: (0, d.mG)(e) },
+                    ? s.intl.format(n ? o.default.O3UUmm : o.default.ThorDA, {
+                          name: (0, t.jsx)(
+                              l.E,
+                              { tag: "span", variant: "body-sm/medium", color: u, children: (0, m.mG)(a) },
                               "name",
                           ),
                       })
-                    : l.intl.format(o.default["6/x9LD"], { name: (0, d.mG)(e) }),
+                    : (function (e) {
+                          let a = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
+                          return s.intl.format(a ? o.default["9TfXvk"] : o.default["6/x9LD"], { name: (0, m.mG)(e) });
+                      })(a, n),
             }),
         ],
     });

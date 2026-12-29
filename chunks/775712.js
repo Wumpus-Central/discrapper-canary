@@ -9914,12 +9914,15 @@ function cR(e, t) {
         r,
         i,
         a,
-        s = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
-        u = (0, h.bG)([eX.Ay], () => eX.Ay.getProject(e), [e]),
-        { creator: c, collaborators: d } =
-            ((n = u?.id),
-            (l = u?.owner_user_id),
-            (r = (0, h.yK)(
+        s,
+        u,
+        c = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
+        d = (0, h.bG)([eX.Ay], () => eX.Ay.getProject(e), [e]),
+        { creator: f, collaborators: m } =
+            ((n = d?.id),
+            (l = d?.owner_user_id),
+            (r = (0, eO._C)(d)),
+            (i = (0, h.yK)(
                 [ar.A],
                 () =>
                     null == n
@@ -9934,25 +9937,26 @@ function cR(e, t) {
                 [n, l],
             )),
             o.useEffect(() => {
-                null != l && ((0, cM.Y_)(l), r.forEach(cM.Y_));
-            }, [l, r]),
-            (i = (0, h.bG)([lS.default], () => (null == l ? null : lS.default.getUser(l)), [l])),
-            (a = (0, h.yK)([lS.default], () => r.map((e) => lS.default.getUser(e)).filter((e) => null != e), [r])),
-            o.useMemo(() => ({ creator: i ?? null, collaborators: a }), [i, a])),
-        f = (0, h.bG)([e4.default], () => e4.default.getId()),
-        m = null != u && (0, eO.pL)(u) ? u.guild_id : void 0,
-        g = t?.toLowerCase() ?? null;
+                (null != l && (0, cM.Y_)(l), null != r && (0, cM.Y_)(r), i.forEach(cM.Y_));
+            }, [l, r, i]),
+            (a = (0, h.bG)([lS.default], () => (null == l ? null : lS.default.getUser(l)), [l])),
+            (s = (0, h.bG)([lS.default], () => (null == r ? null : lS.default.getUser(r)), [r])),
+            (u = (0, h.yK)([lS.default], () => i.map((e) => lS.default.getUser(e)).filter((e) => null != e), [i])),
+            o.useMemo(() => ({ creator: a ?? null, originalCreator: s ?? null, collaborators: u }), [a, s, u])),
+        g = (0, h.bG)([e4.default], () => e4.default.getId()),
+        p = null != d && (0, eO.pL)(d) ? d.guild_id : void 0,
+        x = t?.toLowerCase() ?? null;
     return (
         o.useEffect(() => {
-            s && null != m && null != g && c_.A.requestMembers(m, g, 100);
-        }, [s, m, g]),
+            c && null != p && null != x && c_.A.requestMembers(p, x, 100);
+        }, [c, p, x]),
         (0, h.yK)(
             [ie.Ay, eH.A, lS.default],
             () => {
-                if (null == g) return [];
-                let e = null != m ? eH.A.getGuild(m) : null,
-                    t = (t) => (0, cN.mO)(t, g, null != e ? ie.Ay.getNick(e.id, t.id) : null),
-                    n = new Set(u?.collaborator_role_ids ?? []),
+                if (null == x) return [];
+                let e = null != p ? eH.A.getGuild(p) : null,
+                    t = (t) => (0, cN.mO)(t, x, null != e ? ie.Ay.getNick(e.id, t.id) : null),
+                    n = new Set(d?.collaborator_role_ids ?? []),
                     l = null != e && n.has(cP.default.castGuildIdAsEveryoneGuildRoleId(e.id)),
                     r =
                         null == e
@@ -9968,11 +9972,11 @@ function cR(e, t) {
                                               it.$3({ permission: eQ.xBc.MANAGE_GUILD, user: r, context: e })),
                                   ),
                     i = new Set();
-                return [...[...(null != c ? [c] : []), ...d].filter(t), ...r].filter(
-                    (e) => !(e.id === f || e.bot || i.has(e.id)) && (i.add(e.id), !0),
+                return [...[...(null != f ? [f] : []), ...m].filter(t), ...r].filter(
+                    (e) => !(e.id === g || e.bot || i.has(e.id)) && (i.add(e.id), !0),
                 );
             },
-            [u, m, g, c, d, f],
+            [d, p, x, f, m, g],
         )
     );
 }

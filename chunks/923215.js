@@ -19,8 +19,8 @@ var a = l(477900),
     g = l(825484),
     N = l(972213),
     b = l(343030),
-    A = l(11411),
-    I = l(631030),
+    I = l(11411),
+    A = l(631030),
     C = l(827656),
     E = l(976860),
     k = l(751841),
@@ -76,10 +76,10 @@ function Q(e) {
                 }, [u, m, h, f]),
                 N = (0, J.VA)(x, g),
                 b = g.type === H.U.DEMO,
-                A = (0, T.bG)([D.A], () => (0, J.ny)(D.A.getFrame(N))?.data.demoStatus, [N]),
-                I = i.application_id === x;
+                I = (0, T.bG)([D.A], () => (0, J.ny)(D.A.getFrame(N))?.data.demoStatus, [N]),
+                A = i.application_id === x;
             n.useEffect(() => {
-                if (!I) return;
+                if (!A) return;
                 let e = !1;
                 async function t() {
                     try {
@@ -106,9 +106,9 @@ function Q(e) {
                         (null != i && clearTimeout(i), (e = !0), (0, R.r)(N));
                     }
                 );
-            }, [x, a, b, N, l, I, p, g, s]);
+            }, [x, a, b, N, l, A, p, g, s]);
             let C = j?.id === N ? j.state : void 0,
-                E = b && "ready" === C && null == A;
+                E = b && "ready" === C && null == I;
             return (
                 n.useEffect(() => {
                     if (!E) return;
@@ -120,13 +120,13 @@ function Q(e) {
                     demo: b,
                     attempt: f,
                     retry: function () {
-                        v({ attempt: f + 1, startAt: null != A && "ready" !== A ? A.retryAt : 0 });
+                        v({ attempt: f + 1, startAt: null != I && "ready" !== I ? I.retryAt : 0 });
                     },
                     reset: function () {
                         v({ attempt: f + 1, startAt: 0 });
                     },
                     state:
-                        I && "failed" !== C && (null == A || "ready" === A)
+                        A && "failed" !== C && (null == I || "ready" === I)
                             ? null == C || E
                                 ? b
                                     ? "pending"
@@ -162,8 +162,8 @@ function Q(e) {
         en = (0, X.Sm)($, Q, el),
         es = Q.getIconURL(96),
         [ei, er] = n.useState(),
-        { owner: ed, isSettled: eo } = (0, I.A)($, !0),
-        ec = (function (e, t) {
+        { owner: ed, originalOwner: eo = null, isSettled: ec } = (0, A.A)($, !0),
+        eu = (function (e, t) {
             let l = e.supported_surfaces ?? [],
                 a = [];
             for (let { surface: e, label: n } of (l.includes(G.q7.APP_CHANNEL) &&
@@ -172,7 +172,7 @@ function Q(e) {
                 a.push({ icon: e, label: n });
             return a;
         })($, Q.name),
-        eu =
+        em =
             null != es && es !== ei
                 ? (0, a.jsx)("img", { src: es, onError: () => er(es), className: F.Kk, alt: "" })
                 : (0, a.jsx)(z.A, { applicationId: Q.id, name: Q.name, glyphSize: 24, className: F.Kk });
@@ -232,7 +232,7 @@ function Q(e) {
                         className: F.JU,
                         children:
                             "ready" === V
-                                ? (0, a.jsx)(A.A, {
+                                ? (0, a.jsx)(I.A, {
                                       frameId: Z,
                                       level: b.A.AboveAppContent,
                                       className: F.aC,
@@ -244,7 +244,7 @@ function Q(e) {
                                     ? (0, a.jsxs)("div", {
                                           className: F.Z,
                                           children: [
-                                              eu,
+                                              em,
                                               (0, a.jsx)(c.E, {
                                                   variant: "body-md/medium",
                                                   color: "text-strong",
@@ -295,7 +295,7 @@ function Q(e) {
                         children: (0, a.jsxs)("div", {
                             className: F.zH,
                             children: [
-                                eu,
+                                em,
                                 (0, a.jsx)(y.D, {
                                     variant: "heading-xl/semibold",
                                     color: "text-strong",
@@ -309,7 +309,8 @@ function Q(e) {
                                           children: Q.description,
                                       })
                                     : null,
-                                ec.length > 0
+                                null != eo ? (0, a.jsx)(C.h, { originalCreator: eo, guildId: r }) : null,
+                                eu.length > 0
                                     ? (0, a.jsxs)("div", {
                                           className: F.mK,
                                           children: [
@@ -320,7 +321,7 @@ function Q(e) {
                                               }),
                                               (0, a.jsx)("ul", {
                                                   className: F.Ge,
-                                                  children: ec.map((e) => {
+                                                  children: eu.map((e) => {
                                                       let { icon: t, label: l, hint: n } = e,
                                                           s = S.P[t];
                                                       return (0, a.jsxs)(
@@ -390,7 +391,8 @@ function Q(e) {
                     }),
                     (0, a.jsx)("div", {
                         className: F.xL,
-                        children: eo && null == ed ? null : (0, a.jsx)(C.A, { creator: ed, guildId: r }),
+                        children:
+                            ec && null == ed ? null : (0, a.jsx)(C.A, { creator: ed, isCopy: null != eo, guildId: r }),
                     }),
                 ],
             }),

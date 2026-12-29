@@ -3349,6 +3349,18 @@ span.clanTag_YUoOxm.isOverlay_YUoOxm {
     overflow-wrap: anywhere
 }
 
+.originalCreator_djJpbL {
+    align-items: center;
+    display: flex;
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+    min-width: 0
+}
+
+.originalCreator_djJpbL>:first-child {
+    flex-shrink: 0
+}
+
 .tags_djJpbL {
     inset-block-start: var(--space-12);
     inset-inline-end: var(--space-12);
@@ -34791,4 +34803,4 @@ div.modalHeader_1FzWi5 {
     text-decoration: underline
 }
 
-/*# sourceMappingURL=cdf09de4322f858c.css.map*/
+/*# sourceMappingURL=a730a4cbbc20d41d.css.map*/
