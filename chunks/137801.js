@@ -1,18 +1,25 @@
-var n = i(858899),
-    s = i(331779),
-    e = i(215380),
-    l = i(146587);
-i.d(
-    a,
-    { Kv: () => s.Y4, gD: () => s.gD },
+var n = a(858899),
+    r = a(331779);
+a(476169);
+var l = a(215380),
+    e = a(146587);
+a.d(
+    i,
+    { Kv: () => r.Y4, gD: () => r.gD },
     {
-        x9: function (t, a) {
-            (0, s.aJ)(t);
-            let i =
-                null != a && a.trim().length > 0
-                    ? l.intl.formatToPlainString(e.default.hGbAQf, { name: a })
-                    : l.intl.string(e.default.hVSN9B);
-            (0, n.P0)({ text: i, variant: "success" });
+        x9: function (t, i) {
+            let a = (0, r.aJ)(t);
+            if ("unavailable" === a) return;
+            if ("limit_reached" === a)
+                return void (0, n.P0)({
+                    text: e.intl.formatToPlainString(l.default["+Z5gW5"], { limit: 50 }),
+                    variant: "critical",
+                });
+            let u =
+                null != i && i.trim().length > 0
+                    ? e.intl.formatToPlainString(l.default.hGbAQf, { name: i })
+                    : e.intl.string(l.default.hVSN9B);
+            (0, n.P0)({ text: u, variant: "success" });
         },
     },
 );

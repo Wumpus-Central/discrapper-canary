@@ -4572,10 +4572,11 @@ class tq extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ConjureSettings", [
             { no: 1, name: "projects", kind: "map", K: 6, V: { kind: "message", T: () => tZ } },
+            { no: 2, name: "pinned_project_ids", kind: "scalar", repeat: 1, T: 6 },
         ]);
     }
     create(e) {
-        let t = { projects: {} };
+        let t = { projects: {}, pinnedProjectIds: [] };
         return (
             globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
             void 0 !== e && (0, b.x)(this, t, e),
@@ -4587,13 +4588,21 @@ class tq extends v.G {
             a = e.pos + t;
         for (; e.pos < a;) {
             let [t, i] = e.tag();
-            if (1 === t) this.binaryReadMap1(r.projects, e, n);
-            else {
-                let a = n.readUnknownField;
-                if ("throw" === a)
-                    throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
-                let s = e.skip(i);
-                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
+            switch (t) {
+                case 1:
+                    this.binaryReadMap1(r.projects, e, n);
+                    break;
+                case 2:
+                    if (i === L.O0.LengthDelimited)
+                        for (let t = e.int32() + e.pos; e.pos < t;) r.pinnedProjectIds.push(e.fixed64().toString());
+                    else r.pinnedProjectIds.push(e.fixed64().toString());
+                    break;
+                default:
+                    let a = n.readUnknownField;
+                    if ("throw" === a)
+                        throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
+                    let s = e.skip(i);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -4626,6 +4635,11 @@ class tq extends v.G {
                 t.tag(2, L.O0.LengthDelimited).fork(),
                 tZ.internalBinaryWrite(e.projects[i], t, n),
                 t.join().join());
+        if (e.pinnedProjectIds.length) {
+            t.tag(2, L.O0.LengthDelimited).fork();
+            for (let n = 0; n < e.pinnedProjectIds.length; n++) t.fixed64(e.pinnedProjectIds[n]);
+            t.join();
+        }
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }

@@ -78,6 +78,16 @@ let a = {
         ],
         inlineRequire: () => n(813632).A,
     },
+    ConjurePinnedAppsMigrationManager: {
+        actions: [
+            "POST_CONNECTION_OPEN",
+            "USER_SETTINGS_PROTO_UPDATE",
+            "CONJURE_PROJECT_DELETE_SUCCESS",
+            "CONJURE_PROJECT_UPDATE",
+            "CONJURE_PROJECT_UPDATE_SUCCESS",
+        ],
+        inlineRequire: () => n(430409).A,
+    },
     ConjureProjectReconnectManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(10341).A },
     ConjureProjectRemovalManager: { actions: ["CONJURE_PROJECT_UPDATE"], inlineRequire: () => n(316628).A },
     ConjureServerOverlayWidgetsManager: {

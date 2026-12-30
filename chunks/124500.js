@@ -29,7 +29,6 @@ function _() {
     u === e.id &&
         (async function (e) {
             let { demoteStoppedMainSlotConjureFrame: t } = await Promise.all([
-                n.e(562112),
                 n.e(966021),
                 n.e(973902),
                 n.e(116694),
@@ -42,7 +41,6 @@ async function E(e) {
     let { applicationId: t, frameId: r, surface: a } = e;
     if (a.type !== i.U.MAIN || (0, l.A)(a)) return;
     let { closeBackgroundedConjureAppFrames: s } = await Promise.all([
-        n.e(562112),
         n.e(966021),
         n.e(973902),
         n.e(116694),
