@@ -57,82 +57,100 @@ t.d(
             function y(e) {
                 return null == t ? e : { ...e, activity: t.activity, voiceChannel: m ? null : t.voiceChannel };
             }
-            let [C, b] = l.useState(() => (null == f ? null : A(f))),
-                [w, P] = l.useState(p),
-                [_, I] = l.useState(() => (null == C ? null : y(C)));
-            if (null == _ && null != f) {
+            let [C, w] = l.useState(() => (null == f ? null : A(f))),
+                [b, _] = l.useState(p),
+                [P, I] = l.useState(() => (null == C ? null : y(C)));
+            if (null == P && null != f) {
                 let e = A(f);
-                (b(e), P(p), I(y(e)));
+                (w(e), _(p), I(y(e)));
             }
-            let j = !w && g,
+            let k = !b && g,
                 S = f?.views,
-                E = l.useMemo(() => (null == _ || null == S ? null : (0, u.RX)(_, S)), [_, S]),
-                k = l.useCallback((e) => I((n) => (null == n ? n : e(n))), []);
-            if (null == _ || null == C || null == f || null == S || null == E) return null;
-            let N = (e) => null != e && E.missingViews.includes(e),
-                T = (e) => [
+                j = l.useMemo(() => (null == P || null == S ? null : (0, u.RX)(P, S)), [P, S]),
+                E = l.useCallback((e) => I((n) => (null == n ? n : e(n))), []);
+            if (null == P || null == C || null == f || null == S || null == j) return null;
+            let N = (e) => null != e && j.missingViews.includes(e),
+                x = (e) => [
                     ...(null != e && N(e)
                         ? [{ value: e, label: o.intl.formatToPlainString(s.default.qRfT8T, { view: e }), missing: !0 }]
                         : []),
                     ...S.map((e) => ({ value: e.id, label: e.name, missing: !1 })),
                 ],
-                x = E.channelErrors,
-                O = new Set(f.viewsWithoutAppChannel ?? []),
-                q = C.appChannels.filter((e) => {
+                T = j.channelErrors,
+                q = new Set(f.viewsWithoutAppChannel ?? []),
+                B = C.appChannels.filter((e) => {
                     let { existing: n } = e;
                     return null == n;
                 }).length,
-                B = _.appChannels.filter((e) => {
+                O = P.appChannels.filter((e) => {
                     let { existing: n } = e;
                     return null == n;
                 }).length,
-                H = O.size > 0 ? 5 - q + B : _.appChannels.length,
-                L = H >= 5 ? O : new Set(),
-                V = S.filter((e) => L.has(e.id) && !_.appChannels.some((n) => n.view === e.id));
+                H = q.size > 0 ? 5 - B + O : P.appChannels.length,
+                L = H >= 5 ? q : new Set(),
+                V = S.filter((e) => L.has(e.id) && !P.appChannels.some((n) => n.view === e.id));
+            function G(e) {
+                if (m) return e;
+                if (0 === e.appChannels.length)
+                    return null != e.activity || null != e.voiceChannel
+                        ? e
+                        : {
+                              ...e,
+                              activity: (0, u.k5)("activity", C, S),
+                              voiceChannel: (0, u.k5)("voice_channel", C, S),
+                          };
+                if (k || null != t) return e;
+                let n = e.appChannels.every((e) => !0 === e.private);
+                return {
+                    ...e,
+                    activity: n ? null : (0, u.k5)("activity", C, S),
+                    voiceChannel: n ? null : (0, u.k5)("voice_channel", C, S),
+                };
+            }
             return {
                 views: S,
                 personal: m,
-                draft: _,
-                rows: (0, u.zw)(_, S, h ?? [], L),
-                setLaunchable: (e) => k((n) => ({ ...n, activity: e ? (0, u.k5)("activity", C, S) : null })),
+                draft: P,
+                rows: (0, u.zw)(P, S, h ?? [], L),
+                setLaunchable: (e) => E((n) => ({ ...n, activity: e ? (0, u.k5)("activity", C, S) : null })),
                 setPinnableInVoice: (e) =>
-                    k((n) => ({ ...n, voiceChannel: e && !m ? (0, u.k5)("voice_channel", C, S) : null })),
-                surfaceChoices: (e) => [{ value: null, label: o.intl.string(s.default.tkc5qm), missing: !1 }, ...T(e)],
-                channelChoices: (e) => T(e),
-                setActivity: (e) => k((n) => ({ ...n, activity: e })),
-                setVoiceChannel: (e) => k((n) => ({ ...n, voiceChannel: e })),
-                addAppChannel: () => k((e) => (0, u.fG)(e, S)),
-                addAppChannelForView: (e) => k((n) => (0, u.vI)(n, S, e)),
-                removeAppChannel: (e) => k((n) => c(n, e, () => null)),
+                    E((n) => ({ ...n, voiceChannel: e && !m ? (0, u.k5)("voice_channel", C, S) : null })),
+                surfaceChoices: (e) => [{ value: null, label: o.intl.string(s.default.tkc5qm), missing: !1 }, ...x(e)],
+                channelChoices: (e) => x(e),
+                setActivity: (e) => E((n) => ({ ...n, activity: e })),
+                setVoiceChannel: (e) => E((n) => ({ ...n, voiceChannel: e })),
+                addAppChannel: () => E((e) => G((0, u.fG)(e, S))),
+                addAppChannelForView: (e) => E((n) => G((0, u.vI)(n, S, e))),
+                removeAppChannel: (e) => E((n) => G(c(n, e, () => null))),
                 renameAppChannel: (e, n, t) =>
-                    k((l) =>
+                    E((l) =>
                         c(l, e, (e) => ({
                             ...e,
                             ...(t?.rememberName && { originalName: e.originalName ?? e.name }),
                             name: n,
                         })),
                     ),
-                setAppChannelView: (e, n) => k((t) => c(t, e, (e) => ({ ...e, view: n }))),
-                createdAppChannels: (0, u.aN)(_, h ?? []),
-                setAppChannelPrivate: (e, n) => k((t) => c(t, e, (e) => ({ ...e, private: n }))),
+                setAppChannelView: (e, n) => E((t) => c(t, e, (e) => ({ ...e, view: n }))),
+                createdAppChannels: (0, u.aN)(P, h ?? []),
+                setAppChannelPrivate: (e, n) => E((t) => G(c(t, e, (e) => ({ ...e, private: n })))),
                 canAddAppChannel: !m && S.length > 0 && H < 5,
-                hasExistingAppChannel: _.appChannels.some((e) => {
+                hasExistingAppChannel: P.appChannels.some((e) => {
                     let { existing: n } = e;
                     return null != n;
                 }),
                 appChannelLimitHint: o.intl.formatToPlainString(s.default.K90CLK, { count: 5 }),
-                channelError: (e) => d(x.get(e)),
+                channelError: (e) => d(T.get(e)),
                 missingNotice:
-                    0 === E.missingViews.length
+                    0 === j.missingViews.length
                         ? null
                         : o.intl.formatToPlainString(s.default["4k/FdZ"], {
-                              views: E.missingViews.map((e) => S.find((n) => n.id === e)?.name ?? e).join(", "),
+                              views: j.missingViews.map((e) => S.find((n) => n.id === e)?.name ?? e).join(", "),
                           }),
                 appChannelsLimitCaption:
                     0 === V.length ? null : o.intl.formatToPlainString(s.default.ksmlIO, { used: 5, limit: 5 }),
                 isMissing: N,
-                blocked: E.blocked,
-                wire: (0, u.OT)(_, C, { live: j, placed: f.placed, mounted: h ?? [] }),
+                blocked: j.blocked,
+                wire: (0, u.OT)(P, C, { live: k, placed: f.placed, mounted: h ?? [] }),
             };
         },
         xj: d,

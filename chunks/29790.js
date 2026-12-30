@@ -2,10 +2,10 @@ var l = t(435558);
 t(647193);
 var a = t(65051);
 let i = 0;
-function r(e, n) {
+function u(e, n) {
     return ((i += 1), { key: `channel-${i}`, name: e, view: n });
 }
-function u(e, n) {
+function r(e, n) {
     let [t] = n;
     return null == t
         ? null
@@ -17,12 +17,12 @@ function u(e, n) {
           ? e
           : t.id;
 }
-function s(e, n) {
+function c(e, n) {
     if (e.length <= n) return e;
     let t = n > 0 && e.charCodeAt(n - 1) >= 55296 && 56319 >= e.charCodeAt(n - 1) ? n - 1 : n;
     return e.slice(0, t);
 }
-function c(e, n, t) {
+function s(e, n, t) {
     if (e.appChannels.length >= 5) return e;
     let l = n.find((e) => {
         let { id: n } = e;
@@ -34,15 +34,15 @@ function c(e, n, t) {
               ...e,
               appChannels: [
                   ...e.appChannels,
-                  r(
+                  u(
                       (function (e, n) {
                           let t = new Set(n.map((e) => (0, a.A)(o(e))));
                           if (!t.has((0, a.A)(e))) return e;
                           for (let n = 2; ; n++) {
                               let l = ` ${n}`,
-                                  i = s(e, Math.max(1, 100 - l.length)).trimEnd(),
-                                  r = `${i}${l}`;
-                              if (!t.has((0, a.A)(r))) return r;
+                                  i = c(e, Math.max(1, 100 - l.length)).trimEnd(),
+                                  u = `${i}${l}`;
+                              if (!t.has((0, a.A)(u))) return u;
                           }
                       })(
                           (function (e) {
@@ -50,7 +50,7 @@ function c(e, n, t) {
                               if (null != n) return n;
                               let t = (0, a.A)(e.name.trim()),
                                   l = (0, a.A)(e.id);
-                              return s("" !== t ? t : "" !== l ? l : "app", 100);
+                              return c("" !== t ? t : "" !== l ? l : "app", 100);
                           })(l),
                           e.appChannels,
                       ),
@@ -78,7 +78,7 @@ function o(e) {
     let { name: n, existing: t } = e;
     return t?.recordedName ?? n.trim();
 }
-function v(e) {
+function f(e) {
     let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
     return {
         activity: e.activity,
@@ -95,18 +95,18 @@ function v(e) {
         }),
     };
 }
-function f(e) {
+function v(e) {
     if (null == e || !e.placed || 0 === e.missingViews.length) return null;
     let n = new Set(e.missingViews),
         { activity: t, voiceChannel: l, appChannels: a } = e.mounts,
         i = (e) => null != e && n.has(e),
-        r = a.filter((e) => n.has(e.view));
-    if (!i(t) && !i(l) && 0 === r.length) return null;
-    let u = e.views[0]?.id ?? null;
+        u = a.filter((e) => n.has(e.view));
+    if (!i(t) && !i(l) && 0 === u.length) return null;
+    let r = e.views[0]?.id ?? null;
     return {
         wire: {
-            activity: i(t) ? u : t,
-            voice_channel: i(l) ? u : l,
+            activity: i(t) ? r : t,
+            voice_channel: i(l) ? r : l,
             app_channels: a
                 .filter((e) => !n.has(e.view))
                 .map((e) => {
@@ -114,7 +114,7 @@ function f(e) {
                     return { name: n, view: t };
                 }),
         },
-        dropped: { activity: i(t) && null == u ? t : null, voiceChannel: i(l) && null == u ? l : null, appChannels: r },
+        dropped: { activity: i(t) && null == r ? t : null, voiceChannel: i(l) && null == r ? l : null, appChannels: u },
     };
 }
 function d(e, n) {
@@ -126,7 +126,7 @@ t.d(
     {
         $0: function (e, n) {
             var t;
-            let { personal: l, live: i, channelName: s = () => void 0, buildAppChannels: c = [] } = n,
+            let { personal: l, live: i, channelName: c = () => void 0, buildAppChannels: s = [] } = n,
                 p =
                     e.placed || i || 0 === e.views.length
                         ? ((t = e.mounts),
@@ -135,8 +135,8 @@ t.d(
                               voiceChannel: t.voiceChannel,
                               appChannels: t.appChannels.slice(0, 5).map((e) => {
                                   let { id: n, name: t, view: l } = e,
-                                      a = s(n) ?? t;
-                                  return { ...r(a, l), existing: { id: n, currentName: a, recordedName: t } };
+                                      a = c(n) ?? t;
+                                  return { ...u(a, l), existing: { id: n, currentName: a, recordedName: t } };
                               }),
                           })
                         : (function (e, n) {
@@ -145,57 +145,63 @@ t.d(
                                   [i] = e;
                               if (null == i) return { activity: null, voiceChannel: null, appChannels: [] };
                               if (n) return { activity: i.id, voiceChannel: null, appChannels: [] };
-                              let u = e.filter((e) => e.suggestedSurfaces.includes("app_channel")),
-                                  s = e.some((e) => e.suggestedSurfaces.length > 0);
+                              let r = e.filter((e) => e.suggestedSurfaces.includes("app_channel")),
+                                  c = e.some((e) => e.suggestedSurfaces.length > 0);
                               return {
                                   activity: i.id,
                                   voiceChannel: i.id,
-                                  appChannels: ((t = s ? u : [i]),
+                                  appChannels: ((t = c ? r : [i]),
                                   (l = new Set()),
                                   t.flatMap((e) => {
                                       let n = [e.name.trim(), e.id].find((e) => {
                                           let n = (0, a.A)(e);
                                           return "" !== n && e.length <= 100 && !l.has(n);
                                       });
-                                      return null == n ? [] : (l.add((0, a.A)(n)), [r(n, e.id)]);
+                                      return null == n ? [] : (l.add((0, a.A)(n)), [u(n, e.id)]);
                                   })).slice(0, 5),
                               };
                           })(e.views, l);
             if (l)
                 return {
-                    activity: u(p.activity ?? p.appChannels[0]?.view ?? null, e.views),
+                    activity: r(p.activity ?? p.appChannels[0]?.view ?? null, e.views),
                     voiceChannel: null,
                     appChannels: [],
                 };
-            let h = { ...p, activity: u(p.activity, e.views), voiceChannel: u(p.voiceChannel, e.views) };
-            return i && !e.placed
-                ? (function (e, n, t) {
-                      let [l] = n;
-                      if (null == l) return e;
-                      let i = new Set(
-                              n.map((e) => {
-                                  let { id: n } = e;
-                                  return n;
-                              }),
-                          ),
-                          u = new Set(e.appChannels.map((e) => (0, a.A)(o(e)))),
-                          s = t.flatMap((e) => {
-                              let n = (0, a.A)(e);
-                              return "" === n || u.has(n) ? [] : (u.add(n), [r(e, i.has(e) ? e : l.id)]);
-                          });
-                      return { ...e, appChannels: [...e.appChannels, ...s].slice(0, 5) };
-                  })(h, e.views, c)
-                : h;
+            let h =
+                    i && !e.placed
+                        ? (function (e, n, t) {
+                              let [l] = n;
+                              if (null == l) return e;
+                              let i = new Set(
+                                      n.map((e) => {
+                                          let { id: n } = e;
+                                          return n;
+                                      }),
+                                  ),
+                                  r = new Set(e.appChannels.map((e) => (0, a.A)(o(e)))),
+                                  c = t.flatMap((e) => {
+                                      let n = (0, a.A)(e);
+                                      return "" === n || r.has(n) ? [] : (r.add(n), [u(e, i.has(e) ? e : l.id)]);
+                                  });
+                              return { ...e, appChannels: [...e.appChannels, ...c].slice(0, 5) };
+                          })(p, e.views, s)
+                        : p,
+                f = e.placed && (null != h.activity || null != h.voiceChannel || h.appChannels.length > 0);
+            return {
+                ...h,
+                activity: f && null == h.activity ? null : r(h.activity, e.views),
+                voiceChannel: f && null == h.voiceChannel ? null : r(h.voiceChannel, e.views),
+            };
         },
         F7: function (e, n) {
             return e.appChannels.filter((e) => d(e, n)).length;
         },
-        I8: f,
+        I8: v,
         OT: function (e, n, t) {
-            let { live: a, placed: i, mounted: r } = t,
-                u = v(e, r),
-                s = u.app_channels.some((e) => e.private);
-            return a && !i && !s && (0, l.isEqual)(u, v(n)) ? null : u;
+            let { live: a, placed: i, mounted: u } = t,
+                r = f(e, u),
+                c = r.app_channels.some((e) => e.private);
+            return a && !i && !c && (0, l.isEqual)(r, f(n)) ? null : r;
         },
         RX: function (e, n) {
             let t = new Set(
@@ -206,21 +212,21 @@ t.d(
                 ),
                 l = p(e),
                 i = [...l].filter((e) => !t.has(e)),
-                r = new Map(),
-                u = new Set();
+                u = new Map(),
+                r = new Set();
             for (let n of e.appChannels) {
                 let e = o(n),
-                    t = h(e, u);
-                null != t ? r.set(n.key, t) : u.add((0, a.A)(e));
+                    t = h(e, r);
+                null != t ? u.set(n.key, t) : r.add((0, a.A)(e));
             }
             return {
-                channelErrors: r,
+                channelErrors: u,
                 missingViews: i,
                 unplacedViews: n.filter((e) => {
                     let { id: n } = e;
                     return !l.has(n);
                 }),
-                blocked: r.size > 0 || i.length > 0,
+                blocked: u.size > 0 || i.length > 0,
             };
         },
         aN: function (e, n) {
@@ -228,18 +234,17 @@ t.d(
                 .filter((e) => d(e, n))
                 .map((e) => ({ key: e.key, label: `#${(0, a.A)(e.name)}`, isPrivate: e.private ?? !1 }));
         },
-        aO: v,
+        aO: f,
         db: function (e) {
-            var n;
-            let t,
-                l,
-                { personal: a = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            let n,
+                t,
+                { personal: l = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
             if (null == e || !e.placed) return null;
-            let i = e.views[0]?.id ?? null,
-                r = f(e),
-                s =
-                    null != r
-                        ? r.wire
+            let a = e.views[0]?.id ?? null,
+                i = v(e),
+                u =
+                    null != i
+                        ? i.wire
                         : {
                               activity: e.mounts.activity,
                               voice_channel: e.mounts.voiceChannel,
@@ -248,35 +253,38 @@ t.d(
                                   return { name: n, view: t };
                               }),
                           };
-            return a
-                ? {
-                      activity: u(s.activity ?? e.mounts.appChannels[0]?.view ?? null, e.views),
-                      voice_channel: null,
-                      app_channels: [],
-                  }
-                : ((n = { ...s, activity: s.activity ?? i, voice_channel: s.voice_channel ?? i }),
-                  (t = new Set(
-                      n.app_channels.map((e) => {
-                          let { view: n } = e;
-                          return n;
-                      }),
-                  )),
-                  0 ===
-                  (l = (e.newViewChannels ?? []).filter((e) => {
-                      let { view: n } = e;
-                      return !t.has(n);
-                  })).length
-                      ? n
-                      : {
-                            ...n,
-                            app_channels: [
-                                ...n.app_channels,
-                                ...l.map((e) => {
-                                    let { name: n, view: t } = e;
-                                    return { name: n, view: t };
-                                }),
-                            ].slice(0, 5),
-                        });
+            if (l)
+                return {
+                    activity: r(u.activity ?? e.mounts.appChannels[0]?.view ?? null, e.views),
+                    voice_channel: null,
+                    app_channels: [],
+                };
+            let c = null == e.mounts.activity && null == e.mounts.voiceChannel && 0 === e.mounts.appChannels.length,
+                s =
+                    ((n = new Set(
+                        u.app_channels.map((e) => {
+                            let { view: n } = e;
+                            return n;
+                        }),
+                    )),
+                    0 ===
+                    (t = (e.newViewChannels ?? []).filter((e) => {
+                        let { view: t } = e;
+                        return !n.has(t);
+                    })).length
+                        ? u
+                        : {
+                              ...u,
+                              app_channels: [
+                                  ...u.app_channels,
+                                  ...t.map((e) => {
+                                      let { name: n, view: t } = e;
+                                      return { name: n, view: t };
+                                  }),
+                              ].slice(0, 5),
+                          }),
+                p = c || (null == s.activity && null == s.voice_channel && 0 === s.app_channels.length);
+            return { ...s, activity: p ? a : s.activity, voice_channel: p ? a : s.voice_channel };
         },
         fG: function (e, n) {
             if (e.appChannels.length >= 5 || 0 === n.length) return e;
@@ -286,7 +294,7 @@ t.d(
                         let { id: n } = e;
                         return !t.has(n);
                     }) ?? n[0];
-            return c(e, n, l.id);
+            return s(e, n, l.id);
         },
         k5: function (e, n, t) {
             let l = "activity" === e ? n.activity : n.voiceChannel;
@@ -317,50 +325,50 @@ t.d(
                           ...e.appChannels,
                           ...l.map((e) => {
                               let { name: n, view: t } = e;
-                              return r(n, t);
+                              return u(n, t);
                           }),
                       ].slice(0, 5),
                   };
         },
         sr: h,
-        vI: c,
+        vI: s,
         zw: function (e, n, t) {
             let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : new Set(),
                 i = p(e);
-            function r(n, r, u) {
-                let s = e.appChannels
+            function u(n, u, r) {
+                let c = e.appChannels
                         .filter((e) => e.view === n)
                         .map((e) => ({
                             key: e.key,
                             name: e.existing?.currentName ?? (0, a.A)(e.name),
                             creates: d(e, t),
                         })),
-                    c = {
+                    s = {
                         view: n,
-                        name: r,
-                        missing: u,
-                        channels: s.map((e) => e.name),
-                        createsChannel: s.some((e) => e.creates),
-                        appChannels: s,
+                        name: u,
+                        missing: r,
+                        channels: c.map((e) => e.name),
+                        createsChannel: c.some((e) => e.creates),
+                        appChannels: c,
                     };
                 return (
-                    !u && (l.has(n) && 0 === s.length ? (c.status = "cant_add") : i.has(n) || (c.status = "unplaced")),
-                    c
+                    !r && (l.has(n) && 0 === c.length ? (s.status = "cant_add") : i.has(n) || (s.status = "unplaced")),
+                    s
                 );
             }
-            let u = new Set(
+            let r = new Set(
                     n.map((e) => {
                         let { id: n } = e;
                         return n;
                     }),
                 ),
-                s = [...p(e)].filter((e) => !u.has(e));
+                c = [...p(e)].filter((e) => !r.has(e));
             return [
                 ...n.map((e) => {
                     let { id: n, name: t } = e;
-                    return r(n, t, !1);
+                    return u(n, t, !1);
                 }),
-                ...s.map((e) => r(e, e, !0)),
+                ...c.map((e) => u(e, e, !0)),
             ];
         },
     },
