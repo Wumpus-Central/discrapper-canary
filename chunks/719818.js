@@ -14,6 +14,8 @@ e.exports = {
     Sz: "composerActions_CQ1SDL",
     lN: "composerAttachments_CQ1SDL",
     $E: "composerTrailingSlotButton_CQ1SDL",
+    gB: "composerActionsFlush_CQ1SDL",
+    Bx: "composerStopSlot_CQ1SDL",
     nu: "composerPlusButton_CQ1SDL",
     Qu: "composerPlusIcon_CQ1SDL",
     Y0: "composerAttachButton_CQ1SDL",

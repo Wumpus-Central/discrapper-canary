@@ -2242,9 +2242,10 @@ function lw(e) {
                 n.e(481442),
                 n.e(441532),
                 n.e(422716),
+                n.e(843328),
                 n.e(909915),
-                n.e(268622),
-            ]).then(n.bind(n, 140445));
+                n.e(751977),
+            ]).then(n.bind(n, 159312));
             return () => (0, o.jsx)(e, { projectId: t });
         }, [t]);
     return l
@@ -12479,7 +12480,7 @@ let fx = u.memo(function (e) {
         }, [_, Z]);
         let Q = u.useRef(!1);
         u.useEffect(() => {
-            (Q.current && !Y && fw(tl.current) && de.VW.focus(O), (Q.current = Y));
+            (Q.current && !Y && fw(tn.current) && de.VW.focus(O), (Q.current = Y));
         }, [Y, O]);
         let en = Y
                 ? X.confirm
@@ -12555,7 +12556,7 @@ let fx = u.memo(function (e) {
             }
             if (eR.current || !M) return;
             let e = requestAnimationFrame(() => {
-                ((eR.current = !0), fw(tl.current) && de.VW.focus(O));
+                ((eR.current = !0), fw(tn.current) && de.VW.focus(O));
             });
             return () => cancelAnimationFrame(e);
         }, [_, M, eP, O]);
@@ -12752,7 +12753,7 @@ let fx = u.memo(function (e) {
                         let m = s.slice(0, d),
                             h = m.lastIndexOf(" ");
                         return (h > 0 ? m.slice(0, h) : m).trimEnd();
-                    })(fy(tl.current), tf.current, (0, d$.Lj)(F));
+                    })(fy(tn.current), td.current, (0, d$.Lj)(F));
                     ("" !== a && eO(a), W(""), eU(null));
                 }
                 null == x || (0, dG.bc)(n) ? l() : x(l);
@@ -12767,26 +12768,25 @@ let fx = u.memo(function (e) {
                 null != v && !eu && (ec(!0), v(), M && de.VW.focus(O));
             }, [v, eu, M, O]),
             e5 = (i && null != v) || ed,
-            e6 = Y || e5,
-            e7 = null != S && null != N;
-        !(e7 && (!e6 || P)) && R && T(!1);
-        let e8 = u.useCallback(
+            e6 = null != S && null != N;
+        !(e6 && (!Y || P)) && R && T(!1);
+        let e7 = u.useCallback(
                 (e) => {
-                    ((0, dG.h0)(t, e), e6 && !e && (T(!1), M && !Y && de.VW.focus(O)));
+                    ((0, dG.h0)(t, e), Y && !e && T(!1));
                 },
-                [t, e6, M, Y, O],
+                [t, Y],
             ),
-            e9 = u.useCallback(() => {
+            e8 = u.useCallback(() => {
                 D.current = R;
             }, [R]),
-            te = u.useCallback(
+            e9 = u.useCallback(
                 (e) => {
                     let n = D.current;
-                    ((D.current = null), e7) ? T(!(0 !== e.detail && null != n ? n : R)) : (0, dG.h0)(t, !1);
+                    ((D.current = null), e6) ? T(!(0 !== e.detail && null != n ? n : R)) : (0, dG.h0)(t, !1);
                 },
-                [e7, t, R],
+                [e6, t, R],
             ),
-            tt = u.useCallback(
+            te = u.useCallback(
                 (e) => {
                     if (eZ && !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey) {
                         let t = eX.length;
@@ -12819,7 +12819,7 @@ let fx = u.memo(function (e) {
                 },
                 [e1, j, eZ, eX.length, eJ, e0, eK, t, c, f],
             ),
-            tn = u.useCallback(
+            tt = u.useCallback(
                 (e) => {
                     M && ex(e);
                 },
@@ -12829,21 +12829,21 @@ let fx = u.memo(function (e) {
             event: e3.jej.GLOBAL_CLIPBOARD_PASTE,
             handler: (e) => {
                 let { event: t } = e;
-                return tn(t);
+                return tt(t);
             },
         });
-        let tl = u.useRef(null),
-            tr = u.useCallback(() => {
+        let tn = u.useRef(null),
+            tl = u.useCallback(() => {
                 let e = U.current;
                 w?.((0, d$.Lj)(e), () => {
                     U.current !== e || Q.current || W("");
                 });
             }, [w, W]),
-            [ti, ta] = u.useState(0),
-            [ts, to] = u.useState(!1);
+            [tr, ti] = u.useState(0),
+            [ta, ts] = u.useState(!1);
         u.useEffect(() => {
-            if (0 === F.length) return void to(!1);
-            let e = fy(tl.current);
+            if (0 === F.length) return void ts(!1);
+            let e = fy(tn.current);
             if (null != e) {
                 let t = (function (e) {
                     let t = e.ownerDocument.getSelection(),
@@ -12852,15 +12852,15 @@ let fx = u.memo(function (e) {
                     let l = t.getRangeAt(0).getBoundingClientRect();
                     return 0 === l.height ? null : l.left - n.getBoundingClientRect().left;
                 })(e);
-                null != t && ta(t);
+                null != t && ti(t);
             }
-            to(!0);
-            let t = setTimeout(() => to(!1), fv);
+            ts(!0);
+            let t = setTimeout(() => ts(!1), fv);
             return () => clearTimeout(t);
         }, [F]);
-        let tu = u.useMemo(() => ({ "--custom-glow-x": `${ti}px` }), [ti]),
-            tc = ts ? ` ${fm.EB}` : "",
-            td = a
+        let to = u.useMemo(() => ({ "--custom-glow-x": `${tr}px` }), [tr]),
+            tu = ta ? ` ${fm.EB}` : "",
+            tc = a
                 ? eg.intl.string(ep.default.qqlUiW)
                 : r
                   ? eg.intl.string(ep.default.Z0hyNL)
@@ -12875,20 +12875,20 @@ let fx = u.memo(function (e) {
                               ? eg.intl.string(ep.default.IevBEw)
                               : eg.intl.string(i ? ep.default["0BJa/0"] : ep.default.TEeU7z)
                     : eg.intl.string(ep.default.zZ9NgM),
-            tf = u.useRef(0),
-            tm = u.useRef(null),
-            th = u.useCallback((e) => {
-                if ((tm.current?.disconnect(), null == e)) return;
-                tf.current = e.clientWidth;
+            td = u.useRef(0),
+            tf = u.useRef(null),
+            tm = u.useCallback((e) => {
+                if ((tf.current?.disconnect(), null == e)) return;
+                td.current = e.clientWidth;
                 let t = new ResizeObserver(() => {
-                    tf.current = e.clientWidth;
+                    td.current = e.clientWidth;
                 });
-                (t.observe(e), (tm.current = t));
+                (t.observe(e), (tf.current = t));
             }, []),
+            th = u.useId(),
             tp = u.useId(),
-            tg = u.useId(),
-            tx = eD ?? td,
-            tv = "" === F && "" !== tx;
+            tg = eD ?? tc,
+            tx = "" === F && "" !== tg;
         return (0, o.jsxs)("form", {
             onSubmit: e2,
             onFocus: () => ea.current?.bumpDispatchPriority(),
@@ -12929,11 +12929,11 @@ let fx = u.memo(function (e) {
                           children: (0, o.jsx)(dO.A, { onDone: eM }, eS),
                       })
                     : null,
-                (0, o.jsx)("span", { className: `${fm.wg} ${fm.LP}${tc}`, style: tu, "aria-hidden": !0 }),
-                (0, o.jsx)("span", { className: `${fm.wg} ${fm.L3}${tc}`, style: tu, "aria-hidden": !0 }),
+                (0, o.jsx)("span", { className: `${fm.wg} ${fm.LP}${tu}`, style: to, "aria-hidden": !0 }),
+                (0, o.jsx)("span", { className: `${fm.wg} ${fm.L3}${tu}`, style: to, "aria-hidden": !0 }),
                 (0, o.jsxs)("div", {
                     className: fm.VA,
-                    ref: tl,
+                    ref: tn,
                     children: [
                         (0, o.jsx)(d2.A, {
                             navId: "conjure-composer-attach",
@@ -12942,7 +12942,7 @@ let fx = u.memo(function (e) {
                             iconClassName: fm.Qu,
                             onAddFiles: eh,
                             onImport: y,
-                            onSendToOtherProjects: null != w ? tr : void 0,
+                            onSendToOtherProjects: null != w ? tl : void 0,
                         }),
                         P
                             ? (0, o.jsx)(nf.m, {
@@ -12952,11 +12952,11 @@ let fx = u.memo(function (e) {
                                   children: (0, o.jsx)(nY.D, {
                                       innerRef: L,
                                       className: fm.SC,
-                                      onMouseDown: e9,
-                                      onClick: te,
+                                      onMouseDown: e8,
+                                      onClick: e9,
                                       "aria-label": eg.intl.string(ep.default["Qcs+fU"]),
-                                      "aria-haspopup": e7 ? "dialog" : void 0,
-                                      "aria-expanded": e7 ? R : void 0,
+                                      "aria-haspopup": e6 ? "dialog" : void 0,
+                                      "aria-expanded": e6 ? R : void 0,
                                       "data-testid": "conjure-collaborator-chat-pill",
                                       children: (0, o.jsx)(k.E, {
                                           tag: "span",
@@ -12970,19 +12970,19 @@ let fx = u.memo(function (e) {
                         (0, o.jsxs)("div", {
                             className: fm.$b,
                             children: [
-                                tv
+                                tx
                                     ? (0, o.jsx)("div", {
-                                          ref: th,
+                                          ref: tm,
                                           className: fm.ar,
                                           "aria-hidden": "true",
                                           children: (0, o.jsx)(
                                               fg,
-                                              { text: tx, typed: null != eD, onBlur: eF },
+                                              { text: tg, typed: null != eD, onBlur: eF },
                                               _ ? "visible" : "hidden",
                                           ),
                                       })
                                     : null,
-                                (0, o.jsx)(tk.A, { id: tg, children: eg.intl.string(ep.default.ldNl9x) }),
+                                (0, o.jsx)(tk.A, { id: tp, children: eg.intl.string(ep.default.ldNl9x) }),
                                 (0, o.jsx)(sZ.Fu.Provider, {
                                     value: t,
                                     children: (0, o.jsx)(c9.A, {
@@ -12993,11 +12993,11 @@ let fx = u.memo(function (e) {
                                         canFocus: M && !Y,
                                         onChange: B,
                                         onBlur: () => z(null),
-                                        onKeyDown: tt,
-                                        onPaste: tn,
+                                        onKeyDown: te,
+                                        onPaste: tt,
                                         renderExtraElement: dN,
-                                        "aria-labelledby": tg,
-                                        "aria-describedby": tv ? tp : void 0,
+                                        "aria-labelledby": tp,
+                                        "aria-describedby": tx ? th : void 0,
                                         "aria-autocomplete": "list",
                                         "aria-haspopup": "listbox",
                                         "aria-expanded": eZ,
@@ -13005,55 +13005,63 @@ let fx = u.memo(function (e) {
                                         "aria-activedescendant": eZ ? ((0, d3.aI)(eJ) ?? void 0) : void 0,
                                     }),
                                 }),
-                                tv ? (0, o.jsx)(tk.A, { id: tp, children: td }) : null,
+                                tx ? (0, o.jsx)(tk.A, { id: th, children: tc }) : null,
                             ],
                         }),
                         (0, o.jsxs)("div", {
-                            className: fm.Sz,
-                            onMouseDown: e5 ? fj : void 0,
+                            className: d()(fm.Sz, { [fm.gB]: !Y && (e6 || e5) }),
                             children: [
                                 H && !Y ? (0, o.jsx)(dm, { className: fm.Y0, disabled: !M, onClick: X.start }) : null,
                                 Y
                                     ? (0, o.jsx)(dh, { dictation: X })
-                                    : e5
-                                      ? (0, o.jsx)(nf.m, {
-                                            text: eg.intl.string(ep.default.wiguT0),
-                                            ariaHidden: !0,
-                                            children: (0, o.jsx)("button", {
-                                                type: "button",
-                                                className: `${fm.Y0} ${fm.$E} ${fm.PG}`,
-                                                disabled: eu || !i,
-                                                onClick: e4,
-                                                "aria-label": eg.intl.string(ep.default.wiguT0),
-                                                children: (0, o.jsx)(s3.StopIcon, {
-                                                    size: "custom",
-                                                    width: 20,
-                                                    height: 20,
-                                                    color: "currentColor",
-                                                }),
-                                            }),
-                                        })
-                                      : e7
-                                        ? (0, o.jsx)(dF.A, {
-                                              settings: S.tierSettings,
-                                              tiers: S.tiers,
-                                              choices: S.choices,
-                                              disabled: !M,
-                                              onChange: N,
-                                              collaboratorChatEnabled: P,
-                                              onCollaboratorChatChange: e8,
-                                              open: R,
-                                              onOpenChange: T,
-                                              className: `${fm.Y0} ${fm.$E}`,
-                                              icon: (0, o.jsx)(c8.FiltersHorizontalIcon, {
-                                                  size: "custom",
-                                                  width: 20,
-                                                  height: 20,
-                                                  color: "currentColor",
-                                              }),
-                                          })
-                                        : null,
-                                e6 && e7 && P
+                                    : (0, o.jsxs)(o.Fragment, {
+                                          children: [
+                                              e6
+                                                  ? (0, o.jsx)(dF.A, {
+                                                        settings: S.tierSettings,
+                                                        tiers: S.tiers,
+                                                        choices: S.choices,
+                                                        disabled: !M,
+                                                        onChange: N,
+                                                        collaboratorChatEnabled: P,
+                                                        onCollaboratorChatChange: e7,
+                                                        open: R,
+                                                        onOpenChange: T,
+                                                        className: `${fm.Y0} ${fm.$E}`,
+                                                        icon: (0, o.jsx)(c8.FiltersHorizontalIcon, {
+                                                            size: "custom",
+                                                            width: 20,
+                                                            height: 20,
+                                                            color: "currentColor",
+                                                        }),
+                                                    })
+                                                  : null,
+                                              e5
+                                                  ? (0, o.jsx)("span", {
+                                                        className: fm.Bx,
+                                                        onMouseDown: fj,
+                                                        children: (0, o.jsx)(nf.m, {
+                                                            text: eg.intl.string(ep.default.wiguT0),
+                                                            ariaHidden: !0,
+                                                            children: (0, o.jsx)("button", {
+                                                                type: "button",
+                                                                className: `${fm.Y0} ${fm.$E} ${fm.PG}`,
+                                                                disabled: eu || !i,
+                                                                onClick: e4,
+                                                                "aria-label": eg.intl.string(ep.default.wiguT0),
+                                                                children: (0, o.jsx)(s3.StopIcon, {
+                                                                    size: "custom",
+                                                                    width: 20,
+                                                                    height: 20,
+                                                                    color: "currentColor",
+                                                                }),
+                                                            }),
+                                                        }),
+                                                    })
+                                                  : null,
+                                          ],
+                                      }),
+                                Y && e6 && P
                                     ? (0, o.jsx)(dF.A, {
                                           settings: S.tierSettings,
                                           tiers: S.tiers,
@@ -13061,7 +13069,7 @@ let fx = u.memo(function (e) {
                                           disabled: !M,
                                           onChange: N,
                                           collaboratorChatEnabled: P,
-                                          onCollaboratorChatChange: e8,
+                                          onCollaboratorChatChange: e7,
                                           open: R,
                                           onOpenChange: T,
                                           anchorRef: L,

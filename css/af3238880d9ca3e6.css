@@ -188,6 +188,7 @@
     align-items: center;
     display: flex;
     gap: var(--space-8);
+    min-width: 0;
     padding: var(--space-16) var(--space-20)
 }
 
@@ -207,4 +208,4 @@
     }
 }
 
-/*# sourceMappingURL=2ce73845da69004c.css.map*/
+/*# sourceMappingURL=af3238880d9ca3e6.css.map*/

@@ -11,8 +11,8 @@ var a = n(477900),
     m = n(231723),
     p = n(858899),
     h = n(866665),
-    g = n(408278),
-    x = n(972213),
+    x = n(408278),
+    g = n(972213),
     v = n(430690),
     f = n(43990),
     j = n(123292),
@@ -57,8 +57,8 @@ var H = n(641655),
     en = n(765178),
     ea = n(34011),
     ei = n(631030),
-    et = n(827656),
-    es = n(261493),
+    et = n(261493),
+    es = n(995377),
     er = n(407431);
 n(951178);
 var ec = n(104299),
@@ -68,8 +68,8 @@ var ec = n(104299),
     em = n(307301),
     ep = n(954040),
     eh = n(165862),
-    eg = n(477782),
-    ex = n(95635),
+    ex = n(477782),
+    eg = n(95635),
     ev = n(152367),
     ef = n(191023),
     ej = n(241326),
@@ -88,14 +88,14 @@ function eN(e) {
             align: u = "left",
             children: m,
         } = e,
-        [h, g] = i.useState(!1),
-        x = i.useRef(null),
+        [h, x] = i.useState(!1),
+        g = i.useRef(null),
         v = i.useRef(null),
-        f = i.useCallback(() => g(!1), []);
+        f = i.useCallback(() => x(!1), []);
     return (0, a.jsxs)(a.Fragment, {
         children: [
             (0, a.jsx)(ep.Y, {
-                targetElementRef: x,
+                targetElementRef: g,
                 shouldShow: h,
                 onRequestClose: f,
                 position: "bottom",
@@ -109,17 +109,17 @@ function eN(e) {
                         onClose: n,
                         onSelect: n,
                         children: [
-                            (0, a.jsx)(eg.Dr, {
+                            (0, a.jsx)(ex.Dr, {
                                 id: `${l}-upload`,
                                 label: A.intl.string(A.t["MsUY/S"]),
-                                iconLeft: ex.UploadIcon,
-                                leadingAccessory: { type: "icon", icon: ex.UploadIcon },
+                                iconLeft: eg.UploadIcon,
+                                leadingAccessory: { type: "icon", icon: eg.UploadIcon },
                                 action: () => {
                                     (f(), v.current?.activateUploadDialogue());
                                 },
                             }),
                             null != r
-                                ? (0, a.jsx)(eg.Dr, {
+                                ? (0, a.jsx)(ex.Dr, {
                                       id: `${l}-conjure`,
                                       label: A.intl.string(N.default.vrKnie),
                                       iconLeft: ev.MagicWandIcon,
@@ -130,7 +130,7 @@ function eN(e) {
                                   })
                                 : null,
                             null != c
-                                ? (0, a.jsx)(eg.Dr, {
+                                ? (0, a.jsx)(ex.Dr, {
                                       id: `${l}-screenshot`,
                                       label: A.intl.string(N.default.oNaz83),
                                       iconLeft: ef.ImageIcon,
@@ -141,7 +141,7 @@ function eN(e) {
                                   })
                                 : null,
                             null != d
-                                ? (0, a.jsx)(eg.Dr, {
+                                ? (0, a.jsx)(ex.Dr, {
                                       id: `${l}-remove`,
                                       label: A.intl.string(N.default.GY3j4h),
                                       iconLeft: ej.TrashIcon,
@@ -155,7 +155,7 @@ function eN(e) {
                         ],
                     });
                 },
-                children: () => (0, a.jsx)("div", { ref: x, className: o, children: m(() => g((e) => !e)) }),
+                children: () => (0, a.jsx)("div", { ref: g, className: o, children: m(() => x((e) => !e)) }),
             }),
             (0, a.jsx)(eb.Ay, {
                 ref: v,
@@ -183,17 +183,17 @@ function eA(e) {
             let e = P.Ay.getProject(l);
             return null != e && (0, P.jf)(e);
         }),
-        [g, x] = i.useState(!1),
-        v = g || c,
+        [x, g] = i.useState(!1),
+        v = x || c,
         f = i.useCallback(async () => {
-            x(!0);
+            g(!0);
             try {
                 let e = await (0, D.A)(l, { refresh: !0 });
                 null != e ? u(e) : (0, p.P0)({ text: A.intl.string(N.default.KW9Lbz), variant: "critical" });
             } catch {
                 (0, p.P0)({ text: A.intl.string(N.default["/SoEe4"]), variant: "critical" });
             } finally {
-                x(!1);
+                g(!1);
             }
         }, [l, u]),
         j = A.intl.string(null != n ? N.default.hWGi2y : N.default.HX14dX),
@@ -787,7 +787,7 @@ function e0(e) {
             "respect-motion-settings",
         ),
         { fade: h } = (0, el.z)({ fade: +!!o, delay: 150, config: { duration: 300 } }, "respect-motion-settings"),
-        { owner: g, originalOwner: x = null } = (0, ei.A)(n, !0),
+        { owner: x, originalOwner: g = null } = (0, ei.A)(n, !0),
         { setScreenshotCover: v } = r,
         f = i.useCallback(
             (e) => {
@@ -886,7 +886,7 @@ function e0(e) {
                         opacity: h,
                         transform: p.to((e) => `rotateY(${(e - 1) * 360}deg) scale(${0.9 + 0.1 * e})`),
                     },
-                    children: (0, a.jsx)(es.A, {
+                    children: (0, a.jsx)(et.A, {
                         projectId: n.id,
                         coverURL: r.coverURL,
                         renderCover: l.editable
@@ -905,20 +905,17 @@ function e0(e) {
                         icon: C,
                         name: y,
                         description:
-                            null != I || null != x
+                            null != I || null != g
                                 ? (0, a.jsxs)(a.Fragment, {
                                       children: [
                                           I,
-                                          null != x
-                                              ? (0, a.jsx)(et.h, { originalCreator: x, guildId: n.guild_id ?? null })
+                                          null != g
+                                              ? (0, a.jsx)(es.hx, { originalCreator: g, guildId: n.guild_id ?? null })
                                               : null,
                                       ],
                                   })
                                 : null,
-                        footer:
-                            null != g
-                                ? (0, a.jsx)(et.A, { creator: g, isCopy: null != x, guildId: n.guild_id ?? null })
-                                : null,
+                        footer: null != x ? (0, a.jsx)(es.Ay, { creator: x, guildId: n.guild_id ?? null }) : null,
                     }),
                 }),
             }),
@@ -1032,7 +1029,7 @@ function e4(e) {
                 o = (0, r.bG)([$.A], () => $.A.getPublishStatus(e.id), [e.id]),
                 [u, m] = i.useState(e.name),
                 [p, h] = i.useState(!1),
-                [g, x] = i.useState(!1),
+                [x, g] = i.useState(!1),
                 [v, f] = i.useState(!1),
                 [j, b] = i.useState(!1),
                 C = (0, P.PV)(e),
@@ -1052,7 +1049,7 @@ function e4(e) {
                 S.current = e.id;
                 let l = { cancelled: !1 };
                 return (
-                    x(!0),
+                    g(!0),
                     f(!1),
                     !(async function () {
                         try {
@@ -1061,11 +1058,11 @@ function e4(e) {
                             null == n ? f(!0) : w.current || R(n);
                         } catch {
                         } finally {
-                            l.cancelled || x(!1);
+                            l.cancelled || g(!1);
                         }
                     })(),
                     () => {
-                        ((l.cancelled = !0), x(!1));
+                        ((l.cancelled = !0), g(!1));
                     }
                 );
             }, [e.id, R, J]);
@@ -1106,7 +1103,7 @@ function e4(e) {
                     [eu],
                 ),
                 eh = (0, r.bG)([U.A], () => (null == l ? null : U.A.getGuild(l)), [l]),
-                eg = (0, r.bG)([F.default], () => F.default.getCurrentUser());
+                ex = (0, r.bG)([F.default], () => F.default.getCurrentUser());
             return {
                 projectId: e.id,
                 reason: ea,
@@ -1115,7 +1112,7 @@ function e4(e) {
                 editable: C,
                 managedCopy: s,
                 identity: t,
-                autoCoverLoading: g,
+                autoCoverLoading: x,
                 name: u,
                 setName: m,
                 nameError: N,
@@ -1133,8 +1130,8 @@ function e4(e) {
                 remix: d,
                 destination:
                     "user" === e.install_scope
-                        ? null != eg
-                            ? { type: "account", user: eg }
+                        ? null != ex
+                            ? { type: "account", user: ex }
                             : null
                         : null != eh
                           ? { type: "server", guild: eh }
@@ -1149,7 +1146,7 @@ function e4(e) {
                         C &&
                             ((i && y !== e.name) || t.changed) &&
                             (await (0, Y.CW)(e.id, { ...t.changes, ...(i ? { name: y } : {}) }));
-                        let l = n && !s && t.loaded && !g && v && null == t.coverURL && o?.coverCleared !== !0;
+                        let l = n && !s && t.loaded && !x && v && null == t.coverURL && o?.coverCleared !== !0;
                         if (C && (t.coverClearedByUser || l) && null !== t.changes.cover_image)
                             try {
                                 await (0, M.A)(e.id, !0);
@@ -1217,8 +1214,8 @@ function e4(e) {
                     className: e8.AS,
                     children: (0, a.jsx)(h.m, {
                         text: A.intl.string(A.t.cpT0Cq),
-                        children: (0, a.jsx)(g.K, {
-                            icon: x.XLargeIcon,
+                        children: (0, a.jsx)(x.K, {
+                            icon: g.XLargeIcon,
                             variant: "icon-only",
                             size: "sm",
                             "aria-label": A.intl.string(A.t.cpT0Cq),

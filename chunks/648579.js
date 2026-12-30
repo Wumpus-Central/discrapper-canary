@@ -1,21 +1,21 @@
-var t = n(477900);
-n(582128);
-var i = n(827656),
-    r = n(474047),
-    o = n(362907);
+var t = l(477900);
+l(582128);
+var i = l(995377),
+    r = l(474047),
+    o = l(362907);
 function a(e) {
-    let { application: l, guildId: n } = e,
-        r = (0, o.A)(l, n);
-    return r?.originalCreator == null ? null : (0, t.jsx)(i.h, { originalCreator: r.originalCreator, guildId: n });
+    let { application: n, guildId: l } = e,
+        r = (0, o.A)(n, l);
+    return r?.originalCreator == null ? null : (0, t.jsx)(i.hx, { originalCreator: r.originalCreator, guildId: l });
 }
-n.d(
-    l,
+l.d(
+    n,
     {},
     {
         A: function (e) {
-            let { user: l, guildId: n } = e,
-                i = (0, r.A)(l, "ConjureBotProfileOriginalCreator");
-            return null == i ? null : (0, t.jsx)(a, { application: i, guildId: n ?? null });
+            let { user: n, guildId: l } = e,
+                i = (0, r.A)(n, "ConjureBotProfileOriginalCreator");
+            return null == i ? null : (0, t.jsx)(a, { application: i, guildId: l ?? null });
         },
     },
 );

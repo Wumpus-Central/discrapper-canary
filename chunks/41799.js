@@ -7,7 +7,6 @@ e.exports = {
     H5: "previewAction_djJpbL",
     gz: "previewName_djJpbL",
     h_: "description_djJpbL",
-    Ye: "originalCreator_djJpbL",
     _A: "tags_djJpbL",
     Qs: "content_djJpbL",
     Kk: "icon_djJpbL",
@@ -16,7 +15,4 @@ e.exports = {
     Qq: "text_djJpbL",
     qr: "footer_djJpbL",
     al: "attribution_djJpbL",
-    Gr: "creatorLines_djJpbL",
-    Sq: "creatorName_djJpbL",
-    ph: "creatorNameText_djJpbL",
 };

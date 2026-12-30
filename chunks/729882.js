@@ -109,7 +109,7 @@ t.d(
                                               (0, a.jsx)(d.E, {
                                                   variant: "body-sm/normal",
                                                   color: "text-muted",
-                                                  children: y.intl.string(v.default.m7TBWa),
+                                                  children: y.intl.string(v.default.RfW4Z7),
                                               }),
                                               (0, a.jsx)("img", {
                                                   src: _.getAvatarURL(A, 40),

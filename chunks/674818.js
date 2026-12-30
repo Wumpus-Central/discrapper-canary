@@ -558,8 +558,8 @@ var eZ = n(554146),
     e2 = n(533129),
     e3 = n(837057),
     e6 = n(488995),
-    e4 = n(724773),
-    e5 = n(768942);
+    e5 = n(724773),
+    e4 = n(768942);
 function e8(e, t, n) {
     let i = t.getBoundingClientRect(),
         r = n.getBoundingClientRect();
@@ -618,7 +618,7 @@ function e7(e) {
         }, [a]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)("div", { ref: o, className: e5.Y }),
+            (0, i.jsx)("div", { ref: o, className: e4.Y }),
             d
                 ? (0, i.jsx)(L.A, {
                       targetElementRef: l,
@@ -626,8 +626,8 @@ function e7(e) {
                       alignmentStrategy: "edge",
                       align: "bottom",
                       caretConfig: { align: "end" },
-                      title: W.intl.string(e4.default.fr7A8J),
-                      body: W.intl.string(e4.default.d52k7Y),
+                      title: W.intl.string(e5.default.fr7A8J),
+                      body: W.intl.string(e5.default.d52k7Y),
                       graphic: {
                           type: "image",
                           src: "https://cdn.discordapp.com/assets/content/7cac91fa7947d949e265315fad6d550d743b3e422de7c61a36bdf58228e55903.svg",
@@ -961,8 +961,8 @@ class tJ extends r.PureComponent {
                       n.e(216947),
                       n.e(463317),
                       n.e(926132),
-                      n.e(393336),
                       n.e(399082),
+                      n.e(393336),
                       n.e(869316),
                       n.e(723625),
                       n.e(713708),
@@ -1186,8 +1186,8 @@ function t3() {
     });
 }
 var t6 = n(245604),
-    t4 = n(630685),
-    t5 = n(272613),
+    t5 = n(630685),
+    t4 = n(272613),
     t8 = n(398884),
     t7 = n(772366),
     t9 = n(728321),
@@ -1231,8 +1231,8 @@ function ns(e) {
                                 analyticsLocations: d,
                             });
                         else {
-                            let e = (0, t4.i)("guild_list_add_server");
-                            t5.A.openCreateGuildModal({ location: "Guild List", ...(e && { joinFirst: e }) });
+                            let e = (0, t5.i)("guild_list_add_server");
+                            t4.A.openCreateGuildModal({ location: "Guild List", ...(e && { joinFirst: e }) });
                         }
                     },
                     tooltip: W.intl.string(W.t.l5WIbf),
@@ -1512,8 +1512,8 @@ var nZ = n(778858),
     n2 = n(723678),
     n3 = n(738601),
     n6 = n(313537);
-let n4 = [...n3.Nl, eb.Ay];
-function n5(e) {
+let n5 = [...n3.Nl, eb.Ay];
+function n4(e) {
     return (0, _.yK)(
         [Q.Ay, n0.Bt],
         () =>
@@ -1526,7 +1526,7 @@ function n5(e) {
 }
 function n8(e) {
     return (0, _.cf)(
-        n4,
+        n5,
         () =>
             (function (e) {
                 let t = 0,
@@ -1589,7 +1589,7 @@ let it = r.memo(function (e) {
             isMentionLowImportance: S.every((e) => eR.default.getIsMentionLowImportance(e)),
             unread: S.some((e) => eR.default.hasUnread(e)),
         })),
-        D = n8(n5(S)).unreadCount,
+        D = n8(n4(S)).unreadCount,
         v = y + D,
         P = r.useCallback(() => {
             nZ.A.toggleGuildFolderExpand(p);
@@ -1851,7 +1851,7 @@ function ik(e) {
         (m = c.filter((e) => !A.includes(e.id) && !h.includes(e.id))),
         (g = (0, tB.aw)(m)),
         (T = p.filter((e) => null != e && !h.includes(e.id))),
-        (S = n5(r.useMemo(() => [t], [t]))),
+        (S = n4(r.useMemo(() => [t], [t]))),
         (N = (0, n2.n$)(S, t, { subscribePresence: !0 })),
         (C = r.useMemo(() => (0, tB.aw)(N, u), [N, u])),
         (O = (0, _.bG)([tV.A], () => tV.A.getUserAffinitiesMap(), [])),
@@ -2128,8 +2128,8 @@ function iK(e, t) {
             n.e(952068),
             n.e(768289),
             n.e(772565),
-            n.e(593932),
-            n.e(674248),
+            n.e(994542),
+            n.e(255439),
             n.e(228263),
             n.e(533781),
             n.e(328276),
@@ -2295,6 +2295,7 @@ function iK(e, t) {
             n.e(430858),
             n.e(364827),
             n.e(16034),
+            n.e(399082),
             n.e(942374),
             n.e(827789),
             n.e(960235),
@@ -2308,7 +2309,6 @@ function iK(e, t) {
             n.e(393471),
             n.e(637492),
             n.e(198329),
-            n.e(399082),
             n.e(752278),
             n.e(678157),
             n.e(755936),
@@ -2357,10 +2357,11 @@ function iK(e, t) {
             n.e(572963),
             n.e(811310),
             n.e(763096),
+            n.e(844780),
             n.e(942724),
             n.e(161275),
             n.e(761253),
-            n.e(844780),
+            n.e(356675),
             n.e(676418),
             n.e(940258),
             n.e(838090),
@@ -2390,6 +2391,7 @@ function iK(e, t) {
             n.e(508371),
             n.e(854622),
             n.e(188379),
+            n.e(470068),
             n.e(344502),
             n.e(836863),
             n.e(179049),
@@ -2397,11 +2399,11 @@ function iK(e, t) {
             n.e(37977),
             n.e(606949),
             n.e(655708),
-            n.e(470068),
             n.e(146070),
             n.e(867767),
             n.e(668802),
             n.e(783276),
+            n.e(203589),
             n.e(590365),
             n.e(647177),
             n.e(989088),
@@ -2413,7 +2415,6 @@ function iK(e, t) {
             n.e(88599),
             n.e(311802),
             n.e(177102),
-            n.e(203589),
             n.e(147626),
             n.e(613867),
             n.e(741678),
@@ -2427,7 +2428,6 @@ function iK(e, t) {
             n.e(437065),
             n.e(891585),
             n.e(636373),
-            n.e(570673),
             n.e(382465),
             n.e(294857),
             n.e(474488),
@@ -2454,7 +2454,7 @@ function iK(e, t) {
             n.e(553984),
             n.e(943780),
             n.e(902564),
-            n.e(987478),
+            n.e(809489),
             n.e(782969),
             n.e(265914),
             n.e(704727),
@@ -2526,23 +2526,25 @@ function iK(e, t) {
             n.e(144141),
             n.e(226863),
             n.e(230129),
+            n.e(460773),
             n.e(93907),
             n.e(144472),
             n.e(848625),
             n.e(92295),
-            n.e(460773),
-            n.e(458273),
             n.e(208018),
             n.e(589916),
+            n.e(739840),
+            n.e(458273),
             n.e(163069),
             n.e(883952),
             n.e(159957),
-            n.e(739840),
+            n.e(90085),
             n.e(713567),
             n.e(229666),
             n.e(414591),
             n.e(652111),
             n.e(807476),
+            n.e(533518),
             n.e(968763),
             n.e(309004),
             n.e(701553),
@@ -2550,11 +2552,11 @@ function iK(e, t) {
             n.e(411353),
             n.e(338601),
             n.e(745267),
+            n.e(258709),
             n.e(215920),
             n.e(583518),
             n.e(728136),
             n.e(495861),
-            n.e(258709),
             n.e(444567),
             n.e(308674),
             n.e(201243),
@@ -2562,8 +2564,8 @@ function iK(e, t) {
             n.e(430997),
             n.e(151820),
             n.e(97009),
+            n.e(333191),
             n.e(695170),
-            n.e(89922),
             n.e(276297),
             n.e(365011),
             n.e(269786),
@@ -2573,10 +2575,10 @@ function iK(e, t) {
             n.e(950535),
             n.e(516988),
             n.e(618706),
+            n.e(507775),
             n.e(978046),
             n.e(760989),
             n.e(680029),
-            n.e(507775),
             n.e(439089),
             n.e(982730),
             n.e(800872),
@@ -2592,6 +2594,7 @@ function iK(e, t) {
             n.e(447864),
             n.e(369501),
             n.e(127659),
+            n.e(637038),
             n.e(368530),
             n.e(794704),
             n.e(636002),
@@ -2599,7 +2602,6 @@ function iK(e, t) {
             n.e(428235),
             n.e(280098),
             n.e(966016),
-            n.e(637038),
             n.e(612449),
             n.e(396854),
             n.e(898358),
@@ -2980,7 +2982,7 @@ let iX = r.memo(function (e) {
             isMentionLowImportance: eR.default.getIsMentionLowImportance(a),
             unread: eR.default.hasUnread(a),
         })),
-        h = n8(n5(r.useMemo(() => [a], [a]))),
+        h = n8(n4(r.useMemo(() => [a], [a]))),
         I = E + h.unreadCount,
         p = 0 === E && h.unreadCount > 0,
         m = (0, io.Ig)(s) && 0 === I,
@@ -3028,13 +3030,13 @@ var iq = n(954040),
     i2 = n(408213),
     i3 = n(636449),
     i6 = n(928568);
-function i4(e, t) {
+function i5(e, t) {
     (0, tM.L3)(e, async () => {
         let { default: e } = await n.e(49056).then(n.bind(n, 97187));
         return (n) => (0, i.jsx)(e, { ...n, guild: t });
     });
 }
-function i5(e) {
+function i4(e) {
     let { guildNode: t } = e,
         n = t.id,
         r = (0, _.bG)([is.A], () => is.A.getRequest(n)),
@@ -3050,7 +3052,7 @@ function i5(e) {
               draggable: !1,
               selected: n === l,
               preloadOnClick: !1,
-              contextMenu: i4,
+              contextMenu: i5,
               lowerBadge:
                   r?.applicationStatus === iD.B5.REJECTED
                       ? (0, eA.eW)({ guildJoinRequestStatus: r.applicationStatus })
@@ -3168,7 +3170,7 @@ function i9(e) {
                   renderChildNode: function (e, t, n) {
                       return e.type !== td.PJ.GUILD
                           ? null
-                          : (0, i.jsx)(i5, { guildNode: e, "aria-setsize": n, "aria-posinset": t }, e.id);
+                          : (0, i.jsx)(i4, { guildNode: e, "aria-setsize": n, "aria-posinset": t }, e.id);
                   },
               }),
           });
@@ -3212,8 +3214,8 @@ let rn = (0, ea.Fe)({
                 n.e(817940),
                 n.e(798533),
                 n.e(483432),
-                n.e(593932),
-                n.e(674248),
+                n.e(994542),
+                n.e(255439),
                 n.e(666088),
                 n.e(327325),
                 n.e(851677),
@@ -3226,8 +3228,8 @@ let rn = (0, ea.Fe)({
                 n.e(778716),
                 n.e(570973),
                 n.e(544571),
-                n.e(830228),
                 n.e(399082),
+                n.e(830228),
                 n.e(953665),
                 n.e(481647),
                 n.e(749248),
@@ -3235,9 +3237,10 @@ let rn = (0, ea.Fe)({
                 n.e(900361),
                 n.e(391763),
                 n.e(572963),
+                n.e(844780),
                 n.e(161275),
                 n.e(761253),
-                n.e(844780),
+                n.e(356675),
                 n.e(858164),
                 n.e(977547),
                 n.e(139970),
@@ -3248,9 +3251,8 @@ let rn = (0, ea.Fe)({
                 n.e(783276),
                 n.e(177102),
                 n.e(741678),
-                n.e(570673),
                 n.e(432209),
-                n.e(987478),
+                n.e(809489),
                 n.e(288738),
                 n.e(480436),
                 n.e(676156),
@@ -3262,8 +3264,10 @@ let rn = (0, ea.Fe)({
                 n.e(458886),
                 n.e(935483),
                 n.e(692639),
+                n.e(90085),
                 n.e(713567),
                 n.e(807476),
+                n.e(533518),
                 n.e(890480),
                 n.e(363430),
                 n.e(241232),
@@ -3278,8 +3282,8 @@ let rn = (0, ea.Fe)({
                 n.e(151820),
                 n.e(97009),
                 n.e(394317),
+                n.e(333191),
                 n.e(695170),
-                n.e(89922),
                 n.e(228850),
                 n.e(469853),
                 n.e(568881),

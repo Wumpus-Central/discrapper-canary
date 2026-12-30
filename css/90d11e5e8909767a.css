@@ -703,22 +703,10 @@
     min-width: 0
 }
 
+.cardFooter_OjQA3T,
 .creatorRow_OjQA3T {
     align-items: center;
     display: flex
-}
-
-.creatorTrigger_OjQA3T {
-    align-items: center;
-    color: var(--text-muted);
-    cursor: pointer;
-    display: inline-flex;
-    gap: var(--space-6);
-    min-width: 0
-}
-
-.creatorTrigger_OjQA3T:hover {
-    color: var(--text-default)
 }
 
 .cardFooter_OjQA3T {
@@ -729,14 +717,10 @@
     padding-top: var(--space-12)
 }
 
-.cardFooter_OjQA3T,
 .gamesSummary_OjQA3T {
     align-items: center;
-    display: flex
-}
-
-.gamesSummary_OjQA3T {
     color: var(--interactive-text-default);
+    display: flex;
     flex: 1 1 200px;
     gap: var(--space-8);
     min-width: 0
@@ -1080,4 +1064,4 @@
     justify-content: flex-end
 }
 
-/*# sourceMappingURL=ec7643c45eb2bc97.css.map*/
+/*# sourceMappingURL=90d11e5e8909767a.css.map*/

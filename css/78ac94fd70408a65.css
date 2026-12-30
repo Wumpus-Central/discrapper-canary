@@ -139,8 +139,16 @@
     box-sizing: border-box;
     flex: 0 0 auto;
     height: var(--space-32);
-    margin-inline-end: -4px;
     width: var(--space-32)
+}
+
+.composerActionsFlush_CQ1SDL {
+    margin-inline-end: calc(var(--space-4)*-1)
+}
+
+.composerStopSlot_CQ1SDL {
+    display: inline-flex;
+    flex: 0 0 auto
 }
 
 .composerPlusButton_CQ1SDL {
@@ -662,4 +670,4 @@
     list-style-type: disc
 }
 
-/*# sourceMappingURL=22d8a217b20b64c9.css.map*/
+/*# sourceMappingURL=78ac94fd70408a65.css.map*/
