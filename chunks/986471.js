@@ -732,7 +732,7 @@ class eP extends ep.Ay {
                                                               children: [
                                                                   (0, i.jsx)(em, { channel: e, isSuggestedSection: y }),
                                                                   this.renderEditButton({ hoverOnly: !0 }),
-                                                                  null != v
+                                                                  null != v && null != j
                                                                       ? (0, i.jsx)(eu, { channel: e, frameId: v })
                                                                       : null,
                                                               ],
