@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701770, Version Hash: 6cc3f02cb72ecfd95a13a6545db80ddbfb15a37e`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701776, Version Hash: a429abb4fb868c20722b5d695f22900af481f900`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701770";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701776";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17611,7 +17611,11 @@ function p1() {
             return [t, n];
         }, rp.x),
         l = (function (e, t, n) {
-            return null != e ? e : t === V.BVt.FRIENDS || pH.some((e) => t.startsWith(e)) ? t : n;
+            return null != e
+                ? e
+                : t === V.BVt.FRIENDS || pH.some((e) => t.startsWith(e)) || t.startsWith(V.BVt.CONJURE_APP(""))
+                  ? t
+                  : n;
         })(s, i, r),
         o = (0, eA.bG)(
             [d2.A],
@@ -17740,7 +17744,7 @@ let mr = "isHideDevBanner",
                     className: t_()(mi.Wz, mi.mr),
                     children: [
                         (0, D.jsx)(mn, { className: mi.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701770" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701776" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -27389,12 +27393,10 @@ function Cm() {
             V.BVt.CHANNEL(V.ME, p4.pv.channelId()),
             V.BVt.CHANNEL(p4.pv.guildId(), p4.pv.channelId({ optional: !0 }), ":messageId?"),
         ]),
-        o = (0, tB.zy)(),
-        d = (0, ry.B)(o.pathname),
-        u = l?.params?.channelId === oz.VV.GUILD_ONBOARDING,
-        c = em.useCallback(() => lD.openSidebar(), []),
-        _ = (h0((e) => !e.isOpen), (0, eA.bG)([th.A], () => th.A.isFullscreenInContext())),
-        E = (0, eA.bG)([se.A], () => (0, sa.x1)(se.A.getMainFrame()));
+        o = l?.params?.channelId === oz.VV.GUILD_ONBOARDING,
+        d = em.useCallback(() => lD.openSidebar(), []),
+        u = (h0((e) => !e.isOpen), (0, eA.bG)([th.A], () => th.A.isFullscreenInContext())),
+        c = (0, eA.bG)([se.A], () => (0, sa.x1)(se.A.getMainFrame()));
     return (
         em.useEffect(() => {
             (0, rd.t)(() => {
@@ -27409,9 +27411,9 @@ function Cm() {
                     value: l?.params.guildId === V.ME ? void 0 : l?.params.guildId,
                     children: (0, D.jsxs)("div", {
                         className: NN.E3,
-                        "data-fullscreen": _,
+                        "data-fullscreen": u,
                         children: [
-                            !_ && (0, D.jsx)(sR, {}),
+                            !u && (0, D.jsx)(sR, {}),
                             ec.Fr ? null : (0, D.jsx)(cy, {}),
                             (0, D.jsxs)("div", {
                                 className: NN.Qs,
@@ -27421,14 +27423,14 @@ function Cm() {
                                         isSidebarOpen: a,
                                         hasNotice: t,
                                         sidebarTheme: n,
-                                        hideChannelList: i || r || u || d,
+                                        hideChannelList: i || r || o,
                                         hideSidebar: !a,
                                     }),
                                     (0, D.jsx)("div", {
                                         className: NN.MY,
                                         "data-collapsed": !1,
                                         children: (0, D.jsxs)(rl.A.Provider, {
-                                            value: c,
+                                            value: d,
                                             children: [
                                                 (0, D.jsxs)(tB.dO, {
                                                     children: [
@@ -27624,7 +27626,7 @@ function Cm() {
                                                         }),
                                                     ],
                                                 }),
-                                                E && (0, D.jsx)(s3, {}),
+                                                c && (0, D.jsx)(s3, {}),
                                             ],
                                         }),
                                     }),

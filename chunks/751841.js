@@ -15,9 +15,6 @@ n.d(
     t,
     {},
     {
-        B: function (e) {
-            return null != (0, r.B)(e, { path: o, exact: !0 });
-        },
         Br: o,
         EB: function (e) {
             return a.BVt.CHANNEL(e, s.VV.CONJURE);

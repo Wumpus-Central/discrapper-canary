@@ -1,80 +1,74 @@
-var i = n(73153),
-    r = n(976860),
-    a = n(594061),
-    s = n(617617),
-    l = n(46653),
-    o = n(751841),
-    d = n(827813),
-    u = n(476169),
-    c = n(355097);
-function _() {
-    let e = new Set(),
-        t = null;
-    return {
-        emit(n) {
-            for (let i of ((t = n), e)) i(n);
+let i, r;
+var a = n(73153),
+    s = n(976860),
+    l = n(594061),
+    o = n(617617),
+    d = n(46653),
+    u = n(751841),
+    c = n(827813),
+    _ = n(476169),
+    E = n(355097);
+let f =
+    ((i = new Set()),
+    (r = null),
+    {
+        emit(e) {
+            for (let t of ((r = e), i)) t(e);
         },
         clear(e) {
-            (null == e || t === e) && (t = null);
+            (null == e || r === e) && (r = null);
         },
-        subscribe(n, i) {
-            if (null == n) return () => {};
-            t === n && ((t = null), i());
-            let r = (e) => {
-                e === n && ((t = null), i());
+        subscribe(e, t) {
+            if (null == e) return () => {};
+            r === e && ((r = null), t());
+            let n = (n) => {
+                n === e && ((r = null), t());
             };
             return (
-                e.add(r),
+                i.add(n),
                 () => {
-                    e.delete(r);
+                    i.delete(n);
                 }
             );
         },
-    };
-}
-let E = _(),
-    f = _();
+    });
 n.d(
     t,
     {},
     {
         Y4: function (e) {
-            let t = l.default.getId();
-            (null != t && (0, u.Je)(t, new Set([e])) && i.h.dispatch({ type: "CONJURE_RAIL_LEGACY_PINS_UPDATED" }),
-                (0, u.sk)(e) &&
-                    s.A.hasLoaded(c.oD.PRELOADED_USER_SETTINGS) &&
-                    a.wc.updateAsync(
+            let t = d.default.getId();
+            (null != t && (0, _.Je)(t, new Set([e])) && a.h.dispatch({ type: "CONJURE_RAIL_LEGACY_PINS_UPDATED" }),
+                (0, _.sk)(e) &&
+                    o.A.hasLoaded(E.oD.PRELOADED_USER_SETTINGS) &&
+                    l.wc.updateAsync(
                         "conjure",
                         (t) => {
                             if (!t.pinnedProjectIds.includes(e)) return !1;
                             t.pinnedProjectIds = t.pinnedProjectIds.filter((t) => t !== e);
                         },
-                        a.Sb.INFREQUENT_USER_ACTION,
+                        l.Sb.INFREQUENT_USER_ACTION,
                     ));
         },
-        _9: function (e, t) {
-            return E.subscribe(e, t);
-        },
         aJ: function (e) {
-            if (!(0, u.sk)(e) || !s.A.hasLoaded(c.oD.PRELOADED_USER_SETTINGS)) return "unavailable";
-            let t = d.A.getPinnedProjectIds();
+            if (!(0, _.sk)(e) || !o.A.hasLoaded(E.oD.PRELOADED_USER_SETTINGS)) return "unavailable";
+            let t = c.A.getPinnedProjectIds();
             return t.includes(e)
                 ? "already_pinned"
                 : t.length >= 50
                   ? "limit_reached"
-                  : (a.wc.updateAsync(
+                  : (l.wc.updateAsync(
                         "conjure",
                         (t) => {
                             if (t.pinnedProjectIds.includes(e) || t.pinnedProjectIds.length >= 50) return !1;
                             t.pinnedProjectIds = [...t.pinnedProjectIds, e];
                         },
-                        a.Sb.INFREQUENT_USER_ACTION,
+                        l.Sb.INFREQUENT_USER_ACTION,
                     ),
                     "pinned");
         },
         gD: function (e, t) {
-            (t?.edit === !0 ? (f.clear(), E.emit(e)) : (E.clear(e), t?.openBotChat === !0 ? f.emit(e) : f.clear(e)),
-                (0, r.pX)((0, o.Vl)(e)));
+            (t?.openBotChat === !0 ? f.emit(e) : f.clear(e), (0, s.pX)((0, u.Vl)(e)));
         },
         rz: function (e, t) {
             return f.subscribe(e, t);
