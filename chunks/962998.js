@@ -35,14 +35,14 @@ function v(e, t) {
     null != n && (P.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 let R = new Map();
-function S(e, t) {
+function C(e, t) {
     let n = R.get(e);
     null != n && (R.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
-let w = new Set(f.n),
-    C = new Set(["activity", "automod", "widget", "bot"]);
+let S = new Set(f.n),
+    w = new Set(["activity", "automod", "widget", "bot"]);
 function O(e) {
-    return null != e && C.has(e) ? e : null;
+    return null != e && w.has(e) ? e : null;
 }
 let T = new Map();
 function U(e, t) {
@@ -57,10 +57,10 @@ n.d(
             return new Promise((t, n) => {
                 let i = (0, s.KY)(e);
                 if (null == i) return void n(Error("Not connected"));
-                S(e, "Superseded by a newer draft request");
+                C(e, "Superseded by a newer draft request");
                 let l = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
                     r = setTimeout(() => {
-                        S(e, "Draft timed out");
+                        C(e, "Draft timed out");
                     }, 45e3);
                 R.set(e, { resolve: t, reject: n, timeout: r, nonce: l });
                 try {
@@ -73,7 +73,7 @@ n.d(
         $N: function (e) {
             g.A.getSafetyRecheck(e)?.status === "cleared" && m(e, null);
         },
-        BC: S,
+        BC: C,
         BG: function (e, t, n) {
             l.h.dispatch({ type: "CONJURE_PROJECT_PATCH_NOTES_SENT", projectId: e, sent: t });
             try {
@@ -209,7 +209,7 @@ n.d(
             },
             publish_progress(e, t) {
                 let { projectId: n } = t;
-                if (!w.has(e.stage)) return;
+                if (!S.has(e.stage)) return;
                 let i = Number.isFinite(e.stage_elapsed_ms) ? Math.max(0, e.stage_elapsed_ms) : 0;
                 ("approval" !== e.stage &&
                     l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null }),
@@ -285,6 +285,7 @@ n.d(
                         ? e.pending_changes_summary.filter((e) => "string" == typeof e)
                         : [],
                     pendingChangesSummaryLoading: !0 === e.pending_changes_summary_loading,
+                    coverCleared: !0 === e.cover_cleared,
                 }),
                     (function (e, t, n, l, a) {
                         if (a || !(0, f.lE)(n)) return;

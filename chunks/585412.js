@@ -1,47 +1,49 @@
-t.d(n, { A: () => g });
+t.d(n, { A: () => h });
 var l = t(582128),
-    i = t(260498),
-    a = t(426035),
-    r = t(722701),
-    u = t(811587),
-    s = t(984782),
-    o = t(477900),
-    d = t(192308);
-let c = "conjure-publish";
-var p = t(204857),
-    f = t(738604);
-async function m(e, n, t) {
+    i = t(782068),
+    a = t(260498),
+    r = t(426035),
+    u = t(722701),
+    s = t(811587),
+    o = t(984782),
+    d = t(477900),
+    c = t(192308);
+let p = "conjure-publish";
+var f = t(204857),
+    m = t(738604);
+async function g(e, n, t) {
     try {
-        await (0, f.FZ)(e, n, t);
+        await (0, m.FZ)(e, n, t);
     } catch (n) {
         console.error("[conjure] publish action failed", e, n);
     }
 }
-function g(e, n, g) {
-    let h = l.useContext(f.bI),
-        v = g ?? h;
+function h(e, n, h) {
+    let v = l.useContext(m.bI),
+        A = h ?? v;
     return l.useCallback(
         (l) => {
             null == e ||
                 null == n ||
-                null == v ||
+                null == A ||
                 n.disabled ||
                 (async function (e, n, l) {
-                    if ((0, p.wC)(e)) return;
-                    let g = { projectId: e, publishOptions: l, entryPoint: n };
-                    if (!0 === l.busy || (0, f.t8)(e) || (0, f.zZ)(e)) return void m(e, n, l);
-                    let h = i.Ay.getProject(e),
-                        v = r.A.getPublishStatus(e);
-                    if (null == h || null == v || !0 === v.safetyHold) return void m(e, n, l);
-                    if ("nothing_built" !== v.publishState) {
+                    if ((0, f.wC)(e)) return;
+                    let h = { projectId: e, publishOptions: l, entryPoint: n };
+                    if (!0 === l.busy || (0, m.t8)(e) || (0, m.zZ)(e)) return void g(e, n, l);
+                    let v = a.Ay.getProject(e),
+                        A = u.A.getPublishStatus(e);
+                    if (null == v || null == A || !0 === A.safetyHold) return void g(e, n, l);
+                    if ("nothing_built" !== A.publishState) {
                         if (
-                            !(0, u.lE)(v.publishState) ||
-                            (0, s.Qg)(h.install_scope, v, (0, a.AS)(h, h.guild_id ?? null))
+                            !(0, s.lE)(A.publishState) ||
+                            (0, o.Qg)(v.install_scope, A, (0, r.AS)(v, v.guild_id ?? null)) ||
+                            (0, o.Uw)(v, A, a.Ay.getIntegrationStatus(e), null != i.A.getCopy(e))
                         ) {
                             let e, n;
-                            return void ((e = (0, d.lx)()),
+                            return void ((e = (0, c.lx)()),
                             (n = { current: !1 }),
-                            (0, d.mM)(
+                            (0, c.mM)(
                                 async () => {
                                     let { default: e } = await Promise.all([
                                         t.e(782963),
@@ -57,23 +59,23 @@ function g(e, n, g) {
                                         t.e(892604),
                                         t.e(801342),
                                         t.e(885025),
-                                        t.e(888010),
-                                    ]).then(t.bind(t, 227153));
-                                    return (t) => (0, o.jsx)(e, { ...t, ...g, savingRef: n });
+                                        t.e(532584),
+                                    ]).then(t.bind(t, 485659));
+                                    return (t) => (0, d.jsx)(e, { ...t, ...h, savingRef: n });
                                 },
                                 {
-                                    modalKey: c,
+                                    modalKey: p,
                                     contextKey: e,
                                     onCloseRequest: () => {
-                                        n.current || (0, d.Oo)(c, e);
+                                        n.current || (0, c.Oo)(p, e);
                                     },
                                 },
                             ));
                         }
-                        "not_listed" === (await Promise.resolve("not_listed")) && (await (0, p.rJ)(g));
+                        "not_listed" === (await Promise.resolve("not_listed")) && (await (0, f.rJ)(h));
                     }
-                })(e, l, v);
+                })(e, l, A);
         },
-        [e, n, v],
+        [e, n, A],
     );
 }

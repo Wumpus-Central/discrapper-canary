@@ -4,6 +4,7 @@ e.exports = {
     TW: "mediaStage_qROSAv",
     iB: "fieldsColumn_qROSAv",
     eS: "coverTile_qROSAv",
+    K6: "coverEmptyActions_qROSAv",
     Nq: "coverFrame_qROSAv",
     N4: "coverImage_qROSAv",
     mE: "coverOverlay_qROSAv",

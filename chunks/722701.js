@@ -93,44 +93,46 @@ let m = [],
                     views: D = null,
                     pendingChangesSummary: v = T,
                     pendingChangesSummaryLoading: P = !1,
+                    coverCleared: M = !1,
                 } = e,
-                M = !S && u.delete(n),
-                U = !S && _.delete(n),
-                w = !S && !d.has(n) && f.delete(n),
-                G = o.get(n),
-                x = (S || (null != G && G.publishedRevision !== h)) && E.delete(n),
-                k =
+                U = !S && u.delete(n),
+                w = !S && _.delete(n),
+                G = !S && !d.has(n) && f.delete(n),
+                x = o.get(n),
+                k = (S || (null != x && x.publishedRevision !== h)) && E.delete(n),
+                F =
                     null == N ||
-                    ((t = G?.patchNotesSent ?? I),
+                    ((t = x?.patchNotesSent ?? I),
                     t.length === N.length &&
                         t.every(
                             (e, t) => e.publishedRevision === N[t].publishedRevision && e.messageId === N[t].messageId,
                         ))
-                        ? (G?.patchNotesSent ?? I)
+                        ? (x?.patchNotesSent ?? I)
                         : N;
             if (
-                !M &&
                 !U &&
                 !w &&
-                !x &&
-                G?.publishState === i &&
-                G.surface === a &&
-                (0, r.v)(G.previewAppChannels, s) &&
-                (0, r.v)(G.newAppChannels ?? g, c) &&
-                (0, r.v)(G.previewDevicePermissions ?? m, A) &&
-                G.publishedRevision === h &&
-                G.publishedAt === p &&
-                G.publishing === S &&
-                G.patchNotesSent === k &&
-                G.newUiUnpublished === C &&
-                (G.safetyHold ?? !1) === O &&
-                (G.externalApp ?? null) === R &&
-                (G.externalAppDisabled ?? !1) === y &&
-                (G.externalAppTitle ?? null) === L &&
-                (G.externalAppBody ?? null) === b &&
-                (0, l.t)(G.views ?? null, D) &&
-                (0, r.v)(G.pendingChangesSummary ?? T, v) &&
-                (G.pendingChangesSummaryLoading ?? !1) === P
+                !G &&
+                !k &&
+                x?.publishState === i &&
+                x.surface === a &&
+                (0, r.v)(x.previewAppChannels, s) &&
+                (0, r.v)(x.newAppChannels ?? g, c) &&
+                (0, r.v)(x.previewDevicePermissions ?? m, A) &&
+                x.publishedRevision === h &&
+                x.publishedAt === p &&
+                x.publishing === S &&
+                x.patchNotesSent === F &&
+                x.newUiUnpublished === C &&
+                (x.safetyHold ?? !1) === O &&
+                (x.externalApp ?? null) === R &&
+                (x.externalAppDisabled ?? !1) === y &&
+                (x.externalAppTitle ?? null) === L &&
+                (x.externalAppBody ?? null) === b &&
+                (0, l.t)(x.views ?? null, D) &&
+                (0, r.v)(x.pendingChangesSummary ?? T, v) &&
+                (x.pendingChangesSummaryLoading ?? !1) === P &&
+                (x.coverCleared ?? !1) === M
             )
                 return !1;
             o.set(n, {
@@ -142,7 +144,7 @@ let m = [],
                 publishedRevision: h,
                 publishedAt: p,
                 publishing: S,
-                patchNotesSent: k,
+                patchNotesSent: F,
                 newUiUnpublished: C,
                 safetyHold: O,
                 externalApp: R,
@@ -152,6 +154,7 @@ let m = [],
                 views: D,
                 pendingChangesSummary: v,
                 pendingChangesSummaryLoading: P,
+                coverCleared: M,
             });
         },
         CONJURE_PROJECT_PUBLISH_START: function (e) {

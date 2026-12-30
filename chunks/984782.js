@@ -1,110 +1,123 @@
-var l = t(951178),
-    s = t(811587),
-    u = t(215380),
-    r = t(146587);
-let a = [
-    [l.q7.BOT, u.default.UnoAgo],
-    [l.q7.ACTIVITY, u.default["I88/iG"]],
-    [l.q7.VOICE_CHANNEL, u.default.skjf5I],
-    [l.q7.PROFILE_WIDGET, u.default.gXY1x1],
-    [l.q7.AUTOMOD, u.default.Q9ruoM],
-    [l.q7.OVERLAY, u.default.KR5R34],
+var n = t(260498),
+    u = t(951178),
+    r = t(811587),
+    s = t(215380),
+    a = t(146587);
+let i = [
+    [u.q7.BOT, s.default.UnoAgo],
+    [u.q7.ACTIVITY, s.default["I88/iG"]],
+    [u.q7.VOICE_CHANNEL, s.default.skjf5I],
+    [u.q7.PROFILE_WIDGET, s.default.gXY1x1],
+    [u.q7.AUTOMOD, s.default.Q9ruoM],
+    [u.q7.OVERLAY, s.default.KR5R34],
 ];
-function i(e) {
-    let n = a.filter((n) => {
-        let [t] = n;
+function c(e) {
+    let l = i.filter((l) => {
+        let [t] = l;
         return e.includes(t);
     });
     return (
-        0 === n.length && e.includes(l.q7.APPLICATION_COMMANDS)
-            ? a.filter((e) => {
-                  let [n] = e;
-                  return n === l.q7.BOT;
+        0 === l.length && e.includes(u.q7.APPLICATION_COMMANDS)
+            ? i.filter((e) => {
+                  let [l] = e;
+                  return l === u.q7.BOT;
               })
-            : n
+            : l
     ).map((e) => {
-        let [n, t] = e;
-        return { surface: n, label: r.intl.string(t) };
+        let [l, t] = e;
+        return { surface: l, label: a.intl.string(t) };
     });
 }
-let c = { screen_capture: u.default["8/7kE7"], connect_user_to_voice: u.default.uvDWXa },
-    p = new Set([
-        l.q7.APP_CHANNEL,
-        ...a.map((e) => {
-            let [n] = e;
-            return n;
+let p = { screen_capture: s.default["8/7kE7"], connect_user_to_voice: s.default.uvDWXa },
+    d = new Set([
+        u.q7.APP_CHANNEL,
+        ...i.map((e) => {
+            let [l] = e;
+            return l;
         }),
     ]);
-function d(e) {
-    let n = new Set(e.supported_surfaces ?? []);
-    return (e.preview_supported_surfaces ?? []).filter((e) => p.has(e) && !n.has(e));
+function f(e) {
+    let l = new Set(e.supported_surfaces ?? []);
+    return (e.preview_supported_surfaces ?? []).filter((e) => d.has(e) && !l.has(e));
 }
-let f = new Set(["app_channel", l.q7.ACTIVITY, l.q7.VOICE_CHANNEL]);
+let _ = new Set(["app_channel", u.q7.ACTIVITY, u.q7.VOICE_CHANNEL]);
 t.d(
-    n,
+    l,
     {},
     {
-        DO: d,
-        Dy: function (e, n, t) {
-            let s = [...new Set([...(e.preview_supported_surfaces ?? []), ...(e.supported_surfaces ?? [])])],
-                a = "adds_surfaces" === t ? d(e) : [],
-                c = "adds_surfaces" === t ? (n?.newAppChannels ?? []) : [],
+        DO: f,
+        Dy: function (e, l, t) {
+            let n = [...new Set([...(e.preview_supported_surfaces ?? []), ...(e.supported_surfaces ?? [])])],
+                r = "adds_surfaces" === t ? f(e) : [],
+                i = "adds_surfaces" === t ? (l?.newAppChannels ?? []) : [],
                 p = "user" === e.install_scope,
-                f = p ? l.q7.ACTIVITY : l.q7.APP_CHANNEL,
-                _ = n?.previewAppChannels ?? [],
-                h =
+                d = p ? u.q7.ACTIVITY : u.q7.APP_CHANNEL,
+                _ = l?.previewAppChannels ?? [],
+                o =
                     _.length > 0
                         ? _.map((e) => {
-                              let n = p ? a.includes(f) : c.includes(e);
+                              let l = p ? r.includes(d) : i.includes(e);
                               return {
                                   key: `channel:${e}`,
                                   icon: "app_channel",
                                   label: `#${e}`,
-                                  isNew: n,
-                                  creates: !p && ("first_publish" === t || n),
+                                  isNew: l,
+                                  creates: !p && ("first_publish" === t || l),
                               };
                           })
-                        : s.includes(l.q7.APP_CHANNEL)
+                        : n.includes(u.q7.APP_CHANNEL)
                           ? [
                                 {
                                     key: "channel",
                                     icon: "app_channel",
-                                    label: r.intl.string(u.default.xI4N6Q),
-                                    isNew: a.includes(f),
-                                    creates: !p && ("first_publish" === t || a.includes(f)),
+                                    label: a.intl.string(s.default.xI4N6Q),
+                                    isNew: r.includes(d),
+                                    creates: !p && ("first_publish" === t || r.includes(d)),
                                 },
                             ]
                           : [],
-                o = i(h.length > 0 && p ? s.filter((e) => e !== l.q7.ACTIVITY) : s).map((e) => {
-                    let { surface: n, label: t } = e;
-                    return { key: `surface:${n}`, icon: n, label: t, isNew: a.includes(n), creates: !1 };
+                h = c(o.length > 0 && p ? n.filter((e) => e !== u.q7.ACTIVITY) : n).map((e) => {
+                    let { surface: l, label: t } = e;
+                    return { key: `surface:${l}`, icon: l, label: t, isNew: r.includes(l), creates: !1 };
                 });
-            return [...h, ...o];
+            return [...o, ...h];
         },
         Ig: function (e) {
-            return e.filter((e) => !f.has(e.icon));
+            return e.filter((e) => !_.has(e.icon));
         },
-        N: a,
-        Qg: function (e, n, t) {
+        N: i,
+        Qg: function (e, l, t) {
             return (
                 "guild" === e &&
-                null != n &&
-                (0, s.lE)(n.publishState) &&
+                null != l &&
+                (0, r.lE)(l.publishState) &&
                 !1 === t &&
-                null != n.views &&
-                !n.views.placed
+                null != l.views &&
+                !l.views.placed
             );
         },
-        Zb: i,
-        a1: function (e, n, t) {
-            return null == n || !0 === n.safetyHold
+        Uw: function (e, l, t) {
+            let u = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
+            return (
+                !u &&
+                null != l &&
+                !0 !== l.safetyHold &&
+                !0 !== l.coverCleared &&
+                !!(0, r.lE)(l.publishState) &&
+                !!(0, n.PV)(e) &&
+                null === (t?.preview_cover_image !== void 0 ? t.preview_cover_image : t?.cover_image)
+            );
+        },
+        Zb: c,
+        a1: function (e, l, t) {
+            return null == l || !0 === l.safetyHold
                 ? null
-                : (0, s.lE)(n.publishState)
-                  ? d(e).length > 0 || (n.newAppChannels ?? []).length > 0 || null != t
+                : (0, r.lE)(l.publishState)
+                  ? f(e).length > 0 || (l.newAppChannels ?? []).length > 0 || null != t
                       ? "adds_surfaces"
                       : null
                   : "first_publish";
         },
-        sP: c,
+        sP: p,
     },
 );
