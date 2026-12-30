@@ -244,7 +244,7 @@ s.d(
             }
             sendControlAck(e, t, s, o) {
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) return;
-                let n = { platform: (0, i.BY)(), build_number: "701831" };
+                let n = { platform: (0, i.BY)(), build_number: "701843" };
                 try {
                     this.socket.send(
                         JSON.stringify({ type: "control_ack", id: e, status: t, response: s, message: o, ...n }),
