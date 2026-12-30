@@ -797,7 +797,7 @@ function V(e) {
     let { projectId: t, isPreview: l, guildId: a, fallback: i, ...s } = e,
         u = (0, C.A)(a, s.def.channel_filter),
         o = r.useMemo(() => (0, H.TN)(s.value), [s.value]),
-        d = (0, H.Q_)(t, a, l, o);
+        d = (0, H.Q_)(t, a, l, o, s.def.channel_access);
     return null == u
         ? i
         : (0, n.jsx)(G, {
