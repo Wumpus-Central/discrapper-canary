@@ -243,8 +243,8 @@ function e0(e) {
 }
 var e1 = n(719718),
     e2 = n(103254),
-    e5 = n(796104),
-    e3 = n(402102);
+    e3 = n(796104),
+    e5 = n(402102);
 let e8 = {
         FAKE_DATA: { stats: { voice: { totalVoiceMinutes: 54423, totalVoiceMinutesPercentile: 92 } }, character: null },
         GLOBAL_STATS: { stats: null, character: null },
@@ -267,8 +267,8 @@ let e8 = {
             },
             character: null,
         },
-        UNAVAILABLE: { availability: e3.u.UNAVAILABLE },
-        NO_CHARACTER: { availability: e3.u.NO_CHARACTER },
+        UNAVAILABLE: { availability: e5.u.UNAVAILABLE },
+        NO_CHARACTER: { availability: e5.u.NO_CHARACTER },
         COMPACT_ASSETS: { compactAssets: !0 },
     },
     e6 = (0, n(196765).v)(() => ({ isNoCharacter: !1, isCompactAssets: !1 }));
@@ -297,7 +297,7 @@ let tt = [
         label: e9.default["2DL3aX"],
         description: e9.default.X1JWCe,
         action: async () => {
-            (await (0, e5.sm)())
+            (await (0, e3.sm)())
                 ? e4(e$.intl.string(e$.t.i4jeWR), "success")
                 : e4(e$.intl.string(e$.t.fEptJP), "failure");
         },
@@ -696,8 +696,8 @@ var tQ = n(971217),
     t0 = n(645507),
     t1 = n(263775),
     t2 = n(970931),
-    t5 = n(789645),
-    t3 = n(775602),
+    t3 = n(789645),
+    t5 = n(775602),
     t8 = n(832248),
     t6 = n(462887),
     t7 = n(736653),
@@ -766,7 +766,7 @@ let ni = {
 var nr = n(570484);
 let na = l.lazy(() => Promise.all([n.e(969274), n.e(924832)]).then(n.bind(n, 748579)));
 function ns() {
-    let e = (0, c.bG)([t3.Ay], () => t3.Ay.useReducedMotion),
+    let e = (0, c.bG)([t5.Ay], () => t5.Ay.useReducedMotion),
         t = (0, t8.A)((e) => e.shouldRenderTenureLevelUp),
         n = (function () {
             let e = nn(),
@@ -806,7 +806,7 @@ function no(e) {
                     children: (0, i.jsx)(tA.m, {
                         text: e$.intl.string(e$.t.cpT0Cq),
                         children: (0, i.jsx)(tC.K, {
-                            icon: t5.XSmallIcon,
+                            icon: t3.XSmallIcon,
                             variant: "secondary",
                             size: "sm",
                             onClick: r,
@@ -1068,8 +1068,8 @@ var nJ = n(628284),
     n0 = n(695366),
     n1 = n(413599),
     n2 = n(619019),
-    n5 = n(129230),
-    n3 = n(429707),
+    n3 = n(129230),
+    n5 = n(429707),
     n8 = n(274303),
     n6 = n(994125),
     n7 = n(347853),
@@ -1368,10 +1368,11 @@ function ip(e) {
                 n.e(414712),
                 n.e(536973),
                 n.e(144179),
+                n.e(276389),
                 n.e(141049),
-                n.e(51205),
                 n.e(671367),
                 n.e(568881),
+                n.e(800916),
                 n.e(867541),
                 n.e(908081),
                 n.e(914248),
@@ -1762,10 +1763,10 @@ function iN(e) {
                                 else {
                                     var n;
                                     (n = a.id) !== t?.id &&
-                                        (n5.default.track(ei.HAw.MULTI_ACCOUNT_SWITCH_ATTEMPT, {
+                                        (n3.default.track(ei.HAw.MULTI_ACCOUNT_SWITCH_ATTEMPT, {
                                             location: { section: ei.JJy.USER_PROFILE },
                                         }),
-                                        n3.Mx(n, void 0, n4.WX.MULTI_ACCOUNT_MENU));
+                                        n5.Mx(n, void 0, n4.WX.MULTI_ACCOUNT_MENU));
                                 }
                             },
                         },
@@ -2195,8 +2196,8 @@ var ij = n(201805),
     i0 = n(486020),
     i1 = n(203982),
     i2 = n(536194),
-    i5 = n(253400),
-    i3 = n(994314),
+    i3 = n(253400),
+    i5 = n(994314),
     i8 = n(485599),
     i6 = n(116833);
 function i7(e) {
@@ -2452,7 +2453,7 @@ var lT = n(843010),
 function lS(e) {
     let { groupName: t, targetElementRef: n } = e,
         l = nn(),
-        r = (0, c.bG)([t3.Ay], () => t3.Ay.useReducedMotion),
+        r = (0, c.bG)([t5.Ay], () => t5.Ay.useReducedMotion),
         a = (0, t8.A)((e) => e.isOpen),
         s = (0, lT.G)(),
         o = !r && null != l && !a && !s,
@@ -2945,8 +2946,8 @@ function l0(e) {
 }
 var l1 = n(935399),
     l2 = n(505312),
-    l5 = n(848847),
-    l3 = n(218394),
+    l3 = n(848847),
+    l5 = n(218394),
     l8 = n(468550),
     l6 = n(871926);
 function l7(e) {
@@ -2958,7 +2959,7 @@ function l7(e) {
 function l4(e) {
     let { targetElementRef: t } = e;
     (0, l6.A)("disk_full_popover", "free_space");
-    let n = (0, l3.j)(),
+    let n = (0, l5.j)(),
         [r, a] = l.useState(n);
     return (
         n && !r && a(!0),
@@ -3461,7 +3462,7 @@ function rF(e) {
         b = x && C && !g && !_,
         T = eh.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rk.A)("1798656250402", !0);
+        let e = (0, rk.A)("1798663686714", !0);
         t =
             null != e
                 ? e$.intl.formatToPlainString(e$.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3469,7 +3470,7 @@ function rF(e) {
     } else t = e$.intl.string(e$.t.cduTBL);
     let y = tv.SettingsIcon,
         S = (0, l2.w)();
-    y = null != r || x ? l5.SettingsInfoIcon : S.Component;
+    y = null != r || x ? l3.SettingsInfoIcon : S.Component;
     let N = x ? e$.intl.formatToPlainString(rw.default.k4GZOR, { count: E }) : e$.intl.string(e$.t.cduTBL);
     return (0, i.jsxs)(i.Fragment, {
         children: [
@@ -3527,7 +3528,7 @@ function rF(e) {
     });
 }
 var rB = n(358285);
-let rV = i5.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
+let rV = i3.Ay.getEnableHardwareAcceleration() ? f.Js : f.eu,
     rH = 2.5 * tT.A.Millis.SECOND,
     rW = 2 * tT.A.Millis.MINUTE,
     rz = 5 * tT.A.Millis.SECOND;
@@ -4165,6 +4166,7 @@ class rY extends l.PureComponent {
                     n.e(459414),
                     n.e(437065),
                     n.e(891585),
+                    n.e(277016),
                     n.e(636373),
                     n.e(382465),
                     n.e(294857),
@@ -4307,6 +4309,7 @@ class rY extends l.PureComponent {
                     n.e(603303),
                     n.e(144179),
                     n.e(144989),
+                    n.e(276389),
                     n.e(954289),
                     n.e(295998),
                     n.e(508829),
@@ -4318,7 +4321,6 @@ class rY extends l.PureComponent {
                     n.e(9205),
                     n.e(141049),
                     n.e(97009),
-                    n.e(51205),
                     n.e(228850),
                     n.e(469853),
                     n.e(276297),
@@ -4328,6 +4330,7 @@ class rY extends l.PureComponent {
                     n.e(269786),
                     n.e(568881),
                     n.e(472789),
+                    n.e(800916),
                     n.e(113945),
                     n.e(527687),
                     n.e(803191),
@@ -4364,7 +4367,6 @@ class rY extends l.PureComponent {
                     n.e(886913),
                     n.e(829260),
                     n.e(368684),
-                    n.e(277016),
                     n.e(396325),
                     n.e(781949),
                     n.e(384794),
@@ -4746,7 +4748,7 @@ class rY extends l.PureComponent {
                       }),
                       (0, i.jsx)("div", {
                           className: rB.XP,
-                          children: (0, i.jsx)(i3.A, { children: this.renderStatus() }),
+                          children: (0, i.jsx)(i5.A, { children: this.renderStatus() }),
                       }),
                   ],
               });

@@ -558,8 +558,8 @@ var eZ = n(554146),
     e2 = n(533129),
     e3 = n(837057),
     e6 = n(488995),
-    e5 = n(724773),
-    e4 = n(768942);
+    e4 = n(724773),
+    e5 = n(768942);
 function e8(e, t, n) {
     let i = t.getBoundingClientRect(),
         r = n.getBoundingClientRect();
@@ -618,7 +618,7 @@ function e7(e) {
         }, [a]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)("div", { ref: o, className: e4.Y }),
+            (0, i.jsx)("div", { ref: o, className: e5.Y }),
             d
                 ? (0, i.jsx)(L.A, {
                       targetElementRef: l,
@@ -626,8 +626,8 @@ function e7(e) {
                       alignmentStrategy: "edge",
                       align: "bottom",
                       caretConfig: { align: "end" },
-                      title: W.intl.string(e5.default.fr7A8J),
-                      body: W.intl.string(e5.default.d52k7Y),
+                      title: W.intl.string(e4.default.fr7A8J),
+                      body: W.intl.string(e4.default.d52k7Y),
                       graphic: {
                           type: "image",
                           src: "https://cdn.discordapp.com/assets/content/7cac91fa7947d949e265315fad6d550d743b3e422de7c61a36bdf58228e55903.svg",
@@ -1186,8 +1186,8 @@ function t3() {
     });
 }
 var t6 = n(245604),
-    t5 = n(630685),
-    t4 = n(272613),
+    t4 = n(630685),
+    t5 = n(272613),
     t8 = n(398884),
     t7 = n(772366),
     t9 = n(728321),
@@ -1231,8 +1231,8 @@ function ns(e) {
                                 analyticsLocations: d,
                             });
                         else {
-                            let e = (0, t5.i)("guild_list_add_server");
-                            t4.A.openCreateGuildModal({ location: "Guild List", ...(e && { joinFirst: e }) });
+                            let e = (0, t4.i)("guild_list_add_server");
+                            t5.A.openCreateGuildModal({ location: "Guild List", ...(e && { joinFirst: e }) });
                         }
                     },
                     tooltip: W.intl.string(W.t.l5WIbf),
@@ -1512,8 +1512,8 @@ var nZ = n(778858),
     n2 = n(723678),
     n3 = n(738601),
     n6 = n(313537);
-let n5 = [...n3.Nl, eb.Ay];
-function n4(e) {
+let n4 = [...n3.Nl, eb.Ay];
+function n5(e) {
     return (0, _.yK)(
         [Q.Ay, n0.Bt],
         () =>
@@ -1526,7 +1526,7 @@ function n4(e) {
 }
 function n8(e) {
     return (0, _.cf)(
-        n5,
+        n4,
         () =>
             (function (e) {
                 let t = 0,
@@ -1589,7 +1589,7 @@ let it = r.memo(function (e) {
             isMentionLowImportance: S.every((e) => eR.default.getIsMentionLowImportance(e)),
             unread: S.some((e) => eR.default.hasUnread(e)),
         })),
-        D = n8(n4(S)).unreadCount,
+        D = n8(n5(S)).unreadCount,
         v = y + D,
         P = r.useCallback(() => {
             nZ.A.toggleGuildFolderExpand(p);
@@ -1851,7 +1851,7 @@ function ik(e) {
         (m = c.filter((e) => !A.includes(e.id) && !h.includes(e.id))),
         (g = (0, tB.aw)(m)),
         (T = p.filter((e) => null != e && !h.includes(e.id))),
-        (S = n4(r.useMemo(() => [t], [t]))),
+        (S = n5(r.useMemo(() => [t], [t]))),
         (N = (0, n2.n$)(S, t, { subscribePresence: !0 })),
         (C = r.useMemo(() => (0, tB.aw)(N, u), [N, u])),
         (O = (0, _.bG)([tV.A], () => tV.A.getUserAffinitiesMap(), [])),
@@ -2427,6 +2427,7 @@ function iK(e, t) {
             n.e(459414),
             n.e(437065),
             n.e(891585),
+            n.e(277016),
             n.e(636373),
             n.e(382465),
             n.e(294857),
@@ -2982,7 +2983,7 @@ let iX = r.memo(function (e) {
             isMentionLowImportance: eR.default.getIsMentionLowImportance(a),
             unread: eR.default.hasUnread(a),
         })),
-        h = n8(n4(r.useMemo(() => [a], [a]))),
+        h = n8(n5(r.useMemo(() => [a], [a]))),
         I = E + h.unreadCount,
         p = 0 === E && h.unreadCount > 0,
         m = (0, io.Ig)(s) && 0 === I,
@@ -3030,13 +3031,13 @@ var iq = n(954040),
     i2 = n(408213),
     i3 = n(636449),
     i6 = n(928568);
-function i5(e, t) {
+function i4(e, t) {
     (0, tM.L3)(e, async () => {
         let { default: e } = await n.e(49056).then(n.bind(n, 97187));
         return (n) => (0, i.jsx)(e, { ...n, guild: t });
     });
 }
-function i4(e) {
+function i5(e) {
     let { guildNode: t } = e,
         n = t.id,
         r = (0, _.bG)([is.A], () => is.A.getRequest(n)),
@@ -3052,7 +3053,7 @@ function i4(e) {
               draggable: !1,
               selected: n === l,
               preloadOnClick: !1,
-              contextMenu: i5,
+              contextMenu: i4,
               lowerBadge:
                   r?.applicationStatus === iD.B5.REJECTED
                       ? (0, eA.eW)({ guildJoinRequestStatus: r.applicationStatus })
@@ -3170,7 +3171,7 @@ function i9(e) {
                   renderChildNode: function (e, t, n) {
                       return e.type !== td.PJ.GUILD
                           ? null
-                          : (0, i.jsx)(i4, { guildNode: e, "aria-setsize": n, "aria-posinset": t }, e.id);
+                          : (0, i.jsx)(i5, { guildNode: e, "aria-setsize": n, "aria-posinset": t }, e.id);
                   },
               }),
           });
@@ -3251,6 +3252,7 @@ let rn = (0, ea.Fe)({
                 n.e(783276),
                 n.e(177102),
                 n.e(741678),
+                n.e(277016),
                 n.e(432209),
                 n.e(809489),
                 n.e(288738),
@@ -3299,9 +3301,10 @@ let rn = (0, ea.Fe)({
                 n.e(795752),
                 n.e(280098),
                 n.e(897597),
+                n.e(404374),
                 n.e(998882),
                 n.e(898358),
-                n.e(462279),
+                n.e(711949),
                 n.e(332009),
                 n.e(404732),
                 n.e(288685),

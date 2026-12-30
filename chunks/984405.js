@@ -27,37 +27,37 @@ function w(e) {
         [b, N] = t.useState(""),
         w = t.useRef(null),
         E = t.useRef([]),
-        I = t.useId(),
-        S = b.trim().toLocaleLowerCase(),
-        A = "" === S || r.toLocaleLowerCase().includes(S),
-        L = t.useMemo(() => ("" === S ? n : n.filter((e) => e.name.toLocaleLowerCase().includes(S))), [n, S]),
-        P = t.useMemo(
+        A = t.useId(),
+        I = b.trim().toLocaleLowerCase(),
+        P = "" === I || r.toLocaleLowerCase().includes(I),
+        S = t.useMemo(() => ("" === I ? n : n.filter((e) => e.name.toLocaleLowerCase().includes(I))), [n, I]),
+        L = t.useMemo(
             () => [
-                ...(A ? [{ value: "user", label: r, guild: null }] : []),
-                ...L.map((e) => ({ value: e.id, label: e.name, guild: e })),
+                ...(P ? [{ value: "user", label: r, guild: null }] : []),
+                ...S.map((e) => ({ value: e.id, label: e.name, guild: e })),
             ],
-            [L, A, r],
+            [S, P, r],
         ),
-        [z, M] = t.useState(() => {
-            let e = P.findIndex((e) => e.value === l);
+        [z, D] = t.useState(() => {
+            let e = L.findIndex((e) => e.value === l);
             return e >= 0 ? e : 0;
         }),
-        R = t.useCallback((e) => {
-            (N(e), M(0));
+        M = t.useCallback((e) => {
+            (N(e), D(0));
         }, []),
-        D = t.useCallback(() => R(""), [R]),
-        F = P.length > 0 ? Math.min(z, P.length - 1) : -1;
+        R = t.useCallback(() => M(""), [M]),
+        F = L.length > 0 ? Math.min(z, L.length - 1) : -1;
     (t.useEffect(() => {
         F >= 0 && E.current[F]?.scrollIntoView?.({ block: "nearest" });
     }, [F]),
         t.useEffect(() => {
-            if ("" === S) return;
+            if ("" === I) return;
             let e =
-                0 === P.length
+                0 === L.length
                     ? k.intl.string(k.t.V6nAfF)
-                    : k.intl.formatToPlainString(k.t.ZGVL3g, { count: P.length });
+                    : k.intl.formatToPlainString(k.t.ZGVL3g, { count: L.length });
             i.O.announce(e, "polite");
-        }, [S, P.length]));
+        }, [I, L.length]));
     let T = t.useCallback(
             (e) => {
                 (x(e), v());
@@ -71,22 +71,22 @@ function w(e) {
                         (e.preventDefault(), e.stopPropagation(), v());
                         return;
                     }
-                    if (0 !== P.length) {
+                    if (0 !== L.length) {
                         if ("ArrowDown" === e.key)
-                            (e.preventDefault(), e.stopPropagation(), M((e) => (e + 1) % P.length));
+                            (e.preventDefault(), e.stopPropagation(), D((e) => (e + 1) % L.length));
                         else if ("ArrowUp" === e.key)
-                            (e.preventDefault(), e.stopPropagation(), M((e) => (e - 1 + P.length) % P.length));
+                            (e.preventDefault(), e.stopPropagation(), D((e) => (e - 1 + L.length) % L.length));
                         else if ("Enter" === e.key && F >= 0) {
                             (e.preventDefault(), e.stopPropagation());
-                            let l = P[F];
+                            let l = L[F];
                             null != l && T(l.value);
                         }
                     }
                 }
             },
-            [F, v, P, T],
+            [F, v, L, T],
         ),
-        K = F >= 0 ? `${I}-option-${F}` : void 0,
+        K = F >= 0 ? `${A}-option-${F}` : void 0,
         $ = k.intl.string(C.default["+g5NWE"]);
     return (0, a.jsxs)(o.l, {
         "aria-label": k.intl.string(C.default.NyVn6T),
@@ -102,19 +102,19 @@ function w(e) {
                     size: "sm",
                     autoFocus: !0,
                     query: b,
-                    onChange: R,
-                    onClear: D,
+                    onChange: M,
+                    onClear: R,
                     placeholder: $,
                     "aria-label": $,
                     inputProps: {
                         role: "combobox",
-                        "aria-expanded": P.length > 0,
-                        "aria-controls": P.length > 0 ? I : void 0,
+                        "aria-expanded": L.length > 0,
+                        "aria-controls": L.length > 0 ? A : void 0,
                         "aria-activedescendant": K,
                     },
                 }),
             }),
-            0 === P.length
+            0 === L.length
                 ? (0, a.jsx)("div", {
                       className: y.Ie,
                       children: (0, a.jsx)(c.E, {
@@ -126,14 +126,14 @@ function w(e) {
                 : (0, a.jsx)(d.Ip, {
                       className: y.p_,
                       children: (0, a.jsx)("div", {
-                          id: I,
+                          id: A,
                           role: "listbox",
                           "aria-label": k.intl.string(C.default.NyVn6T),
                           className: y.fF,
-                          children: P.map((e, n) => {
+                          children: L.map((e, n) => {
                               let r = e.value === l,
                                   i = n === F,
-                                  o = A && 1 === n;
+                                  o = P && 1 === n;
                               return (0, a.jsxs)(
                                   t.Fragment,
                                   {
@@ -143,12 +143,12 @@ function w(e) {
                                               innerRef: (e) => {
                                                   E.current[n] = e;
                                               },
-                                              id: `${I}-option-${n}`,
+                                              id: `${A}-option-${n}`,
                                               role: "option",
                                               "aria-selected": r,
                                               tabIndex: -1,
                                               className: s()(y.uK, { [y.h4]: r, [y.wA]: i }),
-                                              onMouseEnter: () => M(n),
+                                              onMouseEnter: () => D(n),
                                               onClick: () => T(e.value),
                                               children: [
                                                   null != e.guild
@@ -195,10 +195,10 @@ function w(e) {
     });
 }
 function E(e) {
-    let { target: l, guilds: n, onChange: r, disabled: i = !1, position: o = "top" } = e,
-        u = t.useRef(null),
-        [d, m] = t.useState(!1),
-        h = (function (e) {
+    let { target: l, guilds: n, onChange: r, disabled: i = !1, position: o = "top", placeholder: u } = e,
+        d = t.useRef(null),
+        [m, h] = t.useState(!1),
+        g = (function (e) {
             let { servers: l } = (0, N.Ay)("");
             return t.useMemo(() => {
                 if (e.length <= 1 || 0 === l.length) return e;
@@ -213,57 +213,66 @@ function E(e) {
                 );
             }, [e, l]);
         })(n),
-        g = k.intl.string(C.default.UPLaGM),
-        E = "user" === l ? null : (h.find((e) => e.id === l) ?? null),
-        I = E?.name ?? g,
-        S = k.intl.formatToPlainString(C.default.Lyx6pW, { name: I }),
-        A = null != r && h.length > 0,
-        L =
-            null != E
-                ? (0, a.jsx)(j.Ay, { guild: E, size: j.Ay.Sizes.SMOL, active: !0, className: y.Kk, "aria-hidden": !0 })
-                : (0, a.jsx)(p.UserIcon, { size: "xxs", color: "currentColor", className: y.Kk, "aria-hidden": !0 });
-    if (!A) {
+        E = k.intl.string(C.default.UPLaGM),
+        A = u ?? k.intl.string(C.default.AP5DwF),
+        I = null == l || "user" === l ? null : (g.find((e) => e.id === l) ?? null),
+        P = null == l ? A : (I?.name ?? E),
+        S = k.intl.formatToPlainString(C.default.Lyx6pW, { name: P }),
+        L = null != r && g.length > 0,
+        z =
+            null == l
+                ? null
+                : null != I
+                  ? (0, a.jsx)(j.Ay, {
+                        guild: I,
+                        size: j.Ay.Sizes.SMOL,
+                        active: !0,
+                        className: y.Kk,
+                        "aria-hidden": !0,
+                    })
+                  : (0, a.jsx)(p.UserIcon, { size: "xxs", color: "currentColor", className: y.Kk, "aria-hidden": !0 });
+    if (!L) {
         let e = (0, a.jsxs)("span", {
             className: y.Io,
             "aria-label": S,
             children: [
-                L,
+                z,
                 (0, a.jsx)(c.E, {
                     tag: "span",
                     variant: "body-xs/medium",
                     color: "none",
                     className: y.Pf,
-                    children: I,
+                    children: P,
                 }),
             ],
         });
-        return null == E
+        return null == I
             ? e
             : (0, a.jsx)(f.m, {
-                  text: k.intl.formatToPlainString(C.default.Fke2T2, { name: I }),
+                  text: k.intl.formatToPlainString(C.default.Fke2T2, { name: P }),
                   position: "top",
                   asContainer: !0,
                   children: e,
               });
     }
     return (0, a.jsx)(x.Y, {
-        targetElementRef: u,
+        targetElementRef: d,
         position: o,
         align: "left",
         spacing: 8,
-        shouldShow: d && !i,
-        onRequestClose: () => m(!1),
+        shouldShow: m && !i,
+        onRequestClose: () => h(!1),
         animation: x.Y.Animation.NONE,
         renderPopout: (e) => {
             let { closePopout: n } = e;
             return (0, a.jsx)(w, {
                 target: l,
-                guilds: h,
-                userLabel: g,
-                returnRef: u,
+                guilds: g,
+                userLabel: E,
+                returnRef: d,
                 onSelect: r,
                 onClose: () => {
-                    (m(!1), n());
+                    (h(!1), n());
                 },
             });
         },
@@ -272,22 +281,22 @@ function E(e) {
             return (0, a.jsx)(v.vN, {
                 children: (0, a.jsxs)("button", {
                     ...e,
-                    ref: u,
+                    ref: d,
                     type: "button",
                     disabled: i,
                     className: s()(y.Io, y.bG, { [y.ho]: n }),
                     "aria-label": S,
                     "aria-haspopup": "dialog",
                     "aria-expanded": n,
-                    onClick: () => m((e) => !e),
+                    onClick: () => h((e) => !e),
                     children: [
-                        L,
+                        z,
                         (0, a.jsx)(c.E, {
                             tag: "span",
                             variant: "body-xs/medium",
                             color: "none",
                             className: y.Pf,
-                            children: I,
+                            children: P,
                         }),
                         (0, a.jsx)(b.ChevronSmallDownIcon, {
                             size: "xxs",

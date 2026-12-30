@@ -12,9 +12,9 @@ n.d(
                     n.e(288685),
                     n.e(973610),
                     n.e(938812),
-                    n.e(993408),
-                    n.e(721782),
-                ]).then(n.bind(n, 301525));
+                    n.e(481356),
+                    n.e(993899),
+                ]).then(n.bind(n, 505830));
                 return (n) => (0, e.jsx)(i, { ...n, projectId: t, currentGuildId: l });
             });
         },
