@@ -24,7 +24,7 @@ var i = {
     "./VideoLockIcon.web.tsx": ["844972", []],
     "./ChevronSmallRightIcon.web.tsx": ["320448", []],
     "./ExperimentalDrawIcon.web.tsx": ["484800", [499353]],
-    "./HandRequestSpeakListIcon.web.tsx": ["280056", [786382]],
+    "./HandRequestSpeakListIcon.web.tsx": ["280056", [564001]],
     "./TranscriptOutlineIcon.web.tsx": ["432684", [547869]],
     "./CompassIcon.web.tsx": ["836480", []],
     "./StaffBadgeIcon.web.tsx": ["306471", []],

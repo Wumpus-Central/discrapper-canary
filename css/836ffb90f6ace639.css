@@ -120,11 +120,6 @@
     gap: var(--space-6)
 }
 
-.privateIcon_aJHRQn {
-    color: var(--icon-muted);
-    flex: none
-}
-
 .caption_aJHRQn,
 .name_aJHRQn {
     min-width: 0;
@@ -344,6 +339,56 @@
     outline-offset: -2px
 }
 
+.gridLiveTag_aJHRQn {
+    align-items: center;
+    background: var(--background-scrim);
+    border-radius: calc(var(--radius-xs) + 2px);
+    color: var(--text-overlay-light);
+    display: inline-flex;
+    gap: var(--space-4);
+    inset-inline-start: var(--space-8);
+    padding: var(--space-4) var(--space-6);
+    position: absolute;
+    top: var(--space-8)
+}
+
+.gridLiveDot_aJHRQn {
+    background: var(--background-feedback-notification);
+    border-radius: 50%;
+    flex: none;
+    height: var(--space-8);
+    width: var(--space-8)
+}
+
+.gridLiveAvatars_aJHRQn {
+    margin-inline-start: var(--space-4)
+}
+
+.gridScopeTag_aJHRQn {
+    align-items: center;
+    background: var(--background-scrim);
+    border-radius: calc(var(--radius-xs) + 2px);
+    bottom: var(--space-8);
+    color: var(--text-overlay-light);
+    display: inline-flex;
+    gap: var(--space-4);
+    inset-inline-start: var(--space-8);
+    max-width: calc(100% - var(--space-16));
+    padding: calc(var(--space-4)/2) var(--space-6);
+    position: absolute
+}
+
+.gridScopeTagWithDraft_aJHRQn {
+    max-width: calc(100% - var(--space-80))
+}
+
+.gridScopeLabel_aJHRQn {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
 .gridDraftTag_aJHRQn {
     background: var(--background-scrim);
     bottom: var(--space-8);
@@ -392,4 +437,4 @@
     transition: none
 }
 
-/*# sourceMappingURL=2defb486fdc3a701.css.map*/
+/*# sourceMappingURL=836ffb90f6ace639.css.map*/

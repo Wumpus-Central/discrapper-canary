@@ -19,6 +19,7 @@
     background: var(--background-mod-subtle);
     border: 1px solid var(--border-muted);
     border-radius: var(--custom-conjure-home-prompt-radius);
+    isolation: isolate;
     position: relative;
     transition: box-shadow .2s ease
 }
@@ -29,6 +30,17 @@
     --custom-conjure-home-prompt-toolbar-padding: var(--space-8);
     --custom-conjure-home-prompt-toolbar-border: none;
     --custom-conjure-home-prompt-actions-gap: var(--space-16)
+}
+
+.promptBoxPopover_4qBORC {
+    --custom-conjure-home-prompt-radius: var(--radius-sm);
+    --custom-conjure-home-prompt-input-padding-block: var(--space-12);
+    --custom-conjure-home-prompt-toolbar-padding: var(--space-8);
+    --custom-conjure-home-prompt-toolbar-border: none;
+    --custom-conjure-home-prompt-actions-gap: var(--space-8);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--background-mod-muted)
 }
 
 .promptBoxError_4qBORC:not(:hover):not(:focus-within) {
@@ -297,9 +309,18 @@
     fill: currentColor !important
 }
 
-.toolbarEnd_4qBORC {
+.toolbarStart_4qBORC {
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.toolbarEnd_4qBORC,
+.toolbarStart_4qBORC {
     align-items: center;
-    display: flex;
+    display: flex
+}
+
+.toolbarEnd_4qBORC {
     gap: var(--custom-conjure-home-prompt-actions-gap);
     margin-inline-start: auto
 }
@@ -318,4 +339,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=0b778aca36bda86e.css.map*/
+/*# sourceMappingURL=6d5b6742fd664390.css.map*/

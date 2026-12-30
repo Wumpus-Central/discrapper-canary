@@ -1,14 +1,14 @@
 var l = t(477900),
     i = t(582128),
-    r = t(503698),
-    a = t.n(r),
+    a = t(503698),
+    r = t.n(a),
     s = t(675816),
     o = t(855986),
     d = t(939249),
     c = t(772838),
     u = t(140735),
-    g = t(866665),
-    m = t(408278),
+    m = t(866665),
+    g = t(408278),
     x = t(365199),
     f = t(834730),
     h = t(192308),
@@ -20,8 +20,8 @@ var l = t(477900),
     b = t(775602),
     A = t(915089),
     E = t(46653),
-    y = t(183555),
-    N = t(735321),
+    N = t(183555),
+    y = t(735321),
     k = t(384377),
     P = t(518477),
     T = t(146587),
@@ -30,7 +30,7 @@ function w(e) {
     let { children: n } = e,
         t = (0, o.bG)([b.Ay], () => b.Ay.keyboardModeEnabled),
         { isDragging: i } = (0, s.V)((e) => ({ isDragging: e.isDragging() }));
-    return (0, l.jsx)(g.m, {
+    return (0, l.jsx)(m.m, {
         __unsupportedReactNodeAsText: (0, l.jsxs)("div", {
             className: D.HE,
             children: [
@@ -57,11 +57,11 @@ function w(e) {
     });
 }
 function _(e) {
-    let { children: n, widget: i, targetRef: r, additionalMenuItems: a } = e,
-        { trackUserProfileEditAction: s } = (0, y.NJ)();
+    let { children: n, widget: i, targetRef: a, additionalMenuItems: r } = e,
+        { trackUserProfileEditAction: s } = (0, N.NJ)();
     function o(e) {
         if (e.shiftKey) {
-            ((0, N.qA)(i),
+            ((0, y.qA)(i),
                 s({ action: "WIDGET_REMOVED", ...i.getProfileEditAnalyticsOptions() }),
                 (0, k.XA)(P.jM.WIDGET_REMOVED));
             return;
@@ -222,9 +222,9 @@ function _(e) {
                     t.e(776793),
                     t.e(84250),
                     t.e(914248),
+                    t.e(86467),
                     t.e(24914),
                     t.e(332335),
-                    t.e(86467),
                     t.e(134504),
                     t.e(248985),
                     t.e(553683),
@@ -245,7 +245,7 @@ function _(e) {
         );
     }
     return (0, l.jsx)(p.Y, {
-        targetElementRef: r,
+        targetElementRef: a,
         align: "top",
         position: "right",
         disablePointerEvents: !1,
@@ -262,7 +262,7 @@ function _(e) {
                 className: D.MK,
                 children: (0, l.jsxs)(I.rX, {
                     children: [
-                        a,
+                        r,
                         (0, l.jsx)(I.Dr, {
                             id: "remove-widget",
                             label: T.intl.string(T.t.Mm07Yc),
@@ -283,18 +283,18 @@ t.d(
     {},
     {
         A: function (e) {
-            let { widget: n, className: t, buttonRef: i, additionalMenuItems: r } = e,
-                s = (0, N.L)(n),
+            let { widget: n, className: t, buttonRef: i, additionalMenuItems: a } = e,
+                s = (0, y.L)(n),
                 o = (0, A.GV)();
             return (0, l.jsx)(_, {
                 targetRef: i,
                 widget: n,
-                additionalMenuItems: r,
+                additionalMenuItems: a,
                 children: (e) =>
                     (0, l.jsx)(w, {
                         children: (0, l.jsxs)(d.D, {
                             innerRef: i,
-                            className: a()(D.x6, t),
+                            className: r()(D.x6, t),
                             "data-dnd-name": s,
                             "aria-label": T.intl.formatToPlainString(T.t.HWNJJN, { widgetTitle: s }),
                             "aria-describedby": o,
@@ -310,25 +310,25 @@ t.d(
         },
         v: function (e) {
             let { widget: n, additionalMenuItems: t } = e,
-                r = i.useRef(null),
-                a = T.intl.string(T.t.xpSHSk);
+                a = i.useRef(null),
+                r = T.intl.string(T.t.xpSHSk);
             return (0, l.jsx)(_, {
-                targetRef: r,
+                targetRef: a,
                 widget: n,
                 additionalMenuItems: t,
                 children: (e, n) => {
                     let { onClick: t } = e,
                         { isShown: i } = n;
                     return (0, l.jsx)("div", {
-                        ref: r,
-                        children: (0, l.jsx)(g.m, {
-                            text: a,
+                        ref: a,
+                        children: (0, l.jsx)(m.m, {
+                            text: r,
                             ariaHidden: !0,
-                            children: (0, l.jsx)(m.K, {
+                            children: (0, l.jsx)(g.K, {
                                 icon: x.MoreHorizontalIcon,
                                 size: "sm",
                                 variant: "icon-only",
-                                "aria-label": a,
+                                "aria-label": r,
                                 "aria-haspopup": "menu",
                                 "aria-expanded": i,
                                 onClick: t,

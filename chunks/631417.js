@@ -6,5 +6,9 @@ e.exports = {
     FF: "projectIconButton_krOYhC",
     DD: "title_krOYhC",
     Qw: "titleText_krOYhC",
+    DL: "scopeTag_krOYhC",
+    ZB: "scopeTagInteractive_krOYhC",
+    sc: "scopeIcon_krOYhC",
+    $o: "scopeLabel_krOYhC",
     qY: "draftTag_krOYhC",
 };

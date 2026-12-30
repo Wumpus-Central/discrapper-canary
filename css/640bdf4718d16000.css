@@ -85,7 +85,6 @@
     cursor: pointer
 }
 
-.add_EtMz-6:hover,
 .toggle_EtMz-6:hover {
     color: var(--interactive-text-hover)
 }
@@ -98,18 +97,8 @@
     min-width: 0
 }
 
-.add_EtMz-6 {
-    cursor: pointer;
-    height: var(--space-16);
-    width: var(--space-16)
-}
-
-.add_EtMz-6,
 .body_EtMz-6 {
-    display: flex
-}
-
-.body_EtMz-6 {
+    display: flex;
     flex-direction: column;
     gap: var(--space-4);
     margin-top: var(--space-4)
@@ -128,4 +117,4 @@
     text-align: center
 }
 
-/*# sourceMappingURL=eeb6ed1585b1453e.css.map*/
+/*# sourceMappingURL=640bdf4718d16000.css.map*/

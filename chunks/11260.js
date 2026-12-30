@@ -1,72 +1,72 @@
-n.d(t, { A: () => _ });
+n.d(t, { A: () => D });
 var r = n(582128),
-    a = n(949757),
-    l = n(858899),
+    a = n(858899),
+    l = n(949757),
     s = n(381991),
     i = n(447590),
-    o = n(347111),
-    c = n(120234),
-    u = n(596556),
+    u = n(347111),
+    o = n(120234),
+    c = n(596556),
     d = n(233470),
-    m = n(639519),
-    h = n(63248),
+    h = n(639519),
+    m = n(63248),
     f = n(215380),
     g = n(146587);
-class x extends Error {}
+class p extends Error {}
 var v = n(560652),
-    p = n(16619);
+    x = n(16619);
 let b = "conjure-home";
 var j = n(89310),
     y = n(855986),
-    N = n(89222),
+    A = n(89222),
     w = n(73153);
 (n(323874), n(14289), n(35956));
-var A = n(839214),
-    C = n(666476),
-    E = n(287111),
+var E = n(839214),
+    N = n(666476),
+    C = n(287111),
     S = n(989145),
     R = n(466280);
-let I = 1;
-function k(e) {
+let L = 1;
+function O(e) {
     let t = (0, R.Ft)(e),
-        n = { localId: I++, name: e.name, contentType: t };
-    if ("too-large" === (0, R.R9)(e, t)) return { file: e, draft: { ...n, status: "error", errorText: (0, E.iW)(t) } };
-    let r = C.XB.has(t) ? URL.createObjectURL(e) : void 0;
+        n = { localId: L++, name: e.name, contentType: t };
+    if ("too-large" === (0, R.R9)(e, t)) return { file: e, draft: { ...n, status: "error", errorText: (0, C.iW)(t) } };
+    let r = N.XB.has(t) ? URL.createObjectURL(e) : void 0;
     return { file: e, draft: { ...n, status: "ready", previewUrl: r } };
 }
-function O(e) {
+function F(e) {
     null != e.draft.previewUrl && URL.revokeObjectURL(e.draft.previewUrl);
 }
-let L = (0, A.D)(() => ({ attachments: [] }));
-function T(e) {
-    L.setState({ attachments: e });
+let k = (0, E.D)(() => ({ attachments: [] }));
+function I(e) {
+    k.setState({ attachments: e });
 }
-function F(e) {
-    0 !== e.length && T([...L.getState().attachments, ...e.map(k)]);
+function T(e) {
+    0 !== e.length && I([...k.getState().attachments, ...e.map(O)]);
 }
 function G(e) {
-    let { attachments: t } = L.getState(),
+    let { attachments: t } = k.getState(),
         n = t.find((t) => t.draft.localId === e);
-    null != n && (O(n), T(t.filter((e) => e !== n)));
+    null != n && (F(n), I(t.filter((e) => e !== n)));
 }
 function M(e) {
-    e.forEach(O);
+    e.forEach(F);
 }
 w.h.subscribe("LOGOUT", function () {
-    (L.getState().attachments.forEach(O), T([]));
+    (k.getState().attachments.forEach(F), I([]));
 });
-let P = 0;
-function _(e, t, n) {
-    let w,
-        A,
+let U = 0;
+function D(e, t, n, w) {
+    let E,
+        N,
         C,
-        E = (0, y.bG)([N.A], () => N.A.getDraft(b));
-    (0, c.N$)(E);
-    let [I, k] = r.useState(!1),
-        [O, _] = r.useState(null),
-        [D, U] = r.useState(null),
-        [H, z] = r.useState(null),
-        q = r.useRef(null),
+        L = (0, y.bG)([A.A], () => A.A.getDraft(b));
+    (0, o.N$)(L);
+    let [O, F] = r.useState(!1),
+        [D, P] = r.useState(null),
+        [_, H] = r.useState(null),
+        [q, z] = r.useState(null),
+        X = r.useRef(null),
         B = r.useRef(!0);
     r.useEffect(
         () => (
@@ -77,9 +77,9 @@ function _(e, t, n) {
         ),
         [],
     );
-    let X =
-            ((w = L.useField("attachments")),
-            (A = (0, R.sm)(F)),
+    let K =
+            ((E = k.useField("attachments")),
+            (N = (0, R.sm)(T)),
             {
                 attachments: (C = r.useMemo(
                     () =>
@@ -91,95 +91,95 @@ function _(e, t, n) {
                                     ? e
                                     : { ...e, draft: { ...e.draft, status: "error", errorText: t } },
                             );
-                        })(w),
-                    [w],
+                        })(E),
+                    [E],
                 )),
-                addFiles: F,
-                pasteFiles: A,
+                addFiles: T,
+                pasteFiles: N,
                 removeAttachment: G,
                 hasErrors: C.some((e) => "error" === e.draft.status),
             }),
-        { attachments: K, addFiles: W } = X,
-        J = (0, p.z9)("ConjureHomePage"),
-        V = null == e || J.some((t) => t.id === e),
+        { attachments: W, addFiles: J } = K,
+        $ = (0, x.z9)("ConjureHomePage"),
+        V = null == e || $.some((t) => t.id === e),
         Y = (function (e) {
-            let { guildId: t, modelSettings: n, onOpenProject: o } = e,
-                [c, u] = r.useState(!1),
+            let { guildId: t, modelSettings: n, onOpenProject: u } = e,
+                [o, c] = r.useState(!1),
                 d = r.useRef(!1);
             return {
-                importing: c,
+                importing: o,
                 importArchive: r.useCallback(
                     async (e) => {
                         if (d.current) return;
-                        let r = (0, a.vt)(e);
-                        if (null != r) return void (0, l.P0)({ text: r, variant: "critical" });
-                        ((d.current = !0), u(!0));
+                        let r = (0, l.vt)(e);
+                        if (null != r) return void (0, a.P0)({ text: r, variant: "critical" });
+                        ((d.current = !0), c(!0));
                         try {
                             let r = await (0, i.A)({ guildId: t, modelSettings: n, archive: e, fileName: e.name });
-                            (o?.(), (0, s.A)(r, "create"));
+                            (u?.(), (0, s.A)(r, "create"));
                         } catch (e) {
-                            (0, l.P0)({ text: (0, i.y)(e), variant: "critical" });
+                            (0, a.P0)({ text: (0, i.y)(e), variant: "critical" });
                         } finally {
-                            ((d.current = !1), u(!1));
+                            ((d.current = !1), c(!1));
                         }
                     },
-                    [t, n, o],
+                    [t, n, u],
                 ),
             };
-        })({ guildId: e, modelSettings: H, onOpenProject: t }),
-        Q = I || Y.importing,
-        $ = I && null != O ? O : E,
-        Z = "" !== E.trim() || K.length > 0,
-        ee = Q || !Z || X.hasErrors,
-        et = (0, a.yN)(Y.importArchive),
-        en = r.useCallback((e) => W(Array.from(e)), [W]);
-    (0, j.p)(q);
-    let er = r.useCallback((e) => {
-            ((0, o.I)(b, e), U(null));
+        })({ guildId: e, modelSettings: q, onOpenProject: t }),
+        Z = O || Y.importing,
+        Q = O && null != D ? D : L,
+        ee = "" !== L.trim() || W.length > 0,
+        et = Z || !ee || K.hasErrors,
+        en = (0, l.yN)(Y.importArchive),
+        er = r.useCallback((e) => J(Array.from(e)), [J]);
+    (0, j.p)(X, w?.listenToFocusRequest ?? !0);
+    let ea = r.useCallback((e) => {
+            ((0, u.I)(b, e), H(null));
         }, []),
-        ea = r.useCallback(
+        el = r.useCallback(
             (e, t) => {
-                er(e);
-                let n = q.current;
+                ea(e);
+                let n = X.current;
                 null != n && (n.focus(t), n.setSelectionRange(e.length, e.length));
             },
-            [er],
+            [ea],
         ),
-        el = r.useRef(!1);
+        es = r.useRef(!1);
     return {
         canCreate: V,
-        busy: Q,
+        busy: Z,
         promptBoxProps: {
-            idea: $,
-            inputRef: q,
-            onIdeaChange: er,
+            idea: Q,
+            inputRef: X,
+            onIdeaChange: ea,
             onSubmit: r.useCallback(async () => {
-                let r = E.trim();
-                if (("" === r && 0 === K.length) || el.current) return;
-                let a = n?.(r) ?? r,
-                    l = Date.now();
-                ((el.current = !0), k(!0), _(E), U(null));
+                let r = L.trim();
+                if (("" === r && 0 === W.length) || es.current) return;
+                let l = n?.(r) ?? r,
+                    i = Date.now();
+                ((es.current = !0), F(!0), P(L), H(null));
                 try {
                     let n = await (async function (e, t) {
                         let n = (function () {
-                            let { attachments: e } = L.getState();
-                            return (T([]), e);
+                            let { attachments: e } = k.getState();
+                            return (I([]), e);
                         })();
-                        (0, o.I)(b, "");
-                        let r = P;
+                        (0, u.I)(b, "");
+                        let r = U;
                         try {
                             let e = await t(n);
                             return (M(n), e);
                         } catch (t) {
                             throw (
-                                P !== r
+                                U !== r
                                     ? M(n)
-                                    : ("" === N.A.getDraft(b) && (0, o.I)(b, e),
-                                      T([...n, ...L.getState().attachments])),
+                                    : ("" === A.A.getDraft(b) && (0, u.I)(b, e),
+                                      I([...n, ...k.getState().attachments])),
                                 t
                             );
                         }
-                    })(E, (t) =>
+                    })(L, (t) =>
                         (function (e) {
                             let {
                                 guildId: t,
@@ -189,7 +189,7 @@ function _(e, t, n) {
                                 startedAt: l,
                                 optimisticNonce: s,
                             } = e;
-                            return (0, h.A)({
+                            return (0, m.A)({
                                 guildId: t,
                                 modelSettings: n,
                                 start: async (e) => {
@@ -201,9 +201,9 @@ function _(e, t, n) {
                                             try {
                                                 await (0, d.xx)(e);
                                             } catch {}
-                                            throw new x();
+                                            throw new p();
                                         }
-                                    (0, u.dv)(
+                                    (0, c.dv)(
                                         e,
                                         r,
                                         t,
@@ -213,9 +213,9 @@ function _(e, t, n) {
                             });
                         })({
                             guildId: e,
-                            modelSettings: H,
-                            prompt: a,
-                            startedAt: l,
+                            modelSettings: q,
+                            prompt: l,
+                            startedAt: i,
                             upload:
                                 t.length > 0
                                     ? (e) =>
@@ -234,28 +234,26 @@ function _(e, t, n) {
                         }),
                     );
                     if (!B.current) return;
-                    ((0, v.ld)(n), (el.current = !1), k(!1), _(null), t?.(), (0, s.A)(n, "create"));
-                } catch (e) {
-                    if (!B.current) return;
-                    (U(e instanceof x ? g.intl.string(f.default["903H7m"]) : (0, m.mG)(e)),
-                        (el.current = !1),
-                        k(!1),
-                        _(null));
+                    ((0, v.ld)(n), (es.current = !1), F(!1), P(null), t?.(), (0, s.A)(n, "create"));
+                } catch (t) {
+                    let e = t instanceof p ? g.intl.string(f.default["903H7m"]) : (0, h.mG)(t);
+                    if (!B.current) return void (0, a.P0)({ text: e, variant: "critical" });
+                    (H(e), (es.current = !1), F(!1), P(null));
                 }
-            }, [E, H, e, K, t, n]),
-            submitting: Q,
-            submitDisabled: ee,
-            error: D,
-            modelSettings: H,
+            }, [L, q, e, W, t, n]),
+            submitting: Z,
+            submitDisabled: et,
+            error: _,
+            modelSettings: q,
             onModelSettingsChange: z,
-            attachments: X,
-            onImport: et.open,
+            attachments: K,
+            onImport: en.open,
         },
-        importInput: et.input,
-        addDroppedFiles: en,
-        copyPrompt: ea,
+        importInput: en.input,
+        addDroppedFiles: er,
+        copyPrompt: el,
     };
 }
 w.h.subscribe("LOGOUT", () => {
-    P += 1;
+    U += 1;
 });

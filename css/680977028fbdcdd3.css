@@ -347,6 +347,41 @@
     text-overflow: ellipsis
 }
 
+.scopeTag_krOYhC {
+    align-items: center;
+    background-color: var(--background-mod-subtle);
+    border-radius: var(--radius-xs);
+    color: var(--text-subtle);
+    display: inline-flex;
+    flex: 0 1 auto;
+    gap: var(--space-4);
+    margin-inline-start: var(--space-8);
+    max-width: calc(var(--space-160) + var(--space-32));
+    min-width: 0;
+    padding-block: calc(var(--space-4)/2);
+    padding-inline: var(--space-6)
+}
+
+.scopeTagInteractive_krOYhC {
+    cursor: pointer
+}
+
+.scopeTagInteractive_krOYhC:hover {
+    background-color: var(--background-mod-muted);
+    color: var(--text-default)
+}
+
+.scopeIcon_krOYhC {
+    flex: none
+}
+
+.scopeLabel_krOYhC {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
 .draftTag_krOYhC {
     align-items: center;
     background-color: var(--background-mod-subtle);
@@ -697,4 +732,4 @@
     }
 }
 
-/*# sourceMappingURL=0772ba3bf8df340e.css.map*/
+/*# sourceMappingURL=680977028fbdcdd3.css.map*/

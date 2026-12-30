@@ -1,4 +1,4 @@
-n.exports = {
+a.exports = {
     AS: "item_aJHRQn",
     nM: "row_aJHRQn",
     wR: "rowNavigable_aJHRQn",
@@ -19,7 +19,6 @@ n.exports = {
     Dp: "iconImage_aJHRQn",
     rf: "body_aJHRQn",
     DD: "title_aJHRQn",
-    bb: "privateIcon_aJHRQn",
     pG: "caption_aJHRQn",
     UU: "name_aJHRQn",
     qY: "draftTag_aJHRQn",
@@ -41,6 +40,12 @@ n.exports = {
     cR: "gridCover_aJHRQn",
     DT: "gridCoverImage_aJHRQn",
     Lw: "gridAction_aJHRQn",
+    ty: "gridLiveTag_aJHRQn",
+    ap: "gridLiveDot_aJHRQn",
+    hV: "gridLiveAvatars_aJHRQn",
+    Jk: "gridScopeTag_aJHRQn",
+    Cw: "gridScopeTagWithDraft_aJHRQn",
+    nC: "gridScopeLabel_aJHRQn",
     UN: "gridDraftTag_aJHRQn",
     iV: "gridContent_aJHRQn",
 };

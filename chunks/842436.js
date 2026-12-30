@@ -1,5 +1,5 @@
 let l, r, i;
-n.d(t, { A: () => vS });
+n.d(t, { A: () => vN });
 var a,
     s,
     o = n(477900),
@@ -22481,6 +22481,31 @@ function vA(e) {
 }
 var vI = n(631417);
 function vC(e) {
+    let { onOpenProjectSettings: t } = e,
+        n = eg.intl.string(ep.default.KxFFKT),
+        l = eg.intl.string(ep.default["2OzS71"]),
+        r = (0, o.jsxs)(o.Fragment, {
+            children: [
+                (0, o.jsx)(cD.UserIcon, { size: "xxs", color: "currentColor", className: vI.sc, "aria-hidden": !0 }),
+                (0, o.jsx)(A.E, {
+                    tag: "span",
+                    variant: "body-xs/medium",
+                    color: "none",
+                    className: vI.$o,
+                    children: n,
+                }),
+            ],
+        });
+    return null == t
+        ? (0, o.jsx)("span", { className: vI.DL, children: r })
+        : (0, o.jsx)(nd.m, {
+              asContainer: !0,
+              text: l,
+              position: "bottom",
+              children: (0, o.jsx)(nX.D, { className: d()(vI.DL, vI.ZB), onClick: t, "aria-label": l, children: r }),
+          });
+}
+function vS(e) {
     let {
             title: t,
             actions: n,
@@ -22490,7 +22515,8 @@ function vC(e) {
             onOpenProjectSettings: a,
             draft: s = !1,
         } = e,
-        u = eg.intl.string(ep.default.FzfmQ8);
+        u = eg.intl.string(ep.default.FzfmQ8),
+        c = null != i && null == (0, cA.fL)(i);
     return (0, o.jsx)(S.A, {
         hideSearch: !0,
         toolbar: n,
@@ -22532,6 +22558,7 @@ function vC(e) {
                         : (0, o.jsx)(iV.A, { project: i, size: "title", className: vI.VJ })
                     : null,
                 (0, o.jsx)(S.A.Title, { className: vI.Qw, wrapperClassName: vI.DD, children: t }),
+                c ? (0, o.jsx)(vC, { onOpenProjectSettings: a }) : null,
                 s
                     ? (0, o.jsxs)(A.E, {
                           tag: "span",
@@ -22553,7 +22580,7 @@ function vC(e) {
         }),
     });
 }
-function vS(e) {
+function vN(e) {
     let t,
         n,
         l,
@@ -23308,7 +23335,7 @@ function vS(e) {
                 ? () => (0, eS.D5)({ type: "profile_widget", applicationId: r.application_id })
                 : void 0,
         nz = null != r && (0, lm.Xn)(r) && (0, eS.de)() ? () => (0, eS.D5)({ type: "overlay" }) : void 0,
-        nW = (0, o.jsx)(vC, {
+        nW = (0, o.jsx)(vS, {
             title: r?.name ?? eg.intl.string(ep.default.G1WwgK),
             project: r,
             viewSwitcher: tU ? null : nO,

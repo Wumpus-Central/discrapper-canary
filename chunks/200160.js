@@ -2,6 +2,7 @@ t.exports = {
     kL: "container_4qBORC",
     yk: "promptBox_4qBORC",
     _m: "promptBoxServerHome_4qBORC",
+    LT: "promptBoxPopover_4qBORC",
     Sl: "promptBoxError_4qBORC",
     uY: "promptBoxSubmitting_4qBORC",
     hF: "input_4qBORC",
@@ -17,6 +18,7 @@ t.exports = {
     KE: "toolbar_4qBORC",
     gb: "iconButton_4qBORC",
     Xv: "addIcon_4qBORC",
+    SO: "toolbarStart_4qBORC",
     Rc: "toolbarEnd_4qBORC",
     ZO: "attachments_4qBORC",
 };

@@ -1,51 +1,40 @@
-var r = n(477900),
-    a = n(582128),
-    l = n(707554),
-    i = n(534514),
-    s = n(834730),
-    o = n(215380),
-    c = n(146587),
-    u = n(540777);
-n.d(
-    t,
+var r = l(477900),
+    n = l(582128),
+    s = l(707554),
+    t = l(534514),
+    i = l(215380),
+    o = l(146587),
+    d = l(540777);
+l.d(
+    a,
     {},
     {
         A: function (e) {
-            let { title: t, projectHeader: n = !1, guildName: d, count: m, action: h, children: f } = e,
-                g = a.useId(),
-                p = null != d && "" !== d,
-                v = p ? c.intl.formatToPlainString(o.default.VDn7uf, { title: t, server: d }) : void 0;
+            let { title: a, icon: l, projectHeader: c = !1, count: u, action: m, children: h } = e,
+                p = n.useId();
             return (0, r.jsx)("section", {
-                className: u.uW,
-                "aria-labelledby": g,
-                children: (0, r.jsx)(l.F, {
+                className: d.uW,
+                "aria-labelledby": p,
+                children: (0, r.jsx)(s.F, {
                     component: (0, r.jsxs)("div", {
-                        className: n ? u.p9 : u.wx,
+                        className: c ? d.p9 : d.wx,
                         children: [
-                            (0, r.jsx)(i.D, {
-                                id: g,
-                                className: n ? u.kf : void 0,
-                                variant: n ? "body-md/medium" : "body-sm/medium",
-                                color: n ? "text-default" : "text-subtle",
+                            null != l ? (0, r.jsx)("span", { className: d.nr, "aria-hidden": !0, children: l }) : null,
+                            (0, r.jsx)(t.D, {
+                                id: p,
+                                className: c ? d.kf : void 0,
+                                variant: c ? "body-md/medium" : "body-sm/medium",
+                                color: c ? "text-default" : "text-subtle",
                                 "aria-label":
-                                    null != m
-                                        ? c.intl.formatToPlainString(o.default.HVQMYw, { title: v ?? t, count: m })
-                                        : v,
-                                children: t,
+                                    null != u
+                                        ? o.intl.formatToPlainString(i.default.HVQMYw, { title: a, count: u })
+                                        : void 0,
+                                children: a,
                             }),
-                            p
-                                ? (0, r.jsx)(s.E, {
-                                      variant: "body-sm/normal",
-                                      color: "text-subtle",
-                                      lineClamp: 1,
-                                      "aria-hidden": !0,
-                                      children: d,
-                                  })
-                                : null,
-                            h,
+                            m,
                         ],
                     }),
-                    children: f,
+                    children: h,
                 }),
             });
         },

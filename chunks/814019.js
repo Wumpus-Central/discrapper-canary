@@ -1,177 +1,151 @@
-s.d(l, { m: () => O, A: () => A });
-var a = s(477900),
-    n = s(582128),
-    r = s(503698),
-    i = s.n(r),
-    t = s(320448),
-    c = s(847374),
-    o = s(939249),
-    d = s(834730),
-    u = s(866665),
-    m = s(663341),
-    x = s(855986),
-    h = s(738601),
-    j = s(73153),
-    p = s(539606);
-let y = { collapsedByKey: {} },
-    N = y;
-class C extends x.Ay.PersistedStore {
+l.d(s, { m: () => R, A: () => w });
+var a = l(477900),
+    n = l(582128),
+    r = l(503698),
+    i = l.n(r),
+    t = l(320448),
+    c = l(847374),
+    d = l(939249),
+    o = l(834730),
+    u = l(855986),
+    m = l(738601),
+    h = l(73153),
+    x = l(539606);
+let p = { collapsedByKey: {} },
+    j = p;
+class y extends u.Ay.PersistedStore {
     static displayName = "ConjureProjectGroupsCollapseStore";
     static persistKey = "ConjureProjectGroupsCollapse";
     initialize(e) {
-        N = e ?? y;
+        j = e ?? p;
     }
     getState() {
-        return N;
+        return j;
     }
     isCollapsed(e) {
-        return N.collapsedByKey[e] ?? e === p.H;
+        return j.collapsedByKey[e] ?? e === x.H;
     }
 }
-let v = new C(j.h, {
+let N = new y(h.h, {
     CONJURE_PROJECT_GROUP_COLLAPSE_SET: function (e) {
-        let { key: l, collapsed: s } = e;
-        return N.collapsedByKey[l] !== s && ((N = { collapsedByKey: { ...N.collapsedByKey, [l]: s } }), !0);
+        let { key: s, collapsed: l } = e;
+        return j.collapsedByKey[s] !== l && ((j = { collapsedByKey: { ...j.collapsedByKey, [s]: l } }), !0);
     },
 });
-var f = s(140735),
-    P = s(289873),
-    b = s(840091);
-function g(e) {
-    let { activity: l, className: s } = e;
-    return "working" === l
+var v = l(140735),
+    C = l(289873),
+    f = l(840091);
+function P(e) {
+    let { activity: s, className: l } = e;
+    return "working" === s
         ? (0, a.jsx)("span", {
-              className: i()(b.qS, s),
+              className: i()(f.qS, l),
               "aria-hidden": !0,
-              children: (0, a.jsx)(P.y, { type: P.t.SPINNING_CIRCLE_SIMPLE, className: b.u1, itemClassName: b.pu }),
+              children: (0, a.jsx)(C.y, { type: C.t.SPINNING_CIRCLE_SIMPLE, className: f.u1, itemClassName: f.pu }),
           })
-        : (0, a.jsx)("span", { className: i()(b.qS, b.Zm, s), "aria-hidden": !0 });
+        : (0, a.jsx)("span", { className: i()(f.qS, f.Zm, l), "aria-hidden": !0 });
 }
-var S = s(215380),
-    k = s(146587),
-    E = s(402304);
-let _ = { working: S.default["Y8pS+n"], unread: S.default["N+3Pzk"] };
-function w(e) {
-    let { activity: l, className: s } = e;
+var S = l(215380),
+    b = l(146587),
+    g = l(402304);
+let k = { working: S.default["Y8pS+n"], unread: S.default["N+3Pzk"] };
+function E(e) {
+    let { activity: s, className: l } = e;
     return (0, a.jsxs)(a.Fragment, {
         children: [
-            (0, a.jsx)("span", { className: i()(E.a, s), children: (0, a.jsx)(g, { activity: l }) }),
-            (0, a.jsx)(f.A, { children: k.intl.string(_[l]) }),
+            (0, a.jsx)("span", { className: i()(g.a, l), children: (0, a.jsx)(P, { activity: s }) }),
+            (0, a.jsx)(v.A, { children: b.intl.string(k[s]) }),
         ],
     });
 }
-var R = s(891594);
-function A(e) {
-    let {
-            groupKey: l,
-            title: s,
-            icon: r,
-            addLabel: p,
-            onAdd: y,
-            projects: N,
-            forceExpanded: C,
-            peek: f,
-            className: P,
-            children: b,
-        } = e,
-        { collapsed: g, toggle: S } = (function (e, l) {
-            let s = (0, x.bG)([v], () => v.isCollapsed(e)),
+var _ = l(891594);
+function w(e) {
+    let { groupKey: s, title: l, icon: r, projects: i, forceExpanded: x, peek: p, className: j, children: y } = e,
+        { collapsed: v, toggle: C } = (function (e, s) {
+            let l = (0, u.bG)([N], () => N.isCollapsed(e)),
                 [a, r] = n.useState(!1);
-            a && !l && r(!1);
-            let i = s && (!l || a),
+            a && !s && r(!1);
+            let i = l && (!s || a),
                 t = n.useCallback(() => {
-                    (j.h.dispatch({ type: "CONJURE_PROJECT_GROUP_COLLAPSE_SET", key: e, collapsed: !i }), l && r(!0));
-                }, [e, i, l]);
+                    (h.h.dispatch({ type: "CONJURE_PROJECT_GROUP_COLLAPSE_SET", key: e, collapsed: !i }), s && r(!0));
+                }, [e, i, s]);
             return { collapsed: i, toggle: t };
-        })(l, C),
-        k = (0, x.bG)(
-            h.Nl,
+        })(s, x),
+        f = (0, u.bG)(
+            m.Nl,
             () => {
                 let e = null;
-                for (let l of N) {
-                    let s = (0, h.AK)(l.id);
-                    if ("working" === s) return "working";
-                    "unread" === s && (e = "unread");
+                for (let s of i) {
+                    let l = (0, m.AK)(s.id);
+                    if ("working" === l) return "working";
+                    "unread" === l && (e = "unread");
                 }
                 return e;
             },
-            [N],
+            [i],
         ),
-        E = n.useId(),
-        _ = g ? t.ChevronSmallRightIcon : c.ChevronSmallDownIcon;
+        P = n.useId(),
+        S = v ? t.ChevronSmallRightIcon : c.ChevronSmallDownIcon;
     return (0, a.jsxs)("section", {
-        "aria-label": s,
-        className: P,
+        "aria-label": l,
+        className: j,
         children: [
             (0, a.jsxs)("div", {
-                className: R.wx,
+                className: _.wx,
                 children: [
                     (0, a.jsx)("div", {
                         role: "heading",
                         "aria-level": 3,
-                        className: R.R_,
-                        children: (0, a.jsxs)(o.D, {
-                            className: R.L$,
-                            "aria-expanded": !g,
-                            "aria-controls": E,
-                            onClick: S,
+                        className: _.R_,
+                        children: (0, a.jsxs)(d.D, {
+                            className: _.L$,
+                            "aria-expanded": !v,
+                            "aria-controls": P,
+                            onClick: C,
                             children: [
                                 r,
-                                (0, a.jsx)(d.E, {
+                                (0, a.jsx)(o.E, {
                                     variant: "body-sm/medium",
                                     color: "none",
                                     lineClamp: 1,
-                                    className: R.DD,
-                                    children: s,
+                                    className: _.DD,
+                                    children: l,
                                 }),
-                                (0, a.jsx)(_, { size: "xs", color: "currentColor", className: R.Zu }),
+                                (0, a.jsx)(S, { size: "xs", color: "currentColor", className: _.Zu }),
                             ],
                         }),
                     }),
-                    g && null != k ? (0, a.jsx)(w, { activity: k, className: R.Zu }) : null,
-                    null != y && null != p
-                        ? (0, a.jsx)(u.m, {
-                              text: p,
-                              position: "top",
-                              ariaHidden: !0,
-                              children: (0, a.jsx)(o.D, {
-                                  className: i()(R.WQ, R.Zu),
-                                  "aria-label": p,
-                                  onClick: y,
-                                  children: (0, a.jsx)(m.PlusLargeIcon, { size: "xs", color: "currentColor" }),
-                              }),
-                          })
-                        : null,
+                    v && null != f ? (0, a.jsx)(E, { activity: f, className: _.Zu }) : null,
                 ],
             }),
-            (0, a.jsx)("div", { id: E, hidden: g && null == f, className: R.rf, children: g ? f : b }),
+            (0, a.jsx)("div", { id: P, hidden: v && null == p, className: _.rf, children: v ? p : y }),
         ],
     });
 }
-function O(e) {
-    let { title: l, icon: s, children: n } = e;
+function R(e) {
+    let { title: s, icon: l, children: n } = e;
     return (0, a.jsxs)("section", {
-        "aria-label": l,
+        "aria-label": s,
         children: [
             (0, a.jsx)("div", {
-                className: R.wx,
+                className: _.wx,
                 children: (0, a.jsxs)("div", {
                     role: "heading",
                     "aria-level": 3,
-                    className: i()(R.R_, R.Pf),
+                    className: i()(_.R_, _.Pf),
                     children: [
-                        s,
-                        (0, a.jsx)(d.E, {
+                        l,
+                        (0, a.jsx)(o.E, {
                             variant: "body-sm/medium",
                             color: "none",
                             lineClamp: 1,
-                            className: R.DD,
-                            children: l,
+                            className: _.DD,
+                            children: s,
                         }),
                     ],
                 }),
             }),
-            (0, a.jsx)("div", { className: R.rf, children: n }),
+            (0, a.jsx)("div", { className: _.rf, children: n }),
         ],
     });
 }

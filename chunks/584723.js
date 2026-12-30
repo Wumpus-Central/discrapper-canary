@@ -11,6 +11,8 @@ s.exports = {
     D7: "gradient_08xPzs",
     fi: "column_08xPzs",
     yF: "divider_08xPzs",
+    Tx: "headerWork_08xPzs",
+    ZY: "heroTitle_08xPzs",
     pp: "workBrandRow_08xPzs",
     TK: "workLogo_08xPzs",
     sD: "workBrandMeta_08xPzs",

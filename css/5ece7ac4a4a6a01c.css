@@ -32,17 +32,18 @@
 }
 
 .popover_55he1P {
-    background: var(--background-base-low);
+    background: var(--background-base-lower);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-high);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    max-height: min(600px, calc(100vh - var(--space-64)));
+    isolation: isolate;
+    max-height: min(700px, calc(100vh - var(--space-64)));
     overflow: hidden;
     position: relative;
     transition: opacity .15s ease-out;
-    width: min(360px, calc(100vw - var(--space-16)));
+    width: min(400px, calc(100vw - var(--space-16)));
 
     @starting-style {
         opacity: 0
@@ -75,39 +76,59 @@
     position: absolute
 }
 
-.top_55he1P {
-    flex: 0 0 auto
+.header_55he1P {
+    flex: 0 0 auto;
+    height: var(--space-48);
+    justify-content: space-between;
+    padding-block: 0;
+    padding-inline: var(--space-16) var(--space-12)
 }
 
-.expand_55he1P {
-    inset-inline-end: var(--space-8);
-    position: absolute;
-    top: var(--space-8)
-}
-
-.heading_55he1P {
-    padding: var(--space-20) var(--space-16) var(--space-4);
-    padding-inline-end: calc(var(--space-8) + var(--space-32) + var(--space-8));
-    white-space: pre-line
-}
-
-.actions_55he1P {
+.header_55he1P,
+.title_55he1P {
     align-items: center;
     display: flex;
-    gap: var(--space-8);
-    padding: var(--space-12)
+    gap: var(--space-8)
 }
 
-.search_55he1P {
-    flex: 1 1 auto;
+.title_55he1P {
+    color: var(--icon-strong);
     min-width: 0
 }
 
-.list_55he1P {
+.search_55he1P {
+    flex: 0 0 auto;
+    padding: 0 var(--space-8) var(--space-12)
+}
+
+.listContainer_55he1P {
+    display: flex;
+    position: relative
+}
+
+.list_55he1P,
+.listContainer_55he1P {
     flex: 1 1 auto;
-    min-height: 0;
-    padding-block: var(--space-8);
+    min-height: 0
+}
+
+.list_55he1P {
+    padding-block: 0 var(--space-32);
     padding-inline: var(--space-8) 0
 }
 
-/*# sourceMappingURL=cc5d2b471ce7a170.css.map*/
+.listFade_55he1P {
+    background: linear-gradient(to top, var(--background-base-lower), transparent);
+    inset-inline: 0;
+    bottom: 0;
+    height: var(--space-48);
+    pointer-events: none;
+    position: absolute
+}
+
+.composer_55he1P {
+    flex: 0 0 auto;
+    padding: var(--space-8)
+}
+
+/*# sourceMappingURL=5ece7ac4a4a6a01c.css.map*/

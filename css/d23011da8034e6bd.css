@@ -12,14 +12,21 @@
 }
 
 .header_RKZKkU {
-    align-items: center;
-    gap: var(--space-8);
     justify-content: space-between
 }
 
+.header_RKZKkU,
 .projectHeader_RKZKkU {
-    align-items: baseline;
-    gap: var(--space-10)
+    align-items: center;
+    gap: var(--space-8)
+}
+
+.headerIcon_RKZKkU {
+    align-items: center;
+    color: var(--icon-subtle);
+    display: inline-flex;
+    flex: none;
+    justify-content: center
 }
 
 .projectTitle_RKZKkU {
@@ -27,4 +34,4 @@
     white-space: nowrap
 }
 
-/*# sourceMappingURL=d966d57fa7d405e4.css.map*/
+/*# sourceMappingURL=d23011da8034e6bd.css.map*/
