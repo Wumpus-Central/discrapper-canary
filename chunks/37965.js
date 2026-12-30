@@ -1,18 +1,18 @@
-var r = n(73153);
+var i = n(73153);
 n.d(
     t,
     {},
     {
         W: function (e, t) {
-            r.h.dispatch({ type: "CLEAR_VIDEO_STREAM_READY_TIMEOUT", mediaContext: e, userId: t });
+            i.h.dispatch({ type: "CLEAR_VIDEO_STREAM_READY_TIMEOUT", mediaContext: e, userId: t });
         },
-        Z: function (e, t, n, i) {
-            r.h.dispatch({
+        Z: function (e, t, n, r) {
+            i.h.dispatch({
                 type: "VIDEO_STREAM_READY_TIMEOUT",
                 videoStreamId: e,
                 mediaContext: n,
                 userId: t,
-                streamKey: i,
+                streamKey: r,
             });
         },
     },

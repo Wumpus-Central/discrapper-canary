@@ -8,16 +8,16 @@ var r,
     _ = n(855986),
     c = n(834730),
     d = n(38021),
-    u = n(939249),
-    p = n(332837),
+    p = n(939249),
+    u = n(332837),
     m = n(406810),
     g = n(646514),
     h = n(951001),
     x = n(273337),
-    f = n(976860),
-    C = n(17154),
-    v = n(663789),
-    b = n(396055),
+    C = n(976860),
+    f = n(17154),
+    b = n(663789),
+    v = n(396055),
     A = n(385703),
     I = n(479807),
     y = n(500026),
@@ -28,9 +28,9 @@ function w(e) {
     return (
         i.useEffect(() => {
             let e = requestAnimationFrame(() => {
-                v.A.getState().mentionJumpId === t &&
+                b.A.getState().mentionJumpId === t &&
                     (n.current?.parentElement?.scrollIntoView({ block: "nearest" }),
-                    v.A.getState().jumpToMention(null));
+                    b.A.getState().jumpToMention(null));
             });
             return () => cancelAnimationFrame(e);
         }, [t]),
@@ -42,18 +42,18 @@ var S = n(881770),
     T = n(311620),
     L = n(793765),
     j = n(435558),
-    E = n(734057),
-    D = n(71393),
-    R = n(309010),
-    N = n(595721),
-    B = n(655130),
-    G = n(183365),
-    W = n(122636);
+    D = n(734057),
+    B = n(71393),
+    E = n(309010),
+    R = n(595721),
+    N = n(655130),
+    W = n(183365),
+    G = n(122636);
 n(83766);
-let P = [L.A],
-    M = i.lazy(() => Promise.resolve().then(n.bind(n, 986471))),
-    O = i.createContext(null);
-function F(e, t, n, r) {
+let M = [L.A],
+    P = i.lazy(() => Promise.resolve().then(n.bind(n, 986471))),
+    F = i.createContext(null);
+function O(e, t, n, r) {
     var o, a;
     return 0 === t
         ? 0
@@ -64,23 +64,23 @@ function F(e, t, n, r) {
 }
 function Q(e) {
     let { threadId: t, iconRef: n } = e,
-        { links: r, signature: o } = (0, _.bG)(P, () => L.A.getActivePresentation(t), [t], j.isEqual),
+        { links: r, signature: o } = (0, _.bG)(M, () => L.A.getActivePresentation(t), [t], j.isEqual),
         l = (0, _.bG)([A.A], () => A.A.isSubconversationsCollapsed(t), [t]),
-        [s, c] = (0, S.Ay)(`followups:${t}`, l, (e) => (0, b.u0)(t, e)),
-        u = (0, _.bG)([A.A], () => "compact" === A.A.getListDensity()),
-        p = (0, _.bG)([R.Ay], () => R.Ay.getChannelId("@cap")),
-        m = (0, _.bG)([D.A], () => D.A.getGuild("@cap")),
+        [s, c] = (0, S.Ay)(`followups:${t}`, l, (e) => (0, v.u0)(t, e)),
+        p = (0, _.bG)([A.A], () => "compact" === A.A.getListDensity()),
+        u = (0, _.bG)([E.Ay], () => E.Ay.getChannelId("@cap")),
+        m = (0, _.bG)([B.A], () => B.A.getGuild("@cap")),
         { density: g } = (0, d.wR)(),
-        h = i.useContext(N.s$),
-        x = (0, W.d)(n, { signature: o, compact: u, collapsed: s, treatment: h.treatment, density: g });
+        h = i.useContext(R.s$),
+        x = (0, G.d)(n, { signature: o, compact: p, collapsed: s, treatment: h.treatment, density: g });
     return 0 === r.length || null == m
         ? null
-        : (0, a.jsx)(G.A, {
+        : (0, a.jsx)(W.A, {
               ref: x,
               threadId: t,
               count: r.length,
               collapsed: s,
-              compact: u,
+              compact: p,
               onToggle: () => c(!s),
               children: s
                   ? null
@@ -88,19 +88,19 @@ function Q(e) {
                         fallback: null,
                         children: r.map((e, t) => {
                             let n = e.subconversation.threadId,
-                                o = E.A.getChannel(n);
+                                o = D.A.getChannel(n);
                             return null == o
                                 ? null
                                 : (0, a.jsx)(
                                       q,
                                       {
                                           last: t === r.length - 1,
-                                          children: (0, a.jsx)(M, {
+                                          children: (0, a.jsx)(P, {
                                               channel: o,
                                               guild: m,
                                               position: t,
-                                              selected: p === n,
-                                              muted: B.A.getThreadSignals(n).muted ?? !1,
+                                              selected: u === n,
+                                              muted: N.A.getThreadSignals(n).muted ?? !1,
                                               disableManageChannels: !0,
                                               canBeNewChannel: !1,
                                               isFavoriteCategory: !1,
@@ -115,15 +115,15 @@ function Q(e) {
 function q(e) {
     let { last: t, children: n } = e,
         r = i.useMemo(() => ({ last: t }), [t]);
-    return (0, a.jsx)(O.Provider, { value: r, children: n });
+    return (0, a.jsx)(F.Provider, { value: r, children: n });
 }
-var U = n(370172),
-    X = n(902168),
+var X = n(370172),
+    U = n(902168),
     H = n(95362),
     V = n(123292),
     K = n(314116),
-    z = n(165862),
-    J = n(477782),
+    J = n(165862),
+    z = n(477782),
     Z = n(782603),
     Y = n(780338),
     $ = n(625903),
@@ -139,26 +139,26 @@ var U = n(370172),
     e_ = n(582242),
     ec = n(437991),
     ed = n(165815),
-    eu = n(293267);
-function ep(e) {
+    ep = n(293267);
+function eu(e) {
     let { project: t, onClose: n } = e,
         r = (0, _.bG)([A.A], () => A.A.isProjectMuted(t.id), [t.id]);
-    return (0, a.jsxs)(z.W, {
+    return (0, a.jsxs)(J.W, {
         navId: `cap-project-actions-${t.id}`,
         "aria-label": `Actions for ${t.name}`,
         onClose: n,
         onSelect: void 0,
         children: [
-            (0, a.jsx)(J.rX, {
+            (0, a.jsx)(z.rX, {
                 children: r
-                    ? (0, a.jsx)(J.Dr, {
+                    ? (0, a.jsx)(z.Dr, {
                           id: "cap-project-unmute",
                           label: "Unmute",
                           icon: Z.BellIcon,
                           leadingAccessory: { type: "icon", icon: Z.BellIcon },
-                          action: () => (0, b.Z8)(t.id, null),
+                          action: () => (0, v.Z8)(t.id, null),
                       })
-                    : (0, a.jsx)(J.Dr, {
+                    : (0, a.jsx)(z.Dr, {
                           id: "cap-project-mute",
                           label: "Mute until",
                           icon: Y.BellSlashIcon,
@@ -166,21 +166,21 @@ function ep(e) {
                           children: (0, es.g)().map((e) => {
                               let { value: n, label: r } = e;
                               return (0, a.jsx)(
-                                  J.Dr,
+                                  z.Dr,
                                   {
                                       id: `cap-project-mute-${n}`,
                                       label: r,
                                       icon: m.ClockIcon,
                                       leadingAccessory: { type: "icon", icon: m.ClockIcon },
-                                      action: () => (0, b.Z8)(t.id, n < 0 ? -1 : Date.now() + 1e3 * n),
+                                      action: () => (0, v.Z8)(t.id, n < 0 ? -1 : Date.now() + 1e3 * n),
                                   },
                                   n,
                               );
                           }),
                       }),
             }),
-            (0, a.jsx)(J.rX, {
-                children: (0, a.jsx)(J.Dr, {
+            (0, a.jsx)(z.rX, {
+                children: (0, a.jsx)(z.Dr, {
                     id: "cap-project-settings",
                     label: "Settings",
                     icon: $.SettingsIcon,
@@ -188,9 +188,9 @@ function ep(e) {
                     action: () => (0, ed.A)({ projectId: t.id }),
                 }),
             }),
-            (0, a.jsxs)(J.rX, {
+            (0, a.jsxs)(z.rX, {
                 children: [
-                    (0, a.jsx)(J.Dr, {
+                    (0, a.jsx)(z.Dr, {
                         id: "cap-project-archive",
                         label: null == t.archivedAt ? "Archive" : "Unarchive",
                         icon: null == t.archivedAt ? ee.CircleMinusIcon : et.CirclePlusIcon,
@@ -198,9 +198,9 @@ function ep(e) {
                             type: "icon",
                             icon: null == t.archivedAt ? ee.CircleMinusIcon : et.CirclePlusIcon,
                         },
-                        action: () => (0, b.oh)(t.id, null == t.archivedAt),
+                        action: () => (0, v.oh)(t.id, null == t.archivedAt),
                     }),
-                    (0, a.jsx)(J.Dr, {
+                    (0, a.jsx)(z.Dr, {
                         id: "cap-project-delete",
                         label: "Delete",
                         icon: en.TrashIcon,
@@ -212,7 +212,7 @@ function ep(e) {
                                 subtitle:
                                     "Its conversations will move to Chats. Their messages and Discord threads will be kept.",
                                 confirmText: "Delete project",
-                                onConfirm: () => (0, b.x3)(t.id),
+                                onConfirm: () => (0, v.x3)(t.id),
                             }),
                     }),
                 ],
@@ -232,14 +232,14 @@ function em(e) {
               align: "right",
               renderPopout: (e) => {
                   let { closePopout: t } = e;
-                  return (0, a.jsx)(ep, { project: r, onClose: t });
+                  return (0, a.jsx)(eu, { project: r, onClose: t });
               },
               children: (e, t) => {
                   let { onClick: n } = e,
                       { isShown: i } = t;
                   return (0, a.jsxs)("div", {
                       ref: o,
-                      className: eu.o1,
+                      className: ep.o1,
                       "data-cap-project-menu-open": i,
                       children: [
                           null == r.archivedAt &&
@@ -282,9 +282,9 @@ function eh() {
     return 0 === e.length
         ? null
         : (0, a.jsx)(H.Ip, {
-              className: s()(eg.XG, eu.J_),
+              className: s()(eg.XG, ep.J_),
               children: (0, a.jsxs)("section", {
-                  className: eu.xJ,
+                  className: ep.xJ,
                   "aria-label": "Archived projects",
                   children: [
                       (0, a.jsx)(c.E, {
@@ -296,7 +296,7 @@ function eh() {
                           (0, a.jsxs)(
                               "div",
                               {
-                                  className: eu.ek,
+                                  className: ep.ek,
                                   children: [
                                       (0, a.jsx)(c.E, {
                                           variant: "body-sm/medium",
@@ -308,7 +308,7 @@ function eh() {
                                           text: "Unarchive",
                                           variant: "secondary",
                                           textVariant: "body-xs/medium",
-                                          onClick: () => (0, b.oh)(e.id, !1),
+                                          onClick: () => (0, v.oh)(e.id, !1),
                                       }),
                                       (0, a.jsx)(em, { projectId: e.id }),
                                   ],
@@ -321,10 +321,10 @@ function eh() {
           });
 }
 var ex = n(317668),
-    ef = n(308528),
-    eC = n(863005),
-    ev = n(994500),
-    eb = n(287809),
+    eC = n(308528),
+    ef = n(863005),
+    eb = n(994500),
+    ev = n(287809),
     eA = n(857529),
     eI = n(812993),
     ey = n(930351),
@@ -336,16 +336,16 @@ function ew(e) {
     let i = `${r} mentions in ${n}. Jump to first mention`;
     return (0, a.jsx)(eo.m, {
         text: i,
-        children: (0, a.jsx)(u.D, {
+        children: (0, a.jsx)(p.D, {
             className: ek.sG,
             "aria-label": i,
             onClick: () => {
                 let e = (0, k.GE)(o),
                     t = A.A.getThreadProject(e ?? o);
-                (null != e && (0, S.O3)(`followups:${e}`, !1, (t) => (0, b.u0)(e, t)),
-                    null != t && (0, S.O3)("project:all", !1, b.Iy),
-                    (0, S.O3)(`project:${t ?? "uncategorized"}`, !1, (e) => (0, b.nA)(t, e)),
-                    v.A.getState().jumpToMention(o));
+                (null != e && (0, S.O3)(`followups:${e}`, !1, (t) => (0, v.u0)(e, t)),
+                    null != t && (0, S.O3)("project:all", !1, v.Iy),
+                    (0, S.O3)(`project:${t ?? "uncategorized"}`, !1, (e) => (0, v.nA)(t, e)),
+                    b.A.getState().jumpToMention(o));
             },
             children: (0, a.jsx)(eI.hV, { count: r, "aria-hidden": !0 }),
         }),
@@ -355,28 +355,28 @@ var eS = n(611496),
     eT = n(485389),
     eL = n(318081),
     ej = n(337081),
-    eE = n(28863),
-    eD = n(773669),
-    eR = n(487326),
-    eN = n(656435),
-    eB = n(996808),
-    eG = n(539233),
-    eW = n(652215),
-    eP = n(199973),
-    eM = n(797139);
-function eO(e) {
+    eD = n(28863),
+    eB = n(773669),
+    eE = n(487326),
+    eR = n(656435),
+    eN = n(996808),
+    eW = n(539233),
+    eG = n(652215),
+    eM = n(199973),
+    eP = n(797139);
+function eF(e) {
     let { thread: t, opening: n, onOpen: r, onContextMenu: o } = e,
-        { treatment: l } = i.useContext(N.s$),
-        d = (0, U.zH)(t.id),
-        u = (0, _.bG)([B.A], () => B.A.getThreadSignals(t.id), [t.id]),
-        p = (0, eG.Gw)(t.id),
-        m = (0, eB.$)(t),
-        g = new Intl.DateTimeFormat(eD.default.locale, { dateStyle: "full", timeStyle: "long" }).format(m);
+        { treatment: l } = i.useContext(R.s$),
+        d = (0, X.zH)(t.id),
+        p = (0, _.bG)([N.A], () => N.A.getThreadSignals(t.id), [t.id]),
+        u = (0, eW.Gw)(t.id),
+        m = (0, eN.$)(t),
+        g = new Intl.DateTimeFormat(eB.default.locale, { dateStyle: "full", timeStyle: "long" }).format(m);
     return (0, a.jsx)(eo.m, {
         text: g,
-        children: (0, a.jsxs)(eE.Anchor, {
-            className: s()(eP.nM, eM.fk, eM.RW),
-            href: eW.BVt.CHANNEL(t.guildId, t.id),
+        children: (0, a.jsxs)(eD.Anchor, {
+            className: s()(eM.nM, eP.fk, eP.RW),
+            href: eG.BVt.CHANNEL(t.guildId, t.id),
             useDefaultUnderlineStyles: !1,
             "aria-busy": n,
             onContextMenu: o,
@@ -385,12 +385,12 @@ function eO(e) {
             },
             children: [
                 (0, a.jsx)("span", {
-                    className: s()(eP.h5, { [eM.BR]: 2 === l }),
-                    children: (0, a.jsx)(eN.A, {
-                        status: u.status,
+                    className: s()(eM.h5, { [eP.BR]: 2 === l }),
+                    children: (0, a.jsx)(eR.A, {
+                        status: p.status,
                         archived: !0,
                         merged:
-                            u.hasMergedPullRequest ??
+                            p.hasMergedPullRequest ??
                             d.some((e) => {
                                 let { status: t } = e;
                                 return "merged" === t;
@@ -400,58 +400,58 @@ function eO(e) {
                 }),
                 (0, a.jsxs)(c.E, {
                     tag: "span",
-                    className: s()(eP.UU, p),
+                    className: s()(eM.UU, u),
                     variant: "body-sm/medium",
                     color: "none",
                     lineClamp: 1,
-                    children: [(0, a.jsx)(eR.A, { privateThread: !0 === t.private }), " ", t.displayName],
+                    children: [(0, a.jsx)(eE.A, { privateThread: !0 === t.private }), " ", t.displayName],
                 }),
                 (0, a.jsx)("span", {
-                    className: eP.p6,
+                    className: eM.p6,
                     children: (0, a.jsx)(c.E, {
                         tag: "span",
                         variant: "body-xs/normal",
                         color: "none",
-                        children: (0, eB.E)(m, eD.default.locale),
+                        children: (0, eN.E)(m, eB.default.locale),
                     }),
                 }),
             ],
         }),
     });
 }
-var eF = n(609451);
+var eO = n(609451);
 function eQ(e) {
     let { projectId: t } = e,
-        { treatment: n } = i.useContext(N.s$),
-        r = (0, v.A)((e) => e.query),
+        { treatment: n } = i.useContext(R.s$),
+        r = (0, b.A)((e) => e.query),
         o = (0, ej.A)((e) => e.projects[t ?? "uncategorized"] ?? !1),
         l = (0, ej.A)((e) => e.toggle),
-        d = (0, _.bG)([A.A, E.A, eb.default, ev.A, eC.A], () => (0, X.r)(t, r), [t, r], j.isEqual),
-        u = (0, _.bG)([A.A], () => A.A.isProjectCollapsed(t), [t]),
-        [p] = (0, S.Ay)(`project:${t ?? "uncategorized"}`, u, (e) => (0, b.nA)(t, e)),
+        d = (0, _.bG)([A.A, D.A, ev.default, eb.A, ef.A], () => (0, U.r)(t, r), [t, r], j.isEqual),
+        p = (0, _.bG)([A.A], () => A.A.isProjectCollapsed(t), [t]),
+        [u] = (0, S.Ay)(`project:${t ?? "uncategorized"}`, p, (e) => (0, v.nA)(t, e)),
         [m, g] = i.useState(null),
         [h, x] = i.useState(null),
-        C = r.trim().length > 0;
+        f = r.trim().length > 0;
     async function I(e) {
         if (!(0, eT.L)() || null != m) return;
         (g(e), x(null));
-        let t = await ef.default.openChannel(e);
+        let t = await eC.default.openChannel(e);
         (g(null), null != t && (0, eT.L)() && (0, eA.r)(t))
-            ? (0, f.pX)(eW.BVt.CHANNEL("@cap", e))
+            ? (0, C.pX)(eG.BVt.CHANNEL("@cap", e))
             : x("This conversation could not be opened. You may no longer have access.");
     }
     return (0, a.jsxs)(a.Fragment, {
         children: [
-            (d.length > 0 || null == t) && (!p || C)
+            (d.length > 0 || null == t) && (!u || f)
                 ? (0, a.jsxs)("li", {
-                      className: s()(ek.ek, { [ek.a8]: null != t, [eM.Xx]: 2 === n }),
+                      className: s()(ek.ek, { [ek.a8]: null != t, [eP.Xx]: 2 === n }),
                       "aria-label": "Archived conversations",
                       children: [
                           (0, a.jsx)("div", {
-                              className: eM.fk,
+                              className: eP.fk,
                               children: (0, a.jsx)("div", {
-                                  className: s()(ek.Hg, eM.j5),
-                                  children: C
+                                  className: s()(ek.Hg, eP.j5),
+                                  children: f
                                       ? (0, a.jsxs)(c.E, {
                                             variant: "body-xs/medium",
                                             color: "text-muted",
@@ -482,10 +482,10 @@ function eQ(e) {
                                         }),
                               }),
                           }),
-                          o || C
+                          o || f
                               ? d.map((e, t) =>
                                     (0, a.jsx)(
-                                        eO,
+                                        eF,
                                         {
                                             thread: e,
                                             lastInGroup: t === d.length - 1,
@@ -507,21 +507,21 @@ function eQ(e) {
                       ],
                   })
                 : null,
-            1 === n && null != t ? (0, a.jsx)("li", { role: "presentation", className: eM.vV }) : null,
+            1 === n && null != t ? (0, a.jsx)("li", { role: "presentation", className: eP.vV }) : null,
             null == t ? (0, a.jsx)(eq, {}) : null,
         ],
     });
 }
 function eq() {
     let { density: e } = (0, d.wR)(),
-        t = (0, v.A)((e) => e.query),
+        t = (0, b.A)((e) => e.query),
         n = (0, _.bG)([A.A], () => A.A.isProjectsSectionCollapsed()),
-        [r, o] = (0, S.Ay)("project:all", n, b.Iy),
+        [r, o] = (0, S.Ay)("project:all", n, v.Iy),
         i = 0 === t.trim().length && r;
     return (0, a.jsx)("li", {
         className: ek.Ou,
         "data-cap-density": e,
-        children: (0, a.jsx)(eF.A, {
+        children: (0, a.jsx)(eO.A, {
             name: "Projects",
             mentionBadge: i ? (0, a.jsx)(ew, { scope: "projects", name: "Projects" }) : null,
             collapsed: i,
@@ -531,19 +531,19 @@ function eq() {
         }),
     });
 }
-var eU = n(873298),
-    eX = n(678708),
+var eX = n(873298),
+    eU = n(678708),
     eH = n(47167),
     eV = n(217366),
     eK = n(371311),
-    ez = n(329418),
-    eJ = n(840508),
+    eJ = n(329418),
+    ez = n(840508),
     eZ = n(126600);
 function eY(e) {
     return Object.values(e)
         .filter((e) => {
             let { type: t } = e;
-            return t === eU.Ip.REFERENCE_ORIGINAL;
+            return t === eX.Ip.REFERENCE_ORIGINAL;
         })
         .sort((e, t) => e.order - t.order);
 }
@@ -592,7 +592,7 @@ function e7(e) {
             className: ek.U0,
             "data-cap-attention": n > 0 && !r,
             children: [
-                (0, a.jsx)(eN.A, { status: i, compact: !0, tooltipText: o }),
+                (0, a.jsx)(eR.A, { status: i, compact: !0, tooltipText: o }),
                 (0, a.jsx)("span", {
                     "aria-hidden": !0,
                     children: (0, a.jsx)(c.E, {
@@ -629,19 +629,19 @@ function to(e, t, n) {
         let { id: t } = e;
         return t;
     });
-    (0, b.YR)(e, t, n, r);
+    (0, v.YR)(e, t, n, r);
 }
 function ta(e) {
     let { id: t, name: n } = e,
         { density: r } = (0, d.wR)(),
-        o = (0, v.A)((e) => e.query),
+        o = (0, b.A)((e) => e.query),
         l = (0, eK.r)(),
         {
             ref: c,
-            isOver: u,
-            isDragging: p,
+            isOver: p,
+            isDragging: u,
         } = (function (e) {
-            let [{ isOver: t }, n] = (0, eJ.H)(
+            let [{ isOver: t }, n] = (0, ez.H)(
                     () => ({
                         accept: tn,
                         canDrop: (t) => tr(t) && ("thread" === t.kind || (null != e && t.id !== e)),
@@ -659,7 +659,7 @@ function ta(e) {
                                             return n === e;
                                         }),
                                         a = r < o ? (n[o + 1]?.id ?? null) : e;
-                                    (0, b.XD)(t.id, a);
+                                    (0, v.XD)(t.id, a);
                                 }
                             }
                         },
@@ -688,27 +688,27 @@ function ta(e) {
             };
         })(t),
         m = (0, _.bG)([A.A], () => A.A.isProjectCollapsed(t), [t]),
-        [g, h] = (0, S.Ay)(`project:${t ?? "uncategorized"}`, m, (e) => (0, b.nA)(t, e)),
+        [g, h] = (0, S.Ay)(`project:${t ?? "uncategorized"}`, m, (e) => (0, v.nA)(t, e)),
         x = 0 === o.trim().length && g,
-        f = (0, _.bG)([A.A], () => null != t && A.A.getProject(t)?.archivedAt != null, [t]),
-        C = (0, _.bG)([A.A], () => A.A.isProjectMuted(t), [t]),
+        C = (0, _.bG)([A.A], () => null != t && A.A.getProject(t)?.archivedAt != null, [t]),
+        f = (0, _.bG)([A.A], () => A.A.isProjectMuted(t), [t]),
         I = (0, _.cf)(
-            [E.A, eV.Ay, B.A],
+            [D.A, eV.Ay, N.A],
             () =>
-                (0, ez.Or)(
+                (0, eJ.Or)(
                     Object.values(l)
-                        .filter((e) => e.type === eU.Ip.REFERENCE_ORIGINAL && e.parentId === t)
+                        .filter((e) => e.type === eX.Ip.REFERENCE_ORIGINAL && e.parentId === t)
                         .filter((e) => {
                             let { id: t } = e;
-                            return !B.A.getThreadSignals(t).attentionMuted;
+                            return !N.A.getThreadSignals(t).attentionMuted;
                         })
                         .map((e) => {
                             let { id: t } = e,
-                                n = E.A.getChannel(t);
+                                n = D.A.getChannel(t);
                             return {
-                                status: B.A.getThreadSignals(t).status,
-                                needsYou: B.A.getThreadSignals(t).needsYou,
-                                unread: B.A.getThreadSignals(t).attentionUnread ?? eV.Ay.hasUnread(t),
+                                status: N.A.getThreadSignals(t).status,
+                                needsYou: N.A.getThreadSignals(t).needsYou,
+                                unread: N.A.getThreadSignals(t).attentionUnread ?? eV.Ay.hasUnread(t),
                                 archived: n?.isArchivedThread(),
                             };
                         }),
@@ -718,19 +718,19 @@ function ta(e) {
     function y() {
         return h(!x);
     }
-    let k = x ? (0, a.jsx)(e7, { ...I, muted: C }) : null;
+    let k = x ? (0, a.jsx)(e7, { ...I, muted: f }) : null;
     return (0, a.jsx)("li", {
         ref: c,
         className: s()(ek.L1, { [ek.Y]: null != t }),
         "data-cap-density": r,
         "data-cap-project-id": t ?? "uncategorized",
-        "data-cap-drop-target": u,
-        "data-cap-muted": C || f,
-        "data-cap-unread": !C && (I.unread > 0 || I.awaitingYou > 0),
-        "data-cap-dragging": p,
+        "data-cap-drop-target": p,
+        "data-cap-muted": f || C,
+        "data-cap-unread": !f && (I.unread > 0 || I.awaitingYou > 0),
+        "data-cap-dragging": u,
         children:
             null == t
-                ? (0, a.jsx)(eF.A, {
+                ? (0, a.jsx)(eO.A, {
                       name: "Chats",
                       collapsed: x,
                       onToggle: y,
@@ -739,11 +739,11 @@ function ta(e) {
                       summary: k,
                       mentionBadge: x ? (0, a.jsx)(ew, { scope: t, name: n }) : null,
                   })
-                : (0, a.jsx)(eF.A, {
+                : (0, a.jsx)(eO.A, {
                       name: n,
                       collapsed: x,
                       onToggle: y,
-                      icon: (0, a.jsx)(eX.FolderIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
+                      icon: (0, a.jsx)(eU.FolderIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
                       summary: k,
                       mentionBadge: x ? (0, a.jsx)(ew, { scope: t, name: n }) : null,
                       actions: (0, a.jsx)(em, { projectId: t }),
@@ -761,10 +761,10 @@ var tl = n(534514),
 (n(323874), n(14289), n(35956));
 var tc = n(152007),
     td = n(576705),
-    tu = n(206645);
-let tp = (0, f.JK)();
+    tp = n(206645);
+let tu = (0, C.JK)();
 function tm(e) {
-    return tp.listen(e);
+    return tu.listen(e);
 }
 var tg = n(973297),
     th = n(902725);
@@ -772,15 +772,15 @@ function tx(e) {
     let t,
         n,
         { showBrand: r = !0 } = e;
-    ((t = i.useSyncExternalStore(tm, () => tp.location)),
+    ((t = i.useSyncExternalStore(tm, () => tu.location)),
         (n = (0, _.bG)(
-            [A.A, E.A, td.A, tc.A, eb.default],
+            [A.A, D.A, td.A, tc.A, ev.default],
             () => {
-                if ((0, eT.L)(eb.default.getCurrentUser()) && "ready" === A.A.getConfigState())
-                    return (0, tu.eS)(t, {
-                        getChannel: (e) => E.A.getChannel(e),
+                if ((0, eT.L)(ev.default.getCurrentUser()) && "ready" === A.A.getConfigState())
+                    return (0, tp.eS)(t, {
+                        getChannel: (e) => D.A.getChannel(e),
                         hasJoined: (e) => tc.A.hasJoined(e),
-                        canView: (e) => td.A.can(eW.xBc.VIEW_CHANNEL, e),
+                        canView: (e) => td.A.can(eG.xBc.VIEW_CHANNEL, e),
                     });
             },
             [t],
@@ -789,22 +789,22 @@ function tx(e) {
             if (!(0, eT.L)() || "ready" !== A.A.getConfigState()) return;
             if (null != n) {
                 let e = new URL(n, window.location.origin),
-                    r = (0, tu.X_)(e);
-                if (r?.view === "thread" && null == E.A.getChannel(r.threadId)) {
+                    r = (0, tp.X_)(e);
+                if (r?.view === "thread" && null == D.A.getChannel(r.threadId)) {
                     let e = !1,
-                        o = eb.default.getCurrentUser()?.id,
+                        o = ev.default.getCurrentUser()?.id,
                         a = (a) => {
                             !e &&
-                                tp.location === t &&
-                                eb.default.getCurrentUser()?.id === o &&
+                                tu.location === t &&
+                                ev.default.getCurrentUser()?.id === o &&
                                 (0, eT.L)() &&
-                                (0, f.bG)(a && (0, tu.f9)(r) ? n : (0, tu.$N)({ view: "home" }));
+                                (0, C.bG)(a && (0, tp.f9)(r) ? n : (0, tp.$N)({ view: "home" }));
                         };
                     return (
                         !(async function (e) {
                             let t;
                             try {
-                                t = await ef.default.openChannel(e);
+                                t = await eC.default.openChannel(e);
                             } catch {
                                 a(!1);
                                 return;
@@ -816,15 +816,15 @@ function tx(e) {
                         }
                     );
                 }
-                return void (0, f.bG)(n);
+                return void (0, C.bG)(n);
             }
-            let e = (0, tu.X_)(t);
-            if (null == e || !(0, tu.f9)(e)) return;
+            let e = (0, tp.X_)(t);
+            if (null == e || !(0, tp.f9)(e)) return;
             let r = A.A.getLastPlace();
-            (null == r || (0, tu.$N)(r) !== (0, tu.$N)(e)) && (0, S.qM)("navigation:last-place", () => (0, b.IF)(e));
+            (null == r || (0, tp.$N)(r) !== (0, tp.$N)(e)) && (0, S.qM)("navigation:last-place", () => (0, v.IF)(e));
         }, [t, n]));
-    let o = (0, v.A)((e) => e.query),
-        l = (0, v.A)((e) => e.setQuery),
+    let o = (0, b.A)((e) => e.query),
+        l = (0, b.A)((e) => e.setQuery),
         s = (0, _.bG)([A.A], () => "ready" === A.A.getConfigState());
     return (0, a.jsxs)("header", {
         className: ek.aN,
@@ -860,24 +860,24 @@ function tx(e) {
         ],
     });
 }
-var tf = n(986471),
-    tC = n(52133);
-let tv =
-    ((r = tf.TextChannel),
+var tC = n(986471),
+    tf = n(52133);
+let tb =
+    ((r = tC.TextChannel),
     (o = i.memo(function (e) {
         let { channel: t, position: n } = e,
             o = (function (e, t) {
                 var n, r;
                 let o,
-                    l = (0, _.bG)([B.A], () => B.A.getThreadSignals(e.id), [e.id]),
+                    l = (0, _.bG)([N.A], () => N.A.getThreadSignals(e.id), [e.id]),
                     c = l.title ?? e2.v,
                     d = (0, _.bG)([eV.Ay], () => eV.Ay.lastMessageId(e.id) ?? e.lastMessageId ?? e.id, [
                         e.id,
                         e.lastMessageId,
                     ]),
-                    u = e1.default.extractTimestamp(d),
-                    { relativeTime: p, fullDate: m } = (0, e6._)({ timestamp: u, includeFullDate: !0 }),
-                    g = (0, ez.l5)(
+                    p = e1.default.extractTimestamp(d),
+                    { relativeTime: u, fullDate: m } = (0, e6._)({ timestamp: p, includeFullDate: !0 }),
+                    g = (0, eJ.l5)(
                         l.status,
                         e.isArchivedThread(),
                         l.hasMergedPullRequest ??
@@ -888,24 +888,24 @@ let tv =
                     ),
                     h = l.needsYou && g !== e8.x.NEEDS_REVIEW,
                     x = (0, _.bG)([A.A], () => null != A.A.getThreadProject(e.id)),
-                    f = (0, _.bG)([A.A], () => "compact" === A.A.getListDensity()),
-                    C = i.useContext(N.s$),
-                    b = i.useContext(O),
-                    I = (0, v.A)((e) => e.query),
-                    y = (0, v.A)((t) => t.mentionJumpId === e.id),
+                    C = (0, _.bG)([A.A], () => "compact" === A.A.getListDensity()),
+                    f = i.useContext(R.s$),
+                    v = i.useContext(F),
+                    I = (0, b.A)((e) => e.query),
+                    y = (0, b.A)((t) => t.mentionJumpId === e.id),
                     k = i.useRef(null),
                     T = (0, _.bG)(
                         tt,
                         () =>
-                            null == b &&
+                            null == v &&
                             "" === I.trim() &&
                             (0, S.qv)(`followups:${e.id}`, A.A.isSubconversationsCollapsed(e.id))
                                 ? L.A.getRollup(e.id)
                                 : e5.F0,
-                        [e.id, b, I],
+                        [e.id, v, I],
                     ),
                     j = (0, _.bG)([eV.Ay], () => eV.Ay.getMentionCount(e.id), [e.id]),
-                    E = (0, e9.d)(
+                    D = (0, e9.d)(
                         [l.statusDetail ?? (0, e3.DK)(g, c.statusEmoji), h ? "Waiting on you" : null]
                             .filter(Boolean)
                             .join(" \xb7 "),
@@ -913,12 +913,12 @@ let tv =
                             let { number: t } = e;
                             return t;
                         }),
-                        p,
+                        u,
                     ),
-                    D = f
+                    B = C
                         ? null
                         : (0, a.jsx)(e9.z, {
-                              statusLabel: (0, a.jsx)(eN.A, {
+                              statusLabel: (0, a.jsx)(eR.A, {
                                   threadId: e.id,
                                   status: g,
                                   statusEmoji: c.statusEmoji,
@@ -932,47 +932,47 @@ let tv =
                               handoff: h,
                               muted: l.muted,
                               accessory: t,
-                              time: p,
+                              time: u,
                               fullDate: m,
                           });
                 return (
-                    null != b
+                    null != v
                         ? (o = (0, a.jsxs)(a.Fragment, {
                               children: [
                                   (0, a.jsx)("span", {
                                       className: te.H8,
                                       "aria-hidden": !0,
-                                      children: (0, a.jsx)(e0.bl, { isLast: b.last }),
+                                      children: (0, a.jsx)(e0.bl, { isLast: v.last }),
                                   }),
                                   y ? (0, a.jsx)(w, { channelId: e.id }) : null,
                               ],
                           }))
-                        : x && (o = (0, a.jsx)(N.hs, { threadId: e.id })),
+                        : x && (o = (0, a.jsx)(R.hs, { threadId: e.id })),
                     {
                         nameOverride: c.displayName,
                         unreadClassName:
-                            ((n = null != b), (r = C.treatment), n ? te.gy : x && 1 === r ? eM.XR : void 0),
-                        useThreadLayout: null != b || (x && 2 === C.treatment),
+                            ((n = null != v), (r = f.treatment), n ? te.gy : x && 1 === r ? eP.XR : void 0),
+                        useThreadLayout: null != v || (x && 2 === f.treatment),
                         rowDecoration: o,
                         nestedRows:
-                            null == b && "" === I.trim() ? (0, a.jsx)(Q, { threadId: e.id, iconRef: k }) : void 0,
+                            null == v && "" === I.trim() ? (0, a.jsx)(Q, { threadId: e.id, iconRef: k }) : void 0,
                         unread: l.unread || T.unread,
                         mentionCount: j + T.mentions,
                         muted: l.muted,
-                        rowTooltip: f ? E : void 0,
-                        ariaLabelDetail: f ? E : void 0,
-                        subtitleOverride: D,
+                        rowTooltip: C ? D : void 0,
+                        ariaLabelDetail: C ? D : void 0,
+                        subtitleOverride: B,
                         trailingAccessory: (0, a.jsxs)(a.Fragment, {
                             children: [
-                                (0, a.jsx)(eR.A, { privateThread: e.type === eW.rbe.PRIVATE_THREAD }),
+                                (0, a.jsx)(eE.A, { privateThread: e.type === eG.rbe.PRIVATE_THREAD }),
                                 (T.awaitingYou > 0 || T.inProgress > 0) &&
                                     (0, a.jsx)(e7, { ...T, unread: +!!T.unread, muted: l.muted ?? !1 }),
                             ],
                         }),
-                        containerClassName: s()(ek.RK, (0, eG.tq)(e), {
+                        containerClassName: s()(ek.RK, (0, eW.tq)(e), {
                             [ek.g0]: x,
-                            [eM.ah]: x && 1 === C.treatment,
-                            [te.jf]: null != b,
+                            [eP.ah]: x && 1 === f.treatment,
+                            [te.jf]: null != v,
                         }),
                         iconOverride: (0, a.jsx)(e4.A, {
                             iconRef: k,
@@ -987,7 +987,7 @@ let tv =
                     }
                 );
             })(t, e.renderTrailingAccessory?.(t)),
-            [l, c] = (0, eJ.H)(
+            [l, c] = (0, ez.H)(
                 () => ({
                     accept: tn,
                     canDrop: (e) => "thread" === e.kind && tr(e) && null != e$((0, eK.G)(), e.id, t.id),
@@ -1001,7 +1001,7 @@ let tv =
                             a = e.isOver({ shallow: !0 }) && e.canDrop() && null != o;
                         return {
                             sorting: null != r,
-                            sortingType: null != r ? eW.rbe.PUBLIC_THREAD : null,
+                            sortingType: null != r ? eG.rbe.PUBLIC_THREAD : null,
                             sortingPosition: a ? n + (o.after ? -1 : 1) : null,
                             sortingParent: a ? o.projectId : null,
                         };
@@ -1009,7 +1009,7 @@ let tv =
                 }),
                 [t.id, n],
             ),
-            [{ isDragging: d }, u, p] = (0, eZ.i)(
+            [{ isDragging: d }, p, u] = (0, eZ.i)(
                 () => ({
                     type: tn,
                     canDrag: () => tr({ kind: "thread", id: t.id }),
@@ -1033,7 +1033,7 @@ let tv =
                     (t.unreadClassName = o.unreadClassName),
                     (t.disableOverflowTooltip = null != o.rowTooltip),
                     void 0 !== o.subtitleOverride && (t.subtitle = o.subtitleOverride),
-                    !0 === o.useThreadLayout && (t.channelTypeOverride = eW.rbe.PUBLIC_THREAD),
+                    !0 === o.useThreadLayout && (t.channelTypeOverride = eG.rbe.PUBLIC_THREAD),
                     null != o.ariaLabelDetail && (t["aria-label"] = `${e["aria-label"]}, ${o.ariaLabelDetail}`),
                     t
                 );
@@ -1063,12 +1063,12 @@ let tv =
             isDragging: d,
             onContextMenu: (e) => (0, eL.openCapThreadContextMenu)(e, t.id),
             connectChannelDropTarget: c,
-            connectChannelDragSource: u,
-            connectDragPreview: p,
+            connectChannelDragSource: p,
+            connectDragPreview: u,
         });
     })),
-    i.memo(o, (e, t) => "@cap" === e.guild.id && "@cap" === t.guild.id && !!(0, eT.L)() && (0, tC.A)(e, t)));
-var tb = n(316952),
+    i.memo(o, (e, t) => "@cap" === e.guild.id && "@cap" === t.guild.id && !!(0, eT.L)() && (0, tf.A)(e, t)));
+var tv = n(316952),
     tA = n(672812);
 function tI(e) {
     return (0, a.jsxs)(a.Fragment, { children: [(0, a.jsx)(tx, { showBrand: !1 }), (0, a.jsx)(ty, { ...e })] });
@@ -1092,10 +1092,10 @@ function ty(e) {
 function tk(e) {
     let t,
         n = (0, _.bG)([A.A], () => "compact" === A.A.getListDensity()),
-        r = (0, C.Ay)(),
-        o = (0, v.A)((e) => e.query),
+        r = (0, f.Ay)(),
+        o = (0, b.A)((e) => e.query),
         { density: l } = (0, d.wR)(),
-        I = (0, tb.S)(),
+        I = (0, tv.S)(),
         y = (0, _.bG)([L.A], () => L.A.getActiveRowCounts()),
         w = (0, ex.o)(o, l, 1 === I),
         T = i.useCallback(
@@ -1105,7 +1105,7 @@ function tk(e) {
                 if (null == s || 0 === I) return t;
                 let _ = w.getCategoryFromSection(e);
                 return (0, a.jsx)(
-                    N.f6,
+                    R.f6,
                     {
                         header: r.headers,
                         footer: r.footers,
@@ -1116,9 +1116,9 @@ function tk(e) {
                         lastRowExtraHeight:
                             _?.getShownChannelAndThreadIds().at(-1) == null
                                 ? 0
-                                : ((i = _.getShownChannelAndThreadIds().at(-1)), F(i, (0, k.xu)(i).length, n, l)),
+                                : ((i = _.getShownChannelAndThreadIds().at(-1)), O(i, (0, k.xu)(i).length, n, l)),
                         lastActiveId: _?.getShownChannelAndThreadIds().at(-1),
-                        hasArchived: (0, X.r)(s, o).length > 0,
+                        hasArchived: (0, U.r)(s, o).length > 0,
                         children: r.rows,
                     },
                     s,
@@ -1127,31 +1127,31 @@ function tk(e) {
             [w, I, o, n, l],
         ),
         j = i.useRef(new Map()),
-        E = i.useCallback((e) => {
+        D = i.useCallback((e) => {
             let t = j.current.get(e.id);
             return (
                 null == t &&
-                    ((t = (0, a.jsx)(U._H, { channelId: e.id })),
+                    ((t = (0, a.jsx)(X._H, { channelId: e.id })),
                     j.current.size >= 1024 && j.current.clear(),
                     j.current.set(e.id, t)),
                 t
             );
         }, []),
-        D = null == e.selectedChannelId ? void 0 : (0, k.GE)(e.selectedChannelId);
+        B = null == e.selectedChannelId ? void 0 : (0, k.GE)(e.selectedChannelId);
     return (
         i.useEffect(() => {
-            null != D &&
-                ((0, S.qv)(`followups:${D}`, A.A.isSubconversationsCollapsed(D)) &&
-                    (0, S.O3)(`followups:${D}`, !1, (e) => (0, b.u0)(D, e)),
-                h.A.channelListScrollTo("@cap", D));
-        }, [D, e.selectedChannelId]),
-        (t = (0, v.A)((e) => e.mentionJumpId)),
+            null != B &&
+                ((0, S.qv)(`followups:${B}`, A.A.isSubconversationsCollapsed(B)) &&
+                    (0, S.O3)(`followups:${B}`, !1, (e) => (0, v.u0)(B, e)),
+                h.A.channelListScrollTo("@cap", B));
+        }, [B, e.selectedChannelId]),
+        (t = (0, b.A)((e) => e.mentionJumpId)),
         i.useEffect(() => {
             if (null == t) return;
             let e = (0, k.GE)(t),
                 n = e ?? t;
             0 !== w.getSectionRowsFromChannel(n).length &&
-                (h.A.channelListScrollTo("@cap", n), null == e && v.A.getState().jumpToMention(null));
+                (h.A.channelListScrollTo("@cap", n), null == e && b.A.getState().jumpToMention(null));
         }, [w, t]),
         (0, a.jsxs)(a.Fragment, {
             children: [
@@ -1160,14 +1160,14 @@ function tk(e) {
                     children: [
                         (0, a.jsx)("div", {
                             className: tA.iE,
-                            children: (0, a.jsxs)(u.D, {
+                            children: (0, a.jsxs)(p.D, {
                                 className: s()(tA.nf, ek.Tv),
                                 "aria-current": "home" === r ? "page" : void 0,
-                                onClick: () => (0, f.pX)((0, C.JQ)("home")),
+                                onClick: () => (0, C.pX)((0, f.JQ)("home")),
                                 children: [
                                     (0, a.jsx)("span", {
                                         className: ek.ut,
-                                        children: (0, a.jsx)(p.HomeIcon, {
+                                        children: (0, a.jsx)(u.HomeIcon, {
                                             size: "custom",
                                             width: 20,
                                             height: 20,
@@ -1181,10 +1181,10 @@ function tk(e) {
                         }),
                         (0, a.jsx)("div", {
                             className: tA.iE,
-                            children: (0, a.jsxs)(u.D, {
+                            children: (0, a.jsxs)(p.D, {
                                 className: s()(tA.nf, ek.Tv),
                                 "aria-current": "history" === r ? "page" : void 0,
-                                onClick: () => (0, f.pX)((0, C.JQ)("history")),
+                                onClick: () => (0, C.pX)((0, f.JQ)("history")),
                                 children: [
                                     (0, a.jsx)("span", {
                                         className: ek.ut,
@@ -1207,10 +1207,10 @@ function tk(e) {
                     ...e,
                     guildChannels: w,
                     SectionHeader: ti,
-                    TextChannelRow: tv,
+                    TextChannelRow: tb,
                     wrapSection: 0 === I ? void 0 : T,
                     getAdditionalRowHeight: (function (e, t, n, r) {
-                        if (0 !== e.size && !t) return (t) => F(t, e.get(t) ?? 0, n, r);
+                        if (0 !== e.size && !t) return (t) => O(t, e.get(t) ?? 0, n, r);
                     })(y, 0 !== o.trim().length, n, l),
                     sectionHeaderHeight: (e) =>
                         1 === I && null != w.getNamedCategoryFromSection(e)
@@ -1220,7 +1220,7 @@ function tk(e) {
                     withGuildIcon: !1,
                     disableManageChannels: !0,
                     showThreadSubtitles: !n,
-                    renderThreadAccessory: E,
+                    renderThreadAccessory: D,
                     renderSectionFooter: (e) =>
                         null == w.getCategoryFromSection(e) || w.getSectionFooterHeight?.(e) === 0
                             ? null

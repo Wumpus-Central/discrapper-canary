@@ -1,47 +1,47 @@
 var i = n(855986),
-    l = n(73153),
-    r = n(432005),
+    r = n(73153),
+    l = n(432005),
     s = n(287809),
     a = n(380335),
     o = n(157550);
 let u = {},
-    d = new Set();
-function c(e) {
+    c = new Set();
+function d(e) {
     return a.A.isMessageRequest(e) || o.A.isSpam(e);
 }
 function h(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-    if (!c(e) || (null != t && e !== t?.channel_id)) return;
-    let i = null == t ? null : (0, r.rh)(t);
+    if (!d(e) || (null != t && e !== t?.channel_id)) return;
+    let i = null == t ? null : (0, l.rh)(t);
     u[e] = { loaded: !0, error: n, message: i };
 }
-class g extends i.Ay.Store {
+class f extends i.Ay.Store {
     static displayName = "MessageRequestPreviewStore";
     initialize() {
         this.waitFor(a.A, o.A, s.default);
     }
     shouldLoadMessageRequestPreview(e) {
-        return !d.has(e);
+        return !c.has(e);
     }
     getMessageRequestPreview(e) {
         return (e in u || (u[e] = { loaded: !1, error: !1, message: null }), u[e]);
     }
 }
-let f = new g(l.h, {
+let g = new f(r.h, {
     CONNECTION_OPEN: function () {
-        ((u = {}), d.clear());
+        ((u = {}), c.clear());
     },
     CHANNEL_CREATE: function (e) {
         let { channel: t } = e;
-        c(t.id) && d.add(t.id);
+        d(t.id) && c.add(t.id);
     },
     CHANNEL_UPDATES: function (e) {
         let { channels: t } = e;
-        for (let e of t) c(e.id) || (d.delete(e.id), delete u[e.id]);
+        for (let e of t) d(e.id) || (c.delete(e.id), delete u[e.id]);
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        (d.delete(t.id), delete u[t.id]);
+        (c.delete(t.id), delete u[t.id]);
     },
     MESSAGE_CREATE: function (e) {
         if (e.isPushNotification) return !1;
@@ -52,10 +52,10 @@ let f = new g(l.h, {
         if (null == t) return !1;
         let n = u[t];
         if (null == n || null == n.message) return !1;
-        u[t] = { ...n, message: (0, r.IU)(n.message, e.message) };
+        u[t] = { ...n, message: (0, l.IU)(n.message, e.message) };
     },
     MESSAGE_DELETE: function (e) {
-        if (!c(e.channelId)) return !1;
+        if (!d(e.channelId)) return !1;
         u[e.channelId] = { loaded: !0, error: !1, message: null };
     },
     LOAD_MESSAGE_REQUESTS_SUPPLEMENTAL_DATA_SUCCESS: function (e) {
@@ -74,4 +74,4 @@ let f = new g(l.h, {
         });
     },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: g });

@@ -1,5 +1,5 @@
-var n = t(215380),
-    r = t(146587);
+var n = l(215380),
+    r = l(146587);
 let a = {
         enable: ["sandbox", "files", "packages", "prepare", "build", "server", "reload"],
         disable: ["snapshot", "stopping", "reload"],
@@ -18,45 +18,45 @@ let a = {
 function s(e) {
     return "starting" === e ? "enable" : "stopping" === e || "building" === e ? "disable" : null;
 }
-function u(e, l) {
-    let t,
+function u(e, t) {
+    let l,
         u = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
         o = s(e),
         d = o ?? u;
     if (null == d) return null;
-    t = null == o ? "reload" : "starting" === e ? l : "stopping" === e ? "stopping" : "snapshot";
+    l = null == o ? "reload" : "starting" === e ? t : "stopping" === e ? "stopping" : "snapshot";
     let c = a[d];
     return {
         direction: d,
         title: r.intl.string("enable" === d ? n.default.NeoP8L : n.default["3+DCLs"]),
-        stepLabel: null == t ? null : r.intl.string(i[t]),
-        stepIndex: null == t ? 0 : Math.max(0, c.indexOf(t)),
+        stepLabel: null == l ? null : r.intl.string(i[l]),
+        stepIndex: null == l ? 0 : Math.max(0, c.indexOf(l)),
         stepCount: c.length,
     };
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
-        QP: function (e, l) {
-            return "live" === e ? "enable" : "idle" === e || ("error" === e && "disable" === l) ? "disable" : null;
+        QP: function (e, t) {
+            return "live" === e ? "enable" : "idle" === e || ("error" === e && "disable" === t) ? "disable" : null;
         },
         dv: s,
         h_: u,
         oV: function (e) {
-            let l = r.intl.string(n.default.xjblZt);
+            let t = r.intl.string(n.default.xjblZt);
             if ("error" === e.phase)
                 return r.intl.formatToPlainString(e.enabled ? n.default["9YJAIN"] : n.default.JUqlqE, {
                     error: e.error ?? "",
                 });
-            let t = u(e.phase, e.step);
-            return null != t
-                ? null == t.stepLabel
-                    ? t.title
-                    : `${t.title} \xb7 ${t.stepLabel}`
+            let l = u(e.phase, e.step);
+            return null != l
+                ? null == l.stepLabel
+                    ? l.title
+                    : `${l.title} \xb7 ${l.stepLabel}`
                 : "idle" === e.phase && e.enabled
-                  ? `${r.intl.string(n.default.gCey7s)} \xb7 ${l}`
-                  : l;
+                  ? `${r.intl.string(n.default.gCey7s)} \xb7 ${t}`
+                  : t;
         },
     },
 );

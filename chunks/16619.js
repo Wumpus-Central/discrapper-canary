@@ -1,133 +1,133 @@
 n(321073);
-var l = n(582128),
-    u = n(855986),
-    i = n(587895),
+var i = n(582128),
+    a = n(855986),
+    l = n(587895),
     r = n(945810),
-    d = n(851767),
-    a = n(808728),
-    o = n(71393),
-    s = n(576705),
-    c = n(967198),
-    f = n(245179),
-    g = n(499466),
-    p = n(246338),
-    A = n(434279),
+    u = n(851767),
+    o = n(808728),
+    s = n(71393),
+    c = n(576705),
+    d = n(967198),
+    p = n(245179),
+    f = n(499466),
+    g = n(246338),
+    h = n(434279),
     m = n(260498);
-function h(e, t) {
+function A(t, e) {
     return (
-        e.nextExpiry === t.nextExpiry &&
-        e.entries.length === t.entries.length &&
-        e.entries.every((e, n) => {
-            let l = t.entries[n];
+        t.nextExpiry === e.nextExpiry &&
+        t.entries.length === e.entries.length &&
+        t.entries.every((t, n) => {
+            let i = e.entries[n];
             return (
-                null != l &&
-                e.projectId === l.projectId &&
-                e.activity === l.activity &&
-                e.name === l.name &&
-                e.project.updated_at === l.project.updated_at &&
-                e.guildId === l.guildId &&
-                e.guildName === l.guildName &&
-                e.owned === l.owned &&
-                e.guild === l.guild
+                null != i &&
+                t.projectId === i.projectId &&
+                t.activity === i.activity &&
+                t.name === i.name &&
+                t.project.updated_at === i.project.updated_at &&
+                t.guildId === i.guildId &&
+                t.guildName === i.guildName &&
+                t.owned === i.owned &&
+                t.guild === i.guild
             );
         })
     );
 }
-function j(e, t) {
-    return e.length === t.length && e.every((e, n) => e === t[n]);
+function w(t, e) {
+    return t.length === e.length && t.every((t, n) => t === e[n]);
 }
 n.d(
-    t,
+    e,
     {},
     {
-        qh: function (e) {
-            let [t, n] = l.useState(0),
-                { entries: s, nextExpiry: c } = (0, u.bG)(
-                    [m.Ay, f.A, o.A, a.A, d.A, i.A, r.Bt],
+        qh: function (t) {
+            let [e, n] = i.useState(0),
+                { entries: c, nextExpiry: d } = (0, a.bG)(
+                    [m.Ay, p.A, s.A, o.A, u.A, l.A, r.Bt],
                     () =>
-                        (function (e) {
-                            let t = Date.now(),
+                        (function (t) {
+                            let e = Date.now(),
                                 n = new Map();
-                            function l(t) {
-                                let l = n.get(t);
-                                if (null != l) return l;
-                                let u = (0, g.L0)({ guildId: t, location: e });
-                                return (n.set(t, u), u);
+                            function i(e) {
+                                let i = n.get(e);
+                                if (null != i) return i;
+                                let a = (0, f.L0)({ guildId: e, location: t });
+                                return (n.set(e, a), a);
                             }
-                            let u = new Set(),
-                                i = [],
+                            let a = new Set(),
+                                l = [],
                                 r = null;
-                            function d(e, n) {
-                                if (u.has(e.id)) return;
-                                let d = (0, A.wu)(e);
-                                if (null != d && !l(d)) return;
-                                u.add(e.id);
-                                let a = f.A.isThinking(e.id),
-                                    s = f.A.getFinishedAt(e.id),
-                                    c = (0, A.Uk)({ thinking: a, finishedAt: s, now: t });
-                                if ("done" === c && null != s) {
-                                    let e = s + 6e4;
-                                    r = null == r ? e : Math.min(r, e);
+                            function u(t, n) {
+                                if (a.has(t.id)) return;
+                                let u = (0, h.wu)(t);
+                                if (null != u && !i(u)) return;
+                                a.add(t.id);
+                                let o = p.A.isThinking(t.id),
+                                    c = p.A.getFinishedAt(t.id),
+                                    d = (0, h.Uk)({ thinking: o, finishedAt: c, now: e });
+                                if ("done" === d && null != c) {
+                                    let t = c + 6e4;
+                                    r = null == r ? t : Math.min(r, t);
                                 }
-                                let g = (null == d ? null : o.A.getGuild(d)) ?? null;
-                                i.push({
-                                    project: e,
-                                    projectId: e.id,
-                                    name: e.name,
-                                    guildId: d,
-                                    guild: g,
-                                    guildName: g?.name ?? null,
+                                let f = (null == u ? null : s.A.getGuild(u)) ?? null;
+                                l.push({
+                                    project: t,
+                                    projectId: t.id,
+                                    name: t.name,
+                                    guildId: u,
+                                    guild: f,
+                                    guildName: f?.name ?? null,
                                     owned: n,
-                                    activity: c,
-                                    sortTime: (function (e, t) {
-                                        if (null != t) return t;
-                                        if (null == e.updated_at) return 0;
-                                        let n = Date.parse(e.updated_at);
+                                    activity: d,
+                                    sortTime: (function (t, e) {
+                                        if (null != e) return e;
+                                        if (null == t.updated_at) return 0;
+                                        let n = Date.parse(t.updated_at);
                                         return Number.isNaN(n) ? 0 : n;
-                                    })(e, s),
+                                    })(t, c),
                                 });
                             }
-                            for (let e of m.Ay.getOwnedProjects()) d(e, !0);
-                            for (let e of Object.values(o.A.getGuilds()))
-                                if (m.Ay.hasFetchedGuildProjects(e.id) && l(e.id))
-                                    for (let t of m.Ay.getSharedProjects(e.id)) d(t, !1);
-                            return { entries: (0, A.Ng)(i), nextExpiry: r };
-                        })(e),
-                    [e, t],
-                    h,
+                            for (let t of m.Ay.getOwnedProjects()) u(t, !0);
+                            for (let t of Object.values(s.A.getGuilds()))
+                                if (m.Ay.hasFetchedGuildProjects(t.id) && i(t.id))
+                                    for (let e of m.Ay.getSharedProjects(t.id)) u(e, !1);
+                            return { entries: (0, h.Ng)(l), nextExpiry: r };
+                        })(t),
+                    [t, e],
+                    A,
                 );
             return (
-                l.useEffect(() => {
-                    if (null == c) return;
-                    let e = setTimeout(() => n((e) => e + 1), Math.max(0, c - Date.now()));
-                    return () => clearTimeout(e);
-                }, [c, n]),
-                s
+                i.useEffect(() => {
+                    if (null == d) return;
+                    let t = setTimeout(() => n((t) => t + 1), Math.max(0, d - Date.now()));
+                    return () => clearTimeout(t);
+                }, [d, n]),
+                c
             );
         },
-        rX: function (e) {
-            return (0, u.bG)(
-                [o.A, c.A, r.Bt],
+        rX: function (t) {
+            return (0, a.bG)(
+                [s.A, d.A, r.Bt],
                 () => {
-                    let t = o.A.getGuild(c.A.getGuildId());
-                    return null != t && (0, p.N)(t, e)
-                        ? t.id
-                        : (Object.values(o.A.getGuilds())
-                              .sort((e, t) => e.name.localeCompare(t.name))
-                              .find((t) => (0, p.N)(t, e))?.id ?? null);
+                    let e = s.A.getGuild(d.A.getGuildId());
+                    return null != e && (0, g.N)(e, t)
+                        ? e.id
+                        : (Object.values(s.A.getGuilds())
+                              .sort((t, e) => t.name.localeCompare(e.name))
+                              .find((e) => (0, g.N)(e, t))?.id ?? null);
                 },
-                [e],
+                [t],
             );
         },
-        z9: function (e) {
-            return (0, u.bG)(
-                [o.A, r.Bt, s.A],
+        z9: function (t) {
+            return (0, a.bG)(
+                [s.A, r.Bt, c.A],
                 () =>
-                    Object.values(o.A.getGuilds())
-                        .filter((t) => (0, p.sM)(t, e))
-                        .sort((e, t) => e.name.localeCompare(t.name)),
-                [e],
-                j,
+                    Object.values(s.A.getGuilds())
+                        .filter((e) => (0, g.sM)(e, t))
+                        .sort((t, e) => t.name.localeCompare(e.name)),
+                [t],
+                w,
             );
         },
     },

@@ -1,35 +1,35 @@
-var t = r(477900);
-r(582128);
-var n = r(536246),
-    o = r(358415),
-    s = r(355361);
-r.d(
-    a,
+var t = e(477900);
+e(582128);
+var n = e(536246),
+    o = e(358415),
+    u = e(355361);
+e.d(
+    r,
     {},
     {
-        A: function (e) {
+        A: function (a) {
             let {
-                application: a,
-                queryParams: r,
-                url: u,
+                application: r,
+                queryParams: e,
+                url: s,
                 contextSource: c,
-                onIframeMount: l,
-                onIframeUnmount: i,
-                onGuestReload: d,
-                transparent: m = !1,
-            } = e;
+                onIframeMount: i,
+                onIframeUnmount: l,
+                onGuestReload: p,
+                transparent: d = !1,
+            } = a;
             return (0, t.jsx)(o.oI, {
-                allowPopups: (0, n.b)(a),
+                allowPopups: (0, n.b)(r),
                 referrerPolicy: "origin",
-                url: u,
-                onIframeMount: l,
-                onIframeUnmount: i,
-                onGuestReload: d,
+                url: s,
+                onIframeMount: i,
+                onIframeUnmount: l,
+                onGuestReload: p,
                 contextSource: c,
-                queryParams: r,
-                className: s.p,
-                style: m ? o.cT : void 0,
-                transparentWhileLoading: m,
+                queryParams: e,
+                className: u.p,
+                style: d ? o.cT : void 0,
+                transparentWhileLoading: d,
                 shouldRefocus: !1,
             });
         },

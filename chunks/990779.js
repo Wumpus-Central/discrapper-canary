@@ -15,8 +15,8 @@ let i = { pending: !1, info: null, error: null, observedAt: null },
     f = new Map(),
     E = new Map(),
     g = new Map(),
-    T = new Map(),
-    C = new Map();
+    C = new Map(),
+    T = new Map();
 class S extends r.Ay.Store {
     getStatus(e) {
         return d.get(e) ?? null;
@@ -28,7 +28,7 @@ class S extends r.Ay.Store {
         return E.get(e) ?? null;
     }
     getLastTurnUsage(e) {
-        return T.get(e) ?? null;
+        return C.get(e) ?? null;
     }
     getLastCompactionDecline(e) {
         return g.get(e) ?? null;
@@ -49,10 +49,10 @@ class S extends r.Ay.Store {
         return f.get(e) ?? null;
     }
     getTimingTraces(e) {
-        return C.get(e) ?? o;
+        return T.get(e) ?? o;
     }
     getTimingTrace(e, t) {
-        return C.get(e)?.find((e) => e.id === t) ?? null;
+        return T.get(e)?.find((e) => e.id === t) ?? null;
     }
 }
 function R(e, t, n) {
@@ -74,8 +74,8 @@ let m = new S(l.h, {
             0 === f.size &&
             0 === E.size &&
             0 === g.size &&
-            0 === T.size &&
-            0 === C.size
+            0 === C.size &&
+            0 === T.size
         )
             return !1;
         (d.clear(),
@@ -87,8 +87,8 @@ let m = new S(l.h, {
             f.clear(),
             E.clear(),
             g.clear(),
-            T.clear(),
-            C.clear());
+            C.clear(),
+            T.clear());
     },
     CONJURE_DEBUG_STATUS_REQUESTED: function (e) {
         let { projectId: t } = e;
@@ -211,7 +211,7 @@ let m = new S(l.h, {
     },
     CONJURE_DEBUG_TIMING_TRACE: function (e) {
         let { projectId: t, batch: n, live: r } = e,
-            l = C.get(t) ?? [],
+            l = T.get(t) ?? [],
             s = l.find((e) => e.id === n.trace_id) ?? null,
             i = l
                 .filter((e) => e !== s)
@@ -256,12 +256,12 @@ let m = new S(l.h, {
                 .sort((e, t) => t.started_at + t.as_of - (e.started_at + e.as_of))
                 .slice(0, 100)
                 .sort((e, t) => e.started_at - t.started_at);
-        C.set(t, i);
+        T.set(t, i);
     },
     CONJURE_CHAT_USAGE_SET: function (e) {
         let { projectId: t, turn: n } = e;
         if (0 === (0, s.aM)(n.total)) return !1;
-        T.set(t, n);
+        C.set(t, n);
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
         let { projectId: t } = e;
@@ -274,7 +274,7 @@ let m = new S(l.h, {
             f.delete(t),
             E.delete(t),
             g.delete(t),
-            T.delete(t),
-            C.delete(t));
+            C.delete(t),
+            T.delete(t));
     },
 });

@@ -1,29 +1,29 @@
-var l = t(582128),
-    s = t(398773),
-    n = t(735769);
-t.d(
-    r,
+var r = l(582128),
+    n = l(398773),
+    u = l(735769);
+l.d(
+    t,
     {},
     {
         A: function (e) {
-            let r = l.useRef(null);
+            let t = r.useRef(null);
             return (
-                l.useLayoutEffect(() => {
-                    let t = r.current;
-                    if (null == t) return;
-                    let l = n.A.getScrollTop(e);
+                r.useLayoutEffect(() => {
+                    let l = t.current;
+                    if (null == l) return;
+                    let r = u.A.getScrollTop(e);
                     function o() {
-                        l = t?.scrollTop ?? l;
+                        r = l?.scrollTop ?? r;
                     }
                     return (
-                        l > 0 && ((t.scrollTop = l), (l = t.scrollTop)),
-                        t.addEventListener("scroll", o, { passive: !0 }),
+                        r > 0 && ((l.scrollTop = r), (r = l.scrollTop)),
+                        l.addEventListener("scroll", o, { passive: !0 }),
                         () => {
-                            (t.removeEventListener("scroll", o), (0, s.wd)(e, l));
+                            (l.removeEventListener("scroll", o), (0, n.wd)(e, r));
                         }
                     );
                 }, [e]),
-                r
+                t
             );
         },
     },

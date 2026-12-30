@@ -8,8 +8,8 @@ var o = n(503698),
     _ = n(408278),
     c = n(499373),
     d = n(219087),
-    u = n(611496),
-    p = n(237688),
+    p = n(611496),
+    u = n(237688),
     m = n(391507);
 n.d(
     t,
@@ -23,24 +23,24 @@ n.d(
                     onCreate: g,
                     createLabel: h,
                     summary: x,
-                    mentionBadge: f,
-                    icon: C,
-                    actions: v,
+                    mentionBadge: C,
+                    icon: f,
+                    actions: b,
                 } = e,
-                b = (0, d.A)(),
+                v = (0, d.A)(),
                 A = null == o ? "div" : i.D;
             return (0, r.jsxs)("div", {
-                ref: b,
-                className: a()(m.iE, p.bV),
+                ref: v,
+                className: a()(m.iE, u.bV),
                 "data-cap-section-header": t,
                 children: [
                     (0, r.jsxs)(A, {
-                        className: a()(m.rb, p.uu),
+                        className: a()(m.rb, u.uu),
                         "aria-label": t,
                         "aria-expanded": null == o ? void 0 : !n,
                         onClick: o,
                         children: [
-                            C,
+                            f,
                             (0, r.jsx)(l.E, {
                                 tag: "span",
                                 variant: "body-sm/medium",
@@ -49,15 +49,15 @@ n.d(
                                 className: m.UU,
                                 children: t,
                             }),
-                            null != o && (0, r.jsx)(u.A, { expanded: !n, placement: "trailing" }),
+                            null != o && (0, r.jsx)(p.A, { expanded: !n, placement: "trailing" }),
                             x,
                         ],
                     }),
-                    f,
+                    C,
                     (0, r.jsxs)("div", {
-                        className: a()(m.Y_, p.wp),
+                        className: a()(m.Y_, u.wp),
                         children: [
-                            v,
+                            b,
                             null != g && null != h
                                 ? (0, r.jsx)(s.m, {
                                       text: h,

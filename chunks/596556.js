@@ -27,8 +27,8 @@ var r = n(158390),
     f = n(788493),
     E = n(821759),
     g = n(223347),
-    T = n(560094),
-    C = n(378749),
+    C = n(560094),
+    T = n(378749),
     S = n(392739),
     R = n(463660),
     m = n(260498),
@@ -209,7 +209,7 @@ let Q = {
         ...E.jn,
         ...g.p,
         ...R.VY,
-        ...T.G,
+        ...C.G,
         ...y.qy,
         ...U.Wh,
         ...N.Rd,
@@ -299,7 +299,7 @@ function er(e) {
     if (null == t) {
         var n;
         let l = new P.u();
-        ((eT ??= setInterval(eA, 6e4)),
+        ((eC ??= setInterval(eA, 6e4)),
             (t = {
                 lastUsedAt: Date.now(),
                 ws: l,
@@ -340,7 +340,7 @@ function er(e) {
     let l = t;
     ((l.pendingEvents = []),
         (l.helloSeen = !1),
-        (l.builderAnnounced = eC.has(e)),
+        (l.builderAnnounced = eT.has(e)),
         F.delete(e),
         (l.debugOnDemand = !1),
         (l.builderClosedSupported = !1),
@@ -384,12 +384,12 @@ function er(e) {
                                             (n.turnReleaseSupported = !0 === r.turn_released),
                                             n.backoff.succeed(),
                                             !0 === r.heartbeat && n.heartbeat.start(),
-                                            eC.has(t) ? eR(n) : em(n));
+                                            eT.has(t) ? eR(n) : em(n));
                                         return;
                                     case "preview_bot_ready":
-                                        if (n.builderClosedSent && !eC.has(t)) return;
+                                        if (n.builderClosedSent && !eT.has(t)) return;
                                         (s.h.dispatch({ type: "CONJURE_PREVIEW_BOT_READY", projectId: t }),
-                                            r.checked && (0, C.g)(t));
+                                            r.checked && (0, T.g)(t));
                                         return;
                                     case "history": {
                                         let l = (r.messages ?? []).slice(),
@@ -636,14 +636,14 @@ function eu(e, t, n) {
             ...(null != o ? { inReplyTo: o } : {}),
             ...(null != _ ? { startedAt: _ } : {}),
         },
-        T = B.get(e);
-    if (null != T && ("connecting" === q.get(e) || T.reconnectPending))
-        return (null == d && V(e, g), (g.appended = !0), T.pendingSends.push(g), !0);
+        C = B.get(e);
+    if (null != C && ("connecting" === q.get(e) || C.reconnectPending))
+        return (null == d && V(e, g), (g.appended = !0), C.pendingSends.push(g), !0);
     V(e, g);
     try {
-        if (null == T) throw Error("Not connected");
+        if (null == C) throw Error("Not connected");
         return (
-            T.ws.sendUserMessage(
+            C.ws.sendUserMessage(
                 g.content,
                 g.nonce,
                 g.attachments?.map((e) => e.id),
@@ -698,19 +698,19 @@ function eg(e) {
     let n = B.get(e);
     return null != n && "open" === q.get(e) && (eE.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
-let eT = null,
-    eC = new Map();
+let eC = null,
+    eT = new Map();
 function eS(e) {
-    (eC.set(e, (eC.get(e) ?? 0) + 1), ec(e));
+    (eT.set(e, (eT.get(e) ?? 0) + 1), ec(e));
     let t = B.get(e);
     return (
         t?.helloSeen === !0 && eR(t),
         () => {
             let t = B.get(e),
-                n = (eC.get(e) ?? 1) - 1;
+                n = (eT.get(e) ?? 1) - 1;
             (n > 0
-                ? eC.set(e, n)
-                : (eC.delete(e), (null == t || t.builderClosedSupported) && F.delete(e) && eU.emitChange()),
+                ? eT.set(e, n)
+                : (eT.delete(e), (null == t || t.builderClosedSupported) && F.delete(e) && eU.emitChange()),
                 null != t && ((t.lastUsedAt = Date.now()), n <= 0 && em(t)));
         }
     );
@@ -738,14 +738,14 @@ function em(e) {
 function eA() {
     let e = Date.now();
     for (let [t, n] of Array.from(B))
-        eC.has(t) ||
+        eT.has(t) ||
         (null != n.runningTurnId && "open" === q.get(t)) ||
         n.pendingSends.length > 0 ||
         (0, y.JP)(t) ||
         d.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && eo(t);
-    0 === B.size && null != eT && (clearInterval(eT), (eT = null));
+    0 === B.size && null != eC && (clearInterval(eC), (eC = null));
 }
 function eO(e) {
     eo(e);

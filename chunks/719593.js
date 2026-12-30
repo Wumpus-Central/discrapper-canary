@@ -1,4 +1,4 @@
-t.d(n, { A: () => P });
+t.d(n, { A: () => _ });
 var l = t(858899),
     i = t(582128),
     a = t(738604),
@@ -22,7 +22,7 @@ function v(e) {
             let { id: n } = e;
             return n === s;
         }),
-        b = C?.needs_app_name === !0;
+        w = C?.needs_app_name === !0;
     return (0, o.jsx)(d.a, {
         transitionState: l,
         onClose: a,
@@ -33,9 +33,9 @@ function v(e) {
             {
                 text: u.intl.string(r.default.zh1Izp),
                 variant: "primary",
-                disabled: b && "" === v.trim(),
+                disabled: w && "" === v.trim(),
                 onClick: () => {
-                    (t(b ? { destinationId: s, externalAppName: v.trim() } : { destinationId: s }), a());
+                    (t(w ? { destinationId: s, externalAppName: v.trim() } : { destinationId: s }), a());
                 },
             },
         ],
@@ -51,7 +51,7 @@ function v(e) {
                     value: s,
                     onChange: g,
                 }),
-                b
+                w
                     ? (0, o.jsxs)(c.B, {
                           gap: 8,
                           children: [
@@ -78,7 +78,7 @@ function v(e) {
 var A = t(962998),
     y = t(855986),
     C = t(722701);
-function b(e) {
+function w(e) {
     let { projectId: n, ...t } = e,
         l = (0, y.bG)([C.A], () => C.A.getSafetyRecheck(n), [n]),
         i = (function (e) {
@@ -127,10 +127,10 @@ function b(e) {
                   ],
     });
 }
-let w = {
+let b = {
     showPublishBlocked: s.A,
     showSafetyHold: function (e) {
-        ((0, A.$N)(e), (0, g.qf)((n) => (0, o.jsx)(b, { ...n, projectId: e })));
+        ((0, A.$N)(e), (0, g.qf)((n) => (0, o.jsx)(w, { ...n, projectId: e })));
     },
     promptPublishDestination: function (e) {
         return new Promise((n) => {
@@ -151,10 +151,10 @@ let w = {
     showError: (e) => (0, l.P0)({ text: e, variant: "critical" }),
     showConfirmation: (e) => (0, l.P0)({ text: e, variant: "success" }),
 };
-function P(e, n, t) {
+function _(e, n, t) {
     let l, s, o, d, c;
     return (
-        (l = i.useMemo(() => ({ guildId: n, platform: w, busy: t }), [n, w, t])),
+        (l = i.useMemo(() => ({ guildId: n, platform: b, busy: t }), [n, b, t])),
         (s = (0, a.Ay)(e, l, !0)),
         (o = s?.state ?? "hidden"),
         (c = (d = s?.status?.safetyHold === !0) || "up_to_date" === o || "auto_synced" === o),

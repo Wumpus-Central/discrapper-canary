@@ -4,15 +4,15 @@ var l = n(855986),
     r = n(477782),
     s = n(964355),
     a = n(827343),
-    o = n(24898),
-    u = n(824744),
+    u = n(24898),
+    o = n(824744),
     d = n(146587);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let t = (0, l.bG)([o.Ay], () => (0, u.M)(o.Ay.getInputVolume()));
+            let t = (0, l.bG)([u.Ay], () => (0, o.M)(u.Ay.getInputVolume()));
             return (0, i.jsx)(r.aK, {
                 id: "input",
                 label: d.intl.string(d.t.OX2Bnr),
@@ -22,7 +22,7 @@ n.d(
                         ...n,
                         ref: l,
                         value: t,
-                        onChange: (t) => a.default.setInputVolume((0, u.w)(t), { analyticsLocations: e }),
+                        onChange: (t) => a.default.setInputVolume((0, o.w)(t), { analyticsLocations: e }),
                         "aria-label": d.intl.string(d.t.OX2Bnr),
                     }),
             });

@@ -1,23 +1,23 @@
-var l = e(582128);
+var r = e(582128);
 e.d(
     n,
     {},
     {
         A: function (t) {
             let n = t?.retryAt ?? null,
-                [e, r] = l.useState(() => performance.now());
+                [e, l] = r.useState(() => performance.now());
             return (
-                l.useLayoutEffect(() => {
+                r.useLayoutEffect(() => {
                     if (null == n) return;
                     let t = null;
                     return (
                         !(function e() {
-                            let l = performance.now();
-                            r(l);
-                            let i = n - l;
-                            if (i <= 0) return;
-                            let a = i % 1e3;
-                            t = setTimeout(e, 0 === a ? 1e3 : a);
+                            let r = performance.now();
+                            l(r);
+                            let a = n - r;
+                            if (a <= 0) return;
+                            let i = a % 1e3;
+                            t = setTimeout(e, 0 === i ? 1e3 : i);
                         })(),
                         () => {
                             null != t && clearTimeout(t);

@@ -1,31 +1,31 @@
-var l = n(582128),
-    u = n(855986),
+var t = n(582128),
+    i = n(855986),
     a = n(47294),
-    d = n(16961),
-    i = n(869146),
-    r = n(91242),
-    p = n(241696),
-    o = n(567245),
-    s = n(652215);
+    r = n(16961),
+    o = n(869146),
+    s = n(91242),
+    c = n(241696),
+    d = n(567245),
+    u = n(652215);
 n.d(
-    t,
+    l,
     {},
     {
         A: function (e) {
-            let t = (0, d.G)(),
-                n = (0, u.bG)(
-                    [i.A, r.A],
-                    () => i.A.getWindowOpen(s.MLl.ACTIVITY_POPOUT) && null != e && r.A.getMainFrame()?.id === e.id,
+            let l = (0, r.G)(),
+                n = (0, i.bG)(
+                    [o.A, s.A],
+                    () => o.A.getWindowOpen(u.MLl.ACTIVITY_POPOUT) && null != e && s.A.getMainFrame()?.id === e.id,
                     [e],
                 );
             return {
-                canPopout: t,
+                canPopout: l,
                 isPoppedOut: n,
-                popOut: l.useCallback(() => {
-                    null != e && (0, a.A)({ onConfirm: () => (0, p.A)(e.id) });
+                popOut: t.useCallback(() => {
+                    null != e && (0, a.A)({ onConfirm: () => (0, c.A)(e.id) });
                 }, [e]),
-                popIn: l.useCallback(() => {
-                    (0, a.A)({ onConfirm: () => (0, o.E)() });
+                popIn: t.useCallback(() => {
+                    (0, a.A)({ onConfirm: () => (0, d.E)() });
                 }, []),
             };
         },

@@ -8,8 +8,8 @@ var r = n(477900),
     _ = n(615300),
     c = n(52133),
     d = n(844222),
-    u = n(146916);
-let p = { friction: 10, tension: 300 };
+    p = n(146916);
+let u = { friction: 10, tension: 300 };
 class m extends o.Component {
     _timeout;
     constructor(e) {
@@ -34,24 +34,24 @@ class m extends o.Component {
         let { translateY: e } = this.state;
         (null != this._timeout && clearTimeout(this._timeout), this.props.animate)
             ? (this._timeout = setTimeout(() => {
-                  _.A.spring(e, { toValue: 0, ...p }).start();
+                  _.A.spring(e, { toValue: 0, ...u }).start();
               }, 100))
             : e.setValue(0);
     }
     animateOut() {
         let { translateY: e } = this.state;
         (null != this._timeout && clearTimeout(this._timeout), this.props.animate)
-            ? _.A.spring(e, { toValue: 1, ...p }).start()
+            ? _.A.spring(e, { toValue: 1, ...u }).start()
             : e.setValue(1);
     }
     render() {
         let { className: e, text: t, hide: n, onClick: o } = this.props;
         return (0, r.jsx)(_.A.div, {
-            className: i()(u.M0, e, { [u.R]: n }),
+            className: i()(p.M0, e, { [p.R]: n }),
             onClick: o,
             style: this.getAnimatedStyle(),
             "aria-hidden": n,
-            children: (0, r.jsx)("span", { className: u.Qq, children: t }),
+            children: (0, r.jsx)("span", { className: p.Qq, children: t }),
         });
     }
     getAnimatedStyle() {
@@ -68,7 +68,7 @@ class m extends o.Component {
 }
 class g extends o.PureComponent {
     static contextType = d.C;
-    static defaultProps = { className: u.kL, reverse: !1, hide: !1, animate: !0 };
+    static defaultProps = { className: p.kL, reverse: !1, hide: !1, animate: !0 };
     state = { unread: null, mention: null };
     componentDidMount() {
         this.calculateState();
@@ -105,14 +105,14 @@ class g extends o.PureComponent {
                   : _.push(e.guildIds[0]);
         });
         let d = a ? _.length - 1 : 0,
-            u = _[d];
-        for (; null != u;) {
-            if ("string" == typeof u) {
-                if (n(u, a, _)) break;
-                c(u);
+            p = _[d];
+        for (; null != p;) {
+            if ("string" == typeof p) {
+                if (n(p, a, _)) break;
+                c(p);
             } else {
                 let e = !1;
-                for (let t of u) {
+                for (let t of p) {
                     if (n(t, a, _)) {
                         e = !0;
                         break;
@@ -121,7 +121,7 @@ class g extends o.PureComponent {
                 }
                 if (e) break;
             }
-            ((d += a ? -1 : 1), (u = _[d]));
+            ((d += a ? -1 : 1), (p = _[d]));
         }
         (null != i && i(l, s, a), this.setState({ mention: l, unread: s }));
     }, 200);
@@ -143,19 +143,19 @@ class g extends o.PureComponent {
                 hide: _,
                 animate: c,
                 mentionColor: d,
-                mentionTextColor: p,
+                mentionTextColor: u,
             } = this.props,
             { reducedMotion: g } = this.context;
         return (0, r.jsx)("div", {
             className: l ?? void 0,
             children: (0, r.jsx)(m, {
                 hide: !0 === _ || (null == e && null == t),
-                className: i()(s, null != t ? u.lE : u.gy, { [u.tm]: null != t && null != d }),
+                className: i()(s, null != t ? p.lE : p.gy, { [p.tm]: null != t && null != d }),
                 text: null != t ? n : o,
                 reverse: a,
                 animate: c && !g.enabled,
                 mentionColor: null != t ? d : void 0,
-                mentionTextColor: null != t ? p : void 0,
+                mentionTextColor: null != t ? u : void 0,
                 onClick: this.handleClick,
             }),
         });

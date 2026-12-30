@@ -1,19 +1,19 @@
-var n = i(477900);
-i(582128);
-var s = i(164636),
-    o = i(568602),
-    r = i(3137),
-    l = i(208343);
-i.d(
-    e,
+var i = t(477900);
+t(582128);
+var l = t(164636),
+    r = t(568602),
+    a = t(3137),
+    s = t(208343);
+t.d(
+    n,
     {},
     {
-        A: function (t) {
-            let { isShaking: e, shakeLocation: i, children: a, className: c } = t,
-                u = (0, l.A)(i);
-            return (0, s.bG)([r.A], () => r.A.isEnabled({ shakeLocation: i }))
-                ? (0, n.jsx)(o.b, { isShaking: e, intensity: u, className: c, children: a })
-                : a;
+        A: function (e) {
+            let { isShaking: n, shakeLocation: t, children: o, className: c } = e,
+                d = (0, s.A)(t);
+            return (0, l.bG)([a.A], () => a.A.isEnabled({ shakeLocation: t }))
+                ? (0, i.jsx)(r.b, { isShaking: n, intensity: d, className: c, children: o })
+                : o;
         },
     },
 );

@@ -8,42 +8,42 @@ var t = l(477900),
     d = l(834730),
     u = l(22231),
     h = l(442433),
-    x = l(793574),
-    m = l(47167),
+    m = l(793574),
+    x = l(47167),
     A = l(598104),
     j = l(73028),
     g = l(665691),
     p = l(129230),
     b = l(652215),
-    E = l(146587),
-    f = l(77709);
-function I(e) {
+    f = l(146587),
+    E = l(77709);
+function N(e) {
     let { channel: n } = e;
     return (0, g.bG)({ channelId: n.id })
         ? (0, t.jsx)(s.m, {
-              text: E.intl.string(E.t.QyZ4Td),
+              text: f.intl.string(f.t.QyZ4Td),
               children: (0, t.jsx)(r.ShieldLockIcon, {
                   size: "xs",
-                  "aria-label": E.intl.string(E.t.VHXh8a),
+                  "aria-label": f.intl.string(f.t.VHXh8a),
                   color: a.A.colors.INTERACTIVE_TEXT_DEFAULT,
               }),
           })
         : null;
 }
-let N = i.memo(function (e) {
+let I = i.memo(function (e) {
     let { channel: n } = e,
         i = n.id,
-        r = (0, m.Ay)(n);
+        r = (0, x.Ay)(n);
     return (0, t.jsxs)(t.Fragment, {
         children: [
             (0, t.jsx)(s.m, {
                 asContainer: !0,
-                text: E.intl.string(E.t["5Q9+/L"]),
+                text: f.intl.string(f.t["5Q9+/L"]),
                 position: "bottom",
                 children: (0, t.jsxs)(c.D, {
-                    className: f.cD,
+                    className: E.cD,
                     onClick: () => {
-                        (0, j.U)(i, x.A.HEADER_BAR);
+                        (0, j.U)(i, m.A.HEADER_BAR);
                     },
                     onContextMenu: (e) =>
                         (0, h.L3)(
@@ -80,25 +80,25 @@ let N = i.memo(function (e) {
                         p.default.track(b.HAw.GDM_EDIT_INTERACTED, {
                             channel_id: n.id,
                             action: "entry_point_hovered",
-                            location: x.A.HEADER_BAR,
+                            location: m.A.HEADER_BAR,
                         });
                     },
-                    "aria-label": E.intl.string(E.t["5Q9+/L"]),
+                    "aria-label": f.intl.string(f.t["5Q9+/L"]),
                     children: [
                         (0, t.jsx)(A.A, {
-                            className: f.gn,
+                            className: E.gn,
                             "aria-hidden": !0,
                             channel: n,
                             size: o._3.SIZE_20,
                             facepileSizeOverride: o._3.SIZE_24,
                         }),
                         (0, t.jsx)(d.E, { variant: "body-md/medium", color: "text-strong", children: r ?? "" }),
-                        (0, t.jsx)(u.PencilIcon, { className: f.IZ, size: "xs", color: "currentColor" }),
+                        (0, t.jsx)(u.PencilIcon, { className: E.IZ, size: "xs", color: "currentColor" }),
                     ],
                 }),
             }),
-            (0, t.jsx)(I, { channel: n }),
+            (0, t.jsx)(N, { channel: n }),
         ],
     });
 });
-l.d(n, {}, { n: N });
+l.d(n, {}, { n: I });

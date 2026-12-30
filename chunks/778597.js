@@ -5,13 +5,13 @@ function a(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
     return u[e] ?? t;
 }
-class l extends i.Ay.Store {
+class o extends i.Ay.Store {
     static displayName = "VoiceChannelAppStore";
     isAppVisible(e, t) {
         return t && a(e, t);
     }
 }
-let o = new l(r.h, {
+let c = new o(r.h, {
     VOICE_CHANNEL_APP_SURFACE_TOGGLE: function (e) {
         let { channelId: t } = e;
         u[t] = !a(t);
@@ -27,4 +27,4 @@ let o = new l(r.h, {
         delete u[n];
     },
 });
-n.d(t, {}, { A: o });
+n.d(t, {}, { A: c });

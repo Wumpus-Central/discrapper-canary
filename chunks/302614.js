@@ -1,22 +1,22 @@
-var r = n(477900),
-    i = n(582128),
+var i = n(477900),
+    r = n(582128),
     l = n(503698),
-    a = n.n(l),
-    o = n(732787),
-    s = n.n(o),
+    s = n.n(l),
+    a = n(732787),
+    o = n.n(a),
     u = n(115560),
     c = n(855986),
     d = n(52133),
     h = n(684013),
     m = n(869146),
-    f = n(373954),
-    p = n(723702),
+    p = n(373954),
+    f = n(723702),
     g = n(41984),
     A = n(127242),
     v = n(545807),
-    b = n(392164),
-    E = n(85290);
-function y(e, t, n) {
+    E = n(392164),
+    I = n(85290);
+function C(e, t, n) {
     return {
         name: e,
         left: Math.ceil(t.left),
@@ -26,7 +26,7 @@ function y(e, t, n) {
         expireAfterMs: n,
     };
 }
-let I = i.createContext(
+let y = r.createContext(
     new (class {
         resizeObserver;
         mutationObserver;
@@ -43,13 +43,13 @@ let I = i.createContext(
                 null == this.mutationObserver)
             ) {
                 this.mutationObserver = new MutationObserver(this.handleMutations);
-                let e = m.A.getWindow(b.f);
+                let e = m.A.getWindow(E.f);
                 null != e && this.mutationObserver.observe(e?.document.body, { subtree: !0, attributes: !0 });
             }
             let n = this.zones.get(e);
             null != n && this.resizeObserver.unobserve(n.element);
-            let r = e.getBoundingClientRect();
-            (this.zones.set(e, { element: e, zone: y(n?.zone.name ?? (0, u.A)(), r, t) }),
+            let i = e.getBoundingClientRect();
+            (this.zones.set(e, { element: e, zone: C(n?.zone.name ?? (0, u.A)(), i, t) }),
                 this.elements.add(e),
                 this.resizeObserver.observe(e),
                 this.updateZones());
@@ -64,13 +64,13 @@ let I = i.createContext(
         handleMutations = () => {
             this.globalUpdate();
         };
-        globalUpdate = s()(
+        globalUpdate = o()(
             () => {
                 let e = !1;
                 for (let [t, n] of this.zones) {
-                    let r = t.getBoundingClientRect(),
-                        i = y(n.zone.name, r, n.zone.expireAfterMs);
-                    (0, d.A)(i, n.zone) || ((e = !0), (n = { element: n.element, zone: i }), this.zones.set(t, n));
+                    let i = t.getBoundingClientRect(),
+                        r = C(n.zone.name, i, n.zone.expireAfterMs);
+                    (0, d.A)(r, n.zone) || ((e = !0), (n = { element: n.element, zone: r }), this.zones.set(t, n));
                 }
                 e && this.updateZones();
             },
@@ -78,8 +78,8 @@ let I = i.createContext(
             { trailing: !0, maxWait: 1e3 },
         );
         updateZones() {
-            if (!p.isPlatformEmbedded) return;
-            let e = m.A.getWindow(b.f);
+            if (!f.isPlatformEmbedded) return;
+            let e = m.A.getWindow(E.f);
             null != e &&
                 h.A.setClickZones(
                     Array.from(this.zones.values()).map((t) => {
@@ -110,11 +110,11 @@ n.d(
     {},
     {
         A: function (e) {
-            let { observe: t = !0, expireAfterMs: n, className: l, style: o, children: s } = e,
-                u = i.useContext(I),
+            let { observe: t = !0, expireAfterMs: n, className: l, style: a, children: o } = e,
+                u = r.useContext(y),
                 d = (0, c.bG)([A.A], () => A.A.hasRenderDebugMode(g.x7.ClickZones)),
-                h = (0, c.bG)([f.default], () => f.default.disableClickableRegions),
-                [{ refHandler: m, setObserve: p }] = i.useState(() => {
+                h = (0, c.bG)([p.default], () => p.default.disableClickableRegions),
+                [{ refHandler: m, setObserve: f }] = r.useState(() => {
                     let e = null;
                     return {
                         setObserve(t, n) {
@@ -126,15 +126,15 @@ n.d(
                     };
                 });
             return (
-                i.useLayoutEffect(() => {
-                    p(t && !h, n);
-                }, [t, n, p, h]),
-                (0, r.jsx)("div", {
+                r.useLayoutEffect(() => {
+                    f(t && !h, n);
+                }, [t, n, f, h]),
+                (0, i.jsx)("div", {
                     ref: m,
-                    style: o,
-                    className: a()(l, E.v, d && E.p),
+                    style: a,
+                    className: s()(l, I.v, d && I.p),
                     "data-click-zone": !0,
-                    children: s,
+                    children: o,
                 })
             );
         },

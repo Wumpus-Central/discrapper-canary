@@ -1,18 +1,18 @@
-n(321073);
-var r = n(582128),
-    o = n(855986),
-    a = n(55730),
-    i = n(46653),
-    l = n(287809),
-    s = n(503275),
-    _ = n(372423),
-    c = n(652215),
-    d = n(146587);
-function u(e) {
+l(321073);
+var n = l(582128),
+    r = l(855986),
+    i = l(55730),
+    a = l(46653),
+    s = l(287809),
+    u = l(503275),
+    d = l(372423),
+    o = l(652215),
+    c = l(146587);
+function f(e) {
     let t = e.secrets?.join;
     return "string" == typeof t && t.length > 0 ? t : null;
 }
-n.d(
+l.d(
     t,
     {},
     {
@@ -21,30 +21,30 @@ n.d(
             return Array.isArray(t) ? t.map((e) => ("string" == typeof e ? e : void 0)) : [];
         },
         OP: function (e, t) {
-            let n = (0, o.bG)([i.default], () => i.default.getId()),
-                a = (0, o.bG)([l.default], () => l.default.getCurrentUser()),
-                c = (0, o.bG)([_.A], () => _.A.getLocalActivity(t), [t]),
-                d = (0, o.bG)([_.A], () => _.A.getLocalUpdatedAt(t), [t]),
-                u = (0, o.bG)([_.A], () => _.A.getRemoteEntries(e), [e]),
-                p = r.useMemo(() => u.filter((e) => e.userId !== n), [n, u]);
-            r.useEffect(() => {
-                for (let e of p) (0, s.Y_)(e.userId);
+            let l = (0, r.bG)([a.default], () => a.default.getId()),
+                i = (0, r.bG)([s.default], () => s.default.getCurrentUser()),
+                o = (0, r.bG)([d.A], () => d.A.getLocalActivity(t), [t]),
+                c = (0, r.bG)([d.A], () => d.A.getLocalUpdatedAt(t), [t]),
+                f = (0, r.bG)([d.A], () => d.A.getRemoteEntries(e), [e]),
+                p = n.useMemo(() => f.filter((e) => e.userId !== l), [l, f]);
+            n.useEffect(() => {
+                for (let e of p) (0, u.Y_)(e.userId);
             }, [p]);
-            let m = (0, o.yK)([l.default], () => p.map((e) => l.default.getUser(e.userId)), [p]),
-                g = r.useMemo(() => {
+            let m = (0, r.yK)([s.default], () => p.map((e) => s.default.getUser(e.userId)), [p]),
+                A = n.useMemo(() => {
                     let e = [];
                     for (let t = 0; t < p.length; t++) {
-                        let n = m[t];
-                        null != n && e.push({ userId: p[t].userId, user: n, activity: p[t].activity });
+                        let l = m[t];
+                        null != l && e.push({ userId: p[t].userId, user: l, activity: p[t].activity });
                     }
                     return e;
                 }, [p, m]);
             return {
-                currentUser: a,
-                localActivity: c,
-                localUpdatedAt: d,
-                collaborators: g,
-                hasAny: null != c || g.length > 0,
+                currentUser: i,
+                localActivity: o,
+                localUpdatedAt: c,
+                collaborators: A,
+                hasAny: null != o || A.length > 0,
             };
         },
         XC: function (e) {
@@ -52,13 +52,13 @@ n.d(
             return null == t || t.length < 2
                 ? null
                 : 0 === t[1]
-                  ? d.intl.formatToPlainString(d.t.IM4J4e, { count: t[0] })
-                  : d.intl.formatToPlainString(d.t["u//9By"], { count: t[0], max: t[1] });
+                  ? c.intl.formatToPlainString(c.t.IM4J4e, { count: t[0] })
+                  : c.intl.formatToPlainString(c.t["u//9By"], { count: t[0], max: t[1] });
         },
         aw: function (e) {
-            return null != u(e) || (0, a.A)(e, c.jUm.JOIN);
+            return null != f(e) || (0, i.A)(e, o.jUm.JOIN);
         },
-        iA: u,
+        iA: f,
         oF: function (e) {
             return null != e.details && "" !== e.details
                 ? e.details

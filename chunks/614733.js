@@ -1,40 +1,40 @@
-var n = t(477900),
-    r = t(582128),
-    a = t(855986),
-    i = t(97808),
-    s = t(778712),
-    u = t(290863),
-    o = t(351906),
-    d = t(562153),
-    c = t(644968);
+var n = l(477900),
+    r = l(582128),
+    a = l(855986),
+    i = l(97808),
+    s = l(778712),
+    u = l(290863),
+    o = l(351906),
+    d = l(562153),
+    c = l(644968);
 let f = { keys: ["label", "description"] };
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
-        A: function (e, l) {
-            let t = (0, a.bG)([o.A], () => o.A.hidePersonalInformation),
+        A: function (e, t) {
+            let l = (0, a.bG)([o.A], () => o.A.hidePersonalInformation),
                 m = (0, c.B5)(e),
-                g = (0, a.cf)([u.A], () => Object.fromEntries(m.map((e) => [e.id, u.A.getStatus(e.id)])), [m]),
-                h = r.useMemo(
+                h = (0, a.cf)([u.A], () => Object.fromEntries(m.map((e) => [e.id, u.A.getStatus(e.id)])), [m]),
+                g = r.useMemo(
                     () =>
-                        m.map((l) => ({
-                            id: l.id,
-                            value: l.id,
-                            label: (0, d.mG)(e, null, l),
+                        m.map((t) => ({
+                            id: t.id,
+                            value: t.id,
+                            label: (0, d.mG)(e, null, t),
                             leading: (0, n.jsx)(i.eu, {
                                 size: s._3.SIZE_24,
-                                src: l.getAvatarURL(e, 24),
+                                src: t.getAvatarURL(e, 24),
                                 "aria-hidden": !0,
-                                status: g[l.id],
+                                status: h[t.id],
                             }),
-                            description: (0, c.hY)(l, t),
+                            description: (0, c.hY)(t, l),
                         })),
-                    [e, t, g, m],
+                    [e, l, h, m],
                 ),
-                v = (0, c.S6)(e, l);
+                v = (0, c.S6)(e, t);
             return {
-                options: h,
+                options: g,
                 onQueryChange: r.useCallback((e) => v(e.currentTarget.value), [v]),
                 matchSorterOptions: f,
             };

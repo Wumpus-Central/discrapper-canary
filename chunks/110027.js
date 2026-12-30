@@ -4,19 +4,19 @@ var l = n(855986),
     r = n(477782),
     s = n(827343),
     a = n(24898),
-    o = n(852712),
-    u = n(621380),
+    u = n(852712),
+    o = n(621380),
     d = n(146587);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { enabledInputProfiles: t } = (0, o.d)({ location: "useInputProfileItems" }),
+            let { enabledInputProfiles: t } = (0, u.d)({ location: "useInputProfileItems" }),
                 n = {
-                    [u.m.VOICE_ISOLATION]: d.intl.string(d.t.cjPbpT),
-                    [u.m.STUDIO]: d.intl.string(d.t.VZPR0R),
-                    [u.m.CUSTOM]: d.intl.string(d.t["N/PQjv"]),
+                    [o.m.VOICE_ISOLATION]: d.intl.string(d.t.cjPbpT),
+                    [o.m.STUDIO]: d.intl.string(d.t.VZPR0R),
+                    [o.m.CUSTOM]: d.intl.string(d.t["N/PQjv"]),
                 },
                 c = (0, l.bG)([a.Ay], () => a.Ay.getActiveInputProfile()),
                 h = t.map((t) =>
@@ -26,7 +26,7 @@ n.d(
                             id: t,
                             group: "input-profiles",
                             label: n[t],
-                            checked: t === (c ?? u.m.CUSTOM),
+                            checked: t === (c ?? o.m.CUSTOM),
                             action: () => s.default.setActiveInputProfile(t, { analyticsLocations: e }),
                         },
                         t,
@@ -35,7 +35,7 @@ n.d(
             return (0, i.jsx)(r.Dr, {
                 id: "input-profiles",
                 label: d.intl.string(d.t.LM3U3k),
-                subtext: n[c ?? u.m.CUSTOM],
+                subtext: n[c ?? o.m.CUSTOM],
                 children: h,
             });
         },

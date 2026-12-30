@@ -4,8 +4,8 @@ var l,
     r = n(350835),
     s = n(855986),
     a = n(713402),
-    o = n(73153),
-    u = n(870391),
+    u = n(73153),
+    o = n(870391),
     d = n(812020),
     c = n(734057),
     h = n(290863),
@@ -13,15 +13,15 @@ var l,
     f = n(309010),
     A = n(894768),
     I = n(287809),
-    m = n(977997),
-    p = n(562153),
-    E = n(914853),
-    S = n(956753),
-    C = n(406595),
-    _ = n(70191),
+    E = n(977997),
+    m = n(562153),
+    S = n(914853),
+    _ = n(956753),
+    p = n(406595),
+    C = n(70191),
     N = n(240516),
     T = n(652215),
-    y =
+    v =
         (((l = {}).FRIEND_REQUESTS = "FRIEND_REQUESTS"),
         (l.SUGGESTIONS = "SUGGESTIONS"),
         (l.SAME_ACTIVITY = "SAME_ACTIVITY"),
@@ -30,7 +30,7 @@ var l,
         (l.ONLINE = "ONLINE"),
         (l.OFFLINE = "OFFLINE"),
         l);
-let v = new a.J(
+let M = new a.J(
     function (e) {
         if ("FRIEND_REQUEST" === e.category) return ["FRIEND_REQUESTS"];
         if ("SUGGESTION" === e.category) return ["SUGGESTIONS"];
@@ -42,30 +42,30 @@ let v = new a.J(
         return e.sortKey;
     },
 );
-function M(e, t) {
+function y(e, t) {
     return String(Math.floor(Math.max(0, Math.min(e, Number("9".repeat(t)))))).padStart(t, "0");
 }
-function R(e) {
-    return M(1e6 - Math.max(0, Math.min(1e6, Math.round(1e6 * e))), 7);
+function O(e) {
+    return y(1e6 - Math.max(0, Math.min(1e6, Math.round(1e6 * e))), 7);
 }
 let D = new Map();
-function O() {
+function U() {
     let e = new Map();
-    for (let t of u.A.getGroups())
+    for (let t of o.A.getGroups())
         for (let n of t.userIds) {
             let i = e.get(n);
             (null == i && ((i = []), e.set(n, i)), i.push(t.id));
         }
     D = e;
 }
-function x() {
+function R() {
     let e = A.A.getPrimaryActivity();
     i = e?.application_id;
 }
 function L(e) {
     return e.type === r.$.PLAYING || e.type === r.$.COMPETING || e.type === r.$.WATCHING || e.type === r.$.STREAMING;
 }
-function U(e) {
+function x(e) {
     let t = (function (e) {
         let t = I.default.getUser(e);
         if (null == t) return null;
@@ -74,13 +74,13 @@ function U(e) {
             r = g.A.isFriend(e),
             s = h.A.getActivities(e),
             a = g.A.getNickname(e),
-            o = d.A.getUserAffinity(e)?.communicationProbability ?? 0;
+            u = d.A.getUserAffinity(e)?.communicationProbability ?? 0;
         return l
             ? (function (e) {
                   var t, n;
                   let { userId: i, user: l, activities: r, nickname: s, relationshipType: a } = e,
-                      o = g.A.getSince(i),
-                      u = null != o ? new Date(o).getTime() : 0;
+                      u = g.A.getSince(i),
+                      o = null != u ? new Date(u).getTime() : 0;
                   return {
                       id: i,
                       userId: i,
@@ -92,9 +92,9 @@ function U(e) {
                       activityCategory: null,
                       groupIds: [],
                       sortKey:
-                          ((t = Number.isFinite(u) ? u : 0),
+                          ((t = Number.isFinite(o) ? o : 0),
                           (n = i),
-                          `REQ\0${M(Math.max(0, Math.min(0x9184e729fff, 0x9184e729fff - Math.floor(t))), 13)}\0${n}`),
+                          `REQ\0${y(Math.max(0, Math.min(0x9184e729fff, 0x9184e729fff - Math.floor(t))), 13)}\0${n}`),
                   };
               })({ userId: e, user: t, activities: s, nickname: a, relationshipType: n })
             : r
@@ -105,47 +105,47 @@ function U(e) {
                         r,
                         s,
                         a,
-                        o,
                         u,
+                        o,
                         d,
-                        { userId: g, user: I, activities: S, nickname: N, affinity: y } = e,
-                        { category: v, displayActivities: M } =
+                        { userId: g, user: I, activities: _, nickname: N, affinity: v } = e,
+                        { category: M, displayActivities: y } =
                             ((t = A.A.getPrimaryActivity()),
                             (n = i),
                             (l = t?.name != null && null != n),
                             (r = h.A.getStatus(g)),
-                            (s = m.A.getVoiceStateForUser(g)),
+                            (s = E.A.getVoiceStateForUser(g)),
                             (a = s?.channelId != null),
-                            (u = (o = S.filter(L)).filter(_.A)),
-                            (d = o.filter((e) => e.application_id === n)),
+                            (o = (u = _.filter(L)).filter(C.A)),
+                            (d = u.filter((e) => e.application_id === n)),
                             l && d.length > 0
                                 ? { category: "SAME_ACTIVITY", displayActivities: d }
-                                : u.length > 0
-                                  ? { category: "IN_GAME", displayActivities: u }
+                                : o.length > 0
+                                  ? { category: "IN_GAME", displayActivities: o }
                                   : a
-                                    ? { category: "ACTIVITIES", displayActivities: S }
+                                    ? { category: "ACTIVITIES", displayActivities: _ }
                                     : r === T.clD.ONLINE || r === T.clD.IDLE || r === T.clD.DND
-                                      ? { category: "ONLINE", displayActivities: o }
-                                      : { category: "OFFLINE", displayActivities: o }),
-                        O = "IN_GAME" === v ? (M[0]?.name ?? null) : null,
-                        x = D.get(g) ?? [],
-                        [U] = C.A.isFavorite(E.x.FRIENDS, g),
+                                      ? { category: "ONLINE", displayActivities: u }
+                                      : { category: "OFFLINE", displayActivities: u }),
+                        U = "IN_GAME" === M ? (y[0]?.name ?? null) : null,
+                        R = D.get(g) ?? [],
+                        [x] = p.A.isFavorite(S.x.FRIENDS, g),
                         w = f.Ay.getVoiceChannelId() ?? f.Ay.getChannelId(),
-                        P = null != w ? c.A.getChannel(w)?.guild_id : null,
-                        b = h.A.getStatus(g),
-                        G = b === T.clD.ONLINE,
-                        F = M.some(L),
-                        j = b === T.clD.DND || b === T.clD.IDLE,
-                        k = p.Ay.getName(P, w, I);
+                        b = null != w ? c.A.getChannel(w)?.guild_id : null,
+                        G = h.A.getStatus(g),
+                        P = G === T.clD.ONLINE,
+                        F = y.some(L),
+                        V = G === T.clD.DND || G === T.clD.IDLE,
+                        j = m.Ay.getName(b, w, I);
                     return {
                         id: g,
                         userId: g,
                         user: I,
-                        activities: M,
+                        activities: y,
                         nickname: N,
                         category: "FRIEND",
-                        activityCategory: U ? null : v,
-                        groupIds: x,
+                        activityCategory: x ? null : M,
+                        groupIds: R,
                         sortKey: (function (e) {
                             let {
                                     isOnline: t,
@@ -155,38 +155,38 @@ function U(e) {
                                     inGameActivityName: r,
                                     affinity: s,
                                     displayName: a,
-                                    userId: o,
+                                    userId: u,
                                 } = e,
-                                u = t ? "0" : "1",
+                                o = t ? "0" : "1",
                                 d = n ? "0" : "1",
                                 c = i ? "0" : "1",
                                 h = a.toLowerCase();
                             if ("IN_GAME" === l) {
                                 let e,
                                     t = (e = r?.trim().toLowerCase() ?? "").length > 0 ? e : "\uFFFF";
-                                return `FRD\0${u}\0${d}\0${c}\0${t}\0${R(s)}\0${h}\0${o}`;
+                                return `FRD\0${o}\0${d}\0${c}\0${t}\0${O(s)}\0${h}\0${u}`;
                             }
-                            return `FRD\0${u}\0${d}\0${c}\0${R(s)}\0${h}\0${o}`;
+                            return `FRD\0${o}\0${d}\0${c}\0${O(s)}\0${h}\0${u}`;
                         })({
-                            isOnline: G,
+                            isOnline: P,
                             hasDisplayableActivity: F,
-                            isDndOrIdle: j,
-                            activityCategory: v,
-                            inGameActivityName: O,
-                            affinity: y,
-                            displayName: k,
+                            isDndOrIdle: V,
+                            activityCategory: M,
+                            inGameActivityName: U,
+                            affinity: v,
+                            displayName: j,
                             userId: g,
                         }),
                     };
-                })({ userId: e, user: t, activities: s, nickname: a, affinity: o })
+                })({ userId: e, user: t, activities: s, nickname: a, affinity: u })
               : (function (e) {
                     let { userId: t, user: n, activities: i, nickname: l, affinity: r } = e;
                     if (!(r > N.u.HIGH_AFFINITY_MINIMUM)) return null;
-                    let s = m.A.getVoiceStateForUser(t),
+                    let s = E.A.getVoiceStateForUser(t),
                         a = s?.channelId,
-                        o = null != a ? c.A.getChannel(a)?.guild_id : null,
-                        u = i.length > 0 || null != a,
-                        d = p.Ay.getName(o, a, n);
+                        u = null != a ? c.A.getChannel(a)?.guild_id : null,
+                        o = i.length > 0 || null != a,
+                        d = m.Ay.getName(u, a, n);
                     return {
                         id: t,
                         userId: t,
@@ -196,133 +196,133 @@ function U(e) {
                         category: "SUGGESTION",
                         activityCategory: null,
                         groupIds: [],
-                        sortKey: `SUG\0${u ? "0" : "1"}\0${R(r)}\0${d.toLowerCase()}\0${t}`,
+                        sortKey: `SUG\0${o ? "0" : "1"}\0${O(r)}\0${d.toLowerCase()}\0${t}`,
                     };
-                })({ userId: e, user: t, activities: s, nickname: a, affinity: o });
+                })({ userId: e, user: t, activities: s, nickname: a, affinity: u });
     })(e);
-    return null == t ? v.delete(e) : v.set(e, t);
+    return null == t ? M.delete(e) : M.set(e, t);
 }
 function w() {
-    (v.clear(), O(), x());
+    (M.clear(), U(), R());
     let e = !1;
     for (let [t, n] of g.A.getMutableRelationships().entries())
-        (n === T.eA$.PENDING_INCOMING || n === T.eA$.PENDING_OUTGOING) && (e = U(t) || e);
-    for (let t of d.A.getUserAffinitiesMap().keys()) g.A.isFriend(t) || (e = U(t) || e);
-    for (let t of g.A.getFriendIDs()) e = U(t) || e;
+        (n === T.eA$.PENDING_INCOMING || n === T.eA$.PENDING_OUTGOING) && (e = x(t) || e);
+    for (let t of d.A.getUserAffinitiesMap().keys()) g.A.isFriend(t) || (e = x(t) || e);
+    for (let t of g.A.getFriendIDs()) e = x(t) || e;
     return e;
 }
-class P extends s.Ay.Store {
+class b extends s.Ay.Store {
     static displayName = "FriendsWidgetFriendsStore";
     initialize() {
-        (this.waitFor(c.A, u.A, C.A, h.A, g.A, f.Ay, A.A, d.A, I.default, m.A), w());
+        (this.waitFor(c.A, o.A, p.A, h.A, g.A, f.Ay, A.A, d.A, I.default, E.A), w());
     }
     getRows(e) {
-        return [v.values(e), v.version];
+        return [M.values(e), M.version];
     }
     getFriend(e) {
-        return v.get(e);
+        return M.get(e);
     }
 }
-function b(e) {
-    return (0, S.v$)(e, "FriendsWidgetFriendsStore");
+function G(e) {
+    return (0, _.v$)(e, "FriendsWidgetFriendsStore");
 }
-let G = new P(
-    o.h,
+let P = new b(
+    u.h,
     __OVERLAY__
         ? {}
         : {
-              POST_CONNECTION_OPEN: b(w),
-              OVERLAY_INITIALIZE: b(w),
-              CACHE_LOADED: b(w),
-              CACHE_LOADED_LAZY: b(w),
-              FRIENDS_LIST_POPOUT_MOUNTED: b(w),
-              OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: b(function (e) {
-                  return e.tab === E.x.FRIENDS && U(e.targetId);
+              POST_CONNECTION_OPEN: G(w),
+              OVERLAY_INITIALIZE: G(w),
+              CACHE_LOADED: G(w),
+              CACHE_LOADED_LAZY: G(w),
+              FRIENDS_LIST_POPOUT_MOUNTED: G(w),
+              OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: G(function (e) {
+                  return e.tab === S.x.FRIENDS && x(e.targetId);
               }),
-              PRESENCE_UPDATES: b(function (e) {
+              PRESENCE_UPDATES: G(function (e) {
                   let t = !1;
                   for (let n of e.updates) {
                       let e = n.user?.id;
-                      null != e && (t = U(e) || t);
+                      null != e && (t = x(e) || t);
                   }
                   return t;
               }),
-              PRESENCES_REPLACE: b(function (e) {
+              PRESENCES_REPLACE: G(function (e) {
                   let t = !1;
                   for (let n of e.presences) {
                       let e = n.user?.id;
-                      null != e && (t = U(e) || t);
+                      null != e && (t = x(e) || t);
                   }
                   return t;
               }),
-              ACTIVITY_METADATA_UPDATE: b(function (e) {
-                  return U(e.userId);
+              ACTIVITY_METADATA_UPDATE: G(function (e) {
+                  return x(e.userId);
               }),
-              VOICE_STATE_UPDATES: b(function (e) {
+              VOICE_STATE_UPDATES: G(function (e) {
                   let t = !1;
-                  for (let n of e.voiceStates) t = U(n.userId) || t;
+                  for (let n of e.voiceStates) t = x(n.userId) || t;
                   return t;
               }),
-              VOICE_CHANNEL_SELECT: b(function (e) {
-                  x();
+              VOICE_CHANNEL_SELECT: G(function (e) {
+                  R();
                   let t = !1;
-                  for (let e of g.A.getFriendIDs()) t = U(e) || t;
+                  for (let e of g.A.getFriendIDs()) t = x(e) || t;
                   return t;
               }),
-              RELATIONSHIP_ADD: b(function (e) {
-                  return U(e.relationship.id);
+              RELATIONSHIP_ADD: G(function (e) {
+                  return x(e.relationship.id);
               }),
-              RELATIONSHIP_REMOVE: b(function (e) {
-                  return U(e.relationship.id);
+              RELATIONSHIP_REMOVE: G(function (e) {
+                  return x(e.relationship.id);
               }),
-              RELATIONSHIP_UPDATE: b(function (e) {
-                  return U(e.relationship.id);
+              RELATIONSHIP_UPDATE: G(function (e) {
+                  return x(e.relationship.id);
               }),
-              RELATIONSHIP_PENDING_INCOMING_REMOVED: b(function (e) {
+              RELATIONSHIP_PENDING_INCOMING_REMOVED: G(function (e) {
                   let t = !1;
-                  for (let e of v.values("FRIEND_REQUESTS", !0))
-                      e.relationshipType === T.eA$.PENDING_INCOMING && (t = U(e.userId) || t);
+                  for (let e of M.values("FRIEND_REQUESTS", !0))
+                      e.relationshipType === T.eA$.PENDING_INCOMING && (t = x(e.userId) || t);
                   return t;
               }),
-              CREATE_FRIEND_GROUP: b(function (e) {
-                  return (O(), !1);
+              CREATE_FRIEND_GROUP: G(function (e) {
+                  return (U(), !1);
               }),
-              DELETE_FRIEND_GROUP: b(function (e) {
-                  O();
+              DELETE_FRIEND_GROUP: G(function (e) {
+                  U();
                   let t = !1;
-                  for (let e of g.A.getFriendIDs()) t = U(e) || t;
+                  for (let e of g.A.getFriendIDs()) t = x(e) || t;
                   return t;
               }),
-              ADD_USERS_TO_GROUP: b(function (e) {
-                  O();
+              ADD_USERS_TO_GROUP: G(function (e) {
+                  U();
                   let t = !1;
-                  for (let n of e.userIds) t = U(n) || t;
+                  for (let n of e.userIds) t = x(n) || t;
                   return t;
               }),
-              REMOVE_USERS_FROM_GROUP: b(function (e) {
-                  O();
+              REMOVE_USERS_FROM_GROUP: G(function (e) {
+                  U();
                   let t = !1;
-                  for (let n of e.userIds) t = U(n) || t;
+                  for (let n of e.userIds) t = x(n) || t;
                   return t;
               }),
-              LOAD_USER_AFFINITIES_V2_SUCCESS: b(function (e) {
+              LOAD_USER_AFFINITIES_V2_SUCCESS: G(function (e) {
                   let t = !1;
-                  for (let e of d.A.getUserAffinitiesMap().keys()) t = U(e) || t;
+                  for (let e of d.A.getUserAffinitiesMap().keys()) t = x(e) || t;
                   return t;
               }),
-              USER_UPDATE: b(function (e) {
-                  return U(e.user.id);
+              USER_UPDATE: G(function (e) {
+                  return x(e.user.id);
               }),
-              CURRENT_USER_UPDATE: b(function (e) {
-                  x();
+              CURRENT_USER_UPDATE: G(function (e) {
+                  R();
                   let t = !1;
-                  for (let e of g.A.getFriendIDs()) t = U(e) || t;
+                  for (let e of g.A.getFriendIDs()) t = x(e) || t;
                   return t;
               }),
-              LOGOUT: b(function () {
-                  let e = v.size() > 0;
-                  return (v.clear(), (i = void 0), (D = new Map()), e);
+              LOGOUT: G(function () {
+                  let e = M.size() > 0;
+                  return (M.clear(), (i = void 0), (D = new Map()), e);
               }),
           },
 );
-n.d(t, {}, { A: G, j: y });
+n.d(t, {}, { A: P, j: v });

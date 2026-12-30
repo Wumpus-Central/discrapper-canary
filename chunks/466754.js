@@ -1,17 +1,17 @@
 (n.d(t, { A: () => N }), n(938796));
-var r = n(665260),
-    i = n(855986),
+var i = n(665260),
+    r = n(855986),
     l = n(73153),
-    a = n(652896),
-    o = n(771011),
-    s = n(929921),
+    s = n(652896),
+    a = n(771011),
+    o = n(929921),
     u = n(46653),
     c = n(734057),
     d = n(71393),
     h = n(495867),
     m = n(174100),
-    f = n(86596),
-    p = n(129230),
+    p = n(86596),
+    f = n(129230),
     g = n(289208),
     A = n(652215);
 class v {
@@ -23,12 +23,12 @@ class v {
     numPings = 0;
     flushed = !1;
     constructor(e) {
-        let { guildId: t, channelId: n, ownerId: r } = (0, a.Iy)(e);
+        let { guildId: t, channelId: n, ownerId: i } = (0, s.Iy)(e);
         this.context = {
             guild_id: t,
             channel_id: n,
-            sender_user_id: r,
-            media_session_id: f.A.getRTCConnection(e)?.getMediaSessionId(),
+            sender_user_id: i,
+            media_session_id: p.A.getRTCConnection(e)?.getMediaSessionId(),
             parent_media_session_id: h.A.getMediaSessionId(),
         };
     }
@@ -49,7 +49,7 @@ class v {
     flush() {
         this.flushed ||
             ((this.flushed = !0),
-            p.default.track(A.HAw.STREAM_DRAWING_EXITED, {
+            f.default.track(A.HAw.STREAM_DRAWING_EXITED, {
                 ...this.context,
                 duration_seconds: Math.floor((performance.now() - this.startedAt) / 1e3),
                 num_lines: this.numLines,
@@ -59,60 +59,60 @@ class v {
             }));
     }
 }
-var b = n(55010),
-    E = n(731854);
-let y = new Set(),
-    I = { tool: "pencil", emoji: void 0, color: void 0 },
-    C = null,
+var E = n(55010),
+    I = n(731854);
+let C = new Set(),
+    y = { tool: "pencil", emoji: void 0, color: void 0 },
     S = null,
-    x = I,
+    b = null,
+    x = y,
     w = null;
 function T(e) {
-    if (C === e) return;
+    if (S === e) return;
     let t = w;
-    ((C = e), (w = null != e ? new v(e) : null), t?.flush());
-}
-function k() {
-    let e = null != S;
-    return ((S = null), (x = I), e);
+    ((S = e), (w = null != e ? new v(e) : null), t?.flush());
 }
 function _() {
-    let e = null != C || y.size > 0;
-    return (T(null), y.clear(), k() || e);
+    let e = null != b;
+    return ((b = null), (x = y), e);
 }
-function R(e) {
-    return (0, a.Iy)(e).ownerId === u.default.getId() ? s.A.getState().streamDrawingEnabled : y.has(e);
+function R() {
+    let e = null != S || C.size > 0;
+    return (T(null), C.clear(), _() || e);
+}
+function k(e) {
+    return (0, s.Iy)(e).ownerId === u.default.getId() ? o.A.getState().streamDrawingEnabled : C.has(e);
 }
 function P(e) {
-    let { guildId: t, channelId: n, userId: r } = e;
-    return (0, a._z)({ streamType: null != t ? b.U4.GUILD : b.U4.CALL, guildId: t, channelId: n, ownerId: r });
+    let { guildId: t, channelId: n, userId: i } = e;
+    return (0, s._z)({ streamType: null != t ? E.U4.GUILD : E.U4.CALL, guildId: t, channelId: n, ownerId: i });
 }
 function M(e) {
     var t;
     let n = !1;
-    return (null != S && S !== e && (n = k()),
-    null == C ||
-        ((t = C),
-        (0, a.Iy)(t).channelId === e && h.A.isConnected() && null == o.A.getGuestStreamKey() && (0, m.EG)(t) && R(t)))
+    return (null != b && b !== e && (n = _()),
+    null == S ||
+        ((t = S),
+        (0, s.Iy)(t).channelId === e && h.A.isConnected() && null == a.A.getGuestStreamKey() && (0, m.EG)(t) && k(t)))
         ? n
         : (T(null), !0);
 }
 function O() {
     return M(h.A.getChannelId() ?? null);
 }
-class D extends i.Ay.Store {
+class D extends r.Ay.Store {
     static displayName = "StreamDrawingStore";
     initialize() {
-        this.waitFor(h.A, o.A, c.A, d.A, u.default, s.A);
+        this.waitFor(h.A, a.A, c.A, d.A, u.default, o.A);
     }
     isStreamDrawingAllowed(e) {
-        return R(e);
+        return k(e);
     }
     getActiveStreamKey() {
-        return C;
+        return S;
     }
     getSession(e) {
-        return C === e ? w : null;
+        return S === e ? w : null;
     }
     getSelectedTool() {
         return x.tool;
@@ -127,22 +127,22 @@ class D extends i.Ay.Store {
 let N = new D(l.h, {
     STREAM_DRAWING_SET_MODE: function (e) {
         let { streamKey: t } = e;
-        if (C === t) return !1;
+        if (S === t) return !1;
         if (null != t) {
-            if (null != o.A.getGuestStreamKey() || !(0, m.EG)(t) || !R(t)) return !1;
-            S !== (0, a.Iy)(t).channelId && k();
+            if (null != a.A.getGuestStreamKey() || !(0, m.EG)(t) || !k(t)) return !1;
+            b !== (0, s.Iy)(t).channelId && _();
         }
         T(t);
     },
     STREAM_DRAWING_UPDATE_TOOLS: function (e) {
         let { streamKey: t, settings: n } = e,
-            { channelId: r } = (0, a.Iy)(t),
-            i = { ...(S === r ? x : I), ...n };
-        if (S === r && x.tool === i.tool && x.emoji === i.emoji && x.color === i.color) return !1;
-        ((S = r), (x = i));
+            { channelId: i } = (0, s.Iy)(t),
+            r = { ...(b === i ? x : y), ...n };
+        if (b === i && x.tool === r.tool && x.emoji === r.emoji && x.color === r.color) return !1;
+        ((b = i), (x = r));
     },
-    CONNECTION_CLOSED: _,
-    LOGOUT: _,
+    CONNECTION_CLOSED: R,
+    LOGOUT: R,
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
         return M(t ?? null);
@@ -155,23 +155,23 @@ let N = new D(l.h, {
     VOICE_STATE_UPDATES: O,
     RTC_CONNECTION_STATE: function (e) {
         let t = !1;
-        return (e.context === E.x.DEFAULT && e.state === A.S7L.DISCONNECTED && ((t = y.size > 0), y.clear()), O() || t);
+        return (e.context === I.x.DEFAULT && e.state === A.S7L.DISCONNECTED && ((t = C.size > 0), C.clear()), O() || t);
     },
     RTC_CONNECTION_CLIENT_DISCONNECT: function (e) {
         let t = !1;
-        return (e.context === E.x.DEFAULT && (t = y.delete(P(e))), O() || t);
+        return (e.context === I.x.DEFAULT && (t = C.delete(P(e))), O() || t);
     },
-    POST_CONNECTION_OPEN: _,
+    POST_CONNECTION_OPEN: R,
     PASS_THE_CONTROLLER_UPDATE: O,
     STREAM_UPDATE_SETTINGS: function (e) {
         return O() || null != e.streamDrawingEnabled;
     },
     RTC_CONNECTION_FLAGS: function (e) {
         let t = !1;
-        if (e.context === E.x.DEFAULT) {
+        if (e.context === I.x.DEFAULT) {
             let n = P(e),
-                i = (0, r.Lt)(e.flags, A.Ajs.ALLOW_STREAM_DRAWING);
-            ((t = i !== y.has(n)), i ? y.add(n) : y.delete(n));
+                r = (0, i.Lt)(e.flags, A.Ajs.ALLOW_STREAM_DRAWING);
+            ((t = r !== C.has(n)), r ? C.add(n) : C.delete(n));
         }
         return O() || t;
     },

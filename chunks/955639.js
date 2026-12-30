@@ -5,13 +5,13 @@ let s = {};
 function a(e) {
     return `${(0, r.Es)(e)}:${e.pid}`;
 }
-class o extends i.Ay.Store {
+class u extends i.Ay.Store {
     static displayName = "ConjureOverlaySessionOverrideStore";
     getOverride(e, t) {
         return null == t ? null : (s[e]?.[a(t)]?.override ?? null);
     }
 }
-let u = new o(l.h, {
+let o = new u(l.h, {
     CONJURE_OVERLAY_SESSION_OVERRIDE_SET: function (e) {
         let { applicationId: t, sessionKey: n, pid: i, override: l } = e,
             r = s[t] ?? {};
@@ -45,4 +45,4 @@ let u = new o(l.h, {
         s = {};
     },
 });
-n.d(t, {}, { A: u, m: a });
+n.d(t, {}, { A: o, m: a });

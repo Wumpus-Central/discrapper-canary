@@ -1,59 +1,59 @@
-var r = n(812729),
-    o = n.n(r),
-    a = n(855986),
-    i = n(73153);
-let l = Object.freeze([]),
-    s = new Map(),
-    _ = new Map();
-function c(e) {
+var n = l(812729),
+    r = l.n(n),
+    i = l(855986),
+    a = l(73153);
+let s = Object.freeze([]),
+    u = new Map(),
+    d = new Map();
+function o(e) {
     if (null == e) return null;
     let t = null;
-    for (let n of s.values()) n.applicationId === e && (null == t || n.updatedAt >= t.updatedAt) && (t = n);
+    for (let l of u.values()) l.applicationId === e && (null == t || l.updatedAt >= t.updatedAt) && (t = l);
     return t;
 }
-class d extends a.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "ConjurePreviewPresenceStore";
     getLocalActivity(e) {
-        return c(e)?.activity ?? null;
+        return o(e)?.activity ?? null;
     }
     getLocalUpdatedAt(e) {
-        return c(e)?.updatedAt ?? 0;
+        return o(e)?.updatedAt ?? 0;
     }
     getRemoteEntries(e) {
-        return _.get(e) ?? l;
+        return d.get(e) ?? s;
     }
 }
-let u = new d(i.h, {
+let f = new c(a.h, {
     CONJURE_PREVIEW_ACTIVITY_UPDATE: function (e) {
-        let { socketId: t, applicationId: n, frameId: r, activity: a } = e;
-        if (null == a || null == n) return s.delete(t);
-        let i = s.get(t);
+        let { socketId: t, applicationId: l, frameId: n, activity: i } = e;
+        if (null == i || null == l) return u.delete(t);
+        let a = u.get(t);
         return (
-            !(null != i && i.applicationId === n && o()(i.activity, a)) &&
-            (s.set(t, { applicationId: n, frameId: r, activity: a, updatedAt: Date.now() }), !0)
+            !(null != a && a.applicationId === l && r()(a.activity, i)) &&
+            (u.set(t, { applicationId: l, frameId: n, activity: i, updatedAt: Date.now() }), !0)
         );
     },
     CONJURE_PREVIEW_ACTIVITIES_SET: function (e) {
-        let { projectId: t, entries: n } = e,
-            r = _.get(t) ?? l;
-        return !o()(r, n) && (0 === n.length ? _.delete(t) : _.set(t, n), !0);
+        let { projectId: t, entries: l } = e,
+            n = d.get(t) ?? s;
+        return !r()(n, l) && (0 === l.length ? d.delete(t) : d.set(t, l), !0);
     },
     CONJURE_CHAT_CONN_STATE: function (e) {
-        let { projectId: t, connState: n } = e;
-        return "open" !== n && _.delete(t);
+        let { projectId: t, connState: l } = e;
+        return "open" !== l && d.delete(t);
     },
     RPC_APP_DISCONNECTED: function (e) {
         let { socketId: t } = e;
-        return s.delete(t);
+        return u.delete(t);
     },
     FRAME_STOP: function (e) {
-        let { applicationId: t, frameId: n } = e,
-            r = !1;
-        for (let [e, o] of s) (null != n ? o.frameId === n : o.applicationId === t) && (s.delete(e), (r = !0));
-        return r;
+        let { applicationId: t, frameId: l } = e,
+            n = !1;
+        for (let [e, r] of u) (null != l ? r.frameId === l : r.applicationId === t) && (u.delete(e), (n = !0));
+        return n;
     },
     LOGOUT: function () {
-        return (0 !== s.size || 0 !== _.size) && (s.clear(), _.clear(), !0);
+        return (0 !== u.size || 0 !== d.size) && (u.clear(), d.clear(), !0);
     },
 });
-n.d(t, {}, { A: u });
+l.d(t, {}, { A: f });

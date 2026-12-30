@@ -1,27 +1,27 @@
-var l = n(855986),
-    s = n(73153);
-let r = { toastsEnabledForChannel: {} },
-    i = r;
-class a extends l.Ay.PersistedStore {
+var n = s(855986),
+    l = s(73153);
+let a = { toastsEnabledForChannel: {} },
+    r = a;
+class u extends n.Ay.PersistedStore {
     static displayName = "CallChatToastsStore";
     static persistKey = "CallChatToasts";
     initialize(e) {
-        i = e ?? r;
+        r = e ?? a;
     }
     getToastsEnabled(e) {
-        return i.toastsEnabledForChannel[e] ?? !0;
+        return r.toastsEnabledForChannel[e] ?? !0;
     }
     getState() {
-        return i;
+        return r;
     }
 }
-let o = new a(s.h, {
+let i = new u(l.h, {
     CALL_CHAT_TOASTS_SET_ENABLED: function (e) {
-        let { channelId: t, toastsEnabled: n } = e;
-        i.toastsEnabledForChannel[t] = n;
+        let { channelId: t, toastsEnabled: s } = e;
+        r.toastsEnabledForChannel[t] = s;
     },
     LOGOUT: function () {
-        i.toastsEnabledForChannel = {};
+        r.toastsEnabledForChannel = {};
     },
 });
-n.d(t, {}, { A: o });
+s.d(t, {}, { A: i });

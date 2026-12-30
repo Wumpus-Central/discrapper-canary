@@ -4,8 +4,8 @@ var i = n(477900),
     r = n(546738),
     s = n(646514),
     a = n(602853);
-let o = 1e3 / 30;
-class u {
+let u = 1e3 / 30;
+class o {
     getSource;
     getConverter;
     color = "#000";
@@ -27,16 +27,16 @@ class u {
             r = i.length,
             s = Array(n),
             a = 0,
-            o = 0;
+            u = 0;
         if (r >= 2) {
             let t = i.at(0),
                 n = i.at(1);
             if (null != t && null != n) {
                 let i = n.time - t.time;
-                i > 0 && t.time - e < 1.5 * i && (o = null != l ? l(t.value) : t.value);
+                i > 0 && t.time - e < 1.5 * i && (u = null != l ? l(t.value) : t.value);
             }
         }
-        let u = e;
+        let o = e;
         for (let e = 0; e < n; e++) {
             for (; a < r;) {
                 let e = i.at(a);
@@ -44,10 +44,10 @@ class u {
                     a++;
                     continue;
                 }
-                if (e.time >= u) break;
-                ((o = null != l ? l(e.value) : e.value), a++);
+                if (e.time >= o) break;
+                ((u = null != l ? l(e.value) : e.value), a++);
             }
-            ((s[e] = o), (u += t));
+            ((s[e] = u), (o += t));
         }
         return s;
     }
@@ -80,7 +80,7 @@ n.d(
                         (i.fontFamily = "gg sans"),
                         (i.fontSize = 11),
                         null != A && i.setScale(A / n.width));
-                    let l = new u(
+                    let l = new o(
                         () => I.current.dataPoints,
                         () => I.current.converter,
                     );
@@ -92,12 +92,12 @@ n.d(
                         i = 0;
                     return (
                         (e = requestAnimationFrame(function l(r) {
-                            if (null == n || ((e = requestAnimationFrame(l)), r - i < o)) return;
+                            if (null == n || ((e = requestAnimationFrame(l)), r - i < u)) return;
                             ((i = r), n.updateEndDate(), n.repaint());
                             let s = I.current,
                                 a = s.markers,
-                                u = s.windowMs;
-                            if (null != a && a.length > 0 && null != u && null != t.current) {
+                                o = s.windowMs;
+                            if (null != a && a.length > 0 && null != o && null != t.current) {
                                 let e = t.current,
                                     n = e.getContext("2d");
                                 if (null == n) return;
@@ -106,8 +106,8 @@ n.d(
                                     r = e.height - Math.ceil(11 * l) - 4;
                                 for (let t of ((n.lineWidth = l), a)) {
                                     let l = i - t.time;
-                                    if (l < 0 || l > u) continue;
-                                    let s = e.width * (1 - l / u);
+                                    if (l < 0 || l > o) continue;
+                                    let s = e.width * (1 - l / o);
                                     (n.save(),
                                         (n.strokeStyle = t.color),
                                         n.beginPath(),
@@ -118,14 +118,14 @@ n.d(
                                 }
                             }
                             let d = s.hoverSource?.time;
-                            if (null != d && null != u && null != t.current) {
+                            if (null != d && null != o && null != t.current) {
                                 let e = t.current,
                                     n = e.getContext("2d");
                                 if (null == n) return;
                                 let i = Date.now() - d;
-                                if (i >= 0 && i <= u) {
+                                if (i >= 0 && i <= o) {
                                     let t = window.devicePixelRatio ?? 1,
-                                        l = Math.round(e.width * (1 - i / u)),
+                                        l = Math.round(e.width * (1 - i / o)),
                                         r = e.height - Math.ceil(11 * t) - 4;
                                     (n.save(),
                                         (n.strokeStyle = s.crosshairColor ?? h),
@@ -141,39 +141,39 @@ n.d(
                         () => cancelAnimationFrame(e)
                     );
                 }, [n, h]));
-            let m = { width: e.width, height: e.height },
-                { onHoverTime: p, onHoverClick: E } = e;
-            function S(e) {
+            let E = { width: e.width, height: e.height },
+                { onHoverTime: m, onHoverClick: S } = e;
+            function _(e) {
                 if (null == A) return null;
                 let t = e.currentTarget.getBoundingClientRect();
                 if (t.width <= 0) return null;
                 let n = Math.max(0, Math.min(1, (e.clientX - t.left) / t.width));
                 return Date.now() - (1 - n) * A;
             }
-            let C =
-                    null != p && null != A
+            let p =
+                    null != m && null != A
                         ? (e) => {
-                              let t = S(e);
-                              null != t && p(t);
+                              let t = _(e);
+                              null != t && m(t);
                           }
                         : void 0,
-                _ =
-                    null != E && null != A
+                C =
+                    null != S && null != A
                         ? (e) => {
-                              let t = S(e);
-                              null != t && E(t);
+                              let t = _(e);
+                              null != t && S(t);
                           }
                         : void 0;
             return (0, i.jsx)(
                 "canvas",
                 {
-                    style: m,
+                    style: E,
                     width: e.width,
                     height: e.height,
                     ref: t,
-                    onPointerMove: C,
-                    onPointerLeave: null != p ? () => p(null) : void 0,
-                    onPointerDown: _,
+                    onPointerMove: p,
+                    onPointerLeave: null != m ? () => m(null) : void 0,
+                    onPointerDown: C,
                 },
                 "canvas",
             );

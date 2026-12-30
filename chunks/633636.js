@@ -1,20 +1,20 @@
-var n = t(477900);
-t(582128);
-var r = t(834730),
-    a = t(383668),
-    i = t(215380),
-    s = t(146587),
-    u = t(391284);
+var n = l(477900);
+l(582128);
+var r = l(834730),
+    a = l(383668),
+    i = l(215380),
+    s = l(146587),
+    u = l(391284);
 function o(e) {
     return { labelId: `${e}-label`, markId: `${e}-mark`, helpId: `${e}-help` };
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
         A: function (e) {
-            let { fieldId: l, label: t, help: d, labelsInput: c = !0, optional: f = !1, status: m } = e,
-                { labelId: g, markId: h, helpId: v } = o(l);
+            let { fieldId: t, label: l, help: d, labelsInput: c = !0, optional: f = !1, status: m } = e,
+                { labelId: h, markId: g, helpId: v } = o(t);
             return (0, n.jsxs)("div", {
                 className: u.R_,
                 children: [
@@ -23,16 +23,16 @@ t.d(
                         children: [
                             (0, n.jsx)(r.E, {
                                 tag: c ? "label" : "span",
-                                htmlFor: c ? l : void 0,
-                                id: g,
+                                htmlFor: c ? t : void 0,
+                                id: h,
                                 variant: "body-sm/semibold",
                                 color: "text-strong",
-                                children: t,
+                                children: l,
                             }),
                             f
                                 ? (0, n.jsx)(r.E, {
                                       tag: "span",
-                                      id: h,
+                                      id: g,
                                       variant: "body-xs/normal",
                                       color: "text-muted",
                                       children: s.intl.string(i.default["3q5CYS"]),

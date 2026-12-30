@@ -6,12 +6,12 @@ var l = n(477900),
     s = n(164636),
     a = n(554146),
     u = n(149468),
-    c = n(826673),
-    d = n(440293),
+    d = n(826673),
+    c = n(440293),
     v = n(599941),
     f = n(960253),
-    p = n(164956),
-    g = n(976860),
+    g = n(164956),
+    p = n(976860),
     m = n(808728),
     _ = n(71393),
     A = n(129230),
@@ -28,9 +28,9 @@ n.d(
         A: function (e) {
             let { children: t, initialTab: n, guildId: i } = e,
                 o = (0, s.bG)([_.A], () => _.A.getGuild(i)),
-                x = (0, s.bG)([p.A], () => p.A.isViewingServerShop(i)),
+                x = (0, s.bG)([g.A], () => g.A.isViewingServerShop(i)),
                 R = (0, h.P)(o),
-                j = (0, d.w)(i),
+                j = (0, c.w)(i),
                 P = o?.features.has(I.GuildFeatures.PRODUCTS_AVAILABLE_FOR_PURCHASE) === !0,
                 L = (0, f.Oh)(o?.id),
                 T = L && j,
@@ -61,13 +61,13 @@ n.d(
             }, [n]);
             let U = r.useCallback(
                     (e) => {
-                        (0, c.Dr)(a.M.SERVER_SHOP_PHANTOM_PREVIEW);
+                        (0, d.Dr)(a.M.SERVER_SHOP_PHANTOM_PREVIEW);
                         let t = { ...(0, u.H$)(i) };
                         (O === C.B.GUILD_PRODUCTS_PREVIEW
                             ? (e.stopPropagation(),
                               D(C.B.GUILD_ROLE_SUBSCRIPTIONS),
                               (t.action_taken = E.hN.DISMISS_TAB_PREVIEW))
-                            : ((0, g.bG)(I.BVt.CHANNEL(i, m.A.getDefaultChannel(i)?.id)),
+                            : ((0, p.bG)(I.BVt.CHANNEL(i, m.A.getDefaultChannel(i)?.id)),
                               (t.action_taken = E.hN.DISMISS_FULL_PREVIEW)),
                             A.default.track(I.HAw.GUILD_SHOP_PREVIEW_CLICK, t));
                     },

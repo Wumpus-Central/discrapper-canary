@@ -1,57 +1,57 @@
-var l = n(477900),
-    s = n(855986),
-    r = n(866665),
-    i = n(805251),
-    a = n(176781),
-    o = n(628983),
-    c = n(787763),
-    u = n(616356),
-    d = n(734057),
-    A = n(312809),
-    g = n(419490),
-    f = n(572164),
-    h = n(88519),
-    p = n(806931),
-    x = n(146587),
-    m = n(874566);
-function C(e) {
-    let { channelId: t } = e,
-        { marketingEnabled: n } = A.A.useConfig({ location: "autoclips_ea:in_call_clips_chip" });
-    return n ? (0, l.jsx)(h.A, { channelId: t }, `clips-in-call-chip-${t}`) : (0, l.jsx)(E, {});
+var i = t(477900),
+    l = t(855986),
+    s = t(866665),
+    r = t(805251),
+    o = t(176781),
+    a = t(628983),
+    c = t(787763),
+    u = t(616356),
+    d = t(734057),
+    g = t(312809),
+    x = t(419490),
+    p = t(572164),
+    h = t(88519),
+    A = t(806931),
+    f = t(146587),
+    C = t(874566);
+function j(e) {
+    let { channelId: n } = e,
+        { marketingEnabled: t } = g.A.useConfig({ location: "autoclips_ea:in_call_clips_chip" });
+    return t ? (0, i.jsx)(h.A, { channelId: n }, `clips-in-call-chip-${n}`) : (0, i.jsx)(m, {});
 }
-function E() {
-    return (0, l.jsx)(r.m, {
-        text: x.intl.string(x.t.DJXW3G),
-        children: (0, l.jsx)("div", {
-            className: m.g,
-            children: (0, l.jsx)(i.E, {
-                type: { text: x.intl.string(x.t.pCMkDb) },
+function m() {
+    return (0, i.jsx)(s.m, {
+        text: f.intl.string(f.t.DJXW3G),
+        children: (0, i.jsx)("div", {
+            className: C.g,
+            children: (0, i.jsx)(r.E, {
+                type: { text: f.intl.string(f.t.pCMkDb) },
                 variant: "secondary",
-                icon: a.ClipsIcon,
+                icon: o.ClipsIcon,
             }),
         }),
     });
 }
-n.d(
-    t,
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let { channelId: t } = e,
-                n = (0, s.bG)([d.A], () => d.A.getChannel(t)?.isGuildStageVoice() ?? !1, [t]),
-                r = (0, s.bG)([u.A, o.A, g.Ay, c.Ay], () => {
-                    if (null == t) return !1;
+            let { channelId: n } = e,
+                t = (0, l.bG)([d.A], () => d.A.getChannel(n)?.isGuildStageVoice() ?? !1, [n]),
+                s = (0, l.bG)([u.A, a.A, x.Ay, c.Ay], () => {
+                    if (null == n) return !1;
                     let e = u.A.getCurrentUserActiveStream(),
-                        n = c.Ay.getVisibleGame()?.windowHandle;
+                        t = c.Ay.getVisibleGame()?.windowHandle;
                     return (
-                        (!!(0, f.T)() && (null != e || null != n)) ||
-                        o.A.getParticipants(t).some(
-                            (e) => e.type === p.lp.USER && g.Ay.isClipsEnabledForUser(e.user.id),
+                        (!!(0, p.T)() && (null != e || null != t)) ||
+                        a.A.getParticipants(n).some(
+                            (e) => e.type === A.lp.USER && x.Ay.isClipsEnabledForUser(e.user.id),
                         )
                     );
                 }),
-                i = (0, h.y)(t);
-            return n ? null : i && null != t ? (0, l.jsx)(C, { channelId: t }) : r ? (0, l.jsx)(E, {}) : null;
+                r = (0, h.y)(n);
+            return t ? null : r && null != n ? (0, i.jsx)(j, { channelId: n }) : s ? (0, i.jsx)(m, {}) : null;
         },
     },
 );

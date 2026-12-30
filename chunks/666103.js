@@ -4,8 +4,8 @@ var i = n(855986),
     r = n(640631),
     s = n(626584),
     a = n(734057),
-    o = n(596344),
-    u = n(432005),
+    u = n(596344),
+    o = n(432005),
     d = n(383233),
     c = n(217366),
     h = n(661191);
@@ -30,7 +30,7 @@ class g {
     messageRecord(e) {
         let t = this.messages.get(e);
         return (
-            null == t || null == t.message || t.message instanceof d.Ay || (t.message = (0, u.rh)(t.message)),
+            null == t || null == t.message || t.message instanceof d.Ay || (t.message = (0, o.rh)(t.message)),
             t?.message ?? null
         );
     }
@@ -53,7 +53,7 @@ class g {
         let t = e.channel_id,
             n = this.messages.get(t);
         if (n?.message?.id !== e.id) return;
-        let i = n.message instanceof d.Ay ? (0, u.IU)(n.message, e) : (0, u.SP)(n.message, e);
+        let i = n.message instanceof d.Ay ? (0, o.IU)(n.message, e) : (0, o.SP)(n.message, e);
         this.messages.set(t, { ...n, message: i });
     }
     delete(e) {
@@ -63,7 +63,7 @@ class g {
 let f = new s.A("MessagePreviewStore");
 class A extends i.Ay.Store {
     initialize() {
-        this.waitFor(a.A, o.A);
+        this.waitFor(a.A, u.A);
     }
     guilds = new Map();
     generation = 0;
@@ -118,7 +118,7 @@ class A extends i.Ay.Store {
     handleMessageDelete(e) {
         let t = e.guildId ?? null;
         if (this.data(t)?.messageId(e.channelId) === e.id) {
-            let n = o.A.getMessages(e.channelId),
+            let n = u.A.getMessages(e.channelId),
                 i = n.hasMoreAfter ? null : n.last();
             null != i ? this.data(t).put(e.channelId, i, this.generation) : this.data(t).delete(e.channelId);
         }

@@ -14,10 +14,10 @@ n.d(
                 a = l.useCallback(() => {
                     null != e.current && e.current.play("all");
                 }, []),
-                o = l.useCallback(() => {
+                u = l.useCallback(() => {
                     null != e.current && e.current.stopIfPlaying("all");
                 }, []),
-                u = l.useCallback(
+                o = l.useCallback(
                     (t) =>
                         (0, i.jsx)(r.P, {
                             ...t,
@@ -28,11 +28,11 @@ n.d(
                     [],
                 );
             return {
-                events: { onClick: t, onMouseEnter: a, onMouseLeave: o },
+                events: { onClick: t, onMouseEnter: a, onMouseLeave: u },
                 play: t,
                 getDuration: l.useCallback(() => e.current?.getDuration(), []),
                 getCurrentFrame: l.useCallback(() => e.current?.getCurrentFrame() ?? null, []),
-                Component: u,
+                Component: o,
             };
         },
     },

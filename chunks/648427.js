@@ -4,8 +4,8 @@ var i = n(855986),
     r = n(95701),
     s = n(734057),
     a = n(696451),
-    o = n(71393);
-let u = [],
+    u = n(71393);
+let o = [],
     d = new Set(),
     c = [],
     h = new Set();
@@ -34,17 +34,17 @@ class f extends i.Ay.PersistedStore {
                   },
     ];
     initialize(e) {
-        (this.waitFor(a.Ay, o.A, s.A),
-            (u = e?.voiceChannelHistory ?? []),
+        (this.waitFor(a.Ay, u.A, s.A),
+            (o = e?.voiceChannelHistory ?? []),
             (c = e?.textChannelHistory ?? []),
-            (d = new Set([...u])),
+            (d = new Set([...o])),
             (h = new Set([...c])));
     }
     getState() {
-        return { voiceChannelHistory: u, textChannelHistory: c };
+        return { voiceChannelHistory: o, textChannelHistory: c };
     }
     getVoiceChannelHistory() {
-        return u;
+        return o;
     }
     getTextChannelHistory() {
         return c;
@@ -52,13 +52,13 @@ class f extends i.Ay.PersistedStore {
 }
 let A = new f(l.h, {
     POST_CONNECTION_OPEN: function () {
-        ((d = new Set([...u])), (h = new Set([...c])));
+        ((d = new Set([...o])), (h = new Set([...c])));
     },
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
         if (null == t || !s.A.getChannel(t)?.isVocal()) return !1;
-        let n = g({ channelId: t, history: u, historySet: d });
-        return ((u = n.history), (d = n.historySet), n.didChange);
+        let n = g({ channelId: t, history: o, historySet: d });
+        return ((o = n.history), (d = n.historySet), n.didChange);
     },
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;

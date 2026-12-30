@@ -1,63 +1,63 @@
-var l = n(598748),
-    u = n(142288),
-    a = n(951178),
-    r = n(696645),
-    i = n(373677);
+var l = t(598748),
+    u = t(142288),
+    a = t(951178),
+    r = t(696645),
+    i = t(373677);
 let o = {
     frame: (e) => e.hasFrame,
     widget: (e) => e.hasProfileWidget,
     overlay: (e) => !0 === e.hasOverlay,
     bot: (e) => !0 === e.hasBotDm,
 };
-function d(e) {
-    let { installScope: t, previewReady: n, integrationInstalled: l, botPermissionsChanged: u } = e;
-    return !!n && null != l && (!!u || ("user" !== t && !l));
+function s(e) {
+    let { installScope: n, previewReady: t, integrationInstalled: l, botPermissionsChanged: u } = e;
+    return !!t && null != l && (!!u || ("user" !== n && !l));
 }
-n.d(
-    t,
+t.d(
+    n,
     {},
     {
-        P5: function (e, t) {
-            let { legacy: n, widgetResolvable: l, botDmResolvable: u } = t;
+        P5: function (e, n) {
+            let { legacy: t, widgetResolvable: l, botDmResolvable: u } = n;
             return null == e || 0 === e.length
-                ? n
+                ? t
                 : {
                       hasFrame: (0, i.Hc)(e),
                       hasProfileWidget: l && e.includes(a.q7.PROFILE_WIDGET),
                       hasBotDm: u && (e.includes(a.q7.BOT) || e.includes(a.q7.APPLICATION_COMMANDS)),
                   };
         },
-        Qg: d,
-        Qs: function (e, t) {
-            return null != e && t.modes.includes(e) ? e : t.defaultMode;
+        Qg: s,
+        Qs: function (e, n) {
+            return null != e && n.modes.includes(e) ? e : n.defaultMode;
         },
         Xm: function (e) {
-            let t = r.N.filter((t) => o[t](e));
+            let n = r.N.filter((n) => o[n](e));
             return {
-                modes: t,
-                defaultMode: t[0] ?? null,
-                showModeSwitch: t.length > 1,
+                modes: n,
+                defaultMode: n[0] ?? null,
+                showModeSwitch: n.length > 1,
                 profileState: (function (e) {
-                    let { installScope: t, ownerAuthorizationRevoked: n, testAppAuthorizationMissing: l } = e;
-                    return "user" === t && !0 === n
+                    let { installScope: n, ownerAuthorizationRevoked: t, testAppAuthorizationMissing: l } = e;
+                    return "user" === n && !0 === t
                         ? "unavailable-authorization-revoked"
-                        : "guild" === t && !0 === l
+                        : "guild" === n && !0 === l
                           ? "unavailable-not-authorized"
                           : "available";
                 })(e),
             };
         },
-        aN: function (e, t) {
-            return "bot" === e && d({ ...t, botPermissionsChanged: !1 });
+        aN: function (e, n) {
+            return "bot" === e && s({ ...n, botPermissionsChanged: !1 });
         },
         yZ: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-                t = (0, u.n7)(e),
-                n = null != e[l.m.MINI_PROFILE];
-            return { hasMainCard: t, hasPopoutCard: n, hasAny: t || n };
+                n = (0, u.n7)(e),
+                t = null != e[l.m.MINI_PROFILE];
+            return { hasMainCard: n, hasPopoutCard: t, hasAny: n || t };
         },
-        yf: function (e, t) {
-            return ("frame" === t && e.modes.includes("frame")) || 0 === e.modes.length;
+        yf: function (e, n) {
+            return ("frame" === n && e.modes.includes("frame")) || 0 === e.modes.length;
         },
     },
 );

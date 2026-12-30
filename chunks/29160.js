@@ -3,12 +3,12 @@ var i = n(477900),
     r = n(503698),
     s = n.n(r),
     a = n(433664);
-class o extends l.PureComponent {
+class u extends l.PureComponent {
     static defaultProps = { tag: "div", forceHover: !1 };
     render() {
-        let { tag: e, children: t, hoverText: n, className: l, forceHover: r, ...o } = this.props;
+        let { tag: e, children: t, hoverText: n, className: l, forceHover: r, ...u } = this.props;
         return (0, i.jsxs)("div", {
-            ...o,
+            ...u,
             className: s()(l, a.oM, { [a.r9]: null == n, [a.EE]: r }),
             children: [
                 (0, i.jsx)(e, { className: a.yo, children: n }),
@@ -17,4 +17,4 @@ class o extends l.PureComponent {
         });
     }
 }
-n.d(t, {}, { A: o });
+n.d(t, {}, { A: u });

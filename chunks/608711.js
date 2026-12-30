@@ -1,4 +1,4 @@
-t.exports = {
+o.exports = {
     TE: "chat_ElNoP4",
     JX: "chatBody_ElNoP4",
     NJ: "statusSlot_ElNoP4",

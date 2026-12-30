@@ -3,8 +3,8 @@ var i,
     r = n(855986),
     s = n(738566),
     a = n(24898),
-    o = n(833473),
-    u = n(731854),
+    u = n(833473),
+    o = n(731854),
     d =
         (((i = {}).HIDDEN = "HIDDEN"),
         (i.AVAILABLE = "AVAILABLE"),
@@ -19,22 +19,22 @@ n.d(
     {
         Ay: function (e) {
             let { enabled: t } = s.A.useConfig({ location: e }),
-                { supported: n, status: i } = (0, r.cf)([a.Ay, o.A], () => ({
-                    supported: a.Ay.supports(u.O5.SPATIAL_AUDIO),
-                    status: o.A.getSpatialAudioStatus(),
+                { supported: n, status: i } = (0, r.cf)([a.Ay, u.A], () => ({
+                    supported: a.Ay.supports(o.O5.SPATIAL_AUDIO),
+                    status: u.A.getSpatialAudioStatus(),
                 }));
             return l.useMemo(
                 () =>
                     (function (e, t) {
                         if (!e) return "HIDDEN";
                         switch (t) {
-                            case u.D1.MONO_OUTPUT:
+                            case o.D1.MONO_OUTPUT:
                                 return "BLOCKED_MONO_OUTPUT";
-                            case u.D1.INIT_FAILED:
+                            case o.D1.INIT_FAILED:
                                 return "BLOCKED_INIT_FAILED";
-                            case u.D1.HRTF_FAILED:
+                            case o.D1.HRTF_FAILED:
                                 return "BLOCKED_HRTF_FAILED";
-                            case u.D1.MIX_TIMEOUT:
+                            case o.D1.MIX_TIMEOUT:
                                 return "BLOCKED_MIX_TIMEOUT";
                             default:
                                 return "AVAILABLE";

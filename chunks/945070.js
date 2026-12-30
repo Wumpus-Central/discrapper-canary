@@ -1,4 +1,4 @@
-n.d(t, { A: () => W });
+n.d(t, { A: () => G });
 var r = n(477900),
     o = n(582128),
     a = n(404938),
@@ -8,16 +8,16 @@ var r = n(477900),
     _ = n(307301),
     c = n(150934),
     d = n(192308),
-    u = n(485389),
-    p = n(586335),
+    p = n(485389),
+    u = n(586335),
     m = n(158390),
     g = n(620632),
     h = n(73153),
     x = n(152007),
-    f = n(736130),
-    C = n(734057),
-    v = n(287809),
-    b = n(661191),
+    C = n(736130),
+    f = n(734057),
+    b = n(287809),
+    v = n(661191),
     A = n(396055),
     I = n(385703),
     y = n(652215);
@@ -48,12 +48,12 @@ function S(e) {
 var T = n(151754),
     L = n.n(T),
     j = n(855986),
-    E = n(47167),
-    D = n(576705),
-    R = n(994500),
-    N = n(42409);
-let B = "add-channel";
-function G(e) {
+    D = n(47167),
+    B = n(576705),
+    E = n(994500),
+    R = n(42409);
+let N = "add-channel";
+function W(e) {
     let { initialChannelId: t, ...n } = e,
         {
             options: d,
@@ -61,13 +61,13 @@ function G(e) {
             setChannelId: T,
         } = (function (e) {
             let t = (0, j.bG)(
-                    [C.A, D.A, v.default, R.A, I.A],
+                    [f.A, B.A, b.default, E.A, I.A],
                     () =>
                         I.A.getChannels().flatMap((e) => {
                             let { channelId: t } = e,
-                                n = C.A.getChannel(t);
-                            return null != n && D.A.can(y.xBc.VIEW_CHANNEL, n)
-                                ? [{ id: t, value: t, label: `#${(0, E.m1)(n, v.default, R.A)}` }]
+                                n = f.A.getChannel(t);
+                            return null != n && B.A.can(y.xBc.VIEW_CHANNEL, n)
+                                ? [{ id: t, value: t, label: `#${(0, D.m1)(n, b.default, E.A)}` }]
                                 : [];
                         }),
                     [],
@@ -77,12 +77,12 @@ function G(e) {
                 a = t.some((e) => e.value === n) ? n : (t[0]?.value ?? null);
             return { options: t, selectedChannelId: a, setChannelId: r };
         })(t),
-        [G, W] = o.useState(!1),
+        [W, G] = o.useState(!1),
         {
-            running: P,
-            progress: M,
-            summary: O,
-            startImport: F,
+            running: M,
+            progress: P,
+            summary: F,
+            startImport: O,
             cancelImport: Q,
             close: q,
         } = (function (e) {
@@ -117,18 +117,18 @@ function G(e) {
                                 c = { imported: 0, checked: 0, pages: 0, waiting: !1 };
                             if (k) return { ...c, status: "busy" };
                             let d =
-                                ((o = v.default.getCurrentUser()?.id),
+                                ((o = b.default.getCurrentUser()?.id),
                                 (a = I.A.getChannels().find((e) => e.channelId === i)),
-                                (0, u.L)() && null != o && null != a && null != C.A.getChannel(i)
+                                (0, p.L)() && null != o && null != a && null != f.A.getChannel(i)
                                     ? { userId: o, guildId: a.guildId }
                                     : null);
                             if (null == d) return { ...c, status: "failed" };
-                            let { guildId: p, userId: w } = d;
+                            let { guildId: u, userId: w } = d;
                             k = !0;
                             let S = (function (e, t) {
                                     let { channelId: n, guildId: r, userId: o, signal: a, progress: i } = e;
                                     function l() {
-                                        return (0, u.L)() && v.default.getCurrentUser()?.id === o;
+                                        return (0, p.L)() && b.default.getCurrentUser()?.id === o;
                                     }
                                     let s = new Set();
                                     return {
@@ -147,11 +147,11 @@ function G(e) {
                                             return t({ ...i });
                                         },
                                     };
-                                })({ channelId: i, guildId: p, userId: w, signal: l, progress: c }, s),
-                                { currentAccount: T, stopped: L, imported: j, backoff: E, report: D } = S,
+                                })({ channelId: i, guildId: u, userId: w, signal: l, progress: c }, s),
+                                { currentAccount: T, stopped: L, imported: j, backoff: D, report: B } = S,
+                                E = !1,
                                 R = !1,
-                                N = !1,
-                                B = (function (e) {
+                                N = (function (e) {
                                     let { progress: t, report: n, signal: r, stopped: o, backoff: a } = e,
                                         i = 0;
                                     return async function (e, l) {
@@ -209,7 +209,7 @@ function G(e) {
                                     let t;
                                     for (let n = 0; n < 5 && !L(); n++)
                                         try {
-                                            let r = await B(
+                                            let r = await N(
                                                 e
                                                     ? y.Rsh.MY_ARCHIVED_THREADS(i)
                                                     : y.Rsh.ALL_ARCHIVED_THREADS(i, "public"),
@@ -255,7 +255,7 @@ function G(e) {
                                                                 let { id: t } = e;
                                                                 return s.has(t);
                                                             })
-                                                            .map(f.A),
+                                                            .map(C.A),
                                                     }),
                                                     (0, A.Rt)(
                                                         l.map((e) => ({
@@ -264,9 +264,9 @@ function G(e) {
                                                             private: e.type === y.rbe.PRIVATE_THREAD,
                                                             guildId: a,
                                                             parentId: o,
-                                                            createdAt: b.default.extractTimestamp(e.id),
+                                                            createdAt: v.default.extractTimestamp(e.id),
                                                             lastSeenAt: Date.now(),
-                                                            lastActivityAt: b.default.extractTimestamp(
+                                                            lastActivityAt: v.default.extractTimestamp(
                                                                 e.last_message_id ?? e.id,
                                                             ),
                                                             archivedAt:
@@ -282,19 +282,19 @@ function G(e) {
                                                 );
                                             })(r, e, S)))
                                                 j.add(t);
-                                            if (((c.imported = j.size), D(), !r.has_more)) break;
+                                            if (((c.imported = j.size), B(), !r.has_more)) break;
                                             let o = r.threads[r.threads.length - 1],
                                                 a = e ? o?.id : o?.thread_metadata?.archive_timestamp;
                                             if (null == a || a === t || n + 1 === 5) {
-                                                R = !0;
+                                                E = !0;
                                                 break;
                                             }
                                             t = a;
                                         } catch {
-                                            N = !0;
+                                            R = !0;
                                             break;
                                         }
-                                    if (N) break;
+                                    if (R) break;
                                 }
                                 return (
                                     T() && j.size > 0 && _?.([...j]),
@@ -303,20 +303,20 @@ function G(e) {
                                         waiting: !1,
                                         status:
                                             ((t = L()),
-                                            (n = N),
-                                            (r = R),
+                                            (n = R),
+                                            (r = E),
                                             t ? "cancelled" : n ? "failed" : r ? "limited" : "complete"),
                                     }
                                 );
                             } finally {
-                                (E.cancel(), (k = !1));
+                                (D.cancel(), (k = !1));
                             }
                         })({
                             channelId: e,
                             signal: o.signal,
                             onImported: r
                                 ? (e) => {
-                                      for (let t of e) (0, N.wB)(t);
+                                      for (let t of e) (0, R.wB)(t);
                                   }
                                 : void 0,
                             onProgress: (e) => {
@@ -339,13 +339,13 @@ function G(e) {
         onClose: q,
         title: "Import archived threads",
         actions: [
-            { text: P ? "Cancel import" : "Close", variant: "secondary", onClick: P ? Q : q },
+            { text: M ? "Cancel import" : "Close", variant: "secondary", onClick: M ? Q : q },
             {
                 text: "Import archived threads",
                 variant: "primary",
-                disabled: P || null == w,
-                loading: P,
-                onClick: () => F(w, G),
+                disabled: M || null == w,
+                loading: M,
+                onClick: () => O(w, W),
             },
         ],
         children: (0, r.jsxs)(i.B, {
@@ -363,22 +363,22 @@ function G(e) {
                     clearable: !1,
                     value: w ?? void 0,
                     onSelectionChange: (e) => {
-                        e === B ? (0, p.A)(T) : T(e);
+                        e === N ? (0, u.A)(T) : T(e);
                     },
-                    options: [...d, { id: B, value: B, label: "Add channel\u2026", leading: _.PlusSmallIcon }],
-                    disabled: P,
+                    options: [...d, { id: N, value: N, label: "Add channel\u2026", leading: _.PlusSmallIcon }],
+                    disabled: M,
                 }),
                 (0, r.jsx)(c.S, {
-                    checked: G,
-                    disabled: P,
-                    onChange: W,
+                    checked: W,
+                    disabled: M,
+                    onChange: G,
                     label: "Also re-scan imported threads' history",
                 }),
-                null != M && (0, r.jsx)(S, { progress: M, summary: O }),
+                null != P && (0, r.jsx)(S, { progress: P, summary: F }),
             ],
         }),
     });
 }
-function W(e) {
-    (0, u.L)() && (0, d.qf)((t) => (0, r.jsx)(G, { ...t, initialChannelId: e }), { modalKey: "cap-archive-import" });
+function G(e) {
+    (0, p.L)() && (0, d.qf)((t) => (0, r.jsx)(W, { ...t, initialChannelId: e }), { modalKey: "cap-archive-import" });
 }

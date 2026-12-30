@@ -2,14 +2,14 @@ var r = n(582128),
     u = n(111534),
     a = n(11678),
     l = n(754027),
-    c = n(333807);
-let o = new Map(),
+    o = n(333807);
+let c = new Map(),
     i = new Set(),
     d = 0;
 function f() {
     for (let e of ((d += 1), i)) e();
 }
-function A(e) {
+function p(e) {
     return (
         i.add(e),
         () => {
@@ -22,28 +22,28 @@ n.d(
     {},
     {
         EQ: function (e, t) {
-            let n = o.get(e);
-            (n?.frameId !== t.frameId || n.projectId !== t.projectId) && (o.set(e, t), f());
+            let n = c.get(e);
+            (n?.frameId !== t.frameId || n.projectId !== t.projectId) && (c.set(e, t), f());
         },
         lw: function (e) {
-            o.delete(e) && f();
+            c.delete(e) && f();
         },
         om: function () {
-            return r.useSyncExternalStore(A, () => d);
+            return r.useSyncExternalStore(p, () => d);
         },
         pX: function (e) {
             if (!(0, l.Q5)(e.surface)) return null;
-            let t = o.get(e.applicationId);
+            let t = c.get(e.applicationId);
             return t?.frameId === e.id ? t.projectId : null;
         },
         tX: function (e) {
             if (
                 !(0, l.Q5)(e.surface) ||
-                !(0, c.A)(e.applicationId) ||
+                !(0, o.A)(e.applicationId) ||
                 u.A.getBuilderPreviewApplicationId() === e.applicationId
             )
                 return !1;
-            let t = o.get(e.applicationId);
+            let t = c.get(e.applicationId);
             return null != t && t.frameId === e.id && !(0, a.h)(t.projectId);
         },
     },

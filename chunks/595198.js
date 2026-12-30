@@ -1,6 +1,6 @@
-var s = r(372136),
-    c = /[\\^$.*+?()[\]{}|]/g,
-    t = RegExp(c.source);
-p.exports = function (p) {
-    return (p = s(p)) && t.test(p) ? p.replace(c, "\\$&") : p;
+var r = n(372136),
+    i = /[\\^$.*+?()[\]{}|]/g,
+    a = RegExp(i.source);
+e.exports = function (e) {
+    return (e = r(e)) && a.test(e) ? e.replace(i, "\\$&") : e;
 };

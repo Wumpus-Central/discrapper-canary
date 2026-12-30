@@ -1,11 +1,11 @@
-t(321073);
-var n = t(381849),
-    r = t(5377),
-    a = t(215380),
-    i = t(146587);
+l(321073);
+var n = l(381849),
+    r = l(5377),
+    a = l(215380),
+    i = l(146587);
 function s(e) {
-    let l = Date.parse(e);
-    return Number.isNaN(l) ? null : l;
+    let t = Date.parse(e);
+    return Number.isNaN(t) ? null : t;
 }
 function u(e) {
     return (0, r.i$)(new Date(e), "LT");
@@ -14,147 +14,147 @@ function o(e) {
     return (0, r.i$)(new Date(e), "LLL");
 }
 function d(e) {
-    let l = new Date(e);
-    return (l.setHours(0, 0, 0, 0), l.getTime());
+    let t = new Date(e);
+    return (t.setHours(0, 0, 0, 0), t.getTime());
 }
 function c(e) {
-    let l = e
+    let t = e
         .replace(/^(Build|Turn):\s*/, "")
         .replace(/\s+/g, " ")
         .trim();
-    return "" === l || "Deploy" === l
+    return "" === t || "Deploy" === t
         ? null
-        : /^Restore version [0-9a-f]{7,40}$/.test(l) || "Already at this version" === l
+        : /^Restore version [0-9a-f]{7,40}$/.test(t) || "Already at this version" === t
           ? i.intl.string(a.default.Vk8vB1)
-          : l;
+          : t;
 }
 function f(e) {
     return i.intl.string("preview" === e ? a.default.Ebk40C : a.default.S65Rv3);
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
         FA: function (e) {
             return e.previewSha ?? e.entries[0]?.sha ?? null;
         },
         K1: f,
-        KA: function (e, l) {
-            return { shown: l ? e : e.slice(0, 3), collapsible: e.length > 3 };
+        KA: function (e, t) {
+            return { shown: t ? e : e.slice(0, 3), collapsible: e.length > 3 };
         },
-        Nc: function (e, l) {
-            let t = o(l);
+        Nc: function (e, t) {
+            let l = o(t);
             return "stable" === e
                 ? {
                       title: i.intl.string(a.default.G9wD92),
-                      body: i.intl.formatToPlainString(a.default.vyxJO8, { time: t }),
+                      body: i.intl.formatToPlainString(a.default.vyxJO8, { time: l }),
                       confirmText: i.intl.string(a.default.kap49k),
                       critical: !0,
                   }
                 : {
                       title: i.intl.string(a.default.rR8rgj),
-                      body: i.intl.formatToPlainString(a.default.KfgzUO, { environment: f(e), time: t }),
+                      body: i.intl.formatToPlainString(a.default.KfgzUO, { environment: f(e), time: l }),
                       confirmText: i.intl.string(a.default.XfeFw5),
                       critical: !1,
                   };
         },
         T4: function (e) {
-            let l = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-                t = (function (e) {
-                    let l = c(e);
-                    if (null == l) {
+            let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+                l = (function (e) {
+                    let t = c(e);
+                    if (null == t) {
                         let e = i.intl.string(a.default.sFC5fT);
                         return { short: e, full: e };
                     }
-                    return { short: l.length > 90 ? `${l.slice(0, 89).trimEnd()}\u{2026}` : l, full: l };
+                    return { short: t.length > 90 ? `${t.slice(0, 89).trimEnd()}\u{2026}` : t, full: t };
                 })(e);
-            return l
+            return t
                 ? {
-                      short: i.intl.formatToPlainString(a.default.Z4n6LX, { title: t.short }),
-                      full: i.intl.formatToPlainString(a.default.Z4n6LX, { title: t.full }),
+                      short: i.intl.formatToPlainString(a.default.Z4n6LX, { title: l.short }),
+                      full: i.intl.formatToPlainString(a.default.Z4n6LX, { title: l.full }),
                   }
-                : t;
+                : l;
         },
         YD: s,
         ag: c,
-        fd: function (e, l, t) {
+        fd: function (e, t, l) {
             let n = s(e.createdAt),
-                r = t?.nowMs ?? Date.now(),
-                c = t?.sharedDatabase ?? !1,
+                r = l?.nowMs ?? Date.now(),
+                c = l?.sharedDatabase ?? !1,
                 f =
                     null != n
-                        ? (function (e, l) {
-                              let t = u(e),
+                        ? (function (e, t) {
+                              let l = u(e),
                                   n = d(e),
-                                  r = d(l);
-                              if (n === r) return `${i.intl.string(a.default.CADyoV)}, ${t}`;
+                                  r = d(t);
+                              if (n === r) return `${i.intl.string(a.default.CADyoV)}, ${l}`;
                               let s = new Date(r);
                               if ((s.setDate(s.getDate() - 1), n === s.getTime()))
-                                  return `${i.intl.string(a.default.mghe4b)}, ${t}`;
-                              let o = new Date(e).getFullYear() === new Date(l).getFullYear(),
+                                  return `${i.intl.string(a.default.mghe4b)}, ${l}`;
+                              let o = new Date(e).getFullYear() === new Date(t).getFullYear(),
                                   c = new Date(e).toLocaleDateString(i.intl.currentLocale, {
                                       month: "short",
                                       day: "numeric",
                                       year: o ? void 0 : "numeric",
                                   });
-                              return `${c}, ${t}`;
+                              return `${c}, ${l}`;
                           })(n, r)
                         : null,
                 m = null != n ? o(n) : null,
-                { title: g, kind: h } = (function (e, l, t) {
+                { title: h, kind: g } = (function (e, t, l) {
                     switch (e.origin) {
                         case "auto_deploy": {
-                            let n = (function (e, l) {
-                                    if (l) {
+                            let n = (function (e, t) {
+                                    if (t) {
                                         if ("stable" === e.deployEnvironment) return i.intl.string(a.default["4TpI2y"]);
                                         if ("preview" === e.deployEnvironment) return i.intl.string(a.default.NdyxPu);
                                     }
                                     return i.intl.string(a.default.kOm6hN);
-                                })(e, t),
-                                r = null != e.sourceSha ? l.get(e.sourceSha) : void 0;
-                            if (null != r && "" !== r) return { title: r, kind: t ? n : null };
+                                })(e, l),
+                                r = null != e.sourceSha ? t.get(e.sourceSha) : void 0;
+                            if (null != r && "" !== r) return { title: r, kind: l ? n : null };
                             return { title: n, kind: null };
                         }
                         case "undo":
                             return { title: i.intl.string(a.default.VjJT5R), kind: null };
                         default: {
-                            let l = e.label.trim();
-                            if ("" === l || "Manual restore point" === l)
+                            let t = e.label.trim();
+                            if ("" === t || "Manual restore point" === t)
                                 return { title: i.intl.string(a.default.NBvxo0), kind: null };
-                            return { title: l, kind: i.intl.string(a.default.wVzCFS) };
+                            return { title: t, kind: i.intl.string(a.default.wVzCFS) };
                         }
                     }
-                })(e, l, c);
+                })(e, t, c);
             return {
-                title: g,
+                title: h,
                 time: f,
                 fullTime: m,
                 restoreToMs: e.expired ? null : n,
-                detail: [f, h].filter((e) => null != e).join(" \xb7 "),
+                detail: [f, g].filter((e) => null != e).join(" \xb7 "),
             };
         },
         lG: function (e) {
-            let l = s(e);
-            return null == l
+            let t = s(e);
+            return null == t
                 ? { relative: null, absolute: null }
                 : {
                       relative: (0, n.WR)({
-                          seconds: Math.max(0, Math.round((Date.now() - l) / 1e3)),
+                          seconds: Math.max(0, Math.round((Date.now() - t) / 1e3)),
                           getFormatter: n._e,
                       }),
-                      absolute: (0, r.i$)(new Date(l), "LLL"),
+                      absolute: (0, r.i$)(new Date(t), "LLL"),
                   };
         },
         nY: u,
-        u4: function (e, l) {
-            return l
+        u4: function (e, t) {
+            return t
                 ? i.intl.string(a.default.h3WBgO)
                 : i.intl.string("preview" === e ? a.default.cjJdqL : a.default.yLsAhA);
         },
-        v9: function (e, l, t) {
+        v9: function (e, t, l) {
             let n = [];
             for (let r of e) {
-                let e = l(r),
+                let e = t(r),
                     s = null == e ? "unknown" : String(d(e)),
                     u = n[n.length - 1];
                 null != u && u.key === s
@@ -164,37 +164,37 @@ t.d(
                           label:
                               null == e
                                   ? null
-                                  : (function (e, l) {
-                                        let t = d(e),
-                                            n = d(l);
-                                        if (t === n) return i.intl.string(a.default.CADyoV);
+                                  : (function (e, t) {
+                                        let l = d(e),
+                                            n = d(t);
+                                        if (l === n) return i.intl.string(a.default.CADyoV);
                                         let r = new Date(n);
-                                        if ((r.setDate(r.getDate() - 1), t === r.getTime()))
+                                        if ((r.setDate(r.getDate() - 1), l === r.getTime()))
                                             return i.intl.string(a.default.mghe4b);
-                                        let s = new Date(e).getFullYear() === new Date(l).getFullYear();
+                                        let s = new Date(e).getFullYear() === new Date(t).getFullYear();
                                         return new Date(e).toLocaleDateString(i.intl.currentLocale, {
                                             weekday: "long",
                                             month: "long",
                                             day: "numeric",
                                             year: s ? void 0 : "numeric",
                                         });
-                                    })(e, t),
+                                    })(e, l),
                           items: [r],
                       });
             }
             return n;
         },
-        y0: function (e, l) {
-            let t = null;
-            for (let n of l)
+        y0: function (e, t) {
+            let l = null;
+            for (let n of t)
                 "auto_deploy" === n.origin &&
                     "preview" === n.environment &&
                     "preview" === n.deployEnvironment &&
                     n.sourceSha === e.sha &&
                     !n.expired &&
-                    (null == t || n.createdAt < t.createdAt) &&
-                    (t = n);
-            return t;
+                    (null == l || n.createdAt < l.createdAt) &&
+                    (l = n);
+            return l;
         },
     },
 );

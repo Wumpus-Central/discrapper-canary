@@ -13,10 +13,10 @@ n.d(
     {},
     {
         A: function (e) {
-            let { ref: t, threadId: n, count: d, collapsed: u = !1, compact: p, onToggle: m, children: g } = e,
+            let { ref: t, threadId: n, count: d, collapsed: p = !1, compact: u, onToggle: m, children: g } = e,
                 h = (0, r.jsxs)(r.Fragment, {
                     children: [
-                        (0, r.jsx)(l.A, { expanded: !u, className: _.OW }),
+                        (0, r.jsx)(l.A, { expanded: !p, className: _.OW }),
                         (0, r.jsxs)(o.E, {
                             variant: "body-xs/medium",
                             color: "text-muted",
@@ -33,18 +33,18 @@ n.d(
                         ? (0, r.jsx)("div", { className: _.AD, children: h })
                         : (0, r.jsx)(a.D, {
                               className: _.AD,
-                              "aria-expanded": !u,
+                              "aria-expanded": !p,
                               "aria-label": `${d} ${s.cp.toLowerCase()}`,
                               onClick: m,
                               children: h,
                           }),
-                    u
+                    p
                         ? null
                         : (0, r.jsxs)("ul", {
                               className: `${c.k} ${_.Ge}`,
                               role: "group",
                               "aria-label": s.cp,
-                              children: [(0, r.jsx)(i.qG, { lastRowExtraHeight: 16 * !p }), g],
+                              children: [(0, r.jsx)(i.qG, { lastRowExtraHeight: 16 * !u }), g],
                           }),
                 ],
             });

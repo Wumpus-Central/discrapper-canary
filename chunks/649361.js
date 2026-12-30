@@ -1,175 +1,175 @@
-var r = n(477900),
-    o = n(582128),
-    a = n(503698),
-    i = n.n(a),
-    l = n(855986),
-    s = n(778712),
-    _ = n(97808),
-    c = n(834730),
-    d = n(140735),
-    u = n(866665),
-    p = n(939249),
-    m = n(342296),
-    g = n(427262),
-    h = n(372423),
-    x = n(29630),
-    f = n(437093),
-    C = n(723678),
-    v = n(215380),
-    b = n(146587),
-    A = n(497147);
-let I = { sm: s._3.SIZE_16, md: s._3.SIZE_24 };
-function y(e) {
+var n = l(477900),
+    r = l(582128),
+    i = l(503698),
+    a = l.n(i),
+    s = l(855986),
+    u = l(778712),
+    d = l(97808),
+    o = l(834730),
+    c = l(140735),
+    f = l(866665),
+    p = l(939249),
+    m = l(342296),
+    A = l(427262),
+    g = l(372423),
+    h = l(29630),
+    x = l(437093),
+    v = l(723678),
+    j = l(215380),
+    I = l(146587),
+    y = l(497147);
+let b = { sm: u._3.SIZE_16, md: u._3.SIZE_24 };
+function _(e) {
     let {
             users: t,
-            projectId: n,
-            guildId: a,
-            size: l = "md",
-            maxAvatars: u = 4,
+            projectId: l,
+            guildId: i,
+            size: s = "md",
+            maxAvatars: f = 4,
             interactive: p = !0,
             presenceByUserId: m,
-            ariaLabel: g,
-            className: h,
+            ariaLabel: A,
+            className: g,
         } = e,
-        x = o.useRef(null),
-        [f, C] = o.useState(0),
-        y = o.useCallback((e) => {
-            C((t) => Math.max(0, t + (e ? 1 : -1)));
+        h = r.useRef(null),
+        [x, v] = r.useState(0),
+        _ = r.useCallback((e) => {
+            v((t) => Math.max(0, t + (e ? 1 : -1)));
         }, []),
-        w = Math.max(1, u),
-        S = t.length > w ? t.slice(0, w - 1) : t,
-        T = S.map((e) => e.id).join(",");
+        E = Math.max(1, f),
+        P = t.length > E ? t.slice(0, E - 1) : t,
+        N = P.map((e) => e.id).join(",");
     if (
-        (o.useEffect(() => {
-            let e = x.current?.getAnimations?.({ subtree: !0 });
+        (r.useEffect(() => {
+            let e = h.current?.getAnimations?.({ subtree: !0 });
             if (null != e && 0 !== e.length) for (let t of e) t.currentTime = 0;
-        }, [T]),
+        }, [N]),
         0 === t.length)
     )
         return null;
-    let L = I[l],
-        j = t.length - S.length,
-        E = g ?? (p ? b.intl.string(v.default.pQZqMA) : void 0);
-    return (0, r.jsxs)("div", {
-        ref: x,
-        className: i()(A.WM, "sm" === l && A.g3, h),
-        "data-paused": f > 0 ? "true" : void 0,
-        role: null != E ? "group" : void 0,
-        "aria-label": E,
-        "aria-hidden": null == E || void 0,
+    let S = b[s],
+        T = t.length - P.length,
+        R = A ?? (p ? I.intl.string(j.default.pQZqMA) : void 0);
+    return (0, n.jsxs)("div", {
+        ref: h,
+        className: a()(y.WM, "sm" === s && y.g3, g),
+        "data-paused": x > 0 ? "true" : void 0,
+        role: null != R ? "group" : void 0,
+        "aria-label": R,
+        "aria-hidden": null == R || void 0,
         children: [
-            S.map((e) =>
-                (0, r.jsx)(
+            P.map((e) =>
+                (0, n.jsx)(
                     "div",
                     {
-                        className: A.h$,
+                        className: y.h$,
                         children: p
-                            ? (0, r.jsx)(k, {
-                                  projectId: n,
+                            ? (0, n.jsx)(C, {
+                                  projectId: l,
                                   user: e,
-                                  guildId: a,
-                                  avatarSize: L,
+                                  guildId: i,
+                                  avatarSize: S,
                                   previewActivity: m?.get(e.id) ?? null,
-                                  onProfileOpenChange: y,
+                                  onProfileOpenChange: _,
                               })
-                            : (0, r.jsx)(_.eu, { src: e.getAvatarURL(a, (0, s.FT)(L)), size: L, "aria-hidden": !0 }),
+                            : (0, n.jsx)(d.eu, { src: e.getAvatarURL(i, (0, u.FT)(S)), size: S, "aria-hidden": !0 }),
                     },
                     e.id,
                 ),
             ),
-            j > 0
-                ? (0, r.jsxs)(c.E, {
+            T > 0
+                ? (0, n.jsxs)(o.E, {
                       variant: "body-xs/medium",
                       color: "interactive-text-default",
-                      className: i()(A.OS, "sm" === l && A.Uj),
+                      className: a()(y.OS, "sm" === s && y.Uj),
                       children: [
-                          null != E
-                              ? (0, r.jsx)(d.A, { children: b.intl.formatToPlainString(b.t.RGr9tj, { count: j }) })
+                          null != R
+                              ? (0, n.jsx)(c.A, { children: I.intl.formatToPlainString(I.t.RGr9tj, { count: T }) })
                               : null,
-                          (0, r.jsx)("span", { "aria-hidden": !0, children: j > 99 ? ">99" : `+${j}` }),
+                          (0, n.jsx)("span", { "aria-hidden": !0, children: T > 99 ? ">99" : `+${T}` }),
                       ],
                   })
                 : null,
         ],
     });
 }
-function k(e) {
-    let { projectId: t, user: n, guildId: a, avatarSize: i, previewActivity: l, onProfileOpenChange: s } = e,
-        _ = o.useRef(null);
-    return (0, r.jsx)(m.A, {
-        targetElementRef: _,
-        user: n,
-        guildId: a,
+function C(e) {
+    let { projectId: t, user: l, guildId: i, avatarSize: a, previewActivity: s, onProfileOpenChange: u } = e,
+        d = r.useRef(null);
+    return (0, n.jsx)(m.A, {
+        targetElementRef: d,
+        user: l,
+        guildId: i,
         position: "bottom",
         clickTrap: !0,
         renderPreviewActivity:
-            null != t && null != l
-                ? (e) => (0, r.jsx)(f.A, { projectId: t, user: n, activity: l, isSelf: !1, onClose: e })
+            null != t && null != s
+                ? (e) => (0, n.jsx)(x.A, { projectId: t, user: l, activity: s, isSelf: !1, onClose: e })
                 : void 0,
         children: (e, t) => {
-            let { isShown: o } = t;
-            return (0, r.jsx)(w, {
-                user: n,
-                guildId: a,
-                avatarSize: i,
-                previewActivity: l,
-                buttonRef: _,
+            let { isShown: r } = t;
+            return (0, n.jsx)(E, {
+                user: l,
+                guildId: i,
+                avatarSize: a,
+                previewActivity: s,
+                buttonRef: d,
                 popoutProps: e,
-                profileOpen: o,
-                onProfileOpenChange: s,
+                profileOpen: r,
+                onProfileOpenChange: u,
             });
         },
     });
 }
-function w(e) {
+function E(e) {
     let {
         user: t,
-        guildId: n,
-        avatarSize: a,
-        previewActivity: i,
-        buttonRef: l,
-        popoutProps: c,
-        profileOpen: d,
+        guildId: l,
+        avatarSize: i,
+        previewActivity: a,
+        buttonRef: s,
+        popoutProps: o,
+        profileOpen: c,
         onProfileOpenChange: m,
     } = e;
-    o.useEffect(() => {
-        if (d) return (m(!0), () => m(!1));
-    }, [m, d]);
-    let h = (0, g.mG)(t),
-        f = null != i ? `${h}: ${(0, x.oF)(i)}` : h;
-    return (0, r.jsx)(u.m, {
-        text: d ? null : f,
+    r.useEffect(() => {
+        if (c) return (m(!0), () => m(!1));
+    }, [m, c]);
+    let g = (0, A.mG)(t),
+        x = null != a ? `${g}: ${(0, h.oF)(a)}` : g;
+    return (0, n.jsx)(f.m, {
+        text: c ? null : x,
         position: "bottom",
         ariaHidden: !0,
-        children: (0, r.jsxs)(p.D, {
-            ...c,
-            innerRef: l,
-            className: A.KI,
-            "aria-label": f,
+        children: (0, n.jsxs)(p.D, {
+            ...o,
+            innerRef: s,
+            className: y.KI,
+            "aria-label": x,
             "aria-haspopup": "dialog",
-            "aria-expanded": d,
+            "aria-expanded": c,
             children: [
-                (0, r.jsx)(_.eu, { src: t.getAvatarURL(n, (0, s.FT)(a)), size: a, "aria-hidden": !0 }),
-                null != i ? (0, r.jsx)("span", { "aria-hidden": !0, className: A.tv }) : null,
+                (0, n.jsx)(d.eu, { src: t.getAvatarURL(l, (0, u.FT)(i)), size: i, "aria-hidden": !0 }),
+                null != a ? (0, n.jsx)("span", { "aria-hidden": !0, className: y.tv }) : null,
             ],
         }),
     });
 }
-n.d(
+l.d(
     t,
     {},
     {
         A: function (e) {
-            let { projectId: t, guildId: n } = e,
-                a = (0, C.Ay)(t, n),
-                i = (0, l.bG)([h.A], () => h.A.getRemoteEntries(t), [t]),
-                s = o.useMemo(() => {
+            let { projectId: t, guildId: l } = e,
+                i = (0, v.Ay)(t, l),
+                a = (0, s.bG)([g.A], () => g.A.getRemoteEntries(t), [t]),
+                u = r.useMemo(() => {
                     let e = new Map();
-                    for (let t of i) e.set(t.userId, t.activity);
+                    for (let t of a) e.set(t.userId, t.activity);
                     return e;
-                }, [i]);
-            return (0, r.jsx)(y, { users: a, projectId: t, guildId: n, presenceByUserId: s });
+                }, [a]);
+            return (0, n.jsx)(_, { users: i, projectId: t, guildId: l, presenceByUserId: u });
         },
-        n: y,
+        n: _,
     },
 );

@@ -1,7 +1,7 @@
 var i = n(582128),
     r = n(775602),
-    l = n(178630);
-let a = "data-conjure-frame-resize",
+    a = n(178630);
+let l = "data-conjure-frame-resize",
     u = "conjure-canvas-frame-resize",
     o = "[data-conjure-full-bleed-canvas]",
     s = `${o} [data-conjure-preview-full-bleed]`,
@@ -19,7 +19,7 @@ function p(e) {
     return null == n ? t : { ...t, chrome: n };
 }
 function m(e) {
-    if (!e.classList.contains(l.Gt) || null == e.closest(o)) return;
+    if (!e.classList.contains(a.Gt) || null == e.closest(o)) return;
     let t = getComputedStyle(e);
     return { borderColor: t.borderTopColor, borderRadius: t.borderTopLeftRadius, boxShadow: t.boxShadow };
 }
@@ -50,7 +50,7 @@ function v(e) {
 }
 function x(e, t, n) {
     if (r.Ay.useReducedMotion) return;
-    let i = [...e.children].filter((e) => e.classList.contains(l.hv)),
+    let i = [...e.children].filter((e) => e.classList.contains(a.hv)),
         o = [e, ...i];
     for (let e of o.flatMap((e) => e.getAnimations())) e.id === u && e.cancel();
     if (
@@ -88,10 +88,10 @@ function x(e, t, n) {
         !n)
     )
         return void e.animate([{ ...c, offset: 0 }], f);
-    e.setAttribute(a, "");
+    e.setAttribute(l, "");
     let m = e.animate([c, { width: `${d.width}px`, height: `${d.height}px` }], f);
     function g() {
-        e.getAnimations().some((e) => e.id === u) || e.removeAttribute(a);
+        e.getAnimations().some((e) => e.id === u) || e.removeAttribute(l);
     }
     (m.addEventListener("finish", g), m.addEventListener("cancel", g));
 }

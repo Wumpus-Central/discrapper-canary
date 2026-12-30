@@ -8,16 +8,16 @@ var r = n(477900),
     _ = n(32880),
     c = n(625903),
     d = n(443865),
-    u = n(290136),
-    p = n(866665),
+    p = n(290136),
+    u = n(866665),
     m = n(408278),
     g = n(366605),
     h = n(954040),
     x = n(365199),
-    f = n(770178),
-    C = n(976860),
-    v = n(17154),
-    b = n(396055),
+    C = n(770178),
+    f = n(976860),
+    b = n(17154),
+    v = n(396055),
     A = n(385703),
     I = n(772129),
     y = n(945070),
@@ -31,30 +31,30 @@ n.d(
     {
         default: function () {
             let e = (0, I.H)(),
-                t = "board" === (0, v.Ay)(),
+                t = "board" === (0, b.Ay)(),
                 [n, L] = o.useState(!1),
                 j = o.useRef(null),
-                E = o.useRef(null),
-                [D, R] = o.useState(!1);
+                D = o.useRef(null),
+                [B, E] = o.useState(!1);
             o.useLayoutEffect(() => {
-                E.current = j.current.parentElement;
+                D.current = j.current.parentElement;
             }, []);
-            let N = o.useCallback((e) => {
+            let R = o.useCallback((e) => {
                 let { contentRect: t } = e;
-                R(t.width < 256);
+                E(t.width < 256);
             }, []);
-            (0, f.g)(E, N, [], { fireOnMount: !0 });
-            let B = (0, a.bG)([A.A], () => A.A.isPinned()),
-                G = (0, a.bG)([A.A], () => "ready" === A.A.getConfigState());
+            (0, C.g)(D, R, [], { fireOnMount: !0 });
+            let N = (0, a.bG)([A.A], () => A.A.isPinned()),
+                W = (0, a.bG)([A.A], () => "ready" === A.A.getConfigState());
             return (0, r.jsxs)("div", {
                 role: "group",
                 "aria-label": "Cap actions",
                 className: T.$s,
                 ref: j,
                 children: [
-                    G &&
-                        !D &&
-                        (0, r.jsx)(p.m, {
+                    W &&
+                        !B &&
+                        (0, r.jsx)(u.m, {
                             text: "Board view",
                             children: (0, r.jsx)(m.K, {
                                 icon: s.ServerGridIcon,
@@ -63,22 +63,22 @@ n.d(
                                 "aria-label": "Board view",
                                 "aria-pressed": t,
                                 "data-cap-header-action": !0,
-                                onClick: () => (0, C.pX)((0, v.JQ)(t ? "home" : "board")),
+                                onClick: () => (0, f.pX)((0, b.JQ)(t ? "home" : "board")),
                             }),
                         }),
-                    (0, r.jsx)(p.m, {
-                        text: B ? "Unpin Cap" : "Pin Cap",
+                    (0, r.jsx)(u.m, {
+                        text: N ? "Unpin Cap" : "Pin Cap",
                         children: (0, r.jsx)(m.K, {
                             icon: g.PinIcon,
                             size: "sm",
                             variant: "icon-only",
-                            "aria-label": B ? "Unpin Cap" : "Pin Cap",
-                            "aria-pressed": B,
+                            "aria-label": N ? "Unpin Cap" : "Pin Cap",
+                            "aria-pressed": N,
                             "data-cap-header-action": !0,
-                            onClick: () => (0, b.zW)(!B),
+                            onClick: () => (0, v.zW)(!N),
                         }),
                     }),
-                    !D && (0, r.jsx)(I.A, { appearance: "icon" }),
+                    !B && (0, r.jsx)(I.A, { appearance: "icon" }),
                     (0, r.jsx)(h.Y, {
                         targetElementRef: j,
                         shouldShow: n,
@@ -94,18 +94,18 @@ n.d(
                                 onClose: o,
                                 onSelect: o,
                                 children: [
-                                    G &&
-                                        D &&
+                                    W &&
+                                        B &&
                                         (0, r.jsx)(l.rX, {
                                             children: (0, r.jsx)(l.Dr, {
                                                 id: "cap-board-view",
                                                 label: t ? "Back to chats" : "Board view",
                                                 icon: s.ServerGridIcon,
                                                 leadingAccessory: { type: "icon", icon: s.ServerGridIcon },
-                                                action: () => (0, C.pX)((0, v.JQ)(t ? "home" : "board")),
+                                                action: () => (0, f.pX)((0, b.JQ)(t ? "home" : "board")),
                                             }),
                                         }),
-                                    G &&
+                                    W &&
                                         (0, r.jsx)(l.rX, {
                                             children: (0, r.jsx)(l.Dr, {
                                                 id: "cap-import-archive",
@@ -124,7 +124,7 @@ n.d(
                                             action: () => (0, k.Ay)(),
                                         }),
                                     }),
-                                    G &&
+                                    W &&
                                         (0, r.jsx)(l.rX, {
                                             children: (0, r.jsx)(l.Dr, {
                                                 id: "cap-tour",
@@ -140,8 +140,8 @@ n.d(
                                                 id: "cap-get-help",
                                                 label: "Get help",
                                                 subtext: `Message ${e.contact.label}`,
-                                                icon: u.CircleQuestionIcon,
-                                                leadingAccessory: { type: "icon", icon: u.CircleQuestionIcon },
+                                                icon: p.CircleQuestionIcon,
+                                                leadingAccessory: { type: "icon", icon: p.CircleQuestionIcon },
                                                 action: e.onClick,
                                             }),
                                         }),
@@ -149,7 +149,7 @@ n.d(
                             });
                         },
                         children: (e) =>
-                            (0, r.jsx)(p.m, {
+                            (0, r.jsx)(u.m, {
                                 text: "Cap menu",
                                 children: (0, r.jsx)(m.K, {
                                     ...e,

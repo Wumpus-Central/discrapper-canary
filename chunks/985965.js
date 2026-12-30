@@ -1,23 +1,23 @@
-var n = t(477900);
-t(582128);
-var r = t(866665),
-    a = t(834730),
-    i = t(506111);
-t.d(
-    l,
+var n = l(477900);
+l(582128);
+var r = l(866665),
+    a = l(834730),
+    i = l(506111);
+l.d(
+    t,
     {},
     {
         A: function (e) {
-            let { purpose: l } = e;
+            let { purpose: t } = e;
             return (0, n.jsx)(r.m, {
-                text: l,
+                text: t,
                 children: (0, n.jsx)("div", {
                     className: i.X,
                     children: (0, n.jsx)(a.E, {
                         variant: "body-sm/normal",
                         color: "text-default",
                         lineClamp: 1,
-                        children: l,
+                        children: t,
                     }),
                 }),
             });

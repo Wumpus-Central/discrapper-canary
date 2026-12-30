@@ -1,40 +1,40 @@
-var i = n(477900),
+var l = n(477900),
     r = n(582128),
-    a = n(404938),
-    s = n(150934),
-    l = n(192308),
+    i = n(404938),
+    a = n(150934),
+    s = n(192308),
     o = n(817281),
-    d = n(964404),
-    u = n(146587);
-function c(e) {
-    let { onConfirm: t, onCancel: n, ...l } = e,
-        [d, c] = r.useState(!1);
+    u = n(964404),
+    c = n(146587);
+function d(e) {
+    let { onConfirm: t, onCancel: n, ...s } = e,
+        [u, d] = r.useState(!1);
     return (
         r.useEffect(() => {
-            o.Ay.updatedUnsyncedSettings({ disableEmbeddedActivityPopOutAlert: d });
-        }, [d]),
-        (0, i.jsx)(a.a, {
-            ...l,
+            o.Ay.updatedUnsyncedSettings({ disableEmbeddedActivityPopOutAlert: u });
+        }, [u]),
+        (0, l.jsx)(i.a, {
+            ...s,
             size: "md",
-            title: u.intl.string(u.t.ye21jI),
-            subtitle: u.intl.string(u.t.hbagWD),
+            title: c.intl.string(c.t.ye21jI),
+            subtitle: c.intl.string(c.t.hbagWD),
             actions: [
                 {
-                    text: u.intl.string(u.t.B8pz37),
+                    text: c.intl.string(c.t.B8pz37),
                     onClick: function () {
-                        (n?.(), l.onClose());
+                        (n?.(), s.onClose());
                     },
                     variant: "secondary",
                 },
                 {
-                    text: u.intl.string(u.t.makWn9),
+                    text: c.intl.string(c.t.makWn9),
                     onClick: function () {
-                        (t(), l.onClose());
+                        (t(), s.onClose());
                     },
                     variant: "primary",
                 },
             ],
-            actionBarInput: (0, i.jsx)(s.S, { checked: d, onChange: (e) => c(e), label: u.intl.string(u.t.wGAwOS) }),
+            actionBarInput: (0, l.jsx)(a.S, { checked: u, onChange: (e) => d(e), label: c.intl.string(c.t.wGAwOS) }),
         })
     );
 }
@@ -44,9 +44,9 @@ n.d(
     {
         A: function (e) {
             let { onConfirm: t, onCancel: n, usesPopoutContext: r = !1 } = e;
-            d.Ay.disableEmbeddedActivityPopOutAlert
+            u.Ay.disableEmbeddedActivityPopOutAlert
                 ? t()
-                : (0, l.qf)((e) => (0, i.jsx)(c, { ...e, onConfirm: t, onCancel: n }), {}, r ? "popout" : void 0);
+                : (0, s.qf)((e) => (0, l.jsx)(d, { ...e, onConfirm: t, onCancel: n }), {}, r ? "popout" : void 0);
         },
     },
 );

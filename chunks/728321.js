@@ -1,12 +1,12 @@
-var n = i(477900),
-    s = i(582128),
-    o = i(621466),
+var s = i(477900),
+    o = i(582128),
+    n = i(621466),
     r = i(855986),
     l = i(531685),
     a = i(787541),
-    c = i(600160),
-    u = i(179913);
-class p extends s.Component {
+    p = i(600160),
+    c = i(179913);
+class u extends o.Component {
     static defaultProps = { position: "top", offsetX: 0, offsetY: 0, autoInvert: !0 };
     componentDidMount() {
         let { visible: t, inlineSpecs: e } = this.props;
@@ -17,13 +17,13 @@ class p extends s.Component {
         null == t && this.show(!1);
     }
     componentDidUpdate(t) {
-        let { position: e, offsetX: i, offsetY: n, tutorialId: s, visible: o, windowSize: r } = t;
-        s !== this.props.tutorialId
-            ? a.jD(s)
-            : (o !== this.props.visible ||
+        let { position: e, offsetX: i, offsetY: s, tutorialId: o, visible: n, windowSize: r } = t;
+        o !== this.props.tutorialId
+            ? a.jD(o)
+            : (n !== this.props.visible ||
                   e !== this.props.position ||
                   i !== this.props.offsetX ||
-                  n !== this.props.offsetY ||
+                  s !== this.props.offsetY ||
                   r !== this.props.windowSize) &&
               this.show(this.props.visible);
     }
@@ -31,24 +31,24 @@ class p extends s.Component {
         let {
             childRef: e,
             tutorialId: i,
-            position: n,
-            offsetX: s,
+            position: s,
+            offsetX: o,
             offsetY: r,
             visible: l,
-            inlineSpecs: c,
-            autoInvert: u,
+            inlineSpecs: p,
+            autoInvert: c,
         } = this.props;
-        if (t && null == c) {
+        if (t && null == p) {
             let t = e?.current;
-            if (!(0, o.vq)(t)) return;
-            let { top: l, left: c, right: p, bottom: d } = t.getBoundingClientRect();
+            if (!(0, n.vq)(t)) return;
+            let { top: l, left: p, right: u, bottom: d } = t.getBoundingClientRect();
             a.WU(i, {
-                position: n,
-                targetWidth: p - c,
+                position: s,
+                targetWidth: u - p,
                 targetHeight: d - l,
-                autoInvert: u,
-                origin: { x: c, y: l },
-                offset: { x: s, y: r },
+                autoInvert: c,
+                origin: { x: p, y: l },
+                offset: { x: o, y: r },
             });
         } else l && a.jD(i);
     }
@@ -57,28 +57,28 @@ class p extends s.Component {
                 inlineSpecs: t,
                 tutorialId: e,
                 children: i,
-                visible: o,
+                visible: n,
                 windowFocused: r,
                 position: l,
                 autoInvert: a,
             } = this.props,
-            p = u.A.getData()[e];
-        return null != t && null != p
-            ? (0, n.jsxs)(n.Fragment, {
+            u = c.A.getData()[e];
+        return null != t && null != u
+            ? (0, s.jsxs)(s.Fragment, {
                   children: [
                       i,
-                      o &&
-                          (0, n.jsx)(c.Y, {
+                      n &&
+                          (0, s.jsx)(p.Y, {
                               autoInvert: a,
                               position: l,
                               tutorialId: e,
-                              tutorialDefinition: p,
+                              tutorialDefinition: u,
                               focused: r,
                               ...t,
                           }),
                   ],
               })
-            : s.Children.only(i);
+            : o.Children.only(i);
     }
 }
 i.d(
@@ -87,10 +87,10 @@ i.d(
     {
         A: function (t) {
             let { tutorialId: e, disabled: i } = t,
-                s = (0, r.bG)([u.A], () => !i && u.A.shouldShow(e), [i, e]),
-                o = (0, r.bG)([l.A], () => l.A.isFocused()),
+                o = (0, r.bG)([c.A], () => !i && c.A.shouldShow(e), [i, e]),
+                n = (0, r.bG)([l.A], () => l.A.isFocused()),
                 a = (0, r.bG)([l.A], () => l.A.windowSize(), []);
-            return (0, n.jsx)(p, { ...t, visible: s, windowFocused: o, windowSize: a });
+            return (0, s.jsx)(u, { ...t, visible: o, windowFocused: n, windowSize: a });
         },
     },
 );

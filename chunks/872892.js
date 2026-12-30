@@ -1,4 +1,4 @@
-w.exports = {
+t.exports = {
     nd: "panel_wfmW80",
     XG: "scroller_wfmW80",
     Ko: "panelToolbar_wfmW80",

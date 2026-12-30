@@ -15,13 +15,13 @@ n.d(
             let t = l.useRef(null),
                 a = l.useRef(e);
             a.current = e;
-            let o = l.useMemo(
+            let u = l.useMemo(
                     () => () => {
                         null != t.current && t.current.play(e);
                     },
                     [e],
                 ),
-                u = l.useCallback(() => {
+                o = l.useCallback(() => {
                     if (null == t.current) return;
                     let n = "deafen" === e ? "hover_undeafened" : "hover_deafened";
                     t.current.play(n);
@@ -43,8 +43,8 @@ n.d(
                     [],
                 );
             return {
-                events: { onClick: o, onMouseEnter: u, onMouseLeave: d },
-                play: o,
+                events: { onClick: u, onMouseEnter: o, onMouseLeave: d },
+                play: u,
                 getDuration: l.useCallback(() => t.current?.getDuration(), []),
                 getCurrentFrame: l.useCallback(() => t.current?.getCurrentFrame() ?? null, []),
                 Component: c,

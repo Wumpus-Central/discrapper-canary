@@ -1,9 +1,9 @@
 t.d(n, { hO: () => x });
 var l = t(435558),
     i = t.n(l),
-    r = t(826059),
-    a = t(478676),
-    s = t.n(a),
+    a = t(826059),
+    r = t(478676),
+    s = t.n(r),
     o = t(182490);
 let d = {
     ...s().defaultRules.image,
@@ -13,13 +13,13 @@ let d = {
 };
 var c = t(862316),
     u = t(605275);
-let g = (0, t(551965).A)([
+let m = (0, t(551965).A)([
         i().pick(u.Ay.RULES, ["text", "link"]),
         { image: d },
         (0, c.Ay)({ enableBuildOverrides: !1, mustConfirmExternalLink: !0, enableEmojiClick: !1, emojiFocusable: !1 }),
     ]),
-    m = r.aV(g);
+    g = a.aV(m);
 function x(e, n) {
-    return m(e, !0, { allowLinks: !0, ...n });
+    return g(e, !0, { allowLinks: !0, ...n });
 }
-r.X(g);
+a.X(m);

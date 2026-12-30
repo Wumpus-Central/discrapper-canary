@@ -29,42 +29,42 @@ n.d(
                     header: n,
                     footer: a,
                     projectId: d,
-                    name: u,
-                    treatment: p,
+                    name: p,
+                    treatment: u,
                     lastActiveId: m,
                     hasArchived: g,
                     compact: h = !0,
                     lastRowExtraHeight: x = 0,
                 } = e,
-                f = o.useMemo(() => ({ treatment: p, lastActiveId: m, hasArchived: g }), [p, m, g]);
-            if (0 === p) return (0, r.jsxs)(r.Fragment, { children: [n, t, a] });
-            let C = o.Children.toArray(t);
+                C = o.useMemo(() => ({ treatment: u, lastActiveId: m, hasArchived: g }), [u, m, g]);
+            if (0 === u) return (0, r.jsxs)(r.Fragment, { children: [n, t, a] });
+            let f = o.Children.toArray(t);
             return (0, r.jsx)(c.Provider, {
-                value: f,
+                value: C,
                 children: (0, r.jsx)("li", {
                     role: "presentation",
                     className: s.iE,
-                    "data-cap-project-grouping": p,
+                    "data-cap-project-grouping": u,
                     "data-cap-group-project": d,
                     children: (0, r.jsx)("ul", {
                         role: "group",
-                        "aria-label": u ?? "Project conversations",
-                        className: i()(s.Os, { [s.om]: 1 === p, [s.zr]: 2 === p }),
+                        "aria-label": p ?? "Project conversations",
+                        className: i()(s.Os, { [s.om]: 1 === u, [s.zr]: 2 === u }),
                         children:
-                            2 === p
+                            2 === u
                                 ? (0, r.jsxs)(r.Fragment, {
                                       children: [
                                           n,
-                                          C.length > 0
+                                          f.length > 0
                                               ? (0, r.jsx)("li", {
                                                     role: "presentation",
                                                     className: _.k,
                                                     children: (0, r.jsxs)("ul", {
                                                         role: "group",
-                                                        "aria-label": u ?? "Project conversations",
+                                                        "aria-label": p ?? "Project conversations",
                                                         children: [
                                                             (0, r.jsx)(l.qG, { lastRowExtraHeight: x + 16 * !h }),
-                                                            C,
+                                                            f,
                                                         ],
                                                     }),
                                                 })

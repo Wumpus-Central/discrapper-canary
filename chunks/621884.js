@@ -1,7 +1,7 @@
 var i = n(477900),
     r = n(582128),
-    l = n(611599),
-    a = n(382483),
+    a = n(611599),
+    l = n(382483),
     u = n(385113),
     o = n(288610),
     s = n(201718),
@@ -10,17 +10,17 @@ var i = n(477900),
     f = n(187097),
     h = n(420928),
     p = n(979892);
-let m = new l.Vy("ConjureWidgetCapture"),
+let m = new a.Vy("ConjureWidgetCapture"),
     g = new Map();
 function w() {
     return new Promise((e) => requestAnimationFrame(() => e()));
 }
 function b(e) {
     let { applicationId: t, generateImageRef: n } = e,
-        l = r.useRef(null);
+        a = r.useRef(null);
     return (
         r.useEffect(() => {
-            let e = l.current;
+            let e = a.current;
             if (null == e) return;
             let t = !1;
             return (
@@ -35,18 +35,18 @@ function b(e) {
                 }
             );
         }, [n]),
-        (0, i.jsx)("div", { ref: l, className: p.P, children: (0, i.jsx)(f.A, { applicationId: t }) })
+        (0, i.jsx)("div", { ref: a, className: p.P, children: (0, i.jsx)(f.A, { applicationId: t }) })
     );
 }
 function v(e, t, n) {
     return new Promise((i, r) => {
-        let l = setTimeout(() => r(Error(n)), t);
+        let a = setTimeout(() => r(Error(n)), t);
         e.then(
             (e) => {
-                (clearTimeout(l), i(e));
+                (clearTimeout(a), i(e));
             },
             (e) => {
-                (clearTimeout(l), r(e));
+                (clearTimeout(a), r(e));
             },
         );
     });
@@ -71,14 +71,14 @@ n.d(
                     }
                 );
             }
-            let l = null == t.onAccepted ? { uploadToken: void 0 } : await t.onAccepted();
-            if (null == l) return { status: "unavailable" };
-            let a = Math.round(n.width),
+            let a = null == t.onAccepted ? { uploadToken: void 0 } : await t.onAccepted();
+            if (null == a) return { status: "unavailable" };
+            let l = Math.round(n.width),
                 u = Math.round(n.height),
                 o = {
                     mode: "widget",
-                    bounds: { x: 0, y: 0, width: a, height: u },
-                    viewport: { width: a, height: u },
+                    bounds: { x: 0, y: 0, width: l, height: u },
+                    viewport: { width: l, height: u },
                     scale: 2,
                     devicePixelRatio: window.devicePixelRatio,
                     ...(null == t.build ? {} : { build: t.build }),
@@ -89,7 +89,7 @@ n.d(
                     captureId: t.captureId,
                     meta: encodeURIComponent(JSON.stringify(o)),
                     build: t.build,
-                    uploadToken: l.uploadToken,
+                    uploadToken: a.uploadToken,
                 });
                 if (!e.ok) return { status: "failed", message: `the widget upload was refused (${e.status})` };
             } catch (e) {
@@ -105,9 +105,9 @@ n.d(
                     renderComponent: (e) => (null == t ? null : (0, i.jsx)(b, { ...e, applicationId: t })),
                     imageOptions: { scale: 2, dpr: 1 },
                 }),
-                l = r.useRef(n);
+                a = r.useRef(n);
             (r.useLayoutEffect(() => {
-                l.current = n;
+                a.current = n;
             }),
                 r.useEffect(() => {
                     if (null == e || null == t) return;
@@ -117,7 +117,7 @@ n.d(
                         let n = Date.now();
                         await v(
                             Promise.all([
-                                (0, a.un)(t, { force: !0 }),
+                                (0, l.un)(t, { force: !0 }),
                                 s.A.fetchUserApplicationIdentitiesWithProfiles(e.id),
                             ]),
                             4e3,
@@ -127,7 +127,7 @@ n.d(
                         if (!(0, c.yZ)(i).hasAny)
                             throw Error("the deployed preview app has no profile widget surfaces");
                         let r = await v(
-                                l.current(),
+                                a.current(),
                                 12e3 - (Date.now() - n),
                                 "rendering the widget took longer than the capture allows",
                             ),

@@ -1,73 +1,73 @@
-var a = n(477900),
-    t = n(582128),
-    r = n(855986),
-    i = n(866665),
-    s = n(408278),
-    u = n(663417),
-    d = n(872142),
-    c = n(85982),
-    o = n(880449),
-    h = n(575759),
-    f = n(918723),
-    m = n(625180),
-    A = n(284468),
-    p = n(731640),
-    w = n(747653),
-    x = n(759829),
-    g = n(146587);
-n.d(
-    l,
+var t = l(477900),
+    a = l(582128),
+    r = l(855986),
+    i = l(866665),
+    s = l(408278),
+    u = l(663417),
+    d = l(872142),
+    o = l(85982),
+    c = l(880449),
+    h = l(575759),
+    f = l(918723),
+    m = l(625180),
+    A = l(284468),
+    p = l(731640),
+    w = l(747653),
+    x = l(759829),
+    M = l(146587);
+l.d(
+    n,
     {},
     {
         default: function (e) {
-            let { frameId: l, ...n } = e,
-                j = (0, x.A)(l),
-                k = j?.data?.iframeId,
-                y = (0, r.yK)([w.A], () => w.A.getRecordsForFrame(l), [l]),
-                [C, M] = t.useState(null),
-                b = C;
-            (null == k ? (b = null) : b?.iframeIds.includes(k) || (b = y.find((e) => e.iframeIds.includes(k)) ?? null),
-                C !== b && M(b));
-            let I = t.useMemo(() => (null == b ? null : (0, o.x)(b)), [b]),
-                F = g.intl.string(g.t["omWG4/"]),
-                R = null == I && null != j && ("loading" === j.state || null != (0, p.zN)(l));
-            return (0, a.jsx)(f.ConjurePerfTraceModalView, {
-                ...n,
+            let { frameId: n, ...l } = e,
+                g = (0, x.A)(n),
+                j = g?.data?.iframeId,
+                k = (0, r.yK)([w.A], () => w.A.getRecordsForFrame(n), [n]),
+                [y, C] = a.useState(null),
+                b = y;
+            (null == j ? (b = null) : b?.iframeIds.includes(j) || (b = k.find((e) => e.iframeIds.includes(j)) ?? null),
+                y !== b && C(b));
+            let I = a.useMemo(() => (null == b ? null : (0, c.x)(b)), [b]),
+                F = M.intl.string(M.t["omWG4/"]),
+                K = null == I && null != g && ("loading" === g.state || null != (0, p.zN)(n));
+            return (0, t.jsx)(f.ConjurePerfTraceModalView, {
+                ...l,
                 trace: I,
-                headerAction: (0, a.jsx)(h.A, {
+                headerAction: (0, t.jsx)(h.A, {
                     record: b,
                     children:
-                        null != j
-                            ? (0, a.jsx)(i.m, {
+                        null != g
+                            ? (0, t.jsx)(i.m, {
                                   text: F,
                                   ariaHidden: !0,
-                                  children: (0, a.jsx)(s.K, {
+                                  children: (0, t.jsx)(s.K, {
                                       icon: u.RefreshIcon,
                                       size: "sm",
                                       variant: "icon-only",
                                       "aria-label": F,
-                                      disabled: R,
+                                      disabled: K,
                                       onClick: async function () {
-                                          if (null == j) return;
-                                          let { applicationId: e, surface: a } = j;
-                                          (0, A.A)(l);
+                                          if (null == g) return;
+                                          let { applicationId: e, surface: t } = g;
+                                          (0, A.A)(n);
                                           try {
                                               await m.A.launchFrame({
                                                   applicationId: e,
-                                                  surface: a,
+                                                  surface: t,
                                                   showErrorModal: !1,
                                               });
-                                          } catch (a) {
-                                              await n.onClose();
-                                              let { message: l } = await (0, d.f)(a, e);
-                                              (0, c.A)(l);
+                                          } catch (t) {
+                                              await l.onClose();
+                                              let { message: n } = await (0, d.f)(t, e);
+                                              (0, o.A)(n);
                                           }
                                       },
                                   }),
                               })
                             : null,
                 }),
-                emptyMessage: g.intl.string(R ? g.t.BAP3M2 : g.t.R1td0S),
+                emptyMessage: M.intl.string(K ? M.t.BAP3M2 : M.t.R1td0S),
             });
         },
     },

@@ -1,4 +1,4 @@
-n.d(t, { computeCapChannelList: () => B, o: () => G });
+n.d(t, { computeCapChannelList: () => N, o: () => W });
 var r = n(582128),
     o = n(435558),
     a = n(873298),
@@ -9,18 +9,18 @@ var l = n(863005),
     _ = n(734057),
     c = n(610708),
     d = n(385703),
-    u = n(881770),
-    p = n(755173),
+    p = n(881770),
+    u = n(755173),
     m = n(371311),
     g = n(655130);
 n(996808);
 var h = n(337081);
 n(321073);
 var x = n(152007),
-    f = n(945886),
-    C = n(576705),
-    v = n(217366),
-    b = n(309010),
+    C = n(945886),
+    f = n(576705),
+    b = n(217366),
+    v = n(309010),
     A = n(543465);
 n(886707);
 let I = { isEmpty: () => !0, getRows: () => [], getRow: () => null };
@@ -47,7 +47,7 @@ class y {
     }
 }
 var k = n(652215);
-let w = [_.A, f.A, C.A, v.Ay, b.Ay, x.A, A.Ay];
+let w = [_.A, C.A, f.A, b.Ay, v.Ay, x.A, A.Ay];
 function S(e, t, n, r) {
     let o = new y(
         e.map((e) => {
@@ -60,13 +60,13 @@ function S(e, t, n, r) {
     return (
         (o.rows = (function (e, t, n) {
             if (e.isCollapsed) return [];
-            let r = b.Ay.getChannelId(),
-                o = b.Ay.getVoiceChannelId(),
+            let r = v.Ay.getChannelId(),
+                o = v.Ay.getVoiceChannelId(),
                 a = [];
             for (let { source: i, record: l, reference: s } of t) {
-                if (!C.A.can(k.xBc.VIEW_CHANNEL, i)) continue;
+                if (!f.A.can(k.xBc.VIEW_CHANNEL, i)) continue;
                 let t = i.isThread() ? x.A.isMuted(i.id) : A.Ay.isChannelMuted(i.guild_id, i.id),
-                    _ = r === i.id || o === i.id || v.Ay.getMentionCount(i.id) > 0;
+                    _ = r === i.id || o === i.id || b.Ay.getMentionCount(i.id) > 0;
                 (n && t && !_) ||
                     a.push({
                         id: l.id,
@@ -75,7 +75,7 @@ function S(e, t, n, r) {
                         position: s.order,
                         threadIds: [],
                         threadCount: 0,
-                        isCollapsed: f.A.isCollapsed(l.id),
+                        isCollapsed: C.A.isCollapsed(l.id),
                         isMuted: t,
                         isFirstVoiceChannel: !1,
                         subtitle: null,
@@ -89,18 +89,18 @@ function S(e, t, n, r) {
 var T = n(47167),
     L = n(994500),
     j = n(287809);
-let E = new WeakMap();
-var D = n(902168);
+let D = new WeakMap();
+var B = n(902168);
 n(83766);
-let R = [...w, l.A, p.A, d.A, g.A],
-    N = new WeakMap();
-function B(e, t) {
+let E = [...w, l.A, u.A, d.A, g.A],
+    R = new WeakMap();
+function N(e, t) {
     var n;
     let r,
         o,
         l = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         c = (0, m.G)(e.trim().length > 0, 0 === e.trim().length),
-        p = {
+        u = {
             ...(function (e, t) {
                 let n = t.trim().toLocaleLowerCase();
                 if (0 === n.length) return e;
@@ -124,10 +124,10 @@ function B(e, t) {
                 );
             })(c, e),
         };
-    if (0 === e.trim().length && (0, u.qv)("project:all", d.A.isProjectsSectionCollapsed()))
-        for (let e of Object.values(p)) (e.type === a.Ip.CATEGORY || null != e.parentId) && delete p[e.id];
+    if (0 === e.trim().length && (0, p.qv)("project:all", d.A.isProjectsSectionCollapsed()))
+        for (let e of Object.values(u)) (e.type === a.Ip.CATEGORY || null != e.parentId) && delete u[e.id];
     if (e.trim().length > 0)
-        for (let t of Object.values(c)) t.type === a.Ip.CATEGORY && (0, D.r)(t.id, e).length > 0 && (p[t.id] = t);
+        for (let t of Object.values(c)) t.type === a.Ip.CATEGORY && (0, B.r)(t.id, e).length > 0 && (u[t.id] = t);
     let g =
             ((r = (n = (function (e) {
                 let { categoryRecords: t = {}, isCategoryCollapsed: n = () => !1 } =
@@ -263,9 +263,9 @@ function B(e, t) {
                     getFirstVoiceChannel: () => null,
                     getSlicedChannels: (e) => [[], e, []],
                 });
-            })(p, {
+            })(u, {
                 isCategoryCollapsed: (t) =>
-                    0 === e.trim().length && (0, u.qv)(`project:${t ?? "uncategorized"}`, d.A.isProjectCollapsed(t)),
+                    0 === e.trim().length && (0, p.qv)(`project:${t ?? "uncategorized"}`, d.A.isProjectCollapsed(t)),
                 categoryRecords: Object.fromEntries(
                     d.A.getProjects()
                         .filter((t) => e.trim().length > 0 || null == t.archivedAt)
@@ -273,7 +273,7 @@ function B(e, t) {
                             let t;
                             return [
                                 e.id,
-                                ((null == (t = N.get(e)) || t.name !== e.name) &&
+                                ((null == (t = R.get(e)) || t.name !== e.name) &&
                                     ((t = {
                                         name: e.name,
                                         record: (0, s.createChannelRecord)({
@@ -283,7 +283,7 @@ function B(e, t) {
                                             type: k.rbe.GUILD_CATEGORY,
                                         }),
                                     }),
-                                    N.set(e, t)),
+                                    R.set(e, t)),
                                 t.record),
                             ];
                         }),
@@ -303,7 +303,7 @@ function B(e, t) {
         let n = g.getCategoryFromSection(t);
         if (null == n || (n.isCollapsed && 0 === e.trim().length)) continue;
         let r = g.getNamedCategoryFromSection(t)?.id ?? null;
-        x.has(r) || x.set(r, (0, D.r)(r, e).length);
+        x.has(r) || x.set(r, (0, B.r)(r, e).length);
     }
     return (
         (g.getSectionHeaderHeight = (e, t) => {
@@ -345,36 +345,36 @@ function B(e, t) {
                     let i = t[a.id],
                         l = n(a.id);
                     if (null == l || null == i) continue;
-                    let s = E.get(l);
+                    let s = D.get(l);
                     null != s && s.order === i.order && s.parentId === i.parentId && s.nickname === i.nickname
                         ? (a.record = s.record)
-                        : E.set(l, { record: a.record, order: i.order, parentId: i.parentId, nickname: i.nickname });
+                        : D.set(l, { record: a.record, order: i.order, parentId: i.parentId, nickname: i.nickname });
                 }
             }
             return e;
-        })(g, p, (e) => _.A.getChannel(e))
+        })(g, u, (e) => _.A.getChannel(e))
     );
 }
-function G() {
+function W() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
         t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "default",
         n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-        [a, i] = r.useState(() => B(e, t, n));
+        [a, i] = r.useState(() => N(e, t, n));
     return (
         r.useEffect(() => {
             let r = (0, o.throttle)(
-                (0, c.N_)("Cap sidebar", () => i(B(e, t, n))),
+                (0, c.N_)("Cap sidebar", () => i(N(e, t, n))),
                 100,
             );
-            (r(), R.forEach((e) => e.addChangeListener(r)));
+            (r(), E.forEach((e) => e.addChangeListener(r)));
             let a = (0, c.N_)("Cap sidebar", () => {
-                    (r.cancel(), i(B(e, t, n)));
+                    (r.cancel(), i(N(e, t, n)));
                 }),
                 l = h.A.subscribe(a),
-                s = (0, u.oQ)(a, "project:"),
-                _ = (0, u.oQ)(a, "followups:");
+                s = (0, p.oQ)(a, "project:"),
+                _ = (0, p.oQ)(a, "followups:");
             return () => {
-                (r.cancel(), l(), s(), _(), R.forEach((e) => e.removeChangeListener(r)));
+                (r.cancel(), l(), s(), _(), E.forEach((e) => e.removeChangeListener(r)));
             };
         }, [e, t, n]),
         a

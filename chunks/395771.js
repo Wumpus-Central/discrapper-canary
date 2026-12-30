@@ -3,7 +3,7 @@ var i = n(855986),
 let r = null,
     s = {},
     a = new Set();
-class o extends i.Ay.Store {
+class u extends i.Ay.Store {
     isCapturing() {
         return null != r;
     }
@@ -17,7 +17,7 @@ class o extends i.Ay.Store {
         return a.has(e);
     }
 }
-let u = new o(l.h, {
+let o = new u(l.h, {
     CONJURE_SNAPSHOT_CAPTURE_SET: function (e) {
         let { app: t } = e;
         if (r?.appId === t?.appId && r?.appName === t?.appName) return !1;
@@ -42,4 +42,4 @@ let u = new o(l.h, {
         ((r = null), (s = {}), (a = new Set()));
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: o });

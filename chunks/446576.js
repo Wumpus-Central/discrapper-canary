@@ -1,8 +1,8 @@
 n.r(t);
 var i = n(477900);
 n(582128);
-var l = n(646514),
-    r = n(996682),
+var r = n(646514),
+    l = n(996682),
     s = n(27989);
 n.d(
     t,
@@ -13,18 +13,18 @@ n.d(
                     size: t = "md",
                     width: n,
                     height: a,
-                    color: o = l.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    color: o = r.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: u = "",
-                    ...d
+                    ...c
                 } = e,
-                c = (0, s.J)(t),
-                h = c?.width ?? n,
-                g = c?.height ?? a;
+                d = (0, s.J)(t),
+                h = d?.width ?? n,
+                f = d?.height ?? a;
             return (0, i.jsx)("svg", {
-                ...(0, r.A)(d),
+                ...(0, l.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",
                 width: h,
-                height: g,
+                height: f,
                 fill: "none",
                 viewBox: "0 0 24 24",
                 children: (0, i.jsx)("path", {

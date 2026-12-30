@@ -1,30 +1,30 @@
-var n,
-    s,
-    o = i(477900),
+var s,
+    o,
+    n = i(477900),
     r = i(582128),
     l = i(503698),
     a = i.n(l),
-    c = i(305866),
-    u = i(707554),
-    p = i(825484),
+    p = i(305866),
+    c = i(707554),
+    u = i(825484),
     d = i(43990),
-    f = i(821609),
-    h = i(954040),
+    h = i(821609),
+    f = i(954040),
     g = i(235986),
-    A = i(129230),
-    I = i(652215),
-    C = i(146587),
-    m = i(51377),
-    T = (((n = {}).CENTER = "center"), (n.LEFT = "left"), n),
-    S = (((s = {}).TOP = "top"), (s.MIDDLE = "middle"), s);
-class y extends r.PureComponent {
+    I = i(129230),
+    m = i(652215),
+    A = i(146587),
+    T = i(51377),
+    y = (((s = {}).CENTER = "center"), (s.LEFT = "left"), s),
+    x = (((o = {}).TOP = "top"), (o.MIDDLE = "middle"), o);
+class S extends r.PureComponent {
     state = { confirmed: !1 };
     componentDidMount() {
         let { uniqueId: t } = this.props;
-        A.default.track(I.HAw.SHOW_TUTORIAL, { tutorial: t });
+        I.default.track(m.HAw.SHOW_TUTORIAL, { tutorial: t });
     }
     componentWillUnmount() {
-        A.default.track(I.HAw.CLOSE_TUTORIAL, { tutorial: this.props.uniqueId, acknowledged: this.state.confirmed });
+        I.default.track(m.HAw.CLOSE_TUTORIAL, { tutorial: this.props.uniqueId, acknowledged: this.state.confirmed });
     }
     handleDismiss = () => {
         let { onClickComplete: t } = this.props;
@@ -35,42 +35,42 @@ class y extends r.PureComponent {
                 renderMedia: t,
                 textAlign: e,
                 isLongText: i,
-                title: n,
-                body: s,
+                title: s,
+                body: o,
                 className: r,
                 onClickSkipAll: l,
             } = this.props,
-            f = "left" === e || i,
-            h = "center" === e || !f;
-        return (0, o.jsxs)(c.l, {
-            className: a()(m.Sy, r),
+            h = "left" === e || i,
+            f = "center" === e || !h;
+        return (0, n.jsxs)(p.l, {
+            className: a()(T.Sy, r),
             children: [
                 null != t &&
-                    (0, o.jsx)(g.A, {
-                        className: m.il,
-                        justify: f ? g.A.Justify.START : g.A.Justify.CENTER,
+                    (0, n.jsx)(g.A, {
+                        className: T.il,
+                        justify: h ? g.A.Justify.START : g.A.Justify.CENTER,
                         children: t(),
                     }),
-                (0, o.jsx)(u.H, { className: a()({ [m.Av]: h, [m.gH]: f }), children: n }),
-                (0, o.jsx)("string" == typeof s ? "p" : "div", {
-                    className: a()({ [m.IF]: h, [m.If]: f }),
-                    children: s,
+                (0, n.jsx)(c.H, { className: a()({ [T.Av]: f, [T.gH]: h }), children: s }),
+                (0, n.jsx)("string" == typeof o ? "p" : "div", {
+                    className: a()({ [T.IF]: f, [T.If]: h }),
+                    children: o,
                 }),
-                (0, o.jsxs)(p.e, {
+                (0, n.jsxs)(u.e, {
                     fullWidth: !0,
                     direction: "vertical",
                     children: [
-                        (0, o.jsx)(d.$, {
+                        (0, n.jsx)(d.$, {
                             fullWidth: !0,
                             variant: "primary",
                             onClick: this.handleDismiss,
-                            text: C.intl.string(C.t["+IrDzN"]),
+                            text: A.intl.string(A.t["+IrDzN"]),
                         }),
-                        (0, o.jsx)(d.$, {
+                        (0, n.jsx)(d.$, {
                             fullWidth: !0,
                             variant: "secondary",
                             onClick: l,
-                            text: C.intl.string(C.t["33wtxt"]),
+                            text: A.intl.string(A.t["33wtxt"]),
                         }),
                     ],
                 }),
@@ -78,38 +78,38 @@ class y extends r.PureComponent {
         });
     }
 }
-class E extends r.PureComponent {
-    static TextAlignments = T;
+class O extends r.PureComponent {
+    static TextAlignments = y;
     static defaultProps = { textAlign: "left" };
     onClickComplete = (t) => {
         (t(), this.props.onComplete());
     };
     onClickSkipAll = (t) => {
         let { onSkipAll: e, uniqueId: i } = this.props;
-        (t(), e(), A.default.track(I.HAw.DISMISS_ALL_TUTORIALS, { tutorial: i }));
+        (t(), e(), I.default.track(m.HAw.DISMISS_ALL_TUTORIALS, { tutorial: i }));
     };
     renderPopoutContent = (t) => {
         let { closePopout: e, position: i } = t,
-            { forceTheme: n, isLongText: s, arrowAlignment: r, renderMedia: l } = this.props,
-            c = null != l;
-        return (0, o.jsx)(f.N, {
-            theme: n,
+            { forceTheme: s, isLongText: o, arrowAlignment: r, renderMedia: l } = this.props,
+            p = null != l;
+        return (0, n.jsx)(h.N, {
+            theme: s,
             children: (t) =>
-                (0, o.jsx)(y, {
+                (0, n.jsx)(S, {
                     ...this.props,
                     className: a()(
                         {
-                            [m.sQ]: "bottom" === i,
-                            [m.eV]: !s && !c,
-                            [m.tJ]: !s && c,
-                            [m.II]: s && !c,
-                            [m.HU]: s && c,
-                            [m.pG]: "right" === i,
-                            [m.Mn]: "top" === i,
-                            [m.kb]: "left" === i,
-                            [m.ks]: "top" === r,
-                            [m.Eo]: "middle" === r,
-                            "force-theme": null != n,
+                            [T.sQ]: "bottom" === i,
+                            [T.eV]: !o && !p,
+                            [T.tJ]: !o && p,
+                            [T.II]: o && !p,
+                            [T.HU]: o && p,
+                            [T.pG]: "right" === i,
+                            [T.Mn]: "top" === i,
+                            [T.kb]: "left" === i,
+                            [T.ks]: "top" === r,
+                            [T.Eo]: "middle" === r,
+                            "force-theme": null != s,
                         },
                         t,
                     ),
@@ -123,26 +123,26 @@ class E extends r.PureComponent {
                 renderMedia: t,
                 textAlign: e,
                 onComplete: i,
-                onSkipAll: n,
-                isLongText: s,
+                onSkipAll: s,
+                isLongText: o,
                 title: r,
                 body: l,
                 children: a,
-                spacing: c,
-                forceTheme: u,
-                innerRef: p,
+                spacing: p,
+                forceTheme: c,
+                innerRef: u,
                 ...d
             } = this.props,
-            f = "top" === d.position || "bottom" === d.position ? "center" : "top";
-        return (0, o.jsx)(h.Y, {
-            targetElementRef: p,
+            h = "top" === d.position || "bottom" === d.position ? "center" : "top";
+        return (0, n.jsx)(f.Y, {
+            targetElementRef: u,
             ...d,
-            align: f,
-            spacing: c ?? 0,
+            align: h,
+            spacing: p ?? 0,
             renderPopout: this.renderPopoutContent,
             nudgeAlignIntoViewport: !0,
             children: a,
         });
     }
 }
-i.d(e, {}, { Ay: E, oN: S });
+i.d(e, {}, { Ay: O, oN: x });

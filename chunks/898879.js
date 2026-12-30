@@ -3,8 +3,8 @@ var i = n(477900),
     r = n(855986),
     s = n(31728),
     a = n(203982),
-    o = n(91242),
-    u = n(165610),
+    u = n(91242),
+    o = n(165610),
     d = n(652215);
 n.d(
     t,
@@ -12,8 +12,8 @@ n.d(
     {
         A: function (e) {
             let { embedId: t, className: n, style: c, currentWindow: h } = e,
-                g = (0, r.bG)([o.A], () => (0, u.ny)(o.A.getMainFrame())),
-                f = null != g && g.data.layoutMode === u.y0.FOCUSED ? window : (h ?? window),
+                g = (0, r.bG)([u.A], () => (0, o.ny)(u.A.getMainFrame())),
+                f = null != g && g.data.layoutMode === o.y0.FOCUSED ? window : (h ?? window),
                 A = l.useRef(null),
                 I = l.useCallback(() => {
                     if (null == A.current) return;
@@ -23,7 +23,7 @@ n.d(
             l.useLayoutEffect(() => {
                 I();
             });
-            let m = l.useMemo(
+            let E = l.useMemo(
                 () =>
                     new ResizeObserver(() => {
                         I();
@@ -33,8 +33,8 @@ n.d(
             return (
                 l.useLayoutEffect(() => {
                     let e = A.current;
-                    if (null != e) return (m.observe(e), () => m.unobserve(e));
-                }, [m]),
+                    if (null != e) return (E.observe(e), () => E.unobserve(e));
+                }, [E]),
                 l.useLayoutEffect(() => {
                     function e() {
                         return I();

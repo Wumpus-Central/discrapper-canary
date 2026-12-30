@@ -4,8 +4,8 @@ var l = n(477782),
     r = n(625903),
     s = n(688810),
     a = n(474397),
-    o = n(780964),
-    u = n(766075),
+    u = n(780964),
+    o = n(766075),
     d = n(652215),
     c = n(146587);
 n.d(
@@ -18,7 +18,7 @@ n.d(
                 id: "voice-settings",
                 label: c.intl.string(c.t.NiTd0e),
                 action: () => {
-                    ((0, u.openUserSettings)(o.WebUserSettings.VOICE_CATEGORY, {
+                    ((0, o.openUserSettings)(u.WebUserSettings.VOICE_CATEGORY, {
                         analyticsLocations: t,
                         appContext: e,
                     }),

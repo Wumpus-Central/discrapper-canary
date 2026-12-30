@@ -1,1 +1,1 @@
-t.exports = { $: "turnTimer_OncD-s" };
+o.exports = { $: "turnTimer_OncD-s" };

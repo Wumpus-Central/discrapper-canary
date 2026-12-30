@@ -1,13 +1,13 @@
-let r, i, l;
-var a = n(855986),
-    o = n(73153),
-    s = n(652215),
+let i, r, l;
+var s = n(855986),
+    a = n(73153),
+    o = n(652215),
     u = n(806931);
 let c = new Map(),
     d = {},
-    h = s.CUs.BOTTOM_RIGHT,
+    h = o.CUs.BOTTOM_RIGHT,
     m = { [u.R8.VIDEO]: u.fG[u.R8.VIDEO], [u.R8.CAMERA_PREVIEW]: u.fG[u.R8.CAMERA_PREVIEW] };
-class f extends a.Ay.PersistedStore {
+class p extends s.Ay.PersistedStore {
     static displayName = "PictureInPictureStore";
     static persistKey = "PictureInPictureStore";
     static migrations = [
@@ -16,25 +16,25 @@ class f extends a.Ay.PersistedStore {
                 [u.R8.VIDEO]: e.pipWidth ?? u.fG[u.R8.VIDEO],
                 [u.R8.CAMERA_PREVIEW]: u.fG[u.R8.CAMERA_PREVIEW],
             },
-            openPosition: e.openPosition ?? s.CUs.BOTTOM_RIGHT,
+            openPosition: e.openPosition ?? o.CUs.BOTTOM_RIGHT,
         }),
     ];
     initialize(e) {
         if (null == e) {
-            ((h = s.CUs.BOTTOM_RIGHT),
+            ((h = o.CUs.BOTTOM_RIGHT),
                 (m = { [u.R8.VIDEO]: u.fG[u.R8.VIDEO], [u.R8.CAMERA_PREVIEW]: u.fG[u.R8.CAMERA_PREVIEW] }));
             return;
         }
         ((h = e.openPosition), (m = e.pipWidths));
     }
     get pipWindow() {
-        return null == r && null == i && null == l ? null : c.get(r ?? i ?? l ?? "");
+        return null == i && null == r && null == l ? null : c.get(i ?? r ?? l ?? "");
     }
     get pipVideoWindow() {
-        return null == r ? null : c.get(r);
+        return null == i ? null : c.get(i);
     }
     get pipActivityWindow() {
-        return null == i ? null : c.get(i);
+        return null == r ? null : c.get(r);
     }
     get pipFrameWindow() {
         return null == l ? null : c.get(l);
@@ -46,7 +46,7 @@ class f extends a.Ay.PersistedStore {
         return m[e];
     }
     isEmbeddedActivityHidden() {
-        return null == i;
+        return null == r;
     }
     isFrameHidden() {
         return null == l;
@@ -61,19 +61,19 @@ class f extends a.Ay.PersistedStore {
         return { openPosition: h, pipWidths: m };
     }
 }
-let p = new f(o.h, {
+let f = new p(a.h, {
     PICTURE_IN_PICTURE_OPEN: function (e) {
-        let { id: t, component: n, props: a } = e;
+        let { id: t, component: n, props: s } = e;
         if (null != c.get(t)) return;
-        let o = { id: t, component: n, position: a.position ?? h, props: a, docked: a.docked ?? !1 };
-        switch ((c.set(t, o), n)) {
-            case s.o1q.VIDEO:
-                null == r && (r = t);
-                break;
-            case s.o1q.ACTIVITY:
+        let a = { id: t, component: n, position: s.position ?? h, props: s, docked: s.docked ?? !1 };
+        switch ((c.set(t, a), n)) {
+            case o.o1q.VIDEO:
                 null == i && (i = t);
                 break;
-            case s.o1q.FRAME:
+            case o.o1q.ACTIVITY:
+                null == r && (r = t);
+                break;
+            case o.o1q.FRAME:
                 null == l && (l = t);
         }
     },
@@ -83,30 +83,30 @@ let p = new f(o.h, {
         {
             c.delete(t);
             let e = Array.from(c.keys());
-            r === t
-                ? (r = e.find((e) => {
+            i === t
+                ? (i = e.find((e) => {
                       let t = c.get(e);
-                      return null != t && t.component === s.o1q.VIDEO;
+                      return null != t && t.component === o.o1q.VIDEO;
                   }))
-                : i === t
-                  ? (i = e.find((e) => {
+                : r === t
+                  ? (r = e.find((e) => {
                         let t = c.get(e);
-                        return null != t && t.component === s.o1q.ACTIVITY;
+                        return null != t && t.component === o.o1q.ACTIVITY;
                     }))
                   : l === t &&
                     (l = e.find((e) => {
                         let t = c.get(e);
-                        return null != t && t.component === s.o1q.FRAME;
+                        return null != t && t.component === o.o1q.FRAME;
                     }));
         }
     },
     PICTURE_IN_PICTURE_MOVE: function (e) {
         let { id: t, position: n } = e;
-        if (null == t || (r !== t && i !== t && l !== t)) return !1;
+        if (null == t || (i !== t && r !== t && l !== t)) return !1;
         {
             let e = new Map();
-            (c.forEach((t, r) => {
-                e.set(r, { ...t, position: n });
+            (c.forEach((t, i) => {
+                e.set(i, { ...t, position: n });
             }),
                 (c = e),
                 (h = n));
@@ -118,7 +118,7 @@ let p = new f(o.h, {
     },
     PICTURE_IN_PICTURE_HIDE: function (e) {
         let { id: t } = e;
-        if (r !== t && i !== t && l !== t) return !1;
+        if (i !== t && r !== t && l !== t) return !1;
         {
             let e = c.get(t);
             if (null == e) return !1;
@@ -127,7 +127,7 @@ let p = new f(o.h, {
     },
     PICTURE_IN_PICTURE_SHOW: function (e) {
         let { id: t } = e;
-        if (r !== t && i !== t && l !== t) return !1;
+        if (i !== t && r !== t && l !== t) return !1;
         {
             let e = c.get(t);
             if (null == e) return !1;
@@ -143,13 +143,13 @@ let p = new f(o.h, {
             n = c.get(t);
         if (null != n)
             switch (n.component) {
-                case s.o1q.VIDEO:
-                    r = t;
-                    break;
-                case s.o1q.ACTIVITY:
+                case o.o1q.VIDEO:
                     i = t;
                     break;
-                case s.o1q.FRAME:
+                case o.o1q.ACTIVITY:
+                    r = t;
+                    break;
+                case o.o1q.FRAME:
                     l = t;
                     break;
                 default:
@@ -157,7 +157,7 @@ let p = new f(o.h, {
             }
     },
     LOGOUT: function () {
-        ((r = null), (i = null), (l = null), (c = new Map()));
+        ((i = null), (r = null), (l = null), (c = new Map()));
     },
 });
-n.d(t, {}, { A: p });
+n.d(t, {}, { A: f });

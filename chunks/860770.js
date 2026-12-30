@@ -1,53 +1,53 @@
-var r = n(582128),
-    u = n(855986),
-    l = n(711014),
-    i = n(287809),
-    d = n(245179),
-    s = n(874421),
-    o = n(886540),
-    a = n(277867),
-    g = n(281091),
-    f = n(260498),
-    p = n(218866),
-    c = n(243065);
-function h() {
-    return f.Ay.getRailProjects();
+var s = l(582128),
+    t = l(855986),
+    r = l(711014),
+    i = l(287809),
+    a = l(245179),
+    u = l(874421),
+    d = l(886540),
+    o = l(277867),
+    c = l(281091),
+    x = l(260498),
+    j = l(218866),
+    m = l(243065);
+function p() {
+    return x.Ay.getRailProjects();
 }
-function A(e) {
-    return (0, u.yK)(
-        [d.A],
+function h(e) {
+    return (0, t.yK)(
+        [a.A],
         () =>
             e.map((e) => {
-                let t = (0, o.Ji)(d.A.getMessages(e.id));
-                return (0, a.kN)({
+                let n = (0, d.Ji)(a.A.getMessages(e.id));
+                return (0, o.kN)({
                     project: e,
-                    turnStartedAt: null != t ? (0, s.S)(t) : null,
-                    finishedAt: d.A.getFinishedAt(e.id),
+                    turnStartedAt: null != n ? (0, u.S)(n) : null,
+                    finishedAt: a.A.getFinishedAt(e.id),
                 });
             }),
         [e],
     );
 }
-n.d(
-    t,
+l.d(
+    n,
     {},
     {
         Ay: function (e) {
-            let t = (0, g.U)(h),
-                n = A(t),
-                d = (0, u.yK)([l.Ay], () => l.Ay.getFlattenedGuildIds()),
-                s = (0, u.bG)([i.default], () => i.default.getCurrentUser()?.id);
-            return r.useMemo(() => {
-                let r = new Map();
+            let n = (0, c.U)(p),
+                l = h(n),
+                a = (0, t.yK)([r.Ay], () => r.Ay.getFlattenedGuildIds()),
+                u = (0, t.bG)([i.default], () => i.default.getCurrentUser()?.id);
+            return s.useMemo(() => {
+                let s = new Map();
                 return (
-                    t.forEach((e, t) => {
-                        r.set(e.id, n[t] ?? 0);
+                    n.forEach((e, n) => {
+                        s.set(e.id, l[n] ?? 0);
                     }),
-                    { ...(0, c.u)((0, p.Z)(t, e), d, s, (e) => r.get(e.id) ?? 0), hasProjects: t.length > 0 }
+                    { ...(0, m.u)((0, j.Z)(n, e), a, u, (e) => s.get(e.id) ?? 0), hasProjects: n.length > 0 }
                 );
-            }, [t, n, d, s, e]);
+            }, [n, l, a, u, e]);
         },
-        EU: A,
-        _0: h,
+        EU: h,
+        _0: p,
     },
 );

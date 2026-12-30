@@ -1,6 +1,6 @@
 var u = s(855986),
-    i = s(52133),
-    l = s(73153),
+    l = s(52133),
+    i = s(73153),
     r = s(612210);
 let a = { statuses: [] },
     n = a;
@@ -17,13 +17,13 @@ class o extends u.Ay.PersistedStore {
         return n.statuses.find((e) => e.projectId === t)?.status ?? null;
     }
 }
-let d = new o(l.h, {
+let d = new o(i.h, {
     CONJURE_PROJECT_PUBLISH_STATUS_UPDATE: function (t) {
         let {
                 projectId: e,
                 publishState: s,
                 surface: u,
-                previewAppChannels: l,
+                previewAppChannels: i,
                 newUiUnpublished: a = !1,
                 safetyHold: o = !1,
                 views: d = null,
@@ -34,14 +34,14 @@ let d = new o(l.h, {
                 null != p &&
                 p.publishState === s &&
                 p.surface === u &&
-                (0, i.v)(p.previewAppChannels, l) &&
+                (0, l.v)(p.previewAppChannels, i) &&
                 (p.newUiUnpublished ?? !1) === a &&
                 (p.safetyHold ?? !1) === o &&
                 (0, r.t)(p.views ?? null, d);
         if (h && c === n.statuses.length - 1) return !1;
         let _ = h
             ? p
-            : { publishState: s, surface: u, previewAppChannels: l, newUiUnpublished: a, safetyHold: o, views: d };
+            : { publishState: s, surface: u, previewAppChannels: i, newUiUnpublished: a, safetyHold: o, views: d };
         n = { statuses: [...n.statuses.filter((t) => t.projectId !== e), { projectId: e, status: _ }].slice(-20) };
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (t) {

@@ -1,15 +1,15 @@
-var i = n(858899),
+var l = n(858899),
     r = n(869146),
-    a = n(146587);
+    i = n(146587);
 n.d(
     t,
     {},
     {
         A: async function (e) {
-            let { windowKey: t, openWindow: n, onWindowOpened: s, refreshProxyTicket: l, onRefreshFailed: o } = e;
+            let { windowKey: t, openWindow: n, onWindowOpened: a, refreshProxyTicket: s, onRefreshFailed: o } = e;
             (n(), r.A.getWindowOpen(t))
-                ? (s?.(), (await l()) || o?.())
-                : (0, i.P0)({ text: a.intl.string(a.t["2DP8cR"]), variant: "critical" });
+                ? (a?.(), (await s()) || o?.())
+                : (0, l.P0)({ text: i.intl.string(i.t["2DP8cR"]), variant: "critical" });
         },
     },
 );

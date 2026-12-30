@@ -16,9 +16,9 @@ var l = t(435558),
     A = t(722701),
     y = t(134431),
     C = t(652215);
-let b = {},
-    w = (0, i.v)(() => ({ editsByProjectId: {} }));
-function P(e) {
+let w = {},
+    b = (0, i.v)(() => ({ editsByProjectId: {} }));
+function _(e) {
     let n = p.Ay.getProject(e);
     if (n?.install_scope !== "guild" || null == n.guild_id) return null;
     let t = s.A.getGuild(n.guild_id);
@@ -28,7 +28,7 @@ function P(e) {
               .map((e) => ({ id: e.id, name: (0, r.m1)(e, c.default, d.A) }))
         : null;
 }
-function _(e, n, t, l, i) {
+function P(e, n, t, l, i) {
     let a = n?.views,
         r =
             null == t
@@ -94,7 +94,7 @@ t.d(
     {},
     {
         At: function (e) {
-            let n = w.getState().editsByProjectId[e];
+            let n = b.getState().editsByProjectId[e];
             if (null == n || 0 === Object.keys(n).length) return { renames: void 0, blocked: !1 };
             let t = p.Ay.getProject(e),
                 l = A.A.getPublishStatus(e),
@@ -105,7 +105,7 @@ t.d(
                         let { id: n } = e;
                         return n;
                     }) ?? [],
-                { renames: u, blocked: s } = _(P(e), l, a, r, n);
+                { renames: u, blocked: s } = P(_(e), l, a, r, n);
             return { renames: u, blocked: s };
         },
         Ay: function (e, n, t, i) {
@@ -115,12 +115,12 @@ t.d(
                 errors: m,
                 renames: g,
                 blocked: h,
-            } = _(
-                (0, a.bG)([p.Ay, s.A, u.A, o.A, c.default, d.A], () => P(e), [e], l.isEqual),
+            } = P(
+                (0, a.bG)([p.Ay, s.A, u.A, o.A, c.default, d.A], () => _(e), [e], l.isEqual),
                 n,
                 t,
                 i,
-                w((n) => n.editsByProjectId[e] ?? b),
+                b((n) => n.editsByProjectId[e] ?? w),
             );
             function v(n) {
                 let { key: t, value: l } = n;
@@ -128,9 +128,9 @@ t.d(
                     value: l,
                     error: m.get(t) ?? null,
                     onChange: (n) => {
-                        w.setState((l) => {
+                        b.setState((l) => {
                             let { editsByProjectId: i } = l;
-                            return { editsByProjectId: { ...i, [e]: { ...(i[e] ?? b), [t]: n } } };
+                            return { editsByProjectId: { ...i, [e]: { ...(i[e] ?? w), [t]: n } } };
                         });
                     },
                 };
@@ -145,10 +145,10 @@ t.d(
             };
         },
         Bl: function (e) {
-            let n = w((n) => n.editsByProjectId[e] ?? b),
+            let n = b((n) => n.editsByProjectId[e] ?? w),
                 t = (0, a.bG)(
                     [p.Ay, s.A, u.A, o.A, c.default, d.A],
-                    () => (0 === Object.keys(n).length ? null : P(e)),
+                    () => (0 === Object.keys(n).length ? null : _(e)),
                     [e, n],
                     l.isEqual,
                 ),
@@ -162,11 +162,11 @@ t.d(
                         let { id: n } = e;
                         return n;
                     }) ?? [],
-                { renames: C, blocked: I } = _(t, i, g, v, n);
+                { renames: C, blocked: I } = P(t, i, g, v, n);
             return { changed: null != C && C.length > 0, blocked: I };
         },
         Hr: function (e) {
-            w.setState((n) => {
+            b.setState((n) => {
                 let { editsByProjectId: t } = n;
                 if (!(e in t)) return { editsByProjectId: t };
                 let l = { ...t };
@@ -174,7 +174,7 @@ t.d(
             });
         },
         KP: function (e) {
-            let n = w.getState().editsByProjectId[e];
+            let n = b.getState().editsByProjectId[e];
             if (null == n || 0 === Object.keys(n).length) return;
             let t = p.Ay.getProject(e),
                 l = A.A.getPublishStatus(e),
@@ -185,9 +185,9 @@ t.d(
                         let { id: n } = e;
                         return n;
                     }) ?? [],
-                { errors: u } = _(P(e), l, a, r, n);
+                { errors: u } = P(_(e), l, a, r, n);
             0 !== u.size &&
-                w.setState((n) => {
+                b.setState((n) => {
                     let { editsByProjectId: t } = n,
                         l = t[e];
                     if (null == l) return { editsByProjectId: t };

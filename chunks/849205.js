@@ -8,20 +8,20 @@ var t = l(477900),
     d = l(140735),
     u = l(939249),
     h = l(834730),
-    x = l(866665),
-    m = l(254138),
+    m = l(866665),
+    x = l(254138),
     A = l(646514),
     j = l(926418),
     g = l(73392),
     p = l(665691),
     b = l(696451),
-    E = l(290863),
-    f = l(994500),
-    I = l(287809),
-    N = l(427262),
+    f = l(290863),
+    E = l(994500),
+    N = l(287809),
+    I = l(427262),
     C = l(742589),
     T = l(146587),
-    _ = l(999900);
+    D = l(999900);
 l.d(
     n,
     {},
@@ -29,125 +29,125 @@ l.d(
         A: function (e) {
             let n = e.channel.getRecipientId(),
                 l = e.channel.isSystemDM(),
-                D = (0, s.bG)([I.default], () => I.default.getUser(n)),
-                v = (0, s.bG)([E.A], () => E.A.getStatus(n)),
-                U = (0, s.bG)([E.A], () => E.A.isMobileOnline(n)),
-                M = (0, s.bG)([E.A], () => E.A.isVROnline(n)),
-                L = (0, s.bG)([f.A], () => f.A.getNickname(n)),
-                R = N.Ay.useUserTag(D),
-                S = (0, g.a)({ displayNameStyles: D?.displayNameStyles }),
-                G = (0, p.bG)({ channelId: e.channel.id }),
-                y = i.useRef(null),
+                _ = (0, s.bG)([N.default], () => N.default.getUser(n)),
+                v = (0, s.bG)([f.A], () => f.A.getStatus(n)),
+                U = (0, s.bG)([f.A], () => f.A.isMobileOnline(n)),
+                L = (0, s.bG)([f.A], () => f.A.isVROnline(n)),
+                M = (0, s.bG)([E.A], () => E.A.getNickname(n)),
+                S = I.Ay.useUserTag(_),
+                R = (0, g.a)({ displayNameStyles: _?.displayNameStyles }),
+                y = (0, p.bG)({ channelId: e.channel.id }),
+                G = i.useRef(null),
                 [O, k] = i.useState(!1),
-                P = i.useRef(void 0),
-                F = i.useCallback(() => {
-                    (clearTimeout(P.current), k(!0));
+                F = i.useRef(void 0),
+                P = i.useCallback(() => {
+                    (clearTimeout(F.current), k(!0));
                 }, []),
-                H = i.useCallback(() => {
-                    P.current = setTimeout(() => {
+                z = i.useCallback(() => {
+                    F.current = setTimeout(() => {
                         k(!1);
                     }, 250);
                 }, []);
-            i.useEffect(() => () => clearTimeout(P.current), []);
-            let V = (0, s.cf)([b.Ay], () => b.Ay.getNicknameGuildsMapping(n), [n]),
-                z = i.useMemo(
+            i.useEffect(() => () => clearTimeout(F.current), []);
+            let H = (0, s.cf)([b.Ay], () => b.Ay.getNicknameGuildsMapping(n), [n]),
+                V = i.useMemo(
                     () =>
-                        Object.entries(V)
+                        Object.entries(H)
                             .filter((e) => {
                                 let [n] = e;
-                                return n !== D?.globalName;
+                                return n !== _?.globalName;
                             })
                             .map((e) => {
                                 let [n, l] = e;
                                 return { nickname: n, guildIds: l };
                             }),
-                    [V, D?.globalName],
+                    [H, _?.globalName],
                 ),
-                B = z.length > 0,
-                w = B && null != D && !l,
-                X = L ?? N.Ay.getName(D),
+                w = V.length > 0,
+                B = w && null != _ && !l,
+                X = M ?? I.Ay.getName(_),
                 Y =
-                    null != D &&
+                    null != _ &&
                     (0, t.jsx)(c.eu, {
                         status: v,
                         isMobile: U,
-                        isVR: M,
+                        isVR: L,
                         size: o._3.SIZE_20,
-                        "aria-label": N.Ay.getName(D),
-                        src: D.getAvatarURL(void 0, 20),
+                        "aria-label": I.Ay.getName(_),
+                        src: _.getAvatarURL(void 0, 20),
                     });
             return (0, t.jsxs)(t.Fragment, {
                 children: [
                     (0, t.jsx)(d.A, { children: T.intl.string(T.t.EJRzg7) }),
-                    null != D &&
+                    null != _ &&
                         !l &&
                         (0, t.jsxs)("div", {
-                            className: _.my,
+                            className: D.my,
                             children: [
                                 (0, t.jsx)("div", {
-                                    ref: y,
+                                    ref: G,
                                     children:
                                         null != e.handleClick
                                             ? (0, t.jsx)(u.D, {
                                                   tag: "div",
                                                   onClick: e.handleClick,
                                                   onContextMenu: e.handleContextMenu,
-                                                  onMouseEnter: w ? F : void 0,
-                                                  onMouseLeave: w ? H : void 0,
-                                                  className: _.or,
+                                                  onMouseEnter: B ? P : void 0,
+                                                  onMouseLeave: B ? z : void 0,
+                                                  className: D.or,
                                                   "aria-hidden": !0,
                                                   tabIndex: -1,
                                                   children: Y,
                                               })
                                             : Y,
                                 }),
-                                w &&
+                                B &&
                                     (0, t.jsxs)(r.x0, {
-                                        targetElementRef: y,
+                                        targetElementRef: G,
                                         shouldShow: O,
                                         onRequestClose: () => k(!1),
                                         position: "bottom",
                                         caretConfig: { align: "start" },
                                         children: [
                                             (0, t.jsxs)("div", {
-                                                className: _.y$,
-                                                onMouseEnter: F,
-                                                onMouseLeave: H,
+                                                className: D.y$,
+                                                onMouseEnter: P,
+                                                onMouseLeave: z,
                                                 children: [
                                                     (0, t.jsxs)("div", {
-                                                        className: _.qc,
+                                                        className: D.qc,
                                                         children: [
                                                             (0, t.jsx)(h.E, {
                                                                 variant: "body-md/semibold",
                                                                 color: "text-strong",
-                                                                className: _.rX,
-                                                                children: R,
+                                                                className: D.rX,
+                                                                children: S,
                                                             }),
                                                             (0, t.jsx)(h.E, {
                                                                 variant: "body-xs/semibold",
                                                                 color: "text-muted",
-                                                                className: _.FQ,
+                                                                className: D.FQ,
                                                                 children: T.intl.string(T.t.l1QVfj),
                                                             }),
                                                         ],
                                                     }),
-                                                    (0, t.jsx)("div", { className: _.sA }),
+                                                    (0, t.jsx)("div", { className: D.sA }),
                                                     (0, t.jsx)("div", {
-                                                        className: _.cC,
-                                                        children: z.map((e) => {
+                                                        className: D.cC,
+                                                        children: V.map((e) => {
                                                             let { nickname: n, guildIds: l } = e;
                                                             return (0, t.jsxs)(
                                                                 "div",
                                                                 {
-                                                                    className: _.BZ,
+                                                                    className: D.BZ,
                                                                     children: [
                                                                         (0, t.jsx)(h.E, {
                                                                             variant: "body-sm/medium",
-                                                                            className: _.Vk,
+                                                                            className: D.Vk,
                                                                             children: n,
                                                                         }),
                                                                         (0, t.jsx)("div", {
-                                                                            className: _.Js,
+                                                                            className: D.Js,
                                                                             children: (0, t.jsx)(j.l, { guildIds: l }),
                                                                         }),
                                                                     ],
@@ -167,28 +167,28 @@ l.d(
                         level: e.level,
                         onClick: e.handleClick,
                         onContextMenu: e.handleContextMenu,
-                        onMouseEnter: w ? F : void 0,
-                        onMouseLeave: w ? H : void 0,
-                        onFocus: w ? F : void 0,
-                        onBlur: w ? H : void 0,
-                        className: null != e.handleClick ? _.or : null,
+                        onMouseEnter: B ? P : void 0,
+                        onMouseLeave: B ? z : void 0,
+                        onFocus: B ? P : void 0,
+                        onBlur: B ? z : void 0,
+                        className: null != e.handleClick ? D.or : null,
                         children: (0, t.jsxs)(t.Fragment, {
                             children: [
-                                B
-                                    ? (0, t.jsx)("span", { className: S, children: X })
-                                    : (0, t.jsx)(x.m, {
-                                          text: R,
+                                w
+                                    ? (0, t.jsx)("span", { className: R, children: X })
+                                    : (0, t.jsx)(m.m, {
+                                          text: S,
                                           position: "bottom",
-                                          children: (0, t.jsx)("span", { className: S, children: X }),
+                                          children: (0, t.jsx)("span", { className: R, children: X }),
                                       }),
-                                G &&
-                                    (0, t.jsx)(x.m, {
+                                y &&
+                                    (0, t.jsx)(m.m, {
                                         text: T.intl.string(T.t.QyZ4Td),
-                                        children: (0, t.jsx)(m.ShieldLockIcon, {
+                                        children: (0, t.jsx)(x.ShieldLockIcon, {
                                             size: "xs",
                                             "aria-label": T.intl.string(T.t.VHXh8a),
                                             color: A.A.colors.INTERACTIVE_TEXT_DEFAULT,
-                                            className: _.vW,
+                                            className: D.vW,
                                         }),
                                     }),
                             ],

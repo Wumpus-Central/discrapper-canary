@@ -1,4 +1,4 @@
-e.exports = {
+r.exports = {
     qr: "footer_gBge6h",
     IF: "popoutInner_gBge6h",
     Eb: "modalCard_gBge6h",

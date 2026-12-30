@@ -22,8 +22,8 @@ n.d(
                 handoff: _,
                 muted: c,
                 accessory: d,
-                time: u,
-                fullDate: p,
+                time: p,
+                fullDate: u,
             } = e;
             return (0, r.jsxs)("span", {
                 className: l.Fu,
@@ -58,8 +58,8 @@ n.d(
                                 variant: "body-xs/normal",
                                 color: "text-muted",
                                 className: l.Ux,
-                                title: p,
-                                children: u,
+                                title: u,
+                                children: p,
                             }),
                         ],
                     }),

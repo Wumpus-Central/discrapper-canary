@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { CapThreadToolbar: () => G, default: () => W }));
+(n.r(t), n.d(t, { CapThreadToolbar: () => W, default: () => G }));
 var r = n(477900),
     o = n(582128),
     a = n(855986),
@@ -8,16 +8,16 @@ var r = n(477900),
     _ = n(177953),
     c = n(123292),
     d = n(47167),
-    u = n(287074),
-    p = n(742589),
+    p = n(287074),
+    u = n(742589),
     m = n(804227),
     g = n(799704),
     h = n(734057),
     x = n(71393),
-    f = n(452275),
-    C = n(117157),
-    v = n(370172),
-    b = n(42409),
+    C = n(452275),
+    f = n(117157),
+    b = n(370172),
+    v = n(42409),
     A = n(539233),
     I = n(655130),
     y = n(640527),
@@ -27,11 +27,11 @@ var r = n(477900),
     T = n(318081),
     L = n(486075),
     j = n(822382),
-    E = n(616252),
-    D = n(65600),
-    R = n(652215),
-    N = n(278946);
-function B(e) {
+    D = n(616252),
+    B = n(65600),
+    E = n(652215),
+    R = n(278946);
+function N(e) {
     let { channel: t, label: n } = e,
         a = o.useRef(null),
         [s, _] = o.useState(!1);
@@ -47,7 +47,7 @@ function B(e) {
             return (0, r.jsx)(T.default, { channel: t, onClose: n });
         },
         children: (e) =>
-            (0, r.jsx)(p.A.Icon, {
+            (0, r.jsx)(u.A.Icon, {
                 ...e,
                 ref: a,
                 icon: l.MoreHorizontalIcon,
@@ -59,61 +59,61 @@ function B(e) {
             }),
     });
 }
-function G(e) {
+function W(e) {
     let t,
         { channel: n } = e;
-    (0, b.Yy)(n.id);
-    let i = (0, v.zH)(n.id),
-        l = (0, v.CL)(n.id),
+    (0, v.Yy)(n.id);
+    let i = (0, b.zH)(n.id),
+        l = (0, b.CL)(n.id),
         { displayName: c } = (0, y.A)(n.id, (0, d.Ay)(n) ?? ""),
         h =
             ((t = o.useMemo(
-                () => (null == n.guild_id ? null : { type: R.I4_.GUILD_CHANNEL, guildId: n.guild_id, channelId: n.id }),
+                () => (null == n.guild_id ? null : { type: E.I4_.GUILD_CHANNEL, guildId: n.guild_id, channelId: n.id }),
                 [n.guild_id, n.id],
             )),
             o.useEffect(() => {
-                null != t && null == D.A.getQueryText((0, j.bS)(t)) && E.A.updateSearchQueryText(t, `in:${n.id} `);
+                null != t && null == B.A.getQueryText((0, j.bS)(t)) && D.A.updateSearchQueryText(t, `in:${n.id} `);
             }, [t, n.id]),
             t),
-        x = (0, a.bG)([C.Ay], () => C.Ay.getState().panel);
-    o.useEffect(() => (0, C.ZB)(n.id), [n.id]);
-    let f = (0, a.bG)([g.Ay], () => g.Ay.getSection(n.id) === R.YvQ.MEMBERS, [n.id]);
+        x = (0, a.bG)([f.Ay], () => f.Ay.getState().panel);
+    o.useEffect(() => (0, f.ZB)(n.id), [n.id]);
+    let C = (0, a.bG)([g.Ay], () => g.Ay.getSection(n.id) === E.YvQ.MEMBERS, [n.id]);
     return (0, r.jsxs)("div", {
-        className: N.o1,
+        className: R.o1,
         children: [
             null != l &&
-                (0, r.jsx)(v.p_, {
+                (0, r.jsx)(b.p_, {
                     pullRequest: l,
                     label: i.length > 1 ? `PRs (${i.length})` : void 0,
-                    onShowDetails: i.length > 1 ? () => (0, C.Ni)(n.id) : void 0,
+                    onShowDetails: i.length > 1 ? () => (0, f.Ni)(n.id) : void 0,
                 }),
-            (0, r.jsx)(p.A.Icon, {
+            (0, r.jsx)(u.A.Icon, {
                 icon: s.CircleInformationIcon,
                 tooltip: "Details",
                 "aria-label": "Details",
-                selected: f && "details" === x,
-                "aria-expanded": f && "details" === x,
+                selected: C && "details" === x,
+                "aria-expanded": C && "details" === x,
                 "aria-controls": `cap-thread-sidebar-${n.id}`,
-                onClick: () => (0, C.dv)(n.id, "details"),
+                onClick: () => (0, f.dv)(n.id, "details"),
             }),
-            (0, r.jsx)(u.A, { channel: n }),
-            (0, r.jsx)(p.A.Icon, {
+            (0, r.jsx)(p.A, { channel: n }),
+            (0, r.jsx)(u.A.Icon, {
                 icon: _.GroupIcon,
                 tooltip: "Members",
                 "aria-label": "Members",
-                selected: f && "members" === x,
-                "aria-expanded": f && "members" === x,
-                onClick: () => (0, C.dv)(n.id, "members"),
+                selected: C && "members" === x,
+                "aria-expanded": C && "members" === x,
+                onClick: () => (0, f.dv)(n.id, "members"),
             }),
-            (0, r.jsx)(B, { channel: n, label: "More" }),
-            null != h && (0, r.jsx)(m.Search, { searchContext: h, className: N.$P, placeholder: `Search ${c}` }),
+            (0, r.jsx)(N, { channel: n, label: "More" }),
+            null != h && (0, r.jsx)(m.Search, { searchContext: h, className: R.$P, placeholder: `Search ${c}` }),
         ],
     });
 }
-function W(e) {
+function G(e) {
     let { channel: t, onContextMenu: n } = e,
         { displayName: o, statusEmoji: i } = (0, y.A)(t.id, (0, d.Ay)(t) ?? ""),
-        l = (0, v.zH)(t.id),
+        l = (0, b.zH)(t.id),
         s = (0, a.bG)([I.A], () => I.A.getThreadSignals(t.id), [t.id]),
         _ = (0, S.l5)(
             s.status,
@@ -124,42 +124,42 @@ function W(e) {
                     return "merged" === t;
                 }),
         ),
-        u = (0, a.bG)([x.A], () => x.A.getGuild(t.guild_id)?.name, [t.guild_id]),
+        p = (0, a.bG)([x.A], () => x.A.getGuild(t.guild_id)?.name, [t.guild_id]),
         m = (0, a.bG)([h.A], () => h.A.getChannel(t.parent_id), [t.parent_id]),
         g = (0, d.Ay)(m);
-    return (0, r.jsx)(p.A, {
+    return (0, r.jsx)(u.A, {
         channelId: t.id,
         hideSearch: !0,
         channelType: t.type,
-        className: N.wx,
+        className: R.wx,
         guildId: t.guild_id ?? void 0,
-        toolbar: (0, r.jsx)(G, { channel: t }),
+        toolbar: (0, r.jsx)(W, { channel: t }),
         "aria-label": "Channel header",
         children: (0, r.jsxs)("div", {
-            className: N.DD,
+            className: R.DD,
             "data-cap-tour-target": "thread-header",
             children: [
-                (0, r.jsx)(f.A, {}),
-                (0, r.jsx)(p.A.Title, {
-                    wrapperClassName: N.D3,
+                (0, r.jsx)(C.A, {}),
+                (0, r.jsx)(u.A.Title, {
+                    wrapperClassName: R.D3,
                     onContextMenu: n,
                     children: (0, r.jsx)("span", {
-                        className: N.CB,
+                        className: R.CB,
                         children: (0, r.jsx)(A.Ay, { channel: t, children: o }),
                     }),
                 }),
                 (_ !== k.x.UNKNOWN || null != i || s.manualStatus) &&
                     (0, r.jsx)("div", {
-                        className: N.h5,
+                        className: R.h5,
                         onContextMenu: (e) => (0, T.openCapThreadContextMenu)(e, t.id),
                         children: (0, r.jsx)(w.A, { threadId: t.id, status: _, statusEmoji: i, variant: "header" }),
                     }),
-                (0, r.jsx)(p.A.Divider, {}),
+                (0, r.jsx)(u.A.Divider, {}),
                 (0, r.jsx)("div", {
-                    className: N.QF,
+                    className: R.QF,
                     children: (0, r.jsx)(c.Q, {
-                        text: `${u ?? "Server"} \u203A #${g ?? "channel"}`,
-                        "aria-label": `Open in server: ${u ?? "Server"}, ${g ?? "channel"}`,
+                        text: `${p ?? "Server"} \u203A #${g ?? "channel"}`,
+                        "aria-label": `Open in server: ${p ?? "Server"}, ${g ?? "channel"}`,
                         textVariant: "body-sm/medium",
                         variant: "secondary",
                         lineClamp: 1,

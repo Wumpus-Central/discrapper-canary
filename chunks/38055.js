@@ -1,7 +1,7 @@
 var i = t(477900),
     l = t(582128),
-    s = t(855986),
-    r = t(165862),
+    r = t(855986),
+    s = t(165862),
     a = t(477782),
     o = t(885574),
     d = t(192308),
@@ -9,15 +9,15 @@ var i = t(477900),
     u = t(954040),
     h = t(939249),
     A = t(625903),
-    m = t(396696),
-    p = t(435738),
+    p = t(396696),
+    m = t(435738),
     g = t(652215),
     f = t(146587),
-    x = t(569709);
-function I(e) {
+    I = t(569709);
+function x(e) {
     let { closePopout: n } = e,
-        l = (0, s.bG)([p.A], () => p.A.hidden);
-    return (0, i.jsx)(r.W, {
+        l = (0, r.bG)([m.A], () => m.A.hidden);
+    return (0, i.jsx)(s.W, {
         "data-menu-migrated": !0,
         onSelect: () => {},
         navId: "member-list-settings-menu",
@@ -44,7 +44,7 @@ function I(e) {
                     checked: l,
                     leadingAccessory: { type: "icon", icon: c.EyeSlashIcon },
                     action: () => {
-                        ((0, m.Il)(), n?.());
+                        ((0, p.Il)(), n?.());
                     },
                 }),
             ],
@@ -64,7 +64,7 @@ t.d(
                 align: "right",
                 renderPopout: (e) => {
                     let { closePopout: n } = e;
-                    return (0, i.jsx)(I, { closePopout: n });
+                    return (0, i.jsx)(x, { closePopout: n });
                 },
                 children: (t) =>
                     (0, i.jsx)(h.D, {
@@ -76,12 +76,12 @@ t.d(
                         onClick: (e) => {
                             (e.stopPropagation(), t.onClick(e));
                         },
-                        className: x.Se,
+                        className: I.Se,
                         focusProps: { offset: 4 },
                         children: (0, i.jsx)(A.SettingsIcon, { size: "xxs", color: "currentColor" }),
                     }),
             });
         },
-        MemberListContentSettingsMenu: I,
+        MemberListContentSettingsMenu: x,
     },
 );

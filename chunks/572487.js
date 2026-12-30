@@ -11,14 +11,14 @@ function a(e) {
         t
     );
 }
-function o(e, t, n) {
+function u(e, t, n) {
     let i = s[(e = e ?? "null")];
     return null != i ? t(i) : n;
 }
-class u extends i.Ay.Store {
+class o extends i.Ay.Store {
     static displayName = "OverlayRTCConnectionStore";
     getConnectionState(e) {
-        return o(
+        return u(
             e,
             (e) => {
                 let { state: t } = e;
@@ -28,7 +28,7 @@ class u extends i.Ay.Store {
         );
     }
     getQuality(e) {
-        return o(
+        return u(
             e,
             (e) => {
                 let { quality: t } = e;
@@ -38,7 +38,7 @@ class u extends i.Ay.Store {
         );
     }
     getHostname(e) {
-        return o(
+        return u(
             e,
             (e) => {
                 let { hostname: t } = e;
@@ -48,7 +48,7 @@ class u extends i.Ay.Store {
         );
     }
     getPings(e) {
-        return o(
+        return u(
             e,
             (e) => {
                 let { pings: t } = e;
@@ -66,7 +66,7 @@ class u extends i.Ay.Store {
         return 0 === t.length ? 0 : t[t.length - 1]?.value;
     }
     getOutboundLossRate(e) {
-        return o(
+        return u(
             e,
             (e) => {
                 let { lossRate: t } = e;
@@ -76,7 +76,7 @@ class u extends i.Ay.Store {
         );
     }
 }
-let d = new u(l.h, {
+let d = new o(l.h, {
     OVERLAY_INITIALIZE: function (e) {
         s = e.rtcConnectionStates;
     },

@@ -16,10 +16,10 @@ var r = n(855986),
     m = n(915089),
     p = n(506988),
     S = n(830543),
-    x = n(332560),
-    N = n(145359),
-    v = n(967535),
-    f = n(336044),
+    f = n(332560),
+    x = n(145359),
+    N = n(967535),
+    v = n(336044),
     j = n(262560),
     I = n(455207),
     _ = n(471865),
@@ -30,15 +30,15 @@ var r = n(855986),
 function T(e) {
     let { type: t, iconSize: n = P.N8.SIZE_48, className: T } = e,
         { analyticsLocations: O } = (0, d.Ay)(c.A.APP_ICON_SELECTOR),
-        R = (0, N.Lz)(C.vB.APP_ICON, "HexagonCampaignAppIconSection"),
-        D = (0, r.bG)([A.A], () => (0, v.z9)(A.A.getCurrentDesktopIcon())),
-        k = (0, f.i)(),
+        R = (0, x.Lz)(C.vB.APP_ICON, "HexagonCampaignAppIconSection"),
+        D = (0, r.bG)([A.A], () => (0, N.z9)(A.A.getCurrentDesktopIcon())),
+        k = (0, v.i)(),
         w = R === C.S9.HIDDEN,
         G = R === C.S9.LOCKED,
         L = "settings" === t,
         B = (0, m.GV)(),
         { ref: U, ...M } = (0, s._u)({ orientation: "horizontal", labelledBy: B });
-    return ((0, x.UF)(p.uF.APP_ICON_SETTINGS, x.rl.APP_ICON_PICKER, !w), w)
+    return ((0, f.UF)(p.uF.APP_ICON_SETTINGS, f.rl.APP_ICON_PICKER, !w), w)
         ? null
         : (0, i.jsxs)(l.B, {
               as: "section",
@@ -79,10 +79,10 @@ function T(e) {
                                   : (async function () {
                                         !1 ===
                                             (await (async function () {
-                                                if ((0, f.rs)()) return null;
+                                                if ((0, v.rs)()) return null;
                                                 let e = A.A.getCommittedDesktopIcon(),
-                                                    t = (0, v.z9)(e);
-                                                (0, f.Rj)(!0);
+                                                    t = (0, N.z9)(e);
+                                                (0, v.Rj)(!0);
                                                 try {
                                                     if (!(await (0, _.Br)(C.vB.APP_ICON))) return !1;
                                                     return (
@@ -90,15 +90,15 @@ function T(e) {
                                                         (0, h.C)(u.aS.HEXAGON),
                                                         (0, _.VN)(C.vB.APP_ICON),
                                                         t ||
-                                                            (0, x.Cy)({
+                                                            (0, f.Cy)({
                                                                 perks: [C.vB.APP_ICON],
                                                                 content: p.uF.APP_ICON_SETTINGS,
-                                                                contentSurface: x.rl.APP_ICON_PICKER,
+                                                                contentSurface: f.rl.APP_ICON_PICKER,
                                                             }),
                                                         !0
                                                     );
                                                 } finally {
-                                                    (0, f.Rj)(!1);
+                                                    (0, v.Rj)(!1);
                                                 }
                                             })()) &&
                                             (0, a.P0)({ text: b.intl.string(b.t.F8FvUy), variant: "critical" });

@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     fF: "options_tPOZtk",
     nM: "row_tPOZtk",
     nV: "gallery_tPOZtk",

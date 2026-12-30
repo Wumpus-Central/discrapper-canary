@@ -3,8 +3,8 @@ var i = n(73153),
     r = n(37595),
     s = n(731854);
 let a = !1,
-    o = 0,
-    u = null,
+    u = 0,
+    o = null,
     d = null;
 function c(e) {
     return null == e ? void 0 : Math.min(Math.max(Math.floor(e), 0), 7680);
@@ -23,26 +23,26 @@ function f(e, t) {
 }
 async function A() {
     let e = performance.now(),
-        t = await p();
-    if (a && e > o && t?.encodeFailed === !0) {
+        t = await m();
+    if (a && e > u && t?.encodeFailed === !0) {
         let e = d;
-        (E(), null != e && f(e.appId, "encode_failed"));
+        (S(), null != e && f(e.appId, "encode_failed"));
     }
 }
 function I() {
     l.Ay.getMediaEngine().setSnapshotSource(h());
 }
-function m() {
+function E() {
     return l.Ay.getMediaEngine().supports(s.O5.CONJURE_SNAPSHOT);
 }
-function p() {
+function m() {
     return l.Ay.getMediaEngine()
         .getSnapshotStats()
         .catch(() => null);
 }
-function E() {
+function S() {
     if (!a) return;
-    for (let e of ((a = !1), null != u && clearInterval(u), (u = null), r.g)) e.removeChangeListener(I);
+    for (let e of ((a = !1), null != o && clearInterval(o), (o = null), r.g)) e.removeChangeListener(I);
     let e = l.Ay.getMediaEngine();
     (e.setSnapshotSource(null), e.stopSnapshotCapture(), (d = null), g(null));
 }
@@ -50,19 +50,19 @@ n.d(
     t,
     {},
     {
-        Az: p,
+        Az: m,
         DD: f,
         aG: function () {
             return null != h();
         },
-        ik: E,
+        ik: S,
         it: function (e, t, n) {
             for (let t of ["appId", "appName"]) {
                 let n = e?.[t];
                 if ("string" != typeof n || "" === n.trim())
                     throw Error(`startConjureSnapshots: app.${t} must be a non-empty string`);
             }
-            if (!m()) return !1;
+            if (!E()) return !1;
             if (
                 (l.Ay.getMediaEngine().startSnapshotCapture(
                     (function (e) {
@@ -73,11 +73,11 @@ n.d(
                 ),
                 !a)
             ) {
-                for (let e of ((a = !0), (o = performance.now()), r.g)) e.addChangeListener(I);
-                (I(), (u = setInterval(A, 2e3)));
+                for (let e of ((a = !0), (u = performance.now()), r.g)) e.addChangeListener(I);
+                (I(), (o = setInterval(A, 2e3)));
             }
             return ((d = e), g(e), !0);
         },
-        y8: m,
+        y8: E,
     },
 );

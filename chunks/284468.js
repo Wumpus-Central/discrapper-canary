@@ -1,17 +1,17 @@
-var a = r(991690),
-    c = r(418241),
-    d = r(91242),
-    s = r(936235),
-    t = r(457827);
-r.d(
-    i,
+var r = i(991690),
+    a = i(418241),
+    c = i(91242),
+    d = i(936235),
+    s = i(457827);
+i.d(
+    t,
     {},
     {
         A: function (e) {
-            let i = d.A.getFrame(e);
-            if (null != i) {
-                if (((0, s.A)(i.id), i.surface.type === a.U.VOICE_CHANNEL)) return void (0, c.N)(i.surface.channelId);
-                (0, t.r)(i.id);
+            let t = c.A.getFrame(e);
+            if (null != t) {
+                if (((0, d.A)(t.id), t.surface.type === r.U.VOICE_CHANNEL)) return void (0, a.N)(t.surface.channelId);
+                (0, s.r)(t.id);
             }
         },
     },

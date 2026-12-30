@@ -1,4 +1,4 @@
-var n = t(582128);
+var n = l(582128);
 let r = null,
     a = new Set();
 function i(e) {
@@ -9,29 +9,29 @@ function i(e) {
         }
     );
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
-        MP: function (e, l) {
-            for (let t of ((r = { projectId: e, text: l }), a)) t();
+        MP: function (e, t) {
+            for (let l of ((r = { projectId: e, text: t }), a)) l();
         },
-        hC: function (e, l) {
-            let t = e.trimEnd();
-            return "" === t
-                ? l
-                : `${t}
-${l}`;
+        hC: function (e, t) {
+            let l = e.trimEnd();
+            return "" === l
+                ? t
+                : `${l}
+${t}`;
         },
-        mL: function (e, l, t) {
+        mL: function (e, t, l) {
             let a = n.useSyncExternalStore(i, () => r),
-                s = n.useRef(t);
+                s = n.useRef(l);
             (n.useLayoutEffect(() => {
-                s.current = t;
+                s.current = l;
             }),
                 n.useEffect(() => {
-                    l && null != a && a === r && a.projectId === e && ((r = null), s.current(a.text));
-                }, [a, e, l]));
+                    t && null != a && a === r && a.projectId === e && ((r = null), s.current(a.text));
+                }, [a, e, t]));
         },
     },
 );

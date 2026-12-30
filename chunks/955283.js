@@ -1,4 +1,4 @@
-let n = (0, i(400845).Ay)({
+let i = (0, t(400845).Ay)({
     kind: "user",
     name: "2026-09-voice-connect-feedback",
     defaultConfig: { rtcConnectionJoinSounds: !1, showSelfConnectingUI: !1 },
@@ -7,4 +7,4 @@ let n = (0, i(400845).Ay)({
         2: { rtcConnectionJoinSounds: !0, showSelfConnectingUI: !0 },
     },
 });
-i.d(e, {}, { A: n });
+t.d(n, {}, { A: i });

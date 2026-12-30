@@ -1,4 +1,4 @@
-let t = (0, a(945810).mj)({
+let t = (0, i(945810).mj)({
     name: "2026-12-mana-global-banner-promotion",
     kind: "user",
     defaultConfig: { enabled: !1, primaryActionVariant: "expressive" },
@@ -8,7 +8,7 @@ let t = (0, a(945810).mj)({
         2: { enabled: !0, primaryActionVariant: "expressive" },
     },
 });
-a.d(
+i.d(
     e,
     {},
     {

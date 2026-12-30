@@ -1,24 +1,24 @@
-var i = n(855986),
-    r = n(73153);
-let a = { pinned: !1 },
-    s = a;
-class l extends i.Ay.PersistedStore {
+var l = t(855986),
+    r = t(73153);
+let s = { pinned: !1 },
+    i = s;
+class a extends l.Ay.PersistedStore {
     static displayName = "ConjurePinnedStore";
     static persistKey = "ConjurePinned";
     initialize(e) {
-        s = e ?? a;
+        i = e ?? s;
     }
     getState() {
-        return s;
+        return i;
     }
     isPinned() {
-        return s.pinned;
+        return i.pinned;
     }
 }
-let o = new l(r.h, {
+let c = new a(r.h, {
     CONJURE_PAGES_PIN_SET: function (e) {
-        let { pinned: t } = e;
-        return t !== s.pinned && ((s = { pinned: t }), !0);
+        let { pinned: n } = e;
+        return n !== i.pinned && ((i = { pinned: n }), !0);
     },
 });
-n.d(t, {}, { A: o });
+t.d(n, {}, { A: c });

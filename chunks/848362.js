@@ -1,32 +1,32 @@
-var r = n(477900),
-    i = n(582128),
+var i = n(477900),
+    r = n(582128),
     l = n(855986),
-    a = n(165862),
-    o = n(477782),
-    s = n(959988),
+    s = n(165862),
+    a = n(477782),
+    o = n(959988),
     u = n(820284),
     c = n(628983),
     d = n(74329),
     h = n(600125),
     m = n(338771),
-    f = n(616356),
-    p = n(287809),
+    p = n(616356),
+    f = n(287809),
     g = n(562153),
     A = n(652215),
     v = n(146587);
-function b(e, t, n) {
-    let r = (0, l.bG)([c.A], () => (null != e ? c.A.getSelectedParticipantId(e.id) : null)),
-        a = (0, l.bG)([f.A], () => (null != r ? f.A.getActiveStreamForStreamKey(r) : null), [r]),
-        o = (0, l.cf)([p.default], () => n.reduce((e, t) => ((e[t.ownerId] = p.default.getUser(t.ownerId)), e), {}), [
+function E(e, t, n) {
+    let i = (0, l.bG)([c.A], () => (null != e ? c.A.getSelectedParticipantId(e.id) : null)),
+        s = (0, l.bG)([p.A], () => (null != i ? p.A.getActiveStreamForStreamKey(i) : null), [i]),
+        a = (0, l.cf)([f.default], () => n.reduce((e, t) => ((e[t.ownerId] = f.default.getUser(t.ownerId)), e), {}), [
             n,
         ]);
-    return i.useMemo(() => {
+    return r.useMemo(() => {
         if (null == e) return [];
-        let r = n.filter((e) => e.ownerId !== t?.id);
-        return 1 === r.length && r[0].ownerId === a?.ownerId
+        let i = n.filter((e) => e.ownerId !== t?.id);
+        return 1 === i.length && i[0].ownerId === s?.ownerId
             ? []
-            : r.map((t) => ({ stream: t, username: g.Ay.getName(e.getGuildId(), e.id, o[t.ownerId]) }));
-    }, [o, n, e, a, t?.id]);
+            : i.map((t) => ({ stream: t, username: g.Ay.getName(e.getGuildId(), e.id, a[t.ownerId]) }));
+    }, [a, n, e, s, t?.id]);
 }
 n.d(
     t,
@@ -36,47 +36,47 @@ n.d(
             let {
                     channel: t,
                     currentUser: n,
-                    activeStreams: i,
+                    activeStreams: r,
                     hideSelfOptions: l = !1,
                     showReportOption: c = !1,
-                    handleGoLive: f,
-                    onClose: p,
+                    handleGoLive: p,
+                    onClose: f,
                     onSelect: g,
-                    appContext: E = A.BRT.APP,
-                    disableChangeWindows: y = !1,
-                    onInteraction: I,
+                    appContext: I = A.BRT.APP,
+                    disableChangeWindows: C = !1,
+                    onInteraction: y,
                 } = e,
-                C = i.find((e) => e.ownerId === n?.id) ?? null,
-                S = b(t, n, i),
-                x = (0, d.A)(C, E),
+                S = r.find((e) => e.ownerId === n?.id) ?? null,
+                b = E(t, n, r),
+                x = (0, d.A)(S, I),
                 w = (0, h.E)({
-                    disableChangeWindows: y,
-                    stream: C,
+                    disableChangeWindows: C,
+                    stream: S,
                     showReportOption: c,
-                    handleGoLive: f,
+                    handleGoLive: p,
                     minimal: !0,
-                    appContext: E,
+                    appContext: I,
                 });
-            return (0, r.jsx)(u.A, {
+            return (0, i.jsx)(u.A, {
                 section: A.JJy.CONTEXT_MENU,
-                children: (0, r.jsxs)(a.W, {
+                children: (0, i.jsxs)(s.W, {
                     "data-menu-migrated": !0,
                     onSelect: g,
                     navId: "manage-streams",
-                    onClose: p,
-                    onInteraction: I,
-                    "aria-label": null != C ? v.intl.string(v.t.S5anIc) : v.intl.string(v.t.fjBNo1),
+                    onClose: f,
+                    onInteraction: y,
+                    "aria-label": null != S ? v.intl.string(v.t.S5anIc) : v.intl.string(v.t.fjBNo1),
                     children: [
-                        (0, r.jsx)(o.rX, {
-                            children: S.map((e) => {
+                        (0, i.jsx)(a.rX, {
+                            children: b.map((e) => {
                                 let { stream: t, username: n } = e;
-                                return (0, r.jsx)(
-                                    o.Dr,
+                                return (0, i.jsx)(
+                                    a.Dr,
                                     {
                                         id: t.ownerId,
                                         label: v.intl.formatToPlainString(v.t["7rkg+/"], { username: n }),
-                                        icon: s.ScreenXIcon,
-                                        leadingAccessory: { type: "icon", icon: s.ScreenXIcon },
+                                        icon: o.ScreenXIcon,
+                                        leadingAccessory: { type: "icon", icon: o.ScreenXIcon },
                                         action: () => (0, m.A)(t),
                                     },
                                     `manage-stream-menu${t.ownerId}`,
@@ -84,11 +84,11 @@ n.d(
                             }),
                         }),
                         l ? null : w,
-                        l ? null : (0, r.jsx)(o.rX, { children: x }),
+                        l ? null : (0, i.jsx)(a.rX, { children: x }),
                     ],
                 }),
             });
         },
-        T: b,
+        T: E,
     },
 );

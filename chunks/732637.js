@@ -3,8 +3,8 @@ var i = n(477900),
     r = n(855986),
     s = n(31728),
     a = n(869146),
-    o = n(203982),
-    u = n(933958),
+    u = n(203982),
+    o = n(933958),
     d = n(969151),
     c = n(108959),
     h = n(902439),
@@ -17,46 +17,46 @@ n.d(
         A: function (e) {
             let t,
                 { embedId: n, className: A, style: I } = e,
-                m = (0, r.bG)([a.A], () => a.A.getWindow(f.MLl.CHANNEL_CALL_POPOUT)),
-                p = (0, h.A)(),
-                E = (0, r.bG)([u.Ay], () => u.Ay.getActivityPanelMode());
-            t = null == p || (0, c.A)((0, d.H)(p.location)) || E !== g.Gd.PANEL ? (m?.window ?? window) : window;
-            let S = l.useRef(null),
-                C = l.useMemo(() => {
+                E = (0, r.bG)([a.A], () => a.A.getWindow(f.MLl.CHANNEL_CALL_POPOUT)),
+                m = (0, h.A)(),
+                S = (0, r.bG)([o.Ay], () => o.Ay.getActivityPanelMode());
+            t = null == m || (0, c.A)((0, d.H)(m.location)) || S !== g.Gd.PANEL ? (E?.window ?? window) : window;
+            let _ = l.useRef(null),
+                p = l.useMemo(() => {
                     let e = null;
                     return () => {
                         null == e &&
                             (e = t.requestAnimationFrame(() => {
-                                ((0, s.I_)(n, S.current?.getBoundingClientRect() ?? null), (e = null));
+                                ((0, s.I_)(n, _.current?.getBoundingClientRect() ?? null), (e = null));
                             }));
                     };
                 }, [n, t]);
             return (
                 l.useEffect(
                     () => (
-                        t.addEventListener("resize", C),
-                        o._.subscribe(f.jej.REMEASURE_TARGET, C),
+                        t.addEventListener("resize", p),
+                        u._.subscribe(f.jej.REMEASURE_TARGET, p),
                         () => {
-                            (t.removeEventListener("resize", C), o._.unsubscribe(f.jej.REMEASURE_TARGET, C));
+                            (t.removeEventListener("resize", p), u._.unsubscribe(f.jej.REMEASURE_TARGET, p));
                         }
                     ),
-                    [C, t],
+                    [p, t],
                 ),
                 l.useLayoutEffect(() => {
-                    let e = S.current;
+                    let e = _.current;
                     if (null == e) return;
                     let t = e.ownerDocument.defaultView;
                     if (null == t) return;
-                    C();
-                    let i = new t.ResizeObserver(C);
+                    p();
+                    let i = new t.ResizeObserver(p);
                     return (
                         i.observe(e),
                         () => {
                             (i.disconnect(), (0, s.I_)(n, null));
                         }
                     );
-                }, [n, C]),
-                (0, i.jsx)("div", { ref: S, style: I, className: A })
+                }, [n, p]),
+                (0, i.jsx)("div", { ref: _, style: I, className: A })
             );
         },
     },

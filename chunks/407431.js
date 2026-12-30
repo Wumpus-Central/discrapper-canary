@@ -1,49 +1,49 @@
-l.d(n, { A: () => c });
-var e = l(477900);
-l(582128);
-var r = l(683071),
-    a = l(5377),
-    u = l(215380),
-    i = l(146587),
-    s = l(60498);
+n.d(e, { A: () => c });
+var l = n(477900);
+n(582128);
+var a = n(683071),
+    i = n(5377),
+    r = n(215380),
+    u = n(146587),
+    s = n(60498);
 function c(t) {
-    let { projectId: n } = t,
-        l = (0, s.Ay)(n),
-        { lastSync: c, checking: o, manualPublish: f } = (0, s.cg)(n);
-    if (null == l) return null;
-    let d = l.updatesPaused,
-        g = (function (t, n) {
-            let { sourceName: l } = t;
-            return null == l
-                ? i.intl.string(n ? u.default["5wuDGB"] : u.default.rxvuqx)
-                : i.intl.formatToPlainString(n ? u.default.HHthpS : u.default.qpGg7d, { name: l });
-        })(l, d || f),
-        b =
-            f && !d
+    let { projectId: e } = t,
+        n = (0, s.Ay)(e),
+        { lastSync: c, checking: d, manualPublish: f } = (0, s.cg)(e);
+    if (null == n) return null;
+    let o = n.updatesPaused,
+        p = (function (t, e) {
+            let { sourceName: n } = t;
+            return null == n
+                ? u.intl.string(e ? r.default["5wuDGB"] : r.default.rxvuqx)
+                : u.intl.formatToPlainString(e ? r.default.HHthpS : r.default.qpGg7d, { name: n });
+        })(n, o || f),
+        h =
+            f && !o
                 ? null
-                : (function (t, n) {
-                      let l = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-                      if (n) return i.intl.string(u.default["uV/luq"]);
-                      if (t?.status === "updating") return i.intl.string(u.default.sFOiWF);
-                      if (l) return i.intl.string(u.default.ZZaGps);
-                      if (null == t || null == t.atMs) return i.intl.string(u.default.gHndTq);
-                      let e = (0, a.i$)(new Date(t.atMs), "LLL");
+                : (function (t, e) {
+                      let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
+                      if (e) return u.intl.string(r.default["uV/luq"]);
+                      if (t?.status === "updating") return u.intl.string(r.default.sFOiWF);
+                      if (n) return u.intl.string(r.default.ZZaGps);
+                      if (null == t || null == t.atMs) return u.intl.string(r.default.gHndTq);
+                      let l = (0, i.i$)(new Date(t.atMs), "LLL");
                       switch (t.status) {
                           case "updated":
-                              return i.intl.formatToPlainString(u.default["6rQ8So"], { time: e });
+                              return u.intl.formatToPlainString(r.default["6rQ8So"], { time: l });
                           case "failed":
-                              return i.intl.formatToPlainString(u.default.HZnsMq, { time: e });
+                              return u.intl.formatToPlainString(r.default.HZnsMq, { time: l });
                           case "held":
-                              return i.intl.string(u.default.AwPHix);
+                              return u.intl.string(r.default.AwPHix);
                           case "current":
                           case "paused":
-                              return i.intl.formatToPlainString(u.default.yc0AaP, { time: e });
+                              return u.intl.formatToPlainString(r.default.yc0AaP, { time: l });
                       }
-                  })(c, d, o);
-    return (0, e.jsx)(r.w, {
-        type: d || f || c?.status !== "failed" ? "info" : "critical",
+                  })(c, o, d);
+    return (0, l.jsx)(a.w, {
+        type: o || f || c?.status !== "failed" ? "info" : "critical",
         role: "none",
-        title: i.intl.string(u.default["+QBNDE"]),
-        message: null == b ? g : `${g} ${b}`,
+        title: u.intl.string(r.default["+QBNDE"]),
+        message: null == h ? p : `${p} ${h}`,
     });
 }

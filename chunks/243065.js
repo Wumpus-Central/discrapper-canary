@@ -1,48 +1,48 @@
-n(321073);
-var r = n(277867),
-    u = n(313537);
-n.d(
-    t,
+l(321073);
+var s = l(277867),
+    t = l(313537);
+l.d(
+    n,
     {},
     {
-        u: function (e, t, n) {
-            let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : r.Hz,
+        u: function (e, n, l) {
+            let r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : s.Hz,
                 i = arguments.length > 4 ? arguments[4] : void 0,
-                d = [],
-                s = [],
-                o = new Map(),
-                a = new Map(t.map((e, t) => [e, t]));
-            for (let t of e) {
-                let e = (0, u.fL)(t);
+                a = [],
+                u = [],
+                d = new Map(),
+                o = new Map(n.map((e, n) => [e, n]));
+            for (let n of e) {
+                let e = (0, t.fL)(n);
                 if (null == e) {
-                    (t.owner_user_id === n ? d : s).push(t);
+                    (n.owner_user_id === l ? a : u).push(n);
                     continue;
                 }
-                let r = o.get(e);
-                null != r ? r.push(t) : o.set(e, [t]);
+                let s = d.get(e);
+                null != s ? s.push(n) : d.set(e, [n]);
             }
-            function g(e) {
-                return a.get(e) ?? t.length;
+            function c(e) {
+                return o.get(e) ?? n.length;
             }
-            let f = new Map();
-            for (let [e, t] of o) {
-                let n = i?.get(e) ?? 0;
-                for (let e of t) {
-                    let t = l(e);
-                    t > n && (n = t);
+            let x = new Map();
+            for (let [e, n] of d) {
+                let l = i?.get(e) ?? 0;
+                for (let e of n) {
+                    let n = r(e);
+                    n > l && (l = n);
                 }
-                f.set(e, n);
+                x.set(e, l);
             }
-            let p = Array.from(o, (e) => {
-                let [t, n] = e;
-                return { guildId: t, projects: n };
+            let j = Array.from(d, (e) => {
+                let [n, l] = e;
+                return { guildId: n, projects: l };
             });
             return (
-                p.sort((e, t) => {
-                    let n = (f.get(t.guildId) ?? 0) - (f.get(e.guildId) ?? 0);
-                    return 0 !== n ? n : g(e.guildId) - g(t.guildId);
+                j.sort((e, n) => {
+                    let l = (x.get(n.guildId) ?? 0) - (x.get(e.guildId) ?? 0);
+                    return 0 !== l ? l : c(e.guildId) - c(n.guildId);
                 }),
-                { personal: d, collaborating: s, servers: p }
+                { personal: a, collaborating: u, servers: j }
             );
         },
     },

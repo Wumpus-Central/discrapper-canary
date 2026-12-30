@@ -1,7 +1,7 @@
-var r = n(477900),
-    i = n(582128),
+var i = n(477900),
+    r = n(582128),
     l = n(744682);
-let a = {
+let s = {
     enable: { name: "enable", start: 0, duration: 70 },
     disable: { name: "disable", start: 90, duration: 70 },
     hover_enabled: { name: "hover_enabled", start: 180, duration: 40 },
@@ -12,41 +12,41 @@ n.d(
     {},
     {
         c: function (e) {
-            let t = i.useRef(null),
-                o = i.useRef(e);
-            o.current = e;
-            let s = i.useMemo(
+            let t = r.useRef(null),
+                a = r.useRef(e);
+            a.current = e;
+            let o = r.useMemo(
                     () => () => {
                         null != t.current && t.current.play(e);
                     },
                     [e],
                 ),
-                u = i.useCallback(() => {
+                u = r.useCallback(() => {
                     if (null == t.current) return;
                     let n = "enable" === e ? "hover_disabled" : "hover_enabled";
                     t.current.play(n);
                 }, [e]),
-                c = i.useCallback(() => {
+                c = r.useCallback(() => {
                     if (null == t.current) return;
                     let n = "enable" === e ? "hover_disabled" : "hover_enabled";
                     t.current.stopIfPlaying(n);
                 }, [e]),
-                d = i.useCallback(
+                d = r.useCallback(
                     (e) =>
-                        (0, r.jsx)(l.P, {
+                        (0, i.jsx)(l.P, {
                             ...e,
                             src: () => n.e(836306).then(n.t.bind(n, 478313, 19)),
                             ref: t,
-                            initialAnimation: o.current,
-                            markers: a,
+                            initialAnimation: a.current,
+                            markers: s,
                         }),
                     [],
                 );
             return {
-                events: { onClick: s, onMouseEnter: u, onMouseLeave: c },
-                play: s,
-                getDuration: i.useCallback(() => t.current?.getDuration(), []),
-                getCurrentFrame: i.useCallback(() => t.current?.getCurrentFrame() ?? null, []),
+                events: { onClick: o, onMouseEnter: u, onMouseLeave: c },
+                play: o,
+                getDuration: r.useCallback(() => t.current?.getDuration(), []),
+                getCurrentFrame: r.useCallback(() => t.current?.getCurrentFrame() ?? null, []),
                 Component: d,
             };
         },

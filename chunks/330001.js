@@ -1,17 +1,17 @@
-var t = a(734057),
-    r = a(129230),
-    i = a(652215);
-a.d(
+var n = s(734057),
+    c = s(129230),
+    d = s(652215);
+s.d(
     e,
     {},
     {
-        W: function (n) {
+        W: function (a) {
             var e;
-            let a;
-            r.default.track(i.HAw.WAVE_CTA_CLICKED, {
-                channel_id: n.channelId,
-                source: n.source,
-                dm_has_message_history: ((e = n.channelId), (a = t.A.getChannel(e)), a?.lastMessageId != null),
+            let s;
+            c.default.track(d.HAw.WAVE_CTA_CLICKED, {
+                channel_id: a.channelId,
+                source: a.source,
+                dm_has_message_history: ((e = a.channelId), (s = n.A.getChannel(e)), s?.lastMessageId != null),
             });
         },
     },

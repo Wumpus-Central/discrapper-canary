@@ -1,1 +1,1 @@
-s.d(l, {}, { H: "collaborating", y: "personal" });
+l.d(s, {}, { H: "collaborating", y: "personal" });

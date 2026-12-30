@@ -1,11 +1,11 @@
-(n.r(t), n.d(t, { default: () => A }));
-var l = n(477900),
-    r = n(582128),
-    s = n(165862),
-    o = n(477782),
-    a = n(954040),
-    i = n(306471),
-    u = n(538064),
+(n.r(t), n.d(t, { default: () => R }));
+var r = n(477900),
+    s = n(582128),
+    l = n(165862),
+    i = n(477782),
+    o = n(954040),
+    u = n(306471),
+    a = n(538064),
     d = n(734057),
     c = n(287809),
     p = n(859708),
@@ -14,24 +14,24 @@ var l = n(477900),
     g = n(64064),
     v = n(146587),
     m = n(189252),
-    x = n(786574),
-    C = n(676719),
-    j = n(949091);
-function b(e) {
+    C = n(786574),
+    _ = n(676719),
+    x = n(949091);
+function E(e) {
     let t,
         { onClose: n } = e,
-        r = (0, C.x)(),
-        a = (0, x.N)(r, u.Ft),
-        i = (0, j.A)(),
+        s = (0, _.x)(),
+        o = (0, C.N)(s, a.Ft),
+        u = (0, x.A)(),
         m =
             null == (t = (0, h.R)() ? c.default.getCurrentUser() : void 0)
                 ? null
-                : (0, l.jsx)(o.Dr, {
+                : (0, r.jsx)(i.Dr, {
                       id: "cap-capture",
                       label: v.intl.string(g.default.sAGd6q),
                       action: () => {
                           if (!(0, h.R)()) return;
-                          (0, u.Jt)({ displayTools: !1 });
+                          (0, a.Jt)({ displayTools: !1 });
                           let e = f.M.getState();
                           null != e.userId
                               ? e.stop()
@@ -42,50 +42,50 @@ function b(e) {
                                 });
                       },
                   });
-    return (0, l.jsxs)(s.W, {
+    return (0, r.jsxs)(l.W, {
         "data-menu-migrated": !0,
         onSelect: () => {},
         navId: "devtools-popout",
         variant: "fixed",
         onClose: n,
         "aria-label": "DevTools Actions",
-        children: [a, (0, l.jsxs)(o.rX, { "aria-label": "Playgrounds", children: [i, m] })],
+        children: [o, (0, r.jsxs)(i.rX, { "aria-label": "Playgrounds", children: [u, m] })],
     });
 }
-function A(e) {
+function R(e) {
     let { focusSectionProps: t } = e,
-        [n, s] = r.useState(!1),
-        [o, d] = r.useState(0),
-        c = r.useRef(null);
+        [n, l] = s.useState(!1),
+        [i, d] = s.useState(0),
+        c = s.useRef(null);
     function p(e) {
-        (clearTimeout(o),
+        (clearTimeout(i),
             d(
                 setTimeout(() => {
-                    s(e);
+                    l(e);
                 }, 100),
             ));
     }
-    return (0, l.jsx)("div", {
+    return (0, r.jsx)("div", {
         onMouseEnter: () => p(!0),
         onMouseLeave: () => p(!1),
-        children: (0, l.jsx)(a.Y, {
+        children: (0, r.jsx)(o.Y, {
             targetElementRef: c,
             shouldShow: n,
-            animation: a.Y.Animation.NONE,
+            animation: o.Y.Animation.NONE,
             position: "bottom",
             align: "right",
             autoInvert: !1,
-            onRequestOpen: () => s(!0),
-            onRequestClose: () => s(!1),
-            renderPopout: () => (0, l.jsx)(b, { onClose: () => s(!1) }),
+            onRequestOpen: () => l(!0),
+            onRequestClose: () => l(!1),
+            renderPopout: () => (0, r.jsx)(E, { onClose: () => l(!1) }),
             children: (e, n) => {
-                let { isShown: r } = n;
-                return (0, l.jsx)(m.A, {
+                let { isShown: s } = n;
+                return (0, r.jsx)(m.A, {
                     ref: c,
-                    onClick: () => (0, u.Ft)(),
-                    icon: i.StaffBadgeIcon,
+                    onClick: () => (0, a.Ft)(),
+                    icon: u.StaffBadgeIcon,
                     "aria-label": "DevTools",
-                    selected: r,
+                    selected: s,
                     ...t,
                 });
             },

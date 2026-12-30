@@ -8,8 +8,8 @@ var t = l(477900),
     d = l(834730),
     u = l(442433),
     h = l(46054),
-    x = l(742589),
-    m = l(146587),
+    m = l(742589),
+    x = l(146587),
     A = l(267283),
     j = l(165648);
 function g(e) {
@@ -73,7 +73,7 @@ class p extends i.Component {
                   children: [
                       "bar" === n
                           ? (0, t.jsx)("span", { className: A.U_, "aria-hidden": !0 })
-                          : (0, t.jsx)(x.A.Divider, {}),
+                          : (0, t.jsx)(m.A.Divider, {}),
                       (0, t.jsxs)("div", {
                           className: r()(A.At, A.lu, j.PT),
                           onContextMenu: this.handleContextMenu,
@@ -81,7 +81,7 @@ class p extends i.Component {
                           children: [
                               (0, t.jsx)(o.D, {
                                   onClick: this.handleOpenTopicFromControl,
-                                  "aria-label": m.intl.string(m.t.mKwsSp),
+                                  "aria-label": x.intl.string(x.t.mKwsSp),
                                   className: A.h8,
                               }),
                               null == e.linkedLobby || l
@@ -91,7 +91,7 @@ class p extends i.Component {
                                         variant: "body-sm/medium",
                                         children: h.A.parseTruncatedTopic(e.topic, !0, { channelId: e.id }),
                                     })
-                                  : m.intl.string(m.t["XJVlf/"]),
+                                  : x.intl.string(x.t["XJVlf/"]),
                           ],
                       }),
                   ],

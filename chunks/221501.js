@@ -1,44 +1,44 @@
-var l = n(477900),
-    s = n(582128),
-    r = n(499462),
-    i = n(913183),
-    a = n(834730),
-    o = n(299871),
-    c = n(447404),
-    u = n(696016),
-    d = n(49247);
-n.d(
-    t,
+var i = t(477900),
+    l = t(582128),
+    s = t(499462),
+    r = t(913183),
+    o = t(834730),
+    a = t(299871),
+    c = t(447404),
+    u = t(696016),
+    d = t(49247);
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let { targetElementRef: t, shouldShow: n, text: A, onRequestClose: g } = e,
-                { preventIdle: f, allowIdle: h } = (0, c.o)("clips-in-call-notice");
+            let { targetElementRef: n, shouldShow: t, text: g, onRequestClose: x } = e,
+                { preventIdle: p, allowIdle: h } = (0, c.o)("clips-in-call-notice");
             return (
-                s.useEffect(() => {
-                    if (n) return (f(), h);
-                }, [n, f, h]),
-                (0, l.jsxs)(r.x0, {
-                    targetElementRef: t,
-                    shouldShow: n,
+                l.useEffect(() => {
+                    if (t) return (p(), h);
+                }, [t, p, h]),
+                (0, i.jsxs)(s.x0, {
+                    targetElementRef: n,
+                    shouldShow: t,
                     position: "bottom",
                     alignmentStrategy: "trigger-center",
                     caretConfig: { align: "end" },
-                    onRequestClose: g,
+                    onRequestClose: x,
                     children: [
-                        (0, l.jsxs)("div", {
+                        (0, i.jsxs)("div", {
                             className: d.Qs,
                             children: [
-                                (0, l.jsx)(a.E, {
+                                (0, i.jsx)(o.E, {
                                     variant: "body-sm/medium",
                                     color: "text-strong",
                                     className: d.Qq,
-                                    children: A,
+                                    children: g,
                                 }),
-                                (0, l.jsx)(o.r, { durationMs: u.Vi, className: d.p4 }),
+                                (0, i.jsx)(a.r, { durationMs: u.Vi, className: d.p4 }),
                             ],
                         }),
-                        (0, l.jsx)(i.F, {}),
+                        (0, i.jsx)(r.F, {}),
                     ],
                 })
             );

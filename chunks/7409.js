@@ -1,1 +1,1 @@
-t.exports = { n: "panel_Jlqe0z" };
+o.exports = { n: "panel_Jlqe0z" };

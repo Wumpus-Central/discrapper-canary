@@ -1,10 +1,10 @@
-var i = n(582128);
+var l = n(582128);
 let r = 0,
-    a = new Set();
-function s(e) {
-    return (a.add(e), () => a.delete(e));
+    i = new Set();
+function a(e) {
+    return (i.add(e), () => i.delete(e));
 }
-function l() {
+function s() {
     return r;
 }
 n.d(
@@ -12,10 +12,10 @@ n.d(
     {},
     {
         C: function (e) {
-            if (e !== r) for (let t of ((r = e), [...a])) t();
+            if (e !== r) for (let t of ((r = e), [...i])) t();
         },
         V: function () {
-            return i.useSyncExternalStore(s, l);
+            return l.useSyncExternalStore(a, s);
         },
     },
 );

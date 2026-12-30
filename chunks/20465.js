@@ -1,168 +1,168 @@
-var l = n(477900),
-    s = n(582128),
-    r = n(503698),
-    i = n.n(r),
-    a = n(435558),
-    o = n(575675),
-    c = n(855986),
-    u = n(939249),
-    d = n(866323),
-    A = n(821609),
-    g = n(73153),
-    f = n(386467),
-    h = n(763754),
-    p = n(448368),
-    x = n(516287),
-    m = n(538355),
-    C = n(378058),
-    E = n(148355),
-    S = n(596344),
-    y = n(994500),
-    j = n(486020),
-    b = n(927813),
-    _ = n(403362),
-    v = n(240248),
-    I = n(652215);
-n(838541);
-var T = n(538347);
-let N = 10 * b.A.Millis.SECOND,
+var n = s(477900),
+    l = s(582128),
+    a = s(503698),
+    r = s.n(a),
+    u = s(435558),
+    i = s(575675),
+    c = s(855986),
+    o = s(939249),
+    d = s(866323),
+    A = s(821609),
+    E = s(73153),
+    h = s(386467),
+    f = s(763754),
+    g = s(448368),
+    m = s(516287),
+    S = s(538355),
+    p = s(378058),
+    C = s(148355),
+    T = s(596344),
+    y = s(994500),
+    b = s(486020),
+    v = s(927813),
+    _ = s(403362),
+    k = s(240248),
+    M = s(652215);
+s(838541);
+var N = s(538347);
+let x = 10 * v.A.Millis.SECOND,
     R = {};
-function L(e) {
-    let { message: t, onToastClick: n } = e,
-        { isBlocked: r, isIgnored: a } = (0, c.cf)(
+function j(e) {
+    let { message: t, onToastClick: s } = e,
+        { isBlocked: a, isIgnored: u } = (0, c.cf)(
             [y.A],
             () => ({ isBlocked: y.A.isBlockedForMessage(t), isIgnored: y.A.isIgnoredForMessage(t) }),
             [t],
         ),
-        o = (0, h.X4)(t),
-        d = s.useContext(f.A),
-        [A, g] = s.useState(!1),
-        S = s.useCallback(
+        i = (0, f.X4)(t),
+        d = l.useContext(h.A),
+        [A, E] = l.useState(!1),
+        T = l.useCallback(
             (e) => {
-                "A" !== e.target.nodeName && n(t);
+                "A" !== e.target.nodeName && s(t);
             },
-            [t, n],
+            [t, s],
         ),
-        { content: b } = (0, m.A)(t, R),
-        _ = (0, v.uJ)(t.content) ? null : b,
+        { content: v } = (0, S.A)(t, R),
+        _ = (0, k.uJ)(t.content) ? null : v,
         {
-            contentPlaceholder: I,
-            renderedContent: N,
-            trailingIcon: L,
-            leadingIcon: P,
-        } = (0, p.o)(t, _, r, a, T.BK, { trailingIconClass: T.sl, leadingIconClass: T.aG, iconSize: 20 }),
-        k = (0, C.o6)(t),
-        M =
-            k.length > 0
-                ? k.map((e) => (0, l.jsx)(E.A, { className: T.yI, size: 128, sticker: e, isInteracting: A }, e.id))
+            contentPlaceholder: M,
+            renderedContent: x,
+            trailingIcon: j,
+            leadingIcon: I,
+        } = (0, g.o)(t, _, a, u, N.BK, { trailingIconClass: N.sl, leadingIconClass: N.aG, iconSize: 20 }),
+        G = (0, p.o6)(t),
+        L =
+            G.length > 0
+                ? G.map((e) => (0, n.jsx)(C.A, { className: N.yI, size: 128, sticker: e, isInteracting: A }, e.id))
                 : null;
-    return (0, l.jsx)(x.x, {
+    return (0, n.jsx)(m.x, {
         value: A,
-        children: (0, l.jsxs)(u.D, {
-            className: T.oR,
+        children: (0, n.jsxs)(o.D, {
+            className: N.oR,
             onMouseEnter: () => {
-                g(!0);
+                E(!0);
             },
             onMouseLeave: () => {
-                g(!1);
+                E(!1);
             },
-            onClick: S,
+            onClick: T,
             children: [
-                (0, l.jsxs)("div", {
-                    className: i()(T.kn, { [T.mK]: t.mentioned }),
+                (0, n.jsxs)("div", {
+                    className: r()(N.kn, { [N.mK]: t.mentioned }),
                     children: [
-                        null != M ? null : P,
-                        N ?? M ?? (0, l.jsx)("span", { children: I }),
-                        null != M ? null : L,
+                        null != L ? null : I,
+                        x ?? L ?? (0, n.jsx)("span", { children: M }),
+                        null != L ? null : j,
                     ],
                 }),
-                (0, l.jsx)("img", {
+                (0, n.jsx)("img", {
                     alt: "",
                     src:
-                        o?.guildMemberAvatar != null && null != d
-                            ? (0, j.s7)({ guildId: d, userId: t.author.id, avatar: o.guildMemberAvatar })
+                        i?.guildMemberAvatar != null && null != d
+                            ? (0, b.s7)({ guildId: d, userId: t.author.id, avatar: i.guildMemberAvatar })
                             : t.author.getAvatarURL(d, 32),
-                    className: T.my,
+                    className: N.my,
                 }),
             ],
         }),
     });
 }
-n.d(
+s.d(
     t,
     {},
     {
         A: function (e) {
-            let { channelId: t, className: n, onToastClick: r } = e,
-                [u, f] = s.useState(!1),
-                { toastsHidden: h, toastMessages: p } = (function (e) {
-                    let { channelId: t, isFrozen: n, count: l, lingerMs: r } = e,
-                        [i, a] = s.useState([]),
-                        [o, u] = s.useState(!1),
-                        d = s.useRef(null),
-                        A = s.useRef(void 0),
-                        f = s.useCallback(() => {
-                            (a([]), u(!0));
+            let { channelId: t, className: s, onToastClick: a } = e,
+                [o, h] = l.useState(!1),
+                { toastsHidden: f, toastMessages: g } = (function (e) {
+                    let { channelId: t, isFrozen: s, count: n, lingerMs: a } = e,
+                        [r, u] = l.useState([]),
+                        [i, o] = l.useState(!1),
+                        d = l.useRef(null),
+                        A = l.useRef(void 0),
+                        h = l.useCallback(() => {
+                            (u([]), o(!0));
                         }, []);
-                    (s.useEffect(() => {
+                    (l.useEffect(() => {
                         function e(e) {
-                            let { channelId: n, message: l, optimistic: s } = e;
-                            n !== t ||
-                                l.type === I.lAJ.STAGE_START ||
-                                l.type === I.lAJ.STAGE_END ||
-                                l.type === I.lAJ.STAGE_TOPIC ||
-                                l.type === I.lAJ.STAGE_SPEAKER ||
-                                l.type === I.lAJ.STAGE_RAISE_HAND ||
-                                s ||
-                                (clearTimeout(A.current), (A.current = setTimeout(f, r)), a((e) => [...e, l.id]));
+                            let { channelId: s, message: n, optimistic: l } = e;
+                            s !== t ||
+                                n.type === M.lAJ.STAGE_START ||
+                                n.type === M.lAJ.STAGE_END ||
+                                n.type === M.lAJ.STAGE_TOPIC ||
+                                n.type === M.lAJ.STAGE_SPEAKER ||
+                                n.type === M.lAJ.STAGE_RAISE_HAND ||
+                                l ||
+                                (clearTimeout(A.current), (A.current = setTimeout(h, a)), u((e) => [...e, n.id]));
                         }
                         return (
-                            g.h.subscribe("MESSAGE_CREATE", e),
+                            E.h.subscribe("MESSAGE_CREATE", e),
                             () => {
-                                g.h.unsubscribe("MESSAGE_CREATE", e);
+                                E.h.unsubscribe("MESSAGE_CREATE", e);
                             }
                         );
-                    }, [t, f, l, r]),
-                        s.useEffect(
+                    }, [t, h, n, a]),
+                        l.useEffect(
                             () => () => {
                                 clearTimeout(A.current);
                             },
                             [],
                         ),
-                        s.useEffect(() => {
-                            i.length > 3 &&
-                                a((e) => {
+                        l.useEffect(() => {
+                            r.length > 3 &&
+                                u((e) => {
                                     let t = e.length - 3;
                                     return [...e.slice(t)];
                                 });
-                        }, [i]),
-                        n && null == d.current ? (d.current = i) : n || null == d.current || (d.current = null));
-                    let h = d.current ?? i;
+                        }, [r]),
+                        s && null == d.current ? (d.current = r) : s || null == d.current || (d.current = null));
+                    let f = d.current ?? r;
                     return {
-                        toastsHidden: o,
-                        toastMessages: (0, c.yK)([S.A], () => h.map((e) => S.A.getMessage(t, e)), [t, h]).filter(_.Vq),
+                        toastsHidden: i,
+                        toastMessages: (0, c.yK)([T.A], () => f.map((e) => T.A.getMessage(t, e)), [t, f]).filter(_.Vq),
                     };
-                })({ channelId: t, isFrozen: u, count: 3, lingerMs: N }),
-                x = s.useRef({}),
-                [m, C] = s.useState({}),
-                E = s.useCallback((e, t) => {
-                    null == t ? delete x.current[e] : (x.current[e] = t);
+                })({ channelId: t, isFrozen: o, count: 3, lingerMs: x }),
+                m = l.useRef({}),
+                [S, p] = l.useState({}),
+                C = l.useCallback((e, t) => {
+                    null == t ? delete m.current[e] : (m.current[e] = t);
                 }, []),
-                y = s.useRef(m);
-            (s.useLayoutEffect(() => {
-                y.current = m;
+                y = l.useRef(S);
+            (l.useLayoutEffect(() => {
+                y.current = S;
             }),
-                s.useLayoutEffect(() => {
+                l.useLayoutEffect(() => {
                     let e = {},
                         t = 0;
-                    for (let n of p) {
-                        let l = x.current[n.id] ?? 0;
-                        ((e[n.id] = t), (t += l + 8));
+                    for (let s of g) {
+                        let n = m.current[s.id] ?? 0;
+                        ((e[s.id] = t), (t += n + 8));
                     }
-                    (0, a.isEqual)(e, y.current) || C(e);
-                }, [p]));
-            let j = p.map((e) => ({ message: e, height: x.current[e.id], y: m[e.id] })),
-                b = (0, d.p)(j, {
+                    (0, u.isEqual)(e, y.current) || p(e);
+                }, [g]));
+            let b = g.map((e) => ({ message: e, height: m.current[e.id], y: S[e.id] })),
+                v = (0, d.p)(b, {
                     keys: (e) => e.message.id,
                     from: () => ({ opacity: 0 }),
                     enter: (e) => {
@@ -174,32 +174,32 @@ n.d(
                         return { translateY: t };
                     },
                     leave: (e) => {
-                        let { height: t, y: n } = e;
-                        return { opacity: 0, translateY: h ? n : -(t ?? 0) - 8, pointerEvents: "none" };
+                        let { height: t, y: s } = e;
+                        return { opacity: 0, translateY: f ? s : -(t ?? 0) - 8, pointerEvents: "none" };
                     },
                 });
-            return (0, l.jsx)(A.N, {
-                theme: I.NJ8.DARK,
+            return (0, n.jsx)(A.N, {
+                theme: M.NJ8.DARK,
                 children: (e) =>
-                    (0, l.jsx)("div", {
-                        className: i()(n, e),
+                    (0, n.jsx)("div", {
+                        className: r()(s, e),
                         onMouseEnter: () => {
-                            f(!0);
+                            h(!0);
                         },
                         onMouseLeave: () => {
-                            f(!1);
+                            h(!1);
                         },
-                        children: b((e, t) =>
-                            (0, l.jsx)(o.animated.div, {
-                                ref: (e) => E(t.message.id, null != e ? e.offsetHeight : null),
-                                className: T.T_,
+                        children: v((e, t) =>
+                            (0, n.jsx)(i.animated.div, {
+                                ref: (e) => C(t.message.id, null != e ? e.offsetHeight : null),
+                                className: N.T_,
                                 style: e,
-                                children: (0, l.jsx)(L, { message: t.message, onToastClick: r }),
+                                children: (0, n.jsx)(j, { message: t.message, onToastClick: a }),
                             }),
                         ),
                     }),
             });
         },
-        R: N,
+        R: x,
     },
 );

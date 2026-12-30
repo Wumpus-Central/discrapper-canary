@@ -1,7 +1,7 @@
 var i = n(477900),
     r = n(582128),
-    l = n(503698),
-    a = n.n(l),
+    a = n(503698),
+    l = n.n(a),
     u = n(855986),
     o = n(284460),
     s = n(531913),
@@ -17,12 +17,12 @@ var i = n(477900),
     v = n(844474);
 function x(e) {
     let { applicationId: t, user: n } = e,
-        l = (0, u.bG)([d.A], () => d.A.getApplication(t)),
-        a = r.useMemo(() => new c.R({ applicationId: t }), [t]),
+        a = (0, u.bG)([d.A], () => d.A.getApplication(t)),
+        l = r.useMemo(() => new c.R({ applicationId: t }), [t]),
         p = (0, s.A)(n.id, t),
         g = p.surfaceConfigs,
         b = (0, m.yZ)(g),
-        x = b.hasPopoutCard && null != l;
+        x = b.hasPopoutCard && null != a;
     return b.hasMainCard || x
         ? (0, i.jsx)("div", {
               className: v.$C,
@@ -35,7 +35,7 @@ function x(e) {
                                 className: v.a9,
                                 children: (0, i.jsx)(h.A, {
                                     user: n,
-                                    widget: a,
+                                    widget: l,
                                     allowEditing: !1,
                                     disableInteraction: !0,
                                     interactiveLinks: !0,
@@ -46,7 +46,7 @@ function x(e) {
                       x
                           ? (0, i.jsx)(y, {
                                 className: v.ql,
-                                children: (0, i.jsx)(f.A, { application: l, rendererProps: p, renderText: o.hO }),
+                                children: (0, i.jsx)(f.A, { application: a, rendererProps: p, renderText: o.hO }),
                             })
                           : null,
                   ],
@@ -56,12 +56,12 @@ function x(e) {
 }
 function y(e) {
     let { className: t, children: n } = e,
-        l = r.useRef(null);
+        a = r.useRef(null);
     return (
-        (0, g.Ay)(l),
+        (0, g.Ay)(a),
         (0, i.jsx)("div", {
-            ref: l,
-            className: a()(t, b.Gt, b.kH),
+            ref: a,
+            className: l()(t, b.Gt, b.kH),
             children: (0, i.jsx)("div", { className: b.hv, children: n }),
         })
     );
