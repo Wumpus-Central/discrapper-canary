@@ -3,9 +3,10 @@ var l = t(855986),
     i = t(811587),
     u = t(505807);
 let r = { byProject: {} },
-    c = r;
-function s(e) {
-    if (null == c.byProject[e]) return !1;
+    c = r,
+    s = {};
+function h(e) {
+    if ((delete s[e], null == c.byProject[e])) return !1;
     let { [e]: n, ...t } = c.byProject;
     return ((c = { byProject: t }), !0);
 }
@@ -13,7 +14,7 @@ class p extends l.Ay.PersistedStore {
     static displayName = "ConjurePendingViewPlacementStore";
     static persistKey = "ConjurePendingViewPlacement";
     initialize() {
-        c = r;
+        ((c = r), (s = {}));
     }
     getState() {
         return c;
@@ -22,13 +23,14 @@ class p extends l.Ay.PersistedStore {
         return c.byProject[e] ?? null;
     }
 }
-let h = new p(a.h, {
+let o = new p(a.h, {
     CONJURE_PENDING_VIEW_PLACEMENT_SET: function (e) {
-        let { projectId: n, placement: t } = e;
-        if (null == t) return s(n);
-        let l = c.byProject[n];
+        let { projectId: n, placement: t, baseRequestedAppLauncher: l } = e;
+        if (null == t) return h(n);
+        s[n] = l ?? null;
+        let a = c.byProject[n];
         return (
-            (l?.activity !== t.activity || l.voiceChannel !== t.voiceChannel) &&
+            (a?.activity !== t.activity || a.voiceChannel !== t.voiceChannel) &&
             ((c = { byProject: { ...c.byProject, [n]: t } }), !0)
         );
     },
@@ -42,7 +44,12 @@ let h = new p(a.h, {
                 let { id: t } = n;
                 return t === e;
             });
-        return r(a.activity) || r(a.voiceChannel) ? s(n) : !!(0, i.lE)(t) && !(0, u.T)(l, a) && s(n);
+        if (r(a.activity) || r(a.voiceChannel)) return h(n);
+        if (null != l.requestedAppLauncher) {
+            let e = s[n] ?? null;
+            return l.requestedAppLauncher !== e && h(n);
+        }
+        return !!(0, i.lE)(t) && !(0, u.T)(l, a) && h(n);
     },
 });
-t.d(n, {}, { A: h });
+t.d(n, {}, { A: o });

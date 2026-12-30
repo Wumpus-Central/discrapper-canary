@@ -75,12 +75,16 @@ n.d(
                 }),
                 ...(d.length > 0 ? { newViewChannels: d } : {}),
                 ...(u.length > 0 ? { viewsWithoutAppChannel: u } : {}),
+                ...("boolean" == typeof e.requested_app_launcher
+                    ? { requestedAppLauncher: e.requested_app_launcher }
+                    : {}),
             };
         },
         t: function (e, t) {
             return null == e || null == t
                 ? e === t
                 : e.placed === t.placed &&
+                      e.requestedAppLauncher === t.requestedAppLauncher &&
                       o(e.missingViews, t.missingViews) &&
                       o(e.renamableAppChannelIds ?? [], t.renamableAppChannelIds ?? []) &&
                       o(e.viewsWithoutAppChannel ?? [], t.viewsWithoutAppChannel ?? []) &&
