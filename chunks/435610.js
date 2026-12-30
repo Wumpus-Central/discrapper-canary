@@ -1,4 +1,4 @@
-(n.d(t, { zR: () => em, Q_: () => eA, Ay: () => eT, Bx: () => eg, zF: () => eI, Gm: () => eh }), n(321073));
+(n.d(t, { zR: () => eg, Q_: () => eh, Ay: () => eS, Bx: () => eT, zF: () => ep, Gm: () => eI }), n(321073));
 var i,
     r = n(143133),
     a = n(170971),
@@ -71,15 +71,16 @@ var ei = n(478437),
     er = n(367513),
     ea = n(604681),
     es = n(628983),
-    el = n(741534),
-    eo = n(527212),
-    ed = n(967198),
-    eu = n(513291),
-    ec = n(674272),
-    e_ = n(431804),
-    eE = n(406975),
-    ef = n(664490),
-    eA =
+    el = n(631828),
+    eo = n(741534),
+    ed = n(527212),
+    eu = n(967198),
+    ec = n(513291),
+    e_ = n(674272),
+    eE = n(431804),
+    ef = n(406975),
+    eA = n(664490),
+    eh =
         (((i = {}).NAVIGATION = "NAVIGATION"),
         (i.TABS = "TABS"),
         (i.CHAT = "CHAT"),
@@ -88,7 +89,7 @@ var ei = n(478437),
         (i.MESSAGE = "MESSAGE"),
         (i.DND = "DND"),
         i);
-function eh(e) {
+function eI(e) {
     switch (e) {
         case "NAVIGATION":
             return g.intl.string(g.t["yGE+jg"]);
@@ -106,7 +107,7 @@ function eh(e) {
             return g.intl.string(g.t["69j6+4"]);
     }
 }
-function eI(e) {
+function ep(e) {
     switch (e) {
         case "MESSAGE":
             return g.intl.string(g.t.iepGDn);
@@ -116,25 +117,25 @@ function eI(e) {
             return;
     }
 }
-function ep() {
+function em() {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
     return t.map((e) => {
-        let t = em[e];
+        let t = eg[e];
         if (null == t) throw Error(`getBindsFor(...): No bind for ${t}`);
         return t.binds[0];
     });
 }
-let em = {
+let eg = {
     [U.IWg.SERVER_NEXT]: z.yx,
     [U.IWg.SERVER_PREV]: z.yv,
     [U.IWg.CHANNEL_NEXT]: f.kF,
     [U.IWg.CHANNEL_PREV]: f.Oc,
     [U.IWg.NAVIGATE_BACK]: f.GY,
     [U.IWg.NAVIGATE_FORWARD]: f.M$,
-    [U.IWg.UNREAD_NEXT]: eu.mH,
-    [U.IWg.UNREAD_PREV]: eu.US,
-    [U.IWg.MENTION_CHANNEL_NEXT]: eu.BD,
-    [U.IWg.MENTION_CHANNEL_PREV]: eu.X8,
+    [U.IWg.UNREAD_NEXT]: ec.mH,
+    [U.IWg.UNREAD_PREV]: ec.US,
+    [U.IWg.MENTION_CHANNEL_NEXT]: ec.BD,
+    [U.IWg.MENTION_CHANNEL_PREV]: ec.X8,
     [U.IWg.TOGGLE_PREVIOUS_GUILD]: f.Fv,
     [U.IWg.JUMP_TO_GUILD]: x.J,
     [U.IWg.SUBMIT]: X.X,
@@ -168,7 +169,7 @@ let em = {
         binds: ["mod+u"],
         comboKeysBindGlobal: !0,
         action() {
-            let e = ed.A.getGuildId(),
+            let e = eu.A.getGuildId(),
                 t = u.Ay.getChannelId(e),
                 n = d.A.getChannel(t),
                 i = null != t && n?.isVocalThread() === !0 && es.A.getUserParticipantCount(t) > 0;
@@ -176,10 +177,17 @@ let em = {
                 return (er.A.updateChatOpen(t, !es.A.getChatOpen(t)), !1);
             if (null != t && null != n && n.type === ei.r.DM) {
                 let e = v.Ay.getSection(t, n?.isDM()),
-                    i = (0, eo.AP)(n.getRecipientId()),
-                    r = e === U.YvQ.PROFILE;
+                    i = (0, ed.AP)(n.getRecipientId());
+                if ((0, el.wZ)(t))
+                    return (
+                        (0, el.gu)(t),
+                        (0, eo.am)({ displayProfile: i, isProfileOpen: !0 }),
+                        e !== U.YvQ.PROFILE && ea.A.toggleUserProfileSidebarSection(),
+                        !1
+                    );
+                let r = e === U.YvQ.PROFILE;
                 return (
-                    (0, el.am)({ displayProfile: i, isProfileOpen: !r }), ea.A.toggleUserProfileSidebarSection(), !1
+                    (0, eo.am)({ displayProfile: i, isProfileOpen: !r }), ea.A.toggleUserProfileSidebarSection(), !1
                 );
             }
             return (ea.A.toggleMembersSection(), !1);
@@ -193,7 +201,7 @@ let em = {
     [U.IWg.VIBE_WITH_WUMPUS]: {
         binds: ["mod+alt+shift+w"],
         comboKeysBindGlobal: !0,
-        action: () => ((0, ec.A)({ source: e_.y.KEYBIND }), !1),
+        action: () => ((0, e_.A)({ source: eE.y.KEYBIND }), !1),
     },
     [U.IWg.TOGGLE_MUTE]: Q.VT,
     [U.IWg.TOGGLE_DEAFEN]: Q.rR,
@@ -280,9 +288,9 @@ let em = {
             return (null != n && (0, w.i)(t ?? U.ME, n), !1);
         },
     },
-    [U.IWg.ZOOM_IN]: eE.Ur,
-    [U.IWg.ZOOM_OUT]: eE.hU,
-    [U.IWg.ZOOM_RESET]: eE.O$,
+    [U.IWg.ZOOM_IN]: ef.Ur,
+    [U.IWg.ZOOM_OUT]: ef.hU,
+    [U.IWg.ZOOM_RESET]: ef.O$,
     [U.IWg.BROWSER_DEVTOOLS]: {
         binds: ["mod+alt+i"],
         comboKeysBindGlobal: !0,
@@ -325,40 +333,40 @@ let em = {
         },
     },
 };
-function eg() {
+function eT() {
     let e = (0, s.Z6)("getDefaultLayoutContent"),
         t = [
             {
                 description: g.intl.string(g.t.bx4Uyz),
-                binds: ep(U.IWg.SERVER_PREV, U.IWg.SERVER_NEXT),
+                binds: em(U.IWg.SERVER_PREV, U.IWg.SERVER_NEXT),
                 group: "NAVIGATION",
             },
             {
                 description: g.intl.string(g.t["+Wem6h"]),
-                binds: ep(U.IWg.CHANNEL_PREV, U.IWg.CHANNEL_NEXT),
+                binds: em(U.IWg.CHANNEL_PREV, U.IWg.CHANNEL_NEXT),
                 group: "NAVIGATION",
             },
             {
                 description: g.intl.string(g.t["+2fcdz"]),
-                binds: ep(U.IWg.NAVIGATE_BACK, U.IWg.NAVIGATE_FORWARD),
+                binds: em(U.IWg.NAVIGATE_BACK, U.IWg.NAVIGATE_FORWARD),
                 group: "NAVIGATION",
             },
             {
                 description: g.intl.string(g.t.eVmj1H),
-                binds: ep(U.IWg.UNREAD_PREV, U.IWg.UNREAD_NEXT),
+                binds: em(U.IWg.UNREAD_PREV, U.IWg.UNREAD_NEXT),
                 group: "NAVIGATION",
             },
             {
                 description: g.intl.string(g.t.EcqS7Y),
-                binds: ep(U.IWg.MENTION_CHANNEL_PREV, U.IWg.MENTION_CHANNEL_NEXT),
+                binds: em(U.IWg.MENTION_CHANNEL_PREV, U.IWg.MENTION_CHANNEL_NEXT),
                 group: "NAVIGATION",
             },
-            { description: g.intl.string(g.t["4I3pwW"]), binds: ep(U.IWg.JUMP_TO_CURRENT_CALL), group: "NAVIGATION" },
-            { description: g.intl.string(g.t.Bqss72), binds: ep(U.IWg.TOGGLE_PREVIOUS_GUILD), group: "NAVIGATION" },
-            { description: g.intl.string(g.t.yYsRlD), binds: ep(U.IWg.QUICKSWITCHER_SHOW), group: "NAVIGATION" },
+            { description: g.intl.string(g.t["4I3pwW"]), binds: em(U.IWg.JUMP_TO_CURRENT_CALL), group: "NAVIGATION" },
+            { description: g.intl.string(g.t.Bqss72), binds: em(U.IWg.TOGGLE_PREVIOUS_GUILD), group: "NAVIGATION" },
+            { description: g.intl.string(g.t.yYsRlD), binds: em(U.IWg.QUICKSWITCHER_SHOW), group: "NAVIGATION" },
             {
                 description: g.intl.string(g.t.O7ouXO),
-                binds: ep(U.IWg.CREATE_GUILD),
+                binds: em(U.IWg.CREATE_GUILD),
                 group: "NAVIGATION",
                 groupEnd: !0,
             },
@@ -366,87 +374,87 @@ function eg() {
             { description: g.intl.string(g.t.dmMqay), binds: ["up", "down"], group: "DND" },
             { description: g.intl.string(g.t["cs/HVH"]), binds: ["spacebar", "enter"], group: "DND" },
             { description: g.intl.string(g.t["1ioMJQ"]), binds: ["esc"], group: "DND", groupEnd: !0 },
-            { description: g.intl.string(g.t.UaXAPx), binds: ep(U.IWg.MARK_SERVER_READ), group: "CHAT" },
-            { description: g.intl.string(g.t["5X9vFj"]), binds: ep(U.IWg.MARK_CHANNEL_READ), group: "CHAT" },
+            { description: g.intl.string(g.t.UaXAPx), binds: em(U.IWg.MARK_SERVER_READ), group: "CHAT" },
+            { description: g.intl.string(g.t["5X9vFj"]), binds: em(U.IWg.MARK_CHANNEL_READ), group: "CHAT" },
             ...(e
                 ? []
                 : [
                       {
                           description: g.intl.string(g.t.wxQFsl),
-                          binds: ep(U.IWg.REOPEN_CLOSED_CHANNEL_TAB),
+                          binds: em(U.IWg.REOPEN_CLOSED_CHANNEL_TAB),
                           group: "CHAT",
                       },
                   ]),
-            { description: g.intl.string(g.t["ZxGD+G"]), binds: ep(U.IWg.CREATE_THREAD), group: "CHAT" },
-            { description: g.intl.string(g.t["C+XV7f"]), binds: ep(U.IWg.TOGGLE_CHANNEL_PINS), group: "CHAT" },
-            { description: g.intl.string(g.t["Q+YV/T"]), binds: ep(U.IWg.TOGGLE_INBOX), group: "CHAT" },
-            { description: g.intl.string(g.t["YEjV+W"]), binds: ep(U.IWg.MARK_TOP_INBOX_CHANNEL_READ), group: "CHAT" },
-            { description: g.intl.string(g.t.AcBI9S), binds: ep(U.IWg.TOGGLE_USERS), group: "CHAT" },
-            { description: g.intl.string(g.t.JoxNnl), binds: ep(U.IWg.SEARCH_EMOJIS), group: "CHAT" },
-            { description: g.intl.string(g.t["3PHxo8"]), binds: ep(U.IWg.SEARCH_GIFS), group: "CHAT" },
-            { description: g.intl.string(g.t.YFl7eb), binds: ep(U.IWg.SEARCH_STICKERS), group: "CHAT" },
-            { description: g.intl.string(g.t.L3RYYJ), binds: ep(U.IWg.SCROLL_UP, U.IWg.SCROLL_DOWN), group: "CHAT" },
-            { description: g.intl.string(g.t["3HAurM"]), binds: ep(U.IWg.JUMP_TO_FIRST_UNREAD), group: "CHAT" },
-            { description: g.intl.string(g.t.rrYBEu), binds: ep(U.IWg.TEXTAREA_FOCUS), group: "CHAT" },
+            { description: g.intl.string(g.t["ZxGD+G"]), binds: em(U.IWg.CREATE_THREAD), group: "CHAT" },
+            { description: g.intl.string(g.t["C+XV7f"]), binds: em(U.IWg.TOGGLE_CHANNEL_PINS), group: "CHAT" },
+            { description: g.intl.string(g.t["Q+YV/T"]), binds: em(U.IWg.TOGGLE_INBOX), group: "CHAT" },
+            { description: g.intl.string(g.t["YEjV+W"]), binds: em(U.IWg.MARK_TOP_INBOX_CHANNEL_READ), group: "CHAT" },
+            { description: g.intl.string(g.t.AcBI9S), binds: em(U.IWg.TOGGLE_USERS), group: "CHAT" },
+            { description: g.intl.string(g.t.JoxNnl), binds: em(U.IWg.SEARCH_EMOJIS), group: "CHAT" },
+            { description: g.intl.string(g.t["3PHxo8"]), binds: em(U.IWg.SEARCH_GIFS), group: "CHAT" },
+            { description: g.intl.string(g.t.YFl7eb), binds: em(U.IWg.SEARCH_STICKERS), group: "CHAT" },
+            { description: g.intl.string(g.t.L3RYYJ), binds: em(U.IWg.SCROLL_UP, U.IWg.SCROLL_DOWN), group: "CHAT" },
+            { description: g.intl.string(g.t["3HAurM"]), binds: em(U.IWg.JUMP_TO_FIRST_UNREAD), group: "CHAT" },
+            { description: g.intl.string(g.t.rrYBEu), binds: em(U.IWg.TEXTAREA_FOCUS), group: "CHAT" },
             {
                 description: g.intl.string(g.t.Wknt9M),
-                binds: ep(U.IWg.RECORD_VOICE_MESSAGE),
+                binds: em(U.IWg.RECORD_VOICE_MESSAGE),
                 group: "CHAT",
                 predicate: H.Xf,
             },
-            { description: g.intl.string(g.t.sUJlPL), binds: ep(U.IWg.UPLOAD_FILE), group: "CHAT" },
+            { description: g.intl.string(g.t.sUJlPL), binds: em(U.IWg.UPLOAD_FILE), group: "CHAT" },
             {
                 description: g.intl.string(g.t["A+Fv0R"]),
-                binds: ep(U.IWg.COPY_CHANNEL_LINK),
+                binds: em(U.IWg.COPY_CHANNEL_LINK),
                 group: "CHAT",
                 groupEnd: !0,
             },
-            { description: g.intl.string(g.t.tL6eVW), binds: ep(U.IWg.TOGGLE_MUTE), group: "VOICE_AND_VIDEO" },
-            { description: g.intl.string(g.t["QXe/7T"]), binds: ep(U.IWg.TOGGLE_DEAFEN), group: "VOICE_AND_VIDEO" },
-            { description: g.intl.string(g.t.d6UIii), binds: ep(U.IWg.CALL_ACCEPT), group: "VOICE_AND_VIDEO" },
-            { description: g.intl.string(g.t.IcEW06), binds: ep(U.IWg.MARK_CHANNEL_READ), group: "VOICE_AND_VIDEO" },
+            { description: g.intl.string(g.t.tL6eVW), binds: em(U.IWg.TOGGLE_MUTE), group: "VOICE_AND_VIDEO" },
+            { description: g.intl.string(g.t["QXe/7T"]), binds: em(U.IWg.TOGGLE_DEAFEN), group: "VOICE_AND_VIDEO" },
+            { description: g.intl.string(g.t.d6UIii), binds: em(U.IWg.CALL_ACCEPT), group: "VOICE_AND_VIDEO" },
+            { description: g.intl.string(g.t.IcEW06), binds: em(U.IWg.MARK_CHANNEL_READ), group: "VOICE_AND_VIDEO" },
             {
                 description: g.intl.string(g.t.WN2dsS),
-                binds: ep(U.IWg.CALL_START),
+                binds: em(U.IWg.CALL_START),
                 group: "VOICE_AND_VIDEO",
                 groupEnd: !0,
             },
-            { description: g.intl.string(g.t.rUK0kk), binds: ep(U.IWg.SEARCH_SOUNDBOARD), group: "VOICE_AND_VIDEO" },
-            { description: g.intl.string(g.t.vkGkSn), binds: ep(U.IWg.TOGGLE_HELP), group: "MISCELLANEOUS" },
-            { description: g.intl.string(g.t.FJvZ87), binds: ep(U.IWg.FOCUS_SEARCH), group: "MISCELLANEOUS" },
-            { description: g.intl.string(g.t["FiWl/T"]), binds: ep(U.IWg.OPEN_CONTEXT_MENU), group: "MISCELLANEOUS" },
+            { description: g.intl.string(g.t.rUK0kk), binds: em(U.IWg.SEARCH_SOUNDBOARD), group: "VOICE_AND_VIDEO" },
+            { description: g.intl.string(g.t.vkGkSn), binds: em(U.IWg.TOGGLE_HELP), group: "MISCELLANEOUS" },
+            { description: g.intl.string(g.t.FJvZ87), binds: em(U.IWg.FOCUS_SEARCH), group: "MISCELLANEOUS" },
+            { description: g.intl.string(g.t["FiWl/T"]), binds: em(U.IWg.OPEN_CONTEXT_MENU), group: "MISCELLANEOUS" },
             { description: g.intl.string(g.t.HnNtEI), binds: ["h+h+right+n+k"], group: "MISCELLANEOUS", groupEnd: !0 },
-            { description: g.intl.string((0, r.dU)(g.t.fsBWmS, ef.default["1oZAMF"])), binds: ["e"], group: "MESSAGE" },
+            { description: g.intl.string((0, r.dU)(g.t.fsBWmS, eA.default["1oZAMF"])), binds: ["e"], group: "MESSAGE" },
             {
-                description: g.intl.string((0, r.dU)(g.t.xwMqD7, ef.default["p4zl+q"])),
+                description: g.intl.string((0, r.dU)(g.t.xwMqD7, eA.default["p4zl+q"])),
                 binds: ["backspace"],
                 group: "MESSAGE",
             },
-            { description: g.intl.string((0, r.dU)(g.t.CvQ18w, ef.default.wDVhGx)), binds: ["p"], group: "MESSAGE" },
-            { description: g.intl.string((0, r.dU)(g.t.lfIHs4, ef.default.FVI1xH)), binds: ["plus"], group: "MESSAGE" },
+            { description: g.intl.string((0, r.dU)(g.t.CvQ18w, eA.default.wDVhGx)), binds: ["p"], group: "MESSAGE" },
+            { description: g.intl.string((0, r.dU)(g.t.lfIHs4, eA.default.FVI1xH)), binds: ["plus"], group: "MESSAGE" },
             { description: g.intl.string(g.t["5IEsGx"]), binds: ["r"], group: "MESSAGE" },
             { description: g.intl.string(g.t.zSyDdA), binds: ["f"], group: "MESSAGE" },
-            { description: g.intl.string((0, r.dU)(g.t.yGLjXF, ef.default.nb0XvB)), binds: ["s"], group: "MESSAGE" },
+            { description: g.intl.string((0, r.dU)(g.t.yGLjXF, eA.default.nb0XvB)), binds: ["s"], group: "MESSAGE" },
             {
-                description: g.intl.string((0, r.dU)(g.t.JrGD7E, ef.default.AJDWNe)),
+                description: g.intl.string((0, r.dU)(g.t.JrGD7E, eA.default.AJDWNe)),
                 binds: ["mod+c"],
                 group: "MESSAGE",
             },
             {
-                description: g.intl.string((0, r.dU)(g.t.RpE9k7, ef.default.DFqV7a)),
+                description: g.intl.string((0, r.dU)(g.t.RpE9k7, eA.default.DFqV7a)),
                 binds: ["alt+enter"],
                 group: "MESSAGE",
             },
             { description: g.intl.string(g.t.rrYBEu), binds: ["escape"], group: "MESSAGE", groupEnd: !0 },
-            { description: g.intl.string(g.t.z9c6mt), binds: ep(U.IWg.VIBE_WITH_WUMPUS), group: "MISCELLANEOUS" },
+            { description: g.intl.string(g.t.z9c6mt), binds: em(U.IWg.VIBE_WITH_WUMPUS), group: "MISCELLANEOUS" },
         ];
     return (
         e &&
             t.push(
-                { description: g.intl.string(g.t.yAZgxF), binds: ep(U.IWg.OPEN_CHANNEL_TAB), group: "TABS" },
-                { description: g.intl.string(g.t.Zv4BCi), binds: ep(U.IWg.CLOSE_CHANNEL_TAB), group: "TABS" },
-                { description: g.intl.string(g.t.SCHdnZ), binds: ep(U.IWg.REOPEN_CLOSED_CHANNEL_TAB), group: "TABS" },
-                { description: g.intl.string(g.t.S59LxB), binds: ep(U.IWg.TOGGLE_CHANNEL_TAB_PIN), group: "TABS" },
+                { description: g.intl.string(g.t.yAZgxF), binds: em(U.IWg.OPEN_CHANNEL_TAB), group: "TABS" },
+                { description: g.intl.string(g.t.Zv4BCi), binds: em(U.IWg.CLOSE_CHANNEL_TAB), group: "TABS" },
+                { description: g.intl.string(g.t.SCHdnZ), binds: em(U.IWg.REOPEN_CLOSED_CHANNEL_TAB), group: "TABS" },
+                { description: g.intl.string(g.t.S59LxB), binds: em(U.IWg.TOGGLE_CHANNEL_TAB_PIN), group: "TABS" },
                 { description: g.intl.string(g.t.vyFDEI), binds: ["ctrl+shift+tab", "ctrl+tab"], group: "TABS" },
                 {
                     description: g.intl.string(g.t.K8p7An),
@@ -458,4 +466,4 @@ function eg() {
         t
     );
 }
-let eT = em;
+let eS = eg;

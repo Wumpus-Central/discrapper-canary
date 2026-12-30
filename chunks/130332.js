@@ -21,15 +21,15 @@ var e = t(477900),
     x = t(914315),
     _ = t(215380),
     w = t(146587);
-let m = { remix: null, edit: null, settings: null, showOverlay: null, devicePermissions: null };
+let G = { remix: null, edit: null, settings: null, showOverlay: null, devicePermissions: null };
 t.d(
     l,
     {},
     {
         A: function (n, l) {
             let { includeSettings: t = !0 } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                G = (0, P.w$)(n, l),
-                C = (0, b.A)(G ? n : null),
+                m = (0, P.w$)(n, l),
+                C = (0, b.A)(m ? n : null),
                 D = C?.id ?? null,
                 F = n.guild_id ?? null,
                 k = (0, x.A)(n, l);
@@ -41,10 +41,10 @@ t.d(
                 V = (0, d.q)(n)?.id ?? null,
                 W = (0, g.V5)(V),
                 q = (0, y.A)(V);
-            return G && null != F
+            return m
                 ? {
                       remix:
-                          null != k
+                          null != F && null != k
                               ? (0, e.jsx)(
                                     c.Dr,
                                     {
@@ -100,7 +100,7 @@ t.d(
                               : null,
                       devicePermissions: q,
                   }
-                : m;
+                : G;
         },
     },
 );

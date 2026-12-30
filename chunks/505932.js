@@ -22,9 +22,9 @@ var l = n(477900),
     j = n(426035),
     k = n(722701),
     C = n(521277),
-    E = n(738604),
-    S = n(697712),
-    I = n(899434),
+    I = n(738604),
+    E = n(697712),
+    S = n(899434),
     w = n(652215),
     N = n(215380),
     R = n(146587);
@@ -57,12 +57,12 @@ function $(e) {
         { target: u, label: s } = e,
         o =
             ((t = r.useContext(d.Fu)),
-            (n = i.useContext(E.bI)?.guildId ?? null),
+            (n = i.useContext(I.bI)?.guildId ?? null),
             (a = (0, g.bG)(
                 [_.Ay, k.A, v.A, y.A, x.A],
                 () => {
                     if ("overlay" === u.type)
-                        return (0, I.de)()
+                        return (0, S.de)()
                             ? { kind: "destination", destination: { type: "overlay" } }
                             : { kind: "unavailable" };
                     if (null == t) return "patch_notes" === u.type ? { kind: "hidden" } : { kind: "unavailable" };
@@ -117,7 +117,7 @@ function $(e) {
                         case "rail_pin": {
                             let n = k.A.getPublishStatus(t),
                                 l = (n?.views != null && n.views.views.length > 0) || void 0;
-                            if (!(0, I.y$)() || !(0, S._)(e, l) || null == e) return { kind: "unavailable" };
+                            if (!(0, S.y$)() || !(0, E._I)(e, l) || null == e) return { kind: "unavailable" };
                             return {
                                 kind: "destination",
                                 destination: { type: "rail_pin", projectId: e.id, projectName: e.name },
@@ -139,7 +139,7 @@ function $(e) {
                                 u.revision !== l?.publishedRevision
                             )
                                 return { kind: "hidden" };
-                            let i = e.guild_id ?? (null != n ? (0, E.KL)(e, n) : null);
+                            let i = e.guild_id ?? (null != n ? (0, I.KL)(e, n) : null);
                             if (null == i) return { kind: "hidden" };
                             return {
                                 kind: "patch_notes_offer",
@@ -160,11 +160,11 @@ function $(e) {
             r.useMemo(() => {
                 switch (a.kind) {
                     case "destination":
-                        return { status: "ready", onPress: () => (0, I.D5)(a.destination) };
+                        return { status: "ready", onPress: () => (0, S.D5)(a.destination) };
                     case "settings":
-                        return { status: "ready", onPress: () => (0, I.tn)(a.projectId, a.guildId) };
+                        return { status: "ready", onPress: () => (0, S.tn)(a.projectId, a.guildId) };
                     case "patch_notes_offer":
-                        return { status: "ready", onPress: () => (0, I.$l)(a.editorProps) };
+                        return { status: "ready", onPress: () => (0, S.$l)(a.editorProps) };
                     case "patch_notes_sent":
                         return {
                             status: "ready",

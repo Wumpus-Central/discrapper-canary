@@ -14,11 +14,26 @@ var r = n(73153),
     f = n(392739),
     E = n(573083),
     g = n(855859),
-    T = n(869018);
-let C = new Map();
+    C = n(869018);
+let T = new Map();
 function S(e, t) {
-    let n = C.get(e);
-    null != n && (C.delete(e), clearTimeout(n.timeout), n.resolve(t));
+    let n = (0, o.KY)(e);
+    if (null == n) return !1;
+    try {
+        return (
+            n.sendPreviewSurfaceOrder(t),
+            T.delete(e),
+            r.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: e, order: t }),
+            !0
+        );
+    } catch {
+        return !1;
+    }
+}
+let R = new Map();
+function m(e, t) {
+    let n = R.get(e);
+    null != n && (R.delete(e), clearTimeout(n.timeout), n.resolve(t));
 }
 n.d(
     t,
@@ -31,6 +46,10 @@ n.d(
         Mg: async function (e, t) {
             let { ticket: n, baseUrl: r } = await (0, a.BK)(e);
             return `${r}/agent/overlay-background?${new URLSearchParams({ ticket: n, v: t })}`;
+        },
+        No: function (e, t) {
+            S(e, t) ||
+                (T.set(e, [...t]), r.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: e, order: t }));
         },
         Og: async function (e) {
             let t = await (0, d.h)(e, "/agent/overlay-background", { method: "DELETE" });
@@ -149,7 +168,16 @@ n.d(
                 });
             },
             preview_surface_order(e, t) {
-                let { projectId: n } = t;
+                let { projectId: n, ws: l } = t,
+                    s = T.get(n);
+                if (null != s) {
+                    T.delete(n);
+                    try {
+                        (l.sendPreviewSurfaceOrder(s),
+                            r.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: n, order: s }));
+                        return;
+                    } catch {}
+                }
                 r.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: n, order: e.order });
             },
             game_captures(e, t) {
@@ -176,44 +204,32 @@ n.d(
                 l = new URLSearchParams({ ticket: n });
             return `${r}/agent/screenshots/${encodeURIComponent(t)}?${l}`;
         },
-        gR: function (e, t) {
-            let n = (0, o.KY)(e);
-            if (null == n) return !1;
-            try {
-                return (
-                    n.sendPreviewSurfaceOrder(t),
-                    r.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: e, order: t }),
-                    !0
-                );
-            } catch {
-                return !1;
-            }
-        },
+        gR: S,
         jb: function (e) {
             let t = (0, o.KY)(e);
             return null == t
                 ? Promise.resolve(null)
-                : (S(e, null),
+                : (m(e, null),
                   new Promise((n) => {
                       let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                          l = setTimeout(() => S(e, null), 45e3);
-                      C.set(e, { nonce: r, resolve: n, timeout: l });
+                          l = setTimeout(() => m(e, null), 45e3);
+                      R.set(e, { nonce: r, resolve: n, timeout: l });
                       try {
                           t.sendCaptureCover(r);
                       } catch {
-                          S(e, null);
+                          m(e, null);
                       }
                   }));
         },
         uk: {
             cover_capture(e, t) {
                 let { projectId: n } = t;
-                C.get(n)?.nonce === e.nonce && S(n, e.ok ? (e.screenshot_id ?? null) : null);
+                R.get(n)?.nonce === e.nonce && m(n, e.ok ? (e.screenshot_id ?? null) : null);
             },
             preview_app_published(e, t) {
                 let { projectId: n } = t,
                     r = u.Ay.getProject(n)?.preview_application_id;
-                null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, T.V)(n, { known: !0 }));
+                null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, C.V)(n, { known: !0 }));
             },
             preview_ready(e, t) {
                 let { projectId: n } = t;

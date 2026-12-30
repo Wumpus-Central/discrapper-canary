@@ -17,8 +17,8 @@ var t = i(477900),
     A = i(2177),
     m = i(827813),
     y = i(697712),
-    D = i(137801),
-    I = i(273569),
+    I = i(137801),
+    D = i(273569),
     P = i(616334),
     v = i(260498),
     C = i(530165),
@@ -62,7 +62,7 @@ function O(l) {
             },
             [n],
         ),
-        $ = (0, r.bG)([v.Ay], () => (0, y._)(v.Ay.getProject(n)), [n]),
+        $ = (0, r.bG)([v.Ay], () => (0, y._I)(v.Ay.getProject(n)), [n]),
         J = (0, r.bG)([m.A], () => m.A.isPinned(n), [n]),
         L = (0, A.A)(n),
         T = (x || Q) && !L,
@@ -84,7 +84,7 @@ function O(l) {
                               ? (0, t.jsx)(c.Dr, {
                                     id: "open-pinned-app",
                                     label: E.intl.string(w.default.g9lhyb),
-                                    action: () => (0, D.gD)(n),
+                                    action: () => (0, I.gD)(n),
                                 })
                               : null,
                           J
@@ -93,14 +93,14 @@ function O(l) {
                                     label: E.intl.string(w.default.fQk4Zq),
                                     icon: d.PinUprightSlashIcon,
                                     leadingAccessory: { type: "icon", icon: d.PinUprightSlashIcon },
-                                    action: () => (0, D.Kv)(n),
+                                    action: () => (0, I.Kv)(n),
                                 })
                               : (0, t.jsx)(c.Dr, {
                                     id: "pin-to-rail",
                                     label: E.intl.string(w.default.ACVCM1),
                                     icon: u.PinUprightIcon,
                                     leadingAccessory: { type: "icon", icon: u.PinUprightIcon },
-                                    action: () => (0, D.x9)(n, i),
+                                    action: () => (0, I.x9)(n, i),
                                 }),
                       ],
                   })
@@ -125,7 +125,7 @@ function O(l) {
                               ? (0, t.jsx)(c.Dr, {
                                     id: "move",
                                     label: E.intl.string(w.default.J9OF2X),
-                                    action: () => (0, I.A)(n, e ?? null),
+                                    action: () => (0, D.A)(n, e ?? null),
                                 })
                               : null,
                           T

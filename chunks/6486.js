@@ -631,8 +631,8 @@ var eQ = l(83827),
     e1 = l(683063),
     e2 = l(573435),
     e6 = l(409626),
-    e8 = l(692969),
-    e3 = l(396583),
+    e3 = l(692969),
+    e8 = l(396583),
     e4 = l(46653),
     e9 = l(994500);
 function e7(e, t) {
@@ -873,7 +873,7 @@ function to(e) {
 }
 function tc(e) {
     let { game: t, notched: l, onOpenActivity: n, onTrackClick: s } = e,
-        a = (0, e8.A)({
+        a = (0, e3.A)({
             location: "GameIconButton",
             applicationId: t.id,
             source: e6.GameProfileSources.GuildSpaceLeaderboard,
@@ -1565,7 +1565,7 @@ function tF(e) {
                 a = i <= 0,
                 r = i - (Math.ceil(i / ep.A.Millis.DAY) - 1) * ep.A.Millis.DAY;
             return (
-                (0, e3.A)(() => n(Date.now()), a ? null : r),
+                (0, e8.A)(() => n(Date.now()), a ? null : r),
                 s.useMemo(
                     () => ({
                         ended: a,
@@ -1759,8 +1759,8 @@ function t6(e) {
     });
 }
 t6.asset = { kind: "illustration", width: 288, height: 192 };
-var t8 = l(22231),
-    t3 = l(445187);
+var t3 = l(22231),
+    t8 = l(445187);
 function t4(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
@@ -1877,7 +1877,7 @@ function lo(e) {
 function lc(e) {
     let { guildId: t, entry: l, games: n, onClick: s } = e,
         { name: a, coverUrl: r, coverFallbackIconUrl: d, isLoading: o } = ef(n, l.application_id),
-        c = (0, e8.A)({
+        c = (0, e3.A)({
             location: "PopularGamesGameCard",
             applicationId: l.application_id,
             source: e6.GameProfileSources.GuildSpacePopularGames,
@@ -2343,7 +2343,8 @@ function lX(e) {
                                     l.e(209994),
                                     l.e(311580),
                                     l.e(174554),
-                                    l.e(116815),
+                                    l.e(849455),
+                                    l.e(416946),
                                     l.e(813057),
                                     l.e(284634),
                                     l.e(230029),
@@ -2388,12 +2389,16 @@ function lX(e) {
                                     l.e(491899),
                                     l.e(973462),
                                     l.e(156032),
-                                    l.e(608970),
-                                    l.e(646492),
-                                    l.e(39472),
+                                    l.e(214584),
+                                    l.e(962953),
                                     l.e(701406),
                                     l.e(685611),
-                                    l.e(199762),
+                                    l.e(934720),
+                                    l.e(550929),
+                                    l.e(358931),
+                                    l.e(302268),
+                                    l.e(168248),
+                                    l.e(533240),
                                     l.e(985768),
                                     l.e(734818),
                                     l.e(936090),
@@ -2408,13 +2413,11 @@ function lX(e) {
                                     l.e(25343),
                                     l.e(275363),
                                     l.e(560570),
-                                    l.e(461815),
-                                    l.e(524434),
+                                    l.e(435903),
                                     l.e(99965),
                                     l.e(706073),
                                     l.e(227512),
-                                    l.e(933947),
-                                    l.e(866475),
+                                    l.e(851677),
                                     l.e(56347),
                                     l.e(424199),
                                     l.e(386164),
@@ -2682,8 +2685,8 @@ function l6(e) {
         }),
     });
 }
-var l8 = l(742452);
-function l3(e) {
+var l3 = l(742452);
+function l8(e) {
     return e.artist_external_id;
 }
 function l4(e) {
@@ -2700,12 +2703,12 @@ function l4(e) {
     return 0 === a.ranked_artists.length
         ? null
         : (0, i.jsx)("div", {
-              className: l8.U,
+              className: l3.U,
               children: (0, i.jsx)(l6, {
                   label: lR(lC.TOP_ARTISTS),
                   items: a.ranked_artists,
                   isCompact: n,
-                  getItemKey: l3,
+                  getItemKey: l8,
                   renderItem: m,
                   onScrollEndChange: d,
               }),
@@ -3441,7 +3444,7 @@ function nP(e) {
     if (0 === a.ranked_songs.length) return null;
     let f = a.ranked_songs.find((e) => e.track_external_id === d) ?? null;
     return (0, i.jsxs)("div", {
-        className: l8.U,
+        className: l3.U,
         ref: r,
         children: [
             (0, i.jsx)(l6, {
@@ -3494,8 +3497,8 @@ var nQ = l(485845),
     n1 = l(991898),
     n2 = l(933958),
     n6 = l(627363),
-    n8 = l(712440),
-    n3 = l(733110),
+    n3 = l(712440),
+    n8 = l(733110),
     n4 = l(488926),
     n9 = l(487887);
 async function n7(e) {
@@ -3526,7 +3529,7 @@ let ia = {
                               ? (0, i.jsx)(H.$, {
                                     variant: "secondary",
                                     size: "sm",
-                                    icon: t8.PencilIcon,
+                                    icon: t3.PencilIcon,
                                     text: C.intl.string(C.t.bt75uw),
                                     disabled: a,
                                     onClick: s,
@@ -3534,14 +3537,14 @@ let ia = {
                               : null,
                   })
                 : (0, i.jsxs)("div", {
-                      className: t3.kL,
+                      className: t8.kL,
                       children: [
-                          null != c && (0, i.jsx)("img", { className: t3.Sl, src: c, alt: "" }),
+                          null != c && (0, i.jsx)("img", { className: t8.Sl, src: c, alt: "" }),
                           null != r &&
                               (0, i.jsx)(_.E, {
                                   variant: "body-md/normal",
                                   color: "text-subtle",
-                                  className: t3.Qq,
+                                  className: t8.Qq,
                                   children: r,
                               }),
                       ],
@@ -4069,14 +4072,14 @@ let ia = {
                 o = (0, M.bG)([n2.Ay], () => n2.Ay.isLaunchingActivity(), []),
                 { authResolved: c, isAuthorized: u } =
                     ((t = (0, M.bG)(
-                        [n3.A],
-                        () => n3.A.getFetchStateForApplication(n9.NW) === n3.FetchState.FETCHED,
+                        [n8.A],
+                        () => n8.A.getFetchStateForApplication(n9.NW) === n8.FetchState.FETCHED,
                         [],
                     )),
                     (l = (0, M.bG)(
-                        [n3.A, ed.A],
+                        [n8.A, ed.A],
                         () => {
-                            let e = n3.A.getNewestTokenForApplication(n9.NW);
+                            let e = n8.A.getNewestTokenForApplication(n9.NW);
                             if (null == e) return !1;
                             let t = ed.A.getApplication(n9.NW),
                                 l = t?.integrationTypesConfig?.[nQ.b.USER_INSTALL]?.oauth2InstallParams?.scopes;
@@ -4087,7 +4090,7 @@ let ia = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n3.A.getFetchStateForApplication(n9.NW) === n3.FetchState.NOT_FETCHED && n8.A.fetch([n9.NW]),
+                        (n8.A.getFetchStateForApplication(n9.NW) === n8.FetchState.NOT_FETCHED && n3.A.fetch([n9.NW]),
                             null == ed.A.getApplication(n9.NW) && (0, n6.TA)(n9.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),

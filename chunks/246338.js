@@ -92,7 +92,7 @@ n.d(
         w$: function (e, t) {
             let n = (0, i.q)(e),
                 r = (0, d.m0)({ guildId: e?.guild_id, location: t });
-            return A(e, n) && r;
+            return e?.type === c.rbe.DM ? n?.conjureProjectId != null : A(e, n) && r;
         },
     },
 );

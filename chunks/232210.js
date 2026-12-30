@@ -322,8 +322,8 @@ var eq = n(404598),
     eJ = n(139286),
     e0 = n(727419),
     e1 = n(146587),
-    e6 = n(330766);
-function e3(e) {
+    e3 = n(330766);
+function e6(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e,
         l = (0, e$.bG)([v.A, eh.default], () => {
             let e = eh.default.getCurrentUser(),
@@ -340,7 +340,7 @@ function e3(e) {
             targetElementRef: i,
             title: e1.intl.string(e1.t.C0m4rQ),
             body: e1.intl.string(e1.t.zOHfEX),
-            graphic: { type: "image", src: e6 },
+            graphic: { type: "image", src: e3 },
             actions: [
                 {
                     text: e1.intl.string(e1.t.OgQQbG),
@@ -377,14 +377,14 @@ function e8(e) {
 }
 var e4 = n(834730),
     e5 = n(43990),
-    e2 = n(736759);
-function e7(e) {
+    e7 = n(736759);
+function e2(e) {
     let { markAsDismissed: t } = e;
     return (0, s.jsxs)("div", {
-        className: e2.kL,
+        className: e7.kL,
         children: [
-            (0, s.jsx)("div", { className: e2.Wn }),
-            (0, s.jsx)(e4.E, { variant: "body-sm/normal", className: e2.Qs, children: e1.intl.string(e1.t.rdzeVP) }),
+            (0, s.jsx)("div", { className: e7.Wn }),
+            (0, s.jsx)(e4.E, { variant: "body-sm/normal", className: e7.Qs, children: e1.intl.string(e1.t.rdzeVP) }),
             (0, s.jsx)(e5.$, {
                 variant: "overlay-primary",
                 text: e1.intl.string(e1.t["NX+WJN"]),
@@ -481,7 +481,7 @@ let tn = l.memo(function (e) {
                 }
                 case o.M.GUILD_HEADER_ROLE_SUBSCRIPTION_UPSELL:
                     return (0, s.jsx)(tt, {
-                        renderPopout: (e) => (0, s.jsx)(e3, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
+                        renderPopout: (e) => (0, s.jsx)(e6, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
                         renderGuildHeaderDropdownButton: i,
                     });
                 case o.M.GUILD_DISCOVERY_LANDING_PAGE_SETTINGS_UPSELL:
@@ -491,7 +491,7 @@ let tn = l.memo(function (e) {
                     });
                 case o.M.STUDENT_HUB_PRIVACY_SETTINGS_TOOLTIP:
                     return (0, s.jsx)(tt, {
-                        renderPopout: (0, s.jsx)(e7, { markAsDismissed: r }),
+                        renderPopout: (0, s.jsx)(e2, { markAsDismissed: r }),
                         renderGuildHeaderDropdownButton: i,
                     });
                 case o.M.SERVER_SUBSCRIPTION_TIER_TEMPLATE_UPSELL:
@@ -764,13 +764,13 @@ var tk = n(503698),
     tJ = n(129095),
     t0 = n(110618),
     t1 = n(46653),
-    t6 = n(309010),
-    t3 = n(312006),
+    t3 = n(309010),
+    t6 = n(312006),
     t8 = n(403362),
     t4 = n(707592),
     t5 = n(698441),
-    t2 = n(935159),
-    t7 = n(11550),
+    t7 = n(935159),
+    t2 = n(11550),
     t9 = n(435328),
     ne = n(563312),
     nt = n(9448),
@@ -861,7 +861,7 @@ function na(e) {
         ),
         a = (0, tq.gU)(n);
     return (0, s.jsx)(nl, {
-        onClickCloseIcon: () => (0, t2.iF)({ eventId: t?.id }),
+        onClickCloseIcon: () => (0, t7.iF)({ eventId: t?.id }),
         heading: e1.intl.string(e1.t["X2K3/4"]),
         topic: t.name,
         location: i,
@@ -873,12 +873,12 @@ function nr(e) {
     let { guildEvent: t, noticeType: n } = e,
         i = (0, nn.G3)(t),
         l = (0, r.bG)([t5.Ay], () => t5.Ay.isInterestedInEventRecurrence(t.id, i), [t.id, i]),
-        a = (0, r.bG)([t7.A], () => t7.A.getUpcomingNoticeSeenTime(t.id), [t.id]);
+        a = (0, r.bG)([t2.A], () => t2.A.getUpcomingNoticeSeenTime(t.id), [t.id]);
     return (
-        l || null != a || (0, t2.pE)(t.id),
+        l || null != a || (0, t7.pE)(t.id),
         (0, s.jsx)(e5.$, {
             onClick: function () {
-                ((0, ni.A)(t.id, null, t.guild_id, () => setTimeout(() => (0, t2.Lx)(t.id), 1e3)),
+                ((0, ni.A)(t.id, null, t.guild_id, () => setTimeout(() => (0, t7.Lx)(t.id), 1e3)),
                     el.default.track(j.HAw.CHANNEL_NOTICE_CTA_CLICKED, { guild_id: t.guild_id, notice_type: n }));
             },
             text: e1.intl.string(e1.t.DlcqlU),
@@ -930,7 +930,7 @@ function no(e) {
                                     notice_type: n,
                                     guild_id: t.guild_id,
                                 }),
-                                    (0, t2.Lx)(t.id));
+                                    (0, t7.Lx)(t.id));
                             },
                             className: ns.ut,
                             "aria-label": e1.intl.string(e1.t.cpT0Cq),
@@ -987,7 +987,7 @@ function nd(e) {
     return null == n
         ? null
         : (0, s.jsx)(nl, {
-              onClickCloseIcon: () => (0, t2.iF)({ eventId: t?.id }),
+              onClickCloseIcon: () => (0, t7.iF)({ eventId: t?.id }),
               heading: e1.intl.string(e1.t["1+boPi"]),
               topic: t.name,
               location: (0, t9.y)(n, !0),
@@ -1043,7 +1043,7 @@ function nh(e) {
         a = (0, r.bG)([p.A], () => p.A.getParticipantCount(n.id, _.ip.AUDIENCE), [n.id]),
         o = e1.intl.formatToPlainString(e1.t["+v2pN2"], { count: `${a}` });
     return (0, s.jsx)(nl, {
-        onClickCloseIcon: () => (0, t2.iF)({ stageId: t?.id }),
+        onClickCloseIcon: () => (0, t7.iF)({ stageId: t?.id }),
         heading: e1.intl.string(e1.t["X2K3/4"]),
         location: i,
         details: o,
@@ -1074,10 +1074,10 @@ function nm(e) {
         c =
             ((t = n.id),
             (0, r.bG)(
-                [t1.default, t6.Ay, t3.Ay],
+                [t1.default, t3.Ay, t6.Ay],
                 () => {
                     let e = t1.default.getId();
-                    return t6.Ay.getVoiceChannelId() === t ? t3.Ay.getPermissionsForUser(e, t) : null;
+                    return t3.Ay.getVoiceChannelId() === t ? t6.Ay.getPermissionsForUser(e, t) : null;
                 },
                 [t],
             )),
@@ -1349,7 +1349,7 @@ class nG extends l.PureComponent {
         });
     };
     handleClose = () => {
-        let e = t6.Ay.getChannelId(),
+        let e = t3.Ay.getChannelId(),
             t = e1.intl.formatToPlainString(e1.t.DEn7nu, { invitePeople: e1.intl.string(e1.t.Sd8Ixw) });
         (this.props.markAsDismissed(en.i.UNKNOWN), null != e && nO.A.sendBotMessage(e, t));
     };
@@ -1552,8 +1552,8 @@ let n1 = function (e) {
     }
     return nM.P.isDisallowPopupsSet() ? null : (0, s.jsx)(n0, { guild: e.guild });
 };
-var n6 = n(883476);
-function n3(e) {
+var n3 = n(883476);
+function n6(e) {
     let { guild: t, setHasSubheader: n } = e,
         i = l.useRef(null);
     return (
@@ -1561,14 +1561,14 @@ function n3(e) {
             let e = i.current;
             null != e && n(e.childNodes.length > 0);
         }),
-        (0, s.jsx)("div", { className: n6.k, ref: i, children: (0, s.jsx)(n1, { guild: t }) })
+        (0, s.jsx)("div", { className: n3.k, ref: i, children: (0, s.jsx)(n1, { guild: t }) })
     );
 }
 var n8 = n(66933),
     n4 = n(846930),
     n5 = n(168095);
-let n2 = "server-settings",
-    n7 = { origin: { x: -8, y: -48 }, targetWidth: 40, targetHeight: 40, offset: { x: 0, y: 0 } };
+let n7 = "server-settings",
+    n2 = { origin: { x: -8, y: -48 }, targetWidth: 40, targetHeight: 40, offset: { x: 0, y: 0 } };
 class n9 extends l.PureComponent {
     historyUnlisten = () => {};
     guildHeaderRef = l.createRef();
@@ -1741,8 +1741,7 @@ class n9 extends l.PureComponent {
                     n.e(228263),
                     n.e(533781),
                     n.e(328276),
-                    n.e(461815),
-                    n.e(524434),
+                    n.e(435903),
                     n.e(653294),
                     n.e(672402),
                     n.e(226229),
@@ -1820,7 +1819,7 @@ class n9 extends l.PureComponent {
                     n.e(385504),
                     n.e(331696),
                     n.e(782963),
-                    n.e(608733),
+                    n.e(867138),
                     n.e(806391),
                     n.e(880472),
                     n.e(84961),
@@ -1859,8 +1858,7 @@ class n9 extends l.PureComponent {
                     n.e(611899),
                     n.e(527552),
                     n.e(903758),
-                    n.e(614866),
-                    n.e(96922),
+                    n.e(976342),
                     n.e(213704),
                     n.e(487873),
                     n.e(765626),
@@ -2070,12 +2068,12 @@ class n9 extends l.PureComponent {
                     n.e(676156),
                     n.e(709371),
                     n.e(599719),
-                    n.e(823300),
                     n.e(916758),
+                    n.e(823300),
                     n.e(356664),
+                    n.e(652212),
                     n.e(490010),
                     n.e(531741),
-                    n.e(652212),
                     n.e(152377),
                     n.e(465157),
                     n.e(660249),
@@ -2120,6 +2118,7 @@ class n9 extends l.PureComponent {
                     n.e(338601),
                     n.e(745267),
                     n.e(215920),
+                    n.e(583518),
                     n.e(728136),
                     n.e(495861),
                     n.e(444567),
@@ -2142,7 +2141,6 @@ class n9 extends l.PureComponent {
                     n.e(452531),
                     n.e(26001),
                     n.e(573330),
-                    n.e(583518),
                     n.e(65393),
                     n.e(343116),
                     n.e(610943),
@@ -2170,11 +2168,11 @@ class n9 extends l.PureComponent {
                     n.e(10622),
                     n.e(256373),
                     n.e(645830),
+                    n.e(676821),
                     n.e(954310),
                     n.e(409391),
                     n.e(501888),
                     n.e(316494),
-                    n.e(676821),
                     n.e(946051),
                     n.e(810262),
                     n.e(271203),
@@ -2360,9 +2358,9 @@ class n9 extends l.PureComponent {
             ? (0, s.jsx)("div", {
                   onClick: (t) => (e ? null : t.stopPropagation()),
                   children: (0, s.jsx)(eG.A, {
-                      tutorialId: n2,
+                      tutorialId: n7,
                       position: "bottom",
-                      inlineSpecs: n7,
+                      inlineSpecs: n2,
                       children: this.renderGuildHeaderDropdownButton(e),
                   }),
               })
@@ -2531,7 +2529,7 @@ class n9 extends l.PureComponent {
                 null != e && this.renderGuildHeader(this.state.hasGuildSubheader),
                 null != e &&
                     !(0, et.s8)(e.id) &&
-                    (0, s.jsx)(n3, { guild: e, setHasSubheader: (e) => this.setState({ hasGuildSubheader: e }) }),
+                    (0, s.jsx)(n6, { guild: e, setHasSubheader: (e) => this.setState({ hasGuildSubheader: e }) }),
                 this.renderChannelList(),
             ],
         });
@@ -2568,7 +2566,7 @@ function ie(e) {
         F = (0, A.re)(A.DX),
         K = (0, r.bG)([eP.A], () => eP.A.hasLayers()),
         W = (0, eT.xr)((e) => e.fullScreenLayers.length > 0),
-        z = (0, r.bG)([eR.A], () => eR.A.shouldShow(n2)),
+        z = (0, r.bG)([eR.A], () => eR.A.shouldShow(n7)),
         Z =
             ((t = (0, r.bG)([v.A], () => v.A.getGuild(L))),
             (i = (0, r.bG)([eh.default], () => eh.default.getCurrentUser())),

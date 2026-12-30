@@ -1,0 +1,55 @@
+.list_wiEu5Q {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8)
+}
+
+.row_wiEu5Q {
+    background: var(--background-surface-high);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    gap: var(--space-12);
+    padding: var(--space-8) var(--space-12)
+}
+
+.icon_wiEu5Q,
+.row_wiEu5Q {
+    align-items: center;
+    display: flex
+}
+
+.icon_wiEu5Q {
+    color: var(--interactive-icon-default);
+    flex: 0 0 auto;
+    justify-content: center
+}
+
+.labelGroup_wiEu5Q {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.label_wiEu5Q {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.primaryBadge_wiEu5Q {
+    background: var(--background-mod-subtle);
+    border-radius: var(--radius-round);
+    flex: 0 0 auto;
+    padding: var(--space-4) var(--space-8)
+}
+
+.controls_wiEu5Q {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    gap: var(--space-4)
+}
+
+/*# sourceMappingURL=b70521bcaedb72ef.css.map*/

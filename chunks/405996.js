@@ -170,8 +170,8 @@ var eZ = t(110384),
     e2 = t(964486),
     e7 = t(865116),
     e6 = t(263775),
-    e3 = t(928658),
-    e1 = t(400528),
+    e1 = t(928658),
+    e3 = t(400528),
     e9 = t(374710),
     e4 = t(715757),
     e5 = t(967198),
@@ -316,8 +316,8 @@ function nq(e) {
             message: n2,
             channel: n7,
             mediaItem: n6,
-            textSelection: n3,
-            favoriteableType: n1,
+            textSelection: n1,
+            favoriteableType: n3,
             favoriteableId: n9,
             favoriteableName: n4,
             itemHref: n5,
@@ -396,8 +396,8 @@ function nq(e) {
                       ),
                   })
                 : null),
-        tf = (0, p.A)(n3),
-        tp = (0, I.A)(n3),
+        tf = (0, p.A)(n1),
+        tp = (0, I.A)(n1),
         ty = (function (e, n) {
             let { reducedMotion: t } = a.useContext(J.C),
                 i = (0, ei.Id)(n),
@@ -810,11 +810,11 @@ function nq(e) {
                                   t.e(811310),
                                   t.e(893928),
                                   t.e(100611),
+                                  t.e(763096),
                                   t.e(422891),
                                   t.e(182408),
                                   t.e(958428),
                                   t.e(592731),
-                                  t.e(763096),
                                   t.e(170653),
                                   t.e(942724),
                                   t.e(894747),
@@ -1016,6 +1016,7 @@ function nq(e) {
                                   t.e(257197),
                                   t.e(803332),
                                   t.e(373004),
+                                  t.e(288738),
                                   t.e(13974),
                                   t.e(938149),
                                   t.e(408362),
@@ -1047,7 +1048,6 @@ function nq(e) {
                                   t.e(159127),
                                   t.e(493344),
                                   t.e(450048),
-                                  t.e(288738),
                                   t.e(936614),
                                   t.e(938813),
                                   t.e(996868),
@@ -1092,6 +1092,7 @@ function nq(e) {
                                   t.e(920481),
                                   t.e(692484),
                                   t.e(97210),
+                                  t.e(652212),
                                   t.e(186212),
                                   t.e(325047),
                                   t.e(993610),
@@ -1105,7 +1106,6 @@ function nq(e) {
                                   t.e(531741),
                                   t.e(644816),
                                   t.e(636652),
-                                  t.e(652212),
                                   t.e(919726),
                                   t.e(617823),
                                   t.e(571180),
@@ -1221,13 +1221,13 @@ function nq(e) {
                                   t.e(427527),
                                   t.e(522261),
                                   t.e(39038),
+                                  t.e(241232),
                                   t.e(411353),
                                   t.e(169103),
                                   t.e(901922),
                                   t.e(603303),
                                   t.e(902938),
                                   t.e(702813),
-                                  t.e(241232),
                                   t.e(144989),
                                   t.e(954289),
                                   t.e(295998),
@@ -1485,23 +1485,25 @@ function nq(e) {
                                   t.e(5877),
                                   t.e(809145),
                                   t.e(157317),
-                                  t.e(300674),
                                   t.e(878741),
                                   t.e(885977),
                                   t.e(791679),
                                   t.e(245553),
                                   t.e(855151),
                                   t.e(483432),
+                                  t.e(135338),
                                   t.e(836166),
+                                  t.e(444113),
                                   t.e(25159),
                                   t.e(172413),
+                                  t.e(51967),
                                   t.e(347754),
                               ]).then(t.bind(t, 437991));
                               e({
                                   guildId: n7.guild_id,
                                   channelId: n7.id,
                                   messageId: n2?.id,
-                                  quote: null != n3 && "" !== n3.trim() ? n3 : n2?.content,
+                                  quote: null != n1 && "" !== n1.trim() ? n1 : n2?.content,
                               });
                           },
                       }),
@@ -1727,7 +1729,7 @@ function nq(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "report",
                       label: nV ? M.intl.string(M.t.n5EBAJ) : M.intl.string(M.t.GwbdGe),
-                      action: () => (0, e3.V2)(n2, "web_message_context_menu"),
+                      action: () => (0, e1.V2)(n2, "web_message_context_menu"),
                       icon: nV ? e0.ClydeIcon : e8.FlagIcon,
                       leadingAccessory: { type: "icon", icon: nV ? e0.ClydeIcon : e8.FlagIcon },
                       color: "danger",
@@ -1740,14 +1742,14 @@ function nq(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "staff-test-message-report",
                       label: "[STAFF] Test Message Report",
-                      action: () => (0, e3.Rj)(n2, "web_message_context_menu"),
+                      action: () => (0, e1.Rj)(n2, "web_message_context_menu"),
                       icon: e8.FlagIcon,
                       leadingAccessory: { type: "icon", icon: e8.FlagIcon },
                       color: "danger",
                   })
                 : null),
         tH = (function (e) {
-            let n = (0, _.bG)([e1.A], () => e1.A.hasReportedMessage(e.channel_id, e.id)),
+            let n = (0, _.bG)([e3.A], () => e3.A.hasReportedMessage(e.channel_id, e.id)),
                 t = (0, e9.KB)(e),
                 i = t ? [eQ.M.REPORT_TO_MOD_NEW_TAG] : [],
                 [a, o] = (0, e6.kn)(i);
@@ -1759,7 +1761,7 @@ function nq(e) {
                       id: "report-to-mod",
                       label: n ? M.intl.string(ni.default["8wsdng"]) : M.intl.string(ni.default["1D+vqy"]),
                       action: () => {
-                          (o(nt.i.USER_DISMISS), (0, e3.dy)(e));
+                          (o(nt.i.USER_DISMISS), (0, e1.dy)(e));
                       },
                       icon: e8.FlagIcon,
                       disabled: n,
@@ -1769,7 +1771,7 @@ function nq(e) {
                   })
                 : null;
         })(n2),
-        tq = (0, eG.A)({ type: n1, id: n9, name: n4 }),
+        tq = (0, eG.A)({ type: n3, id: n9, name: n4 }),
         tK = (function (e, n, t, i) {
             let l = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "",
                 o = a.useMemo(
@@ -1778,7 +1780,7 @@ function nq(e) {
                 ),
                 r = null != o && (0, ev.q)("MessageContextMenu");
             return (0, eC.A)(r ? o : null);
-        })(n6, n2, tn ?? te, n5, n3),
+        })(n6, n2, tn ?? te, n5, n1),
         tz = (function (e, n) {
             let { perGuildMaxCount: t } = w.i$[q],
                 { isLoading: i, saveRule: o, errorMessage: s } = (0, O.S)(),
@@ -1892,7 +1894,7 @@ function nq(e) {
                     children: j,
                 })
             );
-        })(n3, n7.getGuildId()),
+        })(n1, n7.getGuildId()),
         tV = (0, y.A)(tt, n2, {
             shouldHideMediaOptions: tu,
             contentType: n6?.contentType,
@@ -2016,7 +2018,7 @@ function nq(e) {
                         }),
                 ],
             });
-        })({ messageId: n2.id, itemId: n9, type: n1, imageSrc: te }),
+        })({ messageId: n2.id, itemId: n9, type: n3, imageSrc: te }),
         t8 = (0, l.jsxs)(r.rX, { children: [t0 ?? tY, tQ] }),
         t2 = (0, l.jsxs)(r.rX, { children: [tq, tK, tz, tV, tJ, tW, tZ] });
     return (0, l.jsxs)(s.W, {
@@ -2028,7 +2030,7 @@ function nq(e) {
         children: [
             (0, l.jsx)(r.rX, { children: tf }),
             (0, l.jsx)(r.rX, { children: tp }),
-            (0, l.jsxs)(r.rX, { children: ["" === n3 ? tm : null, ty, tw] }),
+            (0, l.jsxs)(r.rX, { children: ["" === n1 ? tm : null, ty, tw] }),
             (0, l.jsxs)(r.rX, { children: [th, tI, tE, tb] }),
             tL,
             (0, l.jsxs)(r.rX, { children: [t_, tj, tS, tx, tM, tD, tv, tC, tT, tG, tN, tR, tO, tk] }),

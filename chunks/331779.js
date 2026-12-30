@@ -1,35 +1,52 @@
-var l = n(73153),
-    u = n(976860),
-    i = n(751841);
-let p = new Set(),
-    c = null;
-n.d(
-    e,
-    {},
-    {
-        Y4: function (t) {
-            l.h.dispatch({ type: "CONJURE_RAIL_APP_UNPIN", projectId: t });
+var u = n(73153),
+    r = n(976860),
+    l = n(751841);
+function i() {
+    let e = new Set(),
+        t = null;
+    return {
+        emit(n) {
+            for (let u of ((t = n), e)) u(n);
         },
-        _9: function (t, e) {
-            if (null == t) return () => {};
-            c === t && ((c = null), e());
-            let n = (n) => {
-                n === t && ((c = null), e());
+        clear(e) {
+            (null == e || t === e) && (t = null);
+        },
+        subscribe(n, u) {
+            if (null == n) return () => {};
+            t === n && ((t = null), u());
+            let r = (e) => {
+                e === n && ((t = null), u());
             };
             return (
-                p.add(n),
+                e.add(r),
                 () => {
-                    p.delete(n);
+                    e.delete(r);
                 }
             );
         },
-        aJ: function (t) {
-            l.h.dispatch({ type: "CONJURE_RAIL_APP_PIN", projectId: t });
+    };
+}
+let c = i(),
+    s = i();
+n.d(
+    t,
+    {},
+    {
+        Y4: function (e) {
+            u.h.dispatch({ type: "CONJURE_RAIL_APP_UNPIN", projectId: e });
         },
-        gD: function (t, e) {
-            if (e?.edit === !0) for (let e of ((c = t), p)) e(t);
-            else c === t && (c = null);
-            (0, u.pX)((0, i.Vl)(t));
+        _9: function (e, t) {
+            return c.subscribe(e, t);
+        },
+        aJ: function (e) {
+            u.h.dispatch({ type: "CONJURE_RAIL_APP_PIN", projectId: e });
+        },
+        gD: function (e, t) {
+            (t?.edit === !0 ? (s.clear(), c.emit(e)) : (c.clear(e), t?.openBotChat === !0 ? s.emit(e) : s.clear(e)),
+                (0, r.pX)((0, l.Vl)(e)));
+        },
+        rz: function (e, t) {
+            return s.subscribe(e, t);
         },
     },
 );

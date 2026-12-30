@@ -10,4 +10,7 @@ e.exports = {
     j5: "projectMainFallback_gxtY1y",
     $b: "externalAppPanel_gxtY1y",
     sD: "projectUnavailable_gxtY1y",
+    L3: "pinnedViewSwitcher_gxtY1y",
+    pI: "pinnedViewTab_gxtY1y",
+    iG: "pinnedViewTabSelected_gxtY1y",
 };

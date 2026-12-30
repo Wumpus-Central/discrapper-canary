@@ -52,11 +52,11 @@ function H(e) {
                 action: () => {
                     (0, F.mM)(async () => {
                         let { default: e } = await Promise.all([
-                            n.e(866475),
+                            n.e(851677),
                             n.e(367675),
                             n.e(844780),
-                            n.e(766031),
                             n.e(583518),
+                            n.e(766031),
                             n.e(510630),
                             n.e(175449),
                         ]).then(n.bind(n, 877760));

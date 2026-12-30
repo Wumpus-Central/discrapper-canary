@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => e6 }));
+(n.r(t), n.d(t, { default: () => e1 }));
 var l,
     i = n(477900),
     s = n(582128),
@@ -228,7 +228,8 @@ function eo() {
                                                         n.e(209994),
                                                         n.e(311580),
                                                         n.e(174554),
-                                                        n.e(116815),
+                                                        n.e(849455),
+                                                        n.e(416946),
                                                         n.e(813057),
                                                         n.e(891089),
                                                         n.e(728925),
@@ -269,12 +270,16 @@ function eo() {
                                                         n.e(799357),
                                                         n.e(973462),
                                                         n.e(156032),
-                                                        n.e(608970),
-                                                        n.e(646492),
-                                                        n.e(39472),
+                                                        n.e(214584),
+                                                        n.e(962953),
                                                         n.e(701406),
                                                         n.e(685611),
-                                                        n.e(199762),
+                                                        n.e(934720),
+                                                        n.e(550929),
+                                                        n.e(358931),
+                                                        n.e(302268),
+                                                        n.e(168248),
+                                                        n.e(533240),
                                                         n.e(985768),
                                                         n.e(734818),
                                                         n.e(936090),
@@ -288,13 +293,11 @@ function eo() {
                                                         n.e(25343),
                                                         n.e(275363),
                                                         n.e(560570),
-                                                        n.e(461815),
-                                                        n.e(524434),
+                                                        n.e(435903),
                                                         n.e(99965),
                                                         n.e(706073),
                                                         n.e(227512),
-                                                        n.e(933947),
-                                                        n.e(866475),
+                                                        n.e(851677),
                                                         n.e(465773),
                                                         n.e(424199),
                                                         n.e(386164),
@@ -887,7 +890,7 @@ function e0(e) {
     r.w.set(eH, e);
 }
 let e9 = null;
-function e1(e) {
+function e8(e) {
     let { resizableNode: t, onResize: n, onResizeEnd: l } = e,
         s = (0, m.A)({
             minDimension: 320,
@@ -900,7 +903,7 @@ function e1(e) {
         });
     return (0, i.jsx)("div", { onMouseDown: s, className: e$.Di, "aria-hidden": !0 });
 }
-function e6() {
+function e1() {
     let e = (0, x.fy)().metadata,
         t = (0, f.h)(e?.applicationId),
         n = s.useRef(!1),
@@ -943,21 +946,21 @@ function e6() {
         className: e$.nE,
         style: { width: E },
         children: [
-            (0, i.jsx)(e1, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
+            (0, i.jsx)(e8, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
             (0, i.jsx)(c.F, {
                 component: v,
                 children: (0, i.jsx)("div", {
                     className: e$.rf,
                     children:
                         null != t
-                            ? (0, i.jsx)(e8, { application: t }, t.id)
+                            ? (0, i.jsx)(e4, { application: t }, t.id)
                             : (0, i.jsx)("div", { className: e$.TG, children: (0, i.jsx)(u.y, { className: e$.u1 }) }),
                 }),
             }),
         ],
     });
 }
-function e8(e) {
+function e4(e) {
     let { application: t } = e,
         n = (function (e) {
             let t = e.id,

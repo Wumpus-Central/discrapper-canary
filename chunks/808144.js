@@ -167,8 +167,7 @@ let ef = t.memo(function (e) {
                           (0, u.mM)(async () => {
                               let { default: e } = await Promise.all([
                                   n.e(619079),
-                                  n.e(461815),
-                                  n.e(524434),
+                                  n.e(435903),
                                   n.e(849162),
                                   n.e(927517),
                                   n.e(126437),

@@ -9417,11 +9417,11 @@ let oc = {
                     a.e(230305),
                     a.e(807476),
                     a.e(309004),
+                    a.e(583518),
                     a.e(728136),
                     a.e(495861),
                     a.e(430997),
                     a.e(680029),
-                    a.e(583518),
                     a.e(343116),
                     a.e(635864),
                     a.e(447864),
@@ -10568,7 +10568,7 @@ let oG = {
     },
     FavoritesGuildAddChannelModal: async () => {
         let { default: e } = await Promise.all([
-            a.e(866475),
+            a.e(851677),
             a.e(796662),
             a.e(850979),
             a.e(236946),
@@ -10585,7 +10585,7 @@ let oG = {
     },
     ActivityShareMomentModal: async () => {
         let { default: e } = await Promise.all([
-            a.e(866475),
+            a.e(851677),
             a.e(796662),
             a.e(58243),
             a.e(236946),

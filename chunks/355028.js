@@ -13,6 +13,24 @@ function o(e) {
             ? `frame-${e.surface}`
             : `frame-${e.surface}-${e.appChannel}`;
 }
+function d(e) {
+    switch (e.mode) {
+        case "frame":
+            if (null != e.view) return e.view.name;
+            return null == e.appChannel
+                ? (0, a.X)(e.surface)
+                : l.intl.formatToPlainString(s.default["6xVl+N"], {
+                      surface: (0, a.X)(e.surface),
+                      channel: e.appChannel,
+                  });
+        case "widget":
+            return l.intl.string(s.default.y5GiL1);
+        case "overlay":
+            return l.intl.string(s.default["2940LX"]);
+        case "bot":
+            return l.intl.string(s.default.tjpaGN);
+    }
+}
 n.d(
     t,
     {},
@@ -68,22 +86,7 @@ n.d(
                 let n = e.appChannel ?? (0, r.A)(t);
                 if ("" !== n) return `#${n}`;
             }
-            switch (e.mode) {
-                case "frame":
-                    if (null != e.view) return e.view.name;
-                    return null == e.appChannel
-                        ? (0, a.X)(e.surface)
-                        : l.intl.formatToPlainString(s.default["6xVl+N"], {
-                              surface: (0, a.X)(e.surface),
-                              channel: e.appChannel,
-                          });
-                case "widget":
-                    return l.intl.string(s.default.y5GiL1);
-                case "overlay":
-                    return l.intl.string(s.default["2940LX"]);
-                case "bot":
-                    return l.intl.string(s.default.tjpaGN);
-            }
+            return d(e);
         },
         R: function (e, t, n) {
             if (t === n || t < 0 || n < 0 || t >= e.length || n >= e.length) return [...e];
@@ -127,5 +130,6 @@ n.d(
                 ? null
                 : { frameSurface: t.surface, view: t.view ?? null, appChannel: t.appChannel ?? null };
         },
+        w4: d,
     },
 );
