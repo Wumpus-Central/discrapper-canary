@@ -1,4 +1,4 @@
-(n(30146), n(321073), n(134528), n(947204), n(667532), n(775443));
+(n.d(t, { A: () => z, b: () => F }), n(30146), n(321073), n(134528), n(947204), n(667532), n(775443));
 var i = n(855986),
     r = n(73153),
     a = n(260498),
@@ -56,7 +56,7 @@ function D(e) {
         s = b(a, new Set(r.map((e) => e.id))),
         l =
             null == n
-                ? -1 !== (t = s.findLastIndex((e) => "assistant" !== e.role || !(0, d.B5)(e))) && V(s[t])
+                ? -1 !== (t = s.findLastIndex((e) => "assistant" !== e.role || !(0, d.B5)(e))) && H(s[t])
                     ? t
                     : -1
                 : -1 === n
@@ -204,6 +204,9 @@ class G extends i.Ay.Store {
 let x = new Map(),
     k = new Set();
 function F(e) {
+    return x.get(e) ?? null;
+}
+function B(e) {
     let t = new Map();
     for (let n of e)
         if ("assistant" === n.role)
@@ -219,7 +222,7 @@ function F(e) {
               return null == n || (0, l.tH)(e.agentReaction, n) ? e : { ...e, agentReaction: n };
           });
 }
-function B(e) {
+function V(e) {
     return e.some((e) => "queued" === e.disposition)
         ? e.map((e) => {
               if ("queued" !== e.disposition) return e;
@@ -228,7 +231,7 @@ function B(e) {
           })
         : e;
 }
-function V(e) {
+function H(e) {
     return (
         null != e &&
         "assistant" === e.role &&
@@ -238,15 +241,15 @@ function V(e) {
         !(0, d.BL)(e)
     );
 }
-function H(e, t) {
+function j(e, t) {
     for (; t + 1 < e.length && ("user" === e[t + 1].role || (0, d.B5)(e[t + 1]) || !0 === e[t + 1].continued);) t++;
     return t;
 }
-function j(e, t) {
-    let n = H(e, t) + 1;
-    return V(e[n]) ? n : -1;
+function W(e, t) {
+    let n = j(e, t) + 1;
+    return H(e[n]) ? n : -1;
 }
-function W(e) {
+function Y(e) {
     let t = { ...e, continued: !0, finished_at: e.finished_at ?? Date.now() },
         n = (0, o.iW)("assistant", "", { turnId: e.turn_id }),
         i = e.steps.findLast((e) => "assistant_delta" === e.kind && null == e.task_id);
@@ -261,18 +264,18 @@ function W(e) {
         [t, n]
     );
 }
-function Y(e, t, n) {
+function K(e, t, n) {
     let i = E.get(e);
     if (null == i || N.get(e)?.turnId === t || C.get(e) === t) return !1;
     let r = (0, d.gi)(i, t);
     return -1 !== r && !!(0, d.BL)(i[r]) && (N.set(e, { turnId: t, replayed: n }), !0);
 }
-function K(e) {
+function $(e) {
     let { projectId: t, body: n, nonce: i } = e;
     if (null == i || i <= (m.get(t)?.nonce ?? 0)) return !1;
     m.set(t, { text: n, nonce: i });
 }
-let $ = new G(r.h, {
+let z = new G(r.h, {
     LOGOUT: function () {
         if (
             0 === E.size &&
@@ -315,7 +318,7 @@ let $ = new G(r.h, {
             _ = null != a && a.length > 0 ? new Set(a) : null,
             f = [],
             A = null;
-        if (null != _) for (let e of l) _.has(e.id) ? f.push(e) : f.length > 0 && null == A && V(e) && (A = e);
+        if (null != _) for (let e of l) _.has(e.id) ? f.push(e) : f.length > 0 && null == A && H(e) && (A = e);
         (x.set(t, i ?? null),
             !0 === r ? k.add(t) : k.delete(t),
             p.delete(t),
@@ -331,7 +334,7 @@ let $ = new G(r.h, {
             C = null != i && !0 !== r ? m.findIndex((e) => null != e.id) : -1,
             y = -1 === C ? -1 : c.findIndex((e) => e.id === m[C].id);
         -1 !== y && x.set(t, u ?? null);
-        let L = F(-1 === y ? m : [...c.slice(0, y), ...m.slice(C)]);
+        let L = B(-1 === y ? m : [...c.slice(0, y), ...m.slice(C)]);
         if (f.length > 0) {
             let e = new Set(L.map((e) => e.id)),
                 n = f.filter((t) => !e.has(t.id));
@@ -353,7 +356,7 @@ let $ = new G(r.h, {
             a = (0, o.Bd)(n),
             s = new Set(r.flatMap((e) => (null == e.id ? [] : [e.id]))),
             l = a.filter((e) => null == e.id || !s.has(e.id));
-        E.set(t, F([...l, ...r]));
+        E.set(t, B([...l, ...r]));
     },
     CONJURE_CHAT_MESSAGE_APPEND: function (e) {
         let {
@@ -373,7 +376,7 @@ let $ = new G(r.h, {
             let n = -1;
             for (let t = e + 1; t < _.length; t++)
                 if (!(0, d.B5)(_[t])) {
-                    V(_[t]) && (n = t);
+                    H(_[t]) && (n = t);
                     break;
                 }
             return (
@@ -391,7 +394,7 @@ let $ = new G(r.h, {
             return;
         }
         let h = [..._, f];
-        ((0, s.bc)(n) || v(t) || (h = B(h)).push((0, o.iW)("assistant", "", { ts: l })), E.set(t, h), U(t));
+        ((0, s.bc)(n) || v(t) || (h = V(h)).push((0, o.iW)("assistant", "", { ts: l })), E.set(t, h), U(t));
     },
     CONJURE_CHAT_MESSAGE_DISPOSITION: function (e) {
         var t;
@@ -414,10 +417,10 @@ let $ = new G(r.h, {
         let h = A.findIndex((e) => e.id === s);
         if (
             -1 === h ||
-            ("queued" === u && ((t = h), -1 !== (n = (0, d.gi)(A, l)) && (0, d.BL)(A[n]) && -1 !== j(A, t)))
+            ("queued" === u && ((t = h), -1 !== (n = (0, d.gi)(A, l)) && (0, d.BL)(A[n]) && -1 !== W(A, t)))
         )
             return !1;
-        let I = "queued" === u && ((i = j(A, h)), (null != (r = (0, d.Ji)(A)) && r !== A[i]) || (-1 === i && v(a)));
+        let I = "queued" === u && ((i = W(A, h)), (null != (r = (0, d.Ji)(A)) && r !== A[i]) || (-1 === i && v(a)));
         if (I) {
             let e = A[h];
             if ((O.set(a, [...(_ ?? []), { ...e, disposition: u }]), R.set(a, l), null == c))
@@ -431,10 +434,10 @@ let $ = new G(r.h, {
             ((e.kind = "side_reply"),
                 (e.acknowledges = "queued"),
                 (e.finished = !0),
-                (h = H((m = (0, d._D)(p, h, L(p[h]))), h) + 1),
+                (h = j((m = (0, d._D)(p, h, L(p[h]))), h) + 1),
                 m.splice(h, 0, e));
         } else p[h].disposition !== u && (m = (0, d._D)(p, h, { ...p[h], disposition: u }));
-        "answered" === u && (h = H(m, h));
+        "answered" === u && (h = j(m, h));
         let T = "received" === u || "steered" === u || "answered" === u || g,
             S = T ? (0, d.gi)(m, l) : -1;
         if (T && -1 === S && null != l) {
@@ -449,8 +452,8 @@ let $ = new G(r.h, {
             }
         }
         if (-1 === S || S > h || ("steered" !== u && (0, d.BL)(m[S]))) return m !== A && void E.set(a, m);
-        let N = V(m[h + 1]) ? h + 2 : h + 1,
-            [C, y] = W(m[S]);
+        let N = H(m[h + 1]) ? h + 2 : h + 1,
+            [C, y] = Y(m[S]);
         (E.set(a, [...m.slice(0, S), C, ...m.slice(S + 1, h + 1), y, ...m.slice(N)]), U(a));
     },
     CONJURE_CHAT_SETUP_REQUEST_CANCELED: function (e) {
@@ -501,8 +504,8 @@ let $ = new G(r.h, {
         if (-1 === u) return void E.set(t, [...l, d]);
         let { disposition: c } = l[u];
         null != c && (d.acknowledges = c);
-        let _ = H(l, u) + 1,
-            f = "answered" === c && V(l[_]),
+        let _ = j(l, u) + 1,
+            f = "answered" === c && H(l[_]),
             A = [...l.slice(0, _), d, ...l.slice(f ? _ + 1 : _)];
         (E.set(t, A), f && U(t));
     },
@@ -516,7 +519,7 @@ let $ = new G(r.h, {
             c = -1 === u || (0, d.BL)(s[u]) ? null : s[u];
         if (null == c) return void E.set(t, [...s, l]);
         if (0 === c.steps.length) return void E.set(t, [...s.slice(0, u), ...s.slice(u + 1), l, c]);
-        let [_, f] = W(c);
+        let [_, f] = Y(c);
         E.set(t, [...s.slice(0, u), _, ...s.slice(u + 1), l, f]);
     },
     CONJURE_CHAT_PROJECT_EVENT: function (e) {
@@ -563,12 +566,12 @@ let $ = new G(r.h, {
             })),
             M(t) ? null != i && T.get(t)?.turnId === i && T.delete(t) : (p.delete(t), g.delete(t), T.delete(t)),
             S.delete(t),
-            !0 === r && null != i && Y(t, i, !1),
+            !0 === r && null != i && K(t, i, !1),
             U(t));
     },
     CONJURE_CHAT_TURN_FINISHING: function (e) {
         let { projectId: t, turnId: n, replayed: i = !1 } = e;
-        return !!Y(t, n, i) && void 0;
+        return !!K(t, n, i) && void 0;
     },
     CONJURE_CHAT_TURN_RELEASED: function (e) {
         let { projectId: t, turnId: n } = e;
@@ -589,7 +592,7 @@ let $ = new G(r.h, {
                 }
                 return !1;
             })(r, i.replayed),
-            l = B(r);
+            l = V(r);
         (a && l.push((0, o.iW)("assistant", "")), (l !== r || a) && (E.set(t, l === r ? [...l] : l), U(t)));
     },
     CONJURE_CHAT_INTERRUPTED: function (e) {
@@ -753,8 +756,8 @@ let $ = new G(r.h, {
         ),
             U(t));
     },
-    CONJURE_TURN_NOTIFICATION: K,
-    CONJURE_TURN_SETTLED: K,
+    CONJURE_TURN_NOTIFICATION: $,
+    CONJURE_TURN_SETTLED: $,
     CONJURE_PROJECT_CREATE_SUCCESS: function (e) {
         let { project: t } = e;
         if (x.has(t.id)) return !1;
@@ -767,17 +770,7 @@ let $ = new G(r.h, {
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
         let t = new Set([...E.keys(), ...x.keys(), ...f.keys(), ...A.keys(), ...I.keys(), ...m.keys()]),
             n = !1;
-        for (let e of t) null == a.Ay.getProject(e) && w(e) && (n = !0);
+        for (let e of t) !e.startsWith("pending:") && null == a.Ay.getProject(e) && w(e) && (n = !0);
         if (!n) return !1;
     },
 });
-n.d(
-    t,
-    {},
-    {
-        A: $,
-        b: function (e) {
-            return x.get(e) ?? null;
-        },
-    },
-);

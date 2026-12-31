@@ -345,7 +345,7 @@ function tS(e) {
     let { historyLoaded: t, historyUnavailable: n, connState: l } = e;
     return n ? "unavailable" : t ? "greeting" : "failed" === l || "closed" === l ? "unavailable" : "loading";
 }
-var tC = n(245179),
+var tC = n(179509),
     tN = n(886540);
 function tE(e) {
     if (e.at(-1)?.role !== "assistant") return null;
