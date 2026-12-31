@@ -13291,9 +13291,13 @@ function fD(e, t) {
                           return e.attachments.map((e) => e.name).join(", ");
                       if (e.projectEvent?.type === "upstream_update_notice") {
                           let t = e.projectEvent.source_name;
-                          return null != t
-                              ? eg.intl.formatToPlainString(ep.default["uYy/XJ"], { source: t })
-                              : eg.intl.string(ep.default.wut0GX);
+                          return "template" === e.projectEvent.source_kind
+                              ? null != t
+                                  ? eg.intl.formatToPlainString(ep.default.fe4Sjl, { source: t })
+                                  : eg.intl.string(ep.default["8RsvL8"])
+                              : null != t
+                                ? eg.intl.formatToPlainString(ep.default["uYy/XJ"], { source: t })
+                                : eg.intl.string(ep.default.wut0GX);
                       }
                   })(e)
                 : void 0;
@@ -14453,6 +14457,10 @@ function mV(e) {
                 case "voice_channel_pin":
                     return eg.intl.string(ep.default.UGAfl9);
                 case "upstream_update_notice":
+                    if ("template" === t.source_kind)
+                        return null != t.source_name
+                            ? eg.intl.format(ep.default.hXeAmx, { source: t.source_name })
+                            : eg.intl.string(ep.default.bIEt1i);
                     if (!0 === t.auto_applied)
                         return null != t.source_name
                             ? eg.intl.format(ep.default.q2etFp, { source: t.source_name })
