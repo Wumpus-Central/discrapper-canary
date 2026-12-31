@@ -1,13 +1,13 @@
-s.d(
-    l,
+a.d(
+    e,
     {},
     {
-        h: function (e, l, s, a) {
-            return ["step-0", "step-1", "step-2"].map((i, t) => {
-                let n;
+        h: function (s, e, a, l) {
+            return ["step-0", "step-1", "step-2"].map((t, i) => {
+                let c;
                 return (
-                    (n = a === t ? "failed" : t < l ? "done" : t === l ? "active" : "pending"),
-                    { id: i, label: e[t], detail: t === l || a === t ? s : void 0, status: n }
+                    (c = l === i ? "failed" : i < e ? "done" : i === e ? "active" : "pending"),
+                    { id: t, label: s[i], detail: i === e || l === i ? a : void 0, status: c }
                 );
             });
         },

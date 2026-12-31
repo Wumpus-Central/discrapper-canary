@@ -119,8 +119,8 @@ n.d(
                 B = (0, c.bG)([y.default], () => y.default.getCurrentUser()),
                 W = (0, S.ki)(B),
                 z = (0, S.ki)(B, b.PremiumTypes.TIER_2),
-                X = (0, E.k0)(),
-                Z = U.getGroupedCustomEmoji();
+                Z = (0, E.k0)(),
+                X = U.getGroupedCustomEmoji();
             return s.useMemo(() => {
                 let e = [],
                     n = [],
@@ -226,7 +226,7 @@ n.d(
                                 }
                             if (n === N.R2.CUSTOM) {
                                 function y(e) {
-                                    let i = Z.get(e);
+                                    let i = X.get(e);
                                     if (null == i) return;
                                     let s = i.filter(
                                         (n) =>
@@ -242,7 +242,7 @@ n.d(
                                     let o = I.A.getGuild(e),
                                         c =
                                             !r &&
-                                            (X ||
+                                            (Z ||
                                                 (!W &&
                                                     x.Ay.isEmojiCategoryNitroLocked({
                                                         categoryEmojis: s,
@@ -309,7 +309,7 @@ n.d(
                     }
                 }
                 return { columnCounts: c, emojiGrid: s, rowCountBySection: e, sectionDescriptors: n };
-            }, [U, m, h, g, u, i, Z, $, t, l, r, J, H, W, z, w, M, V, O, K, F, G, X, L]);
+            }, [U, m, h, g, u, i, X, $, t, l, r, J, H, W, z, w, M, V, O, K, F, G, Z, L]);
         },
     },
 );

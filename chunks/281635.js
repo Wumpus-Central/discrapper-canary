@@ -1,29 +1,29 @@
-i.d(s, { A: () => o });
-var t = i(582128),
-    n = i(855986),
-    l = i(73153);
+l.d(e, { A: () => u });
+var i = l(582128),
+    s = l(855986),
+    n = l(73153);
 let r = { dismissedNoteIds: [] },
     a = r;
-class d extends n.Ay.PersistedStore {
+class d extends s.Ay.PersistedStore {
     static displayName = "ConjurePatchNoteDismissStore";
     static persistKey = "ConjurePatchNoteDismiss";
-    initialize(e) {
-        a = e ?? r;
+    initialize(t) {
+        a = t ?? r;
     }
     getState() {
         return a;
     }
-    isDismissed(e) {
-        return a.dismissedNoteIds.includes(e);
+    isDismissed(t) {
+        return a.dismissedNoteIds.includes(t);
     }
 }
-let c = new d(l.h, {
-    CONJURE_PATCH_NOTE_DISMISS: function (e) {
-        let { noteId: s } = e;
-        return !a.dismissedNoteIds.includes(s) && ((a = { dismissedNoteIds: [...a.dismissedNoteIds, s] }), !0);
+let o = new d(n.h, {
+    CONJURE_PATCH_NOTE_DISMISS: function (t) {
+        let { noteId: e } = t;
+        return !a.dismissedNoteIds.includes(e) && ((a = { dismissedNoteIds: [...a.dismissedNoteIds, e] }), !0);
     },
 });
-function o() {
-    let e = t.useMemo(() => [], []);
-    return (0, n.bG)([c], () => e.find((e) => !c.isDismissed(e.id)) ?? null, [e]);
+function u() {
+    let t = i.useMemo(() => [], []);
+    return (0, s.bG)([o], () => t.find((t) => !o.isDismissed(t.id)) ?? null, [t]);
 }

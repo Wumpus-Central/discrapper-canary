@@ -1,24 +1,24 @@
-var l = t(196765),
-    i = t(233470),
-    a = t(959508),
-    r = t(29790),
-    u = t(134431),
-    s = t(738604),
-    o = t(550048),
-    d = t(215380),
-    c = t(146587);
-let p = (0, l.v)(() => ({ startingProjectIds: new Set() }));
+var t = l(196765),
+    i = l(233470),
+    a = l(959508),
+    r = l(29790),
+    u = l(134431),
+    s = l(738604),
+    o = l(550048),
+    d = l(215380),
+    c = l(146587);
+let p = (0, t.v)(() => ({ startingProjectIds: new Set() }));
 function f(e, n) {
-    p.setState((t) => {
-        let l,
-            { startingProjectIds: i } = t;
-        return { startingProjectIds: ((l = new Set(i)), n ? l.add(e) : l.delete(e), l) };
+    p.setState((l) => {
+        let t,
+            { startingProjectIds: i } = l;
+        return { startingProjectIds: ((t = new Set(i)), n ? t.add(e) : t.delete(e), t) };
     });
 }
 function m(e) {
     return p.getState().startingProjectIds.has(e);
 }
-t.d(
+l.d(
     n,
     {},
     {
@@ -26,57 +26,57 @@ t.d(
             return p((n) => null != e && n.startingProjectIds.has(e));
         },
         rJ: async function (e, n) {
-            let { projectId: t, publishOptions: l, entryPoint: p } = e;
-            if (m(t) || (0, s.zZ)(t)) return;
-            let g = null == n ? (0, u.tW)(t) : null,
+            let { projectId: l, publishOptions: t, entryPoint: p } = e;
+            if (m(l) || (0, s.zZ)(l)) return;
+            let v = null == n ? (0, u.tW)(l) : null,
                 h =
                     null != n && "pendingBotPermissions" in n
                         ? (n.pendingBotPermissions ?? null)
-                        : (g?.pendingBotPermissions ?? null),
-                v =
+                        : (v?.pendingBotPermissions ?? null),
+                g =
                     null != n && "viewPlacement" in n
                         ? (n.viewPlacement ?? null)
-                        : (0, u.I6)(g?.project ?? null, g?.status ?? null, a.A.getPending(t)),
+                        : (0, u.I6)(v?.project ?? null, v?.status ?? null, a.A.getPending(l)),
                 A =
                     n?.removedAppChannelIds ??
-                    (0, r.I8)(g?.status?.views)?.dropped.appChannels.map((e) => {
+                    (0, r.I8)(v?.status?.views)?.dropped.appChannels.map((e) => {
                         let { id: n } = e;
                         return n;
                     }) ??
                     [],
-                { renames: y, blocked: C } = n?.renames !== void 0 ? { renames: n.renames, blocked: !1 } : (0, o.At)(t);
+                { renames: y, blocked: C } = n?.renames !== void 0 ? { renames: n.renames, blocked: !1 } : (0, o.At)(l);
             if (!C) {
-                f(t, !0);
+                f(l, !0);
                 try {
                     if (null != h)
                         try {
                             let e;
                             await Promise.race([
-                                (0, i.rj)(t, h),
-                                new Promise((n, t) => {
-                                    e = setTimeout(() => t(Error("Timed out allowing bot permissions")), 2e4);
+                                (0, i.rj)(l, h),
+                                new Promise((n, l) => {
+                                    e = setTimeout(() => l(Error("Timed out allowing bot permissions")), 2e4);
                                 }),
                             ]).finally(() => clearTimeout(e));
                         } catch {
-                            l.platform.showError(c.intl.string(d.default["Cf+Xxg"]));
+                            t.platform.showError(c.intl.string(d.default["Cf+Xxg"]));
                             return;
                         }
-                    ((0, o.Hr)(t),
+                    ((0, o.Hr)(l),
                         await (0, s.FZ)(
-                            t,
-                            p,
                             l,
-                            null == v && null == y
+                            p,
+                            t,
+                            null == g && null == y
                                 ? void 0
                                 : {
-                                      ...(null != v && { viewMounts: v, removedAppChannelIds: A }),
+                                      ...(null != g && { viewMounts: g, removedAppChannelIds: A }),
                                       ...(null != y && { appChannelRenames: y }),
                                   },
                         ));
                 } catch (e) {
-                    console.error("[conjure] publish action failed", t, e);
+                    console.error("[conjure] publish action failed", l, e);
                 } finally {
-                    f(t, !1);
+                    f(l, !1);
                 }
             }
         },

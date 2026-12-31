@@ -1,4 +1,4 @@
-s.exports = {
+a.exports = {
     Nr: "card_V_KmCZ",
     yZ: "collapsed_V_KmCZ",
     my: "avatar_V_KmCZ",

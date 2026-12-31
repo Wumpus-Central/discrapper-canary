@@ -1,1 +1,1 @@
-e.exports = { X: "purpose_uDM-6G" };
+t.exports = { X: "purpose_uDM-6G" };

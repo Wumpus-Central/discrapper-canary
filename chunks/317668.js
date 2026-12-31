@@ -1,4 +1,4 @@
-n.d(t, { computeCapChannelList: () => N, o: () => W });
+n.d(t, { computeCapChannelList: () => N, o: () => G });
 var r = n(582128),
     o = n(435558),
     a = n(873298),
@@ -88,8 +88,8 @@ function S(e, t, n, r) {
 }
 var T = n(47167),
     L = n(994500),
-    j = n(287809);
-let D = new WeakMap();
+    D = n(287809);
+let j = new WeakMap();
 var B = n(902168);
 n(83766);
 let E = [...w, l.A, u.A, d.A, g.A],
@@ -106,7 +106,7 @@ function N(e, t) {
                 if (0 === n.length) return e;
                 let r = Object.values(e).filter((t) => {
                         let r = _.A.getChannel(t.id),
-                            o = t.nickname ?? (null != r ? (0, T.m1)(r, j.default, L.A) : ""),
+                            o = t.nickname ?? (null != r ? (0, T.m1)(r, D.default, L.A) : ""),
                             a = null != t.parentId ? e[t.parentId]?.nickname : "Chats";
                         return o.toLocaleLowerCase().includes(n) || a?.toLocaleLowerCase().includes(n);
                     }),
@@ -345,17 +345,17 @@ function N(e, t) {
                     let i = t[a.id],
                         l = n(a.id);
                     if (null == l || null == i) continue;
-                    let s = D.get(l);
+                    let s = j.get(l);
                     null != s && s.order === i.order && s.parentId === i.parentId && s.nickname === i.nickname
                         ? (a.record = s.record)
-                        : D.set(l, { record: a.record, order: i.order, parentId: i.parentId, nickname: i.nickname });
+                        : j.set(l, { record: a.record, order: i.order, parentId: i.parentId, nickname: i.nickname });
                 }
             }
             return e;
         })(g, u, (e) => _.A.getChannel(e))
     );
 }
-function W() {
+function G() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
         t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "default",
         n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],

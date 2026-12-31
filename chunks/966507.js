@@ -14,10 +14,10 @@ e.d(
                         !(function e() {
                             let r = performance.now();
                             l(r);
-                            let a = n - r;
-                            if (a <= 0) return;
-                            let i = a % 1e3;
-                            t = setTimeout(e, 0 === i ? 1e3 : i);
+                            let i = n - r;
+                            if (i <= 0) return;
+                            let a = i % 1e3;
+                            t = setTimeout(e, 0 === a ? 1e3 : a);
                         })(),
                         () => {
                             null != t && clearTimeout(t);

@@ -3,8 +3,8 @@ var l = n(478676),
     r = n.n(l);
 let i = /^:?-+:?$/,
     a = /^\s*(?:```|~~~|>|#{1,6}\s)/,
-    u = /^\s*(`{3,}|~{3,})/,
-    s = /\n *$/;
+    s = /^\s*(`{3,}|~{3,})/,
+    u = /\n *$/;
 function o(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         n = e.replace(/\r$/, "").trim();
@@ -22,12 +22,12 @@ function o(e) {
             })(n.slice(l, r)) &&
             ((i = !0), (r -= 1)));
     let a = n.slice(l, r),
-        u = [],
-        s = "";
+        s = [],
+        u = "";
     for (let e = 0; e < a.length;) {
         let t = a.charCodeAt(e);
         if (92 === t && e + 1 < a.length) {
-            (124 === a.charCodeAt(e + 1) ? (s += "|") : (s += a.slice(e, e + 2)), (e += 2));
+            (124 === a.charCodeAt(e + 1) ? (u += "|") : (u += a.slice(e, e + 2)), (e += 2));
             continue;
         }
         if (96 === t) {
@@ -45,19 +45,19 @@ function o(e) {
                 return -1;
             })(a, e + t, t);
             if (-1 !== n) {
-                ((s += a.slice(e, n + t).replace(/\\\|/g, "|")), (e = n + t));
+                ((u += a.slice(e, n + t).replace(/\\\|/g, "|")), (e = n + t));
                 continue;
             }
-            ((s += a.slice(e, e + t)), (e += t));
+            ((u += a.slice(e, e + t)), (e += t));
             continue;
         }
         if (124 === t) {
-            ((i = !0), u.push(s.trim()), (s = ""), (e += 1));
+            ((i = !0), s.push(u.trim()), (u = ""), (e += 1));
             continue;
         }
-        ((s += a[e]), (e += 1));
+        ((u += a[e]), (e += 1));
     }
-    return (u.push(s.trim()), i && (t || u.some((e) => "" !== e))) ? u : null;
+    return (s.push(u.trim()), i && (t || s.some((e) => "" !== e))) ? s : null;
 }
 function c(e, t) {
     if (!e.includes("|") || !e.includes("-")) return null;
@@ -93,9 +93,9 @@ function h(e) {
     if (!r.includes("|") || !r.includes("-")) return null;
     let i = o(n, !1);
     if (null == i || 0 === i.length) return null;
-    let u = c(r, i.length);
-    if (null == u) return null;
-    let s = [],
+    let s = c(r, i.length);
+    if (null == s) return null;
+    let u = [],
         h = l.nextStart,
         p = l.lineEnd;
     for (; h < e.length;) {
@@ -104,7 +104,7 @@ function h(e) {
         if ("" === n.replace(/\r$/, "").trim() || a.test(n)) break;
         let l = o(n, !0);
         if (null == l) break;
-        (s.push(d(l, i.length)), (p = t.lineEnd), (h = t.nextStart));
+        (u.push(d(l, i.length)), (p = t.lineEnd), (h = t.nextStart));
     }
     let g = p,
         m = 0;
@@ -112,7 +112,7 @@ function h(e) {
         if (e.startsWith("\r\n", g)) ((g += 2), (m += 1));
         else if (10 === e.charCodeAt(g)) ((g += 1), (m += 1));
         else break;
-    return { table: { headers: i, alignments: u, rows: s }, consumedLength: g };
+    return { table: { headers: i, alignments: s, rows: u }, consumedLength: g };
 }
 function p(e, t) {
     return Object.assign([e], { table: t });
@@ -128,7 +128,7 @@ n.d(
                     if (!0 === t.formatInline || !0 === t.inTable) return null;
                     let n = null == t.prevCapture ? "" : t.prevCapture[0];
                     if (e.startsWith("\n") || e.startsWith("\r\n")) {
-                        let t = "" === n || s.test(n) ? 1 : 2,
+                        let t = "" === n || u.test(n) ? 1 : 2,
                             l = 0,
                             r = 0;
                         for (; r < t;)
@@ -139,7 +139,7 @@ n.d(
                         let i = h(e.slice(l));
                         return null == i ? null : p(e.slice(0, l + i.consumedLength), i.table);
                     }
-                    if ("" !== n && !s.test(n)) return null;
+                    if ("" !== n && !u.test(n)) return null;
                     let l = h(e);
                     return null == l ? null : p(e.slice(0, l.consumedLength), l.table);
                 },
@@ -175,7 +175,7 @@ n.d(
                     continue;
                 }
                 let r = (function (e) {
-                    let t = u.exec(e);
+                    let t = s.exec(e);
                     if (null == t) return null;
                     let n = t[1];
                     return e
@@ -200,15 +200,15 @@ n.d(
                         let r = c(e[t + 1], l.length);
                         if (null == r) return null;
                         let i = [],
-                            u = t + 2;
-                        for (; u < e.length;) {
-                            let t = e[u];
+                            s = t + 2;
+                        for (; s < e.length;) {
+                            let t = e[s];
                             if ("" === t.replace(/\r$/, "").trim() || a.test(t)) break;
                             let n = o(t, !0);
                             if (null == n) break;
-                            (i.push(d(n, l.length)), (u += 1));
+                            (i.push(d(n, l.length)), (s += 1));
                         }
-                        return { table: { headers: l, alignments: r, rows: i }, endIndex: u };
+                        return { table: { headers: l, alignments: r, rows: i }, endIndex: s };
                     })(t, e)
                 )
                     return !0;

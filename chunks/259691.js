@@ -2,8 +2,8 @@ var l = n(477900),
     r = n(582128),
     i = n(503698),
     a = n.n(i),
-    u = n(939249),
-    s = n(256905),
+    s = n(939249),
+    u = n(256905),
     o = n(666476),
     c = n(989145),
     d = n(932111),
@@ -26,7 +26,7 @@ n.d(
                     children: [(0, l.jsx)(h.A, { projectId: n, file: i, className: b.xn }), v],
                 });
             return null != n && null != i && o.XB.has(i.content_type)
-                ? (0, l.jsx)(u.D, {
+                ? (0, l.jsx)(s.D, {
                       tag: "span",
                       className: a()(b.Pq, b.Td),
                       onClick: async () => {
@@ -36,7 +36,7 @@ n.d(
                           } catch {
                               return;
                           }
-                          (0, s.R)({
+                          (0, u.R)({
                               items: [{ type: "IMAGE", url: e, alt: i.name, onDownload: (0, p.B0)(n, i.id) }],
                               startingIndex: 0,
                               shouldHideMediaOptions: !0,

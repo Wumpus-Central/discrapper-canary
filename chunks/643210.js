@@ -15,7 +15,7 @@ class d extends r.Ay.Store {
         return this.getTabs(e).find((e) => e.session.id === t) ?? null;
     }
 }
-let c = new d(l.h, {
+let u = new d(l.h, {
     CONJURE_BROWSER_SESSIONS_SET: function (e) {
         var t;
         let { projectId: n, sessions: r } = e;
@@ -26,17 +26,17 @@ let c = new d(l.h, {
             return !1;
         let l = [...r].sort((e, t) => e.started_at - t.started_at),
             d = new Set(l.map((e) => e.id)),
-            c = (o.get(n) ?? i).filter((e) => !d.has(e.session.id)),
-            u = [
-                ...c
+            u = (o.get(n) ?? i).filter((e) => !d.has(e.session.id)),
+            c = [
+                ...u
                     .filter((e) => !e.ended)
                     .map((e) => {
                         let { session: t } = e;
                         return { session: t, ended: !0 };
                     }),
-                ...c.filter((e) => e.ended),
+                ...u.filter((e) => e.ended),
             ].slice(0, 12);
-        return (a.set(n, r), o.set(n, [...l.map((e) => ({ session: e, ended: !1 })), ...u]), !0);
+        return (a.set(n, r), o.set(n, [...l.map((e) => ({ session: e, ended: !1 })), ...c]), !0);
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

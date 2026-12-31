@@ -8,7 +8,7 @@ let o = {
         preview: { location: "runtime_worker", code: s.xf.RUNTIME_WORKER_ERROR },
     },
     d = new Map(),
-    c = new Set();
+    u = new Set();
 n.d(
     t,
     {},
@@ -222,8 +222,8 @@ n.d(
                     (l = e.batch.trace_id),
                     null == (s = i.A.getTimingTrace(n, l)) ||
                         !(0, a.JQ)(s) ||
-                        c.has(l) ||
-                        (c.add(l), console.log("[conjure] timing trace", JSON.stringify(s))));
+                        u.has(l) ||
+                        (u.add(l), console.log("[conjure] timing trace", JSON.stringify(s))));
             },
             debug_history_state(e, t) {
                 let { projectId: n } = t;

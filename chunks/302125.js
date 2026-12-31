@@ -82,8 +82,8 @@ var b = n(51906),
     q = n(309010),
     Z = n(287809),
     X = n(203982),
-    J = n(403362),
-    Y = n(723702),
+    Y = n(403362),
+    J = n(723702),
     Q = n(936649),
     ee = n(664490);
 let et = new b.Zy();
@@ -328,7 +328,7 @@ function en(e) {
                             completed: el,
                             onClick: eo,
                         }),
-                    (0, Y.HZ)() &&
+                    (0, J.HZ)() &&
                         eC.push({
                             key: "download",
                             iconUrl: "/assets/eea7561d0cfcff41.svg",
@@ -349,7 +349,7 @@ function en(e) {
                               onClick: eh,
                           }
                         : null;
-                eC.push(...[e, t].filter(J.Vq));
+                eC.push(...[e, t].filter(Y.Vq));
             }
             return { steps: eC, shouldAnimate: ef, isOldGuild: E };
         })(f, C),

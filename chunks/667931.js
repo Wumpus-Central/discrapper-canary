@@ -25,10 +25,10 @@ function o(e) {
 function d(e) {
     return e.count > 1 ? e.totalMs : e.end - e.start;
 }
-function c(e, t) {
-    for (let n of (t(e), e.children)) c(n, t);
+function u(e, t) {
+    for (let n of (t(e), e.children)) u(n, t);
 }
-function u(e) {
+function c(e) {
     let t = e.name.search(/[.:]/),
         n = -1 === t ? e.name : e.name.slice(0, t),
         r = (-1 === t ? "" : e.name.slice(t + 1))
@@ -83,7 +83,7 @@ n.d(
             let n = new Set(e.collapsed),
                 r = new Set(e.revealed);
             return (
-                c(t, (e) => {
+                u(t, (e) => {
                     (n.delete(e.key), r.add(e.key));
                 }),
                 { collapsed: n, revealed: r }
@@ -92,14 +92,14 @@ n.d(
         IE: function (e, t) {
             let n = null;
             return (
-                c(e, (e) => {
+                u(e, (e) => {
                     e.key === t && (n = e);
                 }),
                 n
             );
         },
         JQ: s,
-        N5: u,
+        N5: c,
         Sj: o,
         TK: function (e, t) {
             let n = h(e);
@@ -111,27 +111,27 @@ n.d(
             }
             let a = l(e);
             if (null == a) return null;
-            let o = (function l(a, o, d, c) {
+            let o = (function l(a, o, d, u) {
                     let p = a[0],
                         h = Math.min(...a.map((e) => e.start)),
                         g = Math.max(...a.map((t) => f(e, t))),
-                        C = a.map((t) => f(e, t) - t.start),
-                        T = 1 === a.length ? (n.get(p.id) ?? []) : [],
-                        S = null == p.requestTiming ? T : T.flatMap(s),
+                        T = a.map((t) => f(e, t) - t.start),
+                        C = 1 === a.length ? (n.get(p.id) ?? []) : [],
+                        S = null == p.requestTiming ? C : C.flatMap(s),
                         R = 1 === a.length && null != p.marker,
                         m = R && null != e.ended_at && "end" === p.marker,
                         A = null != e.ended_at && h >= e.ended_at,
-                        { service: O, operation: y } = u(p),
-                        U = t.categorize(p, O),
-                        N = {
+                        { service: O, operation: y } = c(p),
+                        N = t.categorize(p, O),
+                        U = {
                             key: 1 === a.length ? `span-${p.id}` : `fold-${p.id}`,
                             depth: o,
                             span: p,
                             count: a.length,
                             start: h,
                             end: g,
-                            totalMs: C.reduce((e, t) => e + t, 0),
-                            maxMs: Math.max(...C),
+                            totalMs: T.reduce((e, t) => e + t, 0),
+                            maxMs: Math.max(...T),
                             selfMs: g - h - E(e, S, h, g),
                             running: null == p.end,
                             failed: null != p.error,
@@ -144,11 +144,11 @@ n.d(
                                     );
                                 }),
                             ),
-                            outlivedParent: g > c && !A,
+                            outlivedParent: g > u && !A,
                             service: O,
                             operation: y,
-                            category: U,
-                            colorSlot: (0, r.bF)(t, U),
+                            category: N,
+                            colorSlot: (0, r.bF)(t, N),
                             significant: !1,
                             marker: R,
                             endMark: m,
@@ -158,21 +158,21 @@ n.d(
                         w = new Map();
                     for (let e of S) i(e) && w.set(_(e), (w.get(_(e)) ?? 0) + 1);
                     let v = new Set(),
-                        b = N.marker ? 1 / 0 : g;
+                        b = U.marker ? 1 / 0 : g;
                     for (let e of S) {
                         let t = _(e);
                         if (i(e) && (w.get(t) ?? 0) >= 4) {
                             if (v.has(t)) continue;
                             v.add(t);
                             let e = S.filter((e) => i(e) && _(e) === t);
-                            N.children.push(l(e, o + 1, S, b));
-                        } else N.children.push(l([e], o + 1, S, b));
+                            U.children.push(l(e, o + 1, S, b));
+                        } else U.children.push(l([e], o + 1, S, b));
                     }
-                    return ((N.descendants = N.children.reduce((e, t) => e + t.count + t.descendants, 0)), N);
+                    return ((U.descendants = U.children.reduce((e, t) => e + t.count + t.descendants, 0)), U);
                 })([a], 0, [], 1 / 0),
                 p = 0.1 * (o.end - o.start);
             return (
-                c(o, (e) => {
+                u(o, (e) => {
                     e.significant = e.marker || d(e) >= p;
                 }),
                 o
@@ -219,14 +219,14 @@ n.d(
                                     return n - t;
                                 }
                                 for (let e of i) s.set(e.id, 0);
-                                let c = [...new Set(i.flatMap(l))].sort((e, t) => e - t);
-                                for (let e = 0; e + 1 < c.length; e++) {
+                                let u = [...new Set(i.flatMap(l))].sort((e, t) => e - t);
+                                for (let e = 0; e + 1 < u.length; e++) {
                                     let n = i.filter((t) => {
                                             let [n, r] = l(t);
-                                            return n <= c[e] && r >= c[e + 1];
+                                            return n <= u[e] && r >= u[e + 1];
                                         }),
                                         a = new Set(n.map((e) => e.parent)),
-                                        u = n
+                                        c = n
                                             .filter((e) => !a.has(e.id))
                                             .reduce(
                                                 (e, n) =>
@@ -242,7 +242,7 @@ n.d(
                                                         : e,
                                                 null,
                                             );
-                                    null != u && s.set(u.id, (s.get(u.id) ?? 0) + c[e + 1] - c[e]);
+                                    null != c && s.set(c.id, (s.get(c.id) ?? 0) + u[e + 1] - u[e]);
                                 }
                             })(r, t.rank ?? (() => 0), t.wins ?? (() => !1));
                         for (let t of n.get(r.id) ?? []) e(t);
@@ -311,7 +311,7 @@ n.d(
         },
         x7: function (e) {
             let t = new Set();
-            return (c(e, (e) => t.add(e.key)), t);
+            return (u(e, (e) => t.add(e.key)), t);
         },
     },
 );

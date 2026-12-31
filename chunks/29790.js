@@ -59,7 +59,7 @@ function s(e, n, t) {
               ],
           };
 }
-function p(e) {
+function h(e) {
     let n = new Set(
         e.appChannels.map((e) => {
             let { view: n } = e;
@@ -68,7 +68,7 @@ function p(e) {
     );
     return (null != e.activity && n.add(e.activity), null != e.voiceChannel && n.add(e.voiceChannel), n);
 }
-function h(e, n) {
+function p(e, n) {
     if ("" === e) return "empty";
     if (e.length > 100) return "too_long";
     let t = (0, a.A)(e);
@@ -127,7 +127,7 @@ t.d(
         $0: function (e, n) {
             var t;
             let { personal: l, live: i, channelName: c = () => void 0, buildAppChannels: s = [] } = n,
-                p =
+                h =
                     e.placed || i || 0 === e.views.length
                         ? ((t = e.mounts),
                           {
@@ -163,11 +163,11 @@ t.d(
                           })(e.views, l);
             if (l)
                 return {
-                    activity: r(p.activity ?? p.appChannels[0]?.view ?? null, e.views),
+                    activity: r(h.activity ?? h.appChannels[0]?.view ?? null, e.views),
                     voiceChannel: null,
                     appChannels: [],
                 };
-            let h =
+            let p =
                     i && !e.placed
                         ? (function (e, n, t) {
                               let [l] = n;
@@ -184,13 +184,13 @@ t.d(
                                       return "" === n || r.has(n) ? [] : (r.add(n), [u(e, i.has(e) ? e : l.id)]);
                                   });
                               return { ...e, appChannels: [...e.appChannels, ...c].slice(0, 5) };
-                          })(p, e.views, s)
-                        : p,
-                f = e.placed && (null != h.activity || null != h.voiceChannel || h.appChannels.length > 0);
+                          })(h, e.views, s)
+                        : h,
+                f = e.placed && (null != p.activity || null != p.voiceChannel || p.appChannels.length > 0);
             return {
-                ...h,
-                activity: f && null == h.activity ? null : r(h.activity, e.views),
-                voiceChannel: f && null == h.voiceChannel ? null : r(h.voiceChannel, e.views),
+                ...p,
+                activity: f && null == p.activity ? null : r(p.activity, e.views),
+                voiceChannel: f && null == p.voiceChannel ? null : r(p.voiceChannel, e.views),
             };
         },
         F7: function (e, n) {
@@ -210,13 +210,13 @@ t.d(
                         return n;
                     }),
                 ),
-                l = p(e),
+                l = h(e),
                 i = [...l].filter((e) => !t.has(e)),
                 u = new Map(),
                 r = new Set();
             for (let n of e.appChannels) {
                 let e = o(n),
-                    t = h(e, r);
+                    t = p(e, r);
                 null != t ? u.set(n.key, t) : r.add((0, a.A)(e));
             }
             return {
@@ -283,12 +283,12 @@ t.d(
                                   }),
                               ].slice(0, 5),
                           }),
-                p = c || (null == s.activity && null == s.voice_channel && 0 === s.app_channels.length);
-            return { ...s, activity: p ? a : s.activity, voice_channel: p ? a : s.voice_channel };
+                h = c || (null == s.activity && null == s.voice_channel && 0 === s.app_channels.length);
+            return { ...s, activity: h ? a : s.activity, voice_channel: h ? a : s.voice_channel };
         },
         fG: function (e, n) {
             if (e.appChannels.length >= 5 || 0 === n.length) return e;
-            let t = p(e),
+            let t = h(e),
                 l =
                     n.find((e) => {
                         let { id: n } = e;
@@ -330,11 +330,11 @@ t.d(
                       ].slice(0, 5),
                   };
         },
-        sr: h,
+        sr: p,
         vI: s,
         zw: function (e, n, t) {
             let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : new Set(),
-                i = p(e);
+                i = h(e);
             function u(n, u, r) {
                 let c = e.appChannels
                         .filter((e) => e.view === n)
@@ -362,7 +362,7 @@ t.d(
                         return n;
                     }),
                 ),
-                c = [...p(e)].filter((e) => !r.has(e));
+                c = [...h(e)].filter((e) => !r.has(e));
             return [
                 ...n.map((e) => {
                     let { id: n, name: t } = e;

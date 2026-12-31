@@ -16,7 +16,7 @@ n.d(
                 r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                 [a, o] = await Promise.all([e, (0, i.dv)(t)]),
                 d = new URLSearchParams({ ticket: a.ticket }),
-                c = 0;
+                u = 0;
             try {
                 n = await (0, l.A)(
                     async () => {
@@ -35,9 +35,9 @@ n.d(
                         maxAttempts: 3,
                         delayMs: () => 1e3 * !!s.A.isOnline(),
                         onRetry: () => {
-                            c = Date.now() + 1e3;
+                            u = Date.now() + 1e3;
                         },
-                        onlineTimeoutMs: () => Math.max(0, c - Date.now()),
+                        onlineTimeoutMs: () => Math.max(0, u - Date.now()),
                         onUserChange: "ignore",
                     },
                 );

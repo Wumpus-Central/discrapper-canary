@@ -6,8 +6,8 @@ let s = new Map(),
     a = new Map(),
     o = new Set(),
     d = new Map(),
-    c = new Map();
-class u extends r.Ay.Store {
+    u = new Map();
+class c extends r.Ay.Store {
     getCopy(e) {
         return s.get(e) ?? null;
     }
@@ -21,13 +21,13 @@ class u extends r.Ay.Store {
         return d.get(e) ?? null;
     }
     getDownstreamUpdates(e) {
-        return c.get(e) ?? null;
+        return u.get(e) ?? null;
     }
 }
-let p = new u(l.h, {
+let p = new c(l.h, {
     CONJURE_COPY_STATE_SET: function (e) {
         let { projectId: t, event: n } = e;
-        (c.delete(t),
+        (u.delete(t),
             s.set(t, {
                 sourceProjectId: n.source_project_id,
                 sourceName: n.source_name ?? null,
@@ -65,15 +65,15 @@ let p = new u(l.h, {
             a.delete(t),
             o.delete(t),
             d.delete(t),
-            c.set(t, { enabled: n.enabled, pending: !1, error: n.error ?? null }));
+            u.set(t, { enabled: n.enabled, pending: !1, error: n.error ?? null }));
     },
     CONJURE_DOWNSTREAM_UPDATES_REQUEST: function (e) {
         let { projectId: t, enabled: n } = e;
-        return null != c.get(t) && (c.set(t, { enabled: n, pending: !0, error: null }), !0);
+        return null != u.get(t) && (u.set(t, { enabled: n, pending: !0, error: null }), !0);
     },
     CONJURE_DOWNSTREAM_UPDATES_UNANSWERED: function (e) {
         let { projectId: t, enabled: n } = e;
-        return c.get(t)?.pending === !0 && (c.set(t, { enabled: n, pending: !1, error: null }), !0);
+        return u.get(t)?.pending === !0 && (u.set(t, { enabled: n, pending: !1, error: null }), !0);
     },
 });
 n.d(t, {}, { A: p });

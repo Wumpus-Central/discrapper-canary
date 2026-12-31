@@ -18,32 +18,32 @@ t.d(
                     style: m,
                     title: h,
                     error: p,
-                    titleId: x,
-                    ref: f,
+                    titleId: f,
+                    ref: x,
                     ...g
                 } = e,
+                C = r.useId(),
                 v = r.useId(),
-                j = r.useId(),
-                C = x ?? v,
-                I = null != p ? j : void 0,
-                [N, y] = r.useState(void 0),
+                j = f ?? C,
+                I = null != p ? v : void 0,
+                [y, N] = r.useState(void 0),
                 [A, E] = r.useState(void 0),
-                b = void 0 !== A;
+                S = void 0 !== A;
             return (0, l.jsx)("div", {
-                ref: f,
+                ref: x,
                 className: o ?? void 0,
                 style: m ?? void 0,
                 children: (0, l.jsx)(i.hN, {
                     "data-migration-pending": !0,
-                    titleId: C,
+                    titleId: j,
                     errorId: I,
                     error: p ?? void 0,
-                    isFocused: N,
-                    setIsFocused: y,
+                    isFocused: y,
+                    setIsFocused: N,
                     hasValue: A,
                     setHasValue: E,
                     children: (0, l.jsxs)("div", {
-                        className: b ? s.G : void 0,
+                        className: S ? s.G : void 0,
                         children: [
                             null != h || null != p
                                 ? (0, l.jsx)(a.z, {
@@ -53,7 +53,7 @@ t.d(
                                       required: d,
                                       error: p,
                                       className: u,
-                                      id: C,
+                                      id: j,
                                       errorId: I,
                                       ...g,
                                       children: h,

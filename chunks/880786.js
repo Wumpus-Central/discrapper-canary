@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { CapThreadToolbar: () => W, default: () => G }));
+(n.r(t), n.d(t, { CapThreadToolbar: () => G, default: () => W }));
 var r = n(477900),
     o = n(582128),
     a = n(855986),
@@ -26,8 +26,8 @@ var r = n(477900),
     S = n(329418),
     T = n(318081),
     L = n(486075),
-    j = n(822382),
-    D = n(616252),
+    D = n(822382),
+    j = n(616252),
     B = n(65600),
     E = n(652215),
     R = n(278946);
@@ -59,7 +59,7 @@ function N(e) {
             }),
     });
 }
-function W(e) {
+function G(e) {
     let t,
         { channel: n } = e;
     (0, v.Yy)(n.id);
@@ -72,7 +72,7 @@ function W(e) {
                 [n.guild_id, n.id],
             )),
             o.useEffect(() => {
-                null != t && null == B.A.getQueryText((0, j.bS)(t)) && D.A.updateSearchQueryText(t, `in:${n.id} `);
+                null != t && null == B.A.getQueryText((0, D.bS)(t)) && j.A.updateSearchQueryText(t, `in:${n.id} `);
             }, [t, n.id]),
             t),
         x = (0, a.bG)([f.Ay], () => f.Ay.getState().panel);
@@ -110,7 +110,7 @@ function W(e) {
         ],
     });
 }
-function G(e) {
+function W(e) {
     let { channel: t, onContextMenu: n } = e,
         { displayName: o, statusEmoji: i } = (0, y.A)(t.id, (0, d.Ay)(t) ?? ""),
         l = (0, b.zH)(t.id),
@@ -133,7 +133,7 @@ function G(e) {
         channelType: t.type,
         className: R.wx,
         guildId: t.guild_id ?? void 0,
-        toolbar: (0, r.jsx)(W, { channel: t }),
+        toolbar: (0, r.jsx)(G, { channel: t }),
         "aria-label": "Channel header",
         children: (0, r.jsxs)("div", {
             className: R.DD,

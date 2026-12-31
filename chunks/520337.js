@@ -110,8 +110,8 @@ var W = n(406704),
     q = n(951260),
     Z = n(74477),
     X = n(87207),
-    J = n(629016),
-    Y = n(576705),
+    Y = n(629016),
+    J = n(576705),
     Q = n(894768),
     ee = n(203982),
     et = n(723702),
@@ -483,8 +483,8 @@ let eK = a.memo(function (e) {
         es = (0, S.E)(),
         ea = (0, c.yK)([x.Ay], () => x.Ay.getNewClipIds()),
         er = (0, c.yK)(
-            [J.A],
-            () => (l.type === eU.rbe.DM ? ei.filter((e) => !J.A.getParty(e.party?.id)?.has(l.getRecipientId())) : ei),
+            [Y.A],
+            () => (l.type === eU.rbe.DM ? ei.filter((e) => !Y.A.getParty(e.party?.id)?.has(l.getRecipientId())) : ei),
             [ei, l],
         ),
         { onShareClick: eo } = (0, b.A)(l.id),
@@ -493,7 +493,7 @@ let eK = a.memo(function (e) {
         eh = (0, E.sw)() && (es || ec),
         { analyticsLocations: em } = (0, f.Ay)(A.A.CHANNEL_ATTACH_BUTTON),
         eg = l.isPrivate(),
-        ep = (0, c.bG)([Y.A], () => eg || (Y.A.can(eU.xBc.ATTACH_FILES, l) && Y.A.can(eU.xBc.SEND_MESSAGES, l)));
+        ep = (0, c.bG)([J.A], () => eg || (J.A.can(eU.xBc.ATTACH_FILES, l) && J.A.can(eU.xBc.SEND_MESSAGES, l)));
     function eA() {
         ((0, d.mM)(
             async () => {
@@ -708,8 +708,8 @@ let eK = a.memo(function (e) {
             return { eclairAnnouncementVariant: null != a ? l : null, dismissEclairAnnouncement: r };
         })({ isEligible: ep && !e$, location: "ChannelAttachButton" });
     if (0 === eW.length) return null;
-    let eJ = (0, s.jsx)(u.PlusLargeIcon, { size: "refresh_sm", color: "currentColor", colorClass: eV.dW }),
-        eY = (0, s.jsx)(h.Y, {
+    let eY = (0, s.jsx)(u.PlusLargeIcon, { size: "refresh_sm", color: "currentColor", colorClass: eV.dW }),
+        eJ = (0, s.jsx)(h.Y, {
             targetElementRef: K,
             shouldShow: null != ed,
             animation: h.Y.Animation.NONE,
@@ -748,7 +748,7 @@ let eK = a.memo(function (e) {
                     onDoubleClick: ep ? () => F.current?.activateUploadDialogue() : void 0,
                     "aria-haspopup": "menu",
                     ...e,
-                    children: eJ,
+                    children: eY,
                 }),
         });
     return (0, s.jsxs)(s.Fragment, {
@@ -771,7 +771,7 @@ let eK = a.memo(function (e) {
                     "aria-hidden": !0,
                 }),
             }),
-            (0, s.jsx)("div", { className: eV.Jd, children: eY }),
+            (0, s.jsx)("div", { className: eV.Jd, children: eJ }),
             e$ && (0, s.jsx)(z, { targetElementRef: K, onDismiss: eq }),
             null != eZ && (0, s.jsx)(H, { variant: eZ, targetElementRef: K, onDismiss: eX }),
         ],

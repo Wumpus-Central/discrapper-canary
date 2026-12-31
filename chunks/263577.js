@@ -1,57 +1,57 @@
-var s = i(477900),
-    a = i(582128),
-    h = i(503698),
-    n = i.n(h),
-    l = i(462887),
-    r = i(109112),
-    o = i(646514),
-    d = i(866665),
-    c = i(736653),
-    u = i(146587),
-    m = i(130811);
-i.d(
-    e,
+var i = t(477900),
+    l = t(582128),
+    n = t(503698),
+    o = t.n(n),
+    r = t(462887),
+    s = t(109112),
+    a = t(646514),
+    d = t(866665),
+    h = t(736653),
+    c = t(146587),
+    u = t(130811);
+t.d(
+    C,
     {},
     {
-        V: function (t) {
+        V: function (e) {
             let {
-                    src: e,
-                    size: i,
-                    constrain: h = "height",
-                    className: p,
-                    alt: g,
-                    fallbackSrc: x,
-                    "aria-hidden": k,
-                    showTooltip: w = !1,
-                } = t,
-                A = (0, c.Ay)(),
-                f = `${i}px`,
-                [W, _] = a.useState(!1),
-                [b, j] = a.useState(!1),
-                y = null == x || b;
-            if (null == e || (W && y))
-                return (0, s.jsx)(r.UnknownGameIcon, {
+                    src: C,
+                    size: t,
+                    constrain: n = "height",
+                    className: L,
+                    alt: E,
+                    fallbackSrc: A,
+                    "aria-hidden": p,
+                    showTooltip: x = !1,
+                } = e,
+                v = (0, h.Ay)(),
+                f = `${t}px`,
+                [g, m] = l.useState(!1),
+                [w, N] = l.useState(!1),
+                _ = null == A || w;
+            if (null == C || (g && _))
+                return (0, i.jsx)(s.UnknownGameIcon, {
                     size: "custom",
                     width: "100%",
                     height: "100%",
-                    color: (0, l.M)(A) ? o.A.colors.WHITE : o.A.colors.BLACK,
+                    color: (0, r.M)(v) ? a.A.colors.WHITE : a.A.colors.BLACK,
                     style: { maxWidth: f },
-                    className: n()(m.f, p),
+                    className: o()(u.f, L),
                 });
-            let C = "height" === h ? { maxWidth: f, height: f } : { maxWidth: f, minHeight: f };
-            return (0, s.jsx)(
+            let I = "height" === n ? { maxWidth: f, height: f } : { maxWidth: f, minHeight: f };
+            return (0, i.jsx)(
                 d.m,
                 {
-                    "aria-label": g,
-                    __unsupportedReactNodeAsText: g,
-                    shouldShow: w,
-                    children: (0, s.jsx)("img", {
-                        style: C,
-                        className: n()(m.f, p),
-                        src: W && null != x ? x : e,
-                        "aria-hidden": k,
-                        alt: g ?? (k ? void 0 : u.intl.string(u.t["2B/phM"])),
-                        onError: (t) => (W ? j(!0) : _(!0)),
+                    "aria-label": E,
+                    __unsupportedReactNodeAsText: E,
+                    shouldShow: x,
+                    children: (0, i.jsx)("img", {
+                        style: I,
+                        className: o()(u.f, L),
+                        src: g && null != A ? A : C,
+                        "aria-hidden": p,
+                        alt: E ?? (p ? void 0 : c.intl.string(c.t["2B/phM"])),
+                        onError: (e) => (g ? N(!0) : m(!0)),
                     }),
                 },
                 "content-image",

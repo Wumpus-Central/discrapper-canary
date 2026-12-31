@@ -10,8 +10,8 @@ var t,
         (((r = {}).CHANNEL_ROW_CONTEXT_MENU = "channel_row_context_menu"),
         (r.SHOP_HEADER_BUTTON = "shop_header_button"),
         r);
-n.d(
-    l,
+l.d(
+    n,
     {},
     {
         Db: "hasClickedGuildShopProductPreviewTab",

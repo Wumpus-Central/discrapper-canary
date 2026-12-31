@@ -16,8 +16,8 @@ var n = l(477900),
     x = l(437093),
     v = l(723678),
     j = l(215380),
-    I = l(146587),
-    y = l(497147);
+    y = l(146587),
+    I = l(497147);
 let b = { sm: u._3.SIZE_16, md: u._3.SIZE_24 };
 function _(e) {
     let {
@@ -49,10 +49,10 @@ function _(e) {
         return null;
     let S = b[s],
         T = t.length - P.length,
-        R = A ?? (p ? I.intl.string(j.default.pQZqMA) : void 0);
+        R = A ?? (p ? y.intl.string(j.default.pQZqMA) : void 0);
     return (0, n.jsxs)("div", {
         ref: h,
-        className: a()(y.WM, "sm" === s && y.g3, g),
+        className: a()(I.WM, "sm" === s && I.g3, g),
         "data-paused": x > 0 ? "true" : void 0,
         role: null != R ? "group" : void 0,
         "aria-label": R,
@@ -62,7 +62,7 @@ function _(e) {
                 (0, n.jsx)(
                     "div",
                     {
-                        className: y.h$,
+                        className: I.h$,
                         children: p
                             ? (0, n.jsx)(C, {
                                   projectId: l,
@@ -81,10 +81,10 @@ function _(e) {
                 ? (0, n.jsxs)(o.E, {
                       variant: "body-xs/medium",
                       color: "interactive-text-default",
-                      className: a()(y.OS, "sm" === s && y.Uj),
+                      className: a()(I.OS, "sm" === s && I.Uj),
                       children: [
                           null != R
-                              ? (0, n.jsx)(c.A, { children: I.intl.formatToPlainString(I.t.RGr9tj, { count: T }) })
+                              ? (0, n.jsx)(c.A, { children: y.intl.formatToPlainString(y.t.RGr9tj, { count: T }) })
                               : null,
                           (0, n.jsx)("span", { "aria-hidden": !0, children: T > 99 ? ">99" : `+${T}` }),
                       ],
@@ -144,13 +144,13 @@ function E(e) {
         children: (0, n.jsxs)(p.D, {
             ...o,
             innerRef: s,
-            className: y.KI,
+            className: I.KI,
             "aria-label": x,
             "aria-haspopup": "dialog",
             "aria-expanded": c,
             children: [
                 (0, n.jsx)(d.eu, { src: t.getAvatarURL(l, (0, u.FT)(i)), size: i, "aria-hidden": !0 }),
-                null != a ? (0, n.jsx)("span", { "aria-hidden": !0, className: y.tv }) : null,
+                null != a ? (0, n.jsx)("span", { "aria-hidden": !0, className: I.tv }) : null,
             ],
         }),
     });

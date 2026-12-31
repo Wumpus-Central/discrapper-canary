@@ -1,4 +1,4 @@
-(n.d(t, { A: () => W }), n(321073));
+(n.d(t, { A: () => G }), n(321073));
 var r = n(164636),
     o = n(554146),
     a = n(855986),
@@ -26,21 +26,21 @@ var u = n(41200),
     S = n(770666),
     T = n(508654),
     L = n(313627),
-    j = n(521427),
-    D = n(395504),
+    D = n(521427),
+    j = n(395504),
     B = n(363487),
     E = n(267771),
     R = n(871123),
     N = n(281405);
-function W(e) {
+function G(e) {
     var t;
     let n,
-        W,
         G,
+        W,
         M =
             ((t = e.id),
             (n = (0, S.A)(t)),
-            (W = (0, T.Ay)(t)),
+            (G = (0, T.Ay)(t)),
             !(0, a.bG)(
                 [k.A],
                 () => {
@@ -50,7 +50,7 @@ function W(e) {
                 },
                 [t],
             ) &&
-                (n || W.length > 0)),
+                (n || G.length > 0)),
         P = (0, x.W)(e.id),
         F = (0, y.vz)(e.id),
         O = (0, u.r)(e),
@@ -58,23 +58,23 @@ function W(e) {
         q = (0, A.d)(e.id),
         X = (0, r.bG)([b.h], () => b.h.getNewMemberActions(e.id), [e.id]),
         U =
-            ((G = (0, a.bG)([s.Ay], () => s.Ay.getRailProjects().some((t) => (0, d.fL)(t) === e.id && (0, _.O8)(t)), [
+            ((W = (0, a.bG)([s.Ay], () => s.Ay.getRailProjects().some((t) => (0, d.fL)(t) === e.id && (0, _.O8)(t)), [
                 e.id,
             ])),
-            (0, a.bG)([l.A, i.Bt], () => (G ? (0, c.N)(e, p) : (0, c.sM)(e, p)), [e, G])),
+            (0, a.bG)([l.A, i.Bt], () => (W ? (0, c.N)(e, p) : (0, c.sM)(e, p)), [e, W])),
         H = (0, I.A)(e.id),
         V = (0, v.jY)(e.id),
         K = (0, C.fw)(e.id),
-        J = (0, L.Uq)(e.id, "useGuildActionRows"),
-        z = !0 === (0, f.A)(e),
-        Z = (0, D.jN)(e.id),
+        z = (0, L.Uq)(e.id, "useGuildActionRows"),
+        J = !0 === (0, f.A)(e),
+        Z = (0, j.jN)(e.id),
         Y = [],
         $ = e.features.has(w.GuildFeatures.HUB),
         ee = e.features.has(w.GuildFeatures.COMMUNITY),
         et = e.features.has(w.GuildFeatures.ENABLED_MODERATION_EXPERIENCE_FOR_NON_COMMUNITY),
         en = (0, B.A)(e.id),
         er = (0, E.A)(e),
-        eo = (0, j.bW)(e.id, "useGuildActionRows"),
+        eo = (0, D.bW)(e.id, "useGuildActionRows"),
         ea = (0, g.C$)(e.id, "useGuildActionRows"),
         ei = e.features.has(w.GuildFeatures.GAME_SERVERS),
         el = (0, h.N)("useGuildActionRows"),
@@ -85,9 +85,9 @@ function W(e) {
             ? Y.push(N.n.GUILD_NEW_MEMBER_ACTIONS_PROGRESS_BAR)
             : e.premiumProgressBarEnabled && er > 0 && Y.push(N.n.GUILD_PREMIUM_PROGRESS_BAR),
         !$ && q && Y.push(N.n.GUILD_HOME),
-        J && Y.push(N.n.GUILD_SPACE),
+        z && Y.push(N.n.GUILD_SPACE),
         M && Y.push(N.n.GUILD_SCHEDULED_EVENTS),
-        !$ && ee && (z || Z) && Y.push(N.n.CHANNELS_AND_ROLES),
+        !$ && ee && (J || Z) && Y.push(N.n.CHANNELS_AND_ROLES),
         F && Y.push(N.n.GUILD_ROLE_SUBSCRIPTIONS),
         O && Y.push(N.n.GUILD_SHOP),
         Q && Y.push(N.n.GUILD_GAME_SHOP),

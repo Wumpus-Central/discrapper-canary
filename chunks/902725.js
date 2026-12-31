@@ -33,26 +33,26 @@ n.d(
             let e = (0, I.H)(),
                 t = "board" === (0, b.Ay)(),
                 [n, L] = o.useState(!1),
-                j = o.useRef(null),
                 D = o.useRef(null),
+                j = o.useRef(null),
                 [B, E] = o.useState(!1);
             o.useLayoutEffect(() => {
-                D.current = j.current.parentElement;
+                j.current = D.current.parentElement;
             }, []);
             let R = o.useCallback((e) => {
                 let { contentRect: t } = e;
                 E(t.width < 256);
             }, []);
-            (0, C.g)(D, R, [], { fireOnMount: !0 });
+            (0, C.g)(j, R, [], { fireOnMount: !0 });
             let N = (0, a.bG)([A.A], () => A.A.isPinned()),
-                W = (0, a.bG)([A.A], () => "ready" === A.A.getConfigState());
+                G = (0, a.bG)([A.A], () => "ready" === A.A.getConfigState());
             return (0, r.jsxs)("div", {
                 role: "group",
                 "aria-label": "Cap actions",
                 className: T.$s,
-                ref: j,
+                ref: D,
                 children: [
-                    W &&
+                    G &&
                         !B &&
                         (0, r.jsx)(u.m, {
                             text: "Board view",
@@ -80,7 +80,7 @@ n.d(
                     }),
                     !B && (0, r.jsx)(I.A, { appearance: "icon" }),
                     (0, r.jsx)(h.Y, {
-                        targetElementRef: j,
+                        targetElementRef: D,
                         shouldShow: n,
                         position: "bottom",
                         align: "right",
@@ -94,7 +94,7 @@ n.d(
                                 onClose: o,
                                 onSelect: o,
                                 children: [
-                                    W &&
+                                    G &&
                                         B &&
                                         (0, r.jsx)(l.rX, {
                                             children: (0, r.jsx)(l.Dr, {
@@ -105,7 +105,7 @@ n.d(
                                                 action: () => (0, f.pX)((0, b.JQ)(t ? "home" : "board")),
                                             }),
                                         }),
-                                    W &&
+                                    G &&
                                         (0, r.jsx)(l.rX, {
                                             children: (0, r.jsx)(l.Dr, {
                                                 id: "cap-import-archive",
@@ -124,7 +124,7 @@ n.d(
                                             action: () => (0, k.Ay)(),
                                         }),
                                     }),
-                                    W &&
+                                    G &&
                                         (0, r.jsx)(l.rX, {
                                             children: (0, r.jsx)(l.Dr, {
                                                 id: "cap-tour",

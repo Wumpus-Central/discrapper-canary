@@ -14,17 +14,17 @@ var i = n(477900),
     m = n(652215),
     p = n(146587),
     S = n(997328);
-function f(e) {
+function x(e) {
     let {
             id: t,
             className: n,
             style: s,
             onSelect: l,
             isSelected: g = !1,
-            tabIndex: f,
-            children: x,
-            locked: N = !1,
-            disabled: v = !1,
+            tabIndex: x,
+            children: N,
+            locked: v = !1,
+            disabled: f = !1,
         } = e,
         [j, I] = r.useState((0, E.gG)(t).name),
         _ = t === A.Ic.PIRATE;
@@ -49,14 +49,14 @@ function f(e) {
                     role: "radio",
                     "aria-label": j,
                     "aria-checked": g,
-                    "aria-disabled": v,
-                    tabIndex: f ?? (g ? 0 : -1),
+                    "aria-disabled": f,
+                    tabIndex: x ?? (g ? 0 : -1),
                     className: a()(S.Ni, { [S.wH]: g }, n),
                     onClick: g ? m.tEg : () => l?.(t),
-                    children: x,
+                    children: N,
                 }),
                 g && (0, i.jsx)(h.H$, {}),
-                N &&
+                v &&
                     (0, i.jsx)("div", {
                         className: S.RK,
                         children: (0, i.jsx)(u.LockIcon, { className: S.AA, color: "currentColor" }),
@@ -80,7 +80,7 @@ n.d(
                     locked: c,
                 } = e,
                 d = r.useMemo(() => ({ "--custom-in-app-icon-selection-size": `${t}px` }), [t]);
-            return (0, i.jsx)(f, {
+            return (0, i.jsx)(x, {
                 style: d,
                 onSelect: a ? void 0 : o,
                 isSelected: s,

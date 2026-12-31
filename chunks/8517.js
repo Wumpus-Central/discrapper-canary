@@ -107,25 +107,25 @@ let U = l.memo(function (e) {
         B = (0, d.O7)(o, w(t) ? t : null),
         W = (0, s.bG)([g.Ay], () => g.Ay.expandedSectionsByGuildIds),
         { newlyAddedEmojis: z } = (0, m.A)(o, a),
-        X = G?.type === f.bm.EMOJI ? G.subCategory : T.tm.NONE;
+        Z = G?.type === f.bm.EMOJI ? G.subCategory : T.tm.NONE;
     l.useEffect(() => {
         let e = Date.now();
         return () => {
             Date.now() - e >= 250 &&
                 w(t) &&
-                X !== T.tm.NONE &&
-                (X === T.tm.NEWLY_ADDED_EMOJI && null !== t && t.type === h.i.GUILD && (0, I.mz)(t.guildId, z[0].id),
+                Z !== T.tm.NONE &&
+                (Z === T.tm.NEWLY_ADDED_EMOJI && null !== t && t.type === h.i.GUILD && (0, I.mz)(t.guildId, z[0].id),
                 null != P.source &&
                     null != G &&
                     (0, d.yB)({
                         emoji: t,
-                        subCategory: X,
+                        subCategory: Z,
                         position: G.columnIndex + 1,
-                        newlyAddedHighlight: X === T.tm.NEWLY_ADDED_EMOJI && p.A.isNewerThanLastSeen(o, t.id),
+                        newlyAddedHighlight: Z === T.tm.NEWLY_ADDED_EMOJI && p.A.isNewerThanLastSeen(o, t.id),
                     }));
         };
     });
-    let Z = (0, O.A)(G?.type === f.bm.EMOJI ? G.emoji : null);
+    let X = (0, O.A)(G?.type === f.bm.EMOJI ? G.emoji : null);
     if (null == t) return null;
     let q = D(t, { allowAnimatedEmoji: $, sectionsExpandedFromThreeRows: W, theme: y.A.theme }),
         Y = null != K ? (0, i.jsx)(N.A, { guild: K, size: 32, shouldAnimate: !V && H }) : null,
@@ -151,8 +151,8 @@ let U = l.memo(function (e) {
         isFavorite: B,
         favoriteKey: w(t) ? (0, c.oF)(t) : null,
         isLocked: G?.type === f.bm.EMOJI && G.isDisabled,
-        glowColors: Z,
-        emojiSubCategory: X,
+        glowColors: X,
+        emojiSubCategory: Z,
     });
 });
 n.d(t, {}, { Yz: U, fZ: D, zU: M });

@@ -3,12 +3,12 @@ var l = n(478676),
     r = n.n(l);
 let i = "conjure://",
     a = /^\d{17,20}$/,
-    u = /^[1-9]\d*$/,
-    s =
+    s = /^[1-9]\d*$/,
+    u =
         "\\[((?:[^\\[\\]\\n]|\\[[^\\[\\]\\n]*\\])+)\\]\\((conjure:\\/\\/[^\\s)]+)\\)|<(conjure:\\/\\/[A-Za-z0-9][^\\s`>)]*)>|(conjure:\\/\\/[A-Za-z0-9](?:[^\\s<>()[\\]`\"']*[^\\s<>()[\\]`\"'.,!?;:])?)",
-    o = new RegExp(s),
-    c = RegExp(s, "g"),
-    d = RegExp(`^(?:${s})`);
+    o = new RegExp(u),
+    c = RegExp(u, "g"),
+    d = RegExp(`^(?:${u})`);
 function f(e) {
     return (e.slice(i.length).split(/[/?#]/, 1)[0] ?? "").replace(/[_-]+/g, " ").trim();
 }
@@ -56,7 +56,7 @@ function g(e) {
                               ? { type: "app_channel", channelId: r }
                               : "voice_channel" === l && a.test(r)
                                 ? { type: "voice_channel", channelId: r }
-                                : "patch_notes" === l && u.test(r)
+                                : "patch_notes" === l && s.test(r)
                                   ? { type: "patch_notes", revision: Number(r) }
                                   : null;
                       })(e[2]),

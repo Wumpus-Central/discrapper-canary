@@ -2,8 +2,8 @@ var l,
     r = n(582128),
     i = n(855986),
     a = n(976860),
-    u = n(260498),
-    s = n(722701),
+    s = n(260498),
+    u = n(722701),
     o = n(738604),
     c = n(652215);
 n.d(
@@ -14,10 +14,10 @@ n.d(
             let a = (l || (l = n.t(r, 2))).useContext(o.bI)?.guildId ?? null,
                 c = t.published_revision ?? null,
                 { sent: d, canOffer: f } = (0, i.cf)(
-                    [s.A, u.Ay],
+                    [u.A, s.Ay],
                     () => {
-                        let n = s.A.getPublishStatus(e),
-                            l = u.Ay.getProject(e);
+                        let n = u.A.getPublishStatus(e),
+                            l = s.Ay.getProject(e);
                         return {
                             sent:
                                 null == c ? null : (n?.patchNotesSent?.find((e) => e.publishedRevision === c) ?? null),
@@ -28,7 +28,7 @@ n.d(
                                 null != a &&
                                 null != l &&
                                 "guild" === l.install_scope &&
-                                (0, u.jf)(l),
+                                (0, s.jf)(l),
                         };
                     },
                     [e, c, t.update, a],
@@ -45,7 +45,7 @@ n.d(
         },
         tA: function (e, t) {
             let { publishedRevision: n, fallbackGuildId: l } = t,
-                r = u.Ay.getProject(e),
+                r = s.Ay.getProject(e),
                 i = null == r ? null : (0, o.KL)(r, l);
             return null == r || null == i
                 ? null

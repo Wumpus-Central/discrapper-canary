@@ -1,7 +1,7 @@
-var l = t(582128);
+var t = l(582128);
 let i = new Set(),
     a = null;
-t.d(
+l.d(
     n,
     {},
     {
@@ -10,23 +10,23 @@ t.d(
             return a !== e;
         },
         z: function (e, n) {
-            let t = l.useRef(n);
-            (l.useLayoutEffect(() => {
-                t.current = n;
+            let l = t.useRef(n);
+            (t.useLayoutEffect(() => {
+                l.current = n;
             }),
-                l.useEffect(() => {
+                t.useEffect(() => {
                     if (null == e) return;
                     function n() {
-                        a === e && ((a = null), t.current());
+                        a === e && ((a = null), l.current());
                     }
                     n();
-                    let l = (t) => {
-                        t === e && n();
+                    let t = (l) => {
+                        l === e && n();
                     };
                     return (
-                        i.add(l),
+                        i.add(t),
                         () => {
-                            i.delete(l);
+                            i.delete(t);
                         }
                     );
                 }, [e]));

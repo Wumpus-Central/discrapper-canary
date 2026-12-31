@@ -6,9 +6,9 @@ n.d(
     {},
     {
         A: async function (e) {
-            let { windowKey: t, openWindow: n, onWindowOpened: a, refreshProxyTicket: s, onRefreshFailed: o } = e;
+            let { windowKey: t, openWindow: n, onWindowOpened: a, refreshProxyTicket: s, onRefreshFailed: u } = e;
             (n(), r.A.getWindowOpen(t))
-                ? (a?.(), (await s()) || o?.())
+                ? (a?.(), (await s()) || u?.())
                 : (0, l.P0)({ text: i.intl.string(i.t["2DP8cR"]), variant: "critical" });
         },
     },

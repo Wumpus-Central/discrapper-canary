@@ -5,10 +5,10 @@ var r = n(73153),
     a = n(187308),
     o = n(215380),
     d = n(146587);
-let c = { location: "connection", code: i.xf.SEND_FAILED },
-    u = { location: "agent", code: i.xf.AGENT_ERROR };
+let u = { location: "connection", code: i.xf.SEND_FAILED },
+    c = { location: "agent", code: i.xf.AGENT_ERROR };
 function p(e, t) {
-    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c;
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u;
     (r.h.dispatch({
         type: "CONJURE_CHAT_STEP_APPEND",
         projectId: e,
@@ -139,7 +139,7 @@ n.d(
                           turnId: e.turn_id,
                           patch: { content: l, kind: "message" },
                       })
-                    : p(n, d.intl.string(o.default["913RMa"]), u);
+                    : p(n, d.intl.string(o.default["913RMa"]), c);
             },
             thinking_lifecycle(e, t) {
                 let { projectId: n } = t,
@@ -204,7 +204,7 @@ n.d(
                           turnId: e.turn_id,
                           patch: { proposal: e.proposal, kind: "proposal" },
                       })
-                    : p(n, d.intl.string(o.default["0+RUWx"]), u);
+                    : p(n, d.intl.string(o.default["0+RUWx"]), c);
             },
             ideas(e, t) {
                 let { projectId: n } = t;

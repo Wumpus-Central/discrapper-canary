@@ -1,13 +1,13 @@
-var t = i(499466);
-i.d(
-    d,
+var a = r(499466);
+r.d(
+    n,
     {},
     {
-        A: function (u, d) {
-            let i = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
-                p = (0, t.m0)({ guildId: u ?? void 0, location: d }),
-                r = (0, t.TW)(d, { autoTrackExposure: !1 });
-            return i && (null != u ? p : r);
+        A: function (e, n) {
+            let r = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
+                s = (0, a.m0)({ guildId: e ?? void 0, location: n }),
+                t = (0, a.TW)(n, { autoTrackExposure: !1 });
+            return r && (null != e ? s : t);
         },
     },
 );

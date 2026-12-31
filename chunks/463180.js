@@ -45,8 +45,8 @@ var i = n(477900),
     B = n(984539),
     W = n(964404),
     z = n(253932),
-    X = n(287809),
-    Z = n(821102),
+    Z = n(287809),
+    X = n(821102),
     q = n(690521),
     Y = n(415078),
     Q = n(546117),
@@ -236,7 +236,7 @@ let eW = el.WZ.slice(0, 6).map((e, t) => ({ key: `${eG}:skeleton:${t}`, width: 1
 k.RQ.subscribe((e) => {
     "" === e.searchQuery && (ez = "");
 });
-let eX = (0, c.v)(() => ({
+let eZ = (0, c.v)(() => ({
     item: null,
     focusedIndex: null,
     defaultIndex: null,
@@ -244,26 +244,26 @@ let eX = (0, c.v)(() => ({
     isFromPointer: !1,
     listboxIds: null,
 }));
-function eZ(e) {
+function eX(e) {
     l.useLayoutEffect(() => {
-        if (e) return (eX.setState({ isFocusedTileMounted: !0 }), () => eX.setState({ isFocusedTileMounted: !1 }));
+        if (e) return (eZ.setState({ isFocusedTileMounted: !0 }), () => eZ.setState({ isFocusedTileMounted: !1 }));
     }, [e]);
 }
 function eq(e) {
     return (t) => t.focusedIndex === e || (null == t.focusedIndex && t.defaultIndex === e);
 }
 function eY() {
-    let e = eX((e) => (e.isFocusedTileMounted ? e.focusedIndex : null)),
-        t = eX((e) => e.listboxIds);
+    let e = eZ((e) => (e.isFocusedTileMounted ? e.focusedIndex : null)),
+        t = eZ((e) => e.listboxIds);
     return l.useMemo(() => ({ controlsId: t, id: null == e ? null : eV(e) }), [e, t]);
 }
 function eQ(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
         n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-    eX.setState({ item: e, focusedIndex: t, isFromPointer: n });
+    eZ.setState({ item: e, focusedIndex: t, isFromPointer: n });
 }
 function e0() {
-    eX.getState().isFromPointer && eX.setState({ isFromPointer: !1 });
+    eZ.getState().isFromPointer && eZ.setState({ isFromPointer: !1 });
 }
 function e1(e) {
     ((0, u.vq)(e.target, Element) &&
@@ -289,7 +289,7 @@ let e5 = a()(_.bo, 200),
     e6 = a()(U.HA, 200);
 function e7(e) {
     let { indexOf: t, defaultItem: n, channel: l, pickerIntention: s, burstPreviewMessageId: r } = e,
-        o = eX((e) => e.item),
+        o = eZ((e) => e.item),
         a = null != o && t.has(e3(o)) ? o : null;
     return (0, i.jsx)(ey, { className: eD.qV, item: a ?? n, channel: l, pickerIntention: s, burstPreviewMessageId: r });
 }
@@ -311,8 +311,8 @@ let te = l.memo(function (e) {
                 onInspect: c,
                 onSelect: u,
             } = e,
-            d = eX(eq(n));
-        eZ(eX((e) => e.focusedIndex === n));
+            d = eZ(eq(n));
+        eX(eZ((e) => e.focusedIndex === n));
         let m = (0, q.N)(t),
             f = s ? eb.intl.formatToPlainString(eb.t["9FI9Z0"], { names: m }) : m;
         return (0, i.jsx)(g.D, {
@@ -341,9 +341,9 @@ let te = l.memo(function (e) {
     }),
     tt = l.memo(function (e) {
         let { sticker: t, index: n, isLocked: l, onInspect: s, onSelect: o } = e,
-            a = eX(eq(n)),
-            c = eX((e) => e.focusedIndex === n);
-        eZ(c);
+            a = eZ(eq(n)),
+            c = eZ((e) => e.focusedIndex === n);
+        eX(c);
         let u = (0, H.h)(t);
         return (0, i.jsx)(g.D, {
             [eU]: n,
@@ -375,8 +375,8 @@ let te = l.memo(function (e) {
                 onInspect: u,
                 onSelect: m,
             } = e,
-            f = eX((e) => e.focusedIndex === n);
-        eZ(f);
+            f = eZ((e) => e.focusedIndex === n);
+        eX(f);
         let g = l.useRef(null),
             h = (function (e, t) {
                 let [n, i] = l.useState(!1);
@@ -541,7 +541,7 @@ function tm(e) {
         ep = l.useMemo(() => eE?.unlocked ?? [], [eE]),
         eI = l.useMemo(() => eE?.locked ?? [], [eE]);
     (0, G.XQ)();
-    let eA = (0, m.bG)([X.default], () => X.default.getCurrentUser()),
+    let eA = (0, m.bG)([Z.default], () => Z.default.getCurrentUser()),
         ey = (0, m.bG)([F.A], () => F.A.hasLoadedStickerPacks),
         ex = null != g,
         eS = l.useMemo(() => (ex && ey ? (0, $.y)(ed, eA, a) : null), [ex, ey, ed, eA, a]),
@@ -550,16 +550,16 @@ function tm(e) {
         eR = ej.length + e_.length,
         eM = (0, M.P)((e) => e.showPremiumUpsell),
         eV = null != A,
-        eB = (0, m.bG)([Z.A], () => Z.A.getQuery());
+        eB = (0, m.bG)([X.A], () => X.A.getQuery());
     (l.useEffect(() => {
         eV && "" !== em && eB !== em && y.$P(em, eN.dD.SEARCH, !1, void 0, ei);
     }, [eV, em, eB, ei]),
         l.useEffect(() => {
             eV && (0, eT.X)({ trackOpened: !1 });
         }, [eV]));
-    let eZ = (0, m.bG)([Z.A], () => Z.A.getResultQuery()),
-        eq = (0, m.bG)([Z.A], () => Z.A.getResultItems()),
-        eY = eV && eZ !== ed,
+    let eX = (0, m.bG)([X.A], () => X.A.getResultQuery()),
+        eq = (0, m.bG)([X.A], () => X.A.getResultItems()),
+        eY = eV && eX !== ed,
         e9 = l.useMemo(() => (eV ? eq : []), [eV, eq]),
         tn = eY && 0 === e9.length;
     (l.useEffect(() => {
@@ -834,19 +834,19 @@ function tm(e) {
         eQ(null);
     }, [ed]),
         l.useEffect(() => {
-            let { item: e, focusedIndex: t, isFromPointer: n } = eX.getState();
+            let { item: e, focusedIndex: t, isFromPointer: n } = eZ.getState();
             if (null == e) return;
             let i = tz.get(e3(e));
             null == i ? eQ(null) : i !== t && eQ(e, i, n);
         }, [tz]));
-    let [tX, tZ] = l.useState(null),
+    let [tZ, tX] = l.useState(null),
         tq = (0, N.Mq)({
             pickerIntention: c,
             selectedChannel: a,
             fallbackGuildId: a?.guild_id,
             closePopout: er,
             onSelectEmoji: d?.onSelect ?? eJ,
-            setUpsellConfigs: et ?? tZ,
+            setUpsellConfigs: et ?? tX,
             emojiSelectAnalytics: (e, t) => {
                 (0, _.Wf)({
                     emoji: e.emoji,
@@ -898,7 +898,7 @@ function tm(e) {
                         limit: null,
                         results: e9.length,
                         totalResults: e9.length,
-                        query: eZ,
+                        query: eX,
                         gifId: e.gif.id,
                         location: ei,
                     }),
@@ -930,7 +930,7 @@ function tm(e) {
                     },
                 });
             },
-            [tq, eo, ea, tz, g, A, e9, eZ, eA, a, ed, eR, ei],
+            [tq, eo, ea, tz, g, A, e9, eX, eA, a, ed, eR, ei],
         ),
         tQ = l.useRef({ items: tU, selectItem: tY });
     l.useLayoutEffect(() => {
@@ -1025,7 +1025,7 @@ function tm(e) {
             }
         }, [L, ep, eI, ej, e_]),
         nn = null == nt ? null : (tz.get(e3(nt)) ?? null);
-    l.useLayoutEffect(() => (eX.setState({ defaultIndex: nn }), () => eX.setState({ defaultIndex: null })), [nn]);
+    l.useLayoutEffect(() => (eZ.setState({ defaultIndex: nn }), () => eZ.setState({ defaultIndex: null })), [nn]);
     let ni = l.useCallback(
             (e) => {
                 let t = Math.max(0, Math.min(tU.length - 1, e)),
@@ -1077,7 +1077,7 @@ function tm(e) {
         ),
         ns = l.useCallback(
             (e) => {
-                let { focusedIndex: t, defaultIndex: n } = eX.getState(),
+                let { focusedIndex: t, defaultIndex: n } = eZ.getState(),
                     i = t ?? n;
                 switch (e.key) {
                     case ew.dh.ARROW_RIGHT:
@@ -1119,7 +1119,7 @@ function tm(e) {
             .join(" "))
             ? null
             : s),
-        l.useLayoutEffect(() => (eX.setState({ listboxIds: o }), () => eX.setState({ listboxIds: null })), [o]));
+        l.useLayoutEffect(() => (eZ.setState({ listboxIds: o }), () => eZ.setState({ listboxIds: null })), [o]));
     let nc = {
             emoji: eb.intl.string(ev.default["T/w5HF"]),
             sticker: eb.intl.string(ev.default.u3qPjv),
@@ -1424,13 +1424,13 @@ function tm(e) {
                     burstPreviewMessageId: eo && null != ea ? ea : null,
                 }),
                 eM ? (0, i.jsx)(B.A, { onUpsellClicked: er }) : null,
-                null == et && tX?.type === N.a2.PREMIUM
+                null == et && tZ?.type === N.a2.PREMIUM
                     ? (0, i.jsx)(v.default, {
                           onUpsellClicked: er,
-                          emojiDescriptor: tX.emojiDescriptor,
+                          emojiDescriptor: tZ.emojiDescriptor,
                           pickerIntention: c,
                           analyticsLocation: eg,
-                          onClose: () => tZ(null),
+                          onClose: () => tX(null),
                           channel: a,
                       })
                     : null,

@@ -6,11 +6,11 @@ var r = n(582128),
 let a = [],
     o = new Map(),
     d = new Map();
-function c(e, t) {
+function u(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : (e) => e;
     return e.length === t.length && e.every((e, r) => n(e) === n(t[r]));
 }
-class u extends l.Ay.Store {
+class c extends l.Ay.Store {
     getApprovals(e) {
         return o.get(e) ?? a;
     }
@@ -18,16 +18,16 @@ class u extends l.Ay.Store {
         return d.get(e) ?? null;
     }
 }
-let p = new u(s.h, {
+let p = new c(s.h, {
         CONJURE_HOST_APPROVALS_SET(e) {
             let { projectId: t, asks: n } = e;
-            return !c(o.get(t) ?? a, n, (e) => e.id) && (o.set(t, n), !0);
+            return !u(o.get(t) ?? a, n, (e) => e.id) && (o.set(t, n), !0);
         },
         CONJURE_HOST_ACCESS_SET(e) {
             let { projectId: t, requireApproval: n, allowedHosts: r } = e,
                 l = d.get(t);
             return (
-                !(l?.requireApproval === n && c(l.allowedHosts, r)) &&
+                !(l?.requireApproval === n && u(l.allowedHosts, r)) &&
                 (d.set(t, { requireApproval: n, allowedHosts: r }), !0)
             );
         },

@@ -1,13 +1,13 @@
 var l = t(477900),
     i = t(582128),
-    a = t(775602),
-    r = t(818348);
+    r = t(775602),
+    a = t(818348);
 let s = i.createContext(null),
     o = {
-        registerManageWidgetButtonRef: () => r.tE,
-        manageFocusOnReorder: r.tE,
+        registerManageWidgetButtonRef: () => a.tE,
+        manageFocusOnReorder: a.tE,
         getManageButtonForWidget: () => null,
-        focusAddedWidget: r.tE,
+        focusAddedWidget: a.tE,
     };
 t.d(
     n,
@@ -16,12 +16,12 @@ t.d(
         D: function (e) {
             let { children: n } = e,
                 t = i.useRef(new Map()),
-                r = i.useRef(new Map()),
+                a = i.useRef(new Map()),
                 o = i.useCallback(
                     (e, n) => (l) => {
                         null != l
-                            ? (t.current.set(e, l), r.current.set(n, l))
-                            : (t.current.delete(e), r.current.delete(n));
+                            ? (t.current.set(e, l), a.current.set(n, l))
+                            : (t.current.delete(e), a.current.delete(n));
                     },
                     [],
                 ),
@@ -33,13 +33,13 @@ t.d(
                 }, []),
                 c = i.useCallback((e) => t.current.get(e) ?? null, []),
                 u = i.useCallback((e) => {
-                    a.Ay.keyboardModeEnabled &&
+                    r.Ay.keyboardModeEnabled &&
                         requestAnimationFrame(() => {
-                            let n = r.current.get(e);
+                            let n = a.current.get(e);
                             null != n && document.activeElement?.contains(n) && n.focus();
                         });
                 }, []),
-                m = i.useMemo(
+                g = i.useMemo(
                     () => ({
                         registerManageWidgetButtonRef: o,
                         manageFocusOnReorder: d,
@@ -48,7 +48,7 @@ t.d(
                     }),
                     [o, d, c, u],
                 );
-            return (0, l.jsx)(s.Provider, { value: m, children: n });
+            return (0, l.jsx)(s.Provider, { value: g, children: n });
         },
         r: function () {
             return i.useContext(s) ?? o;

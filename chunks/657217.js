@@ -3,16 +3,16 @@ var l = n(477900),
     r = n(582128),
     i = n(331322),
     a = n(834730),
-    u = n(150934),
-    s = n(782973),
+    s = n(150934),
+    u = n(782973),
     o = n(383668),
     c = n(890497),
     d = n(492572);
 function f(e) {
     let { value: t, onChange: n, maxOptionsVisible: i = 6, ...a } = e,
-        { allOptions: u, runningIds: s } = (0, d.y8)(),
+        { allOptions: s, runningIds: u } = (0, d.y8)(),
         [o, f] = r.useState(""),
-        p = r.useMemo(() => (0, d.PS)(u, o, s, t), [u, o, s, t]);
+        p = r.useMemo(() => (0, d.PS)(s, o, u, t), [s, o, u, t]);
     return (0, l.jsx)(c.Z, {
         ...a,
         selectionMode: "multiple",
@@ -47,7 +47,7 @@ function m(e) {
         A = r.useMemo(() => (Array.isArray(d) ? d : []), [d]),
         y = Array.isArray(d) && 0 === d.length && !h,
         x = r.useId(),
-        _ = t.key === s.B;
+        _ = t.key === u.B;
     return (0, l.jsxs)(i.B, {
         gap: 8,
         role: "group",
@@ -82,7 +82,7 @@ function m(e) {
                       children: g.intl.string(p.default["/++Pf+"]),
                   })
                 : null,
-            (0, l.jsx)(u.S, {
+            (0, l.jsx)(s.S, {
                 label: g.intl.string(_ ? p.default.dbuk9m : p.default["4I6yiG"]),
                 checked: y,
                 disabled: m,

@@ -1,73 +1,73 @@
-t.d(l, { A: () => g });
-var u = t(582128),
-    n = t(11044),
-    r = t(855986),
-    i = t(945810),
-    a = t(696451),
-    o = t(71393),
-    s = t(576705),
-    c = t(287809),
-    d = t(499466),
-    p = t(233470),
-    A = t(260498),
-    f = t(490342),
-    j = t(200391);
-let v = "ConjureAppHoverCard";
-var b = t(631030);
-function g(e, l, t) {
+n.d(l, { A: () => j });
+var t = n(582128),
+    r = n(11044),
+    s = n(855986),
+    a = n(945810),
+    u = n(696451),
+    i = n(71393),
+    o = n(576705),
+    d = n(287809),
+    c = n(499466),
+    f = n(233470),
+    p = n(260498),
+    m = n(490342),
+    x = n(200391);
+let A = "ConjureAppHoverCard";
+var g = n(631030);
+function j(e, l, n) {
     let {
-            project: g,
+            project: j,
             remixProject: h,
-            editProject: k,
-            isSettled: P,
-        } = (function (e, l, t) {
-            let n = (0, d.m0)({ guildId: l ?? void 0, location: v }) && null != l;
-            u.useEffect(() => {
-                t && null != e && (0, p.tF)([e]);
-            }, [t, e]);
+            editProject: v,
+            isSettled: _,
+        } = (function (e, l, n) {
+            let r = (0, c.m0)({ guildId: l ?? void 0, location: A }) && null != l;
+            t.useEffect(() => {
+                n && null != e && (0, f.tF)([e]);
+            }, [n, e]);
             let {
-                    project: b,
-                    canEdit: g,
+                    project: g,
+                    canEdit: j,
                     isUnavailable: h,
-                } = (0, r.cf)(
-                    [A.Ay, o.A, a.Ay, s.A, c.default, i.Bt],
+                } = (0, s.cf)(
+                    [p.Ay, i.A, u.Ay, o.A, d.default, a.Bt],
                     () => {
-                        let l = null != e ? (A.Ay.getProject(e) ?? null) : null;
+                        let l = null != e ? (p.Ay.getProject(e) ?? null) : null;
                         return {
                             project: l,
-                            canEdit: (0, f.A)(l, v, { autoTrackExposure: !1 }),
-                            isUnavailable: null != e && (0, p.su)(e),
+                            canEdit: (0, m.A)(l, A, { autoTrackExposure: !1 }),
+                            isUnavailable: null != e && (0, f.su)(e),
                         };
                     },
                     [e],
                 ),
-                k = (0, j.A)(e);
-            return u.useMemo(
+                v = (0, x.A)(e);
+            return t.useMemo(
                 () => ({
-                    project: b,
-                    remixProject: n && !k && null != b && (0, A.H_)(b) ? b : null,
-                    editProject: g ? b : null,
-                    isSettled: null == e || null != b || h,
+                    project: g,
+                    remixProject: r && !v && null != g && (0, p.H_)(g) ? g : null,
+                    editProject: j ? g : null,
+                    isSettled: null == e || null != g || h,
                 }),
-                [b, n, k, g, e, h],
+                [g, r, v, j, e, h],
             );
-        })(e?.conjureProjectId ?? null, l, t),
-        { owner: S, originalOwner: m = null, isSettled: w } = (0, b.A)(g, t),
-        x = S?.getAvatarURL(l, 32);
+        })(e?.conjureProjectId ?? null, l, n),
+        { owner: C, originalOwner: E = null, isSettled: I } = (0, g.A)(j, n),
+        b = C?.getAvatarURL(l, 32);
     return (
-        u.useEffect(() => {
-            t && "string" == typeof x && (0, n.N)(x);
-        }, [t, x]),
-        u.useMemo(
+        t.useEffect(() => {
+            n && "string" == typeof b && (0, r.N)(b);
+        }, [n, b]),
+        t.useMemo(
             () => ({
-                creator: S,
-                originalCreator: m,
-                project: g,
+                creator: C,
+                originalCreator: E,
+                project: j,
                 remixProject: h,
-                editProject: k,
-                isSettled: null != e && P && w,
+                editProject: v,
+                isSettled: null != e && _ && I,
             }),
-            [S, m, g, h, k, e, P, w],
+            [C, E, j, h, v, e, _, I],
         )
     );
 }

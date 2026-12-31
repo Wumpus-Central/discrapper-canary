@@ -1,4 +1,4 @@
-s.exports = {
+e.exports = {
     Bp: "columns1_auSGv7",
     II: "columns2_auSGv7",
     B6: "columns3_auSGv7",

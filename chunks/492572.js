@@ -3,8 +3,8 @@ var l = n(582128),
     r = n(896170),
     i = n(855986),
     a = n(273626),
-    u = n(787763),
-    s = n(760751),
+    s = n(787763),
+    u = n(760751),
     o = n(950902);
 let c = ["label", "description"];
 n.d(
@@ -17,26 +17,26 @@ n.d(
                     "" === t.trim()
                         ? e.filter((e) => i.has(e.value) || n.includes(e.value))
                         : (0, r.Ht)([...e], t, { keys: c }).slice(0, 50),
-                u = new Set(a.map((e) => e.value)),
-                s = l
-                    .filter((e) => !u.has(e))
+                s = new Set(a.map((e) => e.value)),
+                u = l
+                    .filter((e) => !s.has(e))
                     .map((t) => e.find((e) => e.value === t) ?? { id: t, value: t, label: t });
-            return (0, o.U5)([...a, ...s], l);
+            return (0, o.U5)([...a, ...u], l);
         },
         TA: function () {
             l.useEffect(() => {
                 a.A.getDetectableGames();
             }, []);
-            let e = (0, i.bG)([s.A], () => s.A.games);
-            return l.useCallback((e) => s.A.getDetectableGame(e)?.name, [e]);
+            let e = (0, i.bG)([u.A], () => u.A.games);
+            return l.useCallback((e) => u.A.getDetectableGame(e)?.name, [e]);
         },
         y8: function () {
             l.useEffect(() => {
                 a.A.getDetectableGames();
             }, []);
-            let e = (0, i.bG)([s.A], () => s.A.games),
-                t = (0, i.bG)([u.Ay], () =>
-                    u.Ay.getRunningGames()
+            let e = (0, i.bG)([u.A], () => u.A.games),
+                t = (0, i.bG)([s.Ay], () =>
+                    s.Ay.getRunningGames()
                         .flatMap((e) => (null != e.id ? [e.id] : []))
                         .join(","),
                 ),

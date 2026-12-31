@@ -3,12 +3,12 @@ n(582128);
 var r = n(514042),
     i = n(666476),
     a = n(490707);
-function u(e) {
+function s(e) {
     let { projectId: t, attachmentId: n, className: i } = e,
-        { src: u, gone: s, handleError: o } = (0, a._)(t, n);
-    return null == u || s
+        { src: s, gone: u, handleError: o } = (0, a._)(t, n);
+    return null == s || u
         ? (0, l.jsx)(r.FileIcon, { size: "xs", color: "currentColor", className: i })
-        : (0, l.jsx)("img", { src: u, alt: "", className: i, onError: o });
+        : (0, l.jsx)("img", { src: s, alt: "", className: i, onError: o });
 }
 n.d(
     t,
@@ -17,7 +17,7 @@ n.d(
         A: function (e) {
             let { projectId: t, file: n, className: a } = e;
             return null != t && null != n && i.XB.has(n.content_type)
-                ? (0, l.jsx)(u, { projectId: t, attachmentId: n.id, className: a })
+                ? (0, l.jsx)(s, { projectId: t, attachmentId: n.id, className: a })
                 : (0, l.jsx)(r.FileIcon, { size: "xs", color: "currentColor", className: a });
         },
     },

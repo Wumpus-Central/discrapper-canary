@@ -6,8 +6,8 @@ var l = n(477900),
     s = n(164636),
     a = n(554146),
     u = n(149468),
-    d = n(826673),
-    c = n(440293),
+    c = n(826673),
+    d = n(440293),
     v = n(599941),
     f = n(960253),
     g = n(164956),
@@ -18,9 +18,9 @@ var l = n(477900),
     h = n(486418),
     C = n(920814),
     S = n(284683),
-    E = n(634654),
-    I = n(652215);
-let w = 221552 == n.j ? r.createContext(void 0) : null;
+    I = n(634654),
+    E = n(652215);
+let x = 221552 == n.j ? r.createContext(void 0) : null;
 n.d(
     t,
     {},
@@ -28,18 +28,18 @@ n.d(
         A: function (e) {
             let { children: t, initialTab: n, guildId: i } = e,
                 o = (0, s.bG)([_.A], () => _.A.getGuild(i)),
-                x = (0, s.bG)([g.A], () => g.A.isViewingServerShop(i)),
-                R = (0, h.P)(o),
-                j = (0, c.w)(i),
-                P = o?.features.has(I.GuildFeatures.PRODUCTS_AVAILABLE_FOR_PURCHASE) === !0,
+                w = (0, s.bG)([g.A], () => g.A.isViewingServerShop(i)),
+                j = (0, h.P)(o),
+                R = (0, d.w)(i),
+                P = o?.features.has(E.GuildFeatures.PRODUCTS_AVAILABLE_FOR_PURCHASE) === !0,
                 L = (0, f.Oh)(o?.id),
-                T = L && j,
+                T = L && R,
                 b = (0, v.Tq)(i)?.server_shop_tab_order,
                 { categoryTabs: N, defaultInitialTab: y } = r.useMemo(() => {
                     let e = [],
                         t = C.B.GUILD_SHOP_FULL_PREVIEW;
                     return (
-                        x || (P && L)
+                        w || (P && L)
                             ? (e.push(b === S.HA.PRODUCTS_FIRST ? C.B.GUILD_PRODUCTS : C.B.GUILD_ROLE_SUBSCRIPTIONS),
                               e.push(b === S.HA.PRODUCTS_FIRST ? C.B.GUILD_ROLE_SUBSCRIPTIONS : C.B.GUILD_PRODUCTS),
                               (t = e[0]))
@@ -49,31 +49,31 @@ n.d(
                                 L &&
                                 (e.push(C.B.GUILD_ROLE_SUBSCRIPTIONS),
                                 (t = C.B.GUILD_ROLE_SUBSCRIPTIONS),
-                                R && e.push(C.B.GUILD_PRODUCTS_PREVIEW)),
+                                j && e.push(C.B.GUILD_PRODUCTS_PREVIEW)),
                         { categoryTabs: e, defaultInitialTab: t }
                     );
-                }, [x, P, L, b, R]);
+                }, [w, P, L, b, j]);
             n = n ?? y;
             let [O, D] = r.useState(n),
-                M = (R && !T) || O === C.B.GUILD_PRODUCTS_PREVIEW;
+                M = (j && !T) || O === C.B.GUILD_PRODUCTS_PREVIEW;
             r.useEffect(() => {
                 D(n);
             }, [n]);
             let U = r.useCallback(
                     (e) => {
-                        (0, d.Dr)(a.M.SERVER_SHOP_PHANTOM_PREVIEW);
+                        (0, c.Dr)(a.M.SERVER_SHOP_PHANTOM_PREVIEW);
                         let t = { ...(0, u.H$)(i) };
                         (O === C.B.GUILD_PRODUCTS_PREVIEW
                             ? (e.stopPropagation(),
                               D(C.B.GUILD_ROLE_SUBSCRIPTIONS),
-                              (t.action_taken = E.hN.DISMISS_TAB_PREVIEW))
-                            : ((0, p.bG)(I.BVt.CHANNEL(i, m.A.getDefaultChannel(i)?.id)),
-                              (t.action_taken = E.hN.DISMISS_FULL_PREVIEW)),
-                            A.default.track(I.HAw.GUILD_SHOP_PREVIEW_CLICK, t));
+                              (t.action_taken = I.hN.DISMISS_TAB_PREVIEW))
+                            : ((0, p.bG)(E.BVt.CHANNEL(i, m.A.getDefaultChannel(i)?.id)),
+                              (t.action_taken = I.hN.DISMISS_FULL_PREVIEW)),
+                            A.default.track(E.HAw.GUILD_SHOP_PREVIEW_CLICK, t));
                     },
                     [i, O],
                 ),
-                H = r.useMemo(
+                k = r.useMemo(
                     () => ({
                         selectedTab: O,
                         setSelectedTab: D,
@@ -83,10 +83,10 @@ n.d(
                     }),
                     [O, N, M, U],
                 );
-            return (0, l.jsx)(w.Provider, { value: H, children: t });
+            return (0, l.jsx)(x.Provider, { value: k, children: t });
         },
         k: function () {
-            let e = r.useContext(w);
+            let e = r.useContext(x);
             return (o()(null != e, "must use useGuildShopDisplayContext within a GuildShopDisplayContextProvider"), e);
         },
     },

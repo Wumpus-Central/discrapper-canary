@@ -7,11 +7,11 @@ let a = RegExp(
         "^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+(?:com|org|net|gov|edu|io|dev|app|gg|co|ai|me|tv|xyz|info|us|uk|de|fr|jp|ca|au)(?:/[^\\s?#]*)?$",
         "i",
     ),
-    u = /(`[^`]*`|\[[^\]]*\]\([^)]*\)|<[^>\s]+>|\b[a-z][a-z0-9+.-]*:\/\/\S+)/gi,
-    s = /^[("']+/,
+    s = /(`[^`]*`|\[[^\]]*\]\([^)]*\)|<[^>\s]+>|\b[a-z][a-z0-9+.-]*:\/\/\S+)/gi,
+    u = /^[("']+/,
     o = /[.,!?;:)"']+$/;
 function c(e) {
-    let t = s.exec(e)?.[0] ?? "",
+    let t = u.exec(e)?.[0] ?? "",
         n = e.slice(t.length),
         l = o.exec(n)?.[0] ?? "",
         r = n.slice(0, n.length - l.length);
@@ -26,13 +26,13 @@ function m(e, t) {
     return e.split(t).length - 1;
 }
 function b(e) {
-    let { text: t, variant: n, color: a, shortLinks: s = !1 } = e;
+    let { text: t, variant: n, color: a, shortLinks: u = !1 } = e;
     return (0, l.jsx)(r.E, {
         variant: n,
         color: a,
         selectable: !0,
         children: (0, i.U)(
-            (s
+            (u
                 ? t
                       .split(d)
                       .map((e, t) =>
@@ -52,7 +52,7 @@ function b(e) {
                       .join("")
                 : t
             )
-                .split(u)
+                .split(s)
                 .map((e, t) => (t % 2 == 1 ? e : e.split(/(\s+)/).map(c).join("")))
                 .join(""),
             !0,

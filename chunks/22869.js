@@ -20,10 +20,10 @@ t.d(
                     enableDisplayNameStyles: h = !1,
                 } = e,
                 p = r.useMemo(() => [n], [n]),
-                x = r.useRef(null),
-                f = (0, o.a)({ displayNameStyles: n?.displayNameStyles });
+                f = r.useRef(null),
+                x = (0, o.a)({ displayNameStyles: n?.displayNameStyles });
             return (0, l.jsx)(c.A, {
-                targetElementRef: x,
+                targetElementRef: f,
                 participants: p,
                 channel: i,
                 onPopoutClosed: m,
@@ -32,8 +32,8 @@ t.d(
                         ...e,
                         tag: "span",
                         children: (0, l.jsx)(s.E, {
-                            ref: x,
-                            className: h ? a()(d, f) : d,
+                            ref: f,
+                            className: h ? a()(d, x) : d,
                             variant: "body-sm/semibold",
                             color: "text-strong",
                             lineClamp: 1,

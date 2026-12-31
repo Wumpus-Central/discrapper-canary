@@ -1,16 +1,16 @@
-var t = n(316980),
-    i = n(325137),
-    r = n(781105);
+var t = l(316980),
+    i = l(325137),
+    r = l(781105);
 let o = "ConjureBotProfileFooter";
-n.d(
-    l,
+l.d(
+    n,
     {},
     {
-        A: function (e, l) {
-            let n = (0, i.A)(l, o);
+        A: function (e, n) {
+            let l = (0, i.A)(n, o);
             (0, r.NJ)(!1, o);
-            let a = n && !0,
-                u = (0, t.A)(a ? e : null, l, a);
+            let a = l && !0,
+                u = (0, t.A)(a ? e : null, n, a);
             return !a || (null == u.creator && u.isSettled) ? null : u;
         },
     },

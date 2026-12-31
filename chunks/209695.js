@@ -39,21 +39,21 @@ let i = [],
     a = new Map(),
     o = 0,
     d = { status: "idle", truncated: !1, count: 0 },
-    c = new Map();
-class u extends r.Ay.Store {
+    u = new Map();
+class c extends r.Ay.Store {
     getLogs(e) {
         return a.get(e)?.snapshot() ?? i;
     }
     getHistoryState(e, t) {
-        return c.get(e)?.get(t) ?? d;
+        return u.get(e)?.get(t) ?? d;
     }
 }
 function p(e) {
     return e.log.seq;
 }
 function _(e, t, n) {
-    let r = c.get(e);
-    (null == r && ((r = new Map()), c.set(e, r)), r.set(t, n));
+    let r = u.get(e);
+    (null == r && ((r = new Map()), u.set(e, r)), r.set(t, n));
 }
 function h(e) {
     let t,
@@ -65,16 +65,16 @@ function h(e) {
 function f(e) {
     let { projectId: t, scope: n, status: r, count: l, truncated: s } = e;
     if ("failed" === r) {
-        let e = c.get(t)?.get(n);
+        let e = u.get(t)?.get(n);
         _(t, n, { status: "failed", truncated: e?.truncated ?? !1, count: e?.count ?? 0 });
         return;
     }
     _(t, n, { status: "loaded", truncated: s, count: l });
 }
-let E = new u(l.h, {
+let E = new c(l.h, {
     LOGOUT: function () {
-        if (0 === a.size && 0 === c.size) return !1;
-        (a.clear(), c.clear());
+        if (0 === a.size && 0 === u.size) return !1;
+        (a.clear(), u.clear());
     },
     CONJURE_HISTORY_LOAD_SETTLE: f,
     CONJURE_DEBUG_BACKLOG: function (e) {
@@ -93,6 +93,6 @@ let E = new u(l.h, {
     CONJURE_LOG_APPEND: h,
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
         let { projectId: t } = e;
-        (a.delete(t), c.delete(t));
+        (a.delete(t), u.delete(t));
     },
 });

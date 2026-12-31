@@ -1,23 +1,23 @@
-var t = n(855986),
-    i = n(177640),
-    r = n(48726),
-    o = n(204776),
-    a = n(474047),
-    u = n(734057),
-    d = n(309010),
-    c = n(851767);
-n.d(
-    l,
+var t = l(855986),
+    i = l(177640),
+    r = l(48726),
+    o = l(204776),
+    a = l(474047),
+    u = l(734057),
+    d = l(309010),
+    c = l(851767);
+l.d(
+    n,
     {},
     {
         A: function (e) {
-            let l = (0, t.bG)([c.A], () => c.A.getUserProfile(e.id)?.application),
-                n = (0, t.bG)([d.Ay, u.A], () => u.A.getChannel(d.Ay.getChannelId())),
-                s = (0, i.A)(n);
+            let n = (0, t.bG)([c.A], () => c.A.getUserProfile(e.id)?.application),
+                l = (0, t.bG)([d.Ay, u.A], () => u.A.getChannel(d.Ay.getChannelId())),
+                s = (0, i.A)(l);
             (0, a.A)(e, "BotUserProfileAddOrOpenAppButton");
-            let A = (0, r.A)(l),
-                p = null != l && (s ? (0, o.Aj)(l) : A);
-            return { application: l, selectedChannel: n, showOpenAppButton: s, isVisible: p };
+            let A = (0, r.A)(n),
+                p = null != n && (s ? (0, o.Aj)(n) : A);
+            return { application: n, selectedChannel: l, showOpenAppButton: s, isVisible: p };
         },
     },
 );
