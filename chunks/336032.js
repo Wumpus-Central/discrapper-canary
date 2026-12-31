@@ -1451,6 +1451,7 @@ function nJ(e) {
         { owner: c, originalOwner: u = null, isSettled: m } = (0, nU.A)(n, !0);
     return (0, s.jsx)(nw.s, {
         application: t,
+        project: n,
         creator: c,
         originalCreator: u,
         isCreatorLoading: !m,

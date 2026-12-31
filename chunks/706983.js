@@ -1,4 +1,4 @@
-l.d(t, { default: () => W });
+l.d(t, { default: () => Z });
 var a = l(477900),
     n = l(582128),
     i = l(503698),
@@ -23,42 +23,43 @@ var a = l(477900),
     A = l(11411),
     C = l(631030),
     E = l(995377),
-    k = l(490342),
-    w = l(104299),
-    M = l(32639),
-    z = l(78921),
-    S = l(95264);
+    k = l(605106),
+    w = l(490342),
+    M = l(104299),
+    z = l(32639),
+    S = l(78921),
+    P = l(95264);
 l(321073);
-var P = l(951178),
-    K = l(984782),
-    L = l(215380),
-    _ = l(146587),
-    G = l(991690),
-    H = l(855986),
-    T = l(620632),
-    q = l(456006),
-    D = l(91242),
-    R = l(457827),
-    U = l(32999),
+var K = l(951178),
+    L = l(984782),
+    _ = l(215380),
+    G = l(146587),
+    H = l(991690),
+    T = l(855986),
+    q = l(620632),
+    D = l(456006),
+    R = l(91242),
+    U = l(457827),
+    X = l(32999),
     $ = l(165610),
     J = l(77369),
-    X = l(192308),
-    F = l(708225);
-function Q(e) {
+    F = l(192308),
+    Q = l(708225);
+function W(e) {
     let { onClose: t, ...i } = e,
         { shared: r, guildId: d, channelId: N, ticket: J } = i,
-        { project: Q, application: W, canRemix: Z } = r,
+        { project: W, application: Z, canRemix: B } = r,
         {
-            frameId: B,
-            demo: O,
-            attempt: V,
-            state: Y,
-            retry: ee,
-            reset: et,
+            frameId: O,
+            demo: V,
+            attempt: Y,
+            state: ee,
+            retry: et,
+            reset: el,
         } = (function (e) {
             let { shared: t, guildId: l, channelId: a, ticket: i } = e,
                 { project: s, application: r } = t,
-                d = (0, U.Cz)(s, r, { guildId: l, channelId: a }),
+                d = (0, X.Cz)(s, r, { guildId: l, channelId: a }),
                 [o, c] = n.useState(!1),
                 u = o ? void 0 : d?.guildId,
                 m = d?.channelId,
@@ -69,21 +70,21 @@ function Q(e) {
                 g = n.useMemo(() => {
                     let e = `share-${h}-${f}`;
                     return null == u
-                        ? { type: G.U.DEMO, instanceKey: e }
+                        ? { type: H.U.DEMO, instanceKey: e }
                         : null == m
-                          ? { type: G.U.MAIN, shareModalId: e }
-                          : { type: G.U.APP_CHANNEL, channelId: m, guildId: u, shareModalId: e };
+                          ? { type: H.U.MAIN, shareModalId: e }
+                          : { type: H.U.APP_CHANNEL, channelId: m, guildId: u, shareModalId: e };
                 }, [u, m, h, f]),
                 b = (0, $.VA)(x, g),
-                N = g.type === G.U.DEMO,
-                I = (0, H.bG)([D.A], () => (0, $.ny)(D.A.getFrame(b))?.data.demoStatus, [b]),
+                N = g.type === H.U.DEMO,
+                I = (0, T.bG)([R.A], () => (0, $.ny)(R.A.getFrame(b))?.data.demoStatus, [b]),
                 A = s.application_id === x;
             n.useEffect(() => {
                 if (!A) return;
                 let e = !1;
                 async function t() {
                     try {
-                        (await (0, q.launchFrame)({
+                        (await (0, D.launchFrame)({
                             applicationId: x,
                             surface: g,
                             showErrorModal: !1,
@@ -94,7 +95,7 @@ function Q(e) {
                             e || y({ id: b, state: "ready" }));
                     } catch (t) {
                         if (e) return;
-                        if (!N && t instanceof T.oh && (403 === t.status || 404 === t.status)) return void c(!0);
+                        if (!N && t instanceof q.oh && (403 === t.status || 404 === t.status)) return void c(!0);
                         y({ id: b, state: "failed" });
                     }
                 }
@@ -103,7 +104,7 @@ function Q(e) {
                 return (
                     null == s && t(),
                     () => {
-                        (null != s && clearTimeout(s), (e = !0), (0, R.r)(b));
+                        (null != s && clearTimeout(s), (e = !0), (0, U.r)(b));
                     }
                 );
             }, [x, a, N, b, l, A, j, g, i]);
@@ -136,7 +137,7 @@ function Q(e) {
                 }
             );
         })(i),
-        el = (function (e) {
+        ea = (function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0,
                 [l, a] = n.useState({ active: e, resetKey: t }),
                 [i, s] = n.useState(0);
@@ -152,135 +153,135 @@ function Q(e) {
                 }, [e, t]),
                 {
                     progress: Math.round(8 + 86 * (1 - Math.exp(-i / 18e3))),
-                    label: _.intl.string(L.default.n5k0XM),
+                    label: G.intl.string(_.default.n5k0XM),
                     showSlowHint: i >= 6e3,
                 }
             );
-        })("pending" === Y, V),
-        ea = { guildId: d, channelId: N },
-        en = (0, U.Ay)(Q, W, ea),
-        ei = (0, U.Sm)(Q, W, ea),
-        es = W.getIconURL(96),
-        [er, ed] = n.useState(),
-        { owner: eo, originalOwner: ec = null, isSettled: eu } = (0, C.A)(Q, !0),
-        em = (0, k.h)({ projectId: Q.id, location: "ConjureProjectAboutModal" }),
-        ex = (function (e, t) {
+        })("pending" === ee, Y),
+        en = { guildId: d, channelId: N },
+        ei = (0, X.Ay)(W, Z, en),
+        es = (0, X.Sm)(W, Z, en),
+        er = Z.getIconURL(96),
+        [ed, eo] = n.useState(),
+        { owner: ec, originalOwner: eu = null, isSettled: em } = (0, C.A)(W, !0),
+        ex = (0, w.h)({ projectId: W.id, location: "ConjureProjectAboutModal" }),
+        eh = (function (e, t) {
             let l = e.supported_surfaces ?? [],
                 a = [];
-            for (let { surface: e, label: n } of (l.includes(P.q7.APP_CHANNEL) &&
-                a.push({ icon: "app_channel", label: t, hint: _.intl.string(L.default.xI4N6Q) }),
-            (0, K.Zb)(l)))
+            for (let { surface: e, label: n } of (l.includes(K.q7.APP_CHANNEL) &&
+                a.push({ icon: "app_channel", label: t, hint: G.intl.string(_.default.xI4N6Q) }),
+            (0, L.Zb)(l)))
                 a.push({ icon: e, label: n });
             return a;
-        })(Q, W.name),
-        eh =
-            null != es && es !== er
-                ? (0, a.jsx)("img", { src: es, onError: () => ed(es), className: F.Kk, alt: "" })
-                : (0, a.jsx)(w.A, { applicationId: W.id, name: W.name, glyphSize: 24, className: F.Kk });
+        })(W, Z.name),
+        ef =
+            null != er && er !== ed
+                ? (0, a.jsx)("img", { src: er, onError: () => eo(er), className: Q.Kk, alt: "" })
+                : (0, a.jsx)(M.A, { applicationId: Z.id, name: Z.name, glyphSize: 24, className: Q.Kk });
     return (0, a.jsxs)(a.Fragment, {
         children: [
             (0, a.jsxs)("div", {
-                className: F.dw,
+                className: Q.dw,
                 children: [
                     (0, a.jsxs)("div", {
-                        className: s()(F.o6, O ? F.KI : F.yG),
+                        className: s()(Q.o6, V ? Q.KI : Q.yG),
                         children: [
                             (0, a.jsxs)("div", {
-                                className: F.iA,
+                                className: Q.iA,
                                 children: [
                                     (0, a.jsx)(o.CircleInformationIcon, {
                                         size: "xs",
                                         color: "currentColor",
-                                        className: F.EP,
+                                        className: Q.EP,
                                         "aria-hidden": !0,
                                     }),
                                     (0, a.jsx)(c.E, {
                                         variant: "body-xs/semibold",
-                                        color: O ? "text-feedback-info" : "text-feedback-positive",
-                                        children: _.intl.string(O ? L.default["SPpJ9/"] : L.default.JIiqbR),
+                                        color: V ? "text-feedback-info" : "text-feedback-positive",
+                                        children: G.intl.string(V ? _.default["SPpJ9/"] : _.default.JIiqbR),
                                     }),
                                     (0, a.jsx)(c.E, {
                                         variant: "body-xs/normal",
                                         color: "text-default",
-                                        children: _.intl.string(O ? L.default.LNvYZ9 : L.default.JY8K8F),
+                                        children: G.intl.string(V ? _.default.LNvYZ9 : _.default.JY8K8F),
                                     }),
                                 ],
                             }),
-                            O && "ready" === Y
+                            V && "ready" === ee
                                 ? (0, a.jsx)(u.m, {
-                                      text: _.intl.string(L.default["jq/Gas"]),
+                                      text: G.intl.string(_.default["jq/Gas"]),
                                       children: (0, a.jsx)(m.K, {
                                           icon: x.RefreshIcon,
                                           size: "sm",
                                           variant: "icon-only",
-                                          "aria-label": _.intl.string(L.default["jq/Gas"]),
-                                          onClick: et,
+                                          "aria-label": G.intl.string(_.default["jq/Gas"]),
+                                          onClick: el,
                                       }),
                                   })
-                                : O || null == en
+                                : V || null == ei
                                   ? null
                                   : (0, a.jsx)(h.Q, {
                                         variant: "primary",
                                         textVariant: "body-xs/semibold",
-                                        text: ei ?? _.intl.string(_.t["Cia+A8"]),
+                                        text: es ?? G.intl.string(G.t["Cia+A8"]),
                                         onClick: () => {
-                                            (t(), en());
+                                            (t(), ei());
                                         },
                                     }),
                         ],
                     }),
                     (0, a.jsx)("div", {
-                        className: F.JU,
+                        className: Q.JU,
                         children:
-                            "ready" === Y
+                            "ready" === ee
                                 ? (0, a.jsx)(A.A, {
-                                      frameId: B,
+                                      frameId: O,
                                       level: I.A.AboveAppContent,
-                                      className: F.aC,
-                                      overlay: (0, a.jsx)("div", { className: F.Yr, "aria-hidden": !0 }, B),
+                                      className: Q.aC,
+                                      overlay: (0, a.jsx)("div", { className: Q.Yr, "aria-hidden": !0 }, O),
                                   })
-                                : "loading" === Y
+                                : "loading" === ee
                                   ? (0, a.jsx)(f.y, {})
-                                  : "pending" === Y
+                                  : "pending" === ee
                                     ? (0, a.jsxs)("div", {
-                                          className: F.Z,
+                                          className: Q.Z,
                                           children: [
-                                              eh,
+                                              ef,
                                               (0, a.jsx)(c.E, {
                                                   variant: "body-md/medium",
                                                   color: "text-strong",
                                                   role: "status",
-                                                  children: el.label,
+                                                  children: ea.label,
                                               }),
                                               (0, a.jsx)(j.z, {
-                                                  value: el.progress,
+                                                  value: ea.progress,
                                                   size: "sm",
-                                                  className: F.hr,
-                                                  "aria-label": el.label,
+                                                  className: Q.hr,
+                                                  "aria-label": ea.label,
                                               }),
-                                              el.showSlowHint
+                                              ea.showSlowHint
                                                   ? (0, a.jsx)(c.E, {
                                                         variant: "body-xs/normal",
                                                         color: "text-muted",
-                                                        children: _.intl.string(L.default.N6PmyL),
+                                                        children: G.intl.string(_.default.N6PmyL),
                                                     })
                                                   : null,
                                           ],
                                       })
                                     : (0, a.jsxs)("div", {
-                                          className: F.lm,
+                                          className: Q.lm,
                                           children: [
                                               (0, a.jsx)(c.E, {
                                                   variant: "body-md/normal",
                                                   color: "text-default",
                                                   role: "status",
-                                                  children: _.intl.string(O ? L.default.X0c9Bw : L.default.yP8QfR),
+                                                  children: G.intl.string(V ? _.default.X0c9Bw : _.default.yP8QfR),
                                               }),
                                               (0, a.jsx)(v.$, {
                                                   size: "sm",
                                                   variant: "secondary",
-                                                  text: _.intl.string(_.t["5911Lb"]),
-                                                  onClick: ee,
+                                                  text: G.intl.string(G.t["5911Lb"]),
+                                                  onClick: et,
                                               }),
                                           ],
                                       }),
@@ -288,47 +289,47 @@ function Q(e) {
                 ],
             }),
             (0, a.jsxs)("div", {
-                className: F.pz,
+                className: Q.pz,
                 children: [
                     (0, a.jsx)(p.Ip, {
                         orientation: "auto",
-                        className: F.XG,
+                        className: Q.XG,
                         children: (0, a.jsxs)("div", {
-                            className: F.zH,
+                            className: Q.zH,
                             children: [
-                                eh,
+                                ef,
                                 (0, a.jsx)(y.D, {
                                     variant: "heading-xl/semibold",
                                     color: "text-strong",
-                                    children: W.name,
+                                    children: Z.name,
                                 }),
-                                null != W.description && "" !== W.description
+                                null != Z.description && "" !== Z.description
                                     ? (0, a.jsx)(c.E, {
                                           variant: "body-md/normal",
                                           color: "text-default",
-                                          className: F.h_,
-                                          children: W.description,
+                                          className: Q.h_,
+                                          children: Z.description,
                                       })
                                     : null,
-                                null != ec ? (0, a.jsx)(E.hx, { originalCreator: ec, guildId: d }) : null,
-                                ex.length > 0
+                                null != eu ? (0, a.jsx)(E.hx, { originalCreator: eu, guildId: d }) : null,
+                                eh.length > 0
                                     ? (0, a.jsxs)("div", {
-                                          className: F.mK,
+                                          className: Q.mK,
                                           children: [
                                               (0, a.jsx)(c.E, {
                                                   variant: "body-sm/medium",
                                                   color: "text-subtle",
-                                                  children: _.intl.string(L.default.BqNMms),
+                                                  children: G.intl.string(_.default.BqNMms),
                                               }),
                                               (0, a.jsx)("ul", {
-                                                  className: F.Ge,
-                                                  children: ex.map((e) => {
+                                                  className: Q.Ge,
+                                                  children: eh.map((e) => {
                                                       let { icon: t, label: l, hint: n } = e,
-                                                          i = z.P[t];
+                                                          i = S.P[t];
                                                       return (0, a.jsxs)(
                                                           "li",
                                                           {
-                                                              className: F.nM,
+                                                              className: Q.nM,
                                                               children: [
                                                                   (0, a.jsx)(i, {
                                                                       size: "refresh_sm",
@@ -343,7 +344,7 @@ function Q(e) {
                                                                   }),
                                                                   null != n
                                                                       ? (0, a.jsx)(c.E, {
-                                                                            className: F.aK,
+                                                                            className: Q.aK,
                                                                             variant: "body-xs/normal",
                                                                             color: "text-subtle",
                                                                             children: n,
@@ -358,7 +359,7 @@ function Q(e) {
                                           ],
                                       })
                                     : null,
-                                null != em
+                                null != ex
                                     ? (0, a.jsxs)(g.e, {
                                           size: "md",
                                           fullWidth: !0,
@@ -366,19 +367,19 @@ function Q(e) {
                                               (0, a.jsx)(v.$, {
                                                   variant: "secondary",
                                                   icon: b.MagicWandIcon,
-                                                  text: _.intl.string(_.t.bt75uw),
+                                                  text: G.intl.string(G.t.bt75uw),
                                                   onClick: () => {
-                                                      (t(), (0, M.A)(em, W.id));
+                                                      (t(), (0, z.A)(ex, Z.id));
                                                   },
                                               }),
                                               (0, a.jsx)(v.$, {
                                                   variant: "secondary",
-                                                  text: _.intl.string(_.t.RDE0Sc),
+                                                  text: G.intl.string(G.t.RDE0Sc),
                                                   onClick: () => {
                                                       var e;
                                                       (t(),
-                                                          (e = em.id),
-                                                          (0, X.mM)(async () => {
+                                                          (e = ex.id),
+                                                          (0, F.mM)(async () => {
                                                               let { default: t } = await Promise.all([
                                                                   l.e(730931),
                                                                   l.e(481442),
@@ -394,15 +395,15 @@ function Q(e) {
                                               }),
                                           ],
                                       })
-                                    : Z
+                                    : B
                                       ? (0, a.jsx)(g.e, {
                                             size: "md",
                                             fullWidth: !0,
                                             children: (0, a.jsx)(v.$, {
                                                 variant: "primary",
-                                                text: _.intl.string(L.default.XWgAfc),
+                                                text: G.intl.string(_.default.XWgAfc),
                                                 onClick: () => {
-                                                    (t(), (0, S.A)(Q, d, J ?? void 0));
+                                                    (t(), (0, P.A)(W, d, J ?? void 0));
                                                 },
                                             }),
                                         })
@@ -411,18 +412,23 @@ function Q(e) {
                         }),
                     }),
                     (0, a.jsx)("div", {
-                        className: F.xL,
+                        className: Q.xL,
                         children:
-                            eu && null == eo
+                            em && null == ec
                                 ? null
-                                : (0, a.jsx)(E.Ay, { creator: eo, guildId: d, onBeforeOpenConjure: t }),
+                                : (0, a.jsx)(E.Ay, {
+                                      creator: ec,
+                                      guildId: d,
+                                      surface: (0, k.X)(W, d),
+                                      onBeforeOpenConjure: t,
+                                  }),
                     }),
                 ],
             }),
         ],
     });
 }
-function W(e) {
+function Z(e) {
     let { applicationId: t, guildId: l, channelId: i = null, ticket: s, transitionState: o, onClose: u } = e,
         x = (0, J.A)(t, s),
         h = n.useRef((0, r.vq)(document.activeElement, HTMLElement) ? document.activeElement : null);
@@ -432,26 +438,26 @@ function W(e) {
         size: "xxl",
         maxHeight: "viewport",
         returnRef: h,
-        "aria-label": "ready" === x.type ? x.application.name : _.intl.string(_.t.ZTNur7),
+        "aria-label": "ready" === x.type ? x.application.name : G.intl.string(G.t.ZTNur7),
         children: (0, a.jsxs)("div", {
-            className: F.Gt,
+            className: Q.Gt,
             children: [
                 (0, a.jsx)("div", {
-                    className: F.VN,
+                    className: Q.VN,
                     children: (0, a.jsx)(m.K, {
                         icon: N.XLargeIcon,
                         size: "sm",
                         variant: "overlay-secondary",
-                        "aria-label": _.intl.string(_.t.cpT0Cq),
+                        "aria-label": G.intl.string(G.t.cpT0Cq),
                         onClick: u,
                     }),
                 }),
                 "ready" === x.type
-                    ? (0, a.jsx)(Q, { shared: x, guildId: l, channelId: i, ticket: s, onClose: u })
+                    ? (0, a.jsx)(W, { shared: x, guildId: l, channelId: i, ticket: s, onClose: u })
                     : (0, a.jsx)("div", {
-                          className: F.dw,
+                          className: Q.dw,
                           children: (0, a.jsx)("div", {
-                              className: F.JU,
+                              className: Q.JU,
                               children:
                                   "loading" === x.type
                                       ? (0, a.jsx)(f.y, {})
@@ -459,8 +465,8 @@ function W(e) {
                                             variant: "body-md/normal",
                                             color: "text-default",
                                             role: "status",
-                                            children: _.intl.string(
-                                                "expired" === x.type ? L.default.wahvH2 : L.default.mQma36,
+                                            children: G.intl.string(
+                                                "expired" === x.type ? _.default.wahvH2 : _.default.mQma36,
                                             ),
                                         }),
                           }),

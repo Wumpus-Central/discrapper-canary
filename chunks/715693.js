@@ -11,8 +11,8 @@ var s = l(855986),
     u = l(516521),
     m = l(939249),
     g = l(152367),
-    p = l(646514),
-    h = l(902916),
+    h = l(646514),
+    p = l(902916),
     f = l(526767),
     j = l(215380),
     x = l(146587),
@@ -21,14 +21,14 @@ function y(e) {
     let { onOpen: t } = e,
         l = (0, f.rH)("ConjureCustomWidgetAddOption"),
         s = n.useCallback(() => {
-            (t?.(), (0, h.A)({ type: "profile" }));
+            (t?.(), (0, p.A)({ surface: "profile_widget", guildId: null }));
         }, [t]);
     return l
         ? (0, i.jsxs)(m.D, {
               className: A.u,
               onClick: s,
               children: [
-                  (0, i.jsx)(g.MagicWandIcon, { size: "md", color: p.A.colors.ICON_SUBTLE }),
+                  (0, i.jsx)(g.MagicWandIcon, { size: "md", color: h.A.colors.ICON_SUBTLE }),
                   (0, i.jsx)(r.E, {
                       variant: "body-md/medium",
                       color: "text-strong",
@@ -44,12 +44,12 @@ var b = l(623790),
     v = l(403362),
     S = l(131411);
 l(321073);
-var U = l(435558),
-    I = l(179043),
+var I = l(435558),
+    U = l(179043),
     E = l(385113),
     k = l(587895),
-    C = l(429913),
-    w = l(233470),
+    w = l(429913),
+    C = l(233470),
     G = l(260498),
     H = l(253932),
     O = l(633075),
@@ -61,8 +61,8 @@ var U = l(435558),
     V = l(661439),
     F = l(90165),
     Y = l(942742),
-    B = l(976527);
-function D(e) {
+    _ = l(976527);
+function B(e) {
     let {
             applicationWidgets: t,
             dense: l,
@@ -76,9 +76,9 @@ function D(e) {
     n.useEffect(() => {
         (0, V.X)();
     }, []);
-    let p = (0, C.A)(t.map((e) => e.applicationId)),
-        h = (0, s.yK)([F.A], () =>
-            p.map((e) => {
+    let h = (0, w.A)(t.map((e) => e.applicationId)),
+        p = (0, s.yK)([F.A], () =>
+            h.map((e) => {
                 let t = e?.getCanonicalGameId();
                 return null != t ? F.A.getLastPlayedDateTime(t) : null;
             }),
@@ -88,10 +88,10 @@ function D(e) {
                 l = g - 7776e6;
             return t
                 .map((t, i) => {
-                    let n = h[i] ?? null;
+                    let n = p[i] ?? null;
                     return {
                         widget: t,
-                        searchName: (p[i]?.name ?? "").toLowerCase(),
+                        searchName: (h[i]?.name ?? "").toLowerCase(),
                         isHighlighted: e.has(t.applicationId),
                         recentlyPlayedAt: null != n && n > l ? n : null,
                     };
@@ -109,7 +109,7 @@ function D(e) {
                                 : t.recentlyPlayedAt - e.recentlyPlayedAt
                           : e.searchName.localeCompare(t.searchName),
                 );
-        }, [t, p, o, h, g]),
+        }, [t, h, o, p, g]),
         j = n.useMemo(() => {
             let e = u.trim().toLowerCase();
             return "" === e
@@ -120,7 +120,7 @@ function D(e) {
                   });
         }, [f, u]);
     return (0, i.jsxs)("div", {
-        className: B.kL,
+        className: _.kL,
         children: [
             l &&
                 (0, i.jsxs)(i.Fragment, {
@@ -142,7 +142,7 @@ function D(e) {
             j.length > 0
                 ? (0, i.jsx)("ul", {
                       "aria-label": x.intl.string(x.t.mW75GT),
-                      className: W()(B.Vg, { [B.i0]: l }),
+                      className: W()(_.Vg, { [_.i0]: l }),
                       children: j.map((e) => {
                           let { widget: t, isHighlighted: n } = e;
                           return (0, i.jsx)(
@@ -162,7 +162,7 @@ function D(e) {
                       }),
                   })
                 : (0, i.jsx)("div", {
-                      className: B.wV,
+                      className: _.wV,
                       children: (0, i.jsx)(r.E, {
                           variant: "body-md/medium",
                           color: "text-subtle",
@@ -172,11 +172,11 @@ function D(e) {
         ],
     });
 }
-var M = l(901366);
-function _(e) {
+var D = l(901366);
+function M(e) {
     let { children: t } = e;
     return (0, i.jsx)("div", {
-        className: M.HY,
+        className: D.HY,
         children: (0, i.jsx)(r.E, { variant: "body-md/medium", color: "text-subtle", children: t }),
     });
 }
@@ -184,7 +184,7 @@ function z(e) {
     let { widgets: t, isApps: l, onAddWidget: n, isSubmitting: s, trackUserProfileEditAction: r } = e;
     return (0, i.jsxs)("ul", {
         "aria-label": x.intl.string(x.t["+EIBSA"]),
-        className: M.Gm,
+        className: D.Gm,
         children: [
             t.map((e) =>
                 (0, i.jsx)(
@@ -208,18 +208,18 @@ function z(e) {
 function T(e) {
     let { offers: t, onClose: l, trackUserProfileEditAction: n } = e;
     return (0, i.jsx)("div", {
-        className: M.Gm,
+        className: D.Gm,
         children: t.map((e) => {
             let { guildId: t, guildName: s, widgets: a } = e;
             return (0, i.jsxs)(
                 "section",
                 {
-                    className: M.Gm,
+                    className: D.Gm,
                     children: [
                         (0, i.jsx)(r.E, { variant: "body-sm/semibold", color: "text-subtle", children: s }),
                         (0, i.jsx)("ul", {
                             "aria-label": s,
-                            className: M.Gm,
+                            className: D.Gm,
                             children: a.map((e) =>
                                 (0, i.jsx)(
                                     "li",
@@ -246,14 +246,14 @@ function T(e) {
 }
 function Q(e) {
     let t,
-        { onClose: l, trackUserProfileEditAction: r, highlightedApplicationIds: m, initialCategory: g, ...p } = e,
-        h = (0, s.bG)([P.default], () => P.default.getCurrentUser()),
+        { onClose: l, trackUserProfileEditAction: r, highlightedApplicationIds: m, initialCategory: g, ...h } = e,
+        p = (0, s.bG)([P.default], () => P.default.getCurrentUser()),
         {
             gameStatsWidgets: f,
             appWidgets: A,
             interestsWidgets: y,
         } = (function () {
-            let [e, t] = (0, U.partition)(
+            let [e, t] = (0, I.partition)(
                     (function () {
                         let e = (0, K.A)({ includeDeveloperApps: !0 }),
                             [t, l] = n.useState(e),
@@ -264,7 +264,7 @@ function Q(e) {
                     (e) => e instanceof O.R,
                 ),
                 l = e.map((e) => e.applicationId);
-            (0, C.A)(l);
+            (0, w.A)(l);
             let i = (0, s.cf)([k.A], () =>
                     Object.fromEntries(l.filter((e) => k.A.isHydrated(e)).map((e) => [e, k.A.getApplication(e)])),
                 ),
@@ -288,7 +288,7 @@ function Q(e) {
                     let t = null != e.conjureProjectId;
                     if (
                         ((m ||= t),
-                        (!(r && !t) && c[e.id]?.[0]?.status !== I.h.PUBLISHED) ||
+                        (!(r && !t) && c[e.id]?.[0]?.status !== U.h.PUBLISHED) ||
                             (t && !d.some((t) => "user" === t.install_scope && t.application_id === e.id)))
                     )
                         continue;
@@ -297,7 +297,7 @@ function Q(e) {
             }
             return (
                 n.useEffect(() => {
-                    m && !G.Ay.hasFetchedOwnedProjects() && (0, w.listMyProjects)();
+                    m && !G.Ay.hasFetchedOwnedProjects() && (0, C.listMyProjects)();
                 }, [m]),
                 { gameStatsWidgets: o, appWidgets: u, interestsWidgets: t }
             );
@@ -309,7 +309,7 @@ function Q(e) {
         L = A.length > 0,
         V = N.length > 0,
         [F, Y] = n.useState(null),
-        B =
+        _ =
             null != F && ("apps" !== F || L) && ("fromYourServers" !== F || V)
                 ? F
                 : (function (e) {
@@ -346,7 +346,7 @@ function Q(e) {
         $ = n.useCallback(() => {
             (X(!0), l());
         }, [l]);
-    if (null == h) return null;
+    if (null == p) return null;
     let J = x.intl.string(x.t["grUgR+"]),
         Z = (function (e) {
             switch (e) {
@@ -363,22 +363,22 @@ function Q(e) {
                 default:
                     (0, v.xb)(e);
             }
-        })(B),
+        })(_),
         ee = (m?.length ?? 0) > 0;
-    if (R) t = (0, i.jsx)(_, { children: x.intl.formatToPlainString(x.t.PnKwcR, { maxWidgets: 10 }) });
+    if (R) t = (0, i.jsx)(M, { children: x.intl.formatToPlainString(x.t.PnKwcR, { maxWidgets: 10 }) });
     else if (W || q || L || V)
-        if ("fromYourServers" === B)
+        if ("fromYourServers" === _)
             t = V
                 ? (0, i.jsx)("div", {
-                      className: M.lU,
+                      className: D.lU,
                       children: (0, i.jsx)(T, { offers: N, onClose: l, trackUserProfileEditAction: r }),
                   })
-                : (0, i.jsx)(_, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
-        else if ("gameStats" === B)
+                : (0, i.jsx)(M, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
+        else if ("gameStats" === _)
             t = W
                 ? (0, i.jsx)("div", {
-                      className: M.lU,
-                      children: (0, i.jsx)(D, {
+                      className: D.lU,
+                      children: (0, i.jsx)(B, {
                           applicationWidgets: f,
                           dense: f.length >= 20,
                           handleAddWidget: $,
@@ -387,52 +387,52 @@ function Q(e) {
                           highlightedApplicationIds: m,
                       }),
                   })
-                : (0, i.jsx)(_, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
+                : (0, i.jsx)(M, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
         else {
-            let e = "apps" === B ? A : y;
+            let e = "apps" === _ ? A : y;
             t =
                 e.length > 0
                     ? (0, i.jsx)("div", {
-                          className: M.lU,
+                          className: D.lU,
                           children: (0, i.jsx)(z, {
                               widgets: e,
-                              isApps: "apps" === B,
+                              isApps: "apps" === _,
                               onAddWidget: $,
                               isSubmitting: Q,
                               trackUserProfileEditAction: r,
                           }),
                       })
-                    : (0, i.jsx)(_, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
+                    : (0, i.jsx)(M, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
         }
-    else t = (0, i.jsx)(_, { children: x.intl.string(x.t["1nkDOs"]) });
+    else t = (0, i.jsx)(M, { children: x.intl.string(x.t["1nkDOs"]) });
     return (0, i.jsxs)(a.d, {
         size: "lg",
         onClose: l,
         "aria-label": J,
-        ...p,
+        ...h,
         children: [
             (0, i.jsx)(c.rQ, { title: J }),
             (0, i.jsxs)("div", {
-                className: M.rf,
+                className: D.rf,
                 children: [
                     (0, i.jsxs)(d.V, {
-                        className: M.C$,
+                        className: D.C$,
                         type: "side",
                         orientation: "vertical",
-                        selectedItem: B,
+                        selectedItem: _,
                         onItemSelect: (e) => {
                             null != e && Y(e);
                         },
                         "aria-label": x.intl.string(x.t.bKOzux),
                         children: [
                             (0, i.jsx)(d.V.Item, {
-                                className: M.pc,
+                                className: D.pc,
                                 id: "interests",
                                 "aria-label": x.intl.string(x.t.NpchGq),
                                 children: x.intl.string(x.t.NpchGq),
                             }),
                             (0, i.jsxs)(d.V.Item, {
-                                className: M.pc,
+                                className: D.pc,
                                 id: "gameStats",
                                 "aria-label": x.intl.string(x.t.EKR8Ps),
                                 children: [
@@ -442,7 +442,7 @@ function Q(e) {
                             }),
                             L
                                 ? (0, i.jsx)(d.V.Item, {
-                                      className: M.pc,
+                                      className: D.pc,
                                       id: "apps",
                                       "aria-label": x.intl.string(x.t.PHjkRE),
                                       children: x.intl.string(x.t.PHjkRE),
@@ -450,7 +450,7 @@ function Q(e) {
                                 : null,
                             V
                                 ? (0, i.jsx)(d.V.Item, {
-                                      className: M.pc,
+                                      className: D.pc,
                                       id: "fromYourServers",
                                       "aria-label": x.intl.string(j.default.OUrOHL),
                                       children: x.intl.string(j.default.OUrOHL),
@@ -459,10 +459,10 @@ function Q(e) {
                         ],
                     }),
                     (0, i.jsx)(d.V.Panel, {
-                        id: B,
+                        id: _,
                         "aria-label": x.intl.string(Z),
-                        className: M.Qs,
-                        children: (0, i.jsx)(u.Gt, { className: M.XG, fade: !0, children: t }),
+                        className: D.Qs,
+                        children: (0, i.jsx)(u.Gt, { className: D.XG, fade: !0, children: t }),
                     }),
                 ],
             }),

@@ -10,8 +10,8 @@ var t = l(477900),
     s = l(32639),
     A = l(95264),
     p = l(652215),
-    x = l(215380),
-    f = l(146587),
+    f = l(215380),
+    x = l(146587),
     C = l(730201);
 function P(e) {
     let { applicationId: n, creator: l, remixProject: i, editProject: r, guildId: o, onClose: P } = e;
@@ -26,6 +26,7 @@ function P(e) {
                           children: (0, t.jsx)(c.Ay, {
                               creator: l,
                               guildId: o,
+                              surface: "bot",
                               color: "text-subtle",
                               nameColor: "text-default",
                               onOpenCreatorProfile: function () {
@@ -46,7 +47,7 @@ function P(e) {
                           size: "sm",
                           variant: "secondary",
                           icon: u.MagicWandIcon,
-                          text: f.intl.string(f.t.bt75uw),
+                          text: x.intl.string(x.t.bt75uw),
                           onClick: function () {
                               null != r && (P(), (0, s.A)(r, n));
                           },
@@ -55,7 +56,7 @@ function P(e) {
                       ? (0, t.jsx)(a.$, {
                             size: "sm",
                             variant: "primary",
-                            text: f.intl.string(x.default.XWgAfc),
+                            text: x.intl.string(f.default.XWgAfc),
                             onClick: function () {
                                 null != i && null != o && (P(), (0, A.A)(i, o));
                             },

@@ -1,10 +1,11 @@
-var s = n(902916);
-n.d(
-    i,
+var a = r(605106),
+    s = r(902916);
+r.d(
+    n,
     {},
     {
-        A: function (e) {
-            (0, s.A)(null != e ? { type: "server", guildId: e } : { type: "profile" });
+        A: function (e, n) {
+            (0, s.A)({ surface: n ?? (0, a.M)(e), guildId: e });
         },
     },
 );

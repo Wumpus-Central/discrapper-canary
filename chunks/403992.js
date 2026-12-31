@@ -20981,7 +20981,10 @@ function _C(e) {
     return (0, x.jsxs)(x.Fragment, {
         children: [
             null != n ? (0, x.jsx)(I9.hx, { originalCreator: n, guildId: i }) : null,
-            (0, x.jsx)("div", { className: _p.PP, children: (0, x.jsx)(I9.Ay, { creator: t, guildId: i }) }),
+            (0, x.jsx)("div", {
+                className: _p.PP,
+                children: (0, x.jsx)(I9.Ay, { creator: t, guildId: i, surface: "overlay" }),
+            }),
         ],
     });
 }

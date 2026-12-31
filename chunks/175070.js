@@ -10,13 +10,13 @@ s.d(
     {},
     {
         A: function (t) {
-            let { guildId: n, location: s, size: d, closeSurface: p } = t,
-                k = (0, l.A)(n, s),
-                h = e.useCallback(() => {
-                    null == p ? (0, i.A)(n) : p(() => (0, i.A)(n));
-                }, [p, n]);
-            return k
-                ? (0, a.jsx)(u.A, { text: r.intl.string(c.default.ewjRj6), variant: "secondary", size: d, onClick: h })
+            let { guildId: n, surface: s, location: d, size: p, closeSurface: k } = t,
+                h = (0, l.A)(n, d),
+                o = e.useCallback(() => {
+                    null == k ? (0, i.A)(n, s) : k(() => (0, i.A)(n, s));
+                }, [k, n, s]);
+            return h
+                ? (0, a.jsx)(u.A, { text: r.intl.string(c.default.ewjRj6), variant: "secondary", size: p, onClick: o })
                 : null;
         },
     },

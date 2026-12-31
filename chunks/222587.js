@@ -313,7 +313,7 @@ let V =
                                     n.e(267526),
                                     n.e(441674),
                                     n.e(669174),
-                                    n.e(214584),
+                                    n.e(329609),
                                     n.e(967062),
                                     n.e(408734),
                                     n.e(306968),
@@ -325,12 +325,12 @@ let V =
                                     n.e(424199),
                                     n.e(125729),
                                     n.e(927719),
-                                    n.e(849616),
                                     n.e(149522),
+                                    n.e(849616),
                                     n.e(893928),
                                     n.e(720646),
-                                    n.e(958428),
                                     n.e(170653),
+                                    n.e(958428),
                                     n.e(398793),
                                     n.e(53374),
                                     n.e(834386),
@@ -357,9 +357,9 @@ let V =
                                     n.e(356296),
                                     n.e(562168),
                                     n.e(401518),
+                                    n.e(427527),
                                     n.e(24889),
                                     n.e(802496),
-                                    n.e(427527),
                                     n.e(902938),
                                     n.e(702813),
                                     n.e(720590),
@@ -754,8 +754,8 @@ function e6(e) {
 }
 var e3 = n(633404);
 let e8 = [ej.XboxNeutralIcon, eU.GameControllerIcon, eG.OrbsIcon],
-    e4 = { 1: e3.m0, 2: e3.Bh, 3: e3.HT };
-function e7(e, t, n) {
+    e7 = { 1: e3.m0, 2: e3.Bh, 3: e3.HT };
+function e4(e, t, n) {
     let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "none";
     return { "data-announcement-spec": e, "data-spec-component": t, "data-spec-tokens": n, "data-spec-radius": l };
 }
@@ -776,7 +776,7 @@ let e5 = o.memo(function (e) {
         I = i ? "center" : "start",
         E = i ? "end" : "start",
         T = (0, s.jsx)("div", {
-            ...e7(
+            ...e4(
                 m ? "Illustration media" : "Hero media",
                 "Custom: Clipped media",
                 o ? "--space-24" : "--space-8 --space-32",
@@ -788,10 +788,10 @@ let e5 = o.memo(function (e) {
         h = (0, s.jsxs)(g.B, {
             gap: 8,
             align: o ? "start" : "center",
-            ...e7("Copy", `Stack gap={8} align="${o ? "start" : "center"}"`, "--space-8"),
+            ...e4("Copy", `Stack gap={8} align="${o ? "start" : "center"}"`, "--space-8"),
             children: [
                 (0, s.jsx)(e_.D, {
-                    ...e7("Title", `Heading variant="${c}" color="text-strong"`, "--text-strong"),
+                    ...e4("Title", `Heading variant="${c}" color="text-strong"`, "--text-strong"),
                     variant: c,
                     color: "text-strong",
                     lineClamp: i ? 2 : void 0,
@@ -799,7 +799,7 @@ let e5 = o.memo(function (e) {
                     children: d,
                 }),
                 (0, s.jsx)(em.E, {
-                    ...e7("Body", `Text variant="${r}" color="text-subtle"`, "--text-subtle"),
+                    ...e4("Body", `Text variant="${r}" color="text-subtle"`, "--text-subtle"),
                     variant: r,
                     color: "text-subtle",
                     children: u,
@@ -807,7 +807,7 @@ let e5 = o.memo(function (e) {
             ],
         }),
         y = (0, s.jsxs)(g.B, {
-            ...e7(
+            ...e4(
                 "Legal line",
                 `Stack direction="horizontal" wrap gap={4} align="center" justify="${N}" fullWidth={false} \xb7 Text variant="body-sm/normal" color="text-subtle"`,
                 "--text-subtle --space-4",
@@ -828,7 +828,7 @@ let e5 = o.memo(function (e) {
                         children: t.legal,
                     }),
                 (0, s.jsx)(eb.Q, {
-                    ...e7("Terms link", 'TextButton textVariant="body-sm/normal"', "--text-brand --space-4"),
+                    ...e4("Terms link", 'TextButton textVariant="body-sm/normal"', "--text-brand --space-4"),
                     text: t.terms,
                     textVariant: "body-sm/normal",
                     onClick: () => {},
@@ -836,7 +836,7 @@ let e5 = o.memo(function (e) {
             ],
         }),
         S = (0, s.jsx)(p.$, {
-            ...e7(
+            ...e4(
                 "Button",
                 'Button variant="expressive" size="md" fullWidth',
                 "--control-expressive-background-default --control-expressive-text-default",
@@ -854,7 +854,7 @@ let e5 = o.memo(function (e) {
             padding: { top: 32 },
             fullWidth: !1,
             className: e3.KY,
-            ...e7(
+            ...e4(
                 "Footer",
                 'Stack gap={16} align="center" padding={{top: 32}} fullWidth={false}',
                 "cards" === n ? "--space-32 --space-16" : "--space-32 --space-48 --space-16",
@@ -863,7 +863,7 @@ let e5 = o.memo(function (e) {
         }),
         v = (0, s.jsx)(g.B, {
             gap: 16,
-            ...e7("Card list", "Stack gap={16}", "--space-16"),
+            ...e4("Card list", "Stack gap={16}", "--space-16"),
             children: t.cards.map((e) =>
                 (0, s.jsxs)(
                     g.B,
@@ -874,21 +874,21 @@ let e5 = o.memo(function (e) {
                         justify: I,
                         padding: 16,
                         className: e3.Nr,
-                        ...e7(
+                        ...e4(
                             "Perk card",
                             `Stack direction="${A}" gap={12} align="center" justify="${I}" padding={16}`,
                             "--background-mod-muted --space-16 --space-12",
                             "--radius-md",
                         ),
                         children: [
-                            (0, s.jsx)("img", { ...e7("Card art", "Custom: Card art", ""), src: e.art, alt: "" }),
+                            (0, s.jsx)("img", { ...e4("Card art", "Custom: Card art", ""), src: e.art, alt: "" }),
                             (0, s.jsxs)(g.B, {
                                 gap: 4,
                                 className: e3.Mo,
-                                ...e7("Card copy", "Stack gap={4}", "--space-4"),
+                                ...e4("Card copy", "Stack gap={4}", "--space-4"),
                                 children: [
                                     (0, s.jsx)(e_.D, {
-                                        ...e7(
+                                        ...e4(
                                             "Card title",
                                             'Heading variant="heading-sm/semibold" color="text-strong"',
                                             "--text-strong",
@@ -898,7 +898,7 @@ let e5 = o.memo(function (e) {
                                         children: e.title,
                                     }),
                                     (0, s.jsx)(em.E, {
-                                        ...e7(
+                                        ...e4(
                                             "Card body",
                                             'Text variant="body-sm/medium" color="text-subtle"',
                                             "--text-subtle",
@@ -923,8 +923,8 @@ let e5 = o.memo(function (e) {
             "aria-label": "Perk tiles",
             tabIndex: C ? 0 : void 0,
             children: (0, s.jsx)("div", {
-                className: en()(e3.os, e4[O]),
-                ...e7("Perk tiles", "Custom: Tile grid", "--space-12"),
+                className: en()(e3.os, e7[O]),
+                ...e4("Perk tiles", "Custom: Tile grid", "--space-12"),
                 children: t.tiles.map((e, t) => {
                     let n = e8[t % e8.length];
                     return (0, s.jsxs)(
@@ -936,7 +936,7 @@ let e5 = o.memo(function (e) {
                             padding: { top: 12, bottom: 12, left: 8, right: 8 },
                             fullWidth: !1,
                             className: e3.Vs,
-                            ...e7(
+                            ...e4(
                                 "Perk tile",
                                 'Stack gap={12} align="center" justify="center" padding={{top: 12, bottom: 12, left: 8, right: 8}} fullWidth={false}',
                                 "--background-mod-muted --space-12 --space-8",
@@ -945,7 +945,7 @@ let e5 = o.memo(function (e) {
                             children: [
                                 (0, s.jsx)(n, { size: "md" }),
                                 (0, s.jsx)(em.E, {
-                                    ...e7(
+                                    ...e4(
                                         "Tile text",
                                         'Text variant="body-sm/normal" color="text-default"',
                                         "--text-default",
@@ -963,7 +963,7 @@ let e5 = o.memo(function (e) {
         });
     return (0, s.jsxs)("div", {
         className: en()(e3.MT, "panels" === n ? e3.Ti : "hero" === n ? e3.Vd : e3.ZJ, { [e3.$7]: _ }),
-        ...e7(
+        ...e4(
             "Modal",
             "Custom: Announcement surface",
             o
@@ -985,7 +985,7 @@ let e5 = o.memo(function (e) {
                 children: (0, s.jsx)(eB.m, {
                     text: null == a ? "Close (preview only)" : "Close preview",
                     children: (0, s.jsx)(eN.K, {
-                        ...e7(
+                        ...e4(
                             "Close button",
                             `IconButton variant="${"hero" === n ? "overlay-secondary" : "icon-only"}" size="md"`,
                             "--space-8",
@@ -1006,7 +1006,7 @@ let e5 = o.memo(function (e) {
                               padding: 24,
                               justify: E,
                               className: e3.Y4,
-                              ...e7(
+                              ...e4(
                                   "Left panel",
                                   `Stack gap={20} padding={24} justify="${E}"`,
                                   "--space-24 --space-20 --border-subtle",
@@ -1025,12 +1025,12 @@ let e5 = o.memo(function (e) {
                           (0, s.jsxs)(g.B, {
                               gap: 0,
                               className: e3.Bj,
-                              ...e7("Right panel", "Stack gap={0}", "--space-24 --space-26"),
+                              ...e4("Right panel", "Stack gap={0}", "--space-24 --space-26"),
                               children: [
                                   "" !== t.cardHeading &&
                                       (0, s.jsx)("div", {
                                           className: e3.MY,
-                                          ...e7(
+                                          ...e4(
                                               "Card list title",
                                               "Custom: Card header",
                                               i
@@ -2164,8 +2164,8 @@ let t1 = {
 var t6 = n(754804);
 let t3 = "playground-nagbar",
     t8 = f.default.fromTimestamp(Date.UTC(2016, 0, 1));
-var t4 = n(709870),
-    t7 = n(37126),
+var t7 = n(709870),
+    t4 = n(37126),
     t5 = n(297204);
 let t9 =
         "https://cdn.discordapp.com/assets/content/ce3500be6abe18b64c923af6d520c74cc915387831c4cdd5e4240d175417a87a.svg",
@@ -2527,7 +2527,7 @@ let nR = {
                                                 n.e(267526),
                                                 n.e(441674),
                                                 n.e(669174),
-                                                n.e(214584),
+                                                n.e(329609),
                                                 n.e(967062),
                                                 n.e(408734),
                                                 n.e(306968),
@@ -2539,12 +2539,12 @@ let nR = {
                                                 n.e(424199),
                                                 n.e(125729),
                                                 n.e(927719),
-                                                n.e(849616),
                                                 n.e(149522),
+                                                n.e(849616),
                                                 n.e(893928),
                                                 n.e(720646),
-                                                n.e(958428),
                                                 n.e(170653),
+                                                n.e(958428),
                                                 n.e(398793),
                                                 n.e(53374),
                                                 n.e(834386),
@@ -2571,9 +2571,9 @@ let nR = {
                                                 n.e(356296),
                                                 n.e(562168),
                                                 n.e(401518),
+                                                n.e(427527),
                                                 n.e(24889),
                                                 n.e(802496),
-                                                n.e(427527),
                                                 n.e(902938),
                                                 n.e(702813),
                                                 n.e(720590),
@@ -2712,7 +2712,7 @@ let nR = {
                                                 n.e(267526),
                                                 n.e(441674),
                                                 n.e(669174),
-                                                n.e(214584),
+                                                n.e(329609),
                                                 n.e(967062),
                                                 n.e(408734),
                                                 n.e(306968),
@@ -2724,12 +2724,12 @@ let nR = {
                                                 n.e(424199),
                                                 n.e(125729),
                                                 n.e(927719),
-                                                n.e(849616),
                                                 n.e(149522),
+                                                n.e(849616),
                                                 n.e(893928),
                                                 n.e(720646),
-                                                n.e(958428),
                                                 n.e(170653),
+                                                n.e(958428),
                                                 n.e(398793),
                                                 n.e(53374),
                                                 n.e(834386),
@@ -2756,9 +2756,9 @@ let nR = {
                                                 n.e(356296),
                                                 n.e(562168),
                                                 n.e(401518),
+                                                n.e(427527),
                                                 n.e(24889),
                                                 n.e(802496),
-                                                n.e(427527),
                                                 n.e(902938),
                                                 n.e(702813),
                                                 n.e(720590),
@@ -2922,7 +2922,7 @@ let nR = {
                                     }),
                                     (0, s.jsx)(p.$, {
                                         text: "Open Orbs delivered modal",
-                                        onClick: () => (0, t4.$)({ orbsAmount: t }),
+                                        onClick: () => (0, t7.$)({ orbsAmount: t }),
                                     }),
                                 ],
                             });
@@ -2946,7 +2946,7 @@ let nR = {
                                         children:
                                             "The \u201CYour free Shop item is ready for you\u201D reward modal. Open it to preview.",
                                     }),
-                                    (0, s.jsx)(p.$, { text: "Open Shop reward modal", onClick: () => (0, t7.tu)() }),
+                                    (0, s.jsx)(p.$, { text: "Open Shop reward modal", onClick: () => (0, t4.tu)() }),
                                 ],
                             });
                         },

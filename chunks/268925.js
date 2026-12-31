@@ -1,4 +1,4 @@
-t.d(n, { A: () => ex });
+t.d(n, { A: () => ef });
 var l = t(477900),
     i = t(582128),
     r = t(503698),
@@ -10,8 +10,8 @@ var l = t(477900),
     u = t(834730),
     g = t(329921),
     m = t(939249),
-    x = t(339350),
-    f = t(43990),
+    f = t(339350),
+    x = t(43990),
     h = t(331322),
     p = t(534514),
     j = t(192308),
@@ -50,7 +50,7 @@ function z(e) {
             },
             [r],
         ),
-        x = i.useCallback(() => {
+        f = i.useCallback(() => {
             null != s && m(s.id);
         }, [s, m]),
         h = i.useCallback(() => {
@@ -65,7 +65,7 @@ function z(e) {
     if (!a) return null;
     let I =
         null != c
-            ? (0, l.jsx)(f.$, {
+            ? (0, l.jsx)(x.$, {
                   size: "sm",
                   variant: "secondary",
                   icon: w.MagicWandIcon,
@@ -73,7 +73,7 @@ function z(e) {
                   onClick: p,
               })
             : null != g
-              ? (0, l.jsx)(f.$, { variant: "primary", size: "sm", text: T.intl.string(U.default.XWgAfc), onClick: j })
+              ? (0, l.jsx)(x.$, { variant: "primary", size: "sm", text: T.intl.string(U.default.XWgAfc), onClick: j })
               : null;
     return (0, l.jsxs)("div", {
         className: F.qr,
@@ -85,9 +85,10 @@ function z(e) {
                         creator: s,
                         guildId: r,
                         introGuildId: null,
+                        surface: "profile_widget",
                         color: "text-subtle",
                         nameColor: "text-default",
-                        onOpenCreatorProfile: x,
+                        onOpenCreatorProfile: f,
                         disableProfileClick: s?.id === n.id,
                         showFallback: u,
                     }),
@@ -124,10 +125,10 @@ function Z(e) {
         { surfaceConfigs: a, resolutionContext: d, hasIdentity: c, showPlaceholders: u } = n,
         g = a[o.m.WIDGET_TOP],
         m = a[o.m.WIDGET_BOTTOM],
-        x = (0, B.JP)(d),
-        f = !0 === u || (0, B.z)(a, x, c),
-        h = null != g && (0, B.S6)(g, x, f),
-        p = null != m && (0, B.S6)(m, x, f),
+        f = (0, B.JP)(d),
+        x = !0 === u || (0, B.z)(a, f, c),
+        h = null != g && (0, B.S6)(g, f, x),
+        p = null != m && (0, B.S6)(m, f, x),
         j = i.useCallback((e, n) => (0, k.hO)(e, { noStyleAndInteraction: n?.plain === !0 || !t }), [t]),
         I = t ? Y : void 0;
     return (0, l.jsxs)(l.Fragment, {
@@ -140,7 +141,7 @@ function Z(e) {
                     renderText: j,
                     renderItemLink: I,
                     widgetName: r,
-                    showSkeletons: f,
+                    showSkeletons: x,
                 }),
             h && p && (0, l.jsx)("div", { className: J.y }),
             p &&
@@ -151,7 +152,7 @@ function Z(e) {
                     renderText: j,
                     renderItemLink: I,
                     widgetName: r,
-                    showSkeletons: f,
+                    showSkeletons: x,
                 }),
         ],
     });
@@ -196,7 +197,7 @@ function eg(e) {
                       : (0, l.jsxs)("div", {
                             className: eu.o8,
                             children: [
-                                (0, l.jsx)(x.HourglassIcon, { size: "xxs" }),
+                                (0, l.jsx)(f.HourglassIcon, { size: "xxs" }),
                                 (0, l.jsx)(u.E, {
                                     variant: "body-sm/medium",
                                     color: "text-subtle",
@@ -208,13 +209,13 @@ function eg(e) {
                       ? (0, l.jsx)(em, {
                             heading: T.intl.string(T.t.UDPRLO),
                             content: T.intl.string(T.t["OW/2al"]),
-                            buttons: (0, l.jsx)(f.$, { text: T.intl.string(T.t.S0W8Z5), onClick: o }),
+                            buttons: (0, l.jsx)(x.$, { text: T.intl.string(T.t.S0W8Z5), onClick: o }),
                         })
                       : s
                         ? (0, l.jsx)(em, {
                               heading: T.intl.string(T.t["9WarGY"]),
                               content: T.intl.string(T.t.qgxnKe),
-                              buttons: (0, l.jsx)(f.$, { text: T.intl.string(T.t.vD60Pv), onClick: o }),
+                              buttons: (0, l.jsx)(x.$, { text: T.intl.string(T.t.vD60Pv), onClick: o }),
                           })
                         : g,
               ],
@@ -253,14 +254,14 @@ function em(e) {
         ],
     });
 }
-let ex = Object.assign(
+let ef = Object.assign(
     function (e) {
         let n,
             {
                 user: t,
                 widget: r,
-                disableCTA: x,
-                disableCTAActions: f,
+                disableCTA: f,
+                disableCTAActions: x,
                 cta: h,
                 previewHeader: p,
                 subtle: w = !1,
@@ -275,13 +276,13 @@ let ex = Object.assign(
                 let { trackUserProfileAction: n } = (0, ei.NJ)(),
                     { user: t, widget: r, cta: s } = e,
                     o = (0, c.bG)([el.default], () => el.default.getId()) === t.id,
-                    x = (0, D.h)(r.applicationId),
-                    f = x?.getIconURL(16),
+                    f = (0, D.h)(r.applicationId),
+                    x = f?.getIconURL(16),
                     h = (function (e) {
                         let n = e?.getCanonicalGameId(),
                             { data: t } = (0, et.I)(n);
                         return t;
-                    })(x),
+                    })(f),
                     p = (0, $.GV)(),
                     j = (0, ed.Z)(r.id),
                     { primaryColor: I } = (0, ea.E)(),
@@ -298,7 +299,7 @@ let ex = Object.assign(
                         canStartAuthorization: y,
                         startAuthorization: N,
                         token: P,
-                    } = (0, E.RD)(x),
+                    } = (0, E.RD)(f),
                     { analyticsLocations: w } = (0, A.Ay)(b.A.USER_PROFILE_APPLICATION_WIDGET),
                     _ = i.useCallback(() => {
                         y &&
@@ -322,14 +323,14 @@ let ex = Object.assign(
                         !P.scopes.includes(d.F.SDK_SOCIAL_LAYER_PRESENCE),
                     O = (0, l.jsxs)(l.Fragment, {
                         children: [
-                            null != f
-                                ? (0, l.jsx)("img", { className: eu.Z2, src: f, width: 16, height: 16, alt: "" })
-                                : null == x
+                            null != x
+                                ? (0, l.jsx)("img", { className: eu.Z2, src: x, width: 16, height: 16, alt: "" })
+                                : null == f
                                   ? (0, l.jsx)("span", { className: eu.qP })
                                   : null,
                             (0, l.jsx)(u.E, {
                                 variant: "body-sm/medium",
-                                children: x?.name != null ? x.name : (0, l.jsx)("div", { className: eu.jC }),
+                                children: f?.name != null ? f.name : (0, l.jsx)("div", { className: eu.jC }),
                             }),
                             j &&
                                 (0, l.jsx)(g.N, {
@@ -344,7 +345,7 @@ let ex = Object.assign(
                             : (0, l.jsx)(m.D, { id: p, className: a()(eu.qd, eu.vk), onClick: C, children: O });
                 return {
                     isCurrentUser: o,
-                    application: x,
+                    application: f,
                     game: h,
                     openGameProfileModal: C,
                     handleConnect: _,
@@ -352,7 +353,7 @@ let ex = Object.assign(
                     showReconnectCta: R,
                     headerTitle: W,
                     labelId: p,
-                    isGame: x?.getCanonicalGameId() != null,
+                    isGame: f?.getCanonicalGameId() != null,
                 };
             })(e),
             L = (0, y.A)(t.id, r.applicationId),
@@ -382,8 +383,8 @@ let ex = Object.assign(
             J = U.surfaceConfigs[o.m.WIDGET_BOTTOM],
             { application: Y } = G,
             em = Y?.conjureProjectId != null,
-            ex = (0, er.L0)(U.surfaceConfigs),
-            ef = (0, Q.A)({ id: r.applicationId, label: T.intl.string(T.t["+NP/b2"]) }),
+            ef = (0, er.L0)(U.surfaceConfigs),
+            ex = (0, Q.A)({ id: r.applicationId, label: T.intl.string(T.t["+NP/b2"]) }),
             eh = i.useCallback(
                 (e) => {
                     (0, es.Ay)(G.isCurrentUser, () => {
@@ -402,7 +403,7 @@ let ex = Object.assign(
             }),
             ej = em && !G.isCurrentUser && !0 !== R && null == p,
             eI = null == p && null != K;
-        if (ex)
+        if (ef)
             n = (0, l.jsxs)(l.Fragment, {
                 children: [
                     null != p &&
@@ -440,11 +441,11 @@ let ex = Object.assign(
                 ],
             });
         }
-        let eC = p?.title ?? (ex ? (Y?.name ?? (0, l.jsx)("span", { className: eu.jC })) : void 0),
-            ev = (0, l.jsxs)(l.Fragment, { children: [ep, B, ef] }),
+        let eC = p?.title ?? (ef ? (Y?.name ?? (0, l.jsx)("span", { className: eu.jC })) : void 0),
+            ev = (0, l.jsxs)(l.Fragment, { children: [ep, B, ex] }),
             eb =
                 p?.action ??
-                (ex && G.isCurrentUser && M
+                (ef && G.isCurrentUser && M
                     ? (0, l.jsx)(eo.v, { widget: r, additionalMenuItems: ev }, "manage")
                     : void 0);
         return (0, l.jsxs)(ec.A, {
@@ -454,8 +455,8 @@ let ex = Object.assign(
             disableInteraction: R,
             index: O,
             trailingContent: W,
-            className: a()(eu.Y5, { [eu.Ph]: ex && null == p, [H]: ej, [eu.aK]: w, [eu.VH]: null != p, [eu.F9]: _ }),
-            headerClassName: null != p ? eu.yl : ex ? eu.Mc : eu.JE,
+            className: a()(eu.Y5, { [eu.Ph]: ef && null == p, [H]: ej, [eu.aK]: w, [eu.VH]: null != p, [eu.F9]: _ }),
+            headerClassName: null != p ? eu.yl : ef ? eu.Mc : eu.JE,
             headerTitle:
                 null != eC
                     ? "string" == typeof eC
@@ -493,8 +494,8 @@ let ex = Object.assign(
                     showConnectCta: G.showConnectCta,
                     showReconnectCta: G.showReconnectCta,
                     handleConnect: G.handleConnect,
-                    disableCTA: x,
-                    disableCTAActions: !0 === f || !1 !== F,
+                    disableCTA: f,
+                    disableCTAActions: !0 === x || !1 !== F,
                     cta: h,
                 }),
                 ej && (0, l.jsx)(z, { user: t, application: Y, guildId: e.guildId ?? null }),
