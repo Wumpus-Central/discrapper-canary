@@ -1936,8 +1936,8 @@ function li(e) {
         if (null == r) return !1;
         let a = (0, eY.R)(t, e, n);
         return (
-            !1 !== i(a) &&
-            (nY.O.announce(
+            i(a),
+            nY.O.announce(
                 eg.intl.formatToPlainString(ep.default.ycJyGw, {
                     label: (0, eY.MA)(r, l),
                     position: n + 1,
@@ -1945,7 +1945,7 @@ function li(e) {
                 }),
                 "polite",
             ),
-            !0)
+            !0
         );
     }
     function E(e) {
@@ -22217,25 +22217,27 @@ function x4(e) {
         to = (0, m.bG)([eU.A], () => null != V && eU.A.hasSynced(V), [V]),
         td = o.useCallback(
             (e) => {
-                if (null == V) return !1;
-                let t = (0, eH.gR)(V, e);
-                return (t || (0, h.P0)({ text: eg.intl.string(ep.default.sxPbJj), variant: "critical" }), t);
+                null != V && ((0, eH.No)(V, e), (0, eb.ensureConnection)(V));
             },
             [V],
         ),
-        {
-            availability: tf,
-            activeMode: tm,
-            setMode: th,
-            frameSurface: tg,
-            frameSurfaceOptions: tx,
-            setFrameSurface: tv,
-            appChannel: tb,
-            setAppChannel: tj,
-            view: ty,
-            setView: tw,
-            frameLaunchParams: tk,
-            widgetApplicationId: tA,
+        tf = E && !to;
+    o.useEffect(() => {
+        tf && null != V && (0, eb.ensureConnection)(V);
+    }, [tf, V]);
+    let {
+            availability: tm,
+            activeMode: th,
+            setMode: tg,
+            frameSurface: tx,
+            frameSurfaceOptions: tv,
+            setFrameSurface: tb,
+            appChannel: tj,
+            setAppChannel: ty,
+            view: tw,
+            setView: tk,
+            frameLaunchParams: tA,
+            widgetApplicationId: tI,
         } = (function (e) {
             let {
                     applicationId: t,
@@ -22366,18 +22368,18 @@ function x4(e) {
             initialSelection: R?.previewSelection,
             onSelectionChange: U,
         }),
-        tI = eK(r);
+        tS = eK(r);
     ((0, eV.x)(V, (e) => {
-        tf.modes.includes(e) && th(e);
+        tm.modes.includes(e) && tg(e);
     }),
         ek(V, () => {
             (F(!0), G(!0));
         }));
-    let tS = tf.modes.includes("frame"),
-        tC = tf.modes.includes("bot"),
-        tN = (0, lp.nC)(E ? r : null),
-        tE = (0, m.bG)([eG.A], () => eG.A.isPaused(V), [V]),
-        t_ = (function (e) {
+    let tC = tm.modes.includes("frame"),
+        tN = tm.modes.includes("bot"),
+        tE = (0, lp.nC)(E ? r : null),
+        t_ = (0, m.bG)([eG.A], () => eG.A.isPaused(V), [V]),
+        tM = (function (e) {
             let {
                     project: t,
                     modes: n,
@@ -22438,71 +22440,71 @@ function x4(e) {
             };
         })({
             project: r,
-            modes: tf.modes,
-            activeMode: tm,
-            frameSurface: tg,
-            frameSurfaceOptions: tx,
+            modes: tm.modes,
+            activeMode: th,
+            frameSurface: tx,
+            frameSurfaceOptions: tv,
             previewAppChannels: eN,
             previewViews: eB,
             previewSurfaceOrder: tu,
             onReorderPreviewTargets: null == ti ? td : void 0,
-            frameLaunchParams: tk,
-            setMode: th,
-            setFrameSurface: tv,
-            setAppChannel: tj,
-            setView: tw,
+            frameLaunchParams: tA,
+            setMode: tg,
+            setFrameSurface: tb,
+            setAppChannel: ty,
+            setView: tk,
         }),
-        { previewSurface: tM, backgroundPreviewSurfaces: tP, previewFrame: tR } = t_,
-        tT = o.useMemo(() => (0, lh.C6)(t_.previewTargetOptions, tu), [t_.previewTargetOptions, tu]),
-        tL = o.useMemo(() => t_.previewTargetOptions.filter((e) => "frame" === e.mode), [t_.previewTargetOptions]),
-        tF = o.useMemo(
-            () => t_.previewTargetOptions.filter((e) => "frame" === e.mode || "bot" === e.mode).length,
-            [t_.previewTargetOptions],
+        { previewSurface: tP, backgroundPreviewSurfaces: tR, previewFrame: tT } = tM,
+        tL = o.useMemo(() => (0, lh.C6)(tM.previewTargetOptions, tu), [tM.previewTargetOptions, tu]),
+        tF = o.useMemo(() => tM.previewTargetOptions.filter((e) => "frame" === e.mode), [tM.previewTargetOptions]),
+        tO = o.useMemo(
+            () => tM.previewTargetOptions.filter((e) => "frame" === e.mode || "bot" === e.mode).length,
+            [tM.previewTargetOptions],
         ),
-        tO = E && tS && tC,
-        tq = tO && "bot" === tT,
-        tG = tO && "frame" === tT;
+        tq = E && tC && tN,
+        tG = tq && "bot" === tL,
+        tU = tq && "frame" === tL;
     o.useEffect(() => {
         E &&
-            (tS && tC
-                ? tm !== tT && tf.modes.includes(tT) && th(tT)
-                : ("widget" === tm || "overlay" === tm) && tf.modes.includes(tT) && th(tT));
-    }, [E, tS, tC, tm, tf.modes, tT, th]);
-    let tU = r?.preview_application_id ?? null;
+            (tC && tN
+                ? th !== tL && tm.modes.includes(tL) && tg(tL)
+                : ("widget" === th || "overlay" === th) && tm.modes.includes(tL) && tg(tL));
+    }, [E, tC, tN, th, tm.modes, tL, tg]);
+    let t$ = r?.preview_application_id ?? null;
     o.useEffect(() => {
-        null != tU &&
-            (E && null != V && null != tR ? (0, ex.EQ)(tU, { frameId: tR.id, projectId: V }) : (0, ex.lw)(tU));
-    }, [E, tU, tR, V]);
-    let t$ = (0, I.A)(tR?.id),
-        tB = (0, S.A)(tR),
-        tz = tS && !tE,
-        tW = eo(V),
-        tK = tB.isPoppedOut ? ep.default.pmkK8i : tE ? ep.default["2GWmY/"] : null,
-        tV = null != tK;
-    function tY(e) {
-        return null == tK ? e : eg.intl.formatToPlainString(tK, { label: e });
+        null != t$ &&
+            (E && null != V && null != tT ? (0, ex.EQ)(t$, { frameId: tT.id, projectId: V }) : (0, ex.lw)(t$));
+    }, [E, t$, tT, V]);
+    let tB = (0, I.A)(tT?.id),
+        tz = (0, S.A)(tT),
+        tW = tC && !t_,
+        tK = eo(V),
+        tV = tz.isPoppedOut ? ep.default.pmkK8i : t_ ? ep.default["2GWmY/"] : null,
+        tY = null != tV;
+    function tZ(e) {
+        return null == tV ? e : eg.intl.formatToPlainString(tV, { label: e });
     }
-    let tZ = o.useCallback(() => F(!1), []),
-        tQ = o.useCallback(() => {
-            "bot" !== tT ? M(!0) : tC && th("bot");
-        }, [tC, tT, th]);
+    let tQ = o.useCallback(() => F(!1), []),
+        tJ = o.useCallback(() => {
+            "bot" !== tL ? M(!0) : tN && tg("bot");
+        }, [tN, tL, tg]);
     o.useEffect(() => {
-        if (E) return (0, lm.rz)(V, tQ);
-    }, [E, V, tQ]);
-    let tJ = (0, m.bG)([lf.A], () => lf.A.isPinned(V), [V]),
-        t0 = (0, lh._I)(r, tS || tC),
-        t1 = o.useCallback(() => {
+        if (E) return (0, lm.rz)(V, tJ);
+    }, [E, V, tJ]);
+    let t0 = (0, m.bG)([lf.A], () => lf.A.isPinned(V), [V]),
+        t1 = (0, lh._I)(r, tC || tN),
+        t2 = o.useCallback(() => {
             null != r && (0, lv.x9)(r.id, r.name);
         }, [r]),
-        t2 = o.useCallback(() => {
+        t5 = o.useCallback(() => {
             null != r && (0, lv.Kv)(r.id);
         }, [r]),
         {
-            designFeedbackActive: t5,
-            designFeedbackToggleRef: t4,
-            agentDrivingPreview: t3,
-            designFeedbackLabel: t6,
-            handleToggleDesignFeedback: t7,
+            designFeedbackActive: t4,
+            designFeedbackToggleRef: t3,
+            agentDrivingPreview: t6,
+            designFeedbackLabel: t7,
+            handleToggleDesignFeedback: t8,
         } = (function (e, t, n) {
             let { active: l } = O(e);
             o.useEffect(() => {
@@ -22524,12 +22526,12 @@ function x4(e) {
                 designFeedbackLabel: a,
                 handleToggleDesignFeedback: s,
             };
-        })(V, tz && (!tB.isPoppedOut || tW), W),
-        [t8] = o.useState(() => N.isPlatformEmbedded && (0, la.qM)());
+        })(V, tW && (!tz.isPoppedOut || tK), W),
+        [t9] = o.useState(() => N.isPlatformEmbedded && (0, la.qM)());
     o.useEffect(() => {
-        null != V && tW && !tz && ei(V);
-    }, [V, tW, tz]);
-    let t9 = o.useCallback(() => {
+        null != V && tK && !tW && ei(V);
+    }, [V, tK, tW]);
+    let ne = o.useCallback(() => {
             null != V &&
                 (W(),
                 (function (e) {
@@ -22543,35 +22545,35 @@ function x4(e) {
                 })(V),
                 ea(V, "marker"));
         }, [V, W]),
-        ne = o.useCallback(
+        nt = o.useCallback(
             (e) => {
                 null != V && (W(), (0, ev.MP)(V, e));
             },
             [V, W],
         ),
-        nt = o.useCallback(() => {
+        nn = o.useCallback(() => {
             null != V && er(V);
         }, [V]),
-        nn =
-            tV && !tW
-                ? tY(eg.intl.string(ep.default["XWU+XF"]))
-                : eg.intl.string(tW ? ep.default.tuQ5f3 : t3 ? ep.default.agwlrD : ep.default["XWU+XF"]),
-        nl = tV ? tY(eg.intl.string(ep.default["cl/Jyl"])) : t6,
-        nr = o.useCallback(() => {
+        nl =
+            tY && !tK
+                ? tZ(eg.intl.string(ep.default["XWU+XF"]))
+                : eg.intl.string(tK ? ep.default.tuQ5f3 : t6 ? ep.default.agwlrD : ep.default["XWU+XF"]),
+        nr = tY ? tZ(eg.intl.string(ep.default["cl/Jyl"])) : t7,
+        na = o.useCallback(() => {
             G((e) => !e && (F(!0), !0));
         }, []),
-        na = o.useCallback(() => G(!1), []),
-        ns = o.useCallback(() => {
+        ns = o.useCallback(() => G(!1), []),
+        nu = o.useCallback(() => {
             null != V && (0, eq._j)(V);
         }, [V]),
-        nu = o.useCallback(() => {
-            null != V && (tE ? (0, eq._j)(V) : (0, eq.di)(V, tR?.id));
-        }, [V, tE, tR?.id]),
         no = o.useCallback(() => {
+            null != V && (t_ ? (0, eq._j)(V) : (0, eq.di)(V, tT?.id));
+        }, [V, t_, tT?.id]),
+        nc = o.useCallback(() => {
             var e, t;
-            (null != r && ((e = r.id), (t = tR?.id), (0, eb.Bn)(e), (0, e7.r)(t), (0, eq.rO)(e)), a());
-        }, [r, tR?.id, a]),
-        nc =
+            (null != r && ((e = r.id), (t = tT?.id), (0, eb.Bn)(e), (0, e7.r)(t), (0, eq.rO)(e)), a());
+        }, [r, tT?.id, a]),
+        nd =
             ((t = (0, eh.z)(r)),
             (n = o.useCallback(
                 (e) => {
@@ -22598,7 +22600,7 @@ function x4(e) {
                 [r, z],
             )),
             { onExport: t, onImport: (l = (0, em.yN)(n)).open, importInput: l.input }),
-        nd = o.useCallback(async () => {
+        nf = o.useCallback(async () => {
             if (
                 !(
                     null == V ||
@@ -22623,7 +22625,7 @@ function x4(e) {
                 });
             }
         }, [V, s]),
-        nf = !(function (e, t, n) {
+        nm = !(function (e, t, n) {
             let l = e?.id ?? null,
                 r = e?.install_scope === "guild" && null != e.guild_id && (0, e$._7)(e),
                 i = "bot" === n || (t?.approvable_bot_permissions ?? "0") !== "0",
@@ -22640,29 +22642,29 @@ function x4(e) {
                 }, [d, l]),
                 d
             );
-        })(r, X, tm)
-            ? (0, eX.aN)(tm, {
+        })(r, X, th)
+            ? (0, eX.aN)(th, {
                   installScope: r?.install_scope ?? null,
                   previewReady: en,
                   integrationInstalled: X?.integration_installed ?? null,
               })
-                ? { type: "bot_install", onAddBot: nd, loading: Y }
+                ? { type: "bot_install", onAddBot: nf, loading: Y }
                 : Z && null == X && !(null != ez ? "nothing_built" === ez : "create" === eW || "remix" === eW)
                   ? { type: "checking" }
                   : void 0
             : { type: "checking" },
-        nm = (0, m.bG)([eJ.Ay], () => null != V && eJ.Ay.isProjectDeleting(V), [V]);
+        nh = (0, m.bG)([eJ.Ay], () => null != V && eJ.Ay.isProjectDeleting(V), [V]);
     o.useEffect(() => {
-        ((null == r && i) || nm) && a();
-    }, [r, i, nm, a]);
-    let nh = (0, ld.A)(V, s, Z || Y),
-        { publishOptions: np, pendingChanges: ng } = nh,
-        nx = o.useCallback(() => {
+        ((null == r && i) || nh) && a();
+    }, [r, i, nh, a]);
+    let np = (0, ld.A)(V, s, Z || Y),
+        { publishOptions: ng, pendingChanges: nx } = np,
+        nv = o.useCallback(() => {
             null != r && (0, lb.A)(r, s);
         }, [r, s]),
-        nv = "frame" === tm || (tq && _),
-        nb = nv && !tE && (0, tX.x1)(tR) && (tB.isPoppedOut || tB.canPopout),
-        nj = o.useCallback(
+        nb = "frame" === th || (tG && _),
+        nj = nb && !t_ && (0, tX.x1)(tT) && (tz.isPoppedOut || tz.canPopout),
+        ny = o.useCallback(
             function () {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "versions";
                 null != r &&
@@ -22675,8 +22677,8 @@ function x4(e) {
             },
             [r, K?.status, H],
         );
-    (0, e_.z)(V, nj);
-    let ny =
+    (0, e_.z)(V, ny);
+    let nw =
             null == r || ts
                 ? void 0
                 : () =>
@@ -22684,54 +22686,54 @@ function x4(e) {
                           guildId: s,
                           isPreview: !0,
                           onOpenChat: z,
-                          onOpenDatabaseHistory: () => nj("database"),
+                          onOpenDatabaseHistory: () => ny("database"),
                       }),
-        nw = tf.modes.includes("widget") && "available" === tf.profileState ? tA : null,
-        nk = null != ti,
-        nA = eg.intl.string(ep.default.FzfmQ8),
-        nI = eg.intl.string(ep.default.xjJAQm),
-        nS = eg.intl.string(ep.default.FZIHQN),
-        nC = eg.intl.string(ep.default["/TlGcK"]),
-        nN = (0, eY.M1)(tm, tg, tb, ty),
-        nE = (0, eY.M1)("frame", tg, tb, ty),
-        n_ = null != nE ? (0, eY.F_)(nE) : null,
-        nM = o.useCallback(
+        nk = tm.modes.includes("widget") && "available" === tm.profileState ? tI : null,
+        nA = null != ti,
+        nI = eg.intl.string(ep.default.FzfmQ8),
+        nS = eg.intl.string(ep.default.xjJAQm),
+        nC = eg.intl.string(ep.default.FZIHQN),
+        nN = eg.intl.string(ep.default["/TlGcK"]),
+        nE = (0, eY.M1)(th, tx, tj, tw),
+        n_ = (0, eY.M1)("frame", tx, tj, tw),
+        nM = null != n_ ? (0, eY.F_)(n_) : null,
+        nP = o.useCallback(
             (e) => {
-                tq ? (0, eY.IU)(e, () => {}, tv, tj, tw) : t_.handleSelectPreviewTarget(e);
+                tG ? (0, eY.IU)(e, () => {}, tb, ty, tk) : tM.handleSelectPreviewTarget(e);
             },
-            [tq, t_, tj, tv, tw],
+            [tG, tM, ty, tb, tk],
         ),
-        nP = null != r && tF >= 2 ? () => (0, lx.A)(r) : void 0,
-        nR =
-            E && null != r && nv
+        nR = null != r && tO >= 2 ? () => (0, lx.A)(r) : void 0,
+        nT =
+            E && null != r && nb
                 ? (0, u.jsx)(lg.A, {
                       projectName: r.name,
-                      targets: tL,
-                      activeKey: n_,
-                      onSelect: nM,
-                      onReorderViews: nP,
+                      targets: tF,
+                      activeKey: nM,
+                      onSelect: nP,
+                      onReorderViews: nR,
                   })
                 : null,
-        nT =
-            tN.mentionCount > 0
-                ? { type: "important", position: "bottom", text: String(tN.mentionCount) }
-                : tN.hasUnread
+        nL =
+            tE.mentionCount > 0
+                ? { type: "important", position: "bottom", text: String(tE.mentionCount) }
+                : tE.hasUnread
                   ? { type: "unread", position: "bottom" }
                   : void 0,
-        nL = eg.intl.string(_ ? ep.default.x4yeZg : ep.default.A7wAq0),
-        nD = eg.intl.string(_ ? ep.default.dfMGct : ep.default["ph2/mo"]),
-        nF = o.useCallback(() => M(!1), []),
-        nO =
+        nD = eg.intl.string(_ ? ep.default.x4yeZg : ep.default.A7wAq0),
+        nF = eg.intl.string(_ ? ep.default.dfMGct : ep.default["ph2/mo"]),
+        nO = o.useCallback(() => M(!1), []),
+        nq =
             null != r && (0, lh.i7)(r)
                 ? () => (0, eC.D5)({ type: "profile_widget", applicationId: r.application_id })
                 : void 0,
-        nq = null != r && (0, lh.Xn)(r) && (0, eC.de)() ? () => (0, eC.D5)({ type: "overlay" }) : void 0,
-        nG = (0, u.jsx)(x5, {
+        nG = null != r && (0, lh.Xn)(r) && (0, eC.de)() ? () => (0, eC.D5)({ type: "overlay" }) : void 0,
+        nU = (0, u.jsx)(x5, {
             title: r?.name ?? eg.intl.string(ep.default.G1WwgK),
             project: r,
-            viewSwitcher: tq ? null : nR,
-            onOpenProjectSettings: E ? void 0 : ny,
-            draft: !E && ng && !nk,
+            viewSwitcher: tG ? null : nT,
+            onOpenProjectSettings: E ? void 0 : nw,
+            draft: !E && nx && !nA,
             actions:
                 null == r
                     ? null
@@ -22739,67 +22741,67 @@ function x4(e) {
                       ? (0, u.jsxs)("div", {
                             className: xZ.FO,
                             children: [
-                                "frame" === tm && (0, tX.x1)(t_.refreshFrame)
+                                "frame" === th && (0, tX.x1)(tM.refreshFrame)
                                     ? (0, u.jsx)(C.A.Icon, {
                                           icon: p.RefreshIcon,
-                                          tooltip: nS,
-                                          "aria-label": nS,
-                                          disabled: t_.isRefreshing,
-                                          onClick: t_.handleRefresh,
+                                          tooltip: nC,
+                                          "aria-label": nC,
+                                          disabled: tM.isRefreshing,
+                                          onClick: tM.handleRefresh,
+                                      })
+                                    : null,
+                                tU
+                                    ? (0, u.jsx)(C.A.Icon, {
+                                          icon: g.ChatIcon,
+                                          tooltip: nD,
+                                          "aria-label": nD,
+                                          selected: _,
+                                          badge: _ ? void 0 : nL,
+                                          onClick: () => M((e) => !e),
                                       })
                                     : null,
                                 tG
                                     ? (0, u.jsx)(C.A.Icon, {
-                                          icon: g.ChatIcon,
-                                          tooltip: nL,
-                                          "aria-label": nL,
-                                          selected: _,
-                                          badge: _ ? void 0 : nT,
-                                          onClick: () => M((e) => !e),
-                                      })
-                                    : null,
-                                tq
-                                    ? (0, u.jsx)(C.A.Icon, {
                                           icon: x.AppsIcon,
-                                          tooltip: nD,
-                                          "aria-label": nD,
+                                          tooltip: nF,
+                                          "aria-label": nF,
                                           selected: _,
                                           onClick: () => M((e) => !e),
                                       })
                                     : null,
-                                nv && t$
+                                nb && tB
                                     ? (0, u.jsx)(C.A.Icon, {
                                           icon: v.DoorExitIcon,
-                                          tooltip: nC,
-                                          "aria-label": nC,
-                                          onClick: no,
+                                          tooltip: nN,
+                                          "aria-label": nN,
+                                          onClick: nc,
                                       })
                                     : null,
                                 (0, u.jsx)(x_, {
                                     projectId: r.id,
-                                    pinned: tJ,
-                                    onPin: t1,
-                                    onUnpin: t2,
-                                    onReorderViews: nP,
+                                    pinned: t0,
+                                    onPin: t2,
+                                    onUnpin: t5,
+                                    onReorderViews: nR,
                                     onEdit: ts ? void 0 : () => (0, eO.A)(r.id, "app_channel"),
-                                    onOpenSettings: ny,
-                                    onOpenProfileWidget: nO,
-                                    onOpenOverlaySettings: nq,
-                                    onTogglePopout: nb ? (tB.isPoppedOut ? tB.popIn : tB.popOut) : void 0,
-                                    poppedOut: tB.isPoppedOut,
-                                    onCloseApp: nv && (0, tX.x1)(tR) ? no : void 0,
+                                    onOpenSettings: nw,
+                                    onOpenProfileWidget: nq,
+                                    onOpenOverlaySettings: nG,
+                                    onTogglePopout: nj ? (tz.isPoppedOut ? tz.popIn : tz.popOut) : void 0,
+                                    poppedOut: tz.isPoppedOut,
+                                    onCloseApp: nb && (0, tX.x1)(tT) ? nc : void 0,
                                 }),
                             ],
                         })
                       : (0, u.jsxs)("div", {
                             className: xZ.FO,
                             children: [
-                                null != ny
+                                null != nw
                                     ? (0, u.jsx)(C.A.Icon, {
                                           icon: b.SettingsIcon,
-                                          tooltip: nA,
-                                          "aria-label": nA,
-                                          onClick: ny,
+                                          tooltip: nI,
+                                          "aria-label": nI,
+                                          onClick: nw,
                                       })
                                     : null,
                                 (0, u.jsx)(g2, {
@@ -22807,15 +22809,15 @@ function x4(e) {
                                     projectName: r.name,
                                     guildId: s,
                                     isOwner: (0, eJ.PV)(r),
-                                    onExport: nc.onExport,
-                                    onHistory: () => nj(),
-                                    onToggleDebug: $ ? nr : void 0,
+                                    onExport: nd.onExport,
+                                    onHistory: () => ny(),
+                                    onToggleDebug: $ ? na : void 0,
                                     debugOpen: q,
-                                    onRemix: (0, eJ.H_)(r) ? nx : void 0,
-                                    canPinToRail: t0,
-                                    pinnedToRail: tJ,
-                                    onPinToRail: t1,
-                                    onUnpinFromRail: t2,
+                                    onRemix: (0, eJ.H_)(r) ? nv : void 0,
+                                    canPinToRail: t1,
+                                    pinnedToRail: t0,
+                                    onPinToRail: t2,
+                                    onUnpinFromRail: t5,
                                 }),
                                 (0, u.jsx)("div", {
                                     className: xZ.Cl,
@@ -22825,7 +22827,7 @@ function x4(e) {
                                               {
                                                   children: [
                                                       (0, u.jsx)(lw, { projectId: r.id }),
-                                                      nk ? null : (0, u.jsx)(x0, { project: r, button: nh }),
+                                                      nA ? null : (0, u.jsx)(x0, { project: r, button: np }),
                                                   ],
                                               },
                                               r.id,
@@ -22839,8 +22841,8 @@ function x4(e) {
                                               (0, u.jsx)("div", { className: xZ.YJ, "aria-hidden": !0 }),
                                               (0, u.jsx)(C.A.Icon, {
                                                   icon: j.PanelOpenIcon,
-                                                  tooltip: nI,
-                                                  "aria-label": nI,
+                                                  tooltip: nS,
+                                                  "aria-label": nS,
                                                   onClick: z,
                                               }),
                                           ],
@@ -22848,60 +22850,60 @@ function x4(e) {
                             ],
                         }),
         }),
-        nU = o.useId(),
-        n$ = tS
-            ? t8
+        n$ = o.useId(),
+        nB = tC
+            ? t9
                 ? (0, u.jsx)(C.A.Icon, {
-                      icon: y.ExperimentalDirectSelectIcon,
-                      tooltip: nn,
-                      "aria-label": nn,
-                      role: "switch",
-                      "aria-checked": tW,
-                      selected: tW,
-                      disabled: (tV || t3) && !tW,
-                      onClick: tW ? nt : t9,
-                  })
-                : (0, u.jsx)(C.A.Icon, {
-                      ref: t4,
                       icon: y.ExperimentalDirectSelectIcon,
                       tooltip: nl,
                       "aria-label": nl,
                       role: "switch",
-                      "aria-checked": t5,
-                      selected: t5,
-                      disabled: tV || t3,
-                      onClick: t7,
+                      "aria-checked": tK,
+                      selected: tK,
+                      disabled: (tY || t6) && !tK,
+                      onClick: tK ? nn : ne,
+                  })
+                : (0, u.jsx)(C.A.Icon, {
+                      ref: t3,
+                      icon: y.ExperimentalDirectSelectIcon,
+                      tooltip: nr,
+                      "aria-label": nr,
+                      role: "switch",
+                      "aria-checked": t4,
+                      selected: t4,
+                      disabled: tY || t6,
+                      onClick: t8,
                   })
             : null,
-        nB = ew && !E && null != r && ((null == es && !!tr) || (null != ez && "nothing_built" !== ez)),
-        [nz, nW] = o.useState(() => ({ projectId: V, shown: nB }));
-    nz.projectId !== V && nW({ projectId: V, shown: nB });
-    let nH = nz.projectId === V ? nz.shown : nB,
-        nV = nB
+        nz = ew && !E && null != r && ((null == es && !!tr) || (null != ez && "nothing_built" !== ez)),
+        [nW, nH] = o.useState(() => ({ projectId: V, shown: nz }));
+    nW.projectId !== V && nH({ projectId: V, shown: nz });
+    let nV = nW.projectId === V ? nW.shown : nz,
+        nX = nz
             ? (0, u.jsx)(xN, {
                   solid: B,
-                  editToggle: n$,
+                  editToggle: nB,
                   project: r,
-                  toolbar: t_,
-                  activeMode: tm,
-                  activeTarget: nN,
-                  onAdd: ne,
-                  widgetRefreshApplicationId: nw,
-                  previewPaused: tE,
-                  onTogglePreviewPaused: nu,
-                  onTogglePopout: nb ? (tB.isPoppedOut ? tB.popIn : tB.popOut) : void 0,
-                  poppedOut: tB.isPoppedOut,
-                  agentDrivingPreview: t3,
-                  previewControlsBlocked: tV,
-                  blockedPreviewControlLabel: tY,
-                  previewPanelId: nU,
-                  animateEntrance: !nH,
+                  toolbar: tM,
+                  activeMode: th,
+                  activeTarget: nE,
+                  onAdd: nt,
+                  widgetRefreshApplicationId: nk,
+                  previewPaused: t_,
+                  onTogglePreviewPaused: no,
+                  onTogglePopout: nj ? (tz.isPoppedOut ? tz.popIn : tz.popOut) : void 0,
+                  poppedOut: tz.isPoppedOut,
+                  agentDrivingPreview: t6,
+                  previewControlsBlocked: tY,
+                  blockedPreviewControlLabel: tZ,
+                  previewPanelId: n$,
+                  animateEntrance: !nV,
               })
             : null,
-        nX = (0, u.jsxs)("div", {
+        nY = (0, u.jsxs)("div", {
             className: d()(xZ.nj, ly.TU),
             children: [
-                nc.importInput,
+                nd.importInput,
                 (0, u.jsx)("main", {
                     className: xZ.JX,
                     children:
@@ -22909,7 +22911,7 @@ function x4(e) {
                             ? (0, u.jsxs)("div", {
                                   className: xZ.j5,
                                   children: [
-                                      nG,
+                                      nU,
                                       (0, u.jsxs)("div", {
                                           className: xZ.sD,
                                           children: [
@@ -22936,7 +22938,7 @@ function x4(e) {
                               ? (0, u.jsxs)("div", {
                                     className: xZ.j5,
                                     children: [
-                                        nG,
+                                        nU,
                                         (0, u.jsx)("div", {
                                             className: xZ.sD,
                                             children: (0, u.jsx)(w.D, {
@@ -22948,11 +22950,11 @@ function x4(e) {
                                 })
                               : null != ti
                                 ? (0, u.jsx)(e1.bI.Provider, {
-                                      value: np,
+                                      value: ng,
                                       children: (0, u.jsxs)("div", {
                                           className: xZ.j5,
                                           children: [
-                                              nG,
+                                              nU,
                                               (0, u.jsxs)("div", {
                                                   className: xZ.$b,
                                                   children: [
@@ -22971,97 +22973,97 @@ function x4(e) {
                                       }),
                                   })
                                 : (0, u.jsxs)(e1.bI.Provider, {
-                                      value: np,
+                                      value: ng,
                                       children: [
                                           (0, u.jsx)(
                                               gq,
                                               {
                                                   projectId: r.id,
                                                   guildId: s,
-                                                  designFeedbackToggleRef: t4,
+                                                  designFeedbackToggleRef: t3,
                                                   applicationId: r.preview_application_id,
                                                   previewApplicationId: r.preview_application_id,
-                                                  surface: tM,
-                                                  frameLaunchParams: tk,
-                                                  backgroundPreviewSurfaces: tP,
-                                                  header: nG,
-                                                  controlBar: nV,
+                                                  surface: tP,
+                                                  frameLaunchParams: tA,
+                                                  backgroundPreviewSurfaces: tR,
+                                                  header: nU,
+                                                  controlBar: nX,
                                                   solidToolbar: B,
                                                   fullBleedApp: E,
                                                   connectBuilder: !E,
                                                   pinnedSidebar:
-                                                      tG && null != r.preview_application_id
+                                                      tU && null != r.preview_application_id
                                                           ? (0, u.jsx)(xM.A, {
                                                                 title: eg.intl.string(ep.default.aNGe6r),
                                                                 icon: g.ChatIcon,
-                                                                onClose: nF,
+                                                                onClose: nO,
                                                                 children: (0, u.jsx)(ni, {
                                                                     projectId: r.id,
                                                                     previewApplicationId: r.preview_application_id,
                                                                 }),
                                                             })
-                                                          : tq
+                                                          : tG
                                                             ? (0, u.jsx)(xM.A, {
                                                                   title: eg.intl.string(ep.default.p2KoQE),
                                                                   icon: x.AppsIcon,
-                                                                  viewSwitcher: nR,
-                                                                  toolbarActions: (0, tX.x1)(t_.refreshFrame)
+                                                                  viewSwitcher: nT,
+                                                                  toolbarActions: (0, tX.x1)(tM.refreshFrame)
                                                                       ? (0, u.jsx)(C.A.Icon, {
                                                                             icon: p.RefreshIcon,
-                                                                            tooltip: nS,
-                                                                            "aria-label": nS,
-                                                                            disabled: t_.isRefreshing,
-                                                                            onClick: t_.handleRefresh,
+                                                                            tooltip: nC,
+                                                                            "aria-label": nC,
+                                                                            disabled: tM.isRefreshing,
+                                                                            onClick: tM.handleRefresh,
                                                                         })
                                                                       : null,
-                                                                  onClose: nF,
+                                                                  onClose: nO,
                                                                   children: (0, u.jsx)(nK, {
                                                                       applicationId: r.preview_application_id,
                                                                       previewApplicationId: r.preview_application_id,
-                                                                      surface: tM,
-                                                                      frameLaunchParams: tk,
-                                                                      backgroundPreviewSurfaces: tP,
+                                                                      surface: tP,
+                                                                      frameLaunchParams: tA,
+                                                                      backgroundPreviewSurfaces: tR,
                                                                       previewReady: en,
-                                                                      previewGate: nf,
-                                                                      availability: tf,
+                                                                      previewGate: nm,
+                                                                      availability: tm,
                                                                       activeMode: "frame",
-                                                                      widgetApplicationId: tA,
-                                                                      overlayWidgetSize: tI,
+                                                                      widgetApplicationId: tI,
+                                                                      overlayWidgetSize: tS,
                                                                       projectId: r.id,
-                                                                      paused: tE,
-                                                                      onResume: ns,
+                                                                      paused: t_,
+                                                                      onResume: nu,
                                                                       plainLoading: !0,
                                                                   }),
                                                               })
                                                             : null,
-                                                  pinnedSidebarOpen: tO && _,
-                                                  pinnedSidebarShowsFrame: tq,
-                                                  previewPanelId: null == nV ? void 0 : nU,
+                                                  pinnedSidebarOpen: tq && _,
+                                                  pinnedSidebarShowsFrame: tG,
+                                                  previewPanelId: null == nX ? void 0 : n$,
                                                   previewPanelLabelledBy:
-                                                      null == nV || null == nN ? void 0 : ll(nU, nN),
+                                                      null == nX || null == nE ? void 0 : ll(n$, nE),
                                                   chatOpen: !E && T,
-                                                  onCloseChat: tZ,
+                                                  onCloseChat: tQ,
                                                   debugOpen: $ && q,
-                                                  onCloseDebug: na,
+                                                  onCloseDebug: ns,
                                                   onRestoreVersion: H,
-                                                  onImportProject: (0, eJ.PV)(r) ? nc.onImport : void 0,
+                                                  onImportProject: (0, eJ.PV)(r) ? nd.onImport : void 0,
                                                   restoreState: K,
                                                   previewReady: en,
-                                                  previewGate: nf,
-                                                  availability: tf,
-                                                  activeMode: tm,
-                                                  widgetApplicationId: tA,
-                                                  overlayWidgetSize: tI,
-                                                  previewPaused: tE,
-                                                  onResumePreview: ns,
+                                                  previewGate: nm,
+                                                  availability: tm,
+                                                  activeMode: th,
+                                                  widgetApplicationId: tI,
+                                                  overlayWidgetSize: tS,
+                                                  previewPaused: t_,
+                                                  onResumePreview: nu,
                                               },
                                               r.id,
                                           ),
-                                          tG && !_ && null != tN.dmChannelId
+                                          tU && !_ && null != tE.dmChannelId
                                               ? (0, u.jsx)(ec.A, {
-                                                    channelId: tN.dmChannelId,
+                                                    channelId: tE.dmChannelId,
                                                     applicationId: r.preview_application_id,
-                                                    surface: tM,
+                                                    surface: tP,
                                                     onOpenChat: () => M(!0),
                                                 })
                                               : null,
@@ -23070,5 +23072,5 @@ function x4(e) {
                 }),
             ],
         });
-    return (0, u.jsx)(tH.gH.Provider, { value: eA, children: nX });
+    return (0, u.jsx)(tH.gH.Provider, { value: eA, children: nY });
 }
