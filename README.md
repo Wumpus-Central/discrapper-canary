@@ -1,5 +1,10 @@
 # `discrapper-canary`
 
+> [!WARNING]
+> **Deprecation notice:** Discord is migrating to **Discord Phoenix** (the native desktop client). This repository will be archived sometime in **2027**.
+>
+> For ongoing Phoenix datamining snapshots and per-build diffs, see [Wumpus-Central/discord-phoenix-datamining](https://github.com/Wumpus-Central/discord-phoenix-datamining).
+
 Welcome to the `discrapper-canary`. the repository which is scraping Discord code updates (canary release - alpha) and efficiently splitting webpack into code chunks. If you're new to Discord Canary, check out the details [here](https://support.discord.com/hc/en-us/articles/360035675191-Discord-Testing-Clients).
 
 ## 🚀 Getting Started
