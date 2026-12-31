@@ -21,26 +21,24 @@
 .card_gFJn6I {
     display: flex;
     flex-direction: column;
-    gap: var(--space-16);
-    padding: var(--space-16)
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-16)
 }
 
-.header_gFJn6I {
+.topRow_gFJn6I {
     align-items: flex-start;
     display: flex;
-    gap: var(--space-12);
-    min-width: 0
+    justify-content: space-between
 }
 
-.header_gFJn6I>button {
+.topRow_gFJn6I>button {
     margin: calc(var(--space-8)*-1) calc(var(--space-8)*-1) 0 0
 }
 
 .heading_gFJn6I {
     display: flex;
-    flex: 1;
     flex-direction: column;
-    gap: var(--space-xxs);
+    gap: var(--space-4);
     min-width: 0
 }
 
@@ -261,4 +259,4 @@
     animation: slideFromStart_1a2dfO .2s ease-out
 }
 
-/*# sourceMappingURL=89353ee430466db8.css.map*/
+/*# sourceMappingURL=baa232a4cf48e43d.css.map*/

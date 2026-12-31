@@ -932,4 +932,53 @@
     gap: var(--space-8)
 }
 
-/*# sourceMappingURL=b25b01b19b555d9c.css.map*/
+.pill_MhbYGY {
+    align-items: center;
+    background: var(--background-surface-high);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-high);
+    cursor: pointer;
+    display: inline-flex;
+    gap: var(--space-8);
+    padding-block: var(--space-8);
+    padding-inline: var(--space-8) var(--space-12);
+    position: relative;
+    white-space: nowrap
+}
+
+.name_MhbYGY {
+    display: inline-block;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom
+}
+
+.caretRight_MhbYGY:before {
+    background: var(--background-surface-high);
+    border-bottom: 1px solid var(--border-subtle);
+    border-inline-start: 1px solid var(--border-subtle);
+    content: "";
+    height: var(--space-8);
+    inset-inline-start: calc(var(--space-4)*-1);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: var(--space-8)
+}
+
+.caretBottom_MhbYGY:before {
+    background: var(--background-surface-high);
+    border-inline-start: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--border-subtle);
+    content: "";
+    height: var(--space-8);
+    inset-inline-end: var(--space-12);
+    position: absolute;
+    top: calc(var(--space-4)*-1);
+    transform: rotate(45deg);
+    width: var(--space-8)
+}
+
+/*# sourceMappingURL=b9264616d35c25b2.css.map*/

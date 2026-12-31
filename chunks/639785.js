@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701937, Version Hash: 69b1c94ce1db891347f28856e27f0d630b1e7b3c`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 701942, Version Hash: 76925930076435bbde2a0ef2d59d46e4f9913f72`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701937";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "701942";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3436,7 +3436,7 @@ let sm = (0, rn.Fe)({
     sg = (0, rn.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(986483),
+                n.e(534598),
                 n.e(387671),
                 n.e(135338),
                 n.e(275967),
@@ -3444,9 +3444,10 @@ let sm = (0, rn.Fe)({
                 n.e(26843),
                 n.e(973610),
                 n.e(779899),
+                n.e(779463),
                 n.e(999045),
-            ]).then(n.bind(n, 829871)),
-        webpackId: 829871,
+            ]).then(n.bind(n, 416563)),
+        webpackId: 416563,
         name: "ConjureTitleBarButton",
     }),
     sT = (0, rn.Fe)({
@@ -4170,7 +4171,6 @@ let sm = (0, rn.Fe)({
                 n.e(338601),
                 n.e(745267),
                 n.e(626198),
-                n.e(414712),
                 n.e(258709),
                 n.e(536973),
                 n.e(603303),
@@ -17754,7 +17754,7 @@ let mr = "isHideDevBanner",
                     className: t_()(mi.Wz, mi.mr),
                     children: [
                         (0, D.jsx)(mn, { className: mi.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701937" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "701942" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -22046,7 +22046,6 @@ let ND = (0, t$.Fe)({
                 n.e(363430),
                 n.e(241232),
                 n.e(626198),
-                n.e(414712),
                 n.e(308674),
                 n.e(127671),
                 n.e(469853),
@@ -26287,7 +26286,6 @@ let ND = (0, t$.Fe)({
                     n.e(411353),
                     n.e(745267),
                     n.e(626198),
-                    n.e(414712),
                     n.e(440963),
                     n.e(258709),
                     n.e(536973),
@@ -48622,7 +48620,6 @@ let x$ = (0, t$.Fe)({
             n.e(338601),
             n.e(745267),
             n.e(626198),
-            n.e(414712),
             n.e(258709),
             n.e(536973),
             n.e(603303),
@@ -48907,6 +48904,7 @@ let x$ = (0, t$.Fe)({
             n.e(165908),
             n.e(759174),
             n.e(528916),
+            n.e(414712),
             n.e(637479),
             n.e(181162),
             n.e(408329),
@@ -49074,8 +49072,8 @@ let x$ = (0, t$.Fe)({
             n.e(483102),
             n.e(237946),
             n.e(704457),
-            n.e(210034),
             n.e(611922),
+            n.e(210034),
             n.e(580890),
             n.e(621158),
             n.e(902552),
@@ -51626,7 +51624,6 @@ let Fy = (0, rn.Fe)({
                 n.e(411353),
                 n.e(745267),
                 n.e(626198),
-                n.e(414712),
                 n.e(440963),
                 n.e(258709),
                 n.e(536973),

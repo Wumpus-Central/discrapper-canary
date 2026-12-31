@@ -558,8 +558,8 @@ var e3 = n(455234),
     e9 = n(734057),
     e7 = n(607567),
     e5 = n(403362),
-    e4 = n(996439),
-    e8 = n(661191),
+    e8 = n(996439),
+    e4 = n(661191),
     te = n(63995),
     tt = n(597886);
 function tn(e) {
@@ -1038,8 +1038,8 @@ var t1 = n(806163),
     t9 = n(722701),
     t7 = n(811587),
     t5 = n(731084),
-    t4 = n(966507),
-    t8 = n(723678),
+    t8 = n(966507),
+    t4 = n(723678),
     ne = n(649361),
     nt = n(751841),
     nn = n(381991),
@@ -1077,7 +1077,7 @@ function np(e) {
                     }),
                     [e],
                 ),
-                o = (0, t4.A)(i),
+                o = (0, t8.A)(i),
                 d = t?.text ?? "",
                 c = a.useMemo(
                     () =>
@@ -1149,9 +1149,9 @@ let nC = a.memo(function (e) {
         d = (0, nl.yX)(o),
         u = "working" === d,
         h = "unread" === d && !s,
-        g = (0, t8.Ay)(o, i, { subscribePresence: !0 }),
-        m = (0, t8.aj)(g),
-        p = (0, t8.xU)(g),
+        g = (0, t4.Ay)(o, i, { subscribePresence: !0 }),
+        m = (0, t4.aj)(g),
+        p = (0, t4.xU)(g),
         { role: A, ...C } = (0, c.rm)(`conjure-project-${o}`),
         f = a.useRef(null),
         E = a.useCallback(() => (0, nn.A)(o, "project_list"), [o]),
@@ -1172,7 +1172,6 @@ let nC = a.memo(function (e) {
                                 n.e(443643),
                                 n.e(741111),
                                 n.e(626198),
-                                n.e(414712),
                                 n.e(127671),
                                 n.e(528384),
                                 n.e(899202),
@@ -1600,7 +1599,7 @@ function nZ(e) {
             let e = nX.A.lastFetchedAt(t.id),
                 n = n$.Ay.lastMessageId(t.id, ny.P.GUILD_ONBOARDING_QUESTION);
             if (null == n) return !1;
-            let i = e8.default.extractTimestamp(n);
+            let i = e4.default.extractTimestamp(n);
             return null != e && e > i;
         }),
         h = a.useCallback(() => {
@@ -1727,12 +1726,12 @@ let n5 = a.memo(function (e) {
               ],
           });
 });
-var n4 = n(581925);
-function n8(e) {
+var n8 = n(581925);
+function n4(e) {
     let { guild: t, selected: n } = e;
     return (0, r.jsx)(O.G, {
         id: `official-messages-page-${t.id}`,
-        renderIcon: (e) => (0, r.jsx)(n4.StampIcon, { size: "md", color: "currentColor", className: e }),
+        renderIcon: (e) => (0, r.jsx)(n8.StampIcon, { size: "md", color: "currentColor", className: e }),
         text: k.intl.string(k.t.xHEzFh),
         selected: n,
         onClick: function () {
@@ -2243,8 +2242,8 @@ var i1 = n(824865),
     i9 = n(446600),
     i7 = n(96566),
     i5 = n(46653),
-    i4 = n(312006),
-    i8 = n(505543),
+    i8 = n(312006),
+    i4 = n(505543),
     le = n(994500),
     lt = n(875303),
     ln = n(714619);
@@ -2491,14 +2490,14 @@ function ls(e) {
         p = (0, h.bG)([tv.A], () => tv.A.isCollapsed(s.parent_id)),
         A =
             ((t = s.id),
-            (n = (0, i8.A)(t)),
+            (n = (0, i4.A)(t)),
             (i = (function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
                 return (0, h.cf)(
-                    [i4.Ay, i5.default],
+                    [i8.Ay, i5.default],
                     () => {
                         let n = i5.default.getId();
-                        return i4.Ay.getPermissionsForUser(n, e, t);
+                        return i8.Ay.getPermissionsForUser(n, e, t);
                     },
                     [e, t],
                 );
@@ -3064,8 +3063,8 @@ var lz = n(350835),
     l9 = n(26741),
     l7 = n(493819),
     l5 = n(722884),
-    l4 = n(517266),
-    l8 = n(176431);
+    l8 = n(517266),
+    l4 = n(176431);
 function se(e) {
     let { channel: t, imageUrl: i, animatedUrl: l, bannerHash: s, canModifyHangout: o } = e,
         d = (0, l2.S)(i),
@@ -3090,30 +3089,30 @@ function se(e) {
         );
     return (0, r.jsxs)("div", {
         ref: u,
-        className: l8.rs,
+        className: l4.rs,
         onContextMenu: m,
         children: [
             (0, r.jsx)("div", {
-                className: l8.ZS,
+                className: l4.ZS,
                 style: null != d ? { backgroundColor: d } : void 0,
-                children: (0, r.jsx)(l7.A, { imageUrl: i, animatedUrl: l, className: l8.Sl }),
+                children: (0, r.jsx)(l7.A, { imageUrl: i, animatedUrl: l, className: l4.Sl }),
             }),
             o
                 ? (0, r.jsxs)("div", {
-                      className: l8.n_,
+                      className: l4.n_,
                       children: [
                           (0, r.jsx)(j.m, {
-                              text: k.intl.string(l4.default.XJ4UpB),
+                              text: k.intl.string(l8.default.XJ4UpB),
                               children: (0, r.jsx)(L.D, {
-                                  className: l8.HF,
+                                  className: l4.HF,
                                   onClick: h,
                                   children: (0, r.jsx)(l0.PencilIcon, { size: "xs", color: "currentColor" }),
                               }),
                           }),
                           (0, r.jsx)(j.m, {
-                              text: k.intl.string(l4.default.XV4qT6),
+                              text: k.intl.string(l8.default.XV4qT6),
                               children: (0, r.jsx)(L.D, {
-                                  className: l8.HF,
+                                  className: l4.HF,
                                   onClick: g,
                                   children: (0, r.jsx)(l1.TrashIcon, { size: "xs", color: "currentColor" }),
                               }),
@@ -3132,16 +3131,16 @@ function st(e) {
         }, [t]);
     return (0, r.jsx)("div", {
         ref: n,
-        className: l8._o,
+        className: l4._o,
         children: (0, r.jsxs)(L.D, {
-            className: l8.hH,
+            className: l4.hH,
             onClick: i,
             children: [
                 (0, r.jsx)(l3.ImagePlusIcon, { size: "xs", color: "currentColor" }),
                 (0, r.jsx)(ek.E, {
                     variant: "body-sm/medium",
                     color: "currentColor",
-                    children: k.intl.string(l4.default.NGcIOF),
+                    children: k.intl.string(l8.default.NGcIOF),
                 }),
             ],
         }),
@@ -4065,7 +4064,7 @@ class sC extends a.PureComponent {
                     return (0, r.jsx)(W, { guildId: i.id, selected: s === V.VV.GAME_SERVERS }, t$.n.GAME_SERVERS_EMPTY);
                 case t$.n.GUILD_OFFICIAL_MESSAGES:
                     return (0, r.jsx)(
-                        n8,
+                        n4,
                         { guild: i, selected: s === V.VV.GUILD_OFFICIAL_MESSAGES },
                         t$.n.GUILD_OFFICIAL_MESSAGES,
                     );
@@ -4414,7 +4413,7 @@ let sf = (e) => {
                 let t;
                 return [
                     (t = (0, e6.ai)(e)
-                        ? e8.default
+                        ? e4.default
                               .keys(e2.A.getFavoriteChannels())
                               .map((e) => e9.A.getChannel(e))
                               .filter(e5.Vq)
@@ -4430,7 +4429,7 @@ let sf = (e) => {
                 ];
             },
             [e],
-            e4.D,
+            e8.D,
         );
         return t;
     })(t);

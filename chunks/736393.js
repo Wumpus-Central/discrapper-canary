@@ -1,123 +1,120 @@
-var a = s(477900);
-s(582128);
-var i = s(646514),
-    t = s(534514),
-    n = s(834730),
-    d = s(20742),
-    r = s(628284),
-    c = s(289873),
-    o = s(285796),
-    u = s(43990),
-    x = s(845079),
-    m = s(871643);
-s.d(
-    l,
+var l = a(477900);
+a(582128);
+var t = a(646514),
+    i = a(20742),
+    c = a(534514),
+    r = a(834730),
+    n = a(628284),
+    d = a(289873),
+    o = a(285796),
+    x = a(43990),
+    m = a(845079),
+    u = a(871643);
+a.d(
+    e,
     {},
     {
-        A: function (e) {
-            let { project: l, title: s, subtitle: h, steps: p, error: v, actions: j, cardRef: b } = e;
-            return (0, a.jsxs)("div", {
-                ref: b,
-                className: m.Nr,
+        A: function (s) {
+            let { project: e, title: a, subtitle: h, steps: p, error: j, actions: v, cardRef: N } = s;
+            return (0, l.jsxs)("div", {
+                ref: N,
+                className: u.Nr,
                 children: [
-                    (0, a.jsxs)("div", {
-                        className: m.wx,
+                    (0, l.jsxs)("div", {
+                        className: u.mY,
+                        children: [(0, l.jsx)(m.A, { project: e, size: "card" }), (0, l.jsx)(i.s_, {})],
+                    }),
+                    (0, l.jsxs)("div", {
+                        className: u.R_,
                         children: [
-                            (0, a.jsx)(x.A, { project: l, size: "list" }),
-                            (0, a.jsxs)("div", {
-                                className: m.R_,
-                                children: [
-                                    (0, a.jsx)(t.D, {
-                                        variant: "heading-md/semibold",
-                                        color: "text-strong",
-                                        className: m.DD,
-                                        children: s,
-                                    }),
-                                    (0, a.jsx)(n.E, { variant: "body-sm/normal", color: "text-subtle", children: h }),
-                                ],
+                            (0, l.jsx)(c.D, {
+                                variant: "heading-lg/semibold",
+                                color: "text-strong",
+                                className: u.DD,
+                                children: a,
                             }),
-                            (0, a.jsx)(d.s_, {}),
+                            (0, l.jsx)(r.E, { variant: "body-sm/normal", color: "text-subtle", children: h }),
                         ],
                     }),
-                    (0, a.jsx)("ol", {
-                        className: m.Ci,
+                    (0, l.jsx)("ol", {
+                        className: u.Ci,
                         "aria-live": "polite",
-                        children: p.map((e) =>
-                            (0, a.jsxs)(
+                        children: p.map((s) =>
+                            (0, l.jsxs)(
                                 "li",
                                 {
-                                    className: m.PM,
+                                    className: u.PM,
                                     children: [
-                                        (0, a.jsx)("span", {
-                                            className: m.ap,
+                                        (0, l.jsx)("span", {
+                                            className: u.ap,
                                             "aria-hidden": !0,
                                             children:
-                                                "done" === e.status
-                                                    ? (0, a.jsx)("span", {
-                                                          className: m.bZ,
-                                                          children: (0, a.jsx)(r.CircleCheckIcon, {
+                                                "done" === s.status
+                                                    ? (0, l.jsx)("span", {
+                                                          className: u.bZ,
+                                                          children: (0, l.jsx)(n.CircleCheckIcon, {
                                                               size: "xs",
-                                                              color: i.A.colors.ICON_FEEDBACK_POSITIVE,
+                                                              color: t.A.colors.ICON_FEEDBACK_POSITIVE,
                                                           }),
                                                       })
-                                                    : "active" === e.status
-                                                      ? (0, a.jsx)(c.y, {
-                                                            type: c.t.SPINNING_CIRCLE_SIMPLE,
-                                                            className: m.u1,
-                                                            itemClassName: m.pu,
+                                                    : "active" === s.status
+                                                      ? (0, l.jsx)(d.y, {
+                                                            type: d.t.SPINNING_CIRCLE_SIMPLE,
+                                                            className: u.u1,
+                                                            itemClassName: u.pu,
                                                         })
-                                                      : "failed" === e.status
-                                                        ? (0, a.jsx)(o.CircleXIcon, {
+                                                      : "failed" === s.status
+                                                        ? (0, l.jsx)(o.CircleXIcon, {
                                                               size: "xs",
-                                                              color: i.A.colors.ICON_FEEDBACK_CRITICAL,
+                                                              color: t.A.colors.ICON_FEEDBACK_CRITICAL,
                                                           })
-                                                        : (0, a.jsx)("span", { className: m.hd }),
+                                                        : (0, l.jsx)("span", { className: u.hd }),
                                         }),
-                                        (0, a.jsxs)("div", {
-                                            className: m.uw,
+                                        (0, l.jsxs)("div", {
+                                            className: u.uw,
                                             children: [
-                                                (0, a.jsx)(n.E, {
+                                                (0, l.jsx)(r.E, {
                                                     variant:
-                                                        "active" === e.status ? "body-sm/semibold" : "body-sm/medium",
+                                                        "active" === s.status ? "body-sm/semibold" : "body-sm/medium",
                                                     color:
-                                                        "pending" === e.status
+                                                        "pending" === s.status
                                                             ? "text-muted"
-                                                            : "failed" === e.status
+                                                            : "failed" === s.status
                                                               ? "text-feedback-critical"
                                                               : "text-strong",
-                                                    children: e.label,
+                                                    children: s.label,
                                                 }),
-                                                null != e.detail
-                                                    ? (0, a.jsx)(n.E, {
+                                                null != s.detail
+                                                    ? (0, l.jsx)(r.E, {
                                                           variant: "body-xs/normal",
                                                           color: "text-subtle",
-                                                          children: e.detail,
+                                                          children: s.detail,
                                                       })
                                                     : null,
                                             ],
                                         }),
                                     ],
                                 },
-                                e.id,
+                                s.id,
                             ),
                         ),
                     }),
-                    null != v
-                        ? (0, a.jsx)(n.E, {
+                    null != j
+                        ? (0, l.jsx)(r.E, {
                               variant: "body-sm/normal",
                               color: "text-feedback-critical",
                               role: "alert",
-                              children: v,
+                              children: j,
                           })
                         : null,
-                    null != j && j.length > 0
-                        ? (0, a.jsx)("div", {
-                              className: m.o1,
-                              children: j.map((e) =>
-                                  (0, a.jsx)(
-                                      u.$,
-                                      { size: "sm", variant: e.variant, text: e.text, onClick: e.onClick },
-                                      e.text,
+                    null != v && v.length > 0
+                        ? (0, l.jsx)("div", {
+                              className: u.o1,
+                              children: v.map((s) =>
+                                  (0, l.jsx)(
+                                      x.$,
+                                      { size: "sm", variant: s.variant, text: s.text, onClick: s.onClick },
+                                      s.text,
                                   ),
                               ),
                           })

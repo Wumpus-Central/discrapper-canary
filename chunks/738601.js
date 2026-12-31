@@ -4,25 +4,26 @@ var i = e(582128),
     l = e(217366),
     o = e(245179),
     s = e(404373),
-    a = e(277867),
-    p = e(260498),
+    p = e(277867),
+    a = e(260498),
     c = e(189714),
-    A = e(722701);
-let d = [p.Ay, o.A, A.A, l.Ay, u.A];
-function g(t) {
+    A = e(722701),
+    g = e(894443);
+let d = [a.Ay, o.A, A.A, g.A, l.Ay, u.A];
+function h(t) {
     return A.A.getPublishStatus(t)?.publishing === !0;
 }
-function h(t) {
-    if (o.A.isThinking(t)) return !0;
-    if (!p.Ay.isProjectRunning(t)) return !1;
-    let r = p.Ay.getProject(t);
-    return null != r && p.Ay.isRailProject(r);
+function y(t) {
+    if (o.A.isThinking(t) || g.A.isCopying(t)) return !0;
+    if (!a.Ay.isProjectRunning(t)) return !1;
+    let r = a.Ay.getProject(t);
+    return null != r && a.Ay.isRailProject(r);
 }
 function f(t) {
     let r = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-    return p.Ay.isProjectDeleting(t) || (0, c.j)(u.A.settings, t)
+    return a.Ay.isProjectDeleting(t) || (0, c.j)(u.A.settings, t)
         ? null
-        : h(t) || g(t)
+        : y(t) || h(t)
           ? "working"
           : (0, s.tz)(t)
             ? "unread"
@@ -37,17 +38,17 @@ e.d(
         AK: f,
         Nl: d,
         Uf: function (t) {
-            return p.Ay.isProjectDeleting(t) || (0, c.j)(u.A.settings, t)
-                ? a.Mr.IDLE
+            return a.Ay.isProjectDeleting(t) || (0, c.j)(u.A.settings, t)
+                ? p.Mr.IDLE
                 : (0, s.tz)(t)
                   ? (0, s.xp)(t) > 0
-                      ? a.Mr.NEEDS_INPUT
-                      : a.Mr.UNREAD
-                  : h(t) || g(t)
-                    ? a.Mr.WORKING
-                    : a.Mr.IDLE;
+                      ? p.Mr.NEEDS_INPUT
+                      : p.Mr.UNREAD
+                  : y(t) || h(t)
+                    ? p.Mr.WORKING
+                    : p.Mr.IDLE;
         },
-        pP: h,
+        pP: y,
         yX: function (t) {
             let [r, e] = i.useState(!1),
                 u = (0, n.bG)(d, () => f(t, r), [t, r]);
