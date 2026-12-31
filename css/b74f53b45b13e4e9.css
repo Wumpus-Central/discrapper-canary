@@ -7,12 +7,11 @@
     box-sizing: border-box;
     color: var(--text-default);
     display: inline-flex;
-    gap: var(--space-6);
     height: var(--space-32);
-    max-width: 240px;
-    padding-block: var(--space-0);
-    padding-inline: var(--space-6) var(--space-10);
-    transition: background-color .12s ease, border-color .12s ease
+    justify-content: center;
+    padding: var(--space-0);
+    transition: background-color .12s ease, border-color .12s ease;
+    width: var(--space-32)
 }
 
 .button_voyE7A:hover {
@@ -26,7 +25,19 @@
 }
 
 .buttonSolid_voyE7A {
+    background: transparent;
+    border-color: transparent;
     box-shadow: none
+}
+
+.buttonSolid_voyE7A:hover {
+    background: var(--interactive-background-hover);
+    border-color: transparent
+}
+
+.buttonSolid_voyE7A.buttonSelected_voyE7A {
+    background: var(--background-mod-normal);
+    border-color: transparent
 }
 
 .avatarWrap_voyE7A {
@@ -45,6 +56,10 @@
     inset-inline-end: var(--space-0);
     position: absolute;
     width: var(--space-8)
+}
+
+.buttonSolid_voyE7A .dot_voyE7A {
+    border-color: var(--background-base-lower)
 }
 
 .full-motion .dotPulse_voyE7A {
@@ -69,23 +84,6 @@
     .dotPulse_voyE7A {
         animation: none
     }
-}
-
-.label_voyE7A {
-    align-items: baseline;
-    display: flex;
-    flex: 1 1 auto;
-    gap: var(--space-4);
-    min-width: 0
-}
-
-.verb_voyE7A {
-    flex-shrink: 0
-}
-
-.summary_voyE7A {
-    flex: 1 1 auto;
-    min-width: 0
 }
 
 .bar_KUyZhJ {
@@ -144,4 +142,11 @@
     gap: var(--space-4)
 }
 
-/*# sourceMappingURL=6ea7757218a24f53.css.map*/
+.divider_KUyZhJ {
+    background: var(--border-subtle);
+    flex: 0 0 auto;
+    height: var(--space-16);
+    width: 1px
+}
+
+/*# sourceMappingURL=b74f53b45b13e4e9.css.map*/

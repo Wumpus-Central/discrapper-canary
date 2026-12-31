@@ -17,8 +17,8 @@ var n = l(477900),
     x = l(770689),
     v = l(53257),
     j = l(946356),
-    I = l(282197),
-    y = l(351638),
+    y = l(282197),
+    I = l(351638),
     b = l(753713),
     _ = l(421682),
     C = l(998218),
@@ -28,25 +28,25 @@ var n = l(477900),
     S = l(260498),
     T = l(951178),
     R = l(29630),
-    G = l(73153),
-    O = l(165610),
-    U = l(917550),
-    w = l(215380),
-    z = l(146587),
-    M = l(281538);
+    O = l(73153),
+    U = l(165610),
+    w = l(917550),
+    G = l(215380),
+    M = l(146587),
+    z = l(281538);
 function $(e) {
-    let { projectId: t, user: l, activity: $, isSelf: L, previewApplicationId: k, previewFrameId: W, onClose: D } = e;
+    let { projectId: t, user: l, activity: $, isSelf: L, previewApplicationId: k, previewFrameId: D, onClose: K } = e;
     (0, N.A)(t);
-    let [K, F] = r.useState(!1),
-        q = (0, i.bG)([S.Ay], () => S.Ay.getProject(t), [t]),
-        J = k ?? q?.preview_application_id ?? q?.application_id ?? null,
-        Y = (0, i.bG)([m.A], () => (null != J ? m.A.getApplication(J) : void 0), [J]),
+    let [W, F] = r.useState(!1),
+        J = (0, i.bG)([S.Ay], () => S.Ay.getProject(t), [t]),
+        Y = k ?? J?.preview_application_id ?? J?.application_id ?? null,
+        q = (0, i.bG)([m.A], () => (null != Y ? m.A.getApplication(Y) : void 0), [Y]),
         H = (0, i.bG)([E.A], () => E.A.isPaused(t), [t]),
-        V = null != J ? (0, P.NB)(J) : void 0,
-        X = W ?? V?.id ?? null,
-        Z = !H && null != J && null != X,
+        V = null != Y ? (0, P.NB)(Y) : void 0,
+        X = D ?? V?.id ?? null,
+        Z = !H && null != Y && null != X,
         B = (0, x.A)($),
-        { largeImage: Q, smallImage: ee } = (0, A.XN)($, Y, "user_profile_activity_card"),
+        { largeImage: Q, smallImage: ee } = (0, A.XN)($, q, "user_profile_activity_card"),
         et = (0, R.XC)($),
         el = (0, R.iA)($),
         en = (0, R.aw)($),
@@ -60,54 +60,54 @@ function $(e) {
         ec = ea ? $.state : $.assets?.large_text,
         ef = ea ? $.state_url : $.assets?.large_url,
         ep = ea && !(0, f.A)($) && null != $.party,
-        em = z.intl.string(null != q && (0, T.pL)(q) ? w.default.IFjh8n : w.default.Dr7eiy),
+        em = M.intl.string(null != J && (0, T.pL)(J) ? G.default.IFjh8n : G.default.Dr7eiy),
         eA = r.useCallback(() => {
-            null != J &&
+            null != Y &&
                 null != el &&
                 (function (e) {
                     let { applicationId: t, secret: l, frameId: n } = e,
                         r = (0, P.Rc)(t),
-                        i = n ?? ((0, O.x1)(r) ? r.id : null);
+                        i = n ?? ((0, U.x1)(r) ? r.id : null);
                     return (
                         null != i &&
-                        (G.h.dispatch({
+                        (O.h.dispatch({
                             type: "ACTIVITY_JOIN",
                             applicationId: t,
                             parentApplicationId: null,
                             frameId: i,
                             secret: l,
-                            intent: U.W.PLAY,
+                            intent: w.W.PLAY,
                             embedded: !0,
                         }),
                         !0)
                     );
-                })({ applicationId: J, secret: el, frameId: X }) &&
-                (F(!0), D?.());
-        }, [el, D, J, X]);
+                })({ applicationId: Y, secret: el, frameId: X }) &&
+                (F(!0), K?.());
+        }, [el, K, Y, X]);
     return (0, n.jsx)("article", {
-        "aria-label": z.intl.string(w.default.zqACp5),
+        "aria-label": M.intl.string(G.default.zqACp5),
         children: (0, n.jsxs)(j.A.Overlay, {
-            className: M.Nr,
+            className: z.Nr,
             children: [
-                (0, n.jsx)(y.A, {
+                (0, n.jsx)(I.A, {
                     text: B.text,
                     tags: (0, n.jsx)(a.E, {
                         tag: "span",
                         variant: "body-xs/medium",
                         color: "text-muted",
-                        className: M.jv,
-                        children: z.intl.string(w.default["2T2jB8"]),
+                        className: z.jv,
+                        children: M.intl.string(G.default["2T2jB8"]),
                     }),
                 }),
                 (0, n.jsxs)("div", {
-                    className: M.Qs,
+                    className: z.Qs,
                     children: [
-                        (0, n.jsx)(h.d, { image: Q, smallImage: ee, size: h.w.SIZE_60, className: M.Sl }),
+                        (0, n.jsx)(h.d, { image: Q, smallImage: ee, size: h.w.SIZE_60, className: z.Sl }),
                         (0, n.jsxs)("div", {
-                            className: M.zH,
+                            className: z.zH,
                             children: [
                                 (0, n.jsxs)("div", {
-                                    className: M.er,
+                                    className: z.er,
                                     children: [
                                         (0, n.jsx)(g.O, {
                                             href: eu,
@@ -132,7 +132,7 @@ function $(e) {
                                         ep || ((null == ec || "" === ec) && null == et)
                                             ? null
                                             : (0, n.jsxs)("div", {
-                                                  className: M.G1,
+                                                  className: z.G1,
                                                   children: [
                                                       null != ec && "" !== ec
                                                           ? (0, n.jsx)(g.O, {
@@ -157,7 +157,7 @@ function $(e) {
                                               }),
                                     ],
                                 }),
-                                (0, n.jsx)(I.A, { user: l, activity: $, className: M.jp }),
+                                (0, n.jsx)(y.A, { user: l, activity: $, className: z.jp }),
                             ],
                         }),
                     ],
@@ -165,7 +165,7 @@ function $(e) {
                 (0, v.A)($) ? (0, n.jsx)(b.A, { start: $.timestamps.start, end: $.timestamps.end }) : null,
                 er.length > 0
                     ? (0, n.jsx)("div", {
-                          className: M.o1,
+                          className: z.o1,
                           children: er.map((e, t) => {
                               let l = ei[t];
                               return (0, n.jsx)(
@@ -192,10 +192,10 @@ function $(e) {
                       })
                     : en
                       ? (0, n.jsx)("div", {
-                            className: M.o1,
+                            className: z.o1,
                             children: L
                                 ? (0, n.jsx)(o.m, {
-                                      text: z.intl.string(w.default.zzvhcG),
+                                      text: M.intl.string(G.default.zzvhcG),
                                       position: "top",
                                       asContainer: !0,
                                       ariaHidden: !0,
@@ -204,13 +204,13 @@ function $(e) {
                                           size: "sm",
                                           fullWidth: !0,
                                           icon: c.DoorEnterIcon,
-                                          text: z.intl.string(w.default.RCAaRG),
+                                          text: M.intl.string(G.default.RCAaRG),
                                           disabled: !0,
                                       }),
                                   })
                                 : null != el
                                   ? (0, n.jsx)(o.m, {
-                                        text: Z ? null : z.intl.string(w.default.WWGzqz),
+                                        text: Z ? null : M.intl.string(G.default.y6yM5N),
                                         position: "top",
                                         asContainer: !Z,
                                         ariaHidden: !0,
@@ -219,7 +219,7 @@ function $(e) {
                                             size: "sm",
                                             fullWidth: !0,
                                             icon: c.DoorEnterIcon,
-                                            text: z.intl.string(K ? w.default.MqK4L0 : w.default.RCAaRG),
+                                            text: M.intl.string(W ? G.default.MqK4L0 : G.default.RCAaRG),
                                             disabled: !Z,
                                             onClick: eA,
                                         }),
