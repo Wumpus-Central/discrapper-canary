@@ -30,7 +30,7 @@ function D(e) {
         binds: ["esc", "shift+pagedown"],
         comboKeysBindGlobal: !0,
         action(t) {
-            if (y.A.isElementFullScreen()) return !1;
+            if (y.A.isElementFullScreen()) return;
             if (L._.hasSubscribers(b.jej.CALL_DECLINE)) return (L._.dispatch(b.jej.CALL_DECLINE), !1);
             if (R.A.close()) return !1;
             if (L._.hasSubscribers(b.jej.MEDIA_MODAL_CLOSE)) return (L._.dispatch(b.jej.MEDIA_MODAL_CLOSE), !1);
