@@ -1,21 +1,21 @@
-var r = l(582128),
-    n = l(770178),
-    s = l(611136);
-let t = { 1: s.Bp, 2: s.II, 3: s.B6, 4: s.IX, 5: s.Bj };
+var i = l(582128),
+    s = l(770178),
+    n = l(611136);
+let r = { 1: n.Bp, 2: n.II, 3: n.B6, 4: n.IX, 5: n.Bj };
 l.d(
-    a,
+    e,
     {},
     {
         A: function () {
-            let [e, a] = r.useState(3),
-                l = r.useCallback((e) => {
+            let [t, e] = i.useState(4),
+                l = i.useCallback((t) => {
                     var l;
-                    return a((l = e.contentRect.width) >= 720 ? 3 : l >= 480 ? 2 : 1);
+                    return e((l = t.contentRect.width) >= 1600 ? 5 : l >= 1200 ? 4 : l >= 900 ? 3 : l >= 560 ? 2 : 1);
                 }, []);
-            return { ref: (0, n.w)(l, [], { fireOnMount: !0 }), columns: e };
+            return { ref: (0, s.w)(l, [], { fireOnMount: !0 }), columns: t };
         },
-        o: function (e) {
-            return t[e];
+        o: function (t) {
+            return r[t];
         },
     },
 );

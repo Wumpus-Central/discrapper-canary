@@ -325,7 +325,9 @@
 
 .gridCoverImage_aJHRQn {
     aspect-ratio: 250/140;
-    border-radius: var(--radius-sm)
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box
 }
 
 .gridCard_aJHRQn:has(.rowNavigable_aJHRQn:focus-visible),
@@ -437,4 +439,4 @@
     transition: none
 }
 
-/*# sourceMappingURL=836ffb90f6ace639.css.map*/
+/*# sourceMappingURL=30fccf0695a601f7.css.map*/

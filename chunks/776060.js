@@ -1,143 +1,145 @@
-var n = s(477900),
-    r = s(582128),
-    l = s(503698),
-    a = s.n(l),
-    i = s(900797),
-    d = s(847374),
-    c = s(939249),
-    o = s(834730),
-    u = s(763175),
-    f = s(51620),
-    m = s(366010),
-    x = s(38021),
-    h = s(971197),
-    g = s(313537),
-    p = s(602991),
-    j = s(459501),
-    v = s(655819),
-    A = s(322303),
-    y = s(215380),
-    b = s(146587),
-    N = s(269392),
-    C = s(443884);
+var l = n(477900),
+    r = n(582128),
+    s = n(503698),
+    a = n.n(s),
+    i = n(900797),
+    d = n(847374),
+    o = n(939249),
+    c = n(834730),
+    u = n(763175),
+    m = n(51620),
+    f = n(366010),
+    h = n(38021),
+    x = n(971197),
+    g = n(313537),
+    p = n(602991),
+    j = n(459501),
+    v = n(655819),
+    A = n(322303),
+    y = n(215380),
+    N = n(146587),
+    C = n(269392),
+    b = n(443884);
 function E(e) {
-    let { expanded: t, remainingCount: s, onClick: r, buttonRef: l } = e,
-        a = t ? i.ChevronSmallUpIcon : d.ChevronSmallDownIcon;
-    return (0, n.jsxs)("div", {
-        className: C.oU,
+    let { expanded: t, remainingCount: n, onClick: r, buttonRef: s } = e,
+        u = t ? i.ChevronSmallUpIcon : d.ChevronSmallDownIcon;
+    return (0, l.jsxs)("div", {
+        className: b.oU,
         children: [
-            (0, n.jsx)("span", { className: C.Du, "aria-hidden": !0 }),
-            (0, n.jsxs)(c.D, {
-                innerRef: l,
-                className: C.dO,
+            (0, l.jsx)("span", { className: a()(b.Du, b.lA), "aria-hidden": !0 }),
+            (0, l.jsxs)(o.D, {
+                innerRef: s,
+                className: b.dO,
                 "aria-expanded": t,
                 onClick: r,
                 children: [
-                    (0, n.jsx)(o.E, {
+                    (0, l.jsx)(c.E, {
                         tag: "span",
                         variant: "body-xs/normal",
                         color: "none",
                         children: t
-                            ? b.intl.string(y.default.K9LBt7)
-                            : b.intl.formatToPlainString(y.default.H1CSdl, { count: s }),
+                            ? N.intl.string(y.default.K9LBt7)
+                            : N.intl.formatToPlainString(y.default.H1CSdl, { count: n }),
                     }),
-                    (0, n.jsx)(a, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
+                    (0, l.jsx)(u, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
                 ],
             }),
-            (0, n.jsx)("span", { className: C.Du, "aria-hidden": !0 }),
+            (0, l.jsx)("span", { className: a()(b.Du, b.Mj), "aria-hidden": !0 }),
         ],
     });
 }
 function w(e) {
-    let { expanded: t, count: s, onClick: r, buttonRef: l } = e,
-        i = t ? u.ArrowLargeUpIcon : f.ArrowLargeDownIcon,
-        d = (0, m.q)((0, x.wR)().theme);
-    return (0, n.jsxs)(c.D, {
-        innerRef: l,
-        className: a()(C.lX, { [C._k]: d }),
+    let { expanded: t, count: n, onClick: r, buttonRef: s } = e,
+        i = t ? u.ArrowLargeUpIcon : m.ArrowLargeDownIcon,
+        d = (0, f.q)((0, h.wR)().theme);
+    return (0, l.jsxs)(o.D, {
+        innerRef: s,
+        className: a()(b.lX, { [b._k]: d }),
         "aria-expanded": t,
         onClick: r,
         children: [
-            (0, n.jsx)("span", {
-                className: C.Mu,
-                children: (0, n.jsx)(i, { size: "refresh_sm", color: "currentColor" }),
+            (0, l.jsx)("span", {
+                className: b.Mu,
+                children: (0, l.jsx)(i, { size: "refresh_sm", color: "currentColor" }),
             }),
-            (0, n.jsx)(o.E, {
+            (0, l.jsx)(c.E, {
                 variant: "body-sm/medium",
                 color: "none",
                 children: t
-                    ? b.intl.string(y.default.K9LBt7)
-                    : b.intl.formatToPlainString(y.default["3JeZQH"], { count: s }),
+                    ? N.intl.string(y.default.K9LBt7)
+                    : N.intl.formatToPlainString(y.default["3JeZQH"], { count: n }),
             }),
         ],
     });
 }
-s.d(
+n.d(
     t,
     {},
     {
         A: function (e) {
             let {
                     title: t,
+                    subtitle: n,
                     icon: s,
-                    projects: l,
-                    guildId: i,
-                    view: d,
+                    projects: i,
+                    guildId: d,
+                    view: o,
                     columns: c,
-                    collapsible: o = !0,
-                    hideOwner: u = !1,
+                    collapsible: u = !0,
+                    hideOwner: m = !1,
                     showServer: f = !1,
                 } = e,
-                [m, x] = r.useState(!1),
-                y = r.useRef(null),
-                b = r.useRef(null),
+                [h, y] = r.useState(!1),
+                N = r.useRef(null),
                 P = r.useRef(null),
-                R = r.useCallback((e) => (0, h.D)(e, i ?? void 0, "home"), [i]),
-                D = r.useCallback((e) => (0, n.jsx)(p.S, { project: e, guildId: i ?? (0, g.fL)(e) }), [i]),
-                k = r.useCallback((e, t) => (0, p.V)(e, t, i ?? (0, g.fL)(t)), [i]),
-                _ = "grid" === d ? 2 * c : 5,
-                I = o && l.length > _,
-                S = I && !m ? l.slice(0, _) : l;
+                R = r.useRef(null),
+                D = r.useCallback((e) => (0, x.D)(e, d ?? void 0, "home"), [d]),
+                k = r.useCallback((e) => (0, l.jsx)(p.S, { project: e, guildId: d ?? (0, g.fL)(e) }), [d]),
+                I = r.useCallback((e, t) => (0, p.V)(e, t, d ?? (0, g.fL)(t)), [d]),
+                _ = "grid" === o ? 2 * c : 5,
+                S = u && i.length > _,
+                L = S && !h ? i.slice(0, _) : i;
             if (
                 (r.useLayoutEffect(() => {
-                    let e = P.current;
-                    ((P.current = null),
+                    let e = R.current;
+                    ((R.current = null),
                         "toggle" === e
-                            ? b.current?.focus()
+                            ? P.current?.focus()
                             : "firstRevealed" === e &&
-                              y.current?.children[_]?.querySelector('[role="button"], button')?.focus());
-                }, [m, _]),
-                0 === l.length)
+                              N.current?.children[_]?.querySelector('[role="button"], button')?.focus());
+                }, [h, _]),
+                0 === i.length)
             )
                 return null;
-            let L = () => {
-                    ((P.current = m ? "toggle" : "firstRevealed"), x((e) => !e));
+            let G = () => {
+                    ((R.current = h ? "toggle" : "firstRevealed"), y((e) => !e));
                 },
-                G = (0, A.o)(c);
-            return (0, n.jsx)(v.A, {
+                O = (0, A.o)(c);
+            return (0, l.jsx)(v.A, {
                 projectHeader: !0,
                 title: t,
+                subtitle: n,
                 icon: s,
-                count: l.length,
-                children: (0, n.jsxs)("div", {
-                    className: a()(C.rf, { [C.rd]: "list" === d }),
+                count: i.length,
+                children: (0, l.jsxs)("div", {
+                    className: a()(b.rf, { [b.rd]: "list" === o }),
                     children: [
-                        (0, n.jsx)(j.A, {
-                            listRef: y,
-                            view: d,
-                            className: "grid" === d ? G : N.G9,
-                            projects: S,
-                            onSelect: R,
-                            renderProjectActions: D,
-                            onProjectContextMenu: k,
-                            hideOwner: u,
+                        (0, l.jsx)(j.A, {
+                            listRef: N,
+                            view: o,
+                            className: "grid" === o ? O : C.G9,
+                            projects: L,
+                            onSelect: D,
+                            renderProjectActions: k,
+                            onProjectContextMenu: I,
+                            hideOwner: m,
                             showServer: f,
                             wide: !0,
                         }),
-                        I
-                            ? "list" === d
-                                ? (0, n.jsx)(w, { expanded: m, count: l.length, onClick: L, buttonRef: b })
-                                : (0, n.jsx)(E, { expanded: m, remainingCount: l.length - _, onClick: L, buttonRef: b })
+                        S
+                            ? "list" === o
+                                ? (0, l.jsx)(w, { expanded: h, count: i.length, onClick: G, buttonRef: P })
+                                : (0, l.jsx)(E, { expanded: h, remainingCount: i.length - _, onClick: G, buttonRef: P })
                             : null,
                     ],
                 }),

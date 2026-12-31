@@ -55,4 +55,45 @@
     margin-block: calc(var(--space-4)*-1)
 }
 
-/*# sourceMappingURL=24ce9d9b27a81dde.css.map*/
+.wrapper_ad8ori {
+    padding: var(--space-32) var(--space-8)
+}
+
+.card_ad8ori {
+    background: var(--background-surface-high);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-md);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden
+}
+
+.cardStacked_ad8ori {
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.item_ad8ori {
+    flex-direction: column;
+    gap: var(--space-16);
+    min-width: 0;
+    padding: var(--space-24)
+}
+
+.icon_ad8ori,
+.item_ad8ori {
+    display: flex
+}
+
+.icon_ad8ori {
+    color: var(--icon-strong);
+    flex: none
+}
+
+.text_ad8ori {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+/*# sourceMappingURL=ec14e5f85dec3cbe.css.map*/

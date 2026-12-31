@@ -10,7 +10,6 @@ s.exports = {
     Qs: "content_08xPzs",
     D7: "gradient_08xPzs",
     fi: "column_08xPzs",
-    yF: "divider_08xPzs",
     Tx: "headerWork_08xPzs",
     ZY: "heroTitle_08xPzs",
     pp: "workBrandRow_08xPzs",
@@ -18,7 +17,7 @@ s.exports = {
     sD: "workBrandMeta_08xPzs",
     eV: "workDescription_08xPzs",
     L5: "serverName_08xPzs",
-    h_: "description_08xPzs",
+    fd: "heroDescription_08xPzs",
     co: "projectsFetchState_08xPzs",
     C5: "inset_08xPzs",
 };

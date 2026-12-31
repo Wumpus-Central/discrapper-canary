@@ -1,133 +1,137 @@
-var t = i(477900),
-    n = i(582128),
-    l = i(503698),
-    r = i.n(l),
-    a = i(866665),
-    d = i(939249),
-    c = i(481901),
-    o = i(115723),
-    u = i(683438);
-if (221552 == i.j) var m = i(834730);
-var x = i(971197),
-    h = i(218866),
-    j = i(631631),
-    g = i(776060),
-    v = i(79918),
-    f = i(215380),
-    p = i(146587),
-    N = i(879330);
-function b(e) {
-    let { icon: s, label: i, pressed: n, onClick: l } = e;
-    return (0, t.jsx)(a.m, {
-        text: i,
+var i = l(477900),
+    s = l(582128),
+    n = l(503698),
+    r = l.n(n),
+    a = l(855986),
+    d = l(866665),
+    o = l(939249),
+    u = l(481901),
+    c = l(115723),
+    m = l(683438);
+if (221552 == l.j) var g = l(834730);
+var f = l(71393),
+    p = l(971197),
+    h = l(218866),
+    b = l(776060),
+    y = l(79918),
+    j = l(215380),
+    x = l(146587),
+    v = l(879330);
+function P(t) {
+    let { icon: e, label: l, pressed: s, onClick: n } = t;
+    return (0, i.jsx)(d.m, {
+        text: l,
         ariaHidden: !0,
-        children: (0, t.jsx)(d.D, {
-            className: r()(N.CU, { [N.wQ]: n }),
-            "aria-label": i,
-            "aria-pressed": n,
-            onClick: l,
-            children: (0, t.jsx)(s, { size: "refresh_sm", color: "currentColor" }),
+        children: (0, i.jsx)(o.D, {
+            className: r()(v.CU, { [v.wQ]: s }),
+            "aria-label": l,
+            "aria-pressed": s,
+            onClick: n,
+            children: (0, i.jsx)(e, { size: "refresh_sm", color: "currentColor" }),
         }),
     });
 }
-function C(e) {
-    let { view: s, onChange: i } = e;
-    return (0, t.jsxs)("div", {
-        className: N.MH,
+function w(t) {
+    let { view: e, onChange: l } = t;
+    return (0, i.jsxs)("div", {
+        className: v.MH,
         role: "group",
-        "aria-label": p.intl.string(f.default.nKIWDQ),
+        "aria-label": x.intl.string(j.default.nKIWDQ),
         children: [
-            (0, t.jsx)(b, {
-                icon: c.GridSquareIcon,
-                label: p.intl.string(f.default.jHWBqa),
-                pressed: "grid" === s,
-                onClick: () => i("grid"),
+            (0, i.jsx)(P, {
+                icon: u.GridSquareIcon,
+                label: x.intl.string(j.default.jHWBqa),
+                pressed: "grid" === e,
+                onClick: () => l("grid"),
             }),
-            (0, t.jsx)(b, {
-                icon: o.ListViewIcon,
-                label: p.intl.string(f.default.iGLR7p),
-                pressed: "list" === s,
-                onClick: () => i("list"),
+            (0, i.jsx)(P, {
+                icon: c.ListViewIcon,
+                label: x.intl.string(j.default.iGLR7p),
+                pressed: "list" === e,
+                onClick: () => l("list"),
             }),
         ],
     });
 }
-function y(e) {
-    let { query: s, onQueryChange: i, view: n, onViewChange: l } = e;
-    return (0, t.jsxs)("div", {
-        className: N.KE,
+function N(t) {
+    let { query: e, onQueryChange: l, view: s, onViewChange: n } = t;
+    return (0, i.jsxs)("div", {
+        className: v.KE,
         children: [
-            (0, t.jsx)("div", {
-                className: N.$P,
-                children: (0, t.jsx)(u.I, {
-                    query: s,
-                    onChange: i,
-                    onClear: () => i(""),
+            (0, i.jsx)("div", {
+                className: v.$P,
+                children: (0, i.jsx)(m.I, {
+                    query: e,
+                    onChange: l,
+                    onClear: () => l(""),
                     size: "sm",
-                    placeholder: p.intl.string(f.default["2y8sUh"]),
-                    "aria-label": p.intl.string(f.default["3o+t2r"]),
+                    placeholder: x.intl.string(j.default["2y8sUh"]),
+                    "aria-label": x.intl.string(j.default["3o+t2r"]),
                 }),
             }),
-            (0, t.jsx)(C, { view: n, onChange: l }),
+            (0, i.jsx)(w, { view: s, onChange: n }),
         ],
     });
 }
-let I = 221552 == i.j ? [] : null;
-i.d(
-    s,
+let I = 221552 == l.j ? [] : null;
+l.d(
+    e,
     {},
     {
-        A: function (e) {
-            let { guildId: s, participating: i, shared: l = I, columns: r } = e,
-                [a, d] = n.useState(""),
-                [c, o] = (0, v.A)(s),
-                u = (0, x.V)(),
-                b = "" !== a.trim(),
-                C = n.useMemo(() => (b ? (0, h.Z)([...i, ...l], a) : []), [b, i, l, a]);
-            return (0, t.jsxs)("div", {
-                className: N.dt,
+        A: function (t) {
+            let { guildId: e, participating: l, shared: n = I, columns: d } = t,
+                [o, u] = s.useState(""),
+                [c, m] = (0, y.A)(e),
+                P = (0, a.bG)([f.A], () => f.A.getGuild(e)?.name, [e]),
+                w = (0, p.V)(),
+                k = "" !== o.trim(),
+                A = s.useMemo(() => (k ? (0, h.Z)([...l, ...n], o) : []), [k, l, n, o]);
+            return (0, i.jsxs)("div", {
+                className: r()(v.dt, { [v.Dq]: "list" === c }),
                 children: [
-                    (0, t.jsx)(y, { query: a, onQueryChange: d, view: c, onViewChange: o }),
-                    b
-                        ? C.length > 0
-                            ? (0, t.jsx)(g.A, {
-                                  title: p.intl.string(f.default.wzcPrM),
-                                  projects: C,
-                                  guildId: s,
+                    (0, i.jsx)(N, { query: o, onQueryChange: u, view: c, onViewChange: m }),
+                    k
+                        ? A.length > 0
+                            ? (0, i.jsx)(b.A, {
+                                  title: x.intl.string(j.default.wzcPrM),
+                                  projects: A,
+                                  guildId: e,
                                   view: c,
-                                  columns: r,
+                                  columns: d,
                                   collapsible: !1,
-                                  hideOwner: u,
+                                  hideOwner: w,
                               })
-                            : (0, t.jsx)(m.E, {
+                            : (0, i.jsx)(g.E, {
                                   variant: "body-sm/normal",
                                   color: "text-subtle",
-                                  className: N.kc,
-                                  children: p.intl.string(f.default.X37fkR),
+                                  className: v.kc,
+                                  children: x.intl.string(j.default.X37fkR),
                               })
-                        : (0, t.jsxs)(t.Fragment, {
+                        : (0, i.jsxs)(i.Fragment, {
                               children: [
-                                  (0, t.jsx)(g.A, {
-                                      title: (0, j.x)(s),
-                                      projects: i,
-                                      guildId: s,
-                                      view: c,
-                                      columns: r,
-                                      hideOwner: u,
-                                  }),
-                                  (0, t.jsx)(g.A, {
-                                      title: p.intl.string(f.default["0A2hXa"]),
+                                  (0, i.jsx)(b.A, {
+                                      title: x.intl.string(j.default.ewtlbC),
+                                      subtitle: P,
                                       projects: l,
-                                      guildId: s,
+                                      guildId: e,
                                       view: c,
-                                      columns: r,
-                                      hideOwner: u,
+                                      columns: d,
+                                      hideOwner: w,
+                                  }),
+                                  (0, i.jsx)(b.A, {
+                                      title: x.intl.string(j.default.hYZFbv),
+                                      subtitle: P,
+                                      projects: n,
+                                      guildId: e,
+                                      view: c,
+                                      columns: d,
+                                      hideOwner: w,
                                   }),
                               ],
                           }),
                 ],
             });
         },
-        b: y,
+        b: N,
     },
 );

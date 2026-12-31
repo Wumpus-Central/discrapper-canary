@@ -418,7 +418,6 @@
     display: flex;
     flex: 0 0 auto;
     height: 1lh;
-    margin-block-start: calc(var(--space-4)*-1);
     opacity: 0
 }
 
@@ -670,4 +669,4 @@
     list-style-type: disc
 }
 
-/*# sourceMappingURL=78ac94fd70408a65.css.map*/
+/*# sourceMappingURL=6ab35af8b328115c.css.map*/

@@ -3,6 +3,8 @@ k.exports = {
     bG: "interactive_SkDWjH",
     ho: "open_SkDWjH",
     Kk: "icon_SkDWjH",
+    u7: "triggerPersonalIcon_SkDWjH",
+    ai: "chevron_SkDWjH",
     Pf: "label_SkDWjH",
     nd: "panel_SkDWjH",
     $P: "search_SkDWjH",
