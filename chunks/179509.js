@@ -1,4 +1,4 @@
-(n.d(t, { A: () => z, b: () => F }), n(30146), n(321073), n(134528), n(947204), n(667532), n(775443));
+(n.d(t, { A: () => X, b: () => F }), n(30146), n(321073), n(134528), n(947204), n(667532), n(775443));
 var i = n(855986),
     r = n(73153),
     a = n(260498),
@@ -271,11 +271,17 @@ function K(e, t, n) {
     return -1 !== r && !!(0, d.BL)(i[r]) && (N.set(e, { turnId: t, replayed: n }), !0);
 }
 function $(e) {
+    let t = E.get(e);
+    if (null == t) return !1;
+    let n = (0, o.iW)("assistant", "");
+    return ((n.finished = !0), (n.finished_at = Date.now()), (n.interrupted = !0), E.set(e, [...t, n]), !0);
+}
+function z(e) {
     let { projectId: t, body: n, nonce: i } = e;
     if (null == i || i <= (m.get(t)?.nonce ?? 0)) return !1;
     m.set(t, { text: n, nonce: i });
 }
-let z = new G(r.h, {
+let X = new G(r.h, {
     LOGOUT: function () {
         if (
             0 === E.size &&
@@ -542,13 +548,13 @@ let z = new G(r.h, {
         );
     },
     CONJURE_CHAT_TURN_FINISHED: function (e) {
-        let { projectId: t, summary: n, turnId: i, awaitsRelease: r, discardSetupRequest: a } = e,
-            s = E.get(t);
-        (null != s &&
-            (a || s.some((e) => null != e.disposition)) &&
+        let { projectId: t, summary: n, turnId: i, awaitsRelease: r, discardSetupRequest: a, interrupted: s } = e,
+            l = E.get(t);
+        (null != l &&
+            (a || l.some((e) => null != e.disposition)) &&
             E.set(
                 t,
-                s.map((e) => {
+                l.map((e) => {
                     if (a && null != i && (0, d.s3)(e, i))
                         return { ...e, secretRequest: void 0, settingsRequest: void 0, awaitingUser: void 0 };
                     if (null == e.disposition) return e;
@@ -567,6 +573,7 @@ let z = new G(r.h, {
             M(t) ? null != i && T.get(t)?.turnId === i && T.delete(t) : (p.delete(t), g.delete(t), T.delete(t)),
             S.delete(t),
             !0 === r && null != i && K(t, i, !1),
+            !0 === s && $(t),
             U(t));
     },
     CONJURE_CHAT_TURN_FINISHING: function (e) {
@@ -593,14 +600,11 @@ let z = new G(r.h, {
                 return !1;
             })(r, i.replayed),
             l = V(r);
-        (a && l.push((0, o.iW)("assistant", "")), (l !== r || a) && (E.set(t, l === r ? [...l] : l), U(t)));
+        (l !== r || a) && (E.set(t, a ? [...l, (0, o.iW)("assistant", "")] : l), U(t));
     },
     CONJURE_CHAT_INTERRUPTED: function (e) {
-        let { projectId: t } = e,
-            n = E.get(t);
-        if (null == n) return !1;
-        let i = (0, o.iW)("assistant", "");
-        ((i.finished = !0), (i.finished_at = Date.now()), (i.interrupted = !0), E.set(t, [...n, i]));
+        let { projectId: t } = e;
+        if (!$(t)) return !1;
     },
     CONJURE_CHAT_RUNNING_TURN_SET: function (e) {
         let { projectId: t, turnId: n } = e,
@@ -756,8 +760,8 @@ let z = new G(r.h, {
         ),
             U(t));
     },
-    CONJURE_TURN_NOTIFICATION: $,
-    CONJURE_TURN_SETTLED: $,
+    CONJURE_TURN_NOTIFICATION: z,
+    CONJURE_TURN_SETTLED: z,
     CONJURE_PROJECT_CREATE_SUCCESS: function (e) {
         let { project: t } = e;
         if (x.has(t.id)) return !1;

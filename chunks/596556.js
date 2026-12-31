@@ -3,7 +3,7 @@
     Ay: () => eU,
     ensureConnection: () => eu,
     fu: () => eh,
-    P6: () => eg,
+    P6: () => eE,
     y5: () => eS,
     dv: () => ec,
     Wx: () => ep,
@@ -25,8 +25,8 @@ var r = n(158390),
     _ = n(207438),
     h = n(772461),
     f = n(788493),
-    E = n(821759),
-    g = n(223347),
+    g = n(821759),
+    E = n(223347),
     T = n(560094),
     C = n(378749),
     S = n(392739),
@@ -89,8 +89,8 @@ class D {
         (null != this.expeditedTimeout && clearTimeout(this.expeditedTimeout), (this.expeditedTimeout = null));
     }
 }
-var P = n(736553),
-    k = n(382541);
+var k = n(736553),
+    P = n(382541);
 n(205816);
 let J = {
     app_build_request: !0,
@@ -206,8 +206,8 @@ let Q = {
         ..._.eI,
         ...h.x9,
         ...f.U,
-        ...E.jn,
-        ...g.p,
+        ...g.jn,
+        ...E.p,
         ...R.VY,
         ...T.G,
         ...y.qy,
@@ -298,7 +298,7 @@ function er(e) {
     let t = B.get(e);
     if (null == t) {
         var n;
-        let l = new P.u();
+        let l = new k.u();
         ((eT ??= setInterval(eA, 6e4)),
             (t = {
                 lastUsedAt: Date.now(),
@@ -353,10 +353,10 @@ function er(e) {
         (0, R.q2)(e),
         K(e, "connecting"),
         (async function (e, t) {
-            (t.ws.close(), t.helloSeen && (0, k.$Y)(e));
+            (t.ws.close(), t.helloSeen && (0, P.$Y)(e));
             let n = a.default.getCurrentUser()?.id ?? null;
             try {
-                let { ticket: n, baseUrl: r } = await (0, k.dv)(e);
+                let { ticket: n, baseUrl: r } = await (0, P.dv)(e);
                 if (t.disposed) return;
                 t.ws.open({
                     url: r,
@@ -370,7 +370,7 @@ function er(e) {
                                 let l = { projectId: t, ws: n.ws };
                                 switch (r.type) {
                                     case "history_page":
-                                        if (r.requested !== eE.get(t) || (eE.delete(t), !0 === r.failed)) return;
+                                        if (r.requested !== eg.get(t) || (eg.delete(t), !0 === r.failed)) return;
                                         s.h.dispatch({
                                             type: "CONJURE_CHAT_HISTORY_PREPEND",
                                             projectId: t,
@@ -413,7 +413,7 @@ function er(e) {
                                                     turnId: r.active_turn_id,
                                                     replayed: !0,
                                                 }),
-                                            eE.delete(t));
+                                            eg.delete(t));
                                         let a = n.pendingEvents;
                                         for (let r of ((n.pendingEvents = []), K(t, "open"), a)) e(t, n, r);
                                         (es.get(t) ?? 0) > 0 && ei(t, n);
@@ -481,22 +481,18 @@ function er(e) {
                                                             projectId: r,
                                                             turnId: e.turn_id,
                                                             patch: { kind: "plan_implemented" },
-                                                        }),
-                                                    s.h.dispatch({
-                                                        type: "CONJURE_CHAT_TURN_FINISHED",
-                                                        projectId: r,
-                                                        turnId: e.turn_id,
-                                                        summary: e.summary,
-                                                        discardSetupRequest:
-                                                            "cancelled" === e.result || "error" === e.result,
-                                                        awaitsRelease: n && "cancelled" !== e.result,
-                                                    }),
-                                                    Y.delete(r) &&
-                                                        "cancelled" === e.result &&
-                                                        s.h.dispatch({
-                                                            type: "CONJURE_CHAT_INTERRUPTED",
-                                                            projectId: r,
                                                         }));
+                                                let t = Y.delete(r) && "cancelled" === e.result;
+                                                s.h.dispatch({
+                                                    type: "CONJURE_CHAT_TURN_FINISHED",
+                                                    projectId: r,
+                                                    turnId: e.turn_id,
+                                                    summary: e.summary,
+                                                    discardSetupRequest:
+                                                        "cancelled" === e.result || "error" === e.result,
+                                                    awaitsRelease: n && "cancelled" !== e.result,
+                                                    ...(t ? { interrupted: !0 } : {}),
+                                                });
                                                 return;
                                             }
                                             let l = X[e.kind];
@@ -593,7 +589,7 @@ function eo(e) {
         (0, H.ng)(e),
         (0, R.q2)(e),
         (t = e),
-        eE.delete(t),
+        eg.delete(t),
         I.A.releasePreviewControl(e),
         (0, S.RP)(e),
         F.delete(e),
@@ -625,8 +621,8 @@ function ec(e, t, n) {
         h = t.trim(),
         f = null != n && n.length > 0 ? n : void 0;
     if ("" === h && null == f && !0 !== l) return !1;
-    let E = (0, c.aN)(h),
-        g = {
+    let g = (0, c.aN)(h),
+        E = {
             content: h,
             nonce: d ?? p ?? (0, i.m)(),
             attachments: f,
@@ -634,28 +630,28 @@ function ec(e, t, n) {
             copy: l,
             queueBehindTurn: s,
             ...(null != a ? { clarificationAnswers: a } : {}),
-            ...(null != E ? { linkEmbeds: E } : {}),
+            ...(null != g ? { linkEmbeds: g } : {}),
             ...(null != o ? { inReplyTo: o } : {}),
             ...(null != _ ? { startedAt: _ } : {}),
         },
         T = B.get(e);
     if (null != T && ("connecting" === q.get(e) || T.reconnectPending))
-        return (null == d && V(e, g), (g.appended = !0), T.pendingSends.push(g), !0);
-    V(e, g);
+        return (null == d && V(e, E), (E.appended = !0), T.pendingSends.push(E), !0);
+    V(e, E);
     try {
         if (null == T) throw Error("Not connected");
         return (
             T.ws.sendUserMessage(
-                g.content,
-                g.nonce,
-                g.attachments?.map((e) => e.id),
+                E.content,
+                E.nonce,
+                E.attachments?.map((e) => e.id),
                 {
-                    remix: g.remix,
-                    copy: g.copy,
-                    queueBehindTurn: g.queueBehindTurn,
-                    clarificationAnswers: g.clarificationAnswers,
-                    linkEmbeds: g.linkEmbeds,
-                    inReplyTo: g.inReplyTo,
+                    remix: E.remix,
+                    copy: E.copy,
+                    queueBehindTurn: E.queueBehindTurn,
+                    clarificationAnswers: E.clarificationAnswers,
+                    linkEmbeds: E.linkEmbeds,
+                    inReplyTo: E.inReplyTo,
                 },
             ),
             !0
@@ -692,13 +688,13 @@ function ef(e, t) {
         ? console.error("[conjure] stageModelSettings with no connection \u2014 call ensureConnection first")
         : (n.pendingModelSettings = t);
 }
-let eE = new Map();
-function eg(e) {
+let eg = new Map();
+function eE(e) {
     let t = (0, d.b)(e);
     if (null == t) return !1;
-    if (eE.get(e) === t) return !0;
+    if (eg.get(e) === t) return !0;
     let n = B.get(e);
-    return null != n && "open" === q.get(e) && (eE.set(e, t), n.ws.sendLoadHistory(t), !0);
+    return null != n && "open" === q.get(e) && (eg.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
 let eT = null,
     eC = new Map();
