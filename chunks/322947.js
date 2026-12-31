@@ -299,6 +299,7 @@ var B =
         (r.CLIPS_RECORDING_READY_EVENTS = "clips_recording_ready_events"),
         (r.UNIFIED_CAPTURE_BROKER = "unified_capture_broker"),
         (r.CONJURE_SNAPSHOT = "conjure_snapshot"),
+        (r.MICROPHONE_STREAM = "microphone_stream"),
         (r.GO_LIVE_HARDWARE = "go_live_hardware"),
         (r.IMAGE_QUALITY_MEASUREMENT = "image_quality_measurement"),
         (r.SCREEN_CAPTURE_KIT = "screen_capture_kit"),
@@ -2005,6 +2006,8 @@ class er extends d.A {
                 return (0, P.$b)(B.UNIFIED_CAPTURE_BROKER);
             case O.O5.CONJURE_SNAPSHOT:
                 return (0, P.$b)(B.CONJURE_SNAPSHOT);
+            case O.O5.MICROPHONE_STREAM:
+                return (0, P.$b)(B.MICROPHONE_STREAM);
             case O.O5.WINDOW_PREVIEWS:
                 return (0, P.$b)(B.WINDOW_PREVIEWS);
             case O.O5.AUDIO_DEBUG_STATE:
@@ -2659,6 +2662,15 @@ class er extends d.A {
             this.listenerCount(_.b.VoiceActivity) > 0 &&
                 null != (0, P.lE)().setEmitVADLevel2 &&
                 (0, P.lE)().setEmitVADLevel2(!0));
+    }
+    startMicrophoneStream(e) {
+        ((0, P.lE)().setMicrophoneStreamCallback?.(e), (0, P.lE)().startMicrophoneStream?.());
+    }
+    stopMicrophoneStream() {
+        return new Promise((e) => {
+            let { stopMicrophoneStream: t } = (0, P.lE)();
+            null != t ? t(e) : e();
+        });
     }
     setHasFullbandPerformance(e) {
         (0, P.lE)().setHasFullbandPerformance?.(e);

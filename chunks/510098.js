@@ -3621,6 +3621,10 @@ class tr extends p.A {
         return Promise.reject(Error("startLocalAudioRecording is not supported."));
     }
     stopLocalAudioRecording(e) {}
+    startMicrophoneStream(e) {}
+    stopMicrophoneStream() {
+        return Promise.resolve();
+    }
     setHasFullbandPerformance(e) {}
     setNcModels(e) {}
     getSupportedSecureFramesProtocolVersion() {
