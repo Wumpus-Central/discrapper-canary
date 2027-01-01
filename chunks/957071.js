@@ -1,31 +1,14 @@
 var r = n(477900),
     l = n(582128),
-    a = n(477262),
-    i = n(432017),
+    a = n(954040),
+    i = n(165862),
+    s = n(477782),
     o = n(81369),
-    s = n(954040),
-    u = n(165862),
-    c = n(477782),
-    d = n(717400),
-    f = n(99677),
-    m = n(663341),
-    p = n(215380),
-    h = n(146587);
-let g = [
-    {
-        id: "add-images-videos",
-        label: p.default["51+9lc"],
-        icon: a.ImagesIcon,
-        accept: "image/*,video/*,.png,.jpg,.jpeg,.gif,.webp,.avif,.heic,.heif,.svg,.bmp,.mp4,.m4v,.mov,.webm,.mkv,.avi",
-    },
-    {
-        id: "add-sounds",
-        label: p.default["10ljr2"],
-        icon: i.MusicIcon,
-        accept: "audio/*,.mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.flac,.weba,.webm,.aif,.aiff,.mid,.midi",
-    },
-    { id: "add-other-files", label: p.default.aotDee, icon: o.FileUpIcon, accept: "" },
-];
+    u = n(717400),
+    c = n(99677),
+    d = n(663341),
+    f = n(215380),
+    m = n(146587);
 n.d(
     t,
     {},
@@ -34,24 +17,23 @@ n.d(
             let {
                     navId: t,
                     disabled: n,
-                    buttonClassName: a,
-                    iconClassName: i,
-                    onAddFiles: o,
-                    onImport: x,
+                    buttonClassName: h,
+                    iconClassName: p,
+                    onAddFiles: x,
+                    onImport: g,
                     onSendToOtherProjects: v,
                 } = e,
                 b = l.useRef(null),
                 y = l.useRef(null),
-                j = h.intl.string(h.t.d56gCa),
-                w = l.useCallback((e) => {
-                    let t = b.current;
-                    null != t && ((t.accept = e), t.click());
+                j = m.intl.string(m.t.d56gCa),
+                w = l.useCallback(() => {
+                    b.current?.click();
                 }, []),
                 C = l.useCallback(
                     (e) => {
-                        (o(Array.from(e.currentTarget.files ?? [])), (e.currentTarget.value = ""));
+                        (x(Array.from(e.currentTarget.files ?? [])), (e.currentTarget.value = ""));
                     },
-                    [o],
+                    [x],
                 );
             return (0, r.jsxs)(r.Fragment, {
                 children: [
@@ -64,54 +46,52 @@ n.d(
                         tabIndex: -1,
                         "aria-hidden": !0,
                     }),
-                    (0, r.jsx)(s.Y, {
+                    (0, r.jsx)(a.Y, {
                         targetElementRef: y,
                         position: "top",
                         align: "left",
-                        animation: s.Y.Animation.NONE,
+                        animation: a.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: n } = e;
-                            return (0, r.jsx)(u.W, {
+                            return (0, r.jsxs)(i.W, {
                                 "data-menu-migrated": !0,
                                 navId: t,
                                 "aria-label": j,
                                 onClose: n,
                                 onSelect: n,
-                                children: (0, r.jsxs)(c.rX, {
-                                    children: [
-                                        g.map((e) =>
-                                            (0, r.jsx)(
-                                                c.Dr,
-                                                {
-                                                    id: e.id,
-                                                    label: h.intl.string(e.label),
-                                                    iconLeft: e.icon,
-                                                    leadingAccessory: { type: "icon", icon: e.icon },
-                                                    action: () => w(e.accept),
-                                                },
-                                                e.id,
-                                            ),
-                                        ),
-                                        null != x
-                                            ? (0, r.jsx)(c.Dr, {
+                                children: [
+                                    (0, r.jsx)(s.rX, {
+                                        children: (0, r.jsx)(s.Dr, {
+                                            id: "attach-files",
+                                            label: m.intl.string(f.default.hFS71Z),
+                                            iconLeft: o.FileUpIcon,
+                                            leadingAccessory: { type: "icon", icon: o.FileUpIcon },
+                                            action: w,
+                                        }),
+                                    }),
+                                    null != g
+                                        ? (0, r.jsx)(s.rX, {
+                                              children: (0, r.jsx)(s.Dr, {
                                                   id: "import-project",
-                                                  label: h.intl.string(p.default["p/k5i7"]),
-                                                  iconLeft: d.BrowserPlusIcon,
-                                                  leadingAccessory: { type: "icon", icon: d.BrowserPlusIcon },
-                                                  action: x,
-                                              })
-                                            : null,
-                                        null != v
-                                            ? (0, r.jsx)(c.Dr, {
+                                                  label: m.intl.string(f.default["p/k5i7"]),
+                                                  iconLeft: u.BrowserPlusIcon,
+                                                  leadingAccessory: { type: "icon", icon: u.BrowserPlusIcon },
+                                                  action: g,
+                                              }),
+                                          })
+                                        : null,
+                                    null != v
+                                        ? (0, r.jsx)(s.rX, {
+                                              children: (0, r.jsx)(s.Dr, {
                                                   id: "send-to-other-projects",
-                                                  label: h.intl.string(p.default["5HmLrK"]),
-                                                  iconLeft: f.ChatArrowRightIcon,
-                                                  leadingAccessory: { type: "icon", icon: f.ChatArrowRightIcon },
+                                                  label: m.intl.string(f.default["5HmLrK"]),
+                                                  iconLeft: c.ChatArrowRightIcon,
+                                                  leadingAccessory: { type: "icon", icon: c.ChatArrowRightIcon },
                                                   action: v,
-                                              })
-                                            : null,
-                                    ],
-                                }),
+                                              }),
+                                          })
+                                        : null,
+                                ],
                             });
                         },
                         children: (e, t) => {
@@ -120,15 +100,15 @@ n.d(
                                 ...e,
                                 ref: y,
                                 type: "button",
-                                className: a,
+                                className: h,
                                 disabled: n,
                                 "aria-label": j,
                                 "aria-haspopup": "menu",
                                 "aria-expanded": l,
-                                children: (0, r.jsx)(m.PlusLargeIcon, {
+                                children: (0, r.jsx)(d.PlusLargeIcon, {
                                     size: "refresh_sm",
                                     color: "currentColor",
-                                    className: i,
+                                    className: p,
                                 }),
                             });
                         },

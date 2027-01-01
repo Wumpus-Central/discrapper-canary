@@ -21,4 +21,5 @@ t.exports = {
     SO: "toolbarStart_4qBORC",
     Rc: "toolbarEnd_4qBORC",
     ZO: "attachments_4qBORC",
+    uw: "archiveHint_4qBORC",
 };

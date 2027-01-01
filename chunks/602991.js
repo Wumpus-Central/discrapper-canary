@@ -1,18 +1,27 @@
-var l = s(477900);
-s(582128);
-var i = s(442433),
-    a = s(800202),
-    r = s(174865),
-    t = s(119199),
-    c = s(95264);
-function d(n, e) {
-    let { onExport: s } = (0, a.A)(n);
-    return { ...(0, r.A)(n, e), onRemix: () => (0, c.A)(n, e), onExport: s };
+var l = s(477900),
+    i = s(582128),
+    a = s(442433),
+    r = s(949757),
+    t = s(536947),
+    c = s(381991),
+    o = s(174865),
+    d = s(119199),
+    u = s(95264);
+function x(n, e) {
+    let s = (0, t.zU)(n),
+        l = n.id,
+        a = n.name,
+        d = i.useCallback(() => {
+            (0, r.wF)((n) => {
+                (0, t.qC)({ projectId: l, projectName: a, file: n, onBeforeImport: () => (0, c.A)(l) });
+            });
+        }, [l, a]);
+    return { ...(0, o.A)(n, e), onRemix: () => (0, u.A)(n, e), onExport: s, onImport: d };
 }
-function o(n) {
+function j(n) {
     let { project: e, guildId: s } = n,
-        a = d(e, s);
-    return (0, l.jsx)(t.z, { ...a, onCloseMenu: i.Z_ });
+        i = x(e, s);
+    return (0, l.jsx)(d.z, { ...i, onCloseMenu: a.Z_ });
 }
 s.d(
     e,
@@ -20,15 +29,15 @@ s.d(
     {
         S: function (n) {
             let { project: e, guildId: s } = n,
-                i = d(e, s);
-            return (0, l.jsx)(t.A, { ...i });
+                i = x(e, s);
+            return (0, l.jsx)(d.A, { ...i });
         },
         V: function (n, e, s) {
-            let a = n.currentTarget;
-            (0, i.jA)(n, () => (0, l.jsx)(o, { project: e, guildId: s }), {
+            let i = n.currentTarget;
+            (0, a.jA)(n, () => (0, l.jsx)(j, { project: e, guildId: s }), {
                 onClose: () => {
-                    let { activeElement: n, body: e } = a.ownerDocument;
-                    a.isConnected && (null == n || n === e) && a.focus();
+                    let { activeElement: n, body: e } = i.ownerDocument;
+                    i.isConnected && (null == n || n === e) && i.focus();
                 },
             });
         },

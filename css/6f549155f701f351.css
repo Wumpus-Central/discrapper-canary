@@ -331,12 +331,26 @@
 }
 
 .attachments_4qBORC {
+    gap: var(--space-xs);
+    padding: 0 var(--space-12) var(--space-12)
+}
+
+.archiveHint_4qBORC,
+.attachments_4qBORC {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs);
-    padding: 0 var(--space-12) var(--space-12);
     position: relative;
     z-index: 1
 }
 
-/*# sourceMappingURL=176e71f9dfae490c.css.map*/
+.archiveHint_4qBORC {
+    align-items: center;
+    background: var(--background-mod-subtle);
+    border-radius: var(--radius-sm);
+    gap: var(--space-8);
+    justify-content: space-between;
+    margin: 0 var(--space-12) var(--space-12);
+    padding: var(--space-8) var(--space-12)
+}
+
+/*# sourceMappingURL=6f549155f701f351.css.map*/

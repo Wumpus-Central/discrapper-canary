@@ -12,7 +12,7 @@ var s = a(477900),
     m = a(534514),
     h = a(522493),
     v = a(984405),
-    p = a(159925),
+    p = a(734239),
     j = a(526767),
     f = a(215380);
 let b = {
@@ -73,19 +73,19 @@ var C = a(16619),
     y = a.n(N),
     k = a(369606),
     I = a(231483),
-    E = a(836480),
-    S = a(926268),
+    S = a(836480),
+    E = a(926268),
     w = a(687966),
     A = a(329177),
     H = a(404778),
     R = a(323384),
     z = a(97808),
     P = a(778712),
-    D = a(983851),
+    F = a(983851),
     W = a(194261),
-    T = a(478016),
-    _ = a(486020),
-    F = a(196350),
+    D = a(478016),
+    T = a(486020),
+    _ = a(196350),
     V = a(966699),
     M = a(146587),
     G = a(293657),
@@ -124,13 +124,13 @@ function B() {
         {
             title: M.intl.string(f.default.O5Z3og),
             sub: M.intl.string(f.default.kdgxwM),
-            Icon: E.CompassIcon,
+            Icon: S.CompassIcon,
             toneClass: G.gameThumbInfo,
         },
         {
             title: M.intl.string(f.default.WdRpzS),
             sub: M.intl.string(f.default["1Sfx+V"]),
-            Icon: S.HeartIcon,
+            Icon: E.HeartIcon,
             toneClass: G.gameThumbPositive,
         },
     ];
@@ -324,12 +324,12 @@ function O() {
                                         className: G.avatarStack,
                                         children: [
                                             (0, s.jsx)(z.eu, {
-                                                src: (0, _.AE)(void 0, "0"),
+                                                src: (0, T.AE)(void 0, "0"),
                                                 size: P._3.SIZE_16,
                                                 "aria-hidden": !0,
                                             }),
                                             (0, s.jsx)(z.eu, {
-                                                src: (0, _.AE)(void 0, "1"),
+                                                src: (0, T.AE)(void 0, "1"),
                                                 size: P._3.SIZE_16,
                                                 "aria-hidden": !0,
                                             }),
@@ -366,12 +366,12 @@ function O() {
                                         className: G.avatarStack,
                                         children: [
                                             (0, s.jsx)(z.eu, {
-                                                src: (0, _.AE)(void 0, "2"),
+                                                src: (0, T.AE)(void 0, "2"),
                                                 size: P._3.SIZE_16,
                                                 "aria-hidden": !0,
                                             }),
                                             (0, s.jsx)(z.eu, {
-                                                src: (0, _.AE)(void 0, "3"),
+                                                src: (0, T.AE)(void 0, "3"),
                                                 size: P._3.SIZE_16,
                                                 "aria-hidden": !0,
                                             }),
@@ -417,7 +417,7 @@ function q() {
                 children: (0, s.jsxs)("span", {
                     className: G.voiceHudPill,
                     children: [
-                        (0, s.jsx)(D.VoiceNormalIcon, { size: "xs", color: "currentColor", className: G.positiveIcon }),
+                        (0, s.jsx)(F.VoiceNormalIcon, { size: "xs", color: "currentColor", className: G.positiveIcon }),
                         (0, s.jsx)(x.E, {
                             tag: "span",
                             variant: "body-xs/semibold",
@@ -435,7 +435,7 @@ function q() {
                         className: y()(G.voiceSeat, G[e.seatClass]),
                         children: (0, s.jsx)("img", {
                             className: y()(G.voiceAvatar, { [G.voiceAvatarSpeaking]: e.speaking }),
-                            src: (0, _.AE)(void 0, String(e.avatarIdx)),
+                            src: (0, T.AE)(void 0, String(e.avatarIdx)),
                             alt: "",
                         }),
                     },
@@ -525,7 +525,7 @@ function U() {
         className: G.sceneWrap,
         inert: !0,
         "aria-hidden": !0,
-        children: (0, s.jsx)(F.A, { automod: e }),
+        children: (0, s.jsx)(_.A, { automod: e }),
     });
 }
 function Y() {
@@ -585,7 +585,7 @@ function Y() {
                                 children: [
                                     (0, s.jsx)("span", {
                                         className: G.checkboxChecked,
-                                        children: (0, s.jsx)(T.CheckmarkSmallIcon, {
+                                        children: (0, s.jsx)(D.CheckmarkSmallIcon, {
                                             size: "xxs",
                                             color: "currentColor",
                                         }),
@@ -603,7 +603,7 @@ function Y() {
                                 children: [
                                     (0, s.jsx)("span", {
                                         className: G.checkboxChecked,
-                                        children: (0, s.jsx)(T.CheckmarkSmallIcon, {
+                                        children: (0, s.jsx)(D.CheckmarkSmallIcon, {
                                             size: "xxs",
                                             color: "currentColor",
                                         }),
@@ -681,7 +681,7 @@ function ee(e) {
                                         (0, s.jsx)("span", {
                                             className: G.bulletIcon,
                                             "aria-hidden": !0,
-                                            children: (0, s.jsx)(T.CheckmarkSmallIcon, {
+                                            children: (0, s.jsx)(D.CheckmarkSmallIcon, {
                                                 size: "xs",
                                                 color: "currentColor",
                                             }),
@@ -710,8 +710,8 @@ function ea(e) {
         {
             target: k,
             guilds: I,
-            canChangeTarget: E,
-            effectiveGuildId: S,
+            canChangeTarget: S,
+            effectiveGuildId: E,
             setTarget: w,
         } = (function (e, l) {
             let a = "profile_widget" === e.surface || "personal" === e.surface,
@@ -742,23 +742,29 @@ function ea(e) {
             };
         })(j, "ConjureContextualComposerModal"),
         [A, H] = t.useState(null),
-        { promptBoxProps: R, importInput: z } = (0, p.A)(S, n.s7, N.composePrompt),
+        { promptBoxProps: R, importInput: z } = (0, p.A)(E, n.s7, N.composePrompt),
         P = t.useCallback(
             (e) => {
                 (w(e), H(null));
             },
             [w],
         ),
-        D = t.useCallback(() => {
+        F = t.useCallback(() => {
             null == k ? H(M.intl.string(f.default["5WxaFS"])) : (H(null), R.onSubmit());
         }, [R, k]),
         W = t.useCallback(() => {
             null == k ? H(M.intl.string(f.default["5WxaFS"])) : (H(null), R.onImport());
         }, [R, k]),
+        D = t.useCallback(
+            (e, l) => {
+                null == k ? H(M.intl.string(f.default["5WxaFS"])) : (H(null), R.onImportFile?.(e, l));
+            },
+            [R, k],
+        ),
         T = (0, s.jsx)(v.A, {
             target: k,
             guilds: I,
-            onChange: E ? P : void 0,
+            onChange: S ? P : void 0,
             placeholder: M.intl.string(f.default.BRveuj),
         });
     return (0, s.jsx)(i.d, {
@@ -817,8 +823,9 @@ function ea(e) {
                                     children: [
                                         (0, s.jsx)(h.A, {
                                             ...R,
-                                            onSubmit: D,
+                                            onSubmit: F,
                                             onImport: W,
+                                            onImportFile: D,
                                             error: A ?? R.error,
                                             variant: "serverHome",
                                             placeholder: M.intl.string(N.placeholder),
