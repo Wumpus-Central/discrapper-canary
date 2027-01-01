@@ -5,9 +5,9 @@ var l = n(477900),
     u = n(845079),
     s = n(812081),
     a = n(310026);
-function d(e) {
+function o(e) {
     let { flight: t } = e,
-        { id: n, origin: d, sourceRect: o } = t,
+        { id: n, origin: o, sourceRect: d } = t,
         [c, f] = r.useState(t.reducedMotion ? "pulsing" : "flying"),
         h = r.useId(),
         g = r.useRef(null),
@@ -49,9 +49,9 @@ function d(e) {
             C(t);
             let l = e.getBoundingClientRect(),
                 r =
-                    d ??
-                    (null != o
-                        ? { x: o.left + o.width / 2, y: o.top + o.height / 2 }
+                    o ??
+                    (null != d
+                        ? { x: d.left + d.width / 2, y: d.top + d.height / 2 }
                         : { x: window.innerWidth / 2, y: window.innerHeight / 2 }),
                 i = { x: t.rect.left + t.rect.width / 2, y: t.rect.top + t.rect.height / 2 },
                 u = (e, t) => `translate3d(${e - l.left - l.width / 2}px, ${t - l.top - l.height / 2}px, 0)`,
@@ -59,13 +59,13 @@ function d(e) {
                 h = (0, s.jY)(r, i, { width: window.innerWidth, height: window.innerHeight }, 32, a),
                 g = m.current,
                 p = null;
-            if (null != g && null != o) {
-                ((g.style.left = `${o.left}px`),
-                    (g.style.top = `${o.top}px`),
-                    (g.style.width = `${o.width}px`),
-                    (g.style.height = `${o.height}px`));
-                let e = Math.min(1, l.width / o.width),
-                    t = Math.min(1, l.height / o.height);
+            if (null != g && null != d) {
+                ((g.style.left = `${d.left}px`),
+                    (g.style.top = `${d.top}px`),
+                    (g.style.width = `${d.width}px`),
+                    (g.style.height = `${d.height}px`));
+                let e = Math.min(1, l.width / d.width),
+                    t = Math.min(1, l.height / d.height);
                 p = g.animate(
                     [
                         { transform: "scale(1, 1)", opacity: 0.96 },
@@ -76,12 +76,12 @@ function d(e) {
             }
             let j = e.animate(
                     [
-                        { transform: `${u(r.x, r.y)} scale(${null != o ? 1.18 : 0.84})`, opacity: 0 },
+                        { transform: `${u(r.x, r.y)} scale(${null != d ? 1.18 : 0.84})`, opacity: 0 },
                         { transform: `${u(r.x, r.y)} scale(1.08)`, opacity: 1 },
                     ],
                     { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
                 ),
-                N = null;
+                b = null;
             return (
                 (j.onfinish = () => {
                     let t = h.map((e, t) => {
@@ -89,7 +89,7 @@ function d(e) {
                             l = n < 0.88 ? 1 : Math.max(0, 1 - (n - 0.88) / 0.12);
                         return { transform: `${u(e.x, e.y)} scale(${1.08 - 0.36 * n})`, opacity: l };
                     });
-                    (N = e.animate(t, {
+                    (b = e.animate(t, {
                         duration: 860,
                         easing: "cubic-bezier(0.4, 0, 0.2, 1)",
                         fill: "forwards",
@@ -99,10 +99,10 @@ function d(e) {
                 }),
                 window.addEventListener("resize", y),
                 () => {
-                    (window.removeEventListener("resize", y), p?.cancel(), j.cancel(), N?.cancel());
+                    (window.removeEventListener("resize", y), p?.cancel(), j.cancel(), b?.cancel());
                 }
             );
-        }, [c, n, d, o, w, C, y]),
+        }, [c, n, o, d, w, C, y]),
         r.useLayoutEffect(() => {
             if ("pulsing" !== c) return;
             let e = j.current,
@@ -161,9 +161,9 @@ function d(e) {
         })
     );
 }
-function o() {
+function d() {
     let e = (0, s.lc)();
-    return null != e ? (0, l.jsx)(d, { flight: e }, e.id) : null;
+    return null != e ? (0, l.jsx)(o, { flight: e }, e.id) : null;
 }
 var c = n(503698),
     f = n.n(c),
@@ -176,8 +176,8 @@ var c = n(503698),
     w = n(318774),
     C = n(215380),
     y = n(146587),
-    N = n(831283);
-function R(e) {
+    b = n(831283);
+function N(e) {
     let { working: t } = e,
         [n, i] = r.useState(t);
     return (
@@ -188,7 +188,7 @@ function R(e) {
             return () => clearTimeout(e);
         }, [t, n]),
         (0, l.jsx)("span", {
-            className: N.W,
+            className: b.W,
             "data-page": t ? void 0 : "chat",
             "data-thinking": t ? "" : void 0,
             role: t ? "img" : void 0,
@@ -198,26 +198,27 @@ function R(e) {
         })
     );
 }
-var A = n(381991),
-    b = n(738601),
+var R = n(381991),
+    A = n(738601),
     E = n(621466),
     v = n(765178),
     k = n(453903),
     T = n(229882),
     $ = n(818348),
-    _ = n(657178);
-function O() {
+    O = n(657178);
+function _() {
     let { wandAnchorRef: e } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
         t = (0, T.hu)(),
-        n = r.useRef(null);
+        n = r.useRef(null),
+        [i, a] = r.useState(0);
     r.useEffect(() => (0, T.Be)(), []);
-    let i = (0, T.a_)(t);
+    let o = (0, T.a_)(t);
     r.useEffect(() => {
-        null != t && i && (0, T.KY)(t.id);
-    }, [t, i]);
-    let a = r.useMemo(
+        null != t && o && (0, T.KY)(t.id);
+    }, [t, o]);
+    let d = r.useMemo(
         () =>
-            null == t || i
+            null == t || o
                 ? null
                 : (function (e, t) {
                       if (null != e) {
@@ -241,58 +242,72 @@ function O() {
                       let n = (0, s.iT)({ kind: "wand" });
                       return null != n ? { targetRef: { current: n }, kind: "wand" } : null;
                   })(t.guildId, e),
-        [t, i, e],
+        [t, o, e, i],
     );
-    r.useEffect(() => {
-        if (null == t || i) return;
-        if (null == a) {
-            ((0, T.kf)(t), (0, T.KY)(t.id));
-            return;
-        }
-        n.current !== t.id &&
-            ((n.current = t.id),
-            v.O.announce(y.intl.formatToPlainString(C.default.I4jK43, { projectName: t.name }), "polite"));
-        let e = setTimeout(() => (0, T.KY)(t.id), 8e3);
-        return () => clearTimeout(e);
-    }, [t, i, a]);
-    let d = r.useCallback(() => {
+    (r.useEffect(() => {
+        let e = d?.targetRef.current;
+        if (null == t || o || null == e || !e.isConnected) return;
+        let n = e.ownerDocument.body;
+        if (null == n || "u" < typeof MutationObserver) return;
+        let l = new MutationObserver(() => {
+            e.isConnected || (l.disconnect(), a((e) => e + 1));
+        });
+        return (l.observe(n, { childList: !0, subtree: !0 }), () => l.disconnect());
+    }, [t, o, d]),
+        r.useEffect(() => {
+            if (null != t && !o) {
+                if (null == d) {
+                    ((0, T.kf)(t), (0, T.KY)(t.id));
+                    return;
+                }
+                n.current !== t.id &&
+                    ((n.current = t.id),
+                    v.O.announce(y.intl.formatToPlainString(C.default.I4jK43, { projectName: t.name }), "polite"));
+            }
+        }, [t, o, d]));
+    let c = r.useCallback(() => {
         null != t && (0, T.KY)(t.id);
     }, [t]);
-    if (null == t || i || null == a) return null;
-    let o = "server" === a.kind,
-        c = y.intl.format(C.default.I4jK43, {
-            projectName: (0, l.jsx)("span", { className: _.UU, children: t.name }, "name"),
+    if (null == t || o || null == d) return null;
+    let p = "server" === d.kind,
+        m = y.intl.format(C.default.I4jK43, {
+            projectName: (0, l.jsx)("span", { className: O.UU, children: t.name }, "name"),
         });
-    return (0, l.jsx)(k.$, {
-        targetElementRef: a.targetRef,
-        shouldShow: !0,
-        position: o ? "right" : "bottom",
-        align: o ? "center" : "right",
-        spacing: 10,
-        autoInvert: !0,
-        trackTargetPosition: !0,
-        nudgeAlignIntoViewport: !o,
-        closeOnClickOutside: !1,
-        onRequestClose: d,
-        renderPopout: () =>
-            (0, l.jsxs)(h.D, {
-                tag: "div",
-                "data-conjure-copy-notice": a.kind,
-                className: f()(_.Io, o ? _.ml : _.d1),
-                onClick: d,
-                children: [
-                    (0, l.jsx)(u.A, { project: t.project, size: "header" }),
-                    (0, l.jsx)(g.E, { variant: "body-sm/semibold", color: "text-strong", children: c }),
-                ],
-            }),
-        children: $.FX,
-    });
+    return (0, l.jsx)(
+        k.$,
+        {
+            targetElementRef: d.targetRef,
+            shouldShow: !0,
+            position: p ? "right" : "bottom",
+            align: p ? "center" : "right",
+            spacing: 10,
+            autoInvert: !0,
+            trackTargetPosition: !0,
+            nudgeAlignIntoViewport: !p,
+            closeOnClickOutside: !1,
+            ignoreModalClicks: !0,
+            onRequestClose: c,
+            renderPopout: () =>
+                (0, l.jsxs)(h.D, {
+                    tag: "div",
+                    "data-conjure-copy-notice": d.kind,
+                    className: f()(O.Io, p ? O.ml : O.d1),
+                    onClick: c,
+                    children: [
+                        (0, l.jsx)(u.A, { project: t.project, size: "header" }),
+                        (0, l.jsx)(g.E, { variant: "body-sm/semibold", color: "text-strong", children: m }),
+                    ],
+                }),
+            children: $.FX,
+        },
+        `${t.id}-${d.kind}-${i}`,
+    );
 }
 var S = n(806163),
     I = n(855986),
     U = n(751841),
-    P = n(260498),
-    M = n(352571),
+    M = n(260498),
+    P = n(352571),
     D = n(894443),
     z = n(73153),
     q = n(287809),
@@ -306,7 +321,7 @@ class K extends I.Ay.PersistedStore {
     static displayName = "ConjureOwnTurnsStore";
     static persistKey = "ConjureOwnTurns";
     initialize(e) {
-        this.waitFor(q.default, J.A, P.Ay);
+        this.waitFor(q.default, J.A, M.Ay);
         let t = Date.now() - 6048e5;
         H = {
             turns: Object.fromEntries(
@@ -374,7 +389,7 @@ let W = new K(z.h, {
         let { projectId: t } = e,
             n = H.turns[t];
         return (
-            !(n?.settled !== !0 || null != n.queuedBehind || J.A.isThinking(t) || P.Ay.isProjectRunning(t)) &&
+            !(n?.settled !== !0 || null != n.queuedBehind || J.A.isThinking(t) || M.Ay.isProjectRunning(t)) &&
             (B(t, null), !0)
         );
     },
@@ -393,16 +408,16 @@ function Q(e) {
         a = y.intl.formatToPlainString(n ? C.default["PsTKx+"] : i ? C.default.CgfUAd : C.default.G6HoRB, {
             name: t.name,
         }),
-        d = t.id,
-        o = r.useCallback(() => {
-            (s(), (0, A.A)(d));
-        }, [s, d]);
+        o = t.id,
+        d = r.useCallback(() => {
+            (s(), (0, R.A)(o));
+        }, [s, o]);
     return (0, l.jsxs)(h.D, {
         tag: "div",
         role: "button",
         className: f()(V.MX, V.Dw, V.v_, { [V.Bq]: n }),
         "aria-label": a,
-        onClick: o,
+        onClick: d,
         children: [
             i
                 ? (0, l.jsx)("span", {
@@ -424,14 +439,14 @@ function Q(e) {
 }
 function Z(e) {
     let { project: t, wandLabel: n, wandRef: r, popoutProps: i, popoverOpen: u, onNavigate: s } = e,
-        a = (0, b.yX)(t.id),
-        d = "working" === a,
-        o = !d && "unread" === a;
+        a = (0, A.yX)(t.id),
+        o = "working" === a,
+        d = !o && "unread" === a;
     return (0, l.jsxs)("div", {
         className: V.lD,
         children: [
-            (0, l.jsx)(R, { working: d }),
-            (0, l.jsx)(Q, { project: t, working: d, unread: o, onNavigate: s }),
+            (0, l.jsx)(N, { working: o }),
+            (0, l.jsx)(Q, { project: t, working: o, unread: d, onNavigate: s }),
             (0, l.jsx)(p.m, {
                 position: "bottom",
                 text: n,
@@ -441,7 +456,7 @@ function Z(e) {
                     innerRef: r,
                     tag: "div",
                     role: "button",
-                    className: f()(V.MX, V.i1, { [V.Bq]: d, [V.xR]: u }),
+                    className: f()(V.MX, V.i1, { [V.Bq]: o, [V.xR]: u }),
                     "aria-label": n,
                     "aria-haspopup": "dialog",
                     children: (0, l.jsx)(m.MagicWandIcon, { size: "sm", color: "currentColor" }),
@@ -453,32 +468,32 @@ function Z(e) {
 function ee() {
     let e = (function () {
             let { pathname: e } = (0, S.zy)(),
-                t = (0, I.yK)([W, P.Ay, D.A], () =>
-                    P.Ay.getRailProjects()
+                t = (0, I.yK)([W, M.Ay, D.A], () =>
+                    M.Ay.getRailProjects()
                         .filter((e) => null != W.getStartedAt(e.id) || D.A.isCopying(e.id))
                         .sort((e, t) => G(t) - G(e)),
                 );
-            return (0, M.A)(t, (0, U.Xj)(e))[0] ?? null;
+            return (0, P.A)(t, (0, U.Xj)(e))[0] ?? null;
         })(),
         t = y.intl.string(C.default.uk6jhJ),
         i = r.useRef(null),
         u = r.useRef(null);
     (0, s.bU)(u);
-    let [a, d] = r.useState("closed"),
-        o = r.useRef(null),
+    let [a, o] = r.useState("closed"),
+        d = r.useRef(null),
         c = r.useRef(!1),
         f = r.useCallback(() => {
-            ((c.current = !1), d("open"));
+            ((c.current = !1), o("open"));
         }, []),
         h = r.useCallback((e) => {
-            ((c.current = e), null == o.current)
-                ? d("closed")
-                : (d((e) => ("closed" === e ? e : "closing")), o.current.close());
+            ((c.current = e), null == d.current)
+                ? o("closed")
+                : (o((e) => ("closed" === e ? e : "closing")), d.current.close());
         }, []),
         g = r.useCallback(() => h(!1), [h]),
         p = r.useCallback((e, t) => h("system:click_outside" === t), [h]),
-        w = r.useCallback(() => d("closed"), []),
-        N = r.useMemo(
+        w = r.useCallback(() => o("closed"), []),
+        b = r.useMemo(
             () => ({
                 get current() {
                     return c.current ? null : u.current;
@@ -486,7 +501,7 @@ function ee() {
             }),
             [],
         ),
-        R = r.useCallback(async () => {
+        N = r.useCallback(async () => {
             let { default: e } = await Promise.all([
                 n.e(382516),
                 n.e(213704),
@@ -496,6 +511,7 @@ function ee() {
                 n.e(563833),
                 n.e(255057),
                 n.e(918284),
+                n.e(110805),
                 n.e(994542),
                 n.e(388967),
                 n.e(170857),
@@ -508,6 +524,7 @@ function ee() {
                 n.e(356675),
                 n.e(668802),
                 n.e(783276),
+                n.e(967874),
                 n.e(288738),
                 n.e(916758),
                 n.e(356664),
@@ -531,7 +548,7 @@ function ee() {
                 n.e(404374),
                 n.e(897597),
                 n.e(642761),
-                n.e(711949),
+                n.e(251273),
                 n.e(676821),
                 n.e(979522),
                 n.e(980737),
@@ -554,9 +571,9 @@ function ee() {
             ]).then(n.bind(n, 813967));
             return (t) => {
                 let { closePopout: n } = t;
-                return (0, l.jsx)(e, { ref: o, onClose: n, onClosed: w, returnRef: N });
+                return (0, l.jsx)(e, { ref: d, onClose: n, onClosed: w, returnRef: b });
             };
-        }, [N, w]);
+        }, [b, w]);
     return (0, l.jsxs)("div", {
         ref: i,
         className: V.NI,
@@ -569,7 +586,7 @@ function ee() {
                 position: "bottom",
                 align: "right",
                 animation: x.Q.Animation.NONE,
-                renderPopout: R,
+                renderPopout: N,
                 children: (n) =>
                     null != e
                         ? (0, l.jsx)(
@@ -593,10 +610,10 @@ function ee() {
                               "aria-haspopup": "dialog",
                           }),
             }),
-            (0, l.jsx)(O, { wandAnchorRef: i }),
+            (0, l.jsx)(_, { wandAnchorRef: i }),
         ],
     });
 }
 function et() {
-    return (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(ee, {}), (0, l.jsx)(o, {})] });
+    return (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(ee, {}), (0, l.jsx)(d, {})] });
 }

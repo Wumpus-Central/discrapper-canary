@@ -791,8 +791,8 @@ var e$ = n(452027),
     e3 = n(807072),
     e2 = n(622629),
     e5 = n(111159),
-    e4 = n(241541),
-    e7 = n(854378),
+    e7 = n(241541),
+    e4 = n(854378),
     e8 = n(589935),
     e9 = n(309010);
 function te(e) {
@@ -910,9 +910,9 @@ function te(e) {
                       }),
                       null != _ &&
                           (0, a.jsx)(eM, {
-                              icon: (0, a.jsx)(e7.$v, {
+                              icon: (0, a.jsx)(e4.$v, {
                                   guild: d,
-                                  size: e7.$v.Sizes.SMOL,
+                                  size: e4.$v.Sizes.SMOL,
                                   animate: !1,
                                   className: y.$f,
                               }),
@@ -929,7 +929,7 @@ function te(e) {
                           }),
                       null != _ &&
                           (0, a.jsx)(eM, {
-                              icon: (0, a.jsx)(e4.GroupPlusIcon, { size: "custom", width: 16, height: 16 }),
+                              icon: (0, a.jsx)(e7.GroupPlusIcon, { size: "custom", width: 16, height: 16 }),
                               name: (0, a.jsx)(eE.E, {
                                   variant: "body-sm/medium",
                                   color: "text-default",
@@ -1966,10 +1966,10 @@ function t5(e) {
         ],
     });
 }
-function t4(e, t) {
+function t7(e, t) {
     return t.toLowerCase().includes(e.toLowerCase());
 }
-function t7(e) {
+function t4(e) {
     let { userId: t, guildId: n, location: l, className: r, onNavigate: i } = e,
         u = (0, es.bG)([O.default], () => O.default.getUser(t), [t]),
         o = (0, es.bG)([eA.A], () => eA.A.getGuild(n), [n]),
@@ -2009,10 +2009,10 @@ function t7(e) {
                                     a = (0, tu.Eo)(r, tN),
                                     i = tT.includes(s),
                                     E = a ? b.intl.string(b.t.k7Kqj7) : i ? b.intl.string(b.t.IfqUEM) : null,
-                                    u = t4(N, e),
-                                    o = t4(N, t),
-                                    c = t4(N, l),
-                                    _ = null != E && t4(N, E);
+                                    u = t7(N, e),
+                                    o = t7(N, t),
+                                    c = t7(N, l),
+                                    _ = null != E && t7(N, E);
                                 if (!u && !o && !c && !_) return;
                             }
                             e.push(
@@ -2167,7 +2167,7 @@ function t9(e) {
                                     className: i,
                                 });
                             case P.g.PERMISSIONS:
-                                return (0, a.jsx)(t7, {
+                                return (0, a.jsx)(t4, {
                                     userId: t,
                                     guildId: n,
                                     onNavigate: () => g(P.g.INFO),
@@ -2332,6 +2332,7 @@ function nR(e) {
                             let { default: e } = await Promise.all([
                                 n.e(657874),
                                 n.e(253335),
+                                n.e(967874),
                                 n.e(288738),
                                 n.e(916758),
                                 n.e(356664),

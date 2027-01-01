@@ -169,8 +169,8 @@ var eZ = t(110384),
     e8 = t(138134),
     e2 = t(964486),
     e6 = t(865116),
-    e7 = t(263775),
-    e1 = t(928658),
+    e1 = t(263775),
+    e7 = t(928658),
     e3 = t(400528),
     e9 = t(374710),
     e4 = t(715757),
@@ -315,8 +315,8 @@ function nq(e) {
         {
             message: n2,
             channel: n6,
-            mediaItem: n7,
-            textSelection: n1,
+            mediaItem: n1,
+            textSelection: n7,
             favoriteableType: n3,
             favoriteableId: n9,
             favoriteableName: n4,
@@ -396,8 +396,8 @@ function nq(e) {
                       ),
                   })
                 : null),
-        tf = (0, p.A)(n1),
-        tp = (0, I.A)(n1),
+        tf = (0, p.A)(n7),
+        tp = (0, I.A)(n7),
         ty = (function (e, n) {
             let { reducedMotion: t } = a.useContext(J.C),
                 i = (0, ei.Id)(n),
@@ -994,6 +994,7 @@ function nq(e) {
                                   t.e(280371),
                                   t.e(88160),
                                   t.e(577084),
+                                  t.e(967874),
                                   t.e(737021),
                                   t.e(872648),
                                   t.e(775951),
@@ -1362,11 +1363,11 @@ function nq(e) {
                                   t.e(561622),
                                   t.e(517583),
                                   t.e(655602),
+                                  t.e(251273),
                                   t.e(175644),
                                   t.e(998882),
                                   t.e(898358),
                                   t.e(847158),
-                                  t.e(711949),
                                   t.e(378626),
                                   t.e(180149),
                                   t.e(717460),
@@ -1374,7 +1375,6 @@ function nq(e) {
                                   t.e(536478),
                                   t.e(143302),
                                   t.e(44761),
-                                  t.e(967874),
                                   t.e(332009),
                                   t.e(398254),
                                   t.e(428967),
@@ -1450,8 +1450,8 @@ function nq(e) {
                                   t.e(945651),
                                   t.e(752695),
                                   t.e(889447),
-                                  t.e(370186),
                                   t.e(830224),
+                                  t.e(81811),
                                   t.e(611922),
                                   t.e(671250),
                                   t.e(848671),
@@ -1486,6 +1486,7 @@ function nq(e) {
                                   t.e(123721),
                                   t.e(822943),
                                   t.e(249224),
+                                  t.e(110805),
                                   t.e(906079),
                                   t.e(802304),
                                   t.e(5877),
@@ -1509,7 +1510,7 @@ function nq(e) {
                                   guildId: n6.guild_id,
                                   channelId: n6.id,
                                   messageId: n2?.id,
-                                  quote: null != n1 && "" !== n1.trim() ? n1 : n2?.content,
+                                  quote: null != n7 && "" !== n7.trim() ? n7 : n2?.content,
                               });
                           },
                       }),
@@ -1735,7 +1736,7 @@ function nq(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "report",
                       label: nV ? M.intl.string(M.t.n5EBAJ) : M.intl.string(M.t.GwbdGe),
-                      action: () => (0, e1.V2)(n2, "web_message_context_menu"),
+                      action: () => (0, e7.V2)(n2, "web_message_context_menu"),
                       icon: nV ? e0.ClydeIcon : e8.FlagIcon,
                       leadingAccessory: { type: "icon", icon: nV ? e0.ClydeIcon : e8.FlagIcon },
                       color: "danger",
@@ -1748,7 +1749,7 @@ function nq(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "staff-test-message-report",
                       label: "[STAFF] Test Message Report",
-                      action: () => (0, e1.Rj)(n2, "web_message_context_menu"),
+                      action: () => (0, e7.Rj)(n2, "web_message_context_menu"),
                       icon: e8.FlagIcon,
                       leadingAccessory: { type: "icon", icon: e8.FlagIcon },
                       color: "danger",
@@ -1758,7 +1759,7 @@ function nq(e) {
             let n = (0, _.bG)([e3.A], () => e3.A.hasReportedMessage(e.channel_id, e.id)),
                 t = (0, e9.KB)(e),
                 i = t ? [eQ.M.REPORT_TO_MOD_NEW_TAG] : [],
-                [a, o] = (0, e7.kn)(i);
+                [a, o] = (0, e1.kn)(i);
             return ((0, e2.l0)(() => {
                 t && o(nt.i.AUTO_DISMISS);
             }),
@@ -1767,7 +1768,7 @@ function nq(e) {
                       id: "report-to-mod",
                       label: n ? M.intl.string(ni.default["8wsdng"]) : M.intl.string(ni.default["1D+vqy"]),
                       action: () => {
-                          (o(nt.i.USER_DISMISS), (0, e1.dy)(e));
+                          (o(nt.i.USER_DISMISS), (0, e7.dy)(e));
                       },
                       icon: e8.FlagIcon,
                       disabled: n,
@@ -1786,7 +1787,7 @@ function nq(e) {
                 ),
                 r = null != o && (0, ev.q)("MessageContextMenu");
             return (0, eC.A)(r ? o : null);
-        })(n7, n2, tn ?? te, n5, n1),
+        })(n1, n2, tn ?? te, n5, n7),
         tz = (function (e, n) {
             let { perGuildMaxCount: t } = w.i$[q],
                 { isLoading: i, saveRule: o, errorMessage: s } = (0, O.S)(),
@@ -1900,30 +1901,30 @@ function nq(e) {
                     children: j,
                 })
             );
-        })(n1, n6.getGuildId()),
+        })(n7, n6.getGuildId()),
         tV = (0, y.A)(tt, n2, {
             shouldHideMediaOptions: tu,
-            contentType: n7?.contentType,
-            originalContentType: n7?.originalContentType,
+            contentType: n1?.contentType,
+            originalContentType: n1?.originalContentType,
         }),
         tJ =
             ((nZ = (0, nO.Fg)(n2)),
-            (n$ = null != n7 && (0, nO.qo)({ type: nw.D.GenericMedia, media: n7 }, nZ)),
-            null != n7 && n$
+            (n$ = null != n1 && (0, nO.qo)({ type: nw.D.GenericMedia, media: n1 }, nZ)),
+            null != n1 && n$
                 ? (0, l.jsx)(
                       r.Dr,
                       {
                           id: "report-image-false-positive",
                           label: M.intl.string(M.t.ZH7P2h),
                           action: function () {
-                              null != n7 &&
+                              null != n1 &&
                                   (0, eq.mM)(async () => {
                                       let { default: e } = await t(652442);
                                       return (n) =>
                                           (0, l.jsx)(e, {
                                               channelId: n2.channel_id,
                                               messageId: n2.id,
-                                              mediaItemUrl: n7.url,
+                                              mediaItemUrl: n1.url,
                                               ...n,
                                           });
                                   });
@@ -1950,12 +1951,12 @@ function nq(e) {
                 : null),
         tZ =
             ((n = { shouldHideMediaOptions: tu }),
-            (nQ = n7?.url ?? ""),
+            (nQ = n1?.url ?? ""),
             (n0 = (0, _.bG)([nB.Ay], () => nB.Ay.isVideoStatsEnabled(nQ))),
             (n8 = a.useCallback(() => {
                 "" !== nQ && (0, nB.FM)(nQ);
             }, [nQ])),
-            null != n7 && (0, nX.XB)(n7.contentType) && n?.shouldHideMediaOptions !== !0
+            null != n1 && (0, nX.XB)(n1.contentType) && n?.shouldHideMediaOptions !== !0
                 ? (0, l.jsx)(r.sL, {
                       id: "video-stats-for-nerds",
                       label: "Stats for Nerds",
@@ -2036,7 +2037,7 @@ function nq(e) {
         children: [
             (0, l.jsx)(r.rX, { children: tf }),
             (0, l.jsx)(r.rX, { children: tp }),
-            (0, l.jsxs)(r.rX, { children: ["" === n1 ? tm : null, ty, tw] }),
+            (0, l.jsxs)(r.rX, { children: ["" === n7 ? tm : null, ty, tw] }),
             (0, l.jsxs)(r.rX, { children: [th, tI, tE, tb] }),
             tL,
             (0, l.jsxs)(r.rX, { children: [t_, tj, tS, tx, tM, tD, tv, tC, tT, tG, tN, tR, tO, tk] }),

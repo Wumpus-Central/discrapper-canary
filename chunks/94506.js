@@ -15,16 +15,16 @@ var l = n(477900),
     h = n(43990),
     v = n(103557),
     y = n(331322),
-    A = n(452027),
-    j = n(976860),
+    j = n(452027),
+    A = n(976860),
     x = n(100663),
-    w = n(812081),
-    b = n(631030),
+    b = n(812081),
+    w = n(631030),
     S = n(995377),
     P = n(605106);
 n(245001);
-var C = n(233470),
-    I = n(260498),
+var I = n(233470),
+    C = n(260498),
     _ = n(899434),
     k = n(984405),
     N = n(751841),
@@ -64,11 +64,11 @@ function $(e, t) {
     return e.length <= t ? e : e.slice(0, t).replace(R, "").trimEnd();
 }
 n(932967);
-var W = n(596556),
+var H = n(596556),
     Z = n(533835),
-    H = n(624048),
-    q = n(141227);
-function B(e, t) {
+    q = n(624048),
+    B = n(141227);
+function X(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "",
         l = (e ?? "").trim(),
         i = z.intl.formatToPlainString("added" === t ? F.default.nN91Bk : F.default.S7cmxq, {
@@ -81,7 +81,7 @@ function B(e, t) {
 
 ${r}`;
 }
-function X(e, t, n) {
+function W(e, t, n) {
     let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "";
     return n && "" === l.trim() && !(0, O.Zz)(e, t);
 }
@@ -110,13 +110,13 @@ var et = n(51906),
     eh = n(738604),
     ev = n(485845),
     ey = n(587895);
-function eA(e) {
-    let t = I.Ay.getProject(e);
+function ej(e) {
+    let t = C.Ay.getProject(e);
     return null == t || (0, D.O8)(t) || null == t.guild_id ? null : t.application_id;
 }
-function ej(e) {
-    let t = eA(e);
-    if (null == t) return I.Ay.getIntegrationStatus(e)?.approvable_bot_permissions ?? null;
+function eA(e) {
+    let t = ej(e);
+    if (null == t) return C.Ay.getIntegrationStatus(e)?.approvable_bot_permissions ?? null;
     let n = ey.A.isHydrated(t) ? ey.A.getApplication(t) : null;
     if (null == n) return null;
     let l = n.integrationTypesConfig?.[ev.b.GUILD_INSTALL]?.oauth2InstallParams ?? n.installParams,
@@ -124,29 +124,29 @@ function ej(e) {
     return null != i && /^\d+$/.test(i) ? i : "0";
 }
 var ex = n(652215);
-function ew(e) {
-    let t = I.Ay.getIntegrationStatus(e);
+function eb(e) {
+    let t = C.Ay.getIntegrationStatus(e);
     return (0, ec.Qg)({
-        installScope: I.Ay.getProject(e)?.install_scope ?? null,
+        installScope: C.Ay.getProject(e)?.install_scope ?? null,
         previewReady: t?.preview_ready === !0,
         integrationInstalled: t?.integration_installed ?? null,
         botPermissionsChanged: t?.bot_permissions_changed === !0,
     });
 }
-async function eb(e, t) {
+async function ew(e, t) {
     try {
-        await (0, C.U1)(e);
-        let n = (0, ef.Zu)(I.Ay.getIntegrationStatus(e)),
-            l = ej(t),
+        await (0, I.U1)(e);
+        let n = (0, ef.Zu)(C.Ay.getIntegrationStatus(e)),
+            l = eA(t),
             i = null == n || null == l ? null : (0, ef.JV)(n, l);
-        return (null != i && (await (0, C.rj)(e, i)), !0);
+        return (null != i && (await (0, I.rj)(e, i)), !0);
     } catch {
         return !1;
     }
 }
 function eS(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
-        l = I.Ay.getProject(e),
+        l = C.Ay.getProject(e),
         i = null != t ? Y.A.getGuild(t) : null;
     return (function (e) {
         let { project: t, guildId: n, appChannelId: l, canManageGuild: i = !1, canOpenOverlay: r = !1 } = e;
@@ -170,7 +170,7 @@ function eS(e, t) {
     });
 }
 var eP = n(47046);
-function eC(e, t, n) {
+function eI(e, t, n) {
     return "convert" === e
         ? null == t
             ? z.intl.string(F.default["2TH5KD"])
@@ -181,7 +181,7 @@ function eC(e, t, n) {
           ? z.intl.string(F.default.nPHAZU)
           : z.intl.string(F.default.qjLk8X);
 }
-function eI(e) {
+function eC(e) {
     let t;
     return (
         (t =
@@ -193,41 +193,35 @@ function eI(e) {
         [z.intl.string(F.default.hnnqud), z.intl.string(F.default.b4zSWD), t]
     );
 }
-function e_(e, t) {
-    function n() {
+function e_(e) {
+    function t() {
         let t = eu.A.getFailure(e);
         return null != t
             ? { ok: !1, reason: t }
             : eu.A.isSetupCompleted(e) ||
                 (!(eu.A.isStarting(e) || null != eu.A.getSetupStartedAt(e)) &&
-                    I.Ay.getIntegrationStatus(e)?.preview_ready === !0)
+                    C.Ay.getIntegrationStatus(e)?.preview_ready === !0)
               ? { ok: !0 }
               : null;
     }
-    let l = n();
-    if (null != l) return Promise.resolve(l);
-    let i = eu.A.getSetupStage(e);
-    return (
-        null != i && t(i),
-        new Promise((l) => {
-            let r = i,
-                a = null != eu.A.getSetupStartedAt(e),
-                u = (e) => {
-                    (clearTimeout(s), eu.A.removeChangeListener(o), I.Ay.removeChangeListener(o), l(e));
-                },
-                s = setTimeout(() => u({ ok: !0 }), a ? 45e3 : 3e4),
-                o = () => {
-                    a ||
-                        null == eu.A.getSetupStartedAt(e) ||
-                        ((a = !0), clearTimeout(s), (s = setTimeout(() => u({ ok: !0 }), 45e3)));
-                    let l = eu.A.getSetupStage(e);
-                    null != l && l !== r && ((r = l), t(l));
-                    let i = n();
-                    null != i && u(i);
-                };
-            (eu.A.addChangeListener(o), I.Ay.addChangeListener(o));
-        })
-    );
+    let n = t();
+    return null != n
+        ? Promise.resolve(n)
+        : new Promise((n) => {
+              let l = null != eu.A.getSetupStartedAt(e),
+                  i = (e) => {
+                      (clearTimeout(r), eu.A.removeChangeListener(a), C.Ay.removeChangeListener(a), n(e));
+                  },
+                  r = setTimeout(() => i({ ok: !0 }), l ? 45e3 : 3e4),
+                  a = () => {
+                      l ||
+                          null == eu.A.getSetupStartedAt(e) ||
+                          ((l = !0), clearTimeout(r), (r = setTimeout(() => i({ ok: !0 }), 45e3)));
+                      let n = t();
+                      null != n && i(n);
+                  };
+              (eu.A.addChangeListener(a), C.Ay.addChangeListener(a));
+          });
 }
 var ek = n(627363),
     eN = n(625180),
@@ -253,10 +247,10 @@ function eM(e) {
 }
 var eO = n(561580);
 function eD(e, t) {
-    (0, j.pX)(null != t ? (0, N.Oj)(t, e) : (0, N.hU)(e), { state: { conjureEntryPoint: "remix" } });
+    (0, A.pX)(null != t ? (0, N.Oj)(t, e) : (0, N.hU)(e), { state: { conjureEntryPoint: "remix" } });
 }
 function eF(e) {
-    let { project: t, currentGuildId: n, shareTicket: j, transitionState: N, onClose: T } = e,
+    let { project: t, currentGuildId: n, shareTicket: A, transitionState: N, onClose: T } = e,
         {
             guilds: L,
             destination: D,
@@ -292,17 +286,17 @@ function eF(e) {
         })(t, "ConjureRemixModal"),
         ev = R?.id ?? null,
         eN = null != D,
-        { owner: eE } = (0, b.A)(t, !0),
+        { owner: eE } = (0, w.A)(t, !0),
         [eT, eL] = i.useState(null),
         eG = null != eT && eT.serverId === ev;
     (i.useEffect(() => {
-        "unattempted" === I.Ay.getOwnedProjectsFetchState() && (0, C.listMyProjects)();
+        "unattempted" === C.Ay.getOwnedProjectsFetchState() && (0, I.listMyProjects)();
     }, []),
         i.useEffect(() => {
-            null != ev && ev !== t.guild_id && "unattempted" === I.Ay.getGuildProjectsFetchState(ev) && (0, C.EY)(ev);
+            null != ev && ev !== t.guild_id && "unattempted" === C.Ay.getGuildProjectsFetchState(ev) && (0, I.EY)(ev);
         }, [t.guild_id, ev]));
     let eF = (0, r.bG)(
-            [I.Ay],
+            [C.Ay],
             () =>
                 eN &&
                 !eG &&
@@ -317,7 +311,7 @@ function eF(e) {
                                 : n.filter((e) => null == e.guild_id)
                             ).some((e) => e.name.trim().toLocaleLowerCase() === i))
                     );
-                })(t, ev, I.Ay.getOwnedProjects(), null != ev ? I.Ay.getSharedProjects(ev) : []),
+                })(t, ev, C.Ay.getOwnedProjects(), null != ev ? C.Ay.getSharedProjects(ev) : []),
             [eN, eG, t, ev],
         ),
         ez = i.useMemo(
@@ -338,8 +332,8 @@ function eF(e) {
         null != eR && u.O.announce(eR, "polite");
     }, [eR]);
     let [eU, e$] = i.useState(""),
-        { permissions: eW, loading: eZ } = (function (e) {
-            let t = (0, r.bG)([I.Ay], () => eA(e), [e]),
+        { permissions: eH, loading: eZ } = (function (e) {
+            let t = (0, r.bG)([C.Ay], () => ej(e), [e]),
                 [n, l] = i.useState(null);
             i.useEffect(() => {
                 if (null == t) return;
@@ -363,8 +357,8 @@ function eF(e) {
                     [t, n],
                 ),
                 u = (0, r.bG)(
-                    [I.Ay],
-                    () => null == t && null != I.Ay.getProject(e) && null == I.Ay.getIntegrationStatus(e),
+                    [C.Ay],
+                    () => null == t && null != C.Ay.getProject(e) && null == C.Ay.getIntegrationStatus(e),
                     [e, t],
                 ),
                 [s, o] = i.useState(null);
@@ -374,7 +368,7 @@ function eF(e) {
                 return (
                     !(async function () {
                         try {
-                            await (0, C.U1)(e);
+                            await (0, I.U1)(e);
                         } catch {
                             t && o(e);
                         }
@@ -384,17 +378,17 @@ function eF(e) {
                     }
                 );
             }, [e, u]);
-            let d = (0, r.bG)([I.Ay, ey.A], () => ej(e), [e]);
+            let d = (0, r.bG)([C.Ay, ey.A], () => eA(e), [e]);
             return {
                 permissions: i.useMemo(() => (null == d ? [] : (0, ef.PR)(d)), [d]),
                 loading: a || (u && s !== e),
             };
         })(t.id),
-        [eH, eq] = i.useState("overview"),
-        [eB, eX] = i.useState("copy"),
+        [eq, eB] = i.useState("overview"),
+        [eX, eW] = i.useState("copy"),
         [eV, eY] = i.useState(null),
         eJ = i.useRef(null),
-        eK = i.useMemo(() => (0, O.yG)(t, eM, j), [t, j]);
+        eK = i.useMemo(() => (0, O.yG)(t, eM, A), [t, A]);
     i.useEffect(() => () => eK.dismiss(), [eK]);
     let eQ = (function (e) {
             let { remix: t, onComplete: n, handoffDelayMs: l } = e,
@@ -436,35 +430,30 @@ function eF(e) {
                             let p = null;
                             try {
                                 let e = r.trim(),
-                                    s = X(n, i, g, c),
-                                    A = (function (e, t, n) {
+                                    s = W(n, i, g, c),
+                                    j = (function (e, t, n) {
                                         let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "",
                                             i =
                                                 arguments.length > 4 && void 0 !== arguments[4]
                                                     ? arguments[4]
                                                     : (0, Z.o)(e);
-                                        return !!X(e, t, n, l) && (null == t || i);
+                                        return !!W(e, t, n, l) && (null == t || i);
                                     })(n, i, g, c),
-                                    j = (0, O.Zz)(n, i),
-                                    x = A ? "copy" : j ? "convert" : "customize";
+                                    A = (0, O.Zz)(n, i),
+                                    x = j ? "copy" : A ? "convert" : "customize";
                                 "copy" === x && (o.current = e);
-                                let w = null != i ? (Y.A.getGuild(i)?.name ?? null) : null,
-                                    b = z.intl.string(F.default.lDV3VN);
+                                let b = null != i ? (Y.A.getGuild(i)?.name ?? null) : null,
+                                    w = z.intl.string(F.default.lDV3VN);
                                 function h(e) {
                                     u.current && a(e);
                                 }
-                                function v(e, t, n, l) {
-                                    h({
-                                        kind: "running",
-                                        title: b,
-                                        subtitle: eC(x, t, n),
-                                        steps: (0, ea.h)(eI(x), e, l),
-                                    });
+                                function v(e, t, n) {
+                                    h({ kind: "running", title: w, subtitle: eI(x, t, n), steps: (0, ea.h)(eC(x), e) });
                                 }
                                 async function y(t, i, r, a) {
                                     let s = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "ready";
                                     if (((o.current = null), v(3, i, r), !m())) return;
-                                    let c = I.Ay.getProject(t) ?? n,
+                                    let c = C.Ay.getProject(t) ?? n,
                                         g = () => {
                                             "none" !== s && (0, es.ul)({ project: c, name: e, guildId: i, kind: s });
                                         };
@@ -482,7 +471,7 @@ function eF(e) {
                                         d.current({ projectId: t, name: e, guildId: i, destination: a });
                                     }
                                 }
-                                v(0, i, w);
+                                v(0, i, b);
                                 let S = await t.confirm(i, s ? { name: e, copy: !0 } : { name: e });
                                 if (!m()) return S;
                                 if (null == S) return (h({ kind: "form" }), null);
@@ -493,16 +482,16 @@ function eF(e) {
                                         let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "",
                                             i = l.trim();
                                         return (0, O.Zz)(e, n)
-                                            ? ((0, H.u6)(t),
-                                              (0, q.cb)(t, i, B(e.name, null != n ? "added" : "removed", i)))
-                                            : ("" !== i && (0, W.dv)(t, i), Promise.resolve(!0));
+                                            ? ((0, q.u6)(t),
+                                              (0, B.cb)(t, i, X(e.name, null != n ? "added" : "removed", i)))
+                                            : ("" !== i && (0, H.dv)(t, i), Promise.resolve(!0));
                                     })(n, P, i, c);
-                                if ((A || null == _ || eb(P, n.id), "copy" !== x))
+                                if ((j || null == _ || ew(P, n.id), "copy" !== x))
                                     return (
-                                        j &&
+                                        A &&
                                             (async function (e, t, n) {
-                                                let l = await e_(e, () => void 0);
-                                                er.default.getId() === n && (l.ok ? (0, H.E8)(e, t) : (0, H.MX)(e));
+                                                let l = await e_(e);
+                                                er.default.getId() === n && (l.ok ? (0, q.E8)(e, t) : (0, q.MX)(e));
                                             })(P, N, f),
                                         u.current &&
                                             m() &&
@@ -512,13 +501,11 @@ function eF(e) {
                                 ((p = P),
                                     en.h.dispatch({ type: "CONJURE_REMIX_FINISHING_SET", projectId: P, finishing: !0 }),
                                     v(1, _, k));
-                                let E = await e_(P, (e) => {
-                                    "preparing" === e && v(1, _, k, z.intl.string(F.default.rwUuys));
-                                });
+                                let E = await e_(P);
                                 if (!m()) return S;
                                 if (!E.ok) {
                                     if (((o.current = null), !u.current)) {
-                                        let t = I.Ay.getProject(P) ?? n;
+                                        let t = C.Ay.getProject(P) ?? n;
                                         return ((0, es.ul)({ project: t, name: e, guildId: _, kind: "failed" }), S);
                                     }
                                     return (
@@ -526,16 +513,16 @@ function eF(e) {
                                             kind: "failed",
                                             projectId: P,
                                             guildId: _,
-                                            title: b,
-                                            subtitle: eC(x, _, k),
-                                            steps: (0, ea.h)(eI(x), 1, void 0, 1),
+                                            title: w,
+                                            subtitle: eI(x, _, k),
+                                            steps: (0, ea.h)(eC(x), 1, void 0, 1),
                                             error: z.intl.formatToPlainString(F.default.Up6Ssw, { reason: E.reason }),
                                         }),
                                         S
                                     );
                                 }
                                 if (null != _ && !1 === eu.A.getSourceLive(P))
-                                    return (eb(P, n.id), await y(P, _, k, null), S);
+                                    return (ew(P, n.id), await y(P, _, k, null), S);
                                 if ((v(2, _, k), null != _)) {
                                     let e = await (async function (e, t, n, l) {
                                         let i,
@@ -543,39 +530,39 @@ function eF(e) {
                                         function a() {
                                             return er.default.getId() === r;
                                         }
-                                        if (I.Ay.getIntegrationStatus(e)?.preview_ready !== !0) {
+                                        if (C.Ay.getIntegrationStatus(e)?.preview_ready !== !0) {
                                             var u;
                                             l?.onPreviewWaiting?.(!0);
                                             let t = await ((u = l?.signal),
-                                            I.Ay.getIntegrationStatus(e)?.preview_ready === !0
+                                            C.Ay.getIntegrationStatus(e)?.preview_ready === !0
                                                 ? Promise.resolve(!0)
                                                 : u?.aborted === !0
                                                   ? Promise.resolve(!1)
                                                   : new Promise((t) => {
                                                         let n = (e) => {
                                                                 (clearTimeout(r),
-                                                                    I.Ay.removeChangeListener(l),
+                                                                    C.Ay.removeChangeListener(l),
                                                                     u?.removeEventListener("abort", i),
                                                                     t(e));
                                                             },
                                                             l = () => {
-                                                                I.Ay.getIntegrationStatus(e)?.preview_ready === !0 &&
+                                                                C.Ay.getIntegrationStatus(e)?.preview_ready === !0 &&
                                                                     n(!0);
                                                             },
                                                             i = () => n(!1),
                                                             r = setTimeout(
                                                                 () =>
                                                                     n(
-                                                                        I.Ay.getIntegrationStatus(e)?.preview_ready ===
+                                                                        C.Ay.getIntegrationStatus(e)?.preview_ready ===
                                                                             !0,
                                                                     ),
                                                                 45e3,
                                                             );
-                                                        (I.Ay.addChangeListener(l),
+                                                        (C.Ay.addChangeListener(l),
                                                             u?.addEventListener("abort", i, { once: !0 }),
                                                             (async () => {
                                                                 try {
-                                                                    await (0, C.U1)(e);
+                                                                    await (0, I.U1)(e);
                                                                 } catch {}
                                                                 l();
                                                             })());
@@ -583,21 +570,18 @@ function eF(e) {
                                             if ((l?.onPreviewWaiting?.(!1), !t || !a())) return null;
                                         }
                                         if (
-                                            !(await eb(e, n)) ||
+                                            !(await ew(e, n)) ||
                                             !a() ||
-                                            null != (0, ef.Zu)(I.Ay.getIntegrationStatus(e))
+                                            null != (0, ef.Zu)(C.Ay.getIntegrationStatus(e))
                                         )
                                             return null;
-                                        if (!(0, ef.Qq)(I.Ay.getIntegrationStatus(e)) && ew(e)) {
-                                            l?.onConsentWaiting?.(!0);
+                                        if (!(0, ef.Qq)(C.Ay.getIntegrationStatus(e)) && eb(e)) {
                                             try {
                                                 if ((await (0, eh.vL)(e, t)) !== "approved") return null;
                                             } catch {
                                                 return null;
-                                            } finally {
-                                                l?.onConsentWaiting?.(!1);
                                             }
-                                            if (!a() || ew(e)) return null;
+                                            if (!a() || eb(e)) return null;
                                         }
                                         try {
                                             let t = await (0, em.TV)(e);
@@ -619,12 +603,7 @@ function eF(e) {
                                             await (0, eg.tZ)(e, { isPreview: !1 });
                                         } catch {}
                                         return { appChannelId: await (0, eh.T3)(e, t) };
-                                    })(P, _, n.id, {
-                                        onPreviewWaiting: (e) =>
-                                            v(e ? 1 : 2, _, k, e ? z.intl.string(F.default.rwUuys) : void 0),
-                                        onConsentWaiting: (e) =>
-                                            v(2, _, k, e ? z.intl.string(F.default.JZWWkt) : void 0),
-                                    });
+                                    })(P, _, n.id, { onPreviewWaiting: (e) => v(e ? 1 : 2, _, k) });
                                     if (!m()) return S;
                                     let t = null != e ? eS(P, _, e.appChannelId) : null;
                                     return (await y(P, _, k, t, null != e ? "ready" : "failed"), S);
@@ -635,14 +614,14 @@ function eF(e) {
                                             return er.default.getId() === n;
                                         }
                                         try {
-                                            await (0, C.U1)(e);
+                                            await (0, I.U1)(e);
                                         } catch {}
                                         if (!l()) return;
                                         let i = (0, eo.k)(t);
                                         if (!(i || (t.supported_surfaces?.length ?? 0) > 0)) return;
                                         let r = await (function (e, t) {
                                             function n() {
-                                                let n = I.Ay.getProject(e);
+                                                let n = C.Ay.getProject(e);
                                                 return null == n
                                                     ? null
                                                     : !t || (n.supported_surfaces?.length ?? 0) > 0
@@ -655,7 +634,7 @@ function eF(e) {
                                                 : new Promise((t) => {
                                                       let l = (e) => {
                                                               (clearTimeout(r),
-                                                                  I.Ay.removeChangeListener(i),
+                                                                  C.Ay.removeChangeListener(i),
                                                                   eu.A.removeChangeListener(i),
                                                                   t(e));
                                                           },
@@ -664,8 +643,8 @@ function eF(e) {
                                                               let t = n();
                                                               null != t && l(t);
                                                           },
-                                                          r = setTimeout(() => l(I.Ay.getProject(e) ?? null), 15e3);
-                                                      (I.Ay.addChangeListener(i), eu.A.addChangeListener(i));
+                                                          r = setTimeout(() => l(C.Ay.getProject(e) ?? null), 15e3);
+                                                      (C.Ay.addChangeListener(i), eu.A.addChangeListener(i));
                                                   });
                                         })(e, !0);
                                         l() &&
@@ -682,7 +661,7 @@ function eF(e) {
                                     L =
                                         !T &&
                                         (eu.A.isSetupCompleted(P) ||
-                                            I.Ay.getIntegrationStatus(P)?.preview_ready === !0),
+                                            C.Ay.getIntegrationStatus(P)?.preview_ready === !0),
                                     G = eS(P, null);
                                 return (await y(P, null, null, G, T ? "failed" : L ? "ready" : "none"), S);
                             } finally {
@@ -700,13 +679,13 @@ function eF(e) {
             remix: eK,
             onComplete: i.useCallback(
                 (e) => {
-                    let n = (0, w.Vd)(eJ.current),
-                        l = I.Ay.getProject(e.projectId) ?? t;
+                    let n = (0, b.Vd)(eJ.current),
+                        l = C.Ay.getProject(e.projectId) ?? t;
                     (T(),
-                        (0, w.HW)({
+                        (0, b.HW)({
                             project: l,
                             label: e.name,
-                            target: (0, w.TW)(e.guildId),
+                            target: (0, b.TW)(e.guildId),
                             sourceRect: n,
                             onLanded: () => {
                                 null != e.destination
@@ -719,26 +698,26 @@ function eF(e) {
             ),
         }),
         { phase: e0 } = eQ,
-        e1 = "running" === e0.kind,
-        e3 =
+        e3 = "running" === e0.kind,
+        e1 =
             0 ===
                 (i.useEffect(() => {
-                    (0, C.b8)();
+                    (0, I.b8)();
                 }, []),
-                (0, r.bG)([I.Ay], () => {
-                    let e = I.Ay.getMaxProjects();
-                    return null != e && I.Ay.hasFetchedOwnedProjects()
-                        ? Math.max(0, e - I.Ay.getOwnedProjects().length)
+                (0, r.bG)([C.Ay], () => {
+                    let e = C.Ay.getMaxProjects();
+                    return null != e && C.Ay.hasFetchedOwnedProjects()
+                        ? Math.max(0, e - C.Ay.getOwnedProjects().length)
                         : null;
                 })) &&
-            !e1 &&
+            !e3 &&
             !eG,
-        e4 = eN && (0, O.$c)(ez) && !e3,
+        e4 = eN && (0, O.$c)(ez) && !e1,
         e5 = i.useMemo(
             () =>
                 (function () {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "";
-                    return 64e3 - Math.max(B(e, "added").length, B(e, "removed").length) - 2;
+                    return 64e3 - Math.max(X(e, "added").length, X(e, "removed").length) - 2;
                 })(t.name),
             [t.name],
         ),
@@ -746,9 +725,9 @@ function eF(e) {
             null != eE &&
                 (T(), (0, x.openUserProfileModal)({ userId: eE.id, guildId: n ?? void 0, appContext: ex.BRT.APP }));
         }, [n, T, eE]),
-        e2 = null == D ? null : (ev ?? "user"),
-        e6 = i.useCallback((e) => ec("user" === e ? ee : e), [ec]),
-        e7 = i.useCallback(
+        e6 = null == D ? null : (ev ?? "user"),
+        e7 = i.useCallback((e) => ec("user" === e ? ee : e), [ec]),
+        e2 = i.useCallback(
             async (e) => {
                 if (!e4) return;
                 let n = "copy" === e,
@@ -805,18 +784,18 @@ function eF(e) {
                 ],
             }),
         });
-    let e9 = null != ev && eW.length > 0,
-        te = "permissions" !== eH || e9 ? eH : "overview",
+    let e9 = null != ev && eH.length > 0,
+        te = "permissions" !== eq || e9 ? eq : "overview",
         tt = (e, t) => {
-            (eY(t), eq(e));
+            (eY(t), eB(e));
         },
         tn = (e) => {
             if (e4 && !eZ) {
                 if (e9) {
-                    (eX(e), tt("permissions", "forward"));
+                    (eW(e), tt("permissions", "forward"));
                     return;
                 }
-                e7(e);
+                e2(e);
             }
         },
         tl = z.intl.string(F.default.YvPDPG),
@@ -908,9 +887,9 @@ function eF(e) {
                                                                   children: z.intl.string(F.default.SA8547),
                                                               }),
                                                               (0, l.jsx)(k.A, {
-                                                                  target: e2,
+                                                                  target: e6,
                                                                   guilds: L,
-                                                                  onChange: e6,
+                                                                  onChange: e7,
                                                                   position: "bottom",
                                                               }),
                                                           ],
@@ -925,7 +904,7 @@ function eF(e) {
                                                           : null,
                                                   ],
                                               }),
-                                              e3
+                                              e1
                                                   ? (0, l.jsx)(m.w, {
                                                         type: "warning",
                                                         role: "status",
@@ -982,7 +961,7 @@ function eF(e) {
                                                     showRemainingCharacterCount: !1,
                                                     rows: 3,
                                                 }),
-                                                e3
+                                                e1
                                                     ? (0, l.jsx)(m.w, {
                                                           type: "warning",
                                                           role: "status",
@@ -1030,11 +1009,11 @@ function eF(e) {
                                                                   { projectName: ez.trim(), server: R.name },
                                                               ),
                                                           }),
-                                                          (0, l.jsx)(A.D, {
+                                                          (0, l.jsx)(j.D, {
                                                               label: z.intl.string(F.default.BQlj3j),
                                                               children: (e) =>
                                                                   (0, l.jsx)(G, {
-                                                                      permissions: eW,
+                                                                      permissions: eH,
                                                                       "aria-labelledby": e.labelId,
                                                                   }),
                                                           }),
@@ -1047,14 +1026,14 @@ function eF(e) {
                                                               variant: "secondary",
                                                               text: z.intl.string(z.t["13/7kX"]),
                                                               onClick: () =>
-                                                                  tt("remix" === eB ? "customize" : "overview", "back"),
+                                                                  tt("remix" === eX ? "customize" : "overview", "back"),
                                                           }),
                                                           (0, l.jsx)(h.$, {
                                                               variant: "primary",
                                                               autoFocus: !0,
                                                               text: tr,
                                                               disabled: !e4 || eZ,
-                                                              onClick: () => e7(eB),
+                                                              onClick: () => e2(eX),
                                                           }),
                                                       ],
                                                   }),

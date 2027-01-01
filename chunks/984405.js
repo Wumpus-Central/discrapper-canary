@@ -28,15 +28,15 @@ function w(e) {
         w = t.useRef(null),
         I = t.useRef([]),
         E = t.useId(),
-        A = b.trim().toLocaleLowerCase(),
-        P = "" === A || s.toLocaleLowerCase().includes(A),
-        S = t.useMemo(() => ("" === A ? n : n.filter((e) => e.name.toLocaleLowerCase().includes(A))), [n, A]),
+        P = b.trim().toLocaleLowerCase(),
+        A = "" === P || s.toLocaleLowerCase().includes(P),
+        S = t.useMemo(() => ("" === P ? n : n.filter((e) => e.name.toLocaleLowerCase().includes(P))), [n, P]),
         L = t.useMemo(
             () => [
-                ...(P ? [{ value: "user", label: s, guild: null }] : []),
+                ...(A ? [{ value: "user", label: s, guild: null }] : []),
                 ...S.map((e) => ({ value: e.id, label: e.name, guild: e })),
             ],
-            [S, P, s],
+            [S, A, s],
         ),
         [z, D] = t.useState(() => {
             let e = L.findIndex((e) => e.value === l);
@@ -51,13 +51,13 @@ function w(e) {
         F >= 0 && I.current[F]?.scrollIntoView?.({ block: "nearest" });
     }, [F]),
         t.useEffect(() => {
-            if ("" === A) return;
+            if ("" === P) return;
             let e =
                 0 === L.length
                     ? k.intl.string(k.t.V6nAfF)
                     : k.intl.formatToPlainString(k.t.ZGVL3g, { count: L.length });
             i.O.announce(e, "polite");
-        }, [A, L.length]));
+        }, [P, L.length]));
     let T = t.useCallback(
             (e) => {
                 (x(e), v());
@@ -133,7 +133,7 @@ function w(e) {
                           children: L.map((e, n) => {
                               let s = e.value === l,
                                   i = n === F,
-                                  o = P && 1 === n;
+                                  o = A && 1 === n;
                               return (0, a.jsxs)(
                                   t.Fragment,
                                   {
@@ -215,16 +215,16 @@ function I(e) {
         })(n),
         I = k.intl.string(C.default.UPLaGM),
         E = u ?? k.intl.string(C.default.AP5DwF),
-        A = null == l || "user" === l ? null : (g.find((e) => e.id === l) ?? null),
-        P = null == l ? E : (A?.name ?? I),
-        S = k.intl.formatToPlainString(C.default.Lyx6pW, { name: P }),
+        P = null == l || "user" === l ? null : (g.find((e) => e.id === l) ?? null),
+        A = null == l ? E : (P?.name ?? I),
+        S = k.intl.formatToPlainString(C.default.Lyx6pW, { name: A }),
         L = null != s && g.length > 0,
         z =
             null == l
                 ? null
-                : null != A
+                : null != P
                   ? (0, a.jsx)(j.Ay, {
-                        guild: A,
+                        guild: P,
                         size: j.Ay.Sizes.MINI,
                         active: !0,
                         className: y.Kk,
@@ -246,14 +246,14 @@ function I(e) {
                     variant: "body-sm/medium",
                     color: "none",
                     className: y.Pf,
-                    children: P,
+                    children: A,
                 }),
             ],
         });
-        return null == A
+        return null == P
             ? e
             : (0, a.jsx)(f.m, {
-                  text: k.intl.formatToPlainString(C.default.Fke2T2, { name: P }),
+                  text: k.intl.formatToPlainString(C.default.Fke2T2, { name: A }),
                   position: "top",
                   asContainer: !0,
                   children: e,
@@ -280,18 +280,18 @@ function I(e) {
                 },
             });
         },
-        children: (e, l) => {
-            let { isShown: n } = l;
+        children: (e, n) => {
+            let { isShown: t } = n;
             return (0, a.jsx)(v.vN, {
                 children: (0, a.jsxs)("button", {
                     ...e,
                     ref: d,
                     type: "button",
                     disabled: i,
-                    className: r()(y.Io, y.bG, { [y.ho]: n }),
+                    className: r()(y.Io, y.bG, { [y.tP]: null == l, [y.ho]: t }),
                     "aria-label": S,
                     "aria-haspopup": "dialog",
-                    "aria-expanded": n,
+                    "aria-expanded": t,
                     onClick: () => h((e) => !e),
                     children: [
                         z,
@@ -300,7 +300,7 @@ function I(e) {
                             variant: "body-sm/medium",
                             color: "none",
                             className: y.Pf,
-                            children: P,
+                            children: A,
                         }),
                         (0, a.jsx)(b.ChevronSmallDownIcon, {
                             size: "xxs",
