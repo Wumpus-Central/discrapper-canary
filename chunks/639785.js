@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 702030, Version Hash: 7d6860e67c55e8614a9dac63da5e487c8b42d1ec`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 702034, Version Hash: a3b4984b1ddab4071143154781457689d1586331`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "702030";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "702034";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17758,7 +17758,7 @@ let mr = "isHideDevBanner",
                     className: t_()(mi.Wz, mi.mr),
                     children: [
                         (0, D.jsx)(mn, { className: mi.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "702030" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "702034" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -29495,7 +29495,13 @@ let Op = (0, rn.Fe)({
     ON = "HIDDEN",
     OC = { friction: 10, tension: 100 };
 function OO() {
-    return (em.useEffect(() => (iB.A.enable(), iB.A.enableTemp(OA.w), () => iB.A.disableTemp()), []), null);
+    return (
+        em.useEffect(() => {
+            let e = { ...OA.w };
+            return (iB.A.enable(), iB.A.enableTemp(e), () => iB.A.disableTemp(e));
+        }, []),
+        null
+    );
 }
 class OR extends em.PureComponent {
     containerRef = em.createRef();
@@ -48050,6 +48056,7 @@ let x$ = (0, t$.Fe)({
             n.e(454423),
             n.e(674),
             n.e(161411),
+            n.e(931510),
             n.e(10071),
             n.e(919170),
             n.e(481597),
@@ -48937,6 +48944,7 @@ let x$ = (0, t$.Fe)({
             n.e(187086),
             n.e(944602),
             n.e(956814),
+            n.e(850140),
             n.e(499118),
             n.e(705871),
             n.e(527462),

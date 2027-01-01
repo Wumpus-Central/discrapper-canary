@@ -132,7 +132,12 @@ let D = function (e) {
                 })(n))
         )
             return;
-        b(n, { ...t, type: "keydown" === t.type ? "keydown" : "keyup" }, r);
+        let a = "keydown" === t.type && null != n && (0, A.t8)(n),
+            s = a ? n.ownerDocument.activeElement : null;
+        if ((b(n, { ...t, type: "keydown" === t.type ? "keydown" : "keyup" }, r), a)) {
+            let e = n.ownerDocument.activeElement;
+            null != e && e !== s && "IFRAME" !== e.tagName && (0, A.pj)();
+        }
     },
     P = function (e) {
         let t = L.get(e);

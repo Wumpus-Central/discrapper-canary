@@ -1,9 +1,10 @@
 var l = n(477900),
     r = n(582128),
     i = n(598047),
-    a = n(504054);
-let s = ["left", "middle", "right"];
-function u(e) {
+    a = n(649334),
+    s = n(504054);
+let u = ["left", "middle", "right"];
+function o(e) {
     return !!e.altKey | (2 * !!e.ctrlKey) | (4 * !!e.metaKey) | (8 * !!e.shiftKey);
 }
 n.d(
@@ -14,144 +15,152 @@ n.d(
             let {
                     projectId: t,
                     sessionId: n,
-                    fps: o,
-                    interactive: c = !1,
-                    paused: d = !1,
-                    drawWidth: f,
-                    className: m,
-                    "aria-label": h,
-                    onStateChange: p,
+                    fps: c,
+                    interactive: d = !1,
+                    paused: f = !1,
+                    drawWidth: m,
+                    className: h,
+                    "aria-label": p,
+                    onStateChange: g,
                 } = e,
-                g = r.useRef(null),
                 x = r.useRef(null),
                 v = r.useRef(null),
-                [b, j] = r.useState(!1),
-                y = (0, i.A)(),
-                w = r.useCallback(
+                b = r.useRef(null),
+                [j, y] = r.useState(!1),
+                w = (0, i.A)(),
+                k = r.useCallback(
                     async (e) => {
                         let l = await createImageBitmap(new Blob([e.jpeg], { type: "image/jpeg" }));
                         try {
-                            let r = g.current,
+                            let r = x.current,
                                 i = r?.getContext("2d");
-                            if (null == r || null == i || !(0, a.j_)(t, n, e)) return;
+                            if (null == r || null == i || !(0, s.j_)(t, n, e)) return;
                             ((r.width !== l.width || r.height !== l.height) &&
                                 ((r.width = l.width), (r.height = l.height)),
                                 i.drawImage(l, 0, 0),
-                                (x.current = e),
-                                j(!0));
+                                (v.current = e),
+                                y(!0));
                         } finally {
                             l.close();
                         }
                     },
                     [t, n],
                 ),
-                k = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1,
-                A = null == f ? 0 : Math.round(f * Math.min(k, 2)),
-                I = (0, a.KK)(t, n, { fps: o, onFrame: w, enabled: !d && y, width: A }),
-                S = (0, a.AV)(t, n),
-                C = r.useRef(S);
+                A = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1,
+                I = null == m ? 0 : Math.round(m * Math.min(A, 2)),
+                S = (0, s.KK)(t, n, { fps: c, onFrame: k, enabled: !f && w, width: I }),
+                C = (0, s.AV)(t, n),
+                N = r.useRef(C);
             (r.useEffect(() => {
-                if (C.current === S) return;
-                ((C.current = S), (x.current = null), j(!1));
-                let e = g.current;
+                if (N.current === C) return;
+                ((N.current = C), (v.current = null), y(!1));
+                let e = x.current;
                 e?.getContext("2d")?.clearRect(0, 0, e.width, e.height);
-            }, [S]),
+            }, [C]),
                 r.useEffect(() => {
-                    p?.(I, b);
-                }, [I, b, p]),
+                    g?.(S, j);
+                }, [S, j, g]),
                 r.useEffect(() => {
-                    c && g.current?.focus();
-                }, [c]));
-            let N = r.useRef(new Map());
-            function E(e) {
+                    d && x.current?.focus();
+                }, [d]));
+            let E = r.useRef(new Map());
+            function _(e) {
                 let t = e.currentTarget,
                     n = t.getBoundingClientRect(),
                     l = Math.min(n.width / t.width, n.height / t.height),
                     r = n.left + (n.width - t.width * l) / 2,
                     i = n.top + (n.height - t.height * l) / 2,
-                    a = x.current?.deviceWidth ?? t.width,
-                    s = x.current?.deviceHeight ?? t.height;
+                    a = v.current?.deviceWidth ?? t.width,
+                    s = v.current?.deviceHeight ?? t.height;
                 return {
                     x: Math.round(((e.clientX - r) / (t.width * l)) * a),
                     y: Math.round(((e.clientY - i) / (t.height * l)) * s),
                 };
             }
-            function _(e) {
+            function M(e) {
                 return (l) => {
-                    if (!c) return;
+                    if (!d) return;
                     if ("mouseMoved" === e) {
-                        let e = E(l);
-                        (null == v.current &&
+                        let e = _(l);
+                        (null == b.current &&
                             requestAnimationFrame(() => {
-                                let e = v.current;
-                                ((v.current = null),
+                                let e = b.current;
+                                ((b.current = null),
                                     null != e &&
-                                        (0, a.ZL)(t, n, { type: "input_mouse", eventType: "mouseMoved", ...e }));
+                                        (0, s.ZL)(t, n, { type: "input_mouse", eventType: "mouseMoved", ...e }));
                             }),
-                            (v.current = { ...e, modifiers: u(l) }));
+                            (b.current = { ...e, modifiers: o(l) }));
                         return;
                     }
-                    let r = s[l.button];
+                    let r = u[l.button];
                     if (null == r) return;
-                    v.current = null;
-                    let i = E(l);
+                    b.current = null;
+                    let i = _(l);
                     ("mousePressed" === e && l.currentTarget.focus(),
-                        (0, a.ZL)(t, n, {
+                        (0, s.ZL)(t, n, {
                             type: "input_mouse",
                             eventType: e,
                             ...i,
                             button: r,
                             clickCount: l.detail > 0 ? l.detail : 1,
-                            modifiers: u(l),
+                            modifiers: o(l),
                         }));
                 };
             }
-            function M(e) {
+            function P(e) {
                 return (l) => {
-                    if (!c || "Escape" === l.key) return;
+                    if (
+                        !d ||
+                        "Escape" === l.key ||
+                        (!l.altKey &&
+                            !l.shiftKey &&
+                            ("k" === l.key.toLowerCase() || "KeyK" === l.code || 75 === l.which || 75 === l.keyCode) &&
+                            ("cmd" === a.Mu ? l.metaKey && !l.ctrlKey : l.ctrlKey && !l.metaKey))
+                    )
+                        return;
                     l.preventDefault();
-                    let r = l.getModifierState("AltGraph") ? -4 & u(l) : u(l);
-                    ((0, a.ZL)(t, n, { type: "input_keyboard", eventType: e, key: l.key, code: l.code, modifiers: r }),
-                        "keyDown" === e ? N.current.set(l.code, l.key) : N.current.delete(l.code));
+                    let r = l.getModifierState("AltGraph") ? -4 & o(l) : o(l);
+                    ((0, s.ZL)(t, n, { type: "input_keyboard", eventType: e, key: l.key, code: l.code, modifiers: r }),
+                        "keyDown" === e ? E.current.set(l.code, l.key) : E.current.delete(l.code));
                     let i = "Enter" === l.key ? "\r" : l.key;
                     "keyDown" === e &&
                         1 === i.length &&
                         (6 & r) == 0 &&
-                        (0, a.ZL)(t, n, { type: "input_keyboard", eventType: "char", text: i });
+                        (0, s.ZL)(t, n, { type: "input_keyboard", eventType: "char", text: i });
                 };
             }
             return (0, l.jsx)("canvas", {
-                ref: g,
-                className: m,
-                role: c ? "application" : "img",
-                "aria-label": h,
-                tabIndex: c ? 0 : -1,
+                ref: x,
+                className: h,
+                role: d ? "application" : "img",
+                "aria-label": p,
+                tabIndex: d ? 0 : -1,
                 onPointerDown: function (e) {
-                    c && e.currentTarget.setPointerCapture?.(e.pointerId);
+                    d && e.currentTarget.setPointerCapture?.(e.pointerId);
                 },
                 onContextMenu: function (e) {
-                    c && e.preventDefault();
+                    d && e.preventDefault();
                 },
-                onMouseDown: _("mousePressed"),
-                onMouseUp: _("mouseReleased"),
-                onMouseMove: _("mouseMoved"),
+                onMouseDown: M("mousePressed"),
+                onMouseUp: M("mouseReleased"),
+                onMouseMove: M("mouseMoved"),
                 onWheel: function (e) {
-                    c &&
-                        (0, a.ZL)(t, n, {
+                    d &&
+                        (0, s.ZL)(t, n, {
                             type: "input_mouse",
                             eventType: "mouseWheel",
-                            ...E(e),
+                            ..._(e),
                             deltaX: e.deltaX,
                             deltaY: e.deltaY,
-                            modifiers: u(e),
+                            modifiers: o(e),
                         });
                 },
-                onKeyDown: M("keyDown"),
-                onKeyUp: M("keyUp"),
+                onKeyDown: P("keyDown"),
+                onKeyUp: P("keyUp"),
                 onBlur: function () {
-                    for (let [e, l] of N.current)
-                        (0, a.ZL)(t, n, { type: "input_keyboard", eventType: "keyUp", key: l, code: e, modifiers: 0 });
-                    N.current.clear();
+                    for (let [e, l] of E.current)
+                        (0, s.ZL)(t, n, { type: "input_keyboard", eventType: "keyUp", key: l, code: e, modifiers: 0 });
+                    E.current.clear();
                 },
             });
         },

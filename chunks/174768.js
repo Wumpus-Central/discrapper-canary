@@ -7,32 +7,36 @@ var r = n(435558),
     o = n(73153),
     d = n(662090),
     u = n(280157),
-    c = n(243264),
-    _ = n(455234),
-    E = n(940382),
-    f = n(863005),
-    A = n(413599),
-    h = n(46653),
-    I = n(799704),
-    p = n(734057),
-    m = n(31717),
-    g = n(808728),
-    T = n(696451),
-    S = n(71393),
-    N = n(576705),
-    C = n(217366),
-    O = n(309010),
-    R = n(967198),
-    y = n(543465),
-    L = n(53799),
-    b = n(403362),
-    D = n(652215),
-    v = n(146587);
-let P = "seenQSTutorial";
-function M(e) {
+    c = n(735769),
+    _ = n(260498),
+    E = n(646418),
+    f = n(243264),
+    A = n(455234),
+    h = n(940382),
+    I = n(863005),
+    p = n(413599),
+    m = n(46653),
+    g = n(799704),
+    T = n(734057),
+    S = n(31717),
+    N = n(808728),
+    C = n(696451),
+    O = n(71393),
+    R = n(576705),
+    y = n(217366),
+    L = n(309010),
+    b = n(967198),
+    D = n(543465),
+    v = n(53799),
+    P = n(403362),
+    M = n(652215),
+    U = n(746080),
+    w = n(146587);
+let G = "seenQSTutorial";
+function x(e) {
     return e === d.rD.USER || e === d.rD.USER_GLOBAL;
 }
-function U() {
+function k() {
     return [
         d.rD.USER,
         d.rD.GROUP_DM,
@@ -44,47 +48,65 @@ function U() {
         d.rD.IN_APP_NAVIGATION,
     ];
 }
-let w = 0,
-    G = !1,
-    x = !1,
-    k = null,
-    F = [],
-    B = null,
-    V = 0,
-    H = [],
+let F = 0,
+    B = !1,
+    V = !1,
+    H = null,
     j = [],
-    W = !1,
-    Y = null;
-function K() {
-    ((x = S.A.getGuildCount() >= 3 || a().size(p.A.getMutablePrivateChannels()) >= 20), (H = []));
+    W = null,
+    Y = 0,
+    K = [],
+    $ = [],
+    z = [],
+    X = !1,
+    q = null;
+function Q() {
+    ((V = O.A.getGuildCount() >= 3 || a().size(T.A.getMutablePrivateChannels()) >= 20), (K = []));
 }
-function $(e) {
+function J(e) {
     let t = (0, u.A)(e);
     if (null == t) return null;
-    if (M(k)) {
+    if (x(H)) {
         if (t.type !== d.rD.USER) return null;
-    } else if (null != k && k !== t.type) return null;
+    } else if (null != H && H !== t.type) return null;
     return t;
 }
-function z(e) {
+function Z(e) {
     let { query: t, queryMode: n } = e;
-    (W = "QUICKSWITCHER_SHOW" === e.type && !0 === e.isTabPicker) && (F = []);
+    (X = "QUICKSWITCHER_SHOW" === e.type && !0 === e.isTabPicker) && (j = []);
     let r = t.trim(),
-        a = R.A.getGuildId() ?? void 0,
-        s = new Set([`user:${h.default.getId()}`]);
+        a = b.A.getGuildId() ?? void 0,
+        s = new Set([`user:${m.default.getId()}`]);
     (null != a && s.add(`guild:${a}`),
         (i =
             i ??
-            new d.Ay(q, U(), null != n ? 100 : 5, { frecencyBoosters: !0, blacklist: s, allowSnowflake: !0 }, 100)),
-        (B = null),
-        (V = r.length),
-        (k = n),
+            new d.Ay(ea, k(), null != n ? 100 : 5, { frecencyBoosters: !0, blacklist: s, allowSnowflake: !0 }, 100)),
+        (W = null),
+        (Y = r.length),
+        (H = n),
         i.search(r));
 }
-function X(e) {
-    ((j = j.filter((t) => t !== e)).unshift(e), j.length > 8 && (j.length = 8));
+function ee(e) {
+    ((z = z.filter((t) => t.type !== e.type || t.id !== e.id)).unshift(e), z.length > 8 && (z.length = 8));
 }
-function q(e, t) {
+function et(e) {
+    (($ = $.filter((t) => t !== e)).unshift(e), $.length > 8 && ($.length = 8), ee({ type: "channel", id: e }));
+}
+function en() {
+    queueMicrotask(() => {
+        null != i && i.search(i.query);
+    });
+}
+function ei(e) {
+    let { projectId: t } = e,
+        n = z.length;
+    if (((z = z.filter((e) => "conjure_project" !== e.type || e.id !== t)), null != i && en(), z.length === n))
+        return !1;
+}
+function er() {
+    return null != i && (en(), !1);
+}
+function ea(e, t) {
     if (
         !(function (e, t) {
             if (e.length !== t.length) return !1;
@@ -100,35 +122,35 @@ function q(e, t) {
                     ? (function () {
                           var e;
                           let t,
-                              n = R.A.getGuildId() ?? void 0,
-                              i = O.Ay.getChannelId() ?? void 0;
-                          switch (k) {
+                              n = b.A.getGuildId() ?? void 0,
+                              i = L.Ay.getChannelId() ?? void 0;
+                          switch (H) {
                               case d.rD.USER_GLOBAL:
                               case d.rD.USER: {
-                                  let e = h.default.getId();
-                                  return L.Ay.getRecentlyTalked(i, 100).filter((t) => {
+                                  let e = m.default.getId();
+                                  return v.Ay.getRecentlyTalked(i, 100).filter((t) => {
                                       let { record: n } = t;
                                       return n.id !== e;
                                   });
                               }
                               case d.rD.APPLICATION:
-                                  return L.Ay.queryApplications({ query: "", limit: 100, fuzzy: !0 });
+                                  return v.Ay.queryApplications({ query: "", limit: 100, fuzzy: !0 });
                               case d.rD.GAME_PROFILE:
                                   return [];
                               case d.rD.GUILD:
-                                  return L.Ay.queryGuilds({ query: "", limit: 100, fuzzy: !0 });
+                                  return v.Ay.queryGuilds({ query: "", limit: 100, fuzzy: !0 });
                               case d.rD.TEXT_CHANNEL:
-                                  return L.Ay.queryChannels({
+                                  return v.Ay.queryChannels({
                                       query: "",
-                                      guildId: R.A.getGuildId(),
+                                      guildId: b.A.getGuildId(),
                                       limit: 100,
                                       fuzzy: !0,
                                       allowEmptyQueries: !0,
                                   });
                               case d.rD.VOICE_CHANNEL:
-                                  return L.Ay.queryChannels({
+                                  return v.Ay.queryChannels({
                                       query: "",
-                                      guildId: R.A.getGuildId(),
+                                      guildId: b.A.getGuildId(),
                                       limit: 100,
                                       fuzzy: !0,
                                       filter: () => !0,
@@ -139,152 +161,170 @@ function q(e, t) {
                           let r = [],
                               a = new Set(),
                               s = [],
-                              l = O.Ay.getChannelId(),
-                              o = I.Ay.getCurrentSidebarChannelId(l);
-                          for (let e = 0; e < j.length; e += 1) {
-                              if (j[e] === l || j[e] === o) continue;
-                              let t = $(j[e]);
+                              l = c.A.getShownProjectId(),
+                              o = null == l ? L.Ay.getChannelId() : null,
+                              u = null != o ? g.Ay.getCurrentSidebarChannelId(o) : null;
+                          for (let e = 0; e < z.length; e += 1) {
+                              let t,
+                                  n = z[e];
+                              if ("conjure_project" === n.type) {
+                                  if (n.id === l) continue;
+                                  t = (0, E.b)(n.id);
+                              } else if (
+                                  n.id === o ||
+                                  n.id === u ||
+                                  (null != (t = J(n.id)) &&
+                                      (t.type === d.rD.TEXT_CHANNEL || t.type === d.rD.VOICE_CHANNEL) &&
+                                      !R.A.can(M.xBc.VIEW_CHANNEL, t.record))
+                              )
+                                  continue;
                               null != t &&
-                                  ((t.type !== d.rD.TEXT_CHANNEL && t.type !== d.rD.VOICE_CHANNEL) ||
-                                      N.A.can(D.xBc.VIEW_CHANNEL, t.record)) &&
-                                  (s.push(t), a.size < 3 && a.add(j[e]));
+                                  (s.push(t),
+                                  a.size < 3 && a.add("conjure_project" === n.type ? `conjure_project:${n.id}` : n.id));
                           }
-                          let u =
+                          let _ =
                               ((e = (e) => e === i || a.has(e)),
                               (t = []),
-                              m.A.getRecentlyEditedDrafts(m.C.ChannelMessage).forEach((n) => {
+                              S.A.getRecentlyEditedDrafts(S.C.ChannelMessage).forEach((n) => {
                                   let { channelId: i } = n;
                                   if (e(i)) return;
-                                  let r = $(i);
+                                  let r = J(i);
                                   if (null != r) {
                                       if (
                                           (r.type === d.rD.TEXT_CHANNEL || r.type === d.rD.VOICE_CHANNEL) &&
-                                          !N.A.can(D.xBc.SEND_MESSAGES, r.record)
+                                          !R.A.can(M.xBc.SEND_MESSAGES, r.record)
                                       )
                                           return;
                                       t.push({ record: r, channelId: i });
                                   }
                               }),
                               t);
-                          if (u.length > 0)
-                              for (let e of (r.push((0, d.jF)(v.intl.string(v.t["4B63jZ"]))), u))
+                          if (_.length > 0)
+                              for (let e of (r.push((0, d.jF)(w.intl.string(w.t["4B63jZ"]))), _))
                                   (a.add(e.channelId), r.push(e.record));
-                          let c = C.Ay.getMentionChannelIds().filter((e) => e !== i && !a.has(e)),
-                              E = [];
-                          for (let e = c.length - 1; e >= 0; e--) {
-                              let t = c[e];
+                          let f = y.Ay.getMentionChannelIds().filter((e) => e !== i && !a.has(e)),
+                              h = [];
+                          for (let e = f.length - 1; e >= 0; e--) {
+                              let t = f[e];
                               if (null == t) continue;
-                              let n = $(t);
-                              null != n && E.push({ channelId: t, result: n });
+                              let n = J(t);
+                              null != n && h.push({ channelId: t, result: n });
                           }
-                          if (E.length > 0)
-                              for (let { channelId: e, result: t } of (r.push((0, d.jF)(v.intl.string(v.t["61Df13"]))),
-                              E))
+                          if (h.length > 0)
+                              for (let { channelId: e, result: t } of (r.push((0, d.jF)(w.intl.string(w.t["61Df13"]))),
+                              h))
                                   (a.add(t.record.id), a.add(e), r.push(t));
                           if (null != n) {
-                              let e = g.A.getSelectableChannelIds(n)
+                              let e = N.A.getSelectableChannelIds(n)
                                   .filter((e) => {
-                                      let t = p.A.getChannel(e);
+                                      let t = T.A.getChannel(e);
                                       return (
                                           !(
                                               null == t ||
                                               e === i ||
                                               a.has(e) ||
-                                              y.Ay.isChannelMuted(t.guild_id, e) ||
-                                              (null != t.parent_id && y.Ay.isChannelMuted(t.guild_id, t.parent_id))
-                                          ) && (0, _.Y)(t)
+                                              D.Ay.isChannelMuted(t.guild_id, e) ||
+                                              (null != t.parent_id && D.Ay.isChannelMuted(t.guild_id, t.parent_id))
+                                          ) && (0, A.Y)(t)
                                       );
                                   })
-                                  .map((e) => $(e))
-                                  .filter(b.Vq);
-                              (Object.values(f.A.getActiveJoinedUnreadThreadsForGuild(n)).forEach((t) => {
+                                  .map((e) => J(e))
+                                  .filter(P.Vq);
+                              (Object.values(I.A.getActiveJoinedUnreadThreadsForGuild(n)).forEach((t) => {
                                   for (let n in t) {
-                                      let t = $(n);
+                                      let t = J(n);
                                       null == t || a.has(t.record.id) || e.push(t);
                                   }
                               }),
-                                  e.length > 0 && (r.push((0, d.jF)(v.intl.string(v.t.ieCAhD))), (r = r.concat(e))));
+                                  e.length > 0 && (r.push((0, d.jF)(w.intl.string(w.t.ieCAhD))), (r = r.concat(e))));
                           }
-                          let A = r.length > 0 ? 3 : 7;
+                          let p = r.length > 0 ? 3 : 7;
                           return (
-                              s.length > A && s.splice(A),
-                              s.length > 0 && (r = [(0, d.jF)(v.intl.string(v.t["80lOZ1"])), ...s, ...r]),
+                              s.length > p && s.splice(p),
+                              s.length > 0 && (r = [(0, d.jF)(w.intl.string(w.t["80lOZ1"])), ...s, ...r]),
                               r
                           );
                       })()
                     : e),
-            H,
+            K,
         )
     ) {
-        H = e;
+        K = e;
         var n = e,
             i = t;
-        switch (k) {
+        switch (H) {
             case d.rD.USER_GLOBAL:
             case d.rD.USER: {
-                let e = k === d.rD.USER_GLOBAL ? null : S.A.getGuild(R.A.getGuildId());
+                let e = H === d.rD.USER_GLOBAL ? null : O.A.getGuild(b.A.getGuildId());
                 (n.unshift(
                     (0, d.jF)(
                         null != e
-                            ? v.intl.formatToPlainString(v.t.FREzQs, { name: e.name })
-                            : v.intl.string(v.t.XFYW1o),
+                            ? w.intl.formatToPlainString(w.t.FREzQs, { name: e.name })
+                            : w.intl.string(w.t.XFYW1o),
                     ),
                 ),
-                    (F = n));
+                    (j = n));
                 break;
             }
             case d.rD.TEXT_CHANNEL:
-                (n.unshift((0, d.jF)(v.intl.string(v.t.W26k4V))), (F = n));
+                (n.unshift((0, d.jF)(w.intl.string(w.t.W26k4V))), (j = n));
                 break;
             case d.rD.VOICE_CHANNEL:
-                (n.unshift((0, d.jF)(v.intl.string(v.t.zUoI5C))), (F = n));
+                (n.unshift((0, d.jF)(w.intl.string(w.t.zUoI5C))), (j = n));
                 break;
             case d.rD.GUILD:
-                (n.unshift((0, d.jF)(v.intl.string(v.t.olADPs))), (F = n));
+                (n.unshift((0, d.jF)(w.intl.string(w.t.olADPs))), (j = n));
                 break;
             case d.rD.APPLICATION:
-                (n.unshift((0, d.jF)(v.intl.string(v.t.VwK1ld))), (F = n));
+                (n.unshift((0, d.jF)(w.intl.string(w.t.VwK1ld))), (j = n));
                 break;
             case d.rD.GAME_PROFILE:
-                (n.unshift((0, d.jF)(v.intl.string(v.t.gEp2SG))), (F = n));
+                (n.unshift((0, d.jF)(w.intl.string(w.t.gEp2SG))), (j = n));
                 break;
             default: {
                 let e = n.filter((e) => e.type === d.rD.GAME_PROFILE).slice(0, 3);
-                F = [...n.filter((e) => e.type !== d.rD.GAME_PROFILE), ...e];
+                j = [...n.filter((e) => e.type !== d.rD.GAME_PROFILE), ...e];
             }
         }
-        if (i !== B) ((B = i), (V = Math.max(i.length, V)), (w = (0, d.Vv)(d.vB.DOWN, -1, F)));
+        if (i !== W) ((W = i), (Y = Math.max(i.length, Y)), (F = (0, d.Vv)(d.vB.DOWN, -1, j)));
         else {
-            let e = F[w];
-            null != e && e.type === d.rD.HEADER && (w = (0, d.Vv)(d.vB.DOWN, w, F));
+            let e = j[F];
+            null != e && e.type === d.rD.HEADER && (F = (0, d.Vv)(d.vB.DOWN, F, j));
         }
-        ee.emitChange();
+        ed.emitChange();
     }
 }
-function Q() {
-    ((W = !1), (B = null), (V = 0), (H = []), null != i && (i.destroy(), (i = null)));
+function es() {
+    ((X = !1), (W = null), (Y = 0), (K = []), null != i && (i.destroy(), (i = null)));
 }
-function J() {
+function el() {
     if (null == i) return !1;
     i.refreshGameProfiles();
 }
-class Z extends s.Ay.PersistedStore {
+class eo extends s.Ay.PersistedStore {
     static displayName = "QuickSwitcherStore";
     static persistKey = "QuickSwitcherStore";
+    static migrations = [
+        (e) => {
+            let t = e?.channelHistory ?? [];
+            return { channelHistory: t, recentHistory: e?.recentHistory ?? t.map((e) => ({ type: "channel", id: e })) };
+        },
+    ];
     initialize(e) {
-        (this.waitFor(f.A, h.default, I.Ay, p.A, m.A, c.A, g.A, T.Ay, S.A, N.A, C.Ay, O.Ay, R.A, A.A, y.Ay),
-            this.syncWith([A.A], () => !0),
-            (G = l.w.get(P) || !1),
-            (j = e?.channelHistory ?? []));
+        (this.waitFor(I.A, m.default, g.Ay, T.A, c.A, _.Ay, S.A, f.A, N.A, C.Ay, O.A, R.A, y.Ay, L.Ay, b.A, p.A, D.Ay),
+            this.syncWith([p.A], () => !0),
+            (B = l.w.get(G) || !1),
+            ($ = e?.channelHistory ?? []),
+            (z = e?.recentHistory ?? $.map((e) => ({ type: "channel", id: e }))));
     }
     getState() {
-        return { channelHistory: j };
+        return { channelHistory: $, recentHistory: z };
     }
     isOpen() {
         return null != i;
     }
     isTabPicker() {
-        return null != i && W;
+        return null != i && X;
     }
     getResultTotals(e) {
         return null == i
@@ -294,8 +334,8 @@ class Z extends s.Ay.PersistedStore {
               : i.results.reduce((t, n) => (n.type === e ? t + 1 : t), 0);
     }
     channelNoticePredicate(e, t) {
-        let n = Date.now() - t >= D.D2K;
-        return x && n;
+        let n = Date.now() - t >= M.D2K;
+        return V && n;
     }
     getFrequentGuilds() {
         return null != i ? i.queryGuilds("", 100) : null;
@@ -304,86 +344,100 @@ class Z extends s.Ay.PersistedStore {
         return null != i ? i.queryGuilds("", 100).length : 0;
     }
     getChannelHistory() {
-        return j;
+        return $;
     }
     getProps() {
         return {
-            theme: A.A.theme,
+            theme: p.A.theme,
             query: null != i ? i.query : "",
-            queryMode: k,
-            results: F,
-            selectedIndex: w,
-            seenTutorial: G,
-            maxQueryLength: V,
+            queryMode: H,
+            results: j,
+            selectedIndex: F,
+            seenTutorial: B,
+            maxQueryLength: Y,
         };
     }
 }
-let ee = new Z(o.h, {
-    CONNECTION_OPEN: K,
-    CONNECTION_OPEN_SUPPLEMENTAL: K,
-    QUICKSWITCHER_SHOW: z,
-    SHOW_ACTION_SHEET_QUICK_SWITCHER: z,
-    QUICKSWITCHER_HIDE: Q,
-    OVERLAY_SET_INPUT_LOCKED: Q,
-    HIDE_ACTION_SHEET_QUICK_SWITCHER: Q,
+let ed = new eo(o.h, {
+    CONNECTION_OPEN: Q,
+    CONNECTION_OPEN_SUPPLEMENTAL: Q,
+    QUICKSWITCHER_SHOW: Z,
+    SHOW_ACTION_SHEET_QUICK_SWITCHER: Z,
+    QUICKSWITCHER_HIDE: es,
+    OVERLAY_SET_INPUT_LOCKED: es,
+    HIDE_ACTION_SHEET_QUICK_SWITCHER: es,
     QUICKSWITCHER_SEARCH: function (e) {
         let { query: t, queryMode: n } = e,
             r = t.trim();
         if (null == i) return !1;
-        if (k !== n) {
-            (null == n ? i.setResultTypes(U()) : M(n) ? i.setResultTypes([d.rD.USER]) : i.setResultTypes([n]),
+        if (H !== n) {
+            (null == n ? i.setResultTypes(k()) : x(n) ? i.setResultTypes([d.rD.USER]) : i.setResultTypes([n]),
                 i.setLimit(null != n ? 100 : 5));
-            let e = R.A.getGuildId() ?? void 0;
+            let e = b.A.getGuildId() ?? void 0;
             n === d.rD.USER && null != e
                 ? i.setOptions({ userFilters: { guild: e, friends: !0 } }, !0)
                 : n === d.rD.VOICE_CHANNEL
                   ? i.setOptions({ voiceChannelGuildFilter: null }, !0)
                   : i.setOptions({ userFilters: null, voiceChannelGuildFilter: void 0 }, !0);
         }
-        if ((k = n) === d.rD.USER) {
-            let e = R.A.getGuildId() ?? null;
+        if ((H = n) === d.rD.USER) {
+            let e = b.A.getGuildId() ?? null;
             i.search(r, e);
         } else i.search(r, void 0);
     },
     QUICKSWITCHER_SELECT: function (e) {
-        w = e.selectedIndex;
+        F = e.selectedIndex;
     },
     QUICKSWITCHER_SWITCH_TO: function () {
-        if (G) return !1;
-        ((G = !0), l.w.set(P, !0));
+        if (B) return !1;
+        ((B = !0), l.w.set(G, !0));
     },
     CHANNEL_SELECT: function (e) {
         let { guildId: t, channelId: n } = e;
-        if (((Y = null), null == n)) return !1;
-        X(n);
-        let i = I.Ay.getSidebarState(n);
+        if (((q = null), null == n || (0, U.jq)(n))) return !1;
+        et(n);
+        let i = g.Ay.getSidebarState(n);
         if (
-            i?.type !== E.PE.VIEW_CHANNEL ||
+            i?.type !== h.PE.VIEW_CHANNEL ||
             i.channelId === n ||
-            null == I.Ay.getCurrentSidebarChannelId(n) ||
-            null != I.Ay.getGuildSidebarState(t)
+            null == g.Ay.getCurrentSidebarChannelId(n) ||
+            null != g.Ay.getGuildSidebarState(t)
         )
             return;
-        let r = j;
-        X(i.channelId);
-        let a = { parentId: n, channelId: i.channelId, historyBeforeRestore: r };
-        ((Y = a),
+        let r = $,
+            a = z;
+        et(i.channelId);
+        let s = { parentId: n, channelId: i.channelId, historyBeforeRestore: r, recentHistoryBeforeRestore: a };
+        ((q = s),
             queueMicrotask(() => {
-                Y === a && (Y = null);
+                q === s && (q = null);
             }));
     },
+    CONJURE_PAGES_VISIT: function (e) {
+        let { projectId: t } = e;
+        if (((q = null), null == t)) return !1;
+        ee({ type: "conjure_project", id: t });
+    },
+    CONJURE_PROJECT_DELETE_SUCCESS: ei,
+    CONJURE_PROJECT_ACCESS_REFUSED: ei,
+    CONJURE_PROJECTS_FETCH_SUCCESS: er,
+    CONJURE_PROJECT_UPDATE_SUCCESS: er,
+    CONJURE_PROJECT_CREATE_SUCCESS: er,
     SIDEBAR_VIEW_CHANNEL: function (e) {
-        let t = Y;
-        if (((Y = null), e.sidebarType !== E.PE.VIEW_CHANNEL)) return !1;
-        (null != t && t.parentId === e.baseChannelId && t.channelId !== e.channelId && (j = t.historyBeforeRestore),
-            X(e.channelId));
+        let t = q;
+        if (((q = null), e.sidebarType !== h.PE.VIEW_CHANNEL)) return !1;
+        (null != t &&
+            t.parentId === e.baseChannelId &&
+            t.channelId !== e.channelId &&
+            (($ = t.historyBeforeRestore), (z = t.recentHistoryBeforeRestore)),
+            et(e.channelId));
     },
     CHANNEL_RTC_UPDATE_CHAT_OPEN: function (e) {
         let { channelId: t, chatOpen: n } = e;
-        if (!n || j[0] === t) return !1;
-        X(t);
+        if (!n || $[0] === t) return !1;
+        et(t);
     },
-    GAME_AUTOCOMPLETE_FETCH_SUCCESS: J,
-    GAME_AUTOCOMPLETE_FETCH_FAILURE: J,
+    GAME_AUTOCOMPLETE_FETCH_SUCCESS: el,
+    GAME_AUTOCOMPLETE_FETCH_FAILURE: el,
 });
-n.d(t, {}, { A: ee });
+n.d(t, {}, { A: ed });

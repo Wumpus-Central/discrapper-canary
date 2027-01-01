@@ -2125,7 +2125,7 @@ function t9(e) {
             }),
             [l, o, g],
         );
-    s.useEffect(() => (C.A.enable(), C.A.enableTemp(I), () => C.A.disableTemp()), [I]);
+    s.useEffect(() => (C.A.enable(), C.A.enableTemp(I), () => C.A.disableTemp(I)), [I]);
     let T = (0, h.p)(
         o,
         { value: 0, from: { value: 1 }, enter: { value: 0 }, leave: { value: -1 } },

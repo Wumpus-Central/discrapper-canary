@@ -118,6 +118,7 @@ let y = {
             t.startsWith(u.BVt.FAMILY_CENTER) ||
             t.startsWith(u.BVt.ACTIVITIES) ||
             t.startsWith(u.BVt.COLLECTIBLES_SHOP) ||
+            t.startsWith(u.BVt.CONJURE) ||
             t.startsWith("/feature/boost") ||
             t.startsWith(u.BVt.ACTIVITY)
         );

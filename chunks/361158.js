@@ -33,24 +33,24 @@ function N(e) {
         (0, _.tj)(n),
         r.useEffect(() => {
             var e, n;
+            f.A.disable();
+            let i = g.has(t.key)
+                ? null
+                : ((e = t.key),
+                  (n = t.options.onEscape),
+                  {
+                      POP_LAYER: {
+                          binds: ["esc"],
+                          comboKeysBindGlobal: !0,
+                          action() {
+                              n?.() !== !0 && R(e);
+                          },
+                      },
+                  });
             return (
-                f.A.disable(),
-                g.has(t.key) ||
-                    f.A.enableTemp(
-                        ((e = t.key),
-                        (n = t.options.onEscape),
-                        {
-                            POP_LAYER: {
-                                binds: ["esc"],
-                                comboKeysBindGlobal: !0,
-                                action() {
-                                    n?.() !== !0 && R(e);
-                                },
-                            },
-                        }),
-                    ),
+                null != i && f.A.enableTemp(i),
                 () => {
-                    f.A.disableTemp();
+                    null != i ? f.A.disableTemp(i) : f.A.enable();
                 }
             );
         }, [t.key, t.options.onEscape]),

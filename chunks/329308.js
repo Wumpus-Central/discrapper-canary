@@ -13,6 +13,8 @@ var i,
         (i.APPS_HOME = "APPS_HOME"),
         (i.SETTINGS = "SETTINGS"),
         (i.PLAYGROUND = "PLAYGROUND"),
+        (i.CONJURE_HOME = "CONJURE_HOME"),
+        (i.CONJURE_PROJECT = "CONJURE_PROJECT"),
         i);
 class u extends r.A {
     id;
@@ -20,7 +22,11 @@ class u extends r.A {
     type;
     label;
     collectionId;
+    projectId;
     IconComponent;
+    static fromConjureProject(e, t, n) {
+        return new u({ path: t, label: n, projectId: e, type: "CONJURE_PROJECT" });
+    }
     static fromType(e, t, n, i, r) {
         switch (e) {
             case "SHOP":
@@ -39,17 +45,27 @@ class u extends r.A {
                 return new u({ path: s.BVt.COLLECTIBLES_SHOP, type: "SHOP_ORBS_TAB" });
             case "QUEST_ORBS":
                 return new u({ path: `${s.BVt.QUEST_HOME}?filter=${l.BQ.VIRTUAL_CURRENCY}`, type: "QUEST_ORBS" });
+            case "CONJURE_HOME":
+                return new u({ path: t ?? s.BVt.CONJURE, label: n, type: "CONJURE_HOME" });
+            case "CONJURE_PROJECT":
+                return new u({ path: t ?? s.BVt.CONJURE, label: n, type: "CONJURE_PROJECT" });
             default:
                 throw Error("Unhandled InAppNavigationType");
         }
     }
     constructor(e) {
         (super(),
-            (this.id = null != e.collectionId ? `${e.type}_${e.collectionId}` : e.type),
+            (this.id =
+                null != e.projectId
+                    ? `${e.type}_${e.projectId}`
+                    : null != e.collectionId
+                      ? `${e.type}_${e.collectionId}`
+                      : e.type),
             (this.path = e.path),
             (this.type = e.type),
             (this.label = e.label),
             (this.collectionId = e.collectionId),
+            (this.projectId = e.projectId),
             (this.IconComponent = e.IconComponent));
     }
 }

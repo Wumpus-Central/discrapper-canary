@@ -10,37 +10,37 @@ var i,
     d = n(821609),
     m = n(803842),
     f = n(652215);
-let p = {
+let h = {
         ...{ [f.IWg.MODAL_CAROUSEL_NEXT]: m.$0, [f.IWg.MODAL_CAROUSEL_PREV]: m.$4, [f.IWg.CLOSE_MODAL]: m.cu },
         [f.IWg.MODAL_CAROUSEL_SPACE]: m.gT,
     },
-    h = { [f.IWg.CLOSE_MODAL]: m.cu };
+    p = { [f.IWg.CLOSE_MODAL]: m.cu };
 var g = n(775121),
     E = n(775602),
     x = n(203982),
-    A = n(700331),
-    y = n(454290),
+    y = n(700331),
+    A = n(454290),
     j = n(548411),
     C = n(554830),
     I = n(930125),
-    b = n(338717),
-    N = n(282108),
+    N = n(338717),
+    b = n(282108),
     O = n(302031),
     _ = n(267102),
     S = n(452282),
     v = n(967758),
-    T = n(415097),
-    M = n(855986),
+    M = n(415097),
+    T = n(855986),
     D = n(676737),
     L = (((i = {}).DEFAULT = "DEFAULT"), (i.FOCUS_SENSITIVE = "FOCUS_SENSITIVE"), (i.PINNED = "PINNED"), i);
 let P = r.memo(function (e) {
     let { children: t, mode: n = "DEFAULT" } = e,
-        { zoomed: i } = (0, y.Q)(),
-        l = (0, M.bG)([E.Ay], () => E.Ay.keyboardModeEnabled);
+        { zoomed: i } = (0, A.Q)(),
+        l = (0, T.bG)([E.Ay], () => E.Ay.keyboardModeEnabled);
     return t(s()(D.E3, { [D.R]: i && !l && "PINNED" !== n, [D.rB]: "FOCUS_SENSITIVE" === n }));
 });
-var k = n(827045);
-let R = r.memo(function (e) {
+var R = n(827045);
+let k = r.memo(function (e) {
     let { items: t, currentIndex: n, children: i } = e,
         a = t[n],
         o = t.length > 1,
@@ -58,14 +58,14 @@ let R = r.memo(function (e) {
             if (t.length > 1) {
                 let e = t[(0, S.U3)(n - 1, t.length)],
                     i = t[(0, S.U3)(n + 1, t.length)];
-                ((0, T.Z)(e, !0), t.length > 2 && (0, T.Z)(i, !0));
+                ((0, M.Z)(e, !0), t.length > 2 && (0, M.Z)(i, !0));
             }
         }, [n, t]),
         (0, l.jsx)(P, {
             mode: L.PINNED,
             children: (e) =>
                 (0, l.jsx)("div", {
-                    className: s()(k.k4, e),
+                    className: s()(R.k4, e),
                     children: (0, l.jsx)(
                         "div",
                         { children: u.width > 0 && u.height > 0 && i(u.width, u.height) },
@@ -83,8 +83,8 @@ var w = n(331322),
     X = n(619517),
     F = n(644447),
     z = n(541041),
-    q = n(838541),
-    H = n(146587),
+    H = n(838541),
+    q = n(146587),
     B = n(280462);
 function Z(e) {
     return `media-view-scroll-thumbnail-${e}`;
@@ -108,7 +108,7 @@ let K = r.memo(function (e) {
           })
         : null == i
           ? null
-          : (0, N.qo)({ type: I.D.GenericMedia, media: t }, n)
+          : (0, b.qo)({ type: I.D.GenericMedia, media: t }, n)
             ? (0, l.jsx)(w.B, {
                   align: "center",
                   justify: "center",
@@ -127,7 +127,7 @@ let K = r.memo(function (e) {
                   shouldRenderAccessory: !1,
                   srcIsAnimated: t.srcIsAnimated,
                   alt: t.alt,
-                  mediaLayoutType: q.d.MOSAIC,
+                  mediaLayoutType: H.d.MOSAIC,
               });
 });
 function Q(e) {
@@ -149,13 +149,13 @@ function Q(e) {
                 onClick: (e) => e.stopPropagation(),
                 children: t.map((e, r) => {
                     let a = r === n,
-                        c = a ? H.t["qv/U5V"] : H.t.zviMAG;
+                        c = a ? q.t["qv/U5V"] : q.t.zviMAG;
                     return (0, l.jsx)(
                         G.D,
                         {
                             id: Z(r),
                             className: s()(B.Qq, { [B.AD]: !a, [B.$1]: 0 === r, [B.HV]: r === t.length - 1 }),
-                            "aria-label": H.intl.formatToPlainString(c, { pageNumber: r + 1, totalPages: t.length }),
+                            "aria-label": q.intl.formatToPlainString(c, { pageNumber: r + 1, totalPages: t.length }),
                             onClick: () => i(r),
                             children: (0, l.jsx)(K, { item: e, enabledContentHarmTypeFlags: o }),
                         },
@@ -198,7 +198,7 @@ function et(e) {
                   O.Ay,
                   {
                       type: O.Ay.Types.ATTACHMENT,
-                      reason: b.Oc.EXPLICIT_CONTENT,
+                      reason: N.Oc.EXPLICIT_CONTENT,
                       obscured: !0,
                       isSingleMosaicItem: !0,
                       onToggleObscurity: c,
@@ -219,14 +219,14 @@ function en(e) {
         } = e,
         [c, u] = r.useState(i),
         d = r.useRef(i),
-        { zoomed: m, setZoomed: p } = (0, y.Q)(),
-        h = r.useRef(null),
+        { zoomed: m, setZoomed: h } = (0, A.Q)(),
+        p = r.useRef(null),
         g = r.useCallback(
             (e) => {
                 var i;
-                (u((e = ((e % (i = t.length)) + i) % i)), (d.current = e), n?.(e), p(!1));
+                (u((e = ((e % (i = t.length)) + i) % i)), (d.current = e), n?.(e), h(!1));
             },
-            [n, t, p],
+            [n, t, h],
         );
     r.useEffect(() => {
         function e() {
@@ -237,7 +237,7 @@ function en(e) {
         }
         function n(t) {
             let { repeat: n } = t,
-                i = h.current;
+                i = p.current;
             if (i?.hasPlayback() !== !0) return e();
             n || i.togglePlayback();
         }
@@ -251,14 +251,14 @@ function en(e) {
                     x._.unsubscribe(f.jej.MODAL_CAROUSEL_SPACE, n));
             }
         );
-    }, [g, p]);
+    }, [g, h]);
     let E = t[c],
-        b = (0, N.qo)({ type: I.D.GenericMedia, media: E }, a),
+        N = (0, b.qo)({ type: I.D.GenericMedia, media: E }, a),
         O = o
             ? (e) => {
                   (e.stopPropagation(), e.preventDefault());
               }
-            : () => A.l.markActionPerformed(A.N.CONTEXT_MENU_OPENED),
+            : () => y.l.markActionPerformed(y.N.CONTEXT_MENU_OPENED),
         _ = t.length > 1;
     return (0, l.jsxs)(l.Fragment, {
         children: [
@@ -272,7 +272,7 @@ function en(e) {
                                           (e.stopPropagation(), x._.dispatch(f.jej.MODAL_CAROUSEL_PREV));
                                       },
                                       icon: j.ArrowLargeLeftIcon,
-                                      tooltip: H.intl.string(H.t.vgfxaA),
+                                      tooltip: q.intl.string(q.t.vgfxaA),
                                       className: s()(ee.vi, e),
                                   }),
                                   (0, l.jsx)($, {
@@ -280,24 +280,24 @@ function en(e) {
                                           (e.stopPropagation(), x._.dispatch(f.jej.MODAL_CAROUSEL_NEXT));
                                       },
                                       icon: C.ArrowLargeRightIcon,
-                                      tooltip: H.intl.string(H.t.XiOHRX),
+                                      tooltip: q.intl.string(q.t.XiOHRX),
                                       className: s()(ee.f8, e),
                                   }),
                               ],
                           })
                         : void 0,
             }),
-            (0, l.jsx)(R, {
+            (0, l.jsx)(k, {
                 items: t,
                 currentIndex: c,
                 children: (e, t) =>
                     (0, l.jsx)(et, {
-                        isObscured: !m && b,
+                        isObscured: !m && N,
                         src: E.url,
                         children: (n) =>
                             (0, l.jsx)(z.Ay, {
                                 media: E,
-                                playbackRef: h,
+                                playbackRef: p,
                                 maxWidth: e,
                                 maxHeight: t,
                                 obscured: n,
@@ -330,29 +330,29 @@ var ei = n(778712),
     ed = n(734057),
     em = n(661191),
     ef = n(192308),
-    ep = n(408278),
-    eh = n(92259),
+    eh = n(408278),
+    ep = n(92259),
     eg = n(218429),
     eE = n(292801),
     ex = n(858899),
-    eA = n(32880),
-    ey = n(811893),
+    ey = n(32880),
+    eA = n(811893),
     ej = n(165862),
     eC = n(477782),
     eI = n(624479),
-    eb = n(173936),
-    eN = n(954040),
+    eN = n(173936),
+    eb = n(954040),
     eO = n(365199),
     e_ = n(781345),
     eS = n(50268),
     ev = n(843626),
-    eT = n(294454),
-    eM = n(803316),
+    eM = n(294454),
+    eT = n(803316),
     eD = n(465856),
     eL = n(253932),
     eP = n(957565),
-    ek = n(255438),
-    eR = n(421682),
+    eR = n(255438),
+    ek = n(421682),
     ew = n(723702),
     eU = n(253400),
     eV = n(256905),
@@ -366,17 +366,17 @@ function eX(e) {
         text: t,
         position: "bottom",
         asContainer: !0,
-        children: (0, l.jsx)(ep.K, { variant: "icon-only", "aria-label": t, size: "sm", ...n }),
+        children: (0, l.jsx)(eh.K, { variant: "icon-only", "aria-label": t, size: "sm", ...n }),
     });
 }
 function eF() {
-    let { zoomed: e, setZoomed: t } = (0, y.Q)();
+    let { zoomed: e, setZoomed: t } = (0, A.Q)();
     return (0, l.jsx)(eX, {
         onClick: () => {
-            (A.l.markActionPerformed(e ? A.N.ZOOM_OUT_BUTTON_PRESSED : A.N.ZOOM_IN_BUTTON_PRESSED), t(!e));
+            (y.l.markActionPerformed(e ? y.N.ZOOM_OUT_BUTTON_PRESSED : y.N.ZOOM_IN_BUTTON_PRESSED), t(!e));
         },
-        tooltipText: e ? H.intl.string(H.t.vOFof8) : H.intl.string(H.t.Kt4gZ6),
-        icon: e ? eh.MagnifyingGlassMinusIcon : eg.MagnifyingGlassPlusIcon,
+        tooltipText: e ? q.intl.string(q.t.vOFof8) : q.intl.string(q.t.Kt4gZ6),
+        icon: e ? ep.MagnifyingGlassMinusIcon : eg.MagnifyingGlassPlusIcon,
     });
 }
 function ez(e) {
@@ -385,14 +385,14 @@ function ez(e) {
         i = t.sourceMetadata?.identifier,
         a = r.useCallback(() => {
             if (null != n && null != i) {
-                if ((A.l.markActionPerformed(A.N.FORWARD_PRESSED), "embed" === i.type))
-                    return void (0, eT.fO)({
+                if ((y.l.markActionPerformed(y.N.FORWARD_PRESSED), "embed" === i.type))
+                    return void (0, eM.fO)({
                         message: n,
                         source: "media-viewer",
                         forwardOptions: { onlyEmbedIndices: [i.embedIndex] },
                         onRequestSent: eW,
                     });
-                (0, eT.fO)({
+                (0, eM.fO)({
                     message: n,
                     source: "media-viewer",
                     forwardOptions: { onlyAttachmentIds: [i.attachmentId] },
@@ -401,28 +401,28 @@ function ez(e) {
             }
         }, [n, i]);
     return null != n && null != i && (0, ev.p)(n)
-        ? (0, l.jsx)(eX, { onClick: a, tooltipText: H.intl.string(H.t.I3ltXO), icon: eE.ArrowAngleRightUpIcon })
+        ? (0, l.jsx)(eX, { onClick: a, tooltipText: q.intl.string(q.t.I3ltXO), icon: eE.ArrowAngleRightUpIcon })
         : null;
 }
-function eq(e) {
+function eH(e) {
     let { item: t } = e,
         [n, i] = r.useState(!1),
         { onDownload: a } = t,
-        s = (0, eM.bc)(t.original, t.url),
+        s = (0, eT.bc)(t.original, t.url),
         o = "VIDEO" === t.type,
         c = "IMAGE" === t.type,
         u = null != t.children,
-        d = (0, eM.e7)(s, t.contentType, t.originalContentType);
+        d = (0, eT.e7)(s, t.contentType, t.originalContentType);
     if (!(null != a || o || (ew.isPlatformEmbedded && !u && c && d))) return null;
-    let m = (0, eM.XW)(s, t.contentType, t.originalContentType, "png");
+    let m = (0, eT.XW)(s, t.contentType, t.originalContentType, "png");
     return (0, l.jsx)(eX, {
         onClick: async function () {
-            if ((A.l.markActionPerformed(A.N.SAVE_MEDIA_PRESSED), null != a)) {
+            if ((y.l.markActionPerformed(y.N.SAVE_MEDIA_PRESSED), null != a)) {
                 i(!0);
                 try {
                     await a();
                 } catch (e) {
-                    (0, ex.P0)({ text: H.intl.string(H.t["8Ve/S0"]), variant: "critical" });
+                    (0, ex.P0)({ text: q.intl.string(q.t["8Ve/S0"]), variant: "critical" });
                 } finally {
                     i(!1);
                 }
@@ -440,7 +440,7 @@ function eq(e) {
                     }
                     return;
                 }
-                (0, eR.h)({ href: m });
+                (0, ek.h)({ href: m });
             }
             if ("IMAGE" === t.type) {
                 i(!0);
@@ -448,56 +448,56 @@ function eq(e) {
                     let e = await eU.Ay.saveImage(m, t.contentType, "png");
                     if (e === eU._0.ERRORED) throw Error(`DesktopNativeUtils.saveImage errored for ${m}`);
                     e === eU._0.SAVED &&
-                        (A.l.trackMediaViewerImageSaved({ url: m, success: !0 }),
-                        (0, ex.P0)({ text: H.intl.string(H.t.cqpdJW), variant: "success" }));
+                        (y.l.trackMediaViewerImageSaved({ url: m, success: !0 }),
+                        (0, ex.P0)({ text: q.intl.string(q.t.cqpdJW), variant: "success" }));
                 } catch (e) {
-                    (A.l.trackMediaViewerImageSaved({ url: m, success: !1 }),
-                        (0, ex.P0)({ text: H.intl.string(H.t["8Ve/S0"]), variant: "critical" }));
+                    (y.l.trackMediaViewerImageSaved({ url: m, success: !1 }),
+                        (0, ex.P0)({ text: q.intl.string(q.t["8Ve/S0"]), variant: "critical" }));
                 } finally {
                     i(!1);
                 }
             }
         },
-        tooltipText: H.intl.string("VIDEO" === t.type ? H.t.JVuuz3 : H.t["S/xNKV"]),
+        tooltipText: q.intl.string("VIDEO" === t.type ? q.t.JVuuz3 : q.t["S/xNKV"]),
         loading: n,
-        icon: eA.DownloadIcon,
+        icon: ey.DownloadIcon,
     });
 }
-function eH(e) {
+function eq(e) {
     let { item: t } = e,
-        n = (0, eM.bc)(t.original, t.url);
-    if (!(0, eM.fW)(n)) return null;
-    let i = (0, eM.XW)(n, t.contentType, t.originalContentType);
+        n = (0, eT.bc)(t.original, t.url);
+    if (!(0, eT.fW)(n)) return null;
+    let i = (0, eT.XW)(n, t.contentType, t.originalContentType);
     return (0, l.jsx)(eX, {
         onClick: () => {
-            (A.l.markActionPerformed(A.N.OPEN_LINK_PRESSED),
-                A.l.trackMediaViewerLinkOpened({ href: i }),
-                (0, eR.h)({ href: i }));
+            (y.l.markActionPerformed(y.N.OPEN_LINK_PRESSED),
+                y.l.trackMediaViewerLinkOpened({ href: i }),
+                (0, ek.h)({ href: i }));
         },
-        tooltipText: H.intl.string(H.t.q5jLJB),
-        icon: ey.WindowLaunchIcon,
+        tooltipText: q.intl.string(q.t.q5jLJB),
+        icon: eA.WindowLaunchIcon,
     });
 }
 function eB(e) {
     let { item: t, canCopyImage: n, canCopyLink: i, onClose: r, onSelect: a, src: s } = e,
         o = t.sourceMetadata?.identifier?.type === "attachment" ? t.sourceMetadata.identifier.attachmentId : null,
-        c = (0, eS.A)({ id: o, label: H.intl.string(H.t.nwg3lR) }),
+        c = (0, eS.A)({ id: o, label: q.intl.string(q.t.nwg3lR) }),
         u = (function (e) {
             let { alt: t, sourceMetadata: n, width: i, height: r } = e,
-                a = eZ(H.intl.string(H.t.ILJuBq), "name", { subtextLineClamp: 1 }),
-                s = eZ(H.intl.string(H.t["3Nf9u2"]), "size"),
-                o = eZ(H.intl.string(H.t.eOB2eR), "alt", { subtextLineClamp: 2 });
+                a = eZ(q.intl.string(q.t.ILJuBq), "name", { subtextLineClamp: 1 }),
+                s = eZ(q.intl.string(q.t["3Nf9u2"]), "size"),
+                o = eZ(q.intl.string(q.t.eOB2eR), "alt", { subtextLineClamp: 2 });
             if (n?.identifier?.type !== "attachment") return null;
             let c = (0, eD.A)(n.identifier),
-                u = (0, ek.Xq)(n.identifier.size / 1e3);
+                u = (0, eR.Xq)(n.identifier.size / 1e3);
             return (0, l.jsxs)(
                 eC.Dr,
                 {
                     id: "media-viewer-details",
-                    label: H.intl.string(H.t.sqBLa9),
+                    label: q.intl.string(q.t.sqBLa9),
                     children: [
                         a(c),
-                        s(H.intl.formatToPlainString(H.t.DTdonA, { width: i, height: r, fileSize: u })),
+                        s(q.intl.formatToPlainString(q.t.DTdonA, { width: i, height: r, fileSize: u })),
                         o(t),
                     ],
                 },
@@ -512,20 +512,20 @@ function eB(e) {
                         (0, l.jsx)(
                             eC.Dr,
                             {
-                                label: H.intl.string(H.t.tvUqWn),
+                                label: q.intl.string(q.t.tvUqWn),
                                 id: "media-viewer-copy-image",
                                 icon: eI.CopyIcon,
                                 leadingAccessory: { type: "icon", icon: eI.CopyIcon },
                                 action: async function () {
-                                    A.l.markActionPerformed(A.N.COPY_IMAGE_PRESSED);
-                                    let e = (0, eM.XW)(r, t.contentType, t.originalContentType, "png");
+                                    y.l.markActionPerformed(y.N.COPY_IMAGE_PRESSED);
+                                    let e = (0, eT.XW)(r, t.contentType, t.originalContentType, "png");
                                     try {
                                         (await eU.Ay.copyImage(e, t.originalContentType ?? t.contentType),
-                                            A.l.trackMediaViewerImageCopied({ url: e, success: !0 }),
-                                            (0, ex.P0)({ text: H.intl.string(H.t.bhUpvC), variant: "success" }));
+                                            y.l.trackMediaViewerImageCopied({ url: e, success: !0 }),
+                                            (0, ex.P0)({ text: q.intl.string(q.t.bhUpvC), variant: "success" }));
                                     } catch (t) {
-                                        (A.l.trackMediaViewerImageCopied({ url: e, success: !1 }),
-                                            (0, ex.P0)({ text: H.intl.string(H.t.PTPbjx), variant: "critical" }));
+                                        (y.l.trackMediaViewerImageCopied({ url: e, success: !1 }),
+                                            (0, ex.P0)({ text: q.intl.string(q.t.PTPbjx), variant: "critical" }));
                                     }
                                 },
                             },
@@ -536,21 +536,21 @@ function eB(e) {
                             eC.Dr,
                             {
                                 id: "media-viewer-copy-link",
-                                label: H.intl.string(H.t["92CPQ+"]),
-                                icon: eb.LinkIcon,
-                                leadingAccessory: { type: "icon", icon: eb.LinkIcon },
+                                label: q.intl.string(q.t["92CPQ+"]),
+                                icon: eN.LinkIcon,
+                                leadingAccessory: { type: "icon", icon: eN.LinkIcon },
                                 action: function () {
-                                    A.l.markActionPerformed(A.N.COPY_LINK_PRESSED);
-                                    let e = (0, eM.XW)(r, t.contentType, t.originalContentType);
+                                    y.l.markActionPerformed(y.N.COPY_LINK_PRESSED);
+                                    let e = (0, eT.XW)(r, t.contentType, t.originalContentType);
                                     (0, eP.C)(
                                         e,
                                         () => {
-                                            (A.l.trackMediaViewerLinkCopied({ href: e, success: !0 }),
-                                                (0, ex.P0)({ text: H.intl.string(H.t["L/PwZf"]), variant: "success" }));
+                                            (y.l.trackMediaViewerLinkCopied({ href: e, success: !0 }),
+                                                (0, ex.P0)({ text: q.intl.string(q.t["L/PwZf"]), variant: "success" }));
                                         },
                                         () => {
-                                            (A.l.trackMediaViewerLinkCopied({ href: e, success: !1 }),
-                                                (0, ex.P0)({ text: H.intl.string(H.t.uVV00B), variant: "critical" }));
+                                            (y.l.trackMediaViewerLinkCopied({ href: e, success: !1 }),
+                                                (0, ex.P0)({ text: q.intl.string(q.t.uVV00B), variant: "critical" }));
                                         },
                                     );
                                 },
@@ -571,7 +571,7 @@ function eB(e) {
 }
 function eZ(e, t, n) {
     let i = r.useCallback((e) => {
-        (0, eP.C)(e, () => (0, ex.P0)({ text: H.intl.string(H.t.mGZ66D), variant: "success" }));
+        (0, eP.C)(e, () => (0, ex.P0)({ text: q.intl.string(q.t.mGZ66D), variant: "success" }));
     }, []);
     return (r) => (null != r ? (0, l.jsx)(eC.Dr, { action: () => i(r), label: e, subtext: r, id: t, ...n }, t) : null);
 }
@@ -583,28 +583,28 @@ function eK(e) {
         o = "IMAGE" === t.type,
         c = null == t.children,
         u = !t.animated,
-        d = (0, eM.bc)(t.original, t.url),
-        m = (0, eM.PK)(d, t.contentType, t.originalContentType),
+        d = (0, eT.bc)(t.original, t.url),
+        m = (0, eT.PK)(d, t.contentType, t.originalContentType),
         f = o && c && u && m,
-        p = (0, eM.fW)(d);
-    return s || f || p || t.sourceMetadata?.identifier?.type === "attachment"
-        ? (0, l.jsx)(eN.Y, {
+        h = (0, eT.fW)(d);
+    return s || f || h || t.sourceMetadata?.identifier?.type === "attachment"
+        ? (0, l.jsx)(eb.Y, {
               targetElementRef: n,
               shouldShow: i,
               align: "left",
               position: "top",
               spacing: 18,
               onRequestClose: () => a(!1),
-              animation: eN.Y.Animation.NONE,
+              animation: eb.Y.Animation.NONE,
               renderPopout: () =>
-                  (0, l.jsx)(eB, { item: t, canCopyImage: f, canCopyLink: p, onClose: () => a(!1), src: d }),
+                  (0, l.jsx)(eB, { item: t, canCopyImage: f, canCopyLink: h, onClose: () => a(!1), src: d }),
               children: (e) => {
                   let { onClick: t } = e;
                   return (0, l.jsx)(eX, {
                       buttonRef: n,
-                      tooltipText: H.intl.string(H.t["UKOtz+"]),
+                      tooltipText: q.intl.string(q.t["UKOtz+"]),
                       onClick: () => {
-                          (A.l.markActionPerformed(A.N.MORE_BUTTON_PRESSED), a(!i));
+                          (y.l.markActionPerformed(y.N.MORE_BUTTON_PRESSED), a(!i));
                       },
                       icon: eO.MoreHorizontalIcon,
                   });
@@ -614,7 +614,7 @@ function eK(e) {
 }
 let eQ = r.memo(function (e) {
     let { item: t, hideMediaOptions: n } = e,
-        i = (0, M.bG)([E.Ay], () => E.Ay.keyboardModeEnabled),
+        i = (0, T.bG)([E.Ay], () => E.Ay.keyboardModeEnabled),
         a = r.useRef(null),
         o = r.useCallback(() => {
             !i && a.current?.contains(document.activeElement) && document.activeElement.blur();
@@ -632,10 +632,10 @@ let eQ = r.memo(function (e) {
                     children: [
                         "IMAGE" === t.type && (0, l.jsx)(eF, {}),
                         !n && (0, l.jsx)(ez, { item: t }),
-                        (!n || null != t.onDownload) && (0, l.jsx)(eq, { item: t }, t.url),
+                        (!n || null != t.onDownload) && (0, l.jsx)(eH, { item: t }, t.url),
                         !n &&
                             (0, l.jsxs)(l.Fragment, {
-                                children: [(0, l.jsx)(eH, { item: t }), (0, l.jsx)(eK, { item: t })],
+                                children: [(0, l.jsx)(eq, { item: t }), (0, l.jsx)(eK, { item: t })],
                             }),
                     ],
                 }),
@@ -645,7 +645,7 @@ let eQ = r.memo(function (e) {
 var eJ = n(125256);
 let eY = r.memo(function (e) {
     let { message: t } = e,
-        n = (0, M.bG)([ed.A], () => ed.A.getChannel(t.channel_id));
+        n = (0, T.bG)([ed.A], () => ed.A.getChannel(t.channel_id));
     if (null == n) return null;
     let i = (0, es.A)(t) ? new Date(em.default.extractTimestamp(t.id)) : t.timestamp;
     return (0, l.jsx)(P, {
@@ -684,7 +684,7 @@ function e$(e) {
                     (0, l.jsx)($, {
                         onClick: i,
                         icon: er.XSmallIcon,
-                        tooltip: H.intl.string(H.t.cpT0Cq),
+                        tooltip: q.intl.string(q.t.cpT0Cq),
                         className: s()(eJ.b, e),
                     }),
             }),
@@ -707,7 +707,7 @@ function e2(e) {
             transitionState: C,
             ...I
         } = e,
-        [b, N] = r.useState(a ?? 0),
+        [N, b] = r.useState(a ?? 0),
         [O, _] = r.useState(!1),
         [S, v] = (0, c.z)(() => ({
             scale: E.Ay.useReducedMotion ? 1 : 0.9,
@@ -715,7 +715,7 @@ function e2(e) {
             y: 0,
             config: { friction: 30, tension: 300 },
         })),
-        T = r.useRef(null);
+        M = r.useRef(null);
     r.useEffect(() => {
         if (null != t)
             return (
@@ -725,10 +725,10 @@ function e2(e) {
                 }
             );
     }, [t]);
-    let M = r.useRef(null);
+    let T = r.useRef(null);
     (r.useEffect(() => {
-        if (C !== M.current)
-            switch (((M.current = C), C)) {
+        if (C !== T.current)
+            switch (((T.current = C), C)) {
                 case u.ip.ENTERING:
                     e1(S.scale, 1);
                     break;
@@ -738,26 +738,34 @@ function e2(e) {
     }, [C, S]),
         C === u.ip.HIDDEN && O && (_(!1), S.x.set(0), S.y.set(0), S.scale.set(1)),
         r.useEffect(() => {
-            function e() {
-                (g.A.disable(), C === u.ip.ENTERED ? g.A.enableTemp(p) : g.A.enableTemp(h));
+            let e = null;
+            function t(t) {
+                null != e && g.A.disableTemp(e);
+                let n = { ...t };
+                (g.A.disable(), g.A.enableTemp(n), (e = n));
             }
-            function t() {
-                g.A.disableTemp();
+            function n() {
+                null != e && (g.A.disableTemp(e), (e = null));
             }
-            (C === u.ip.ENTERED && (g.A.disable(), g.A.enableTemp(p)),
-                C === u.ip.HIDDEN && (g.A.disable(), g.A.enableTemp(h)));
-            let n = T.current?.ownerDocument?.defaultView;
+            function i() {
+                C === u.ip.ENTERED ? t(h) : (C === u.ip.HIDDEN || C === u.ip.ENTERING) && t(p);
+            }
+            function l() {
+                n();
+            }
+            (C === u.ip.ENTERED && t(h), C === u.ip.HIDDEN && t(p));
+            let r = M.current?.ownerDocument?.defaultView;
             return (
-                n?.addEventListener("focus", e),
-                n?.addEventListener("blur", t),
+                r?.addEventListener("focus", i),
+                r?.addEventListener("blur", l),
                 () => {
-                    (n?.removeEventListener("focus", e), n?.removeEventListener("blur", t), g.A.disableTemp());
+                    (r?.removeEventListener("focus", i), r?.removeEventListener("blur", l), n());
                 }
             );
         }, [C]));
     let D = r.useCallback(
             (e) => {
-                (N(e), n?.(e), A.l.markActionPerformed(A.N.SELECTED_ITEM_CHANGE));
+                (b(e), n?.(e), y.l.markActionPerformed(y.N.SELECTED_ITEM_CHANGE));
             },
             [n],
         ),
@@ -792,16 +800,16 @@ function e2(e) {
                 animation: o.WM.SUBTLE,
                 fullscreenOnMobile: !1,
                 onClick: t,
-                "aria-label": H.intl.string(H.t.AMTX3j),
+                "aria-label": q.intl.string(q.t.AMTX3j),
                 parentComponent: "MediaViewerModal",
-                children: (0, l.jsxs)(y.f.Provider, {
+                children: (0, l.jsxs)(A.f.Provider, {
                     value: L,
                     children: [
-                        (0, l.jsx)(e$, { item: i[b], hideMediaOptions: j, onClose: t }),
-                        (0, l.jsx)("div", { style: { display: "none" }, ref: T }),
+                        (0, l.jsx)(e$, { item: i[N], hideMediaOptions: j, onClose: t }),
+                        (0, l.jsx)("div", { style: { display: "none" }, ref: M }),
                         (0, l.jsx)(en, {
                             items: i,
-                            startIndex: b,
+                            startIndex: N,
                             onIndexChange: D,
                             enabledContentHarmTypeFlags: m,
                             shouldHideMediaOptions: j,

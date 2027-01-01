@@ -10,9 +10,12 @@ var i = n(507392),
     c = n(652215);
 let _ = {},
     E = [],
-    f = !1,
-    A = (0, l.I)(window),
-    h = [
+    f = !1;
+function A() {
+    return E.length > 0 ? E[E.length - 1] : _;
+}
+let h = (0, l.I)(window),
+    I = [
         ...a.J.binds,
         "mod+shift+[",
         "mod+shift+]",
@@ -30,32 +33,32 @@ let _ = {},
         "mod+0",
         "cmd+shift+/",
     ].map((e) => e.replace("mod", u.Mu)),
-    I = () => [],
-    p = [];
-function m(e) {
+    p = () => [],
+    m = [];
+function g(e) {
     let t = [];
     for (let n of Object.values(e)) null != n && t.push(...n.binds);
     return t.map((e) => e.replace("mod", u.Mu));
 }
-function g(e, t) {
+function T(e, t) {
     return (n, i) => (o.default.track(c.HAw.KEYBOARD_SHORTCUT_USED, { shortcut_name: e, shortcut_combo: i }), t(n, i));
 }
-function T(e) {
-    let t = I();
+function S(e) {
+    let t = p();
     return (
-        d.isPlatformEmbedded || (t = t.concat(h)),
+        d.isPlatformEmbedded || (t = t.concat(I)),
         e.binds.filter((e) => ((e = e.replace("mod", u.Mu)), 0 > t.indexOf(e)))
     );
 }
-function S(e) {
+function N(e) {
     for (let [t, n] of Object.entries(e)) {
         if (null == n) continue;
-        let e = T(n);
+        let e = S(n);
         if (0 === e.length) continue;
-        let i = n.comboKeysBindGlobal ? A.bindGlobal : A.bind;
+        let i = n.comboKeysBindGlobal ? h.bindGlobal : h.bind;
         if (
-            (null != n.action && i.call(A, e, g(t, n.action)),
-            null != n.keyup && i.call(A, e, g(t, n.keyup), "keyup"),
+            (null != n.action && i.call(h, e, T(t, n.action)),
+            null != n.keyup && i.call(h, e, T(t, n.keyup), "keyup"),
             null != n.keydown)
         ) {
             let r = e.indexOf("any-character");
@@ -64,52 +67,60 @@ function S(e) {
                     function n(e) {
                         return t(e, e.key);
                     }
-                    (document.addEventListener(e, n), p.push(() => document.removeEventListener(e, n)));
+                    (document.addEventListener(e, n), m.push(() => document.removeEventListener(e, n)));
                 })("keydown", n.keydown),
                 e.splice(r, 1)),
-                e.length > 0 && i.call(A, e, g(t, n.keydown), "keydown"));
+                e.length > 0 && i.call(h, e, T(t, n.keydown), "keydown"));
         }
-        null != n.keypress && i.call(A, e, g(t, n.keypress), "keypress");
+        null != n.keypress && i.call(h, e, T(t, n.keypress), "keypress");
     }
 }
 (0, d.xl)() && new (r())(document.documentElement).bind("backspace", (e) => e.preventDefault());
-let N = {
-    combokeys: A,
+let C = {
+    combokeys: h,
     modKey: u.Mu,
     altKey: u.Pe,
     returnKey: u.wY,
-    getRegistrableBinds: T,
+    getRegistrableBinds: S,
     setGetKeybindList(e) {
-        I = e;
+        p = e;
     },
     checkDupes(e) {
         let t = new Set(),
             n = [];
-        for (let i of m(e)) (t.has(i) && n.push(i), t.add(i));
+        for (let i of g(e)) (t.has(i) && n.push(i), t.add(i));
         n.length > 0 && new s.A("Keybinds").warn("Duplicate keyboard shortcuts defined:", n);
     },
     setLayout(e) {
         _ = e;
     },
     enable() {
-        f || ((f = !0), this.checkDupes(_), S(_));
+        if (f) return;
+        f = !0;
+        let e = A();
+        (this.checkDupes(e), N(e));
     },
     enableTemp(e) {
-        (E.push(_), (_ = e), S(e), (f = !0));
+        (E.push(e), N(e), (f = !0));
     },
-    disableTemp() {
-        let e = E.pop();
-        (null != e && (_ = e), this.disable(), this.enable());
+    disableTemp(e) {
+        if (null != e) {
+            let t = E.lastIndexOf(e);
+            if (-1 === t) return;
+            let n = t === E.length - 1;
+            if ((E.splice(t, 1), !n)) return;
+        } else E.pop();
+        (this.disable(), this.enable());
     },
     disable() {
-        f && ((f = !1), p.forEach((e) => e()), (p = []), A.reset());
+        f && ((f = !1), m.forEach((e) => e()), (m = []), h.reset());
     },
     validateKeybind(e) {
-        f && this.hasBind(e) && A.unbind(e);
+        f && this.hasBind(e) && h.unbind(e);
     },
     hasBind(e) {
-        let t = m(_);
+        let t = g(A());
         return ((e = (e = e.replace("meta", "cmd")).replace(/right |left /i, "").trim()), t.includes(e));
     },
 };
-n.d(t, {}, { A: N });
+n.d(t, {}, { A: C });
