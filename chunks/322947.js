@@ -2663,8 +2663,10 @@ class er extends d.A {
                 null != (0, P.lE)().setEmitVADLevel2 &&
                 (0, P.lE)().setEmitVADLevel2(!0));
     }
-    startMicrophoneStream(e) {
-        ((0, P.lE)().setMicrophoneStreamCallback?.(e), (0, P.lE)().startMicrophoneStream?.());
+    startMicrophoneStream(e, t) {
+        (null != t && (0, P.lE)().setTransportOptions({ ...t }),
+            (0, P.lE)().setMicrophoneStreamCallback?.(e),
+            (0, P.lE)().startMicrophoneStream?.());
     }
     stopMicrophoneStream() {
         return new Promise((e) => {
