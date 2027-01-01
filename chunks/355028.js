@@ -28,7 +28,7 @@ function d(e) {
         case "overlay":
             return l.intl.string(s.default["2940LX"]);
         case "bot":
-            return l.intl.string(s.default.tjpaGN);
+            return l.intl.string(!0 === e.commandsOnly ? s.default["77MiS4"] : s.default.tjpaGN);
     }
 }
 n.d(
@@ -48,7 +48,8 @@ n.d(
         F_: o,
         Fd: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
-                r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : [];
+                r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : [],
+                a = arguments.length > 4 ? arguments[4] : void 0;
             return e.flatMap((e) =>
                 "frame" === e && r.length > 0
                     ? r.map((t) => ({ mode: e, surface: i.U.APP_CHANNEL, view: { id: t.id, name: t.name } }))
@@ -58,7 +59,9 @@ n.d(
                                 ? n.map((n) => ({ mode: e, surface: t, appChannel: n }))
                                 : [{ mode: e, surface: t }],
                         )
-                      : [{ mode: e }],
+                      : "bot" === e && a?.commandsOnlyBot === !0
+                        ? [{ mode: e, commandsOnly: !0 }]
+                        : [{ mode: e }],
             );
         },
         IU: function (e, t, n, i, r) {
@@ -80,7 +83,7 @@ n.d(
                       : { mode: e, surface: t, appChannel: n };
         },
         MA: function (e, t) {
-            if ("bot" === e.mode) return l.intl.string(s.default.gThNz6);
+            if ("bot" === e.mode) return l.intl.string(!0 === e.commandsOnly ? s.default["77MiS4"] : s.default.gThNz6);
             if ("frame" === e.mode && null != e.view) return e.view.name;
             if ("frame" === e.mode && e.surface === i.U.APP_CHANNEL) {
                 let n = e.appChannel ?? (0, r.A)(t);

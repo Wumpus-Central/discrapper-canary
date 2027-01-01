@@ -1,56 +1,67 @@
 var u = s(855986),
     l = s(52133),
     i = s(73153),
-    r = s(612210);
-let a = { statuses: [] },
-    n = a;
-class o extends u.Ay.PersistedStore {
+    r = s(612210),
+    a = s(722701);
+let n = { statuses: [] },
+    o = n;
+class d extends u.Ay.PersistedStore {
     static displayName = "ConjureLastPublishStatusStore";
     static persistKey = "ConjureLastPublishStatus";
     initialize(t) {
-        n = t ?? a;
+        o = t ?? n;
     }
     getState() {
-        return n;
+        return o;
     }
     getPublishStatus(t) {
-        return n.statuses.find((e) => e.projectId === t)?.status ?? null;
+        return o.statuses.find((e) => e.projectId === t)?.status ?? null;
     }
 }
-let d = new o(i.h, {
+let c = new d(i.h, {
     CONJURE_PROJECT_PUBLISH_STATUS_UPDATE: function (t) {
         let {
                 projectId: e,
                 publishState: s,
                 surface: u,
                 previewAppChannels: i,
-                newUiUnpublished: a = !1,
-                safetyHold: o = !1,
-                views: d = null,
+                newUiUnpublished: n = !1,
+                safetyHold: d = !1,
+                views: c = null,
+                previewBot: p = null,
             } = t,
-            c = n.statuses.findIndex((t) => t.projectId === e),
-            p = c >= 0 ? n.statuses[c].status : void 0,
-            h =
-                null != p &&
-                p.publishState === s &&
-                p.surface === u &&
-                (0, l.v)(p.previewAppChannels, i) &&
-                (p.newUiUnpublished ?? !1) === a &&
-                (p.safetyHold ?? !1) === o &&
-                (0, r.t)(p.views ?? null, d);
-        if (h && c === n.statuses.length - 1) return !1;
-        let _ = h
-            ? p
-            : { publishState: s, surface: u, previewAppChannels: i, newUiUnpublished: a, safetyHold: o, views: d };
-        n = { statuses: [...n.statuses.filter((t) => t.projectId !== e), { projectId: e, status: _ }].slice(-20) };
+            h = o.statuses.findIndex((t) => t.projectId === e),
+            _ = h >= 0 ? o.statuses[h].status : void 0,
+            E =
+                null != _ &&
+                _.publishState === s &&
+                _.surface === u &&
+                (0, l.v)(_.previewAppChannels, i) &&
+                (_.newUiUnpublished ?? !1) === n &&
+                (_.safetyHold ?? !1) === d &&
+                (0, r.t)(_.views ?? null, c) &&
+                (0, a.E)(_.previewBot ?? null, p);
+        if (E && h === o.statuses.length - 1) return !1;
+        let f = E
+            ? _
+            : {
+                  publishState: s,
+                  surface: u,
+                  previewAppChannels: i,
+                  newUiUnpublished: n,
+                  safetyHold: d,
+                  views: c,
+                  previewBot: p,
+              };
+        o = { statuses: [...o.statuses.filter((t) => t.projectId !== e), { projectId: e, status: f }].slice(-20) };
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (t) {
         let { projectId: e } = t;
-        if (!n.statuses.some((t) => t.projectId === e)) return !1;
-        n = { statuses: n.statuses.filter((t) => t.projectId !== e) };
+        if (!o.statuses.some((t) => t.projectId === e)) return !1;
+        o = { statuses: o.statuses.filter((t) => t.projectId !== e) };
     },
     LOGOUT: function () {
-        n = a;
+        o = n;
     },
 });
-s.d(e, {}, { A: d });
+s.d(e, {}, { A: c });

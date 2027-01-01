@@ -1,3 +1,4 @@
+n(321073);
 var i = n(51906),
     l = n(73153),
     r = n(803306),
@@ -10,8 +11,8 @@ var i = n(51906),
     c = n(612210),
     _ = n(677690),
     h = n(664619),
-    g = n(722701),
-    f = n(811587),
+    f = n(722701),
+    g = n(811587),
     y = n(28883),
     b = n(865430);
 let E = new Map();
@@ -26,7 +27,7 @@ function m(e, t) {
         l.h.dispatch({ type: "CONJURE_PROJECT_SAFETY_RECHECK", projectId: e, recheck: t }));
 }
 function A(e) {
-    g.A.getSafetyRecheck(e)?.status === "pending" && m(e, { status: "unavailable" });
+    f.A.getSafetyRecheck(e)?.status === "pending" && m(e, { status: "unavailable" });
 }
 let P = new Map();
 function v(e, t) {
@@ -35,14 +36,14 @@ function v(e, t) {
     null != n && (P.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 let R = new Map();
-function C(e, t) {
+function w(e, t) {
     let n = R.get(e);
     null != n && (R.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
-let S = new Set(f.n),
-    w = new Set(["activity", "automod", "widget", "bot"]);
+let C = new Set(g.n),
+    S = new Set(["activity", "automod", "widget", "bot"]);
 function O(e) {
-    return null != e && w.has(e) ? e : null;
+    return null != e && S.has(e) ? e : null;
 }
 let T = new Map();
 function U(e, t) {
@@ -57,10 +58,10 @@ n.d(
             return new Promise((t, n) => {
                 let i = (0, s.KY)(e);
                 if (null == i) return void n(Error("Not connected"));
-                C(e, "Superseded by a newer draft request");
+                w(e, "Superseded by a newer draft request");
                 let l = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
                     r = setTimeout(() => {
-                        C(e, "Draft timed out");
+                        w(e, "Draft timed out");
                     }, 45e3);
                 R.set(e, { resolve: t, reject: n, timeout: r, nonce: l });
                 try {
@@ -71,9 +72,9 @@ n.d(
             });
         },
         $N: function (e) {
-            g.A.getSafetyRecheck(e)?.status === "cleared" && m(e, null);
+            f.A.getSafetyRecheck(e)?.status === "cleared" && m(e, null);
         },
-        BC: C,
+        BC: w,
         BG: function (e, t, n) {
             l.h.dispatch({ type: "CONJURE_PROJECT_PATCH_NOTES_SENT", projectId: e, sent: t });
             try {
@@ -191,7 +192,7 @@ n.d(
             async publish_approval_required(e, t) {
                 let { projectId: i } = t;
                 if ((0, y.dd)(e.approval_url, e.approval_kind)) {
-                    if (g.A.getPublishApprovalUrl(i) === e.approval_url) return;
+                    if (f.A.getPublishApprovalUrl(i) === e.approval_url) return;
                     let t = "string" == typeof e.approval_title ? e.approval_title : void 0,
                         r = "string" == typeof e.approval_body ? e.approval_body : void 0,
                         a = null == t && null == r ? void 0 : { title: t, body: r };
@@ -209,7 +210,7 @@ n.d(
             },
             publish_progress(e, t) {
                 let { projectId: n } = t;
-                if (!S.has(e.stage)) return;
+                if (!C.has(e.stage)) return;
                 let i = Number.isFinite(e.stage_elapsed_ms) ? Math.max(0, e.stage_elapsed_ms) : 0;
                 ("approval" !== e.stage &&
                     l.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null }),
@@ -236,7 +237,7 @@ n.d(
             },
             publish_status(e, t) {
                 let { projectId: n } = t,
-                    a = g.A.getPublishStatus(n),
+                    a = f.A.getPublishStatus(n),
                     s = "number" == typeof e.published_revision ? e.published_revision : null,
                     u = !0 === e.publishing;
                 (l.h.dispatch({
@@ -286,9 +287,30 @@ n.d(
                         : [],
                     pendingChangesSummaryLoading: !0 === e.pending_changes_summary_loading,
                     coverCleared: !0 === e.cover_cleared,
+                    previewBot: (function (e) {
+                        if (null == e || "object" != typeof e || "boolean" != typeof e.has_bot_surface) return null;
+                        let t = [];
+                        if (Array.isArray(e.commands))
+                            for (let n of e.commands) {
+                                if (null == n || "object" != typeof n) continue;
+                                let e = n.type;
+                                (1 === e || 2 === e || 3 === e) &&
+                                    "string" == typeof n.name &&
+                                    "" !== n.name &&
+                                    t.push({
+                                        type: e,
+                                        name: n.name,
+                                        ...("string" == typeof n.description && "" !== n.description
+                                            ? { description: n.description }
+                                            : {}),
+                                        dmCapable: !0 === n.dm_capable,
+                                    });
+                            }
+                        return { hasBotSurface: e.has_bot_surface, commands: t };
+                    })(e.preview_bot),
                 }),
                     (function (e, t, n, l, a) {
-                        if (a || !(0, f.lE)(n)) return;
+                        if (a || !(0, g.lE)(n)) return;
                         let s = p.Ay.getProject(e);
                         null == s ||
                             "guild" !== s.install_scope ||
@@ -296,7 +318,7 @@ n.d(
                             !1 !== (0, d.AS)(s, s.guild_id) ||
                             (null != t &&
                                 !0 !== t.publishing &&
-                                (0, f.lE)(t.publishState) &&
+                                (0, g.lE)(t.publishState) &&
                                 (null == l || l === t.publishedRevision)) ||
                             (0, i.yO)((0, r.eO)((0, d.Du)(s), { withMutualGuilds: !0 }));
                     })(n, a, e.publish_state, s, u));
@@ -311,7 +333,7 @@ n.d(
                         ? (0, h.Is)(n, e.error ?? "publish_result not ok", !1)
                         : (function (e) {
                               let t = p.Ay.getProject(e),
-                                  n = g.A.getPublishStatus(e)?.previewDevicePermissions;
+                                  n = f.A.getPublishStatus(e)?.previewDevicePermissions;
                               if (t?.install_scope !== "user" || "" === t.application_id || null == n) return;
                               let i = t.application_id;
                               (0, u.Ay)({
@@ -349,7 +371,7 @@ n.d(
             });
         },
         zu: function (e) {
-            if (g.A.getSafetyRecheck(e)?.status === "pending") return;
+            if (f.A.getSafetyRecheck(e)?.status === "pending") return;
             let t = (0, s.b4)(e, "safety recheck", (e) => e.sendSafetyRecheck());
             m(e, t ? { status: "pending" } : { status: "unavailable" });
         },
