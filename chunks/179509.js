@@ -115,7 +115,6 @@ function U(e) {
         ("" !== t.content.trim() ||
             null != t.proposal ||
             null != t.clarification ||
-            null != t.intake ||
             t.steps.some((e) => u.Wq.has(e.kind) && "terminal_error" !== e.kind))
             ? f.set(e, Date.now())
             : f.delete(e),

@@ -1,4 +1,4 @@
-l.d(t, { default: () => Q });
+l.d(t, { default: () => $ });
 var i = l(477900),
     n = l(582128);
 l(270544);
@@ -13,56 +13,61 @@ var s = l(855986),
     g = l(152367),
     h = l(646514),
     p = l(902916),
-    f = l(526767),
-    j = l(215380),
-    x = l(146587),
-    A = l(491340);
-function y(e) {
+    f = l(945810),
+    j = l(71393),
+    x = l(246338),
+    A = l(215380),
+    y = l(146587),
+    b = l(491340);
+function N(e) {
     let { onOpen: t } = e,
-        l = (0, f.rH)("ConjureCustomWidgetAddOption"),
-        s = n.useCallback(() => {
+        l = (function (e) {
+            let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
+            return (0, s.bG)([j.A, f.Bt], () => t && (0, x.XF)(j.A.getGuildsArray(), e), [e, t]);
+        })("ConjureCustomWidgetAddOption"),
+        a = n.useCallback(() => {
             (t?.(), (0, p.A)({ surface: "profile_widget", guildId: null }));
         }, [t]);
     return l
         ? (0, i.jsxs)(m.D, {
-              className: A.u,
-              onClick: s,
+              className: b.u,
+              onClick: a,
               children: [
                   (0, i.jsx)(g.MagicWandIcon, { size: "md", color: h.A.colors.ICON_SUBTLE }),
                   (0, i.jsx)(r.E, {
                       variant: "body-md/medium",
                       color: "text-strong",
-                      children: x.intl.string(j.default["5WHmVU"]),
+                      children: y.intl.string(A.default["5WHmVU"]),
                   }),
               ],
           })
         : null;
 }
-var b = l(623790),
-    N = l(150981),
-    P = l(287809),
-    v = l(403362),
-    S = l(131411);
+var v = l(623790),
+    P = l(150981),
+    S = l(287809),
+    I = l(403362),
+    U = l(131411);
 l(321073);
-var I = l(435558),
-    U = l(179043),
-    E = l(385113),
-    k = l(587895),
-    w = l(429913),
-    C = l(233470),
-    G = l(260498),
-    H = l(253932),
-    O = l(633075),
-    K = l(885988),
-    R = l(503698),
-    W = l.n(R),
-    q = l(683438),
-    L = l(140735),
-    V = l(661439),
-    F = l(90165),
-    Y = l(942742),
-    _ = l(976527);
-function B(e) {
+var E = l(435558),
+    k = l(179043),
+    w = l(385113),
+    C = l(587895),
+    G = l(429913),
+    O = l(233470),
+    H = l(260498),
+    K = l(253932),
+    R = l(633075),
+    W = l(885988),
+    q = l(503698),
+    L = l.n(q),
+    F = l(683438),
+    V = l(140735),
+    B = l(661439),
+    Y = l(90165),
+    _ = l(942742),
+    D = l(976527);
+function M(e) {
     let {
             applicationWidgets: t,
             dense: l,
@@ -74,13 +79,13 @@ function B(e) {
         [u, m] = n.useState(""),
         [g] = n.useState(() => Date.now());
     n.useEffect(() => {
-        (0, V.X)();
+        (0, B.X)();
     }, []);
-    let h = (0, w.A)(t.map((e) => e.applicationId)),
-        p = (0, s.yK)([F.A], () =>
+    let h = (0, G.A)(t.map((e) => e.applicationId)),
+        p = (0, s.yK)([Y.A], () =>
             h.map((e) => {
                 let t = e?.getCanonicalGameId();
-                return null != t ? F.A.getLastPlayedDateTime(t) : null;
+                return null != t ? Y.A.getLastPlayedDateTime(t) : null;
             }),
         ),
         f = n.useMemo(() => {
@@ -120,35 +125,35 @@ function B(e) {
                   });
         }, [f, u]);
     return (0, i.jsxs)("div", {
-        className: _.kL,
+        className: D.kL,
         children: [
             l &&
                 (0, i.jsxs)(i.Fragment, {
                     children: [
-                        (0, i.jsx)(q.I, {
+                        (0, i.jsx)(F.I, {
                             query: u,
                             onChange: m,
                             onClear: () => m(""),
-                            placeholder: x.intl.string(x.t.fBRUk1),
-                            "aria-label": x.intl.string(x.t.fBRUk1),
+                            placeholder: y.intl.string(y.t.fBRUk1),
+                            "aria-label": y.intl.string(y.t.fBRUk1),
                         }),
-                        (0, i.jsx)(L.A, {
+                        (0, i.jsx)(V.A, {
                             "aria-live": "polite",
                             role: "region",
-                            children: x.intl.format(x.t["r/EUap"], { count: j.length }),
+                            children: y.intl.format(y.t["r/EUap"], { count: j.length }),
                         }),
                     ],
                 }),
             j.length > 0
                 ? (0, i.jsx)("ul", {
-                      "aria-label": x.intl.string(x.t.mW75GT),
-                      className: W()(_.Vg, { [_.i0]: l }),
+                      "aria-label": y.intl.string(y.t.mW75GT),
+                      className: L()(D.Vg, { [D.i0]: l }),
                       children: j.map((e) => {
                           let { widget: t, isHighlighted: n } = e;
                           return (0, i.jsx)(
                               "li",
                               {
-                                  children: (0, i.jsx)(Y.A, {
+                                  children: (0, i.jsx)(_.A, {
                                       widget: t,
                                       onAddWidget: a,
                                       loading: c,
@@ -162,35 +167,35 @@ function B(e) {
                       }),
                   })
                 : (0, i.jsx)("div", {
-                      className: _.wV,
+                      className: D.wV,
                       children: (0, i.jsx)(r.E, {
                           variant: "body-md/medium",
                           color: "text-subtle",
-                          children: x.intl.string(x.t["+p0UgM"]),
+                          children: y.intl.string(y.t["+p0UgM"]),
                       }),
                   }),
         ],
     });
 }
-var D = l(901366);
-function M(e) {
+var z = l(901366);
+function T(e) {
     let { children: t } = e;
     return (0, i.jsx)("div", {
-        className: D.HY,
+        className: z.HY,
         children: (0, i.jsx)(r.E, { variant: "body-md/medium", color: "text-subtle", children: t }),
     });
 }
-function z(e) {
+function Q(e) {
     let { widgets: t, isApps: l, onAddWidget: n, isSubmitting: s, trackUserProfileEditAction: r } = e;
     return (0, i.jsxs)("ul", {
-        "aria-label": x.intl.string(x.t["+EIBSA"]),
-        className: D.Gm,
+        "aria-label": y.intl.string(y.t["+EIBSA"]),
+        className: z.Gm,
         children: [
             t.map((e) =>
                 (0, i.jsx)(
                     "li",
                     {
-                        children: (0, i.jsx)(Y.A, {
+                        children: (0, i.jsx)(_.A, {
                             widget: e,
                             useGenericFooter: l,
                             onAddWidget: n,
@@ -201,35 +206,35 @@ function z(e) {
                     e.getUniqueKey(),
                 ),
             ),
-            !l && (0, i.jsx)("li", { children: (0, i.jsx)(y, { onOpen: n }) }),
+            !l && (0, i.jsx)("li", { children: (0, i.jsx)(N, { onOpen: n }) }),
         ],
     });
 }
-function T(e) {
+function X(e) {
     let { offers: t, onClose: l, trackUserProfileEditAction: n } = e;
     return (0, i.jsx)("div", {
-        className: D.Gm,
+        className: z.Gm,
         children: t.map((e) => {
             let { guildId: t, guildName: s, widgets: a } = e;
             return (0, i.jsxs)(
                 "section",
                 {
-                    className: D.Gm,
+                    className: z.Gm,
                     children: [
                         (0, i.jsx)(r.E, { variant: "body-sm/semibold", color: "text-subtle", children: s }),
                         (0, i.jsx)("ul", {
                             "aria-label": s,
-                            className: D.Gm,
+                            className: z.Gm,
                             children: a.map((e) =>
                                 (0, i.jsx)(
                                     "li",
                                     {
-                                        children: (0, i.jsx)(Y.A, {
+                                        children: (0, i.jsx)(_.A, {
                                             widget: e,
                                             trackUserProfileEditAction: n,
                                             useGenericFooter: !0,
                                             onSelect: () => {
-                                                (l(), (0, N.A)(e.applicationId));
+                                                (l(), (0, P.A)(e.applicationId));
                                             },
                                         }),
                                     },
@@ -244,36 +249,36 @@ function T(e) {
         }),
     });
 }
-function Q(e) {
+function $(e) {
     let t,
         { onClose: l, trackUserProfileEditAction: r, highlightedApplicationIds: m, initialCategory: g, ...h } = e,
-        p = (0, s.bG)([P.default], () => P.default.getCurrentUser()),
+        p = (0, s.bG)([S.default], () => S.default.getCurrentUser()),
         {
             gameStatsWidgets: f,
-            appWidgets: A,
-            interestsWidgets: y,
+            appWidgets: j,
+            interestsWidgets: x,
         } = (function () {
-            let [e, t] = (0, I.partition)(
+            let [e, t] = (0, E.partition)(
                     (function () {
-                        let e = (0, K.A)({ includeDeveloperApps: !0 }),
+                        let e = (0, W.A)({ includeDeveloperApps: !0 }),
                             [t, l] = n.useState(e),
                             i = new Set(t.map((e) => e.getUniqueKey())),
                             s = e.filter((e) => !i.has(e.getUniqueKey()));
                         return (s.length > 0 && l([...t, ...s]), n.useMemo(() => t, [t, void 0]));
                     })(),
-                    (e) => e instanceof O.R,
+                    (e) => e instanceof R.R,
                 ),
                 l = e.map((e) => e.applicationId);
-            (0, w.A)(l);
-            let i = (0, s.cf)([k.A], () =>
-                    Object.fromEntries(l.filter((e) => k.A.isHydrated(e)).map((e) => [e, k.A.getApplication(e)])),
+            (0, G.A)(l);
+            let i = (0, s.cf)([C.A], () =>
+                    Object.fromEntries(l.filter((e) => C.A.isHydrated(e)).map((e) => [e, C.A.getApplication(e)])),
                 ),
-                r = H.Q_.useSetting(),
-                { featuredIds: a, configs: c } = (0, s.cf)([E.A], () => ({
-                    featuredIds: E.A.getFeaturedApplicationIds(),
-                    configs: E.A.getAllConfigsByApplication(),
+                r = K.Q_.useSetting(),
+                { featuredIds: a, configs: c } = (0, s.cf)([w.A], () => ({
+                    featuredIds: w.A.getFeaturedApplicationIds(),
+                    configs: w.A.getAllConfigsByApplication(),
                 })),
-                d = (0, s.yK)([G.Ay], () => G.Ay.getOwnedProjects()),
+                d = (0, s.yK)([H.Ay], () => H.Ay.getOwnedProjects()),
                 o = [],
                 u = [],
                 m = !1;
@@ -288,7 +293,7 @@ function Q(e) {
                     let t = null != e.conjureProjectId;
                     if (
                         ((m ||= t),
-                        (!(r && !t) && c[e.id]?.[0]?.status !== U.h.PUBLISHED) ||
+                        (!(r && !t) && c[e.id]?.[0]?.status !== k.h.PUBLISHED) ||
                             (t && !d.some((t) => "user" === t.install_scope && t.application_id === e.id)))
                     )
                         continue;
@@ -297,21 +302,21 @@ function Q(e) {
             }
             return (
                 n.useEffect(() => {
-                    m && !G.Ay.hasFetchedOwnedProjects() && (0, C.listMyProjects)();
+                    m && !H.Ay.hasFetchedOwnedProjects() && (0, O.listMyProjects)();
                 }, [m]),
                 { gameStatsWidgets: o, appWidgets: u, interestsWidgets: t }
             );
         })(),
-        N = (0, b.A)(),
-        R = (0, S.A)(),
-        W = f.length > 0,
-        q = y.length > 0,
-        L = A.length > 0,
-        V = N.length > 0,
-        [F, Y] = n.useState(null),
-        _ =
-            null != F && ("apps" !== F || L) && ("fromYourServers" !== F || V)
-                ? F
+        b = (0, v.A)(),
+        N = (0, U.A)(),
+        P = f.length > 0,
+        q = x.length > 0,
+        L = j.length > 0,
+        F = b.length > 0,
+        [V, B] = n.useState(null),
+        Y =
+            null != V && ("apps" !== V || L) && ("fromYourServers" !== V || F)
+                ? V
                 : (function (e) {
                       let {
                           initialCategory: t,
@@ -337,74 +342,74 @@ function Q(e) {
                   })({
                       initialCategory: g,
                       hasInterests: q,
-                      hasGameStats: W,
+                      hasGameStats: P,
                       hasApps: L,
-                      hasServerWidgets: V,
+                      hasServerWidgets: F,
                       highlightedApplicationIds: m,
                   }),
-        [Q, X] = n.useState(!1),
+        [_, D] = n.useState(!1),
         $ = n.useCallback(() => {
-            (X(!0), l());
+            (D(!0), l());
         }, [l]);
     if (null == p) return null;
-    let J = x.intl.string(x.t["grUgR+"]),
+    let J = y.intl.string(y.t["grUgR+"]),
         Z = (function (e) {
             switch (e) {
                 case "interests":
-                    return x.t.NpchGq;
+                    return y.t.NpchGq;
                 case "gameStats":
-                    return x.t.EKR8Ps;
+                    return y.t.EKR8Ps;
                 case "apps":
-                    return x.t.PHjkRE;
+                    return y.t.PHjkRE;
                 case "createYourOwn":
-                    return x.t.eGAirq;
+                    return y.t.eGAirq;
                 case "fromYourServers":
-                    return j.default.OUrOHL;
+                    return A.default.OUrOHL;
                 default:
-                    (0, v.xb)(e);
+                    (0, I.xb)(e);
             }
-        })(_),
+        })(Y),
         ee = (m?.length ?? 0) > 0;
-    if (R) t = (0, i.jsx)(M, { children: x.intl.formatToPlainString(x.t.PnKwcR, { maxWidgets: 10 }) });
-    else if (W || q || L || V)
-        if ("fromYourServers" === _)
-            t = V
+    if (N) t = (0, i.jsx)(T, { children: y.intl.formatToPlainString(y.t.PnKwcR, { maxWidgets: 10 }) });
+    else if (P || q || L || F)
+        if ("fromYourServers" === Y)
+            t = F
                 ? (0, i.jsx)("div", {
-                      className: D.lU,
-                      children: (0, i.jsx)(T, { offers: N, onClose: l, trackUserProfileEditAction: r }),
+                      className: z.lU,
+                      children: (0, i.jsx)(X, { offers: b, onClose: l, trackUserProfileEditAction: r }),
                   })
-                : (0, i.jsx)(M, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
-        else if ("gameStats" === _)
-            t = W
+                : (0, i.jsx)(T, { children: y.intl.format(y.t.mcdIFp, { tabName: y.intl.string(Z) }) });
+        else if ("gameStats" === Y)
+            t = P
                 ? (0, i.jsx)("div", {
-                      className: D.lU,
-                      children: (0, i.jsx)(B, {
+                      className: z.lU,
+                      children: (0, i.jsx)(M, {
                           applicationWidgets: f,
                           dense: f.length >= 20,
                           handleAddWidget: $,
-                          isSubmitting: Q,
+                          isSubmitting: _,
                           trackUserProfileEditAction: r,
                           highlightedApplicationIds: m,
                       }),
                   })
-                : (0, i.jsx)(M, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
+                : (0, i.jsx)(T, { children: y.intl.format(y.t.mcdIFp, { tabName: y.intl.string(Z) }) });
         else {
-            let e = "apps" === _ ? A : y;
+            let e = "apps" === Y ? j : x;
             t =
                 e.length > 0
                     ? (0, i.jsx)("div", {
-                          className: D.lU,
-                          children: (0, i.jsx)(z, {
+                          className: z.lU,
+                          children: (0, i.jsx)(Q, {
                               widgets: e,
-                              isApps: "apps" === _,
+                              isApps: "apps" === Y,
                               onAddWidget: $,
-                              isSubmitting: Q,
+                              isSubmitting: _,
                               trackUserProfileEditAction: r,
                           }),
                       })
-                    : (0, i.jsx)(M, { children: x.intl.format(x.t.mcdIFp, { tabName: x.intl.string(Z) }) });
+                    : (0, i.jsx)(T, { children: y.intl.format(y.t.mcdIFp, { tabName: y.intl.string(Z) }) });
         }
-    else t = (0, i.jsx)(M, { children: x.intl.string(x.t["1nkDOs"]) });
+    else t = (0, i.jsx)(T, { children: y.intl.string(y.t["1nkDOs"]) });
     return (0, i.jsxs)(a.d, {
         size: "lg",
         onClose: l,
@@ -413,56 +418,56 @@ function Q(e) {
         children: [
             (0, i.jsx)(c.rQ, { title: J }),
             (0, i.jsxs)("div", {
-                className: D.rf,
+                className: z.rf,
                 children: [
                     (0, i.jsxs)(d.V, {
-                        className: D.C$,
+                        className: z.C$,
                         type: "side",
                         orientation: "vertical",
-                        selectedItem: _,
+                        selectedItem: Y,
                         onItemSelect: (e) => {
-                            null != e && Y(e);
+                            null != e && B(e);
                         },
-                        "aria-label": x.intl.string(x.t.bKOzux),
+                        "aria-label": y.intl.string(y.t.bKOzux),
                         children: [
                             (0, i.jsx)(d.V.Item, {
-                                className: D.pc,
+                                className: z.pc,
                                 id: "interests",
-                                "aria-label": x.intl.string(x.t.NpchGq),
-                                children: x.intl.string(x.t.NpchGq),
+                                "aria-label": y.intl.string(y.t.NpchGq),
+                                children: y.intl.string(y.t.NpchGq),
                             }),
                             (0, i.jsxs)(d.V.Item, {
-                                className: D.pc,
+                                className: z.pc,
                                 id: "gameStats",
-                                "aria-label": x.intl.string(x.t.EKR8Ps),
+                                "aria-label": y.intl.string(y.t.EKR8Ps),
                                 children: [
-                                    x.intl.string(x.t.EKR8Ps),
+                                    y.intl.string(y.t.EKR8Ps),
                                     ee && (0, i.jsx)(o.E, { type: "new", variant: "primary" }),
                                 ],
                             }),
                             L
                                 ? (0, i.jsx)(d.V.Item, {
-                                      className: D.pc,
+                                      className: z.pc,
                                       id: "apps",
-                                      "aria-label": x.intl.string(x.t.PHjkRE),
-                                      children: x.intl.string(x.t.PHjkRE),
+                                      "aria-label": y.intl.string(y.t.PHjkRE),
+                                      children: y.intl.string(y.t.PHjkRE),
                                   })
                                 : null,
-                            V
+                            F
                                 ? (0, i.jsx)(d.V.Item, {
-                                      className: D.pc,
+                                      className: z.pc,
                                       id: "fromYourServers",
-                                      "aria-label": x.intl.string(j.default.OUrOHL),
-                                      children: x.intl.string(j.default.OUrOHL),
+                                      "aria-label": y.intl.string(A.default.OUrOHL),
+                                      children: y.intl.string(A.default.OUrOHL),
                                   })
                                 : null,
                         ],
                     }),
                     (0, i.jsx)(d.V.Panel, {
-                        id: _,
-                        "aria-label": x.intl.string(Z),
-                        className: D.Qs,
-                        children: (0, i.jsx)(u.Gt, { className: D.XG, fade: !0, children: t }),
+                        id: Y,
+                        "aria-label": y.intl.string(Z),
+                        className: z.Qs,
+                        children: (0, i.jsx)(u.Gt, { className: z.XG, fade: !0, children: t }),
                     }),
                 ],
             }),

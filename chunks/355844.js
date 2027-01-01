@@ -1,8 +1,8 @@
-a.d(l, { default: () => ea });
+a.d(l, { default: () => el });
 var s = a(477900),
     t = a(582128),
-    n = a(192308),
-    i = a(234103),
+    i = a(192308),
+    n = a(234103),
     r = a(315629),
     d = a(20742),
     o = a(95362),
@@ -11,59 +11,66 @@ var s = a(477900),
     x = a(834730),
     m = a(534514),
     h = a(522493),
-    v = a(984405),
+    f = a(984405),
     p = a(734239),
-    j = a(526767),
-    f = a(215380);
+    v = a(215380),
+    j = a(146587);
 let b = {
     profile_widget: {
-        title: f.default.KSdl8e,
-        body: f.default["16yJd1"],
-        placeholder: f.default.EHIeGB,
-        bullets: [f.default.cxedSL, f.default.WrHO5V, f.default.ycJ3Do],
-        composePrompt: j.aq,
+        title: v.default.KSdl8e,
+        body: v.default["16yJd1"],
+        placeholder: v.default.EHIeGB,
+        prefill: v.default["f+cd4r"],
+        bullets: [v.default.cxedSL, v.default.WrHO5V, v.default.ycJ3Do],
     },
     app: {
-        title: f.default["/pVpCa"],
-        body: f.default.kotO1q,
-        placeholder: f.default.Ne8jZd,
-        bullets: [f.default["0cwJX3"], f.default["Y3YHm+"], f.default.eH3q9k],
+        title: v.default["/pVpCa"],
+        body: v.default.kotO1q,
+        placeholder: v.default.Ne8jZd,
+        prefill: v.default.btK1Ck,
+        bullets: [v.default["0cwJX3"], v.default["Y3YHm+"], v.default.eH3q9k],
     },
     bot: {
-        title: f.default.yVtKCT,
-        body: f.default.NZEhuA,
-        placeholder: f.default.HBpObq,
-        bullets: [f.default.PmJlyU, f.default["Xxe65+"], f.default["h8ebC/"]],
+        title: v.default.yVtKCT,
+        body: v.default.NZEhuA,
+        placeholder: v.default.HBpObq,
+        prefill: v.default["BQ/FJS"],
+        bullets: [v.default.PmJlyU, v.default["Xxe65+"], v.default["h8ebC/"]],
     },
     voice_channel: {
-        title: f.default.pWK0Ev,
-        body: f.default.U3oSGT,
-        placeholder: f.default.AzQKnJ,
-        bullets: [f.default["nf+QXw"], f.default.JLlEDA, f.default.OkQlBh],
+        title: v.default.pWK0Ev,
+        body: v.default.U3oSGT,
+        placeholder: v.default.AzQKnJ,
+        prefill: v.default.Nr5B2i,
+        bullets: [v.default["nf+QXw"], v.default.JLlEDA, v.default.OkQlBh],
     },
     overlay: {
-        title: f.default.x1uCmM,
-        body: f.default.hLY28w,
-        placeholder: f.default.HENdNZ,
-        bullets: [f.default["3y+vV3"], f.default["1wrKlB"], f.default.cIHsG9],
+        title: v.default.x1uCmM,
+        body: v.default.hLY28w,
+        placeholder: v.default.HENdNZ,
+        prefill: v.default.E8DI0L,
+        bullets: [v.default["3y+vV3"], v.default["1wrKlB"], v.default.cIHsG9],
     },
     automod: {
-        title: f.default["yJe+lV"],
-        body: f.default.o6IWKC,
-        placeholder: f.default.JrTFEz,
-        bullets: [f.default.n6eCKV, f.default.F9JYR9, f.default["9MA9QB"]],
+        title: v.default["yJe+lV"],
+        body: v.default.o6IWKC,
+        placeholder: v.default.JrTFEz,
+        prefill: v.default.AR3q1A,
+        bullets: [v.default.n6eCKV, v.default.F9JYR9, v.default["9MA9QB"]],
     },
     personal: {
-        title: f.default.bAWxcH,
-        body: f.default.WHVhep,
-        placeholder: f.default.vEkenh,
-        bullets: [f.default["0DrghP"], f.default.skGx4Q, f.default.RRVoWR],
+        title: v.default.bAWxcH,
+        body: v.default.WHVhep,
+        placeholder: v.default.vEkenh,
+        prefill: v.default.oIRouX,
+        bullets: [v.default["0DrghP"], v.default.skGx4Q, v.default.RRVoWR],
     },
     server: {
-        title: f.default.G0N35R,
-        body: f.default.JMKCxT,
-        placeholder: f.default["8NeF2H"],
-        bullets: [f.default.VWpGcC, f.default.hxJ6rv, f.default.HqodCQ],
+        title: v.default.G0N35R,
+        body: v.default.JMKCxT,
+        placeholder: v.default["8NeF2H"],
+        prefill: v.default.GwjhRy,
+        bullets: [v.default.VWpGcC, v.default.hxJ6rv, v.default.HqodCQ],
     },
 };
 var g = a(869812);
@@ -71,26 +78,25 @@ a(245001);
 var C = a(16619),
     N = a(503698),
     y = a.n(N),
-    k = a(369606),
-    I = a(231483),
+    I = a(369606),
+    k = a(231483),
     S = a(836480),
     E = a(926268),
     w = a(687966),
     A = a(329177),
-    H = a(404778),
-    R = a(323384),
+    R = a(404778),
+    H = a(323384),
     z = a(97808),
     P = a(778712),
     F = a(983851),
-    W = a(194261),
-    D = a(478016),
+    D = a(194261),
+    W = a(478016),
     T = a(486020),
     _ = a(196350),
     V = a(966699),
-    M = a(146587),
     G = a(293657),
-    J = a(937964);
-let L = [
+    M = a(937964);
+let J = [
         { label: "M", date: "11", active: !1, dot: !1 },
         { label: "T", date: "12", active: !1, dot: !1 },
         { label: "W", date: "13", active: !1, dot: !1 },
@@ -99,37 +105,37 @@ let L = [
         { label: "S", date: "16", active: !1, dot: !1 },
         { label: "S", date: "17", active: !1, dot: !0 },
     ],
-    K = [
+    L = [
         { id: "desk", avatarIdx: 3, speaking: !1, seatClass: "voiceSeatDesk" },
         { id: "sofa-left", avatarIdx: 0, speaking: !0, seatClass: "voiceSeatSofaLeft" },
         { id: "sofa-right", avatarIdx: 1, speaking: !1, seatClass: "voiceSeatSofaRight" },
         { id: "chair", avatarIdx: 4, speaking: !0, seatClass: "voiceSeatChair" },
         { id: "ottoman", avatarIdx: 2, speaking: !1, seatClass: "voiceSeatOttoman" },
     ],
-    Z = [!0, !0, !0, !0, !0, !1, !1];
-function B() {
+    B = [!0, !0, !0, !0, !0, !1, !1];
+function K() {
     let e = [
         {
-            title: M.intl.string(f.default.M3UVwN),
-            sub: M.intl.string(f.default.T9K5VP),
-            Icon: k.TrophyIcon,
+            title: j.intl.string(v.default.M3UVwN),
+            sub: j.intl.string(v.default.T9K5VP),
+            Icon: I.TrophyIcon,
             toneClass: G.gameThumbCritical,
         },
         {
-            title: M.intl.string(f.default["mI9/U2"]),
-            sub: M.intl.string(f.default.gCIfeC),
-            Icon: I.ShieldIcon,
+            title: j.intl.string(v.default["mI9/U2"]),
+            sub: j.intl.string(v.default.gCIfeC),
+            Icon: k.ShieldIcon,
             toneClass: G.gameThumbWarning,
         },
         {
-            title: M.intl.string(f.default.O5Z3og),
-            sub: M.intl.string(f.default.kdgxwM),
+            title: j.intl.string(v.default.O5Z3og),
+            sub: j.intl.string(v.default.kdgxwM),
             Icon: S.CompassIcon,
             toneClass: G.gameThumbInfo,
         },
         {
-            title: M.intl.string(f.default.WdRpzS),
-            sub: M.intl.string(f.default["1Sfx+V"]),
+            title: j.intl.string(v.default.WdRpzS),
+            sub: j.intl.string(v.default["1Sfx+V"]),
             Icon: E.HeartIcon,
             toneClass: G.gameThumbPositive,
         },
@@ -154,7 +160,7 @@ function B() {
                                 variant: "body-sm/medium",
                                 color: "text-strong",
                                 lineClamp: 1,
-                                children: M.intl.string(f.default["9OqYbA"]),
+                                children: j.intl.string(v.default["9OqYbA"]),
                             }),
                         ],
                     }),
@@ -167,7 +173,7 @@ function B() {
                                 variant: "body-xs/medium",
                                 color: "text-subtle",
                                 lineClamp: 1,
-                                children: M.intl.string(f.default["6FA0Ci"]),
+                                children: j.intl.string(v.default["6FA0Ci"]),
                             }),
                         ],
                     }),
@@ -183,13 +189,13 @@ function B() {
                                 variant: "body-lg/semibold",
                                 color: "text-strong",
                                 lineClamp: 1,
-                                children: M.intl.string(f.default["3XX5Im"]),
+                                children: j.intl.string(v.default["3XX5Im"]),
                             }),
                             (0, s.jsx)(x.E, {
                                 variant: "body-xs/normal",
                                 color: "text-subtle",
                                 lineClamp: 1,
-                                children: M.intl.string(f.default["nXM+iR"]),
+                                children: j.intl.string(v.default["nXM+iR"]),
                             }),
                         ],
                     }),
@@ -199,18 +205,18 @@ function B() {
                     }),
                 ],
             }),
-            (0, s.jsx)(H.c, {}),
+            (0, s.jsx)(R.c, {}),
             (0, s.jsx)("div", {
                 className: G.profileGrid,
                 children: e.map((e) => {
-                    let { title: l, sub: a, Icon: t, toneClass: n } = e;
+                    let { title: l, sub: a, Icon: t, toneClass: i } = e;
                     return (0, s.jsxs)(
                         "div",
                         {
                             className: G.gameItem,
                             children: [
                                 (0, s.jsx)("span", {
-                                    className: y()(G.gameThumb, n),
+                                    className: y()(G.gameThumb, i),
                                     children: (0, s.jsx)(t, { size: "xs", color: "currentColor" }),
                                 }),
                                 (0, s.jsxs)("div", {
@@ -239,7 +245,7 @@ function B() {
         ],
     });
 }
-function O() {
+function Z() {
     return (0, s.jsxs)("div", {
         className: G.scene,
         "aria-hidden": !0,
@@ -250,13 +256,13 @@ function O() {
                     (0, s.jsxs)("span", {
                         className: G.inlineRow,
                         children: [
-                            (0, s.jsx)(R.AppsIcon, { size: "xs", color: "currentColor", className: G.subtleIcon }),
+                            (0, s.jsx)(H.AppsIcon, { size: "xs", color: "currentColor", className: G.subtleIcon }),
                             (0, s.jsx)(x.E, {
                                 tag: "span",
                                 variant: "body-xs/semibold",
                                 color: "text-strong",
                                 lineClamp: 1,
-                                children: M.intl.string(f.default.a3oCRp),
+                                children: j.intl.string(v.default.a3oCRp),
                             }),
                         ],
                     }),
@@ -265,7 +271,7 @@ function O() {
                         variant: "body-xs/medium",
                         color: "text-subtle",
                         lineClamp: 1,
-                        children: M.intl.string(f.default.SeKZ5u),
+                        children: j.intl.string(v.default.SeKZ5u),
                     }),
                 ],
             }),
@@ -274,7 +280,7 @@ function O() {
                 children: [
                     (0, s.jsx)("div", {
                         className: G.calendarWeek,
-                        children: L.map((e) =>
+                        children: J.map((e) =>
                             (0, s.jsxs)(
                                 "div",
                                 {
@@ -310,13 +316,13 @@ function O() {
                                                 variant: "body-xs/normal",
                                                 color: "text-muted",
                                                 lineClamp: 1,
-                                                children: M.intl.string(f.default.BNS3zG),
+                                                children: j.intl.string(v.default.BNS3zG),
                                             }),
                                             (0, s.jsx)(x.E, {
                                                 variant: "body-xs/semibold",
                                                 color: "text-strong",
                                                 lineClamp: 1,
-                                                children: M.intl.string(f.default.Z4xzQt),
+                                                children: j.intl.string(v.default.Z4xzQt),
                                             }),
                                         ],
                                     }),
@@ -336,7 +342,7 @@ function O() {
                                             (0, s.jsx)(x.E, {
                                                 variant: "body-xs/normal",
                                                 color: "text-subtle",
-                                                children: M.intl.string(f.default["UjuY5+"]),
+                                                children: j.intl.string(v.default["UjuY5+"]),
                                             }),
                                         ],
                                     }),
@@ -352,13 +358,13 @@ function O() {
                                                 variant: "body-xs/normal",
                                                 color: "text-muted",
                                                 lineClamp: 1,
-                                                children: M.intl.string(f.default.jCh3RN),
+                                                children: j.intl.string(v.default.jCh3RN),
                                             }),
                                             (0, s.jsx)(x.E, {
                                                 variant: "body-xs/semibold",
                                                 color: "text-strong",
                                                 lineClamp: 1,
-                                                children: M.intl.string(f.default.Huh5NL),
+                                                children: j.intl.string(v.default.Huh5NL),
                                             }),
                                         ],
                                     }),
@@ -378,7 +384,7 @@ function O() {
                                             (0, s.jsx)(x.E, {
                                                 variant: "body-xs/normal",
                                                 color: "text-subtle",
-                                                children: M.intl.string(f.default["1vMGCb"]),
+                                                children: j.intl.string(v.default["1vMGCb"]),
                                             }),
                                         ],
                                     }),
@@ -391,11 +397,11 @@ function O() {
         ],
     });
 }
-function X() {
+function O() {
     let e = t.useMemo(
         () => [
-            { kind: "command", user: M.intl.string(f.default.OLzv4R), bot: M.intl.string(f.default.W7Fy0K) },
-            { kind: "event", user: "", bot: M.intl.string(f.default["4tifyk"]) },
+            { kind: "command", user: j.intl.string(v.default.OLzv4R), bot: j.intl.string(v.default.W7Fy0K) },
+            { kind: "event", user: "", bot: j.intl.string(v.default["4tifyk"]) },
         ],
         [],
     );
@@ -406,7 +412,7 @@ function X() {
         children: (0, s.jsx)(V.A, { projectId: "", exchanges: e }),
     });
 }
-function q() {
+function X() {
     return (0, s.jsxs)("div", {
         className: G.voiceScene,
         "aria-hidden": !0,
@@ -423,12 +429,12 @@ function q() {
                             variant: "body-xs/semibold",
                             color: "text-strong",
                             lineClamp: 1,
-                            children: M.intl.string(f.default.rwJmw7),
+                            children: j.intl.string(v.default.rwJmw7),
                         }),
                     ],
                 }),
             }),
-            K.map((e) =>
+            L.map((e) =>
                 (0, s.jsx)(
                     "div",
                     {
@@ -450,7 +456,7 @@ function Q() {
         className: G.overlayScene,
         "aria-hidden": !0,
         children: [
-            (0, s.jsx)("img", { className: G.overlayBg, src: J, alt: "" }),
+            (0, s.jsx)("img", { className: G.overlayBg, src: M, alt: "" }),
             (0, s.jsx)("div", { className: G.overlayScrim }),
             (0, s.jsxs)("div", {
                 className: G.overlayHudCard,
@@ -471,7 +477,7 @@ function Q() {
                                         variant: "body-xs/semibold",
                                         color: "text-strong",
                                         lineClamp: 1,
-                                        children: M.intl.string(f.default["5W4UKF"]),
+                                        children: j.intl.string(v.default["5W4UKF"]),
                                     }),
                                 ],
                             }),
@@ -483,7 +489,7 @@ function Q() {
                                         tag: "span",
                                         variant: "body-xs/medium",
                                         color: "text-subtle",
-                                        children: M.intl.string(f.default.i4Rwkj),
+                                        children: j.intl.string(v.default.i4Rwkj),
                                     }),
                                 ],
                             }),
@@ -493,29 +499,29 @@ function Q() {
                         variant: "body-sm/semibold",
                         color: "text-strong",
                         lineClamp: 1,
-                        children: M.intl.string(f.default.gMSF00),
+                        children: j.intl.string(v.default.gMSF00),
                     }),
                     (0, s.jsx)(x.E, {
                         variant: "body-xs/normal",
                         color: "text-subtle",
                         lineClamp: 2,
-                        children: M.intl.string(f.default.SLmIP0),
+                        children: j.intl.string(v.default.SLmIP0),
                     }),
                 ],
             }),
         ],
     });
 }
-function U() {
+function q() {
     let e = t.useMemo(
         () => ({
-            rule_name: M.intl.string(f.default.xFLhLc),
+            rule_name: j.intl.string(v.default.xFLhLc),
             examples: [
-                { outcome: "block", content: M.intl.string(f.default.rs67Cj), reason: M.intl.string(f.default.A6lnlJ) },
+                { outcome: "block", content: j.intl.string(v.default.rs67Cj), reason: j.intl.string(v.default.A6lnlJ) },
                 {
                     outcome: "allow",
-                    content: M.intl.string(f.default["9qbVLT"]),
-                    reason: M.intl.string(f.default.ljS39A),
+                    content: j.intl.string(v.default["9qbVLT"]),
+                    reason: j.intl.string(v.default.ljS39A),
                 },
             ],
         }),
@@ -528,7 +534,7 @@ function U() {
         children: (0, s.jsx)(_.A, { automod: e }),
     });
 }
-function Y() {
+function U() {
     return (0, s.jsxs)("div", {
         className: G.scene,
         "aria-hidden": !0,
@@ -539,13 +545,13 @@ function Y() {
                     (0, s.jsxs)("span", {
                         className: G.inlineRow,
                         children: [
-                            (0, s.jsx)(W.LockIcon, { size: "xs", color: "currentColor", className: G.subtleIcon }),
+                            (0, s.jsx)(D.LockIcon, { size: "xs", color: "currentColor", className: G.subtleIcon }),
                             (0, s.jsx)(x.E, {
                                 tag: "span",
                                 variant: "body-xs/semibold",
                                 color: "text-strong",
                                 lineClamp: 1,
-                                children: M.intl.string(f.default.OS896p),
+                                children: j.intl.string(v.default.OS896p),
                             }),
                         ],
                     }),
@@ -555,7 +561,7 @@ function Y() {
                             tag: "span",
                             variant: "body-xs/medium",
                             color: "text-subtle",
-                            children: M.intl.string(f.default.lHV4at),
+                            children: j.intl.string(v.default.lHV4at),
                         }),
                     }),
                 ],
@@ -568,12 +574,12 @@ function Y() {
                         children: (0, s.jsx)(x.E, {
                             variant: "body-xs/medium",
                             color: "text-subtle",
-                            children: M.intl.string(f.default.IHxow9),
+                            children: j.intl.string(v.default.IHxow9),
                         }),
                     }),
                     (0, s.jsx)("div", {
                         className: G.streakDots,
-                        children: Z.map((e, l) =>
+                        children: B.map((e, l) =>
                             (0, s.jsx)("span", { className: y()(G.streakDot, { [G.streakDotDone]: e }) }, l),
                         ),
                     }),
@@ -585,7 +591,7 @@ function Y() {
                                 children: [
                                     (0, s.jsx)("span", {
                                         className: G.checkboxChecked,
-                                        children: (0, s.jsx)(D.CheckmarkSmallIcon, {
+                                        children: (0, s.jsx)(W.CheckmarkSmallIcon, {
                                             size: "xxs",
                                             color: "currentColor",
                                         }),
@@ -594,7 +600,7 @@ function Y() {
                                         variant: "body-xs/normal",
                                         color: "text-subtle",
                                         lineClamp: 1,
-                                        children: M.intl.string(f.default.xvnead),
+                                        children: j.intl.string(v.default.xvnead),
                                     }),
                                 ],
                             }),
@@ -603,7 +609,7 @@ function Y() {
                                 children: [
                                     (0, s.jsx)("span", {
                                         className: G.checkboxChecked,
-                                        children: (0, s.jsx)(D.CheckmarkSmallIcon, {
+                                        children: (0, s.jsx)(W.CheckmarkSmallIcon, {
                                             size: "xxs",
                                             color: "currentColor",
                                         }),
@@ -612,7 +618,7 @@ function Y() {
                                         variant: "body-xs/normal",
                                         color: "text-subtle",
                                         lineClamp: 1,
-                                        children: M.intl.string(f.default.mZpHXp),
+                                        children: j.intl.string(v.default.mZpHXp),
                                     }),
                                 ],
                             }),
@@ -624,7 +630,7 @@ function Y() {
                                         variant: "body-xs/medium",
                                         color: "text-strong",
                                         lineClamp: 1,
-                                        children: M.intl.string(f.default.OLwGws),
+                                        children: j.intl.string(v.default.OLwGws),
                                     }),
                                 ],
                             }),
@@ -635,40 +641,40 @@ function Y() {
         ],
     });
 }
-function $(e) {
+function Y(e) {
     let { surface: l } = e;
     switch (l) {
         case "profile_widget":
-            return (0, s.jsx)(B, {});
+            return (0, s.jsx)(K, {});
         case "app":
         case "server":
-            return (0, s.jsx)(O, {});
+            return (0, s.jsx)(Z, {});
         case "bot":
-            return (0, s.jsx)(X, {});
+            return (0, s.jsx)(O, {});
         case "voice_channel":
-            return (0, s.jsx)(q, {});
+            return (0, s.jsx)(X, {});
         case "overlay":
             return (0, s.jsx)(Q, {});
         case "automod":
-            return (0, s.jsx)(U, {});
+            return (0, s.jsx)(q, {});
         case "personal":
-            return (0, s.jsx)(Y, {});
+            return (0, s.jsx)(U, {});
     }
 }
-function ee(e) {
+function $(e) {
     let { surface: l } = e,
         a = b[l];
     return (0, s.jsxs)("div", {
         className: G.card,
         children: [
-            (0, s.jsx)($, { surface: l }),
+            (0, s.jsx)(Y, { surface: l }),
             (0, s.jsxs)("div", {
                 className: G.details,
                 children: [
                     (0, s.jsx)(x.E, {
                         variant: "body-xs/semibold",
                         color: "text-subtle",
-                        children: M.intl.string(f.default.pZc225),
+                        children: j.intl.string(v.default.pZc225),
                     }),
                     (0, s.jsx)("ul", {
                         className: G.bullets,
@@ -681,7 +687,7 @@ function ee(e) {
                                         (0, s.jsx)("span", {
                                             className: G.bulletIcon,
                                             "aria-hidden": !0,
-                                            children: (0, s.jsx)(D.CheckmarkSmallIcon, {
+                                            children: (0, s.jsx)(W.CheckmarkSmallIcon, {
                                                 size: "xs",
                                                 color: "currentColor",
                                             }),
@@ -689,7 +695,7 @@ function ee(e) {
                                         (0, s.jsx)(x.E, {
                                             variant: "body-sm/normal",
                                             color: "text-default",
-                                            children: M.intl.string(e),
+                                            children: j.intl.string(e),
                                         }),
                                     ],
                                 },
@@ -702,28 +708,29 @@ function ee(e) {
         ],
     });
 }
-var el = a(430775);
-function ea(e) {
-    let { transitionState: l, onClose: a, target: j } = e,
-        N = b[j.surface],
-        y = M.intl.formatToPlainString(N.title, { surfaceHook: (e) => e }).replace(/\n/g, " "),
+var ee = a(430775);
+function el(e) {
+    var l;
+    let { transitionState: a, onClose: N, target: y } = e,
+        I = b[y.surface],
+        k = j.intl.formatToPlainString(I.title, { surfaceHook: (e) => e }).replace(/\n/g, " "),
         {
-            target: k,
-            guilds: I,
-            canChangeTarget: S,
-            effectiveGuildId: E,
-            setTarget: w,
+            target: S,
+            guilds: E,
+            canChangeTarget: w,
+            effectiveGuildId: A,
+            setTarget: R,
         } = (function (e, l) {
             let a = "profile_widget" === e.surface || "personal" === e.surface,
                 s = (0, C.z9)(l),
-                n = `${e.surface}:${e.guildId ?? ""}`,
-                [i, r] = t.useState(null),
-                d = i?.key === n ? i.target : null,
+                i = `${e.surface}:${e.guildId ?? ""}`,
+                [n, r] = t.useState(null),
+                d = n?.key === i ? n.target : null,
                 o = t.useCallback(
                     (e) => {
-                        r({ key: n, target: e });
+                        r({ key: i, target: e });
                     },
-                    [n],
+                    [i],
                 );
             if (a) return { target: "user", guilds: [], canChangeTarget: !1, effectiveGuildId: null, setTarget: o };
             let c =
@@ -740,53 +747,55 @@ function ea(e) {
                 effectiveGuildId: null != u && "user" !== u ? u : null,
                 setTarget: o,
             };
-        })(j, "ConjureContextualComposerModal"),
-        [A, H] = t.useState(null),
-        { promptBoxProps: R, importInput: z } = (0, p.A)(E, n.s7, N.composePrompt),
-        P = t.useCallback(
-            (e) => {
-                (w(e), H(null));
-            },
-            [w],
-        ),
-        F = t.useCallback(() => {
-            null == k ? H(M.intl.string(f.default["5WxaFS"])) : (H(null), R.onSubmit());
-        }, [R, k]),
-        W = t.useCallback(() => {
-            null == k ? H(M.intl.string(f.default["5WxaFS"])) : (H(null), R.onImport());
-        }, [R, k]),
+        })(y, "ConjureContextualComposerModal"),
+        [H, z] = t.useState(null),
+        { promptBoxProps: P, importInput: F } = (0, p.A)(A, i.s7, {
+            initialPrompt: ((l = y.surface), `${j.intl.string(b[l].prefill)} `),
+        }),
         D = t.useCallback(
-            (e, l) => {
-                null == k ? H(M.intl.string(f.default["5WxaFS"])) : (H(null), R.onImportFile?.(e, l));
+            (e) => {
+                (R(e), z(null));
             },
-            [R, k],
+            [R],
         ),
-        T = (0, s.jsx)(v.A, {
-            target: k,
-            guilds: I,
-            onChange: S ? P : void 0,
-            placeholder: M.intl.string(f.default.BRveuj),
+        W = t.useCallback(() => {
+            null == S ? z(j.intl.string(v.default["5WxaFS"])) : (z(null), P.onSubmit());
+        }, [P, S]),
+        T = t.useCallback(() => {
+            null == S ? z(j.intl.string(v.default["5WxaFS"])) : (z(null), P.onImport());
+        }, [P, S]),
+        _ = t.useCallback(
+            (e, l) => {
+                null == S ? z(j.intl.string(v.default["5WxaFS"])) : (z(null), P.onImportFile?.(e, l));
+            },
+            [P, S],
+        ),
+        V = (0, s.jsx)(f.A, {
+            target: S,
+            guilds: E,
+            onChange: w ? D : void 0,
+            placeholder: j.intl.string(v.default.BRveuj),
         });
-    return (0, s.jsx)(i.d, {
-        transitionState: l,
-        onClose: a,
-        "aria-label": y,
+    return (0, s.jsx)(n.d, {
+        transitionState: a,
+        onClose: N,
+        "aria-label": k,
         size: "xl",
         children: (0, s.jsxs)("div", {
-            className: el.DA,
+            className: ee.DA,
             children: [
-                (0, s.jsx)(r.h, { color: "blue", className: el.D7, "aria-hidden": !0 }),
-                (0, s.jsx)("div", { className: el.XV, children: (0, s.jsx)(d.s_, { shouldColorMix: !0 }) }),
+                (0, s.jsx)(r.h, { color: "blue", className: ee.D7, "aria-hidden": !0 }),
+                (0, s.jsx)("div", { className: ee.XV, children: (0, s.jsx)(d.s_, { shouldColorMix: !0 }) }),
                 (0, s.jsx)(o.Ip, {
-                    className: el.XG,
+                    className: ee.XG,
                     children: (0, s.jsx)("div", {
-                        className: el.Qs,
+                        className: ee.Qs,
                         children: (0, s.jsxs)(c.F, {
                             component: (0, s.jsxs)("div", {
-                                className: el.wx,
+                                className: ee.wx,
                                 children: [
                                     (0, s.jsxs)("div", {
-                                        className: el.wk,
+                                        className: ee.wk,
                                         children: [
                                             (0, s.jsx)(u.MagicWandIcon, {
                                                 size: "xs",
@@ -797,24 +806,24 @@ function ea(e) {
                                                 tag: "span",
                                                 variant: "body-sm/semibold",
                                                 color: "text-strong",
-                                                children: M.intl.string(f.default.uk6jhJ),
+                                                children: j.intl.string(v.default.uk6jhJ),
                                             }),
                                         ],
                                     }),
                                     (0, s.jsx)(m.D, {
                                         variant: "nitro-md",
                                         color: "text-subtle",
-                                        className: el.DD,
-                                        children: M.intl.format(N.title, {
+                                        className: ee.DD,
+                                        children: j.intl.format(I.title, {
                                             surfaceHook: (e, l) =>
-                                                (0, s.jsx)("span", { className: el.Fp, children: e }, l),
+                                                (0, s.jsx)("span", { className: ee.Fp, children: e }, l),
                                         }),
                                     }),
                                     (0, s.jsx)(x.E, {
                                         variant: "body-md/normal",
                                         color: "text-default",
-                                        className: el.h_,
-                                        children: M.intl.string(N.body),
+                                        className: ee.h_,
+                                        children: j.intl.string(I.body),
                                     }),
                                 ],
                             }),
@@ -822,20 +831,21 @@ function ea(e) {
                                 (0, s.jsxs)("div", {
                                     children: [
                                         (0, s.jsx)(h.A, {
-                                            ...R,
-                                            onSubmit: F,
-                                            onImport: W,
-                                            onImportFile: D,
-                                            error: A ?? R.error,
+                                            ...P,
+                                            onSubmit: W,
+                                            onImport: T,
+                                            onImportFile: _,
+                                            error: H ?? P.error,
                                             variant: "serverHome",
-                                            placeholder: M.intl.string(N.placeholder),
-                                            targetPicker: T,
+                                            placeholder: j.intl.string(I.placeholder),
+                                            targetPicker: V,
                                             autoFocus: !0,
+                                            clearable: !0,
                                         }),
-                                        z,
+                                        F,
                                     ],
                                 }),
-                                (0, s.jsx)(ee, { surface: j.surface }),
+                                (0, s.jsx)($, { surface: y.surface }),
                             ],
                         }),
                     }),

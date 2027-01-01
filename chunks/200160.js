@@ -13,6 +13,8 @@ t.exports = {
     jE: "submittingStatus_4qBORC",
     Rg: "focusRing_4qBORC",
     Ox: "inputArea_4qBORC",
+    KW: "inputClearable_4qBORC",
+    mt: "clearButton_4qBORC",
     qf: "placeholder_4qBORC",
     RC: "placeholderText_4qBORC",
     KE: "toolbar_4qBORC",

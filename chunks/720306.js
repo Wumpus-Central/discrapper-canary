@@ -12735,7 +12735,6 @@ function fu(e) {
 }
 function fo(e) {
     return (
-        (e.intake?.questions.length ?? 0) > 0 ||
         null != e.clarification ||
         null != e.appBuildRequest ||
         null != e.restoreProposal ||
@@ -13132,7 +13131,7 @@ function f_(e) {
                                     for (let l of e) {
                                         if ("assistant" !== l.role || fu(l) || "side_reply" === l.kind) continue;
                                         let e = l.turn_id ?? l.id;
-                                        null != l.proposal || null != l.clarification || null != l.intake
+                                        null != l.proposal || null != l.clarification
                                             ? n.add(e)
                                             : (0, tS.BL)(l) && t.add(e);
                                     }
@@ -16333,7 +16332,6 @@ function hx(e) {
                                     (!(0, tS.BL)(t) ||
                                         "plan_implemented" === t.kind ||
                                         null != t.proposal ||
-                                        null != t.intake ||
                                         null != t.sourceSha))
                             )
                                 return null;

@@ -65,7 +65,6 @@ function l(e) {
     null != e.secret_request && e.secret_request.fields.length > 0 && (t.secretRequest = e.secret_request),
     e.setup_request_canceled && (t.setupRequestCanceled = !0),
     null != e.settings_request && (t.settingsRequest = e.settings_request),
-    null != e.intake && e.intake.questions.length > 0 && (t.intake = e.intake),
     e.steps ?? []))
         ("publish_schedule_proposal" === n.kind &&
             null != n.publish_schedule_proposal &&

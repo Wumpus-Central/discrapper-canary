@@ -7,7 +7,6 @@ function r(e) {
         "" !== e.content ||
         null != e.proposal ||
         null != e.clarification ||
-        null != e.intake ||
         (0, i.T3)(e.steps)
     );
 }

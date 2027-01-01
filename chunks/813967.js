@@ -4,8 +4,8 @@ var l = n(477900),
     s = n(503698),
     a = n.n(s),
     i = n(116903),
-    o = n(621466),
-    c = n(305866),
+    c = n(621466),
+    o = n(305866),
     u = n(152367),
     d = n(534514),
     j = n(866665),
@@ -59,7 +59,7 @@ function H(e) {
         {
             visibleItems: a,
             listRef: i,
-            showAll: o,
+            showAll: c,
         } = (function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 8,
                 [n, l] = r.useState(!1),
@@ -88,7 +88,7 @@ function H(e) {
     return (0, l.jsxs)(l.Fragment, {
         children: [
             (0, l.jsx)(F.A, { listRef: i, projects: a, ...s }),
-            null != o ? (0, l.jsx)(L, { expanded: !1, onClick: o }) : null,
+            null != c ? (0, l.jsx)(L, { expanded: !1, onClick: c }) : null,
         ],
     });
 }
@@ -134,8 +134,8 @@ function Z(e) {
 function $(e) {
     let { guildId: t, projects: n, forceExpanded: s, onNavigate: a } = e,
         i = (0, N.bG)([P.A], () => P.A.getGuild(t)),
-        o = (0, J.V)(),
-        c = r.useCallback(
+        c = (0, J.V)(),
+        o = r.useCallback(
             (e) => {
                 (a(), (0, J.D)(e, t));
             },
@@ -150,14 +150,14 @@ function $(e) {
                 : void 0,
         projects: n,
         forceExpanded: s,
-        children: (0, l.jsx)(Q, { projects: n, onSelect: c, groupGuildId: t, hideOwner: o }),
+        children: (0, l.jsx)(Q, { projects: n, onSelect: o, groupGuildId: t, hideOwner: c }),
     });
 }
 function X(e) {
     let { groups: t, query: n, onNavigate: s } = e,
         i = (0, N.bG)([b.Ay], () => "success" === b.Ay.getOwnedProjectsFetchState()),
-        o = "" !== n.trim(),
-        { active: c, personal: u, collaborating: d, servers: j, hasProjects: h } = t,
+        c = "" !== n.trim(),
+        { active: o, personal: u, collaborating: d, servers: j, hasProjects: h } = t,
         f = r.useMemo(() => [...u, ...d], [u, d]),
         x = (0, w.q)((0, I.wR)().theme),
         m = r.useCallback(
@@ -166,12 +166,12 @@ function X(e) {
             },
             [s],
         );
-    return 0 === c.length && 0 === f.length && 0 === j.length
-        ? (0, l.jsx)(G.A, { hasProjects: h || (o && i), searchEmptyClassName: Y.kc })
+    return 0 === o.length && 0 === f.length && 0 === j.length
+        ? (0, l.jsx)(G.A, { hasProjects: h || (c && i), searchEmptyClassName: Y.kc })
         : (0, l.jsxs)("div", {
               className: a()(Y.V0, { [Y._k]: x }),
               children: [
-                  c.length > 0 ? (0, l.jsx)(Z, { projects: c, onNavigate: s }) : null,
+                  o.length > 0 ? (0, l.jsx)(Z, { projects: o, onNavigate: s }) : null,
                   f.length > 0
                       ? (0, l.jsxs)(_.A, {
                             groupKey: U.y,
@@ -181,7 +181,7 @@ function X(e) {
                                 children: (0, l.jsx)(E.UserIcon, { size: "xs", color: "currentColor" }),
                             }),
                             projects: f,
-                            forceExpanded: o,
+                            forceExpanded: c,
                             children: [
                                 u.length > 0 ? (0, l.jsx)(Q, { projects: u, onSelect: m, hideOwner: !0 }) : null,
                                 d.length > 0
@@ -189,7 +189,7 @@ function X(e) {
                                           groupKey: U.H,
                                           title: R.intl.string(O.default.dOfCq0),
                                           projects: d,
-                                          forceExpanded: o,
+                                          forceExpanded: c,
                                           className: Y.mK,
                                           children: (0, l.jsx)(Q, { projects: d, onSelect: m }),
                                       })
@@ -201,7 +201,7 @@ function X(e) {
                   j.map((e) =>
                       (0, l.jsx)(
                           $,
-                          { guildId: e.guildId, projects: e.projects, forceExpanded: o, onNavigate: s },
+                          { guildId: e.guildId, projects: e.projects, forceExpanded: c, onNavigate: s },
                           e.guildId,
                       ),
                   ),
@@ -222,7 +222,7 @@ function en(e) {
             busy: z,
             promptBoxProps: q,
             importInput: K,
-        } = (0, v.A)("user" === P ? null : P, t, void 0, { listenToFocusRequest: !1 }),
+        } = (0, v.A)("user" === P ? null : P, t, { listenToFocusRequest: !1 }),
         M = (0, C.A)(w);
     r.useEffect(() => {
         b.Ay.hasFetchedOwnedProjects() || (0, y.listMyProjects)();
@@ -263,16 +263,16 @@ function en(e) {
             (e) => {
                 ("ArrowDown" !== e.key && "ArrowUp" !== e.key) ||
                     e.nativeEvent.isComposing ||
-                    !(0, o.vq)(e.target, HTMLElement) ||
+                    !(0, c.vq)(e.target, HTMLElement) ||
                     null == H.current ||
                     !H.current.contains(e.target) ||
-                    (0, o.vq)(e.target, HTMLTextAreaElement) ||
+                    (0, c.vq)(e.target, HTMLTextAreaElement) ||
                     null != e.target.closest('[role="menu"], [role="listbox"], [data-conjure-target-picker]') ||
                     (e.preventDefault(), "ArrowDown" === e.key ? W() : Y());
             },
             [W, Y],
         );
-    return (0, l.jsxs)(c.l, {
+    return (0, l.jsxs)(o.l, {
         "aria-label": R.intl.string(O.default.uk6jhJ),
         className: a()(ee.oO, { [ee.ET]: _ }),
         inert: _,

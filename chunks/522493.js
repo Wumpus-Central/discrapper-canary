@@ -1,71 +1,74 @@
-r.d(e, { A: () => U });
-var n = r(477900),
-    a = r(582128),
-    l = r(503698),
-    i = r.n(l),
-    s = r(855986),
-    u = r(336288),
-    o = r(408634),
-    c = r(834730),
-    d = r(765178),
-    h = r(559106),
-    m = r(43990),
-    f = r(783977),
-    g = r(775602),
-    p = r(531685);
-r(731084);
-var v = r(906304),
-    x = r(957071),
-    y = r(50583),
-    b = r(34595),
-    j = r(391712),
-    A = r(839998),
-    w = r(620632),
-    E = r(73153),
-    S = r(287809),
-    C = r(557744),
-    P = r(652215);
-let N = { tiers: j.lO, choices: (0, j.Pu)() },
-    k = null,
-    R = 0;
-E.h.subscribe("LOGOUT", () => {
-    ((R += 1), (k = null));
+n.d(e, { A: () => D });
+var r = n(477900),
+    a = n(582128),
+    l = n(503698),
+    i = n.n(l),
+    s = n(855986),
+    u = n(336288),
+    o = n(408634),
+    c = n(834730),
+    d = n(765178),
+    h = n(559106),
+    m = n(866665),
+    f = n(408278),
+    g = n(285796),
+    p = n(43990),
+    v = n(783977),
+    x = n(775602),
+    y = n(531685);
+n(731084);
+var b = n(906304),
+    j = n(957071),
+    A = n(50583),
+    w = n(34595),
+    S = n(391712),
+    E = n(839998),
+    C = n(620632),
+    P = n(73153),
+    N = n(287809),
+    k = n(557744),
+    R = n(652215);
+let I = { tiers: S.lO, choices: (0, S.Pu)() },
+    O = null,
+    F = 0;
+P.h.subscribe("LOGOUT", () => {
+    ((F += 1), (O = null));
 });
-var O = r(950189),
-    I = r(215380),
-    L = r(146587),
-    F = r(200160),
-    T = r(465410);
-function M(t) {
-    let { prompts: e, paused: r } = t,
+var L = n(950189),
+    T = n(215380),
+    M = n(146587),
+    G = n(200160),
+    _ = n(465410);
+function U(t) {
+    let { prompts: e, paused: n } = t,
         { index: l, length: i } = (function (t, e) {
-            let [r, n] = a.useState(() =>
+            let [n, r] = a.useState(() =>
                     e ? { index: 0, length: t[0].length, phase: "holding" } : { index: 0, length: 0, phase: "typing" },
                 ),
                 [l, i] = a.useState(e);
             e !== l &&
                 (i(e),
                 e &&
-                    n((e) => {
-                        let r = e.index % t.length;
-                        return { ...e, index: r, length: t[r].length, phase: "holding" };
+                    r((e) => {
+                        let n = e.index % t.length;
+                        return { ...e, index: n, length: t[n].length, phase: "holding" };
                     }));
-            let s = a.useRef(r.length);
+            let s = a.useRef(n.length);
             a.useLayoutEffect(() => {
-                s.current = r.length;
+                s.current = n.length;
             });
-            let u = r.index % t.length,
-                { phase: o } = r;
+            let u = n.index % t.length,
+                { phase: o } = n;
             return (
                 a.useEffect(() => {
                     if (e) return;
-                    let r = t[u].length;
+                    let n = t[u].length;
                     if ("holding" === o) {
-                        let t = window.setTimeout(() => n((t) => ({ ...t, phase: "deleting" })), 2800);
+                        let t = window.setTimeout(() => r((t) => ({ ...t, phase: "deleting" })), 2800);
                         return () => window.clearTimeout(t);
                     }
                     let a = "typing" === o,
-                        l = Math.min(s.current, r),
+                        l = Math.min(s.current, n),
                         i = null,
                         c = l,
                         d = 0,
@@ -74,14 +77,14 @@ function M(t) {
                         (d = requestAnimationFrame(function e(s) {
                             i ??= s;
                             let o = Math.floor((s - i) / (a ? 14 : 4)),
-                                m = a ? Math.min(r, l + o) : Math.max(0, l - o);
-                            (m !== c && ((c = m), n((t) => ({ ...t, index: u, length: m }))),
-                                a && m === r
-                                    ? n((t) => ({ ...t, index: u, length: m, phase: "holding" }))
+                                m = a ? Math.min(n, l + o) : Math.max(0, l - o);
+                            (m !== c && ((c = m), r((t) => ({ ...t, index: u, length: m }))),
+                                a && m === n
+                                    ? r((t) => ({ ...t, index: u, length: m, phase: "holding" }))
                                     : a || 0 !== m
                                       ? (d = requestAnimationFrame(e))
                                       : (h = window.setTimeout(
-                                            () => n({ index: (u + 1) % t.length, length: 0, phase: "typing" }),
+                                            () => r({ index: (u + 1) % t.length, length: 0, phase: "typing" }),
                                             250,
                                         )));
                         })),
@@ -90,127 +93,127 @@ function M(t) {
                         }
                     );
                 }, [t, e, u, o]),
-                { ...r, index: u }
+                { ...n, index: u }
             );
-        })(e, r);
-    return (0, n.jsx)(c.E, {
+        })(e, n);
+    return (0, r.jsx)(c.E, {
         variant: "body-md/normal",
         color: "text-muted",
-        className: F.RC,
+        className: G.RC,
         children: e[l].slice(0, i),
     });
 }
-function G(t) {
-    let { prompts: e, paused: r } = t,
+function X(t) {
+    let { prompts: e, paused: n } = t,
         l = (function (t, e) {
-            let [r, n] = a.useState(0);
+            let [n, r] = a.useState(0);
             return (
                 a.useEffect(() => {
                     if (e || t < 2) return;
-                    let r = window.setInterval(() => n((e) => (e + 1) % t), 4e3);
-                    return () => window.clearInterval(r);
+                    let n = window.setInterval(() => r((e) => (e + 1) % t), 4e3);
+                    return () => window.clearInterval(n);
                 }, [t, 4e3, e]),
-                r
+                n
             );
-        })(e.length, r);
-    return (0, n.jsx)(c.E, {
+        })(e.length, n);
+    return (0, r.jsx)(c.E, {
         variant: "body-md/normal",
         color: "text-muted",
-        className: F.RC,
+        className: G.RC,
         children: e[l % e.length],
     });
 }
-function _(t) {
-    let { boxFocused: e, examplePrompts: r } = t,
+function q(t) {
+    let { boxFocused: e, examplePrompts: n } = t,
         l = a.useMemo(
             () =>
                 [
                     {
                         id: "server-calendar",
                         category: "apps",
-                        shortPrompt: L.intl.string(I.default.qbaf5O),
-                        fullPrompt: L.intl.string(I.default.vo1ZBs),
-                        name: L.intl.string(I.default.Zx7B6B),
+                        shortPrompt: M.intl.string(T.default.qbaf5O),
+                        fullPrompt: M.intl.string(T.default.vo1ZBs),
+                        name: M.intl.string(T.default.Zx7B6B),
                         authorAvatarSeed: "1",
                     },
                     {
                         id: "cowboy-chat-bot",
                         category: "chat_bot",
-                        shortPrompt: L.intl.string(I.default.i0y7Ld),
-                        fullPrompt: L.intl.string(I.default.Hddwvt),
-                        name: L.intl.string(I.default.dLyihE),
+                        shortPrompt: M.intl.string(T.default.i0y7Ld),
+                        fullPrompt: M.intl.string(T.default.Hddwvt),
+                        name: M.intl.string(T.default.dLyihE),
                         authorAvatarSeed: "2",
                     },
                     {
                         id: "library-voice-channel",
                         category: "games",
-                        shortPrompt: L.intl.string(I.default.vYjIS6),
-                        fullPrompt: L.intl.string(I.default["4pASEG"]),
-                        name: L.intl.string(I.default.e8Jbz3),
+                        shortPrompt: M.intl.string(T.default.vYjIS6),
+                        fullPrompt: M.intl.string(T.default["4pASEG"]),
+                        name: M.intl.string(T.default.e8Jbz3),
                         authorAvatarSeed: "3",
                     },
                     {
                         id: "flappy-discord",
                         category: "games",
-                        shortPrompt: L.intl.string(I.default.gtX7tS),
-                        fullPrompt: L.intl.string(I.default["Sfa50+"]),
-                        name: L.intl.string(I.default.Tbag5k),
+                        shortPrompt: M.intl.string(T.default.gtX7tS),
+                        fullPrompt: M.intl.string(T.default["Sfa50+"]),
+                        name: M.intl.string(T.default.Tbag5k),
                         authorAvatarSeed: "4",
                     },
                     {
                         id: "no-yelling",
                         category: "automod",
-                        shortPrompt: L.intl.string(I.default.H8fuGK),
-                        fullPrompt: L.intl.string(I.default.XuiHpi),
-                        name: L.intl.string(I.default["5XJ55E"]),
+                        shortPrompt: M.intl.string(T.default.H8fuGK),
+                        fullPrompt: M.intl.string(T.default.XuiHpi),
+                        name: M.intl.string(T.default["5XJ55E"]),
                         authorAvatarSeed: "5",
                     },
                     {
                         id: "what-should-we-play",
                         category: "apps",
-                        shortPrompt: L.intl.string(I.default.tZv5cM),
-                        fullPrompt: L.intl.string(I.default.qd87yI),
-                        name: L.intl.string(I.default["7KvZ91"]),
+                        shortPrompt: M.intl.string(T.default.tZv5cM),
+                        fullPrompt: M.intl.string(T.default.qd87yI),
+                        name: M.intl.string(T.default["7KvZ91"]),
                         authorAvatarSeed: "6",
                     },
                     {
                         id: "squad-finder",
                         category: "apps",
-                        shortPrompt: L.intl.string(I.default["Y/453A"]),
-                        fullPrompt: L.intl.string(I.default.nHQ0Ve),
-                        name: L.intl.string(I.default["L+nlQC"]),
+                        shortPrompt: M.intl.string(T.default["Y/453A"]),
+                        fullPrompt: M.intl.string(T.default.nHQ0Ve),
+                        name: M.intl.string(T.default["L+nlQC"]),
                         authorAvatarSeed: "1",
                     },
                     {
                         id: "quote-bot",
                         category: "chat_bot",
-                        shortPrompt: L.intl.string(I.default["7Bmvti"]),
-                        fullPrompt: L.intl.string(I.default.gVkSzs),
-                        name: L.intl.string(I.default["62+EII"]),
+                        shortPrompt: M.intl.string(T.default["7Bmvti"]),
+                        fullPrompt: M.intl.string(T.default.gVkSzs),
+                        name: M.intl.string(T.default["62+EII"]),
                         authorAvatarSeed: "2",
                     },
                     {
                         id: "link-guard",
                         category: "automod",
-                        shortPrompt: L.intl.string(I.default.Nj8nah),
-                        fullPrompt: L.intl.string(I.default.vMA5Ft),
-                        name: L.intl.string(I.default["M+358g"]),
+                        shortPrompt: M.intl.string(T.default.Nj8nah),
+                        fullPrompt: M.intl.string(T.default.vMA5Ft),
+                        name: M.intl.string(T.default["M+358g"]),
                         authorAvatarSeed: "3",
                     },
                     {
                         id: "game-shelf",
                         category: "profile_widget",
-                        shortPrompt: L.intl.string(I.default.a7XuBF),
-                        fullPrompt: L.intl.string(I.default.XjxQh4),
-                        name: L.intl.string(I.default["9hOKkm"]),
+                        shortPrompt: M.intl.string(T.default.a7XuBF),
+                        fullPrompt: M.intl.string(T.default.XjxQh4),
+                        name: M.intl.string(T.default["9hOKkm"]),
                         authorAvatarSeed: "4",
                     },
                     {
                         id: "kd-tracker",
                         category: "overlay_widget",
-                        shortPrompt: L.intl.string(I.default.tqEROk),
-                        fullPrompt: L.intl.string(I.default.yym7Yj),
-                        name: L.intl.string(I.default.vRpB6m),
+                        shortPrompt: M.intl.string(T.default.tqEROk),
+                        fullPrompt: M.intl.string(T.default.yym7Yj),
+                        name: M.intl.string(T.default.vRpB6m),
                         authorAvatarSeed: "7",
                     },
                 ].map((t) => {
@@ -219,278 +222,299 @@ function _(t) {
                 }),
             [],
         ),
-        i = null != r && r.length > 0 ? r : l,
-        u = (0, s.bG)([g.Ay], () => g.Ay.useReducedMotion),
-        o = (0, s.bG)([p.A], () => p.A.isFocused()),
+        i = null != n && n.length > 0 ? n : l,
+        u = (0, s.bG)([x.Ay], () => x.Ay.useReducedMotion),
+        o = (0, s.bG)([y.A], () => y.A.isFocused()),
         c = e || !o;
-    return (0, n.jsx)("div", {
-        className: F.qf,
+    return (0, r.jsx)("div", {
+        className: G.qf,
         "aria-hidden": !0,
-        children: u ? (0, n.jsx)(G, { prompts: i, paused: c }) : (0, n.jsx)(M, { prompts: i, paused: c }),
+        children: u ? (0, r.jsx)(X, { prompts: i, paused: c }) : (0, r.jsx)(U, { prompts: i, paused: c }),
     });
 }
-function U(t) {
+function D(t) {
     let e,
-        r,
+        n,
         {
             idea: l,
-            inputRef: p,
-            onIdeaChange: M,
-            onSubmit: G,
-            submitting: U,
+            inputRef: y,
+            onIdeaChange: U,
+            onSubmit: X,
+            submitting: D,
             submitDisabled: H,
-            error: X,
-            modelSettings: q,
-            onModelSettingsChange: B,
-            attachments: D,
-            onImport: z,
-            onImportFile: K,
-            targetPicker: Z,
-            variant: J = "home",
-            placeholder: Y,
-            examplePrompts: Q,
-            autoFocus: V,
+            error: z,
+            modelSettings: B,
+            onModelSettingsChange: K,
+            attachments: Z,
+            onImport: J,
+            onImportFile: Q,
+            targetPicker: W,
+            variant: Y = "home",
+            placeholder: V,
+            examplePrompts: $,
+            autoFocus: tt,
+            clearable: te = !1,
         } = t,
-        [W, $] = a.useState(!1),
-        tt = a.useRef(null),
-        te = (0, s.bG)([g.Ay], () => g.Ay.useReducedMotion),
-        tr = a.useId(),
-        tn = "" !== l,
-        ta =
-            ((e = (0, s.bG)([S.default], () => {
-                let t = S.default.getCurrentUser();
+        [tn, tr] = a.useState(!1),
+        ta = a.useRef(null),
+        tl = (0, s.bG)([x.Ay], () => x.Ay.useReducedMotion),
+        ti = a.useId(),
+        ts = "" !== l,
+        tu =
+            ((e = (0, s.bG)([N.default], () => {
+                let t = N.default.getCurrentUser();
                 return t?.isStaff() === !0 || t?.isStaffPersonal() === !0;
             })),
-            (r = (0, s.bG)([C.A], () => C.A.getLandingCatalog())),
+            (n = (0, s.bG)([k.A], () => k.A.getLandingCatalog())),
             a.useEffect(() => {
                 e &&
-                    null == r &&
-                    null == C.A.getLandingCatalog() &&
-                    null == k &&
-                    (k = (async function (t) {
+                    null == n &&
+                    null == k.A.getLandingCatalog() &&
+                    null == O &&
+                    (O = (async function (t) {
                         try {
-                            let { body: e } = await w.Bo.get({
-                                url: P.Rsh.CONJURE_MODEL_SETTINGS,
+                            let { body: e } = await C.Bo.get({
+                                url: R.Rsh.CONJURE_MODEL_SETTINGS,
                                 rejectWithError: !0,
                             });
-                            if (R !== t) return;
-                            E.h.dispatch({ type: "CONJURE_MODEL_CATALOG_SET", catalog: e });
+                            if (F !== t) return;
+                            P.h.dispatch({ type: "CONJURE_MODEL_CATALOG_SET", catalog: e });
                         } catch {
                         } finally {
-                            R === t && (k = null);
+                            F === t && (O = null);
                         }
-                    })(R));
-            }, [e, r]),
-            e && null != r ? r : N),
-        { addFiles: tl, pasteFiles: ti, removeAttachment: ts } = D,
-        tu = a.useMemo(
+                    })(F));
+            }, [e, n]),
+            e && null != n ? n : I),
+        { addFiles: to, pasteFiles: tc, removeAttachment: td } = Z,
+        th = a.useMemo(
             () =>
-                D.attachments.map((t) => {
+                Z.attachments.map((t) => {
                     let { draft: e } = t;
                     return e;
                 }),
-            [D.attachments],
+            [Z.attachments],
         ),
-        to =
-            !U &&
-            null != K &&
-            1 === D.attachments.length &&
-            (0, v.SZ)(D.attachments[0].file.name) &&
-            D.attachments[0].file.size <= v.b4
-                ? D.attachments[0]
+        tm =
+            !D &&
+            null != Q &&
+            1 === Z.attachments.length &&
+            (0, b.SZ)(Z.attachments[0].file.name) &&
+            Z.attachments[0].file.size <= b.b4
+                ? Z.attachments[0]
                 : null,
-        tc = to?.draft.localId ?? null;
+        tf = tm?.draft.localId ?? null;
     (a.useEffect(() => {
-        null != tc && d.O.announce(L.intl.string(I.default["9+Mpie"]), "polite");
-    }, [tc]),
+        null != tf && d.O.announce(M.intl.string(T.default["9+Mpie"]), "polite");
+    }, [tf]),
         a.useLayoutEffect(() => {
-            let t = p.current;
+            let t = y.current;
             null != t &&
                 (t.scrollHeight <= t.clientHeight && (t.style.height = "auto"),
                 (t.style.height = `${t.scrollHeight}px`));
-        }, [l, p]));
-    let td = a.useCallback(
-        (t) => {
-            "Enter" !== t.key || t.shiftKey || t.nativeEvent.isComposing || (t.preventDefault(), H || G());
-        },
-        [H, G],
-    );
-    return (0, n.jsxs)("div", {
-        className: F.kL,
+        }, [l, y]));
+    let tg = a.useCallback(
+            (t) => {
+                "Enter" !== t.key || t.shiftKey || t.nativeEvent.isComposing || (t.preventDefault(), H || X());
+            },
+            [H, X],
+        ),
+        tp = a.useCallback(() => {
+            D || (U(""), y.current?.focus());
+        }, [D, U, y]),
+        tv = M.intl.string(T.default.Q75DyS);
+    return (0, r.jsxs)("div", {
+        className: G.kL,
         children: [
-            (0, n.jsxs)("div", {
-                ref: tt,
-                "data-conjure-entrance": U ? "" : void 0,
-                className: i()(F.yk, {
-                    [F._m]: "serverHome" === J,
-                    [F.LT]: "popover" === J,
-                    [F.Sl]: null != X,
-                    [F.uY]: U,
+            (0, r.jsxs)("div", {
+                ref: ta,
+                "data-conjure-entrance": D ? "" : void 0,
+                className: i()(G.yk, {
+                    [G._m]: "serverHome" === Y,
+                    [G.LT]: "popover" === Y,
+                    [G.Sl]: null != z,
+                    [G.uY]: D,
                 }),
                 children: [
-                    U
-                        ? (0, n.jsxs)(n.Fragment, {
+                    D
+                        ? (0, r.jsxs)(r.Fragment, {
                               children: [
-                                  (0, n.jsx)("span", {
-                                      className: F.rG,
+                                  (0, r.jsx)("span", {
+                                      className: G.rG,
                                       "data-conjure-entrance": !0,
                                       "aria-hidden": !0,
-                                      children: (0, n.jsx)(A.A, {}),
+                                      children: (0, r.jsx)(E.A, {}),
                                   }),
-                                  (0, n.jsxs)("span", {
-                                      className: F.bv,
+                                  (0, r.jsxs)("span", {
+                                      className: G.bv,
                                       "aria-hidden": !0,
                                       children: [
-                                          (0, n.jsx)("span", { className: F.uW, "data-conjure-entrance": !0 }),
-                                          (0, n.jsx)("span", { className: F._n }),
+                                          (0, r.jsx)("span", { className: G.uW, "data-conjure-entrance": !0 }),
+                                          (0, r.jsx)("span", { className: G._n }),
                                       ],
                                   }),
                               ],
                           })
                         : null,
-                    (0, n.jsxs)(c.E, {
+                    (0, r.jsxs)(c.E, {
                         variant: "body-md/normal",
                         color: "text-default",
-                        className: F.Ox,
+                        className: G.Ox,
                         children: [
-                            (0, n.jsx)(h.vN, {
-                                ringTarget: tt,
-                                ringClassName: F.Rg,
-                                children: (0, n.jsx)("textarea", {
-                                    ref: p,
-                                    className: i()(F.hF, T.yL),
-                                    rows: "popover" === J ? 2 : 3,
+                            (0, r.jsx)(h.vN, {
+                                ringTarget: ta,
+                                ringClassName: G.Rg,
+                                children: (0, r.jsx)("textarea", {
+                                    ref: y,
+                                    className: i()(G.hF, _.yL, { [G.KW]: te }),
+                                    rows: "popover" === Y ? 2 : 3,
                                     value: l,
-                                    readOnly: U,
-                                    autoFocus: V,
-                                    "aria-label": L.intl.string(I.default.cwrS1O),
-                                    "aria-invalid": null != X,
-                                    "aria-describedby": null != X ? tr : void 0,
+                                    readOnly: D,
+                                    autoFocus: tt,
+                                    "aria-label": M.intl.string(T.default.cwrS1O),
+                                    "aria-invalid": null != z,
+                                    "aria-describedby": null != z ? ti : void 0,
                                     onChange: (t) => {
-                                        U || M(t.currentTarget.value);
+                                        D || U(t.currentTarget.value);
                                     },
-                                    onKeyDown: td,
+                                    onKeyDown: tg,
                                     onPaste: (t) => {
-                                        U || ti(t);
+                                        D || tc(t);
                                     },
-                                    onFocus: () => $(!0),
-                                    onBlur: () => $(!1),
+                                    onFocus: () => tr(!0),
+                                    onBlur: () => tr(!1),
                                 }),
                             }),
-                            tn
+                            te && ts && !D
+                                ? (0, r.jsx)("div", {
+                                      className: G.mt,
+                                      children: (0, r.jsx)(m.m, {
+                                          text: tv,
+                                          asContainer: !0,
+                                          children: (0, r.jsx)(f.K, {
+                                              "aria-label": tv,
+                                              icon: g.CircleXIcon,
+                                              variant: "icon-only",
+                                              size: "sm",
+                                              onClick: tp,
+                                          }),
+                                      }),
+                                  })
+                                : null,
+                            ts
                                 ? null
-                                : null != Y
-                                  ? (0, n.jsx)("div", {
-                                        className: F.qf,
+                                : null != V
+                                  ? (0, r.jsx)("div", {
+                                        className: G.qf,
                                         "aria-hidden": !0,
-                                        children: (0, n.jsx)(c.E, {
+                                        children: (0, r.jsx)(c.E, {
                                             variant: "body-md/normal",
                                             color: "text-muted",
-                                            className: F.RC,
-                                            children: Y,
+                                            className: G.RC,
+                                            children: V,
                                         }),
                                     })
-                                  : (0, n.jsx)(_, { boxFocused: W, examplePrompts: Q }),
+                                  : (0, r.jsx)(q, { boxFocused: tn, examplePrompts: $ }),
                         ],
                     }),
-                    tu.length > 0
-                        ? (0, n.jsx)("div", {
-                              className: F.ZO,
-                              children: tu.map((t) =>
-                                  (0, n.jsx)(b.Nl, { draft: t, drafts: tu, onRemove: ts }, t.localId),
+                    th.length > 0
+                        ? (0, r.jsx)("div", {
+                              className: G.ZO,
+                              children: th.map((t) =>
+                                  (0, r.jsx)(w.Nl, { draft: t, drafts: th, onRemove: td }, t.localId),
                               ),
                           })
                         : null,
-                    null != to
-                        ? (0, n.jsxs)("div", {
-                              className: F.uw,
+                    null != tm
+                        ? (0, r.jsxs)("div", {
+                              className: G.uw,
                               children: [
-                                  (0, n.jsx)(c.E, {
+                                  (0, r.jsx)(c.E, {
                                       variant: "body-sm/medium",
                                       color: "text-default",
-                                      children: L.intl.string(I.default["9+Mpie"]),
+                                      children: M.intl.string(T.default["9+Mpie"]),
                                   }),
-                                  (0, n.jsx)(m.$, {
+                                  (0, r.jsx)(p.$, {
                                       size: "sm",
                                       variant: "secondary",
-                                      text: L.intl.string(I.default["p/k5i7"]),
-                                      onClick: () => K?.(to.draft.localId, to.file),
+                                      text: M.intl.string(T.default["p/k5i7"]),
+                                      onClick: () => Q?.(tm.draft.localId, tm.file),
                                   }),
                               ],
                           })
                         : null,
-                    (0, n.jsxs)("div", {
-                        className: F.KE,
+                    (0, r.jsxs)("div", {
+                        className: G.KE,
                         children: [
-                            U
-                                ? (0, n.jsxs)("div", {
-                                      className: F.jE,
+                            D
+                                ? (0, r.jsxs)("div", {
+                                      className: G.jE,
                                       role: "status",
                                       "aria-live": "polite",
                                       "data-conjure-entrance": !0,
                                       children: [
-                                          (0, n.jsx)(u.i, { size: 10, color: "currentColor" }),
-                                          te
-                                              ? (0, n.jsx)(c.E, {
+                                          (0, r.jsx)(u.i, { size: 10, color: "currentColor" }),
+                                          tl
+                                              ? (0, r.jsx)(c.E, {
                                                     tag: "span",
                                                     variant: "body-xs/medium",
                                                     color: "text-subtle",
-                                                    children: L.intl.string(I.default.L9EDub),
+                                                    children: M.intl.string(T.default.L9EDub),
                                                 })
-                                              : (0, n.jsx)(o.o, {
-                                                    text: L.intl.string(I.default.L9EDub),
+                                              : (0, r.jsx)(o.o, {
+                                                    text: M.intl.string(T.default.L9EDub),
                                                     variant: "body-xs/medium",
                                                     color: "text-subtle",
                                                     duration: 1e3,
                                                 }),
                                       ],
                                   })
-                                : (0, n.jsxs)("div", {
-                                      className: F.SO,
+                                : (0, r.jsxs)("div", {
+                                      className: G.SO,
                                       children: [
-                                          (0, n.jsx)(x.A, {
+                                          (0, r.jsx)(j.A, {
                                               navId: "conjure-home-attach",
                                               disabled: !1,
-                                              buttonClassName: F.gb,
-                                              iconClassName: F.Xv,
-                                              onAddFiles: tl,
-                                              onImport: z,
+                                              buttonClassName: G.gb,
+                                              iconClassName: G.Xv,
+                                              onAddFiles: to,
+                                              onImport: J,
                                           }),
-                                          Z,
+                                          W,
                                       ],
                                   }),
-                            (0, n.jsxs)("div", {
-                                className: F.Rc,
+                            (0, r.jsxs)("div", {
+                                className: G.Rc,
                                 children: [
-                                    U
+                                    D
                                         ? null
-                                        : (0, n.jsx)(O.A, {
-                                              settings: q ?? j.A4,
-                                              tiers: ta.tiers,
-                                              choices: ta.choices,
+                                        : (0, r.jsx)(L.A, {
+                                              settings: B ?? S.A4,
+                                              tiers: tu.tiers,
+                                              choices: tu.choices,
                                               disabled: !1,
-                                              onChange: B,
-                                              trapFocus: "popover" === J,
-                                              className: F.gb,
-                                              icon: (0, n.jsx)(f.FiltersHorizontalIcon, {
+                                              onChange: K,
+                                              trapFocus: "popover" === Y,
+                                              className: G.gb,
+                                              icon: (0, r.jsx)(v.FiltersHorizontalIcon, {
                                                   size: "refresh_sm",
                                                   color: "currentColor",
                                               }),
                                           }),
-                                    (0, n.jsx)(y.A, { disabled: H, loading: U, onClick: G }),
+                                    (0, r.jsx)(A.A, { disabled: H, loading: D, onClick: X }),
                                 ],
                             }),
                         ],
                     }),
                 ],
             }),
-            null != X
-                ? (0, n.jsx)(c.E, {
-                      id: tr,
+            null != z
+                ? (0, r.jsx)(c.E, {
+                      id: ti,
                       variant: "body-sm/normal",
                       color: "text-feedback-critical",
                       role: "alert",
-                      children: X,
+                      children: z,
                   })
                 : null,
         ],

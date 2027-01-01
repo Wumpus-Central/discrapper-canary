@@ -4,7 +4,7 @@
     ensureConnection: () => eu,
     fu: () => eh,
     P6: () => eE,
-    y5: () => eS,
+    y5: () => eC,
     dv: () => ec,
     Wx: () => ep,
     r2: () => ef,
@@ -27,11 +27,11 @@ var r = n(158390),
     f = n(788493),
     g = n(821759),
     E = n(223347),
-    T = n(560094),
-    C = n(378749),
-    S = n(392739),
-    R = n(463660),
-    m = n(260498),
+    S = n(560094),
+    T = n(378749),
+    C = n(392739),
+    m = n(463660),
+    R = n(260498),
     A = n(51906),
     O = n(233470),
     y = n(962998),
@@ -89,8 +89,8 @@ class D {
         (null != this.expeditedTimeout && clearTimeout(this.expeditedTimeout), (this.expeditedTimeout = null));
     }
 }
-var k = n(736553),
-    P = n(382541);
+var P = n(736553),
+    k = n(382541);
 n(205816);
 let J = {
     app_build_request: !0,
@@ -113,7 +113,6 @@ let J = {
     healthcheck_deferred: !0,
     healthcheck_failed: !0,
     ideas: !0,
-    intake: !0,
     node: !0,
     patch_notes_draft: !0,
     plan_proposed: !0,
@@ -176,7 +175,7 @@ function $(e) {
     return `optimistic:${e}`;
 }
 let W = new Map();
-function V(e, t) {
+function z(e, t) {
     let { content: n, nonce: r, inReplyTo: l, attachments: i, startedAt: o } = t;
     (W.set(r, a.default.getCurrentUser()?.id),
         s.h.dispatch({
@@ -190,9 +189,9 @@ function V(e, t) {
             attachments: i,
         }));
 }
-function z(e, t, n) {
+function V(e, t, n) {
     let r = t.pendingSends;
-    for (let l of ((t.pendingSends = []), r)) (l.appended || V(e, l), (0, u.Gu)(e, n));
+    for (let l of ((t.pendingSends = []), r)) (l.appended || z(e, l), (0, u.Gu)(e, n));
 }
 let Q = {
         ...{
@@ -208,8 +207,8 @@ let Q = {
         ...f.U,
         ...g.jn,
         ...E.p,
-        ...R.VY,
-        ...T.G,
+        ...m.VY,
+        ...S.G,
         ...y.qy,
         ...N.Wh,
         ...U.Rd,
@@ -231,11 +230,11 @@ let Q = {
         },
         ...u.Un,
         ..._.d5,
-        ...R.uk,
+        ...m.uk,
         ...{
             project_named(e, t) {
                 let { projectId: n } = t,
-                    r = m.Ay.getProject(n);
+                    r = R.Ay.getProject(n);
                 (null != r &&
                     null != e.name &&
                     s.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: { ...r, name: e.name } }),
@@ -287,19 +286,19 @@ function en(e, t) {
     (0, N.yv)(e),
     (0, y.BC)(e, "Connection closed before the draft arrived"),
     (0, y.Nc)(e),
-    (0, S.RP)(e),
+    (0, C.RP)(e),
     t.disposed)
         ? K(e, "closed")
         : t.helloSeen
           ? ((t.reconnectPending = !0), K(e, "connecting"), t.backoff.fail(() => er(e)))
-          : (z(e, t, "Connection closed before the message was sent"), K(e, "closed"), (t.pendingModelSettings = null));
+          : (V(e, t, "Connection closed before the message was sent"), K(e, "closed"), (t.pendingModelSettings = null));
 }
 function er(e) {
     let t = B.get(e);
     if (null == t) {
         var n;
-        let l = new k.u();
-        ((eT ??= setInterval(eA, 6e4)),
+        let l = new P.u();
+        ((eS ??= setInterval(eA, 6e4)),
             (t = {
                 lastUsedAt: Date.now(),
                 ws: l,
@@ -340,7 +339,7 @@ function er(e) {
     let l = t;
     ((l.pendingEvents = []),
         (l.helloSeen = !1),
-        (l.builderAnnounced = eC.has(e)),
+        (l.builderAnnounced = eT.has(e)),
         F.delete(e),
         (l.debugOnDemand = !1),
         (l.builderClosedSupported = !1),
@@ -350,13 +349,13 @@ function er(e) {
         (l.disposed = !1),
         (l.reconnectPending = !1),
         l.heartbeat.stop(),
-        (0, R.q2)(e),
+        (0, m.q2)(e),
         K(e, "connecting"),
         (async function (e, t) {
-            (t.ws.close(), t.helloSeen && (0, P.$Y)(e));
+            (t.ws.close(), t.helloSeen && (0, k.$Y)(e));
             let n = a.default.getCurrentUser()?.id ?? null;
             try {
-                let { ticket: n, baseUrl: r } = await (0, P.dv)(e);
+                let { ticket: n, baseUrl: r } = await (0, k.dv)(e);
                 if (t.disposed) return;
                 t.ws.open({
                     url: r,
@@ -385,12 +384,12 @@ function er(e) {
                                             (n.turnReleaseSupported = !0 === r.turn_released),
                                             n.backoff.succeed(),
                                             !0 === r.heartbeat && n.heartbeat.start(),
-                                            eC.has(t) ? eR(n) : em(n));
+                                            eT.has(t) ? em(n) : eR(n));
                                         return;
                                     case "preview_bot_ready":
-                                        if (n.builderClosedSent && !eC.has(t)) return;
+                                        if (n.builderClosedSent && !eT.has(t)) return;
                                         (s.h.dispatch({ type: "CONJURE_PREVIEW_BOT_READY", projectId: t }),
-                                            r.checked && (0, C.g)(t));
+                                            r.checked && (0, T.g)(t));
                                         return;
                                     case "history": {
                                         let l = (r.messages ?? []).slice(),
@@ -426,7 +425,7 @@ function er(e) {
                                             }
                                         let d = n.pendingSends;
                                         for (let e of ((n.pendingSends = []), d)) {
-                                            e.appended || V(t, e);
+                                            e.appended || z(t, e);
                                             try {
                                                 n.ws.sendUserMessage(
                                                     e.content,
@@ -533,7 +532,7 @@ function er(e) {
                 if ((console.error("[conjure] ws open failed", l), t.disposed)) return;
                 let r = l?.status === 403;
                 ((t.accessRefusedUserId = r ? n : null),
-                    z(e, t, l instanceof Error ? l.message : "ws open failed"),
+                    V(e, t, l instanceof Error ? l.message : "ws open failed"),
                     K(e, "failed"),
                     r && s.h.dispatch({ type: "CONJURE_PROJECT_ACCESS_REFUSED", projectId: e }),
                     (t.pendingModelSettings = null),
@@ -587,11 +586,11 @@ function eo(e) {
         n.ws.close(),
         B.delete(e),
         (0, H.ng)(e),
-        (0, R.q2)(e),
+        (0, m.q2)(e),
         (t = e),
         eg.delete(t),
         I.A.releasePreviewControl(e),
-        (0, S.RP)(e),
+        (0, C.RP)(e),
         F.delete(e),
         K(e, "closed"),
         !0)
@@ -634,14 +633,14 @@ function ec(e, t, n) {
             ...(null != o ? { inReplyTo: o } : {}),
             ...(null != _ ? { startedAt: _ } : {}),
         },
-        T = B.get(e);
-    if (null != T && ("connecting" === q.get(e) || T.reconnectPending))
-        return (null == d && V(e, E), (E.appended = !0), T.pendingSends.push(E), !0);
-    V(e, E);
+        S = B.get(e);
+    if (null != S && ("connecting" === q.get(e) || S.reconnectPending))
+        return (null == d && z(e, E), (E.appended = !0), S.pendingSends.push(E), !0);
+    z(e, E);
     try {
-        if (null == T) throw Error("Not connected");
+        if (null == S) throw Error("Not connected");
         return (
-            T.ws.sendUserMessage(
+            S.ws.sendUserMessage(
                 E.content,
                 E.nonce,
                 E.attachments?.map((e) => e.id),
@@ -665,7 +664,7 @@ function ec(e, t, n) {
 function ep(e, t, n, r) {
     let l = (0, i.m)();
     return (
-        V(e, { content: t.trim(), nonce: l, inReplyTo: r, attachments: null != n && n.length > 0 ? n : void 0 }),
+        z(e, { content: t.trim(), nonce: l, inReplyTo: r, attachments: null != n && n.length > 0 ? n : void 0 }),
         { nonce: l, messageKey: $(l) }
     );
 }
@@ -696,24 +695,24 @@ function eE(e) {
     let n = B.get(e);
     return null != n && "open" === q.get(e) && (eg.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
-let eT = null,
-    eC = new Map();
-function eS(e) {
-    (eC.set(e, (eC.get(e) ?? 0) + 1), eu(e));
+let eS = null,
+    eT = new Map();
+function eC(e) {
+    (eT.set(e, (eT.get(e) ?? 0) + 1), eu(e));
     let t = B.get(e);
     return (
-        t?.helloSeen === !0 && eR(t),
+        t?.helloSeen === !0 && em(t),
         () => {
             let t = B.get(e),
-                n = (eC.get(e) ?? 1) - 1;
+                n = (eT.get(e) ?? 1) - 1;
             (n > 0
-                ? eC.set(e, n)
-                : (eC.delete(e), (null == t || t.builderClosedSupported) && F.delete(e) && eN.emitChange()),
-                null != t && ((t.lastUsedAt = Date.now()), n <= 0 && em(t)));
+                ? eT.set(e, n)
+                : (eT.delete(e), (null == t || t.builderClosedSupported) && F.delete(e) && eN.emitChange()),
+                null != t && ((t.lastUsedAt = Date.now()), n <= 0 && eR(t)));
         }
     );
 }
-function eR(e) {
+function em(e) {
     if (!e.builderAnnounced) {
         ((e.builderAnnounced = !0), (e.builderClosedSent = !1));
         try {
@@ -723,7 +722,7 @@ function eR(e) {
         }
     }
 }
-function em(e) {
+function eR(e) {
     if (e.builderAnnounced && e.builderClosedSupported) {
         ((e.builderAnnounced = !1), (e.builderClosedSent = !0));
         try {
@@ -736,21 +735,21 @@ function em(e) {
 function eA() {
     let e = Date.now();
     for (let [t, n] of Array.from(B))
-        eC.has(t) ||
+        eT.has(t) ||
         (null != n.runningTurnId && "open" === q.get(t)) ||
         n.pendingSends.length > 0 ||
         (0, y.JP)(t) ||
         d.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && eo(t);
-    0 === B.size && null != eT && (clearInterval(eT), (eT = null));
+    0 === B.size && null != eS && (clearInterval(eS), (eS = null));
 }
 function eO(e) {
     eo(e);
 }
 class ey extends l.Ay.Store {
     initialize() {
-        this.waitFor(d.A, p.A, m.Ay, a.default);
+        this.waitFor(d.A, p.A, R.Ay, a.default);
     }
     getConnState(e) {
         return q.get(e) ?? "connecting";
@@ -787,13 +786,13 @@ let eN = new ey(s.h, {
                 r = new Set(t.map((e) => e.id)),
                 l = !1;
             for (let [e, t] of Array.from(B.entries())) {
-                let s = m.Ay.getProject(e);
+                let s = R.Ay.getProject(e);
                 (ed(t, n) ? null != s && s.owner_user_id !== n && r.has(e) : null == s) && eo(e) && (l = !0);
             }
             if (!l) return !1;
         },
         LOGOUT: function () {
-            if (((0, M.j_)(), (0, R.d9)(), 0 === B.size)) return !1;
+            if (((0, M.j_)(), (0, m.d9)(), 0 === B.size)) return !1;
             for (let e of Array.from(B.keys())) eo(e);
             (W.clear(), (0, M.j_)());
         },

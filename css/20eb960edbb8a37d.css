@@ -246,6 +246,17 @@
     width: 100%
 }
 
+.inputClearable_4qBORC {
+    padding-inline-end: var(--space-48)
+}
+
+.clearButton_4qBORC {
+    inset-inline-end: var(--space-8);
+    position: absolute;
+    top: calc(var(--custom-conjure-home-prompt-input-padding-block) - var(--space-4));
+    z-index: 1
+}
+
 .placeholder_4qBORC {
     height: var(--space-24);
     top: var(--custom-conjure-home-prompt-input-padding-block);
@@ -353,4 +364,4 @@
     padding: var(--space-8) var(--space-12)
 }
 
-/*# sourceMappingURL=6f549155f701f351.css.map*/
+/*# sourceMappingURL=20eb960edbb8a37d.css.map*/
