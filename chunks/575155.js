@@ -1,7 +1,7 @@
 var i = n(462887),
     r = n(817281),
-    s = n(47671),
-    a = n(644235),
+    a = n(47671),
+    s = n(644235),
     l = n(967535),
     o = n(973654),
     c = n(413599),
@@ -16,10 +16,10 @@ n.d(
                 null == c.A.getSyncedClientTheme(d.Fc.LIGHT) && null == c.A.getSyncedClientTheme(d.Fc.DARK))
             ) {
                 let t = c.A.theme,
-                    n = null == e ? t : (0, a.Zu)(t),
+                    n = null == e ? t : (0, s.Zu)(t),
                     r = (0, i.M)(n) ? d.Fc.DARK : d.Fc.LIGHT,
-                    u = s.A.gradientPreset?.id,
-                    h = !s.A.isPreview || (0, l.oB)(u) ? u : void 0;
+                    u = a.A.gradientPreset?.id,
+                    h = !a.A.isPreview || (0, l.oB)(u) ? u : void 0;
                 ((0, o.NA)({ [r]: n }),
                     null != e
                         ? (0, o.qX)(r, { customUserThemeSettings: e })

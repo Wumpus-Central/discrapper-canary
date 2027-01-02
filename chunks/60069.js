@@ -1,7 +1,7 @@
 var i = n(823459),
     r = n(47671),
-    s = n(506988),
-    a = n(973654),
+    a = n(506988),
+    s = n(973654),
     l = n(413599),
     o = n(575155),
     c = n(471865),
@@ -16,7 +16,7 @@ n.d(
     {
         r: async function (e) {
             if (!(await (0, c.Br)(A.vB.CLIENT_THEME))) return !1;
-            r.A.isPreview && ((0, i.S8)(), (0, a.XG)());
+            r.A.isPreview && ((0, i.S8)(), (0, s.XG)());
             let t = l.A.isSameAsDeviceThemeEnabled(),
                 n = (0, u.oB)(r.A.gradientPreset?.id);
             return (
@@ -28,7 +28,7 @@ n.d(
                 !!n ||
                     ((0, d.Cy)({
                         perks: [A.vB.CLIENT_THEME],
-                        content: s.uF.CLIENT_THEME_SETTINGS,
+                        content: a.uF.CLIENT_THEME_SETTINGS,
                         contentSurface: d.rl.THEME_PICKER,
                     }),
                     !0))

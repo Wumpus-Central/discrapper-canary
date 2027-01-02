@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     qs: "previewEmpty_xvmMwb",
     bX: "loadingOverlay_xvmMwb",
     tj: "previewEmptyText_xvmMwb",

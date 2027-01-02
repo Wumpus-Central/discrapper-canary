@@ -1,8 +1,8 @@
 var i = n(477900);
 n(582128);
 var r = n(855986);
-if (588245 != n.j) var s = n(785007);
-if (588245 != n.j) var a = n(534514);
+if (588245 != n.j) var a = n(785007);
+if (588245 != n.j) var s = n(534514);
 if (588245 != n.j) var l = n(331322);
 var o = n(73153),
     c = n(915089),
@@ -15,8 +15,8 @@ var o = n(73153),
     m = n(40025);
 function p(e) {
     let { disabled: t, size: n } = e,
-        [s] = (0, r.yK)([h.A], () => [h.A.getCurrentDesktopIcon()]),
-        a = (0, d.i)();
+        [a] = (0, r.yK)([h.A], () => [h.A.getCurrentDesktopIcon()]),
+        s = (0, d.i)();
     return (0, i.jsx)(i.Fragment, {
         children: (0, g.v8)()
             .filter((e) => {
@@ -24,12 +24,12 @@ function p(e) {
                 return !t;
             })
             .map((e, r) => {
-                let l = a || (!0 === t && e.isPremium);
+                let l = s || (!0 === t && e.isPremium);
                 return (0, i.jsx)(
                     A.A,
                     {
                         icon: e,
-                        isSelected: s === e.id,
+                        isSelected: a === e.id,
                         onSelect: (e) => {
                             !(0, d.rs)() && o.h.dispatch({ type: "APP_ICON_UPDATED", id: e });
                         },
@@ -50,7 +50,7 @@ n.d(
         A: function (e) {
             let { className: t, disabled: n, isEditor: r, renderCTAButtons: o, iconSize: d } = e,
                 h = (0, c.GV)(),
-                { ref: A, ...g } = (0, s._u)({ orientation: "horizontal", labelledBy: h });
+                { ref: A, ...g } = (0, a._u)({ orientation: "horizontal", labelledBy: h });
             return (0, i.jsx)("div", {
                 ...g,
                 ref: A,
@@ -67,7 +67,7 @@ n.d(
                                             (0, i.jsxs)("div", {
                                                 className: m.DD,
                                                 children: [
-                                                    (0, i.jsx)(a.D, {
+                                                    (0, i.jsx)(s.D, {
                                                         className: m.Qw,
                                                         variant: "heading-xl/medium",
                                                         color: "text-strong",
@@ -76,7 +76,7 @@ n.d(
                                                     (0, i.jsx)(u.A, { color: "strong", size: "sm" }),
                                                 ],
                                             }),
-                                        (0, i.jsx)(a.D, {
+                                        (0, i.jsx)(s.D, {
                                             variant: "body-sm/normal",
                                             className: m.W$,
                                             children: E.intl.string(E.t.IgENJo),

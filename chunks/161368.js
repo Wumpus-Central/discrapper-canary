@@ -1,9 +1,9 @@
-n.d(t, { A: () => T });
+n.d(t, { A: () => b });
 var i = n(477900);
 n(582128);
 var r = n(855986),
-    s = n(785007),
-    a = n(858899),
+    a = n(785007),
+    s = n(858899),
     l = n(331322),
     o = n(534514),
     c = n(793574),
@@ -26,9 +26,9 @@ var r = n(855986),
     C = n(211824),
     P = n(236814),
     y = n(879390),
-    b = n(146587);
-function T(e) {
-    let { type: t, iconSize: n = P.N8.SIZE_48, className: T } = e,
+    T = n(146587);
+function b(e) {
+    let { type: t, iconSize: n = P.N8.SIZE_48, className: b } = e,
         { analyticsLocations: O } = (0, d.Ay)(c.A.APP_ICON_SELECTOR),
         R = (0, N.Lz)(C.vB.APP_ICON, "HexagonCampaignAppIconSection"),
         D = (0, r.bG)([A.A], () => (0, v.z9)(A.A.getCurrentDesktopIcon())),
@@ -37,14 +37,14 @@ function T(e) {
         G = R === C.S9.LOCKED,
         L = "settings" === t,
         B = (0, m.GV)(),
-        { ref: U, ...M } = (0, s._u)({ orientation: "horizontal", labelledBy: B });
+        { ref: U, ...M } = (0, a._u)({ orientation: "horizontal", labelledBy: B });
     return ((0, x.UF)(p.uF.APP_ICON_SETTINGS, x.rl.APP_ICON_PICKER, !w), w)
         ? null
         : (0, i.jsxs)(l.B, {
               as: "section",
               gap: 32,
               fullWidth: !1,
-              className: T,
+              className: b,
               children: [
                   (0, i.jsxs)(l.B, {
                       gap: L ? 4 : 8,
@@ -58,7 +58,7 @@ function T(e) {
                                       id: B,
                                       variant: "body-md/medium",
                                       color: L ? "text-default" : "text-strong",
-                                      children: b.intl.string(y.default.EWenaG),
+                                      children: T.intl.string(y.default.EWenaG),
                                   }),
                                   L && !G && (0, i.jsx)(j.A, { perk: C.vB.APP_ICON }),
                               ],
@@ -101,7 +101,7 @@ function T(e) {
                                                     (0, f.Rj)(!1);
                                                 }
                                             })()) &&
-                                            (0, a.P0)({ text: b.intl.string(b.t.F8FvUy), variant: "critical" });
+                                            (0, s.P0)({ text: T.intl.string(T.t.F8FvUy), variant: "critical" });
                                     })();
                           },
                           disabled: k,

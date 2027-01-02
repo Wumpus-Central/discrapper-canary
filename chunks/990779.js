@@ -1,4 +1,4 @@
-n.d(t, { A: () => m });
+n.d(t, { A: () => R });
 var r = n(855986),
     l = n(73153),
     s = n(242779);
@@ -13,11 +13,11 @@ let i = { pending: !1, info: null, error: null, observedAt: null },
     _ = new Map(),
     h = new Map(),
     f = new Map(),
-    E = new Map(),
     g = new Map(),
-    T = new Map(),
-    C = new Map();
-class S extends r.Ay.Store {
+    E = new Map(),
+    S = new Map(),
+    T = new Map();
+class C extends r.Ay.Store {
     getStatus(e) {
         return d.get(e) ?? null;
     }
@@ -25,13 +25,13 @@ class S extends r.Ay.Store {
         return u.get(e) ?? "idle";
     }
     getLastCompaction(e) {
-        return E.get(e) ?? null;
+        return g.get(e) ?? null;
     }
     getLastTurnUsage(e) {
-        return T.get(e) ?? null;
+        return S.get(e) ?? null;
     }
     getLastCompactionDecline(e) {
-        return g.get(e) ?? null;
+        return E.get(e) ?? null;
     }
     getForceCompactionState(e) {
         return c.get(e) ?? "idle";
@@ -49,20 +49,20 @@ class S extends r.Ay.Store {
         return f.get(e) ?? null;
     }
     getTimingTraces(e) {
-        return C.get(e) ?? o;
+        return T.get(e) ?? o;
     }
     getTimingTrace(e, t) {
-        return C.get(e)?.find((e) => e.id === t) ?? null;
+        return T.get(e)?.find((e) => e.id === t) ?? null;
     }
 }
-function R(e, t, n) {
+function m(e, t, n) {
     let r = h.get(e);
     r?.phase === "restarting" &&
         null != t &&
         t !== r.instanceSince &&
         h.set(e, { phase: "restarted", instanceSince: t, observedAt: n });
 }
-let m = new S(l.h, {
+let R = new C(l.h, {
     LOGOUT: function () {
         if (
             0 === d.size &&
@@ -72,10 +72,10 @@ let m = new S(l.h, {
             0 === _.size &&
             0 === h.size &&
             0 === f.size &&
-            0 === E.size &&
             0 === g.size &&
-            0 === T.size &&
-            0 === C.size
+            0 === E.size &&
+            0 === S.size &&
+            0 === T.size
         )
             return !1;
         (d.clear(),
@@ -85,10 +85,10 @@ let m = new S(l.h, {
             _.clear(),
             h.clear(),
             f.clear(),
-            E.clear(),
             g.clear(),
-            T.clear(),
-            C.clear());
+            E.clear(),
+            S.clear(),
+            T.clear());
     },
     CONJURE_DEBUG_STATUS_REQUESTED: function (e) {
         let { projectId: t } = e;
@@ -133,7 +133,7 @@ let m = new S(l.h, {
         r || null == n ? u.set(t, "failed") : (d.set(t, n), u.set(t, "loaded"));
     },
     CONJURE_DEBUG_COMPACTION_REPORT: function (e) {
-        E.set(e.projectId, {
+        g.set(e.projectId, {
             tokensBefore: e.tokensBefore,
             tokensAfter: e.tokensAfter,
             retainedMessages: e.retainedMessages,
@@ -142,7 +142,7 @@ let m = new S(l.h, {
         });
     },
     CONJURE_DEBUG_COMPACTION_DECLINED: function (e) {
-        g.set(e.projectId, {
+        E.set(e.projectId, {
             promptCeiling: e.promptCeiling,
             threshold: e.threshold,
             projected: e.projected,
@@ -184,7 +184,7 @@ let m = new S(l.h, {
                 ? { pending: !1, info: n, error: null, observedAt: s }
                 : { ...a, pending: !1, error: r ?? "No answer", observedAt: s },
         ),
-            R(t, l, s));
+            m(t, l, s));
     },
     CONJURE_DEBUG_INSTANCE_POLL_REQUESTED: function (e) {
         let { projectId: t, requestedAt: n } = e;
@@ -192,7 +192,7 @@ let m = new S(l.h, {
     },
     CONJURE_DEBUG_INSTANCE_SEEN: function (e) {
         let { projectId: t, instanceSince: n, observedAt: r } = e;
-        (f.delete(t), R(t, n, r));
+        (f.delete(t), m(t, n, r));
     },
     CONJURE_RESTART_AGENT_REQUESTED: function (e) {
         let { projectId: t } = e;
@@ -211,7 +211,7 @@ let m = new S(l.h, {
     },
     CONJURE_DEBUG_TIMING_TRACE: function (e) {
         let { projectId: t, batch: n, live: r } = e,
-            l = C.get(t) ?? [],
+            l = T.get(t) ?? [],
             s = l.find((e) => e.id === n.trace_id) ?? null,
             i = l
                 .filter((e) => e !== s)
@@ -256,12 +256,12 @@ let m = new S(l.h, {
                 .sort((e, t) => t.started_at + t.as_of - (e.started_at + e.as_of))
                 .slice(0, 100)
                 .sort((e, t) => e.started_at - t.started_at);
-        C.set(t, i);
+        T.set(t, i);
     },
     CONJURE_CHAT_USAGE_SET: function (e) {
         let { projectId: t, turn: n } = e;
         if (0 === (0, s.aM)(n.total)) return !1;
-        T.set(t, n);
+        S.set(t, n);
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
         let { projectId: t } = e;
@@ -272,9 +272,9 @@ let m = new S(l.h, {
             _.delete(t),
             h.delete(t),
             f.delete(t),
-            E.delete(t),
             g.delete(t),
-            T.delete(t),
-            C.delete(t));
+            E.delete(t),
+            S.delete(t),
+            T.delete(t));
     },
 });

@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     zr: "root_nqOk3N",
     Qs: "content_nqOk3N",
     Xq: "tips_nqOk3N",

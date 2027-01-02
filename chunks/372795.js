@@ -3,8 +3,8 @@ var l = n(477900),
     i = n(598047),
     a = n(649334),
     s = n(504054);
-let u = ["left", "middle", "right"];
-function o(e) {
+let o = ["left", "middle", "right"];
+function u(e) {
     return !!e.altKey | (2 * !!e.ctrlKey) | (4 * !!e.metaKey) | (8 * !!e.shiftKey);
 }
 n.d(
@@ -25,8 +25,8 @@ n.d(
                 } = e,
                 x = r.useRef(null),
                 v = r.useRef(null),
-                b = r.useRef(null),
-                [j, y] = r.useState(!1),
+                j = r.useRef(null),
+                [b, y] = r.useState(!1),
                 w = (0, i.A)(),
                 k = r.useCallback(
                     async (e) => {
@@ -48,18 +48,18 @@ n.d(
                 ),
                 A = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1,
                 I = null == m ? 0 : Math.round(m * Math.min(A, 2)),
-                S = (0, s.KK)(t, n, { fps: c, onFrame: k, enabled: !f && w, width: I }),
-                C = (0, s.AV)(t, n),
-                N = r.useRef(C);
+                C = (0, s.KK)(t, n, { fps: c, onFrame: k, enabled: !f && w, width: I }),
+                S = (0, s.AV)(t, n),
+                N = r.useRef(S);
             (r.useEffect(() => {
-                if (N.current === C) return;
-                ((N.current = C), (v.current = null), y(!1));
+                if (N.current === S) return;
+                ((N.current = S), (v.current = null), y(!1));
                 let e = x.current;
                 e?.getContext("2d")?.clearRect(0, 0, e.width, e.height);
-            }, [C]),
+            }, [S]),
                 r.useEffect(() => {
-                    g?.(S, j);
-                }, [S, j, g]),
+                    g?.(C, b);
+                }, [C, b, g]),
                 r.useEffect(() => {
                     d && x.current?.focus();
                 }, [d]));
@@ -82,19 +82,19 @@ n.d(
                     if (!d) return;
                     if ("mouseMoved" === e) {
                         let e = _(l);
-                        (null == b.current &&
+                        (null == j.current &&
                             requestAnimationFrame(() => {
-                                let e = b.current;
-                                ((b.current = null),
+                                let e = j.current;
+                                ((j.current = null),
                                     null != e &&
                                         (0, s.ZL)(t, n, { type: "input_mouse", eventType: "mouseMoved", ...e }));
                             }),
-                            (b.current = { ...e, modifiers: o(l) }));
+                            (j.current = { ...e, modifiers: u(l) }));
                         return;
                     }
-                    let r = u[l.button];
+                    let r = o[l.button];
                     if (null == r) return;
-                    b.current = null;
+                    j.current = null;
                     let i = _(l);
                     ("mousePressed" === e && l.currentTarget.focus(),
                         (0, s.ZL)(t, n, {
@@ -103,7 +103,7 @@ n.d(
                             ...i,
                             button: r,
                             clickCount: l.detail > 0 ? l.detail : 1,
-                            modifiers: o(l),
+                            modifiers: u(l),
                         }));
                 };
             }
@@ -119,7 +119,7 @@ n.d(
                     )
                         return;
                     l.preventDefault();
-                    let r = l.getModifierState("AltGraph") ? -4 & o(l) : o(l);
+                    let r = l.getModifierState("AltGraph") ? -4 & u(l) : u(l);
                     ((0, s.ZL)(t, n, { type: "input_keyboard", eventType: e, key: l.key, code: l.code, modifiers: r }),
                         "keyDown" === e ? E.current.set(l.code, l.key) : E.current.delete(l.code));
                     let i = "Enter" === l.key ? "\r" : l.key;
@@ -152,7 +152,7 @@ n.d(
                             ..._(e),
                             deltaX: e.deltaX,
                             deltaY: e.deltaY,
-                            modifiers: o(e),
+                            modifiers: u(e),
                         });
                 },
                 onKeyDown: P("keyDown"),

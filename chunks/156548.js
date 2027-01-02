@@ -5,16 +5,16 @@ var l = n(582128),
 function s(e) {
     return null == e ? null : document.querySelector(`[data-frame-id="${CSS.escape(e)}"]`);
 }
-function u() {
+function o() {
     let e = document,
         t = e.fullscreenElement ?? e.webkitFullscreenElement ?? e.mozFullScreenElement ?? e.msFullscreenElement ?? null;
     return (0, r.vq)(t, HTMLElement) && t.hasAttribute("data-frame-id") ? t : null;
 }
-function o() {
-    return u()?.getAttribute("data-frame-id") ?? null;
+function u() {
+    return o()?.getAttribute("data-frame-id") ?? null;
 }
 function c(e) {
-    return null != e && o() === e;
+    return null != e && u() === e;
 }
 let d = !1,
     f = !1;
@@ -45,7 +45,7 @@ n.d(
                           e.listen((e) => {
                               let n = e.pathname !== t;
                               t = e.pathname;
-                              let l = o();
+                              let l = u();
                               n && null != l && m(l);
                           });
                       })(),
@@ -61,13 +61,13 @@ n.d(
                                   e.shiftKey
                               )
                                   return;
-                              let t = o();
+                              let t = u();
                               null != t && m(t);
                           })),
                       (0, a.tl)(t)));
         },
         YQ: function () {
-            return l.useSyncExternalStore(h, u);
+            return l.useSyncExternalStore(h, o);
         },
         cR: function (e) {
             return l.useSyncExternalStore(h, () => c(e));

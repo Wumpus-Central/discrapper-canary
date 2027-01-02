@@ -1,156 +1,156 @@
 var n = l(477900),
-    r = l(582128),
-    i = l(503698),
-    a = l.n(i),
+    i = l(582128),
+    r = l(503698),
+    a = l.n(r),
     s = l(855986),
     u = l(778712),
-    d = l(97808),
-    o = l(834730),
+    o = l(97808),
+    d = l(834730),
     c = l(140735),
     f = l(866665),
-    p = l(939249),
-    m = l(342296),
+    m = l(939249),
+    p = l(342296),
     A = l(427262),
-    g = l(372423),
+    x = l(372423),
     h = l(29630),
-    x = l(437093),
+    g = l(437093),
     v = l(723678),
     j = l(215380),
-    y = l(146587),
-    I = l(497147);
+    I = l(146587),
+    y = l(497147);
 let b = { sm: u._3.SIZE_16, md: u._3.SIZE_24 };
-function _(e) {
+function N(e) {
     let {
             users: t,
             projectId: l,
-            guildId: i,
+            guildId: r,
             size: s = "md",
             maxAvatars: f = 4,
-            interactive: p = !0,
-            presenceByUserId: m,
+            interactive: m = !0,
+            presenceByUserId: p,
             ariaLabel: A,
-            className: g,
+            className: x,
         } = e,
-        h = r.useRef(null),
-        [x, v] = r.useState(0),
-        _ = r.useCallback((e) => {
+        h = i.useRef(null),
+        [g, v] = i.useState(0),
+        N = i.useCallback((e) => {
             v((t) => Math.max(0, t + (e ? 1 : -1)));
         }, []),
-        E = Math.max(1, f),
-        P = t.length > E ? t.slice(0, E - 1) : t,
-        N = P.map((e) => e.id).join(",");
+        C = Math.max(1, f),
+        _ = t.length > C ? t.slice(0, C - 1) : t,
+        R = _.map((e) => e.id).join(",");
     if (
-        (r.useEffect(() => {
+        (i.useEffect(() => {
             let e = h.current?.getAnimations?.({ subtree: !0 });
             if (null != e && 0 !== e.length) for (let t of e) t.currentTime = 0;
-        }, [N]),
+        }, [R]),
         0 === t.length)
     )
         return null;
-    let S = b[s],
-        T = t.length - P.length,
-        R = A ?? (p ? y.intl.string(j.default.pQZqMA) : void 0);
+    let T = b[s],
+        O = t.length - _.length,
+        P = A ?? (m ? I.intl.string(j.default.pQZqMA) : void 0);
     return (0, n.jsxs)("div", {
         ref: h,
-        className: a()(I.WM, "sm" === s && I.g3, g),
-        "data-paused": x > 0 ? "true" : void 0,
-        role: null != R ? "group" : void 0,
-        "aria-label": R,
-        "aria-hidden": null == R || void 0,
+        className: a()(y.WM, "sm" === s && y.g3, x),
+        "data-paused": g > 0 ? "true" : void 0,
+        role: null != P ? "group" : void 0,
+        "aria-label": P,
+        "aria-hidden": null == P || void 0,
         children: [
-            P.map((e) =>
+            _.map((e) =>
                 (0, n.jsx)(
                     "div",
                     {
-                        className: I.h$,
-                        children: p
-                            ? (0, n.jsx)(C, {
+                        className: y.h$,
+                        children: m
+                            ? (0, n.jsx)(E, {
                                   projectId: l,
                                   user: e,
-                                  guildId: i,
-                                  avatarSize: S,
-                                  previewActivity: m?.get(e.id) ?? null,
-                                  onProfileOpenChange: _,
+                                  guildId: r,
+                                  avatarSize: T,
+                                  previewActivity: p?.get(e.id) ?? null,
+                                  onProfileOpenChange: N,
                               })
-                            : (0, n.jsx)(d.eu, { src: e.getAvatarURL(i, (0, u.FT)(S)), size: S, "aria-hidden": !0 }),
+                            : (0, n.jsx)(o.eu, { src: e.getAvatarURL(r, (0, u.FT)(T)), size: T, "aria-hidden": !0 }),
                     },
                     e.id,
                 ),
             ),
-            T > 0
-                ? (0, n.jsxs)(o.E, {
+            O > 0
+                ? (0, n.jsxs)(d.E, {
                       variant: "body-xs/medium",
                       color: "interactive-text-default",
-                      className: a()(I.OS, "sm" === s && I.Uj),
+                      className: a()(y.OS, "sm" === s && y.Uj),
                       children: [
-                          null != R
-                              ? (0, n.jsx)(c.A, { children: y.intl.formatToPlainString(y.t.RGr9tj, { count: T }) })
+                          null != P
+                              ? (0, n.jsx)(c.A, { children: I.intl.formatToPlainString(I.t.RGr9tj, { count: O }) })
                               : null,
-                          (0, n.jsx)("span", { "aria-hidden": !0, children: T > 99 ? ">99" : `+${T}` }),
+                          (0, n.jsx)("span", { "aria-hidden": !0, children: O > 99 ? ">99" : `+${O}` }),
                       ],
                   })
                 : null,
         ],
     });
 }
-function C(e) {
-    let { projectId: t, user: l, guildId: i, avatarSize: a, previewActivity: s, onProfileOpenChange: u } = e,
-        d = r.useRef(null);
-    return (0, n.jsx)(m.A, {
-        targetElementRef: d,
+function E(e) {
+    let { projectId: t, user: l, guildId: r, avatarSize: a, previewActivity: s, onProfileOpenChange: u } = e,
+        o = i.useRef(null);
+    return (0, n.jsx)(p.A, {
+        targetElementRef: o,
         user: l,
-        guildId: i,
+        guildId: r,
         position: "bottom",
         clickTrap: !0,
         renderPreviewActivity:
             null != t && null != s
-                ? (e) => (0, n.jsx)(x.A, { projectId: t, user: l, activity: s, isSelf: !1, onClose: e })
+                ? (e) => (0, n.jsx)(g.A, { projectId: t, user: l, activity: s, isSelf: !1, onClose: e })
                 : void 0,
         children: (e, t) => {
-            let { isShown: r } = t;
-            return (0, n.jsx)(E, {
+            let { isShown: i } = t;
+            return (0, n.jsx)(C, {
                 user: l,
-                guildId: i,
+                guildId: r,
                 avatarSize: a,
                 previewActivity: s,
-                buttonRef: d,
+                buttonRef: o,
                 popoutProps: e,
-                profileOpen: r,
+                profileOpen: i,
                 onProfileOpenChange: u,
             });
         },
     });
 }
-function E(e) {
+function C(e) {
     let {
         user: t,
         guildId: l,
-        avatarSize: i,
+        avatarSize: r,
         previewActivity: a,
         buttonRef: s,
-        popoutProps: o,
+        popoutProps: d,
         profileOpen: c,
-        onProfileOpenChange: m,
+        onProfileOpenChange: p,
     } = e;
-    r.useEffect(() => {
-        if (c) return (m(!0), () => m(!1));
-    }, [m, c]);
-    let g = (0, A.mG)(t),
-        x = null != a ? `${g}: ${(0, h.oF)(a)}` : g;
+    i.useEffect(() => {
+        if (c) return (p(!0), () => p(!1));
+    }, [p, c]);
+    let x = (0, A.mG)(t),
+        g = null != a ? `${x}: ${(0, h.oF)(a)}` : x;
     return (0, n.jsx)(f.m, {
-        text: c ? null : x,
+        text: c ? null : g,
         position: "bottom",
         ariaHidden: !0,
-        children: (0, n.jsxs)(p.D, {
-            ...o,
+        children: (0, n.jsxs)(m.D, {
+            ...d,
             innerRef: s,
-            className: I.KI,
-            "aria-label": x,
+            className: y.KI,
+            "aria-label": g,
             "aria-haspopup": "dialog",
             "aria-expanded": c,
             children: [
-                (0, n.jsx)(d.eu, { src: t.getAvatarURL(l, (0, u.FT)(i)), size: i, "aria-hidden": !0 }),
-                null != a ? (0, n.jsx)("span", { "aria-hidden": !0, className: I.tv }) : null,
+                (0, n.jsx)(o.eu, { src: t.getAvatarURL(l, (0, u.FT)(r)), size: r, "aria-hidden": !0 }),
+                null != a ? (0, n.jsx)("span", { "aria-hidden": !0, className: y.tv }) : null,
             ],
         }),
     });
@@ -161,15 +161,15 @@ l.d(
     {
         A: function (e) {
             let { projectId: t, guildId: l } = e,
-                i = (0, v.Ay)(t, l),
-                a = (0, s.bG)([g.A], () => g.A.getRemoteEntries(t), [t]),
-                u = r.useMemo(() => {
+                r = (0, v.Ay)(t, l),
+                a = (0, s.bG)([x.A], () => x.A.getRemoteEntries(t), [t]),
+                u = i.useMemo(() => {
                     let e = new Map();
                     for (let t of a) e.set(t.userId, t.activity);
                     return e;
                 }, [a]);
-            return (0, n.jsx)(_, { users: i, projectId: t, guildId: l, presenceByUserId: u });
+            return (0, n.jsx)(N, { users: r, projectId: t, guildId: l, presenceByUserId: u });
         },
-        n: _,
+        n: N,
     },
 );

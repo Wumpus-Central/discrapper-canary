@@ -1,4 +1,4 @@
-n.d(t, { hE: () => i.h, hm: () => T, Wt: () => r.Wt, LH: () => r.LH });
+n.d(t, { hE: () => i.h, hm: () => p, Wt: () => r.Wt, LH: () => r.LH });
 var i = n(483456),
     r = n(766586),
     l = n(477900),
@@ -15,39 +15,39 @@ var o = n(780964),
     E = n(49999),
     f = n(321194),
     g = n(146587);
-function T(e) {
+function p(e) {
     let { markAsDismissed: t, targetElementRef: n } = e,
         i = (0, _.yM)(),
         r = s.useCallback(() => {
             (t(E.i.TAKE_ACTION), d.A.showAgeVerificationGetStartedModal({ entryPoint: h.q1.AGE_NOTICE_POPOVER }));
         }, [t]),
-        T = s.useCallback(() => {
+        p = s.useCallback(() => {
             (t(E.i.TAKE_ACTION), d.A.openUrl(u.A.getArticleURL(C.MVz.AGE_VERIFICATION_LEARN_MORE)));
         }, [t]),
-        p = s.useCallback(() => {
+        m = s.useCallback(() => {
             (t(E.i.TAKE_ACTION), (0, c.openUserSettings)(o.WebUserSettings.ACCOUNT_STANDING_CATEGORY));
         }, [t]),
-        m = s.useCallback(() => {
+        T = s.useCallback(() => {
             t(E.i.USER_DISMISS);
         }, [t]),
-        S = i ? g.intl.string(f.default.f7c7qE) : g.intl.string(f.default.jssaTD),
-        N = i
+        N = i ? g.intl.string(f.default.f7c7qE) : g.intl.string(f.default.jssaTD),
+        S = i
             ? { text: g.intl.string(f.default.ZzcLhc), onClick: r, external: !1 }
             : { text: g.intl.string(f.default["Bp/1dq"]), link: A.M1, external: !0 },
         I = i
-            ? { text: g.intl.string(f.default["+7NlgO"]), variant: "primary", onClick: T }
-            : { text: g.intl.string(f.default.jjpcno), variant: "primary", onClick: p };
+            ? { text: g.intl.string(f.default["+7NlgO"]), variant: "primary", onClick: p }
+            : { text: g.intl.string(f.default.jjpcno), variant: "primary", onClick: m };
     return (0, l.jsx)(a.A, {
         targetElementRef: n,
         shouldShow: !0,
-        onRequestClose: m,
+        onRequestClose: T,
         position: "top",
         caretConfig: { align: "end" },
         size: "md",
         graphic: { type: "image", src: "/assets/397709a27ee3c251.svg", aspectRatio: "6/4" },
         title: g.intl.string(f.default.GdTVPF),
-        body: S,
-        textLink: N,
+        body: N,
+        textLink: S,
         actions: [I],
     });
 }

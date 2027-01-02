@@ -14,11 +14,11 @@ var i = n(477900),
     E = n(834730),
     f = n(43990),
     g = n(465794),
-    T = n(326616),
-    p = n(780964),
-    m = n(766075),
-    S = n(287809),
-    N = n(927578),
+    p = n(326616),
+    m = n(780964),
+    T = n(766075),
+    N = n(287809),
+    S = n(927578),
     I = n(652215),
     O = n(49999),
     L = n(682901),
@@ -28,7 +28,7 @@ let v = (0, i.jsx)(o.h, { color: "nitro-pink", offsetBottom: -1.25, className: U
 function x(e) {
     let { markAsDismissed: t } = e,
         { theme: n } = (0, c.wR)(),
-        r = (0, T.A)({ location: "custom_call_sound_cta", fallback: b.intl.string(b.t.pj0XBN) });
+        r = (0, p.A)({ location: "custom_call_sound_cta", fallback: b.intl.string(b.t.pj0XBN) });
     return (0, i.jsx)(g.A, {
         size: "sm",
         variantOverride: (0, u.q)(n) ? "primary" : "overlay-primary",
@@ -42,14 +42,14 @@ let R = r.memo(function (e) {
     var t;
     let { onClose: n, markAsDismissed: r } = e,
         { theme: l } = (0, c.wR)(),
-        o = (0, a.bG)([S.default], () => S.default.getCurrentUser()),
+        o = (0, a.bG)([N.default], () => N.default.getCurrentUser()),
         g =
             (t = o?.premiumType) === L.PremiumTypes.TIER_2
                 ? b.intl.string(b.t.jqO5Qn)
                 : null == t
                   ? b.intl.string(b.t.f2qjw5)
                   : b.intl.string(b.t.SblICW),
-        T = N.Ay.canUseCustomCallSounds(o);
+        p = S.Ay.canUseCustomCallSounds(o);
     return (0, i.jsxs)("div", {
         className: s()(U.Sp, { [U.BB]: (0, u.q)(l), [U.Zt]: null != r }),
         children: [
@@ -83,11 +83,11 @@ let R = r.memo(function (e) {
             (0, i.jsx)(E.E, { variant: "body-sm/normal", color: "none", className: U.h_, children: g }),
             (0, i.jsx)("div", {
                 className: U.lO,
-                children: T
+                children: p
                     ? (0, i.jsx)(f.$, {
                           size: "sm",
                           onClick: function () {
-                              ((0, m.openUserSettings)(p.WebUserSettings.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
+                              ((0, T.openUserSettings)(m.WebUserSettings.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
                           },
                           text: b.intl.string(b.t.RzWDqY),
                       })

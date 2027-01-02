@@ -3,16 +3,16 @@ var r = n(477900),
     l = n(582128),
     a = n(834730),
     i = n(289873),
-    o = n(285796),
-    s = n(256905),
+    s = n(285796),
+    o = n(256905),
     u = n(666476),
     c = n(287111),
     d = n(922329),
     f = n(466280),
     m = n(215380),
-    p = n(146587),
-    h = n(153171);
-function g(e, t, n, r) {
+    h = n(146587),
+    p = n(153171);
+function x(e, t, n, r) {
     let l = (0, c.GU)(e, t).length,
         a = n.map((e) => {
             let t = (0, f.Ft)(e),
@@ -46,15 +46,15 @@ n.d(
         FM: function (e) {
             let { projectId: t, surface: n, onUploadFile: r } = e,
                 a = (0, c.G)(t, n),
-                i = l.useCallback((e) => g(t, n, e, r), [t, n, r]),
-                o = (0, f.sm)(i),
-                s = l.useCallback((e) => (0, c.XR)(t, n, e), [t, n]),
+                i = l.useCallback((e) => x(t, n, e, r), [t, n, r]),
+                s = (0, f.sm)(i),
+                o = l.useCallback((e) => (0, c.XR)(t, n, e), [t, n]),
                 u = l.useCallback(() => (0, c.lc)(t, n), [t, n]);
             return {
                 drafts: a,
                 addFiles: i,
-                pasteFiles: o,
-                removeDraft: s,
+                pasteFiles: s,
+                removeDraft: o,
                 settled: a.every((e) => "ready" === e.status),
                 takeRefs: u,
             };
@@ -70,7 +70,7 @@ n.d(
                                 r >= 0
                                     ? n.map((e) => ({ type: "IMAGE", url: e.previewUrl, alt: e.name }))
                                     : [{ type: "IMAGE", url: t.previewUrl, alt: t.name }];
-                        (0, s.R)({
+                        (0, o.R)({
                             items: l,
                             startingIndex: Math.max(0, r),
                             shouldHideMediaOptions: !0,
@@ -83,7 +83,7 @@ n.d(
                 thumbSrc: t.previewUrl,
                 onOpen: null != t.previewUrl ? c : void 0,
                 openAriaLabel:
-                    null != t.previewUrl ? p.intl.formatToPlainString(m.default.GtNukg, { name: t.name }) : void 0,
+                    null != t.previewUrl ? h.intl.formatToPlainString(m.default.GtNukg, { name: t.name }) : void 0,
                 subText:
                     "error" === t.status
                         ? (0, r.jsx)(a.E, {
@@ -94,18 +94,18 @@ n.d(
                         : null,
                 children: [
                     "uploading" === t.status
-                        ? (0, r.jsx)(i.y, { type: i.t.SPINNING_CIRCLE_SIMPLE, className: h.Rk })
+                        ? (0, r.jsx)(i.y, { type: i.t.SPINNING_CIRCLE_SIMPLE, className: p.Rk })
                         : null,
                     (0, r.jsx)("button", {
                         type: "button",
-                        className: h.o1,
+                        className: p.o1,
                         onClick: () => u(t.localId),
-                        "aria-label": p.intl.string(m.default.Slam9g),
-                        children: (0, r.jsx)(o.CircleXIcon, { size: "xs", color: "currentColor" }),
+                        "aria-label": h.intl.string(m.default.Slam9g),
+                        children: (0, r.jsx)(s.CircleXIcon, { size: "xs", color: "currentColor" }),
                     }),
                 ],
             });
         },
-        gn: g,
+        gn: x,
     },
 );

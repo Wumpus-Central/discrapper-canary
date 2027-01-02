@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     dw: "stage_VZF5S0",
     PQ: "stagePhone_VZF5S0",
     hq: "lens_VZF5S0",

@@ -2,7 +2,7 @@ var r = n(477900),
     l = n(582128),
     a = n(503698),
     i = n.n(a),
-    o = n(495642);
+    s = n(495642);
 n.d(
     t,
     {},
@@ -20,7 +20,7 @@ n.d(
                     let e = setTimeout(() => a.current?.(), 2400);
                     return () => clearTimeout(e);
                 }, [n]),
-                (0, r.jsx)("span", { className: i()(o.hN, { [o.Oo]: n }), "aria-hidden": !0 })
+                (0, r.jsx)("span", { className: i()(s.hN, { [s.Oo]: n }), "aria-hidden": !0 })
             );
         },
     },

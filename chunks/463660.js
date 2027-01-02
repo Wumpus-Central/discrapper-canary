@@ -12,15 +12,15 @@ var r = n(52133),
     _ = n(664619),
     h = n(290798),
     f = n(513845),
-    E = n(392739),
-    g = n(573083),
-    T = n(855859),
-    C = n(869018);
-let S = new Map(),
-    R = new Set();
-function m(e, t) {
+    g = n(392739),
+    E = n(573083),
+    S = n(855859),
+    T = n(869018);
+let C = new Map(),
+    m = new Set();
+function R(e, t) {
     let n =
-        R.has(e) &&
+        m.has(e) &&
         (function (e, t) {
             let n = (0, d.KY)(e);
             if (null == n) return !1;
@@ -30,9 +30,9 @@ function m(e, t) {
                 return !1;
             }
         })(e, t)
-            ? (S.get(e)?.inFlight ?? 0) + 1
+            ? (C.get(e)?.inFlight ?? 0) + 1
             : 0;
-    (S.set(e, { order: t, inFlight: n }),
+    (C.set(e, { order: t, inFlight: n }),
         l.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: e, order: t }));
 }
 let A = new Map();
@@ -52,7 +52,7 @@ n.d(
             let { ticket: n, baseUrl: r } = await (0, o.BK)(e);
             return `${r}/agent/overlay-background?${new URLSearchParams({ ticket: n, v: t })}`;
         },
-        No: m,
+        No: R,
         Og: async function (e) {
             let t = await (0, u.h)(e, "/agent/overlay-background", { method: "DELETE" });
             if (!t.ok) throw Error(`overlay background reset failed (${t.status})`);
@@ -69,13 +69,13 @@ n.d(
                             build: n.build,
                             probe: n.probe,
                         }),
-                            !0 !== n.probe && n.spec?.mode === "widget" && (0, T.b)(e, "widget"));
+                            !0 !== n.probe && n.spec?.mode === "widget" && (0, S.b)(e, "widget"));
                         try {
                             r = await h.A.relayPreviewCapture(e, n.id, {
                                 probe: n.probe,
                                 spec: n.spec,
                                 build: n.build,
-                                onAccepted: async () => (t.sendCaptureAck(n.id, "accepted"), await (0, E.bm)(e, n.id)),
+                                onAccepted: async () => (t.sendCaptureAck(n.id, "accepted"), await (0, g.bm)(e, n.id)),
                                 resolveUploadUrl: () =>
                                     (async function (e) {
                                         let { ticket: t, baseUrl: n } = await (0, o.BK)(e);
@@ -109,7 +109,7 @@ n.d(
                                 e,
                                 n.id,
                                 n.request,
-                                async () => (t.sendControlAck(n.id, "accepted"), (await (0, E.bm)(e, n.id)) != null),
+                                async () => (t.sendControlAck(n.id, "accepted"), (await (0, g.bm)(e, n.id)) != null),
                                 (e) => t.sendControlAck(n.id, e),
                             );
                             (console.debug("[conjure] control relay answered", {
@@ -139,17 +139,17 @@ n.d(
             },
             control_claim(e, t) {
                 let { projectId: n } = t;
-                (0, E.n1)(n, e.id);
+                (0, g.n1)(n, e.id);
             },
             capture_claim(e, t) {
                 let { projectId: n } = t;
-                (0, E.n1)(n, e.id, e.upload_token);
+                (0, g.n1)(n, e.id, e.upload_token);
             },
             preview_operation(e, t) {
                 let { projectId: n } = t;
                 "begin" === e.phase
-                    ? ((0, f.T5)(n), (0, g.pF)(n, "tuning" === e.mode), h.A.beginPreviewOperation(n))
-                    : ((0, g.pF)(n, !1), h.A.endPreviewOperation(n));
+                    ? ((0, f.T5)(n), (0, E.pF)(n, "tuning" === e.mode), h.A.beginPreviewOperation(n))
+                    : ((0, E.pF)(n, !1), h.A.endPreviewOperation(n));
             },
             widget_refreshed() {
                 !(async function () {
@@ -171,15 +171,15 @@ n.d(
             },
             preview_surface_order(e, t) {
                 let { projectId: n } = t;
-                R.add(n);
-                let s = S.get(n);
+                m.add(n);
+                let s = C.get(n);
                 if (null != s) {
-                    if (0 === s.inFlight && !(0, r.v)(s.order, e.order)) return void m(n, s.order);
+                    if (0 === s.inFlight && !(0, r.v)(s.order, e.order)) return void R(n, s.order);
                     if (s.inFlight > 1) {
                         s.inFlight -= 1;
                         return;
                     }
-                    S.delete(n);
+                    C.delete(n);
                 }
                 l.h.dispatch({ type: "CONJURE_PREVIEW_SURFACE_ORDER_SET", projectId: n, order: e.order });
             },
@@ -208,7 +208,7 @@ n.d(
             return `${r}/agent/screenshots/${encodeURIComponent(t)}?${l}`;
         },
         d9: function () {
-            (S.clear(), R.clear());
+            (C.clear(), m.clear());
         },
         jb: function (e) {
             let t = (0, d.KY)(e);
@@ -227,8 +227,8 @@ n.d(
                   }));
         },
         q2: function (e) {
-            R.delete(e);
-            let t = S.get(e);
+            m.delete(e);
+            let t = C.get(e);
             null != t && (t.inFlight = 0);
         },
         uk: {
@@ -239,7 +239,7 @@ n.d(
             preview_app_published(e, t) {
                 let { projectId: n } = t,
                     r = p.Ay.getProject(n)?.preview_application_id;
-                null != r && ((0, _._b)(r).catch(() => void 0), !0 === e.has_activity && (0, C.V)(n, { known: !0 }));
+                null != r && ((0, _._b)(r).catch(() => void 0), !0 === e.has_activity && (0, T.V)(n, { known: !0 }));
             },
             preview_ready(e, t) {
                 let { projectId: n } = t;

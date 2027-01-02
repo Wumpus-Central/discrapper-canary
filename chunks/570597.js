@@ -1,23 +1,23 @@
-var n = l(146587);
-l.d(
-    t,
+var n = r(146587);
+r.d(
+    e,
     {},
     {
-        X: function (e, t) {
-            let l = t ?? e.length;
-            return 0 === l
+        X: function (t, e) {
+            let r = e ?? t.length;
+            return 0 === r
                 ? ""
-                : 1 === l
-                  ? n.intl.formatToPlainString(n.t["8s9z8P"], { first: e[0] })
-                  : 2 === l
-                    ? n.intl.formatToPlainString(n.t["i0K/dw"], { first: e[0], second: e[1] })
-                    : 3 === l
-                      ? n.intl.formatToPlainString(n.t["/KSOKY"], { first: e[0], second: e[1], third: e[2] })
+                : 1 === r
+                  ? n.intl.formatToPlainString(n.t["8s9z8P"], { first: t[0] })
+                  : 2 === r
+                    ? n.intl.formatToPlainString(n.t["i0K/dw"], { first: t[0], second: t[1] })
+                    : 3 === r
+                      ? n.intl.formatToPlainString(n.t["/KSOKY"], { first: t[0], second: t[1], third: t[2] })
                       : n.intl.formatToPlainString(n.t.xpU76u, {
-                            first: e[0],
-                            second: e[1],
-                            third: e[2],
-                            count: l - 3,
+                            first: t[0],
+                            second: t[1],
+                            third: t[2],
+                            count: r - 3,
                         });
         },
     },

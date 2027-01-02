@@ -25,30 +25,30 @@ function C(e) {
         E = (0, d.vM)(t);
     if (null == E) return null;
     let f = (0, s.Kj)(r),
-        { name: g, rarity: T } = E,
-        { color: p } = (0, d.ag)(T),
-        m = (0, l.M)(C) ? _ : A,
-        S = (f.size - f.offset - 2 * f.stroke) * 0.8,
-        N = f.size - f.stroke,
-        I = { width: 0.4 * S, height: 0.4 * S },
+        { name: g, rarity: p } = E,
+        { color: m } = (0, d.ag)(p),
+        T = (0, l.M)(C) ? _ : A,
+        N = (f.size - f.offset - 2 * f.stroke) * 0.8,
+        S = f.size - f.stroke,
+        I = { width: 0.4 * N, height: 0.4 * N },
         O = { width: I.width + 1, height: I.height + 1, right: f.stroke + 1, bottom: f.stroke + 1, padding: 0 };
     return (0, i.jsxs)("div", {
         className: h.kL,
-        style: { width: N, height: N, padding: f.stroke },
+        style: { width: S, height: S, padding: f.stroke },
         "aria-label": `${g() ?? ""}`,
         children: [
             (0, i.jsx)("div", {
                 className: h.r5,
-                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? p : m.trophy, width: S, height: S }),
+                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? m : T.trophy, width: N, height: N }),
             }),
             !n &&
                 (0, i.jsx)("div", {
                     className: h.dq,
                     style: O,
-                    children: (0, i.jsx)(o.LockIcon, { size: "custom", color: m.locked, ...I }),
+                    children: (0, i.jsx)(o.LockIcon, { size: "custom", color: T.locked, ...I }),
                 }),
             n &&
-                T === d.md.LEGENDARY &&
+                p === d.md.LEGENDARY &&
                 (0, i.jsx)("div", { className: h.dq, style: O, children: (0, i.jsx)(u.A, { className: h.ox, ...I }) }),
         ],
     });

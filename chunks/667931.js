@@ -62,7 +62,7 @@ function h(e) {
 function f(e, t) {
     return t.end ?? e.as_of;
 }
-function E(e, t, n, r) {
+function g(e, t, n, r) {
     let l = t
             .map((t) => [Math.max(t.start, n), Math.min(f(e, t), r)])
             .filter((e) => {
@@ -114,12 +114,12 @@ n.d(
             let o = (function l(a, o, d, u) {
                     let p = a[0],
                         h = Math.min(...a.map((e) => e.start)),
-                        g = Math.max(...a.map((t) => f(e, t))),
-                        T = a.map((t) => f(e, t) - t.start),
-                        C = 1 === a.length ? (n.get(p.id) ?? []) : [],
-                        S = null == p.requestTiming ? C : C.flatMap(s),
-                        R = 1 === a.length && null != p.marker,
-                        m = R && null != e.ended_at && "end" === p.marker,
+                        E = Math.max(...a.map((t) => f(e, t))),
+                        S = a.map((t) => f(e, t) - t.start),
+                        T = 1 === a.length ? (n.get(p.id) ?? []) : [],
+                        C = null == p.requestTiming ? T : T.flatMap(s),
+                        m = 1 === a.length && null != p.marker,
+                        R = m && null != e.ended_at && "end" === p.marker,
                         A = null != e.ended_at && h >= e.ended_at,
                         { service: O, operation: y } = c(p),
                         N = t.categorize(p, O),
@@ -129,10 +129,10 @@ n.d(
                             span: p,
                             count: a.length,
                             start: h,
-                            end: g,
-                            totalMs: T.reduce((e, t) => e + t, 0),
-                            maxMs: Math.max(...T),
-                            selfMs: g - h - E(e, S, h, g),
+                            end: E,
+                            totalMs: S.reduce((e, t) => e + t, 0),
+                            maxMs: Math.max(...S),
+                            selfMs: E - h - g(e, C, h, E),
                             running: null == p.end,
                             failed: null != p.error,
                             parallel: a.some((t) =>
@@ -144,29 +144,29 @@ n.d(
                                     );
                                 }),
                             ),
-                            outlivedParent: g > u && !A,
+                            outlivedParent: E > u && !A,
                             service: O,
                             operation: y,
                             category: N,
                             colorSlot: (0, r.bF)(t, N),
                             significant: !1,
-                            marker: R,
-                            endMark: m,
+                            marker: m,
+                            endMark: R,
                             children: [],
                             descendants: 0,
                         },
                         w = new Map();
-                    for (let e of S) i(e) && w.set(_(e), (w.get(_(e)) ?? 0) + 1);
+                    for (let e of C) i(e) && w.set(_(e), (w.get(_(e)) ?? 0) + 1);
                     let v = new Set(),
-                        b = U.marker ? 1 / 0 : g;
-                    for (let e of S) {
+                        b = U.marker ? 1 / 0 : E;
+                    for (let e of C) {
                         let t = _(e);
                         if (i(e) && (w.get(t) ?? 0) >= 4) {
                             if (v.has(t)) continue;
                             v.add(t);
-                            let e = S.filter((e) => i(e) && _(e) === t);
-                            U.children.push(l(e, o + 1, S, b));
-                        } else U.children.push(l([e], o + 1, S, b));
+                            let e = C.filter((e) => i(e) && _(e) === t);
+                            U.children.push(l(e, o + 1, C, b));
+                        } else U.children.push(l([e], o + 1, C, b));
                     }
                     return ((U.descendants = U.children.reduce((e, t) => e + t.count + t.descendants, 0)), U);
                 })([a], 0, [], 1 / 0),
@@ -198,7 +198,7 @@ n.d(
             let s = new Map(
                 e.spans.map((t) => {
                     let [r, s] = l(t);
-                    return [t.id, s - r - E(e, n.get(t.id) ?? [], r, s)];
+                    return [t.id, s - r - g(e, n.get(t.id) ?? [], r, s)];
                 }),
             );
             if (null != t)

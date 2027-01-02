@@ -1,7 +1,7 @@
 var i = n(477900),
     r = n(196765),
-    s = n(855986),
-    a = n(111162),
+    a = n(855986),
+    s = n(111162),
     l = n(779016);
 let o = (0, r.v)((e) => ({
     horizontalSpacing: 4,
@@ -18,7 +18,7 @@ n.d(
     {},
     {
         C: function () {
-            let e = (0, s.bG)([a.default], () => a.default.layoutDebuggingEnabled),
+            let e = (0, a.bG)([s.default], () => s.default.layoutDebuggingEnabled),
                 { horizontalSpacing: t, verticalSpacing: n } = o();
             if (e) {
                 let e = { "--custom-grid-horizontal-spacing": `${t}px`, "--custom-grid-vertical-spacing": `${n}px` };

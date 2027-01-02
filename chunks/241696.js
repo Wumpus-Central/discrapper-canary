@@ -3,8 +3,8 @@ var l = n(73153),
     i = n(456006),
     a = n(91242),
     s = n(567245),
-    u = n(165610),
-    o = n(652215),
+    o = n(165610),
+    u = n(652215),
     c = n(5867);
 n.d(
     t,
@@ -14,9 +14,9 @@ n.d(
             let t = a.A.getFrame(e);
             if (null == t) return;
             let n = (0, i.getPendingExplicitRefresh)(e),
-                d = null != n && (0, u.x1)(t) ? t.data.proxyTicketRequestId : null;
+                d = null != n && (0, o.x1)(t) ? t.data.proxyTicketRequestId : null;
             await (0, r.A)({
-                windowKey: o.MLl.ACTIVITY_POPOUT,
+                windowKey: u.MLl.ACTIVITY_POPOUT,
                 openWindow: () => l.h.dispatch({ type: "ACTIVITY_POPOUT_WINDOW_OPEN" }),
                 onWindowOpened: () => {
                     ((0, i.promoteFrame)(e), (0, i.updateFramePanelMode)(e, c.Gd.ACTIVITY_POPOUT_WINDOW));

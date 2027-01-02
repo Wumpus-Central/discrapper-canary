@@ -3,16 +3,16 @@ var l = n(477900),
     i = n(404938),
     a = n(150934),
     s = n(192308),
-    u = n(817281),
-    o = n(964404),
+    o = n(817281),
+    u = n(964404),
     c = n(146587);
 function d(e) {
     let { onConfirm: t, onCancel: n, ...s } = e,
-        [o, d] = r.useState(!1);
+        [u, d] = r.useState(!1);
     return (
         r.useEffect(() => {
-            u.Ay.updatedUnsyncedSettings({ disableEmbeddedActivityPopOutAlert: o });
-        }, [o]),
+            o.Ay.updatedUnsyncedSettings({ disableEmbeddedActivityPopOutAlert: u });
+        }, [u]),
         (0, l.jsx)(i.a, {
             ...s,
             size: "md",
@@ -34,7 +34,7 @@ function d(e) {
                     variant: "primary",
                 },
             ],
-            actionBarInput: (0, l.jsx)(a.S, { checked: o, onChange: (e) => d(e), label: c.intl.string(c.t.wGAwOS) }),
+            actionBarInput: (0, l.jsx)(a.S, { checked: u, onChange: (e) => d(e), label: c.intl.string(c.t.wGAwOS) }),
         })
     );
 }
@@ -44,7 +44,7 @@ n.d(
     {
         A: function (e) {
             let { onConfirm: t, onCancel: n, usesPopoutContext: r = !1 } = e;
-            o.Ay.disableEmbeddedActivityPopOutAlert
+            u.Ay.disableEmbeddedActivityPopOutAlert
                 ? t()
                 : (0, s.qf)((e) => (0, l.jsx)(d, { ...e, onConfirm: t, onCancel: n }), {}, r ? "popout" : void 0);
         },

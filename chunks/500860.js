@@ -27,7 +27,7 @@ function g() {
         t = null != A && A !== e;
     return (t && f(), (A = e), t);
 }
-function T() {
+function p() {
     let e = a.default.getCurrentUser();
     if (e?.labs == null) return !1;
     let t = e.labs,
@@ -39,7 +39,7 @@ function T() {
         );
     return Object.keys(n).length !== Object.keys(h.onSince).length && ((h = { ...h, onSince: n }), !0);
 }
-class p extends i.Ay.PersistedStore {
+class m extends i.Ay.PersistedStore {
     static displayName = "LabsFeedbackStore";
     static persistKey = "LabsFeedbackStore";
     initialize(e) {
@@ -48,7 +48,7 @@ class p extends i.Ay.PersistedStore {
             (C = null),
             (A = a.default.getCurrentUser()?.id ?? null),
             (h = null != e ? { ...d, ...e } : d),
-            T());
+            p());
     }
     getState() {
         return h;
@@ -60,16 +60,16 @@ class p extends i.Ay.PersistedStore {
         return C;
     }
 }
-let m = new p(r.h, {
+let T = new m(r.h, {
     LOGOUT: f,
     CONNECTION_OPEN: function () {
         let e = g();
-        return T() || e;
+        return p() || e;
     },
     CURRENT_USER_UPDATE: function (e) {
         let { user: t } = e,
             n = g();
-        return null == t.labs ? n : T() || n;
+        return null == t.labs ? n : p() || n;
     },
     DISCORD_LABS_SET_ENABLED_START: function (e) {
         let { requestId: t, labId: n, enabled: i } = e,
@@ -109,4 +109,4 @@ let m = new p(r.h, {
         return ((C = Date.now()), !1);
     },
 });
-n.d(t, {}, { A: m });
+n.d(t, {}, { A: T });

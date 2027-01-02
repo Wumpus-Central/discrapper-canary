@@ -19,11 +19,11 @@ let h = [],
     E = 0,
     f = null,
     g = null,
-    T = {},
     p = {},
-    m = null,
-    S = new s.A(5e3, 3e5),
-    N = 0;
+    m = {},
+    T = null,
+    N = new s.A(5e3, 3e5),
+    S = 0;
 function I(e) {
     return c.default.getCurrentUser()?.labs?.[e]?.enabled === !0;
 }
@@ -36,11 +36,11 @@ function O(e, t) {
     );
 }
 function L(e) {
-    let t = Object.keys(p).filter((t) => null == T[t] && e(t));
-    return 0 !== t.length && ((p = t.reduce(O, p)), !0);
+    let t = Object.keys(m).filter((t) => null == p[t] && e(t));
+    return 0 !== t.length && ((m = t.reduce(O, m)), !0);
 }
 function b() {
-    return L((e) => I(e) === p[e]);
+    return L((e) => I(e) === m[e]);
 }
 function U() {
     let e = Object.fromEntries(
@@ -49,8 +49,8 @@ function U() {
                 return [t, !0 === n.enabled];
             }),
         ),
-        t = null == m || !l()(e, m);
-    return ((m = e), t);
+        t = null == T || !l()(e, T);
+    return ((T = e), t);
 }
 class v extends a.Ay.Store {
     isCurrentLabsRequest(e) {
@@ -75,13 +75,13 @@ class v extends a.Ay.Store {
         return E;
     }
     shouldFetchAvailableLabIds() {
-        return 0 === E || (3 === E && Date.now() >= N);
+        return 0 === E || (3 === E && Date.now() >= S);
     }
     isLabEnabled(e) {
-        return p[e] ?? I(e);
+        return m[e] ?? I(e);
     }
     isLabUpdating(e) {
-        return null != T[e];
+        return null != p[e];
     }
 }
 let x = new v(o.h, {
@@ -106,26 +106,26 @@ let x = new v(o.h, {
     DISCORD_LABS_AVAILABLE_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n } = e;
         if (t !== g) return !1;
-        ((C = n.filter(u.ZK)), (E = 2), S.succeed());
+        ((C = n.filter(u.ZK)), (E = 2), N.succeed());
     },
     DISCORD_LABS_AVAILABLE_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
         if (t !== g) return !1;
-        ((E = 3), (N = Date.now() + S.fail()));
+        ((E = 3), (S = Date.now() + N.fail()));
     },
     DISCORD_LABS_SET_ENABLED_START: function (e) {
         let { requestId: t, labId: n, enabled: i } = e;
-        ((p = { ...p, [n]: i }), (T = { ...T, [n]: t }));
+        ((m = { ...m, [n]: i }), (p = { ...p, [n]: t }));
     },
     DISCORD_LABS_SET_ENABLED_SUCCESS: function (e) {
         let { requestId: t, labId: n } = e;
-        if (T[n] !== t) return !1;
-        ((T = O(T, n)), b());
+        if (p[n] !== t) return !1;
+        ((p = O(p, n)), b());
     },
     DISCORD_LABS_SET_ENABLED_FAILURE: function (e) {
         let { requestId: t, labId: n } = e;
-        if (T[n] !== t) return !1;
-        ((T = O(T, n)), (p = O(p, n)));
+        if (p[n] !== t) return !1;
+        ((p = O(p, n)), (m = O(m, n)));
     },
     CURRENT_USER_UPDATE: function () {
         let e = U(),
@@ -145,11 +145,11 @@ let x = new v(o.h, {
             (E = 0),
             (f = null),
             (g = null),
-            (T = {}),
             (p = {}),
-            (m = null),
-            S.succeed(),
-            (N = 0));
+            (m = {}),
+            (T = null),
+            N.succeed(),
+            (S = 0));
     },
 });
 n.d(t, {}, { A: x, e: d });

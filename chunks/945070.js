@@ -79,8 +79,8 @@ function G(e) {
         })(t),
         [G, W] = o.useState(!1),
         {
-            running: M,
-            progress: P,
+            running: P,
+            progress: M,
             summary: F,
             startImport: O,
             cancelImport: Q,
@@ -339,12 +339,12 @@ function G(e) {
         onClose: q,
         title: "Import archived threads",
         actions: [
-            { text: M ? "Cancel import" : "Close", variant: "secondary", onClick: M ? Q : q },
+            { text: P ? "Cancel import" : "Close", variant: "secondary", onClick: P ? Q : q },
             {
                 text: "Import archived threads",
                 variant: "primary",
-                disabled: M || null == w,
-                loading: M,
+                disabled: P || null == w,
+                loading: P,
                 onClick: () => O(w, G),
             },
         ],
@@ -366,15 +366,15 @@ function G(e) {
                         e === N ? (0, u.A)(T) : T(e);
                     },
                     options: [...d, { id: N, value: N, label: "Add channel\u2026", leading: _.PlusSmallIcon }],
-                    disabled: M,
+                    disabled: P,
                 }),
                 (0, r.jsx)(c.S, {
                     checked: G,
-                    disabled: M,
+                    disabled: P,
                     onChange: W,
                     label: "Also re-scan imported threads' history",
                 }),
-                null != P && (0, r.jsx)(S, { progress: P, summary: F }),
+                null != M && (0, r.jsx)(S, { progress: M, summary: F }),
             ],
         }),
     });

@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     WM: "facepile_bHhJGl",
     g3: "sizeSm_bHhJGl",
     h$: "avatarItem_bHhJGl",

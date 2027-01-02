@@ -23,10 +23,10 @@ async function w(e, t, n) {
         return (h.warn(t, { projectId: e, err: n }), !1);
     }
 }
-function y(e, t) {
+function p(e, t) {
     return w(e, "scope migration message failed", (n) => (0, a.so)(e, t, n));
 }
-function p(e, t) {
+function y(e, t) {
     let n = (0, d.uy)(e, s.A.getPublishStatus(e.id)?.publishState)
         ? (function (e) {
               let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
@@ -39,17 +39,17 @@ function p(e, t) {
 ${r}`;
           })(t)
         : m.intl.string(T[t]);
-    (0, c.E8)(e.id, y(e.id, n));
+    (0, c.E8)(e.id, p(e.id, n));
 }
 n.d(
     t,
     {},
     {
         Ay: function (e, t) {
-            ((0, o.A)(e), p(e, t));
+            ((0, o.A)(e), y(e, t));
         },
-        KA: y,
-        Lj: p,
+        KA: p,
+        Lj: y,
         cb: function (e, t, n) {
             return w(e, "copy conversion message failed", (r) =>
                 (0, a.KN)(e, { changes: t, fallbackContent: n, nonce: r }),

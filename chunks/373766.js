@@ -3,18 +3,18 @@ var l = n(855986),
     i = n(734057),
     a = n(217366),
     s = n(260498),
-    u = n(426035),
-    o = n(827813);
+    o = n(426035),
+    u = n(827813);
 n.d(
     t,
     {},
     {
         YM: function () {
             let e = new Set();
-            for (let t of o.A.getPinnedProjectIds()) {
+            for (let t of u.A.getPinnedProjectIds()) {
                 let n = (function (e) {
                     if (null == e || "user" !== e.install_scope) return null;
-                    let t = (0, u.Du)(e);
+                    let t = (0, o.Du)(e);
                     return i.A.getDMFromUserId(t) ?? null;
                 })(s.Ay.getProject(t));
                 null != n && e.add(n);
