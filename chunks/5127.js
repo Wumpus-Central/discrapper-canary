@@ -9,9 +9,8 @@ _.exports = {
     UO: "newProject__xoAVS",
     Xw: "navRowSelected__xoAVS",
     DW: "navIcon__xoAVS",
-    uW: "section__xoAVS",
+    V0: "sections__xoAVS",
     yF: "divider__xoAVS",
-    bQ: "serverIcon__xoAVS",
     jP: "showMore__xoAVS",
     WD: "listEmpty__xoAVS",
 };

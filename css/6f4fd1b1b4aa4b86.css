@@ -117,4 +117,24 @@
     text-align: center
 }
 
-/*# sourceMappingURL=640bdf4718d16000.css.map*/
+.sections_junHV- {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16)
+}
+
+.icon_junHV- {
+    border-radius: var(--radius-xs);
+    flex: 0 0 auto
+}
+
+.iconSlot_junHV- {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    height: var(--space-20);
+    justify-content: center;
+    width: var(--space-20)
+}
+
+/*# sourceMappingURL=6f4fd1b1b4aa4b86.css.map*/

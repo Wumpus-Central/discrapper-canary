@@ -1,31 +1,10 @@
 .sections_kSeRZA {
     --custom-conjure-project-row-radius: var(--radius-md);
-    --custom-conjure-project-row-hover-background: var(--background-surface-higher);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-16)
+    --custom-conjure-project-row-hover-background: var(--background-surface-higher)
 }
 
 .lightTheme_kSeRZA {
     --custom-conjure-project-row-hover-background: var(--background-mod-muted)
-}
-
-.icon_kSeRZA {
-    border-radius: var(--radius-xs);
-    flex: 0 0 auto
-}
-
-.iconSlot_kSeRZA {
-    align-items: center;
-    display: flex;
-    flex: 0 0 auto;
-    height: var(--space-20);
-    justify-content: center;
-    width: var(--space-20)
-}
-
-.subsection_kSeRZA {
-    margin-top: var(--space-4)
 }
 
 .searchEmpty_kSeRZA {
@@ -150,4 +129,4 @@
     padding: var(--space-8)
 }
 
-/*# sourceMappingURL=9a77e296e4a4ea63.css.map*/
+/*# sourceMappingURL=a135b6599373d59c.css.map*/
