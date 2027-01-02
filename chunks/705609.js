@@ -4,5 +4,4 @@ o.exports = {
     Io: "pill_KUyZhJ",
     fR: "barSolid_KUyZhJ",
     RL: "iconGroup_KUyZhJ",
-    yF: "divider_KUyZhJ",
 };

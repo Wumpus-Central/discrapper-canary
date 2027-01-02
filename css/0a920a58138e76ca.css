@@ -88,7 +88,7 @@
 
 .actions_KUyZhJ {
     flex-shrink: 0;
-    gap: var(--space-8)
+    gap: var(--space-12)
 }
 
 .pill_KUyZhJ {
@@ -126,11 +126,4 @@
     gap: var(--space-4)
 }
 
-.divider_KUyZhJ {
-    background: var(--border-subtle);
-    flex: 0 0 auto;
-    height: var(--space-16);
-    width: 1px
-}
-
-/*# sourceMappingURL=15148da8b0db9151.css.map*/
+/*# sourceMappingURL=0a920a58138e76ca.css.map*/

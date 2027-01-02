@@ -21948,7 +21948,6 @@ function xQ(e) {
                       className: K ? xV.RL : xV.Io,
                       children: [
                           ew ? W : null,
-                          ey,
                           null != eg
                               ? (0, o.jsx)(xY, {
                                     icon: eg.muted ? xv.VoiceXIcon : lb.VoiceNormalIcon,
@@ -21969,9 +21968,10 @@ function xQ(e) {
                                     poppedOut: q,
                                 })
                               : null,
+                          ey,
                           eC
                               ? (0, o.jsx)(xY, {
-                                    icon: D ? ti.PlayIcon : ox.StopIcon,
+                                    icon: D ? ti.PlayIcon : cW.CircleXIcon,
                                     label: eS,
                                     disabled: !D && (U || ed),
                                     onClick: F,
@@ -22005,7 +22005,6 @@ function xQ(e) {
                         solid: K,
                     }),
                     eb,
-                    K && null != eb && null != eN ? (0, o.jsx)("div", { className: xV.yF, "aria-hidden": !0 }) : null,
                     eN,
                 ],
             }),
