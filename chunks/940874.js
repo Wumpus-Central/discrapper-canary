@@ -62,7 +62,8 @@ n.d(
                             id: e.id,
                             activeTurnId: e.active_turn_id,
                             disposition: e.disposition,
-                            ...(null != e.queue_reply ? { queueReply: e.queue_reply } : {}),
+                            ...(!0 === e.held ? { held: !0 } : {}),
+                            ...(null != e.ts ? { timestamp: e.ts } : {}),
                         }));
             },
             setup_request_canceled(e, t) {

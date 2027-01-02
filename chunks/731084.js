@@ -1,106 +1,109 @@
-var l = n(242779),
-    i = n(215380),
-    r = n(146587);
-let a = [i.default["AX+5lk"], i.default.VAU6A7, i.default["1emysd"], i.default.EXHX3L, i.default.ChslmX];
+var a = e(242779),
+    i = e(215380),
+    l = e(146587);
+let r = [i.default["AX+5lk"], i.default.VAU6A7, i.default["1emysd"], i.default.EXHX3L, i.default.ChslmX];
 function u(t) {
     return (
-        t === r.intl.string(i.default.xCdlEF) ||
-        t === r.intl.string(i.default["igiq+L"]) ||
-        t === r.intl.string(i.default.Rhx0rn) ||
-        t === r.intl.string(i.default.ygxMYI)
+        t === l.intl.string(i.default.xCdlEF) ||
+        t === l.intl.string(i.default["igiq+L"]) ||
+        t === l.intl.string(i.default.Rhx0rn) ||
+        t === l.intl.string(i.default.ygxMYI)
     );
 }
-function o(t) {
+function c(t) {
     let {
-            activity: e,
-            compacting: n = !1,
+            activity: n,
+            stopping: e = !1,
+            compacting: a = !1,
             retry: l = null,
-            saving: r = !1,
-            restoring: u = !1,
+            saving: u = !1,
+            restoring: c = !1,
             remixing: o = !1,
-            recalling: d = !1,
-            controlling: c = !1,
-            publishPending: s = !1,
-            publishing: f = !1,
-            publishAdds: p = !1,
+            recalling: s = !1,
+            controlling: f = !1,
+            publishPending: d = !1,
+            publishing: p = !1,
+            publishAdds: g = !1,
         } = t,
-        g = null != e && "end" !== e.phase;
-    return c
-        ? i.default["1jqaAc"]
-        : s
-          ? p
-              ? i.default["igiq+L"]
-              : i.default.xCdlEF
-          : f
-            ? p
-                ? i.default.ygxMYI
-                : i.default.Rhx0rn
-            : u
-              ? i.default.M4KI5F
-              : o
-                ? i.default.j8tmjK
-                : d
-                  ? a[0]
-                  : r
-                    ? i.default.mKK6wB
-                    : null != l
-                      ? i.default.rOmyii
-                      : n
-                        ? i.default.xnCAaP
-                        : g
-                          ? i.default.izrt52
-                          : i.default.L9EDub;
+        m = null != n && "end" !== n.phase;
+    return e
+        ? i.default.NiqQKa
+        : f
+          ? i.default["1jqaAc"]
+          : d
+            ? g
+                ? i.default["igiq+L"]
+                : i.default.xCdlEF
+            : p
+              ? g
+                  ? i.default.ygxMYI
+                  : i.default.Rhx0rn
+              : c
+                ? i.default.M4KI5F
+                : o
+                  ? i.default.j8tmjK
+                  : s
+                    ? r[0]
+                    : u
+                      ? i.default.mKK6wB
+                      : null != l
+                        ? i.default.rOmyii
+                        : a
+                          ? i.default.xnCAaP
+                          : m
+                            ? i.default.izrt52
+                            : i.default.L9EDub;
 }
-function d(t, e) {
-    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : performance.now();
+function o(t, n) {
+    let e = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : performance.now();
     if (t === i.default.rOmyii) {
-        let l,
-            a = e?.attempt ?? 1,
-            u = null != e ? ((l = Math.min(e.backoffMs, e.retryAt - n)) > 0 ? Math.ceil(l / 1e3) : 0) : 0;
+        let a,
+            r = n?.attempt ?? 1,
+            u = null != n ? ((a = Math.min(n.backoffMs, n.retryAt - e)) > 0 ? Math.ceil(a / 1e3) : 0) : 0;
         return u > 0
-            ? r.intl.formatToPlainString(t, { attempt: a, seconds: u })
-            : r.intl.formatToPlainString(i.default.QCyJyp, { attempt: a });
+            ? l.intl.formatToPlainString(t, { attempt: r, seconds: u })
+            : l.intl.formatToPlainString(i.default.QCyJyp, { attempt: r });
     }
-    return r.intl.string(t);
+    return l.intl.string(t);
 }
-n.d(
-    e,
+e.d(
+    n,
     {},
     {
         Db: function (t) {
             switch (t) {
                 case "connecting":
-                    return r.intl.string(i.default["ECl+Dx"]);
+                    return l.intl.string(i.default["ECl+Dx"]);
                 case "closed":
-                    return r.intl.string(i.default.mQZSp1);
+                    return l.intl.string(i.default.mQZSp1);
                 case "failed":
-                    return r.intl.string(i.default.xzJSZ6);
+                    return l.intl.string(i.default.xzJSZ6);
             }
         },
-        Dy: function (t, e) {
-            return d(o(t), t.retry, e);
+        Dy: function (t, n) {
+            return o(c(t), t.retry, n);
         },
-        E4: function (t, e) {
-            return u(t) !== u(e);
+        E4: function (t, n) {
+            return u(t) !== u(n);
         },
         E8: function (t) {
-            return a.some((e) => r.intl.string(e) === t);
+            return r.some((n) => l.intl.string(n) === t);
         },
         FC: function (t) {
-            return r.intl.formatToPlainString(i.default.KlMGai, { attempt: t.attempt });
+            return l.intl.formatToPlainString(i.default.KlMGai, { attempt: t.attempt });
         },
         Ov: function (t) {
-            return r.intl.string(a[t % a.length]);
+            return l.intl.string(r[t % r.length]);
         },
-        e5: d,
-        kx: a,
+        e5: o,
+        kx: r,
         uc: function (t) {
-            let e = (0, l.a7)(t.cost_usd);
+            let n = (0, a.a7)(t.cost_usd);
             return {
-                text: r.intl.formatToPlainString(i.default.gMuw5d, { mp: e.toLocaleString() }),
-                aria: r.intl.formatToPlainString(i.default.Z4LvGa, { mp: e, turns: t.turns }),
+                text: l.intl.formatToPlainString(i.default.gMuw5d, { mp: n.toLocaleString() }),
+                aria: l.intl.formatToPlainString(i.default.Z4LvGa, { mp: n, turns: t.turns }),
             };
         },
-        xu: o,
+        xu: c,
     },
 );

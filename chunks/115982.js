@@ -68,11 +68,19 @@ function c(e) {
             if (null == i) {
                 a++;
                 let r = e ?? a;
-                ((n[s] = r), (i = { type: "message", key: `message-${s}`, segment: r, content: o }), t.push(i));
-            } else i.content = o;
+                ((n[s] = r),
+                    (i = {
+                        type: "message",
+                        key: `message-${s}`,
+                        segment: r,
+                        content: o,
+                        ...(null != l.ts ? { ts: l.ts } : {}),
+                    }),
+                    t.push(i));
+            } else ((i.content = o), null != l.ts && (null == i.ts || !0 === l.message_finished) && (i.ts = l.ts));
             i.inReplyTo = l.in_reply_to;
         }
-        !0 === l.message_finished && (i = null);
+        !0 === l.message_finished && (null != i && null != l.ts && (i.ts = l.ts), (i = null));
     }
     return { items: t, segmentOf: n };
 }

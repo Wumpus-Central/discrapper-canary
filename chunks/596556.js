@@ -1,6 +1,6 @@
 (n.d(t, {
     Bn: () => eO,
-    Ay: () => eU,
+    Ay: () => eN,
     ensureConnection: () => eu,
     fu: () => eh,
     P6: () => eE,
@@ -35,8 +35,8 @@ var r = n(158390),
     A = n(51906),
     O = n(233470),
     y = n(962998),
-    N = n(991238),
-    U = n(416473),
+    U = n(991238),
+    N = n(416473),
     w = n(525530),
     v = n(743082),
     b = n(385081),
@@ -189,11 +189,11 @@ function z(e, t) {
             attachments: i,
         }));
 }
-function V(e, t, n) {
+function Q(e, t, n) {
     let r = t.pendingSends;
     for (let l of ((t.pendingSends = []), r)) (l.appended || z(e, l), (0, u.Gu)(e, n));
 }
-let Q = {
+let V = {
         ...{
             active_users(e, t) {
                 let { projectId: n } = t;
@@ -210,8 +210,8 @@ let Q = {
         ...m.VY,
         ...S.G,
         ...y.qy,
-        ...N.Wh,
-        ...U.Rd,
+        ...U.Wh,
+        ...N.Rd,
         ...w.ow,
         ...v.WO,
     },
@@ -282,8 +282,8 @@ function et(e, t, n) {
 function en(e, t) {
     (t.heartbeat.stop(),
     (0, y.Mz)(e, "Connection closed before your app finished adding or updating"),
-    (0, U.Fc)(e),
-    (0, N.yv)(e),
+    (0, N.Fc)(e),
+    (0, U.yv)(e),
     (0, y.BC)(e, "Connection closed before the draft arrived"),
     (0, y.Nc)(e),
     (0, C.RP)(e),
@@ -291,7 +291,7 @@ function en(e, t) {
         ? K(e, "closed")
         : t.helloSeen
           ? ((t.reconnectPending = !0), K(e, "connecting"), t.backoff.fail(() => er(e)))
-          : (V(e, t, "Connection closed before the message was sent"), K(e, "closed"), (t.pendingModelSettings = null));
+          : (Q(e, t, "Connection closed before the message was sent"), K(e, "closed"), (t.pendingModelSettings = null));
 }
 function er(e) {
     let t = B.get(e);
@@ -403,6 +403,9 @@ function er(e) {
                                             ...(i.length > 0 ? { preserveOptimisticIds: i } : {}),
                                         }),
                                             void 0 !== r.active_turn_id && et(t, n, r.active_turn_id),
+                                            null != r.active_turn_id &&
+                                                !0 === r.active_turn_stopped &&
+                                                s.h.dispatch({ type: "CONJURE_CHAT_STOP_REQUESTED", projectId: t }),
                                             n.turnReleaseSupported &&
                                                 null != r.active_turn_id &&
                                                 !0 !== r.active_turn_stopped &&
@@ -481,7 +484,8 @@ function er(e) {
                                                             turnId: e.turn_id,
                                                             patch: { kind: "plan_implemented" },
                                                         }));
-                                                let t = Y.delete(r) && "cancelled" === e.result;
+                                                let t =
+                                                    (Y.delete(r) || !0 === e.interrupted) && "cancelled" === e.result;
                                                 s.h.dispatch({
                                                     type: "CONJURE_CHAT_TURN_FINISHED",
                                                     projectId: r,
@@ -498,19 +502,7 @@ function er(e) {
                                             null != l ? l(e, t) : Object.hasOwn(J, e.kind) && (0, u.OA)(r, e);
                                         })(r, l, n.turnReleaseSupported);
                                         let e = r.turn_id;
-                                        if (
-                                            ("turn_result" === r.kind &&
-                                                "cancelled" !== r.result &&
-                                                null != e &&
-                                                n.turnReleaseSupported &&
-                                                s.h.dispatch({
-                                                    type: "CONJURE_CHAT_TURN_FINISHING",
-                                                    projectId: t,
-                                                    turnId: e,
-                                                }),
-                                            void 0 === n.runningTurnId || null == e || "retry" === r.kind)
-                                        )
-                                            return;
+                                        if (void 0 === n.runningTurnId || null == e || "retry" === r.kind) return;
                                         "turn_result" === r.kind
                                             ? (n.endedTurnIds.add(e), e === n.runningTurnId && et(t, n, null))
                                             : e === n.runningTurnId || n.endedTurnIds.has(e) || et(t, n, e);
@@ -518,7 +510,11 @@ function er(e) {
                                     }
                                     default:
                                         ("turn_released" === r.type && r.turn_id === n.runningTurnId && et(t, n, null),
-                                            (Q[r.type] ?? Q.log)?.(r, l));
+                                            (V[r.type] ?? V.log)?.(r, l),
+                                            "message_disposition" !== r.type ||
+                                                !0 !== r.held ||
+                                                d.A.isStopping(t) ||
+                                                Y.delete(t));
                                 }
                             })(e, t, n));
                     },
@@ -532,14 +528,14 @@ function er(e) {
                 if ((console.error("[conjure] ws open failed", l), t.disposed)) return;
                 let r = l?.status === 403;
                 ((t.accessRefusedUserId = r ? n : null),
-                    V(e, t, l instanceof Error ? l.message : "ws open failed"),
+                    Q(e, t, l instanceof Error ? l.message : "ws open failed"),
                     K(e, "failed"),
                     r && s.h.dispatch({ type: "CONJURE_PROJECT_ACCESS_REFUSED", projectId: e }),
                     (t.pendingModelSettings = null),
                     (0, y.Mz)(e, "Connection failed before your app finished adding or updating"),
-                    (0, U.Fc)(e),
-                    (0, N.yv)(e),
-                    (0, N.OB)(e, l),
+                    (0, N.Fc)(e),
+                    (0, U.yv)(e),
+                    (0, U.OB)(e, l),
                     (0, y.BC)(e, "Connection failed before the draft arrived"),
                     (0, y.Nc)(e),
                     (0, b.Hy)(e, {
@@ -579,8 +575,8 @@ function eo(e) {
         n.backoff.cancel(),
         n.heartbeat.stop(),
         (0, y.Mz)(e, "Connection closed before your app finished adding or updating"),
-        (0, U.Fc)(e),
-        (0, N.yv)(e),
+        (0, N.Fc)(e),
+        (0, U.yv)(e),
         (0, y.BC)(e, "Connection closed before the draft arrived"),
         (0, y.Nc)(e),
         n.ws.close(),
@@ -707,7 +703,7 @@ function eC(e) {
                 n = (eT.get(e) ?? 1) - 1;
             (n > 0
                 ? eT.set(e, n)
-                : (eT.delete(e), (null == t || t.builderClosedSupported) && F.delete(e) && eN.emitChange()),
+                : (eT.delete(e), (null == t || t.builderClosedSupported) && F.delete(e) && eU.emitChange()),
                 null != t && ((t.lastUsedAt = Date.now()), n <= 0 && eR(t)));
         }
     );
@@ -761,7 +757,7 @@ class ey extends l.Ay.Store {
         return ed(B.get(e), t);
     }
 }
-let eN = new ey(s.h, {
+let eU = new ey(s.h, {
         APP_STATE_UPDATE: function (e) {
             let { state: t } = e;
             return ("active" === t && el(), !1);
@@ -797,4 +793,4 @@ let eN = new ey(s.h, {
             (W.clear(), (0, M.j_)());
         },
     }),
-    eU = eN;
+    eN = eU;

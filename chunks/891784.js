@@ -184,7 +184,10 @@ n.d(
                                   return n;
                               })(l.steps, p),
                     g = I.every((e, t) => e === p[t]);
-                if (null == m || (g && m.slice(0, -1).every((e) => 0 === e.length))) continue;
+                if (null == m || (g && m.slice(0, -1).every((e) => 0 === e.length))) {
+                    null != E && null == d.turn_id && (n[e] = { ...d, turn_id: E });
+                    continue;
+                }
                 let T = A;
                 for (let [e, t] of p.entries()) {
                     let r = `${_ ? d.id : `${o}${f}`}:${e}`,

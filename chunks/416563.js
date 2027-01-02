@@ -81,7 +81,7 @@ function o(e) {
                     ],
                     { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
                 ),
-                b = null;
+                E = null;
             return (
                 (j.onfinish = () => {
                     let t = h.map((e, t) => {
@@ -89,7 +89,7 @@ function o(e) {
                             l = n < 0.88 ? 1 : Math.max(0, 1 - (n - 0.88) / 0.12);
                         return { transform: `${u(e.x, e.y)} scale(${1.08 - 0.36 * n})`, opacity: l };
                     });
-                    (b = e.animate(t, {
+                    (E = e.animate(t, {
                         duration: 860,
                         easing: "cubic-bezier(0.4, 0, 0.2, 1)",
                         fill: "forwards",
@@ -99,7 +99,7 @@ function o(e) {
                 }),
                 window.addEventListener("resize", y),
                 () => {
-                    (window.removeEventListener("resize", y), p?.cancel(), j.cancel(), b?.cancel());
+                    (window.removeEventListener("resize", y), p?.cancel(), j.cancel(), E?.cancel());
                 }
             );
         }, [c, n, o, d, w, C, y]),
@@ -176,7 +176,7 @@ var c = n(503698),
     w = n(318774),
     C = n(215380),
     y = n(146587),
-    b = n(831283);
+    E = n(831283);
 function N(e) {
     let { working: t } = e,
         [n, i] = r.useState(t);
@@ -188,7 +188,7 @@ function N(e) {
             return () => clearTimeout(e);
         }, [t, n]),
         (0, l.jsx)("span", {
-            className: b.W,
+            className: E.W,
             "data-page": t ? void 0 : "chat",
             "data-thinking": t ? "" : void 0,
             role: t ? "img" : void 0,
@@ -198,15 +198,15 @@ function N(e) {
         })
     );
 }
-var R = n(381991),
+var b = n(381991),
     A = n(738601),
-    E = n(621466),
+    R = n(621466),
     v = n(765178),
     k = n(453903),
     T = n(229882),
     $ = n(818348),
-    O = n(657178);
-function _() {
+    _ = n(657178);
+function O() {
     let { wandAnchorRef: e } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
         t = (0, T.hu)(),
         n = r.useRef(null),
@@ -232,7 +232,7 @@ function _() {
                                           for (; null != n;)
                                               ("svg" === n.tagName.toLowerCase() && (t = n), (n = n.parentElement));
                                           let l = t?.parentElement?.parentElement;
-                                          return (0, E.vq)(l, HTMLElement) ? l : e;
+                                          return (0, R.vq)(l, HTMLElement) ? l : e;
                                       })(t),
                                   },
                                   kind: "server",
@@ -271,7 +271,7 @@ function _() {
     if (null == t || o || null == d) return null;
     let p = "server" === d.kind,
         m = y.intl.format(C.default.I4jK43, {
-            projectName: (0, l.jsx)("span", { className: O.UU, children: t.name }, "name"),
+            projectName: (0, l.jsx)("span", { className: _.UU, children: t.name }, "name"),
         });
     return (0, l.jsx)(
         k.$,
@@ -291,7 +291,7 @@ function _() {
                 (0, l.jsxs)(h.D, {
                     tag: "div",
                     "data-conjure-copy-notice": d.kind,
-                    className: f()(O.Io, p ? O.ml : O.d1),
+                    className: f()(_.Io, p ? _.ml : _.d1),
                     onClick: c,
                     children: [
                         (0, l.jsx)(u.A, { project: t.project, size: "header" }),
@@ -307,21 +307,21 @@ var S = n(806163),
     I = n(855986),
     U = n(751841),
     M = n(260498),
-    P = n(352571),
-    D = n(894443),
+    D = n(352571),
+    P = n(894443),
     z = n(73153),
-    q = n(287809),
-    J = n(179509);
+    J = n(287809),
+    q = n(179509);
 let H = { turns: {} };
-function B(e, t) {
+function L(e, t) {
     let { [e]: n, ...l } = H.turns;
     H = { turns: null == t ? l : { ...l, [e]: t } };
 }
-class K extends I.Ay.PersistedStore {
+class B extends I.Ay.PersistedStore {
     static displayName = "ConjureOwnTurnsStore";
     static persistKey = "ConjureOwnTurns";
     initialize(e) {
-        this.waitFor(q.default, J.A, M.Ay);
+        this.waitFor(J.default, q.A, M.Ay);
         let t = Date.now() - 6048e5;
         H = {
             turns: Object.fromEntries(
@@ -337,39 +337,44 @@ class K extends I.Ay.PersistedStore {
     }
     getStartedAt(e) {
         let t = H.turns[e];
-        return null != t && t.userId === q.default.getCurrentUser()?.id ? t.startedAt : null;
+        return null != t && t.userId === J.default.getCurrentUser()?.id ? t.startedAt : null;
     }
 }
-function L(e) {
+function K(e) {
     let t = H.turns[e];
-    return null != t && !t.settled && (B(e, { ...t, settled: !0 }), !0);
+    return null != t && !t.settled && (L(e, { ...t, settled: !0 }), !0);
 }
 function Y(e) {
     let { projectId: t, nonce: n } = e,
         l = H.turns[t];
-    return !(null == l || (n ?? Date.now()) < l.startedAt) && L(t);
+    return !(null == l || (n ?? Date.now()) < l.startedAt) && K(t);
 }
 function F(e, t) {
     let n = H.turns[e];
-    return n?.queuedBehind != null && t !== n.queuedBehind && (B(e, { ...n, queuedBehind: void 0 }), !0);
+    return n?.queuedBehind != null && t !== n.queuedBehind && (L(e, { ...n, queuedBehind: void 0 }), !0);
 }
-let W = new K(z.h, {
+let G = new B(z.h, {
     CONJURE_CHAT_MESSAGE_APPEND: function (e) {
         let { projectId: t, id: n, userId: l, optimisticId: r } = e,
             i = H.turns[t];
         return null != r
-            ? null != i && i.sendId === r && (B(t, { ...i, sendId: n }), !0)
+            ? null != i && i.sendId === r && (L(t, { ...i, sendId: n }), !0)
             : null != l &&
-                  (l === q.default.getCurrentUser()?.id
-                      ? (B(t, { userId: l, startedAt: Date.now(), settled: !1, sendId: n }), !0)
-                      : null != H.turns[t] && (B(t, null), !0));
+                  (l === J.default.getCurrentUser()?.id
+                      ? (L(t, { userId: l, startedAt: Date.now(), settled: !1, sendId: n }), !0)
+                      : null != H.turns[t] && (L(t, null), !0));
+    },
+    CONJURE_CHAT_MESSAGE_CANCELLED: function (e) {
+        let { projectId: t, id: n } = e,
+            l = H.turns[t];
+        return null != l && l.sendId === n && (L(t, null), !0);
     },
     CONJURE_CHAT_MESSAGE_DISPOSITION: function (e) {
-        let { projectId: t, id: n, activeTurnId: l, disposition: r } = e,
-            i = H.turns[t];
-        if (null == i || i.sendId !== n) return !1;
-        let u = "queued" === r || "restarting" === r ? l : void 0;
-        return i.queuedBehind !== u && (B(t, { ...i, queuedBehind: u }), !0);
+        let { projectId: t, id: n, activeTurnId: l, disposition: r, held: i } = e,
+            u = H.turns[t];
+        if (null == u || u.sendId !== n) return !1;
+        let s = ("queued" === r && !0 !== i) || "restarting" === r ? l : void 0;
+        return u.queuedBehind !== s && (L(t, { ...u, queuedBehind: s }), !0);
     },
     CONJURE_CHAT_RUNNING_TURN_SET: function (e) {
         let { projectId: t, turnId: n } = e;
@@ -381,7 +386,7 @@ let W = new K(z.h, {
     },
     CONJURE_CHAT_TURN_FINISHED: function (e) {
         let { projectId: t } = e;
-        return L(t);
+        return K(t);
     },
     CONJURE_TURN_SETTLED: Y,
     CONJURE_TURN_NOTIFICATION: Y,
@@ -389,17 +394,17 @@ let W = new K(z.h, {
         let { projectId: t } = e,
             n = H.turns[t];
         return (
-            !(n?.settled !== !0 || null != n.queuedBehind || J.A.isThinking(t) || M.Ay.isProjectRunning(t)) &&
-            (B(t, null), !0)
+            !(n?.settled !== !0 || null != n.queuedBehind || q.A.isThinking(t) || M.Ay.isProjectRunning(t)) &&
+            (L(t, null), !0)
         );
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
         let { projectId: t } = e;
-        return null != H.turns[t] && (B(t, null), !0);
+        return null != H.turns[t] && (L(t, null), !0);
     },
 });
-function G(e) {
-    return Math.max(W.getStartedAt(e.id) ?? 0, D.A.getCopyingStartedAt(e.id) ?? 0);
+function W(e) {
+    return Math.max(G.getStartedAt(e.id) ?? 0, P.A.getCopyingStartedAt(e.id) ?? 0);
 }
 var X = n(162052),
     V = n(274158);
@@ -410,7 +415,7 @@ function Q(e) {
         }),
         o = t.id,
         d = r.useCallback(() => {
-            (s(), (0, R.A)(o));
+            (s(), (0, b.A)(o));
         }, [s, o]);
     return (0, l.jsxs)(h.D, {
         tag: "div",
@@ -468,12 +473,12 @@ function Z(e) {
 function ee() {
     let e = (function () {
             let { pathname: e } = (0, S.zy)(),
-                t = (0, I.yK)([W, M.Ay, D.A], () =>
+                t = (0, I.yK)([G, M.Ay, P.A], () =>
                     M.Ay.getRailProjects()
-                        .filter((e) => null != W.getStartedAt(e.id) || D.A.isCopying(e.id))
-                        .sort((e, t) => G(t) - G(e)),
+                        .filter((e) => null != G.getStartedAt(e.id) || P.A.isCopying(e.id))
+                        .sort((e, t) => W(t) - W(e)),
                 );
-            return (0, P.A)(t, (0, U.Xj)(e))[0] ?? null;
+            return (0, D.A)(t, (0, U.Xj)(e))[0] ?? null;
         })(),
         t = y.intl.string(C.default.uk6jhJ),
         i = r.useRef(null),
@@ -493,7 +498,7 @@ function ee() {
         g = r.useCallback(() => h(!1), [h]),
         p = r.useCallback((e, t) => h("system:click_outside" === t), [h]),
         w = r.useCallback(() => o("closed"), []),
-        b = r.useMemo(
+        E = r.useMemo(
             () => ({
                 get current() {
                     return c.current ? null : u.current;
@@ -568,9 +573,9 @@ function ee() {
             ]).then(n.bind(n, 216895));
             return (t) => {
                 let { closePopout: n } = t;
-                return (0, l.jsx)(e, { ref: d, onClose: n, onClosed: w, returnRef: b });
+                return (0, l.jsx)(e, { ref: d, onClose: n, onClosed: w, returnRef: E });
             };
-        }, [b, w]);
+        }, [E, w]);
     return (0, l.jsxs)("div", {
         ref: i,
         className: V.NI,
@@ -607,7 +612,7 @@ function ee() {
                               "aria-haspopup": "dialog",
                           }),
             }),
-            (0, l.jsx)(_, { wandAnchorRef: i }),
+            (0, l.jsx)(O, { wandAnchorRef: i }),
         ],
     });
 }

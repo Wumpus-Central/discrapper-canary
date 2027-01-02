@@ -666,6 +666,10 @@
     gap: var(--space-4)
 }
 
+.rowSingle_at3iY4 .actions_at3iY4 {
+    align-self: flex-end
+}
+
 .sendNowButton_at3iY4 {
     align-items: center;
     border-radius: var(--radius-xs);
@@ -771,4 +775,4 @@
     color: var(--interactive-text-hover)
 }
 
-/*# sourceMappingURL=42fd5f51f0383daf.css.map*/
+/*# sourceMappingURL=ea99a149675e17e7.css.map*/
