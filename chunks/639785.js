@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 702138, Version Hash: 9d275a34fd3e6ae6c20037c37e60ee5b53d37b9f`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 702140, Version Hash: 6eefd9fec79933272ea97c48acaaaa2527202733`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "702138";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "702140";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3419,7 +3419,7 @@ let sm = (0, rn.Fe)({
                 n.e(26843),
                 n.e(484249),
                 n.e(390797),
-                n.e(229434),
+                n.e(504475),
                 n.e(5331),
                 n.e(941348),
                 n.e(782425),
@@ -17756,7 +17756,7 @@ let mr = "isHideDevBanner",
                     className: t_()(mi.Wz, mi.mr),
                     children: [
                         (0, D.jsx)(mn, { className: mi.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "702138" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "702140" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -21134,7 +21134,7 @@ let ND = (0, t$.Fe)({
                 n.e(26843),
                 n.e(484249),
                 n.e(390797),
-                n.e(229434),
+                n.e(504475),
                 n.e(5331),
                 n.e(941348),
                 n.e(782425),
@@ -22779,7 +22779,7 @@ let ND = (0, t$.Fe)({
                 n.e(484249),
                 n.e(485968),
                 n.e(390797),
-                n.e(229434),
+                n.e(504475),
                 n.e(895851),
                 n.e(380469),
                 n.e(258528),
@@ -24248,7 +24248,7 @@ let ND = (0, t$.Fe)({
                 n.e(26843),
                 n.e(484249),
                 n.e(390797),
-                n.e(229434),
+                n.e(504475),
                 n.e(384951),
                 n.e(5331),
                 n.e(279872),
@@ -26461,7 +26461,7 @@ let ND = (0, t$.Fe)({
                     n.e(154168),
                     n.e(390797),
                     n.e(888205),
-                    n.e(229434),
+                    n.e(504475),
                     n.e(90420),
                     n.e(895851),
                     n.e(114633),
@@ -51807,7 +51807,7 @@ let Fy = (0, rn.Fe)({
                 n.e(154168),
                 n.e(390797),
                 n.e(888205),
-                n.e(229434),
+                n.e(504475),
                 n.e(90420),
                 n.e(895851),
                 n.e(114633),

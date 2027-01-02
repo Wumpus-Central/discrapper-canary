@@ -46,23 +46,7 @@
     position: relative
 }
 
-.dot_voyE7A {
-    background: var(--background-feedback-positive);
-    border: 2px solid var(--background-surface-high);
-    border-radius: var(--radius-round);
-    bottom: var(--space-0);
-    box-sizing: border-box;
-    height: var(--space-8);
-    inset-inline-end: var(--space-0);
-    position: absolute;
-    width: var(--space-8)
-}
-
-.buttonSolid_voyE7A .dot_voyE7A {
-    border-color: var(--background-base-lower)
-}
-
-.full-motion .dotPulse_voyE7A {
+.full-motion .avatarPulse_voyE7A {
     animation: conjurePresencePulse_voyE7A .6s ease-out
 }
 
@@ -72,7 +56,7 @@
     }
 
     50% {
-        transform: scale(1.25)
+        transform: scale(1.1)
     }
 
     to {
@@ -81,7 +65,7 @@
 }
 
 @media (prefers-reduced-motion:reduce) {
-    .dotPulse_voyE7A {
+    .avatarPulse_voyE7A {
         animation: none
     }
 }
@@ -149,4 +133,4 @@
     width: 1px
 }
 
-/*# sourceMappingURL=b74f53b45b13e4e9.css.map*/
+/*# sourceMappingURL=15148da8b0db9151.css.map*/
