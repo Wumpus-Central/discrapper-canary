@@ -19,8 +19,8 @@ var t = n(477900),
     w = n(65593);
 n(245001);
 var A = n(101766),
-    b = n(281635),
-    C = n(661470),
+    C = n(281635),
+    b = n(661470),
     y = n(860770),
     N = n(233470),
     I = n(260498),
@@ -31,11 +31,11 @@ var A = n(101766),
     D = n(984405);
 n(321073);
 var E = n(765178),
-    R = n(152367),
+    R = n(406810),
     G = n(950305),
-    M = n(177953),
-    z = n(682163),
-    L = n(71393),
+    z = n(177953),
+    L = n(682163),
+    M = n(71393),
     Q = n(543332),
     U = n(971197),
     B = n(776060),
@@ -46,10 +46,10 @@ var E = n(765178),
     X = n(879330);
 function _(e) {
     let { guildId: l, projects: n, view: s, columns: r, hideOwner: i } = e,
-        o = (0, m.bG)([L.A], () => L.A.getGuild(l), [l]);
+        o = (0, m.bG)([M.A], () => M.A.getGuild(l), [l]);
     return (0, t.jsx)(B.A, {
         title: o?.name ?? q.intl.string(V.default["6bhivN"]),
-        icon: null != o ? (0, t.jsx)(z.Ay, { guild: o, size: z.Ay.Sizes.MINI, active: !0, "aria-hidden": !0 }) : void 0,
+        icon: null != o ? (0, t.jsx)(L.Ay, { guild: o, size: L.Ay.Sizes.MINI, active: !0, "aria-hidden": !0 }) : void 0,
         projects: n,
         guildId: l,
         view: s,
@@ -107,7 +107,7 @@ function F(e) {
                           children: [
                               (0, t.jsx)(B.A, {
                                   title: q.intl.string(V.default.iKycVJ),
-                                  icon: (0, t.jsx)(R.MagicWandIcon, { size: "xs", color: "currentColor" }),
+                                  icon: (0, t.jsx)(R.ClockIcon, { size: "xs", color: "currentColor" }),
                                   projects: a,
                                   guildId: null,
                                   view: o,
@@ -126,7 +126,7 @@ function F(e) {
                               }),
                               (0, t.jsx)(B.A, {
                                   title: q.intl.string(V.default.dOfCq0),
-                                  icon: (0, t.jsx)(M.GroupIcon, { size: "xs", color: "currentColor" }),
+                                  icon: (0, t.jsx)(z.GroupIcon, { size: "xs", color: "currentColor" }),
                                   projects: d,
                                   guildId: null,
                                   view: o,
@@ -146,8 +146,8 @@ function F(e) {
         })
     );
 }
-var W = n(655819),
-    K = n(617358),
+var K = n(655819),
+    W = n(617358),
     Y = n(734239),
     Z = n(942393),
     J = n(322303),
@@ -157,16 +157,16 @@ var W = n(655819),
     en = n(584723);
 function et() {
     let e = (0, A.A)("home"),
-        l = (0, b.A)(),
-        n = s.useMemo(() => (0, K.$)({ includeServerOnly: !1 }), []),
+        l = (0, C.A)(),
+        n = s.useMemo(() => (0, W.$)({ includeServerOnly: !1 }), []),
         [r, u] = s.useState("user"),
         a = (0, k.z9)("ConjureHomePage"),
         c = "user" === r || a.some((e) => e.id === r) ? r : "user",
         d = "user" === c ? null : c,
         { busy: j, promptBoxProps: f, importInput: x, addDroppedFiles: E, copyPrompt: R } = (0, Y.A)(d),
-        { ref: G, columns: M } = (0, J.A)(),
-        { hasProjects: z } = (0, y.Ay)(""),
-        L = (0, m.bG)([I.Ay], () => I.Ay.getOwnedProjectsFetchState()),
+        { ref: G, columns: z } = (0, J.A)(),
+        { hasProjects: L } = (0, y.Ay)(""),
+        M = (0, m.bG)([I.Ay], () => I.Ay.getOwnedProjectsFetchState()),
         Q = (0, Z.A)(R, e);
     return (0, t.jsx)("div", {
         className: h()(en.MY, ee.TU),
@@ -232,29 +232,29 @@ function et() {
                                         null != l
                                             ? (0, t.jsx)("div", {
                                                   className: en.sc,
-                                                  children: (0, t.jsx)(W.A, {
+                                                  children: (0, t.jsx)(K.A, {
                                                       title: q.intl.string(V.default.CQoo1j),
-                                                      action: (0, t.jsx)(C.D, { noteId: l.id }),
-                                                      children: (0, t.jsx)(C.x, { note: l }, l.id),
+                                                      action: (0, t.jsx)(b.D, { noteId: l.id }),
+                                                      children: (0, t.jsx)(b.x, { note: l }, l.id),
                                                   }),
                                               })
                                             : null,
                                         (0, t.jsxs)("div", {
                                             className: en.Au,
                                             children: [
-                                                z
-                                                    ? (0, t.jsx)(F, { columns: M })
-                                                    : "success" !== L
+                                                L
+                                                    ? (0, t.jsx)(F, { columns: z })
+                                                    : "success" !== M
                                                       ? (0, t.jsx)(O.A, {
-                                                            failed: "error" === L,
+                                                            failed: "error" === M,
                                                             onRetry: N.listMyProjects,
                                                         })
                                                       : null,
                                                 (0, t.jsx)(S.N, {
                                                     rows: n,
                                                     onCopyPrompt: Q,
-                                                    columns: M,
-                                                    educationPosition: z ? "top" : "between",
+                                                    columns: z,
+                                                    educationPosition: L ? "top" : "between",
                                                 }),
                                             ],
                                         }),

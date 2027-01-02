@@ -13,7 +13,7 @@ n.d(
     {},
     {
         A: function (e) {
-            let { type: t = "button", shape: n = "round", disabled: l, loading: f = !1, onClick: m } = e,
+            let { type: t = "button", shape: n = "rounded", disabled: l, loading: f = !1, onClick: m } = e,
                 h = c.intl.string(c.t.geKm7t);
             return (0, r.jsx)(i.m, {
                 asContainer: !0,

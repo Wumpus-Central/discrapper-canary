@@ -2,7 +2,7 @@
     align-items: center;
     background-color: var(--background-brand);
     border: none;
-    border-radius: var(--radius-round);
+    border-radius: var(--radius-sm);
     box-sizing: border-box;
     color: var(--icon-overlay-light);
     cursor: pointer;
@@ -46,4 +46,4 @@
     transition: none
 }
 
-/*# sourceMappingURL=e0968c3c3af3b91f.css.map*/
+/*# sourceMappingURL=f3242128242cd253.css.map*/

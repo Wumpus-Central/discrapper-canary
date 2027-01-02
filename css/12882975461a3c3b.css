@@ -11,6 +11,7 @@
 .promptBox_4qBORC {
     --custom-conjure-home-prompt-radius: var(--radius-sm);
     --custom-conjure-home-prompt-input-padding-block: var(--space-12);
+    --custom-conjure-home-prompt-input-max-height: 40vh;
     --custom-conjure-home-prompt-toolbar-padding: var(--space-8) var(--space-12);
     --custom-conjure-home-prompt-toolbar-border: 1px solid var(--border-muted);
     --custom-conjure-home-prompt-actions-gap: var(--space-8);
@@ -34,7 +35,8 @@
 
 .promptBoxPopover_4qBORC {
     --custom-conjure-home-prompt-radius: var(--radius-sm);
-    --custom-conjure-home-prompt-input-padding-block: var(--space-12);
+    --custom-conjure-home-prompt-input-padding-block: var(--space-16);
+    --custom-conjure-home-prompt-input-max-height: 25vh;
     --custom-conjure-home-prompt-toolbar-padding: var(--space-8);
     --custom-conjure-home-prompt-toolbar-border: none;
     --custom-conjure-home-prompt-actions-gap: var(--space-8);
@@ -237,7 +239,7 @@
     font-family: inherit;
     font-size: inherit;
     line-height: inherit;
-    max-height: 40vh;
+    max-height: var(--custom-conjure-home-prompt-input-max-height);
     outline: none;
     overflow-y: auto;
     padding: var(--custom-conjure-home-prompt-input-padding-block) var(--space-16);
@@ -364,4 +366,4 @@
     padding: var(--space-8) var(--space-12)
 }
 
-/*# sourceMappingURL=20eb960edbb8a37d.css.map*/
+/*# sourceMappingURL=12882975461a3c3b.css.map*/
