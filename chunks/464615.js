@@ -12,63 +12,62 @@ var i = n(439372),
     f = n(189714),
     A = n(290798),
     h = n(246338),
-    I = n(901173),
-    p = n(652215),
-    m = n(746080);
-class g extends i.A {
-    actions = { CONJURE_TURN_SETTLED: S, CONJURE_TURN_NOTIFICATION: N, LOGOUT: C };
+    I = n(652215),
+    p = n(746080);
+class m extends i.A {
+    actions = { CONJURE_TURN_SETTLED: T, CONJURE_TURN_NOTIFICATION: S, LOGOUT: N };
 }
-let T = new g();
-function S(e) {
+let g = new m();
+function T(e) {
     let { projectId: t, guildId: n, title: i, body: r, nonce: a } = e;
-    O(t, n, i, r, a);
+    C(t, n, i, r, a);
 }
-function N(e) {
+function S(e) {
     let { projectId: t, body: n, nonce: i } = e,
         r = E.Ay.getProject(t);
-    null != r && O(t, r.guild_id ?? r.preview_guild_id ?? null, r.name, n, i);
+    null != r && C(t, r.guild_id ?? r.preview_guild_id ?? null, r.name, n, i);
 }
-function C() {
-    D.clear();
+function N() {
+    b.clear();
 }
-function O(e, t, n, i, g) {
-    if (null != g) {
-        if (g <= (D.get(e) ?? 0)) return;
-        D.set(e, g);
+function C(e, t, n, i, m) {
+    if (null != m) {
+        if (m <= (b.get(e) ?? 0)) return;
+        b.set(e, m);
     }
     if (
         A.A.areTurnNotificationsDisabled() ||
-        c.A.getStatus() === p.clD.DND ||
+        c.A.getStatus() === I.clD.DND ||
         s.NO.getSetting() ||
         r.A.isCurrentUserInRestrictedHours() ||
         (0, f.j)(l.A.settings, e)
     )
         return;
-    let T = !o.A.isSoundDisabled(y),
-        S = u.A.getGuildId();
+    let g = !o.A.isSoundDisabled(R),
+        T = u.A.getGuildId();
     if (
         (_.A.getShownProjectId() === e ||
             E.Ay.getGlobalSelectedProjectId() === e ||
-            (null != S && E.Ay.getSelectedProjectId(S) === e && d.Ay.getChannelId() === m.VV.CONJURE_PROJECT)) &&
+            (null != T && E.Ay.getSelectedProjectId(T) === e && d.Ay.getChannelId() === p.VV.CONJURE_PROJECT)) &&
         A.A.isWindowFocused()
     ) {
-        T && (0, a.Ak)(R, b);
+        g && (0, a.Ak)(O, L);
         return;
     }
-    let N = t ?? (0, h.oX)(L);
+    let S = t ?? (0, h.oX)(y);
     A.A.presentTurnNotification({
         projectId: e,
-        guildId: N,
+        guildId: S,
         title: n,
-        body: (0, I.Lj)(i),
-        route: null == N ? null : p.BVt.CHANNEL(N, m.VV.CONJURE, e),
-        sound: T ? R : void 0,
-        volume: b,
+        body: i,
+        route: null == S ? null : I.BVt.CHANNEL(S, p.VV.CONJURE, e),
+        sound: g ? O : void 0,
+        volume: L,
     });
 }
-let R = "bit_message1",
-    y = "message1",
-    L = "ConjureChatStore",
-    b = 0.4,
-    D = new Map();
-n.d(t, {}, { A: T });
+let O = "bit_message1",
+    R = "message1",
+    y = "ConjureChatStore",
+    L = 0.4,
+    b = new Map();
+n.d(t, {}, { A: g });
