@@ -1,37 +1,66 @@
-var n = l(582128);
+var u = n(582128);
 let r = null,
-    a = new Set();
+    l = new Set(),
+    s = new Map();
 function i(e) {
     return (
-        a.add(e),
+        l.add(e),
         () => {
-            a.delete(e);
+            l.delete(e);
         }
     );
 }
-l.d(
+n.d(
     t,
     {},
     {
         MP: function (e, t) {
-            for (let l of ((r = { projectId: e, text: t }), a)) l();
+            for (let n of ((r = { projectId: e, text: t }), l)) n();
+            let n = s.get(e);
+            if (null == n || 0 === n.size) return !1;
+            for (let e of n) e();
+            return !0;
+        },
+        X8: function (e, t) {
+            let n = u.useRef(t);
+            (u.useLayoutEffect(() => {
+                n.current = t;
+            }),
+                u.useEffect(() => {
+                    if (null == e) return;
+                    let t = s.get(e);
+                    null == t && ((t = new Set()), s.set(e, t));
+                    let u = () => n.current();
+                    return (
+                        t.add(u),
+                        r?.projectId === e && u(),
+                        () => {
+                            (t.delete(u), 0 === t.size && s.delete(e));
+                        }
+                    );
+                }, [e]));
         },
         hC: function (e, t) {
-            let l = e.trimEnd();
-            return "" === l
+            let n = e.trimEnd(),
+                u = t.trimEnd();
+            return "" === n
                 ? t
-                : `${l}
+                : n === u ||
+                    n.endsWith(`
+${u}`)
+                  ? e
+                  : `${n}
 ${t}`;
         },
-        mL: function (e, t, l) {
-            let a = n.useSyncExternalStore(i, () => r),
-                s = n.useRef(l);
-            (n.useLayoutEffect(() => {
-                s.current = l;
+        mL: function (e, t, n) {
+            let l = u.useSyncExternalStore(i, () => r),
+                s = u.useRef(n);
+            (u.useLayoutEffect(() => {
+                s.current = n;
             }),
-                n.useEffect(() => {
-                    t && null != a && a === r && a.projectId === e && ((r = null), s.current(a.text));
-                }, [a, e, t]));
+                u.useEffect(() => {
+                    t && null != l && l === r && l.projectId === e && ((r = null), s.current(l.text));
+                }, [l, e, t]));
         },
     },
 );

@@ -22967,8 +22967,9 @@ function vv(e) {
                 }
             );
         })(r, W),
-        V = r?.id ?? null,
-        {
+        V = r?.id ?? null;
+    (0, eh.X8)(E ? null : V, W);
+    let {
             integrationStatus: X,
             isPreviewApplicationLoading: Y,
             checkingIntegration: Z,
@@ -23566,7 +23567,7 @@ function vv(e) {
                       (0, lH.A)(r.id, {
                           guildId: s,
                           isPreview: !0,
-                          onOpenChat: z,
+                          onOpenChat: E ? void 0 : W,
                           onOpenDatabaseHistory: () => nk("database"),
                       }),
         nI = tf.modes.includes("widget") && "available" === tf.profileState ? tA : null,
